@@ -8,6 +8,16 @@ with a serialized JSON form.
 `atproto-app-builder` repo so this work stays unpublished. Nothing here belongs in the
 public repo until it is deliberately promoted.
 
+## Current status
+
+_Updated 2026-05-18._
+
+Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`).
+Currently building **example #1**, a single-user grocery list with multiple lists — an
+interview, currently paused. **To resume:** open
+`examples/apps/01-grocery-list-single-user.md` and read the "Interview — resume here"
+section. Resolved decisions and open questions live in `notes/`.
+
 ## Why a separate repo
 
 An in-repo branch would drift against `main`, split artifacts between the repo and the
@@ -22,7 +32,7 @@ private, and leaves open the option of a private remote (`gh repo create --priva
 
 ## Structure
 
-- `notes/` — design decisions and working docs (`decisions.md` is the running log)
+- `notes/` — design decisions and working docs (`decisions.md` logs decisions, `open-questions.md` tracks unresolved questions)
 - `schema/` — AppSpec schema drafts, versioned
 - `examples/` — worked examples (`components/`, `apps/`) driving the schema
 - `mockups/` — column-view and dialog mockups

@@ -21,17 +21,22 @@ and (b) each committed "interesting combination" (below) has an example.
 
 ### A1 — Requirement type (`req:*`)
 
-What kind of help a requirement expresses. Framework-defined closed set.
+What kind of help a requirement expresses. Framework-defined closed set, inherited from
+the existing wizard.
 
 | Value | Meaning |
 |---|---|
-| `req:know` | Helps a user *know* something — view or read information. |
-| `req:do` | Helps a user *do* something — create or change a record. |
-| `req:navigate` | Helps a user move between parts of the app. |
+| `req:know` | A dataless informational requirement — static content (heading, paragraph, info box). Carries no data type. |
+| `req:do` | A requirement backed by a data type (or widget); the only type with a data-type binding. Covers both reading and writing that data. |
+| `req:navigate` | Helps a user move between parts of the app. Dataless. |
 
-**Open question:** is `navigate` a real requirement type, or does it collapse into
-view-level structure? `declarative-framework.md` flags it as the squishiest of the three.
-An example pairing `req:navigate` with `view:multi-nav` is the test case.
+**Open question (`navigate`):** is `navigate` a real requirement type, or does it
+collapse into view-level structure? `declarative-framework.md` flags it as the squishiest
+of the three. An example pairing `req:navigate` with `view:multi-nav` is the test case.
+
+**Open question (`know` / `do`):** the cut above is data-bound vs. dataless, not
+read-vs-write — a data-backed read (display a list) is a `do`, not a `know`. Whether that
+is the right axis is OQ2 in `open-questions.md`.
 
 ### A2 — App archetype (`arch:*`)
 
@@ -100,6 +105,19 @@ multiplicity "the central design problem."
 | `card:component-reuse` | One component appearing in multiple views. |
 | `card:multi-datatype` | One requirement bound to multiple data types. |
 | `card:zero-datatype` | A requirement with zero data types. |
+
+### A7 — Data topology (`topology:*`)
+
+How an app's data is owned and merged across users. Distinct from A4: A4 is *what* the
+data is (which lexicon), A7 is *how it is distributed*. ATProto repos are single-writer,
+so "shared" data is always reconstructed by merging repos.
+
+| Value | Meaning |
+|---|---|
+| `topology:single-writer` | Each user reads and writes only their own repo. |
+| `topology:multi-writer-merge` | Fixed, known set of participants; each writes their own repo; clients merge the events (no appview). |
+| `topology:appview` | Open or large membership; repos merged via an appview. |
+| `topology:read-appview` | The app reads an existing public appview (e.g. displays Bluesky posts) rather than owning the data. |
 
 ---
 
@@ -174,3 +192,9 @@ Check a value when ≥1 example in the ledger exercises it.
 - [ ] `card:component-reuse`
 - [ ] `card:multi-datatype`
 - [ ] `card:zero-datatype`
+
+**A7 — Data topology**
+- [ ] `topology:single-writer`
+- [ ] `topology:multi-writer-merge`
+- [ ] `topology:appview`
+- [ ] `topology:read-appview`

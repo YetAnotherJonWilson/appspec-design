@@ -52,3 +52,77 @@ column mock. Current lean: attached rendering, not a permanent peer column.
 configuring a component) have provenance and may fan out too. There may be a general
 "dialog response" node, of which "answer" is the first instance. Don't shape "answer" so
 narrowly that the generalization is blocked.
+
+## 2026-05-17 — First examples: single-user then shared grocery list; topology axis
+
+Example #1 is a **single-user grocery list** (one user, own repo, plain CRUD). Example #2
+is the **same app shared between two users**. Sequenced this way so #1 establishes the
+baseline AppSpec shape and the first cut at the JSON, and #2 minus #1 isolates the
+sharing machinery.
+
+Architecture note: ATProto repos are single-writer, so a shared list cannot live in one
+place — each user's adds/removes live in their own repo and "the list" is reconstructed
+by merging both repos' events (a removal is a tombstone record, not a delete). For a
+fixed, known set of users that merge can run client-side, with no appview; an appview is
+needed only for open/large membership or server-side queryability.
+
+This surfaced a matrix gap — no axis for how data is owned and merged across users — so
+**A7, Data topology**, was added (`single-writer` / `multi-writer-merge` / `appview` /
+`read-appview`).
+
+## 2026-05-18 — Wizard interaction model: no-AI, user-driven, structural guidance
+
+The wizard does no AI parsing of user input. This is positioning-driven (keeps the free
+offering cheap; some users would balk at AI) and it shapes the whole intake flow.
+
+**User-driven classification.** After a free-text answer, the user classifies it
+themselves — is this something users *do*, something they *know*, or a statement about
+how the *data is organized*? The wizard supplies the structured choice and explains the
+distinctions where helpful; the user supplies the judgment. (A data-organization answer
+is not a requirement — it routes to a data-modeling sub-flow.)
+
+**Blind to free text.** The wizard never reads the free-text answer's content —
+extracting a salient word from a sentence is itself a parse. The free text is stored as
+the answer node (provenance, a human memory-aid, the substrate for the "your words →
+your structure" reward) but is not machine input. Every domain word the wizard uses — an
+entity's name, a requirement's verb, a field name — is re-supplied by the user into a
+structured slot, by typing it or selecting it from their own text. The actionable model
+is built entirely from the closed Q&A; the free text rides alongside it.
+
+**Guidance, not recommendations.** When defining data types and fields, the wizard gives
+only **domain-independent structural** guidance — "is this a thing you keep several of?",
+"does it relate to something you already have?", "one or many?", "does it have a name?",
+"is this field text / number / yes-no / date?". It never makes domain-specific content
+suggestions (it won't propose "quantity" for a grocery item or "store address" for a
+list); that would require knowing the domain, which without AI it cannot. The structural
+questions are closed and framework-owned; the answers are open user vocabulary — the same
+closed-top / open-bottom split as the rest of the framework.
+
+**Opt-in help.** Deeper guidance on thinking through data types is available on demand
+(tooltips or similar), not forced.
+
+The wizard always *leads*: the map's implication structure keeps the next question
+queued, so the user may not know which answer is best but always knows what question they
+are answering. Wrong guesses are expected and absorbed by the wizard's iterative nature.
+
+Concretizes the 2026-05-17 free-text-answer-node decision ("parsing through user-driven
+dialog interactions").
+
+## 2026-05-18 — The AppSpec is evolved, not authored once
+
+A spec is not produced in a single pass — later requirements reshape earlier parts of the
+map. In the worked example, a "multiple lists" requirement raised after the data model
+was settled forced a new `List` data type and a new `list` field on the existing
+grocery-item type.
+
+The framework treats evolution as a first-class operation, not an edge case:
+
+- Reshaping an existing data type should be **additive** wherever possible — the `list`
+  field is added optional, so existing records stay valid. Matches the additive-only
+  lexicon versioning principle already adopted for the wider project.
+- Evolution implies migration: existing data may need fitting to the new shape (existing
+  items gathered into one named List). The wizard's iterative nature is where this
+  happens — early wrong guesses are expected and corrected later.
+
+Pairs with the 2026-05-18 interaction-model decision: the wizard leads the user through
+revision the same way it leads initial authoring.
