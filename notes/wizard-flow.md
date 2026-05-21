@@ -94,21 +94,24 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Mutation:** creates an Answer node carrying the verbatim text.
 - **Queues:** T3.
 
-### T3 — Classify the answer  *(directly grounded — decisions.md 2026-05-18)*
+### T3 — Classify the answer, by concrete question (never by naming the type)  *(grounded — decisions.md 2026-05-21)*
 
 - **Trigger:** an unclassified Answer node exists.
-- **Prompt:** "Is this something a user *does*, something a user *knows* (information
-  they read), or a statement about how the app's *data is organized*?"
-- **Response mode:** `closed-choice`. May fan out: one answer can yield multiple
-  classifications (one *do* + one statement-about-data, etc.) — supported by the
-  2026-05-17 "free-text answers are their own node" decision.
-- **Options:** *(provisional — governed by OQ1, the answer-column edge model.)* Drafted
-  as `do` / `know` / `data-organization`; `navigate` is a candidate option, and the set
-  may narrow to `do` / `know` under OQ1's strict reading. See **OQ-flow-1** below.
+- **Elicitation:** the user is never asked to pick `know` / `do` / `navigate`; the type
+  is *derived* from concrete `closed-choice` questions:
+  - **Q1 — "Is there data behind this?"** → yes makes it a `do` (data-bound requirement).
+  - **Q2 (only if no) — "Is it information to show, or a way to move around the app?"**
+    → `know` (static content) / `navigate` (movement). Q2's existence and the `navigate`
+    option are governed by OQ1.
+  - Whether a separate "describes how your data is organized" route exists (→
+    data-modeling sub-flow, bypassing requirements) is the data-column half of OQ1.
+- **Fan-out:** one answer can yield multiple classifications (a `do` + a data-shape
+  statement, etc.) — per the 2026-05-17 "free-text answers are their own node" decision.
 - **Mutation:**
   - `do` → queues T4.
   - `know` → queues T5.
-  - `data-organization` → enters the data-modeling sub-flow (T7+) directly.
+  - `navigate` → no template yet (requirement vs. view-structure is OQ1).
+  - data-organization (if it exists) → enters the data-modeling sub-flow (T7+).
 
 ### T4 — Define a `do` requirement  *(grounded in OQ2 framing of `do`)*
 

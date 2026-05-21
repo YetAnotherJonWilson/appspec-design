@@ -126,3 +126,45 @@ The framework treats evolution as a first-class operation, not an edge case:
 
 Pairs with the 2026-05-18 interaction-model decision: the wizard leads the user through
 revision the same way it leads initial authoring.
+
+## 2026-05-21 — Requirement type is elicited by a concrete question, never named
+
+The user is never asked to classify their answer as a `know`, `do`, or `navigate` —
+those are framework-internal type names. Instead the wizard asks a concrete, decidable
+question whose answer *determines* the type:
+
+- **"Is there data behind this?"** → yes makes it a `do` (the data-bound type).
+- If no, a follow-up separates dataless content (`know`) from movement (`navigate`).
+  That branch is subject to OQ1 (the navigate question).
+
+Reason: for many answers the requirement maps obviously to a single component (e.g. "I
+see my lists" → a header + a list of one data type), so asking the user to first sort it
+into an abstract category is a detour to a foregone conclusion — and the labels mislead
+(`do` = "Interaction", yet a data-backed *read* is a `do`). The concrete question matches
+how users actually think (their app reads/writes data, or it's just text), is decidable
+without domain knowledge, and fits the existing structural-guidance, closed-top/open-
+bottom model: the closed taxonomy stays as internal structure but is *derived* from a
+concrete user answer rather than named by the user.
+
+Consequence for OQ2: "is there data?" cannot distinguish a read from a write — both have
+data — so read-vs-write, if ever needed, is a finer cut *below* the requirement type
+(component/affordance level), not a new requirement type. A mild lean toward keeping the
+data-bound-vs-dataless cut. Refines how the 2026-05-18 user-driven classification is
+posed.
+
+## 2026-05-21 — Views are logical, not physical routing
+
+An AppSpec view is a *logical* unit of what the user sees, not a page or a route. Whether
+two views are realized as separately routed pages (each loading its own data) or as
+states of a single-page app is an implementation choice below the spec's abstraction and
+invisible to the user — the spec does not encode it.
+
+Surfaced building Example #1: selecting a list replaces the picker with a single-list
+view (new header, the list's items, the picker gone) and offers a way back. "Same screen
+vs. new screen" is purely a routing/SPA distinction, irrelevant to the spec. At the spec
+level this is simply two logical views with navigation between them.
+
+Consequence: the view column models view *identity* and *transitions* (navigation), not
+rendering/routing mechanics. A `navigate` need ("return to the picker") is a transition
+between logical views — exactly the territory of the open navigate-vs-view-structure
+question (OQ1).
