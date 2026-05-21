@@ -30,9 +30,9 @@ the existing wizard.
 | `req:do` | A requirement backed by a data type (or widget); the only type with a data-type binding. Covers both reading and writing that data. |
 | `req:navigate` | Helps a user move between parts of the app. Dataless. |
 
-**Open question (`navigate`):** is `navigate` a real requirement type, or does it
-collapse into view-level structure? `declarative-framework.md` flags it as the squishiest
-of the three. An example pairing `req:navigate` with `view:multi-nav` is the test case.
+**Open question (`navigate`):** whether `navigate` is a real requirement type or
+collapses into view-level structure is part of OQ1 (answer-column edge model) in
+`open-questions.md`. Test case: an example pairing `req:navigate` with `view:multi-nav`.
 
 **Open question (`know` / `do`):** the cut above is data-bound vs. dataless, not
 read-vs-write — a data-backed read (display a list) is a `do`, not a `know`. Whether that

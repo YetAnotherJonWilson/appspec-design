@@ -5,32 +5,50 @@ this file holds questions still in play. When one resolves, move the conclusion 
 `decisions.md` and mark the question resolved here (keep the line for history).
 
 Note: a few open questions are tracked inline where they are most relevant — the coverage
-matrix axes carry "is `navigate` a real requirement type?" (A1) and "does the schema
-describe templates, or only resolved instances?" (A3). This file holds questions without
-a natural home elsewhere.
+matrix's A3 axis asks, "does the schema describe templates, or only resolved instances?".
+This file holds questions without a natural home elsewhere.
 
-## OQ1 — Do data-structural answers connect directly to the data column?
+## OQ1 — Answer-column edge model: which columns can an Answer edge into?
 
 Raised 2026-05-18, from the "multiple lists" scenario.
 
-The declarative-framework chain is Answer → Requirement → (Data type / Component) → View
-— data types hang off requirements. But a free-text answer like "I need multiple lists"
-is primarily a statement about data *shape*, not a `do` or `know` requirement.
+The linkage chain is Answer → Requirement → (Data type | dataless) → Component → View.
+Strict reading: an Answer's only outgoing edges are to the Requirement column, and
+everything downstream (data, components, views) is reached through requirements. Does
+that hold, or can an Answer edge directly into other columns?
 
-Two ways to model it:
+Two cases turn out to be the same shape:
 
-- **Decompose into requirements.** The answer yields requirements ("create a list",
-  "choose which list I'm adding to", "see a list"); the `List` data type and `list`
-  reference are implied by those requirements. The chain stays intact — answers only ever
-  touch the requirements column.
-- **Answer touches the data column directly.** The answer wires straight to a data type,
-  bypassing requirements. This means an answer's outgoing edges are not limited to
-  requirements, and `card:answer-fanout` would need to mean "fan-out across columns," not
-  just "across requirements."
+- **Data column.** A free-text answer like "I need multiple lists" is a statement about
+  data *shape*. Can it edge straight to a Data type, or must it decompose into
+  requirements ("create a list", "see a list") that imply the `List` type and `list`
+  reference?
+- **View column.** `navigate` is the squishiest requirement type — `declarative-
+  framework.md` flags it as "really about how views connect ... arguably view-level
+  structure, not requirement-level." If navigate isn't its own requirement type, a
+  movement-between-views answer edges into the View column as view structure, not the
+  Requirement column.
 
-What would resolve it: working more examples where an answer is data-shaped, and seeing
-whether forcing decomposition-into-requirements ever loses information or feels
-contrived.
+Unified question: **is the chain strict (Answer → Requirement only) or permissive
+(Answer → any downstream column)?**
+
+- **Strict.** T3 offers only requirement types: `do` / `know` (/ `navigate` if it
+  survives on its own merits). Data shape and view structure are downstream consequences
+  of requirements, never direct answer targets.
+- **Permissive.** T3 offers a target per reachable column: `do` / `know` (requirements),
+  `data-organization` (data column), and — if navigate collapses — `view-structure`
+  (view column). `card:answer-fanout` then means fan-out across columns, not just within
+  requirements.
+
+The Component column is not a candidate target — components are reached through
+requirements/data, never edged into directly from an Answer — but it stays in the chain.
+
+What would resolve it: more examples where an answer is data-shaped (recipe structure,
+items-belong-to-categories) or movement-shaped (`req:navigate` + `view:multi-nav`, the
+test case the coverage matrix names), checking whether forced decomposition loses
+information or feels contrived. Related: OQ2 (the know/do cut).
+
+Tentative lean (2026-05-20): permissive, modestly. Not adopted.
 
 ## OQ2 — Is `know` / `do` data-bound-vs-dataless, or read-vs-write?
 
