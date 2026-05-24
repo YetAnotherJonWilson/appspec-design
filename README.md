@@ -10,13 +10,25 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-05-18._
+_Updated 2026-05-24._
 
-Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`).
-Currently building **example #1**, a single-user grocery list with multiple lists — an
-interview, currently paused. **To resume:** open
-`examples/apps/01-grocery-list-single-user.md` and read the "Interview — resume here"
-section. Resolved decisions and open questions live in `notes/`.
+Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
+hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
+them. A first schema cut exists at **`schema/v0.md`** — grounded in the canonical doc and the
+existing wizard's types, with OQ-governed slots left as explicit holes.
+
+The example slate is **finalized at nine apps**, sequenced by an isolation ladder
+(`notes/decisions.md`, 2026-05-24). **#1** (single-user grocery) is an in-progress interview;
+**#2–#9** have pre-specs in `examples/apps/`. Design decisions live in `notes/decisions.md`;
+OQ1–OQ7 and the flow OQs in `notes/open-questions.md`.
+
+The work is being set up to run **semi-autonomously**: each app is co-specified first, then an
+agent runs the wizard flow over it under a **block-on-Red** rule — making only local,
+reversible calls and stopping at any decision that resolves or creates an open question,
+queuing it for review rather than guessing.
+
+**To resume:** read `notes/decisions.md` (latest decisions) and `schema/v0.md` (current
+schema), then the slate table for what's next.
 
 ## Why a separate repo
 

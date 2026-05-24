@@ -168,3 +168,65 @@ Consequence: the view column models view *identity* and *transitions* (navigatio
 rendering/routing mechanics. A `navigate` need ("return to the picker") is a transition
 between logical views — exactly the territory of the open navigate-vs-view-structure
 question (OQ1).
+
+## 2026-05-24 — Example slate finalized; sequencing by isolation ladder
+
+The example set is nine apps. Sequencing follows an **isolation ladder**, generalizing the
+2026-05-17 #1→#2 reasoning ("#2 minus #1 isolates the sharing machinery"): each example
+isolates one hard factor, so that when a run hits a wall the cause is attributable and
+block-on-Red review batches stay focused rather than tangled.
+
+**Principle.** Consolidate by default (the coverage matrix's "axes, not the cartesian
+product"); *ladder* — keep simpler isolating examples ahead of a combined one — only when the
+combined example would be intractable and isolation aids attribution. Building the autonomous
+harness lowers the per-example cost, which shifts the optimum toward more, more-isolated
+examples.
+
+**The slate** (tier; → = depends on):
+
+| # | App | Tier | Headline coverage |
+|---|---|---|---|
+| 1 | Grocery list (single user) | baseline | single-writer CRUD; new-lexicon; the JSON baseline |
+| 2 | Grocery list (shared) | isolation | multi-writer-merge |
+| 3 | Meditation timer | isolation | widget / file-blob / nested-ordered records |
+| 4 | Static info page | baseline | know / know-led / dataless / view:single / zero cases |
+| 5 | Bluesky feed viewer | isolation | read-appview; existing-lexicon |
+| 6 | Public reviews board | isolation | appview aggregation; mixed; multi-datatype; req-fanin |
+| 7 | Community-template tracker | isolation | community-template + provenance; req-fanin/fanout; component-reuse |
+| 8 | IRL-interests calendar | isolation | data origin/ingestion (candidate axis A8); + union display, taxonomy (scoped; rest parked) |
+| 9 | Media ratings + recommendations | capstone → 5, 6 | read-appview + appview + computed data (OQ5); the combined social app |
+
+The slate may grow if a run leaves a matrix axis uncovered (per the matrix's "find an
+uncovered value"), but this is the committed starting set. Numbering: #1–#3 keep their
+committed IDs (the meditation pre-spec is `examples/apps/03-…`); the capstone (#9) follows its
+prerequisites (#5, #6); the earlier conversational labels (media-ratings "#4", calendar "#5",
+slate letters C–F) are superseded by this numbering. Only #1 (in progress) and #3 (pre-spec)
+have files; #2 and #4–#9 still need pre-specs. Per-example axis tags enter `coverage-matrix.md`
+only when an example completes.
+
+## 2026-05-24 — Behavior is declared by reference; its logic is implementation
+
+Across three examples the same shape recurred: the app needs a *behavior* the declarative,
+no-AI spec cannot author. The resolution, adopted as a framework principle:
+
+> The AppSpec declares a behavior's **presence and I/O shape, by reference to a named
+> construct**; the behavior's **logic lives below the spec, as implementation.**
+
+Three escape hatches, one principle:
+
+- **Widget** (`NonDataElement`) — a timer's countdown is implementation; the spec names the
+  widget (OQ3 / meditation #3).
+- **Computed method** (`QueryMethod`/`ProcedureMethod`) — a recommendation algorithm is
+  implementation; the spec declares the method's I/O shape (OQ5 / media ratings #9).
+- **External source / subscription** — a feed's sync and a notification's delivery are
+  implementation; the spec declares the source and the notify-on-change intent (OQ7 /
+  calendar #8).
+
+This is what keeps a *declarative* framework declarative while still supporting timers,
+algorithms, and feeds — and it fits closed-top/open-bottom: the named hooks are framework
+vocabulary, their implementations are the open, possibly community-supplied bottom.
+
+**Scope.** Settles the *behavior-logic-out-of-scope* question those OQs each raised. It does
+**not** settle: whether a widget interaction is a `do` (OQ3's classification); where a computed
+engine lives — first-party vs. community component — and how its output threads the chain
+(OQ5 / v0 P7); or how a subscription is modeled (OQ7). Those stay open.

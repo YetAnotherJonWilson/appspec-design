@@ -89,3 +89,111 @@ What would resolve it: working examples with read-only data views (a directory, 
 and seeing whether forcing them onto `do` loses information or misleads users. Related:
 A1's open question on whether `navigate` is a real type, and OQ1 on whether answers
 reach the data column directly.
+
+## OQ3 — Is a non-data UI interaction a `do`, or its own category?
+
+Raised 2026-05-24, from the meditation-timer example (set-and-start a timer "from scratch").
+
+Grounded in the existing wizard (`../atproto-app-builder`): a `do` requirement can target a
+**NonDataElement** (a "widget" — timer, canvas, calculator) instead of, or in addition to, a
+data type. A widget-only `do` with no data is explicitly valid (`do-requirement-redesign.md`
+Scenario 3; `non-data-elements.md`), and the UI labels it "Data Interaction" all the same.
+So **in the current app a non-data UI interaction IS a `do`.**
+
+The redesign question — keep that, or split it?
+
+- **Keep (inherited).** `do` = any interaction; a widget is just a `do` whose target is a
+  NonDataElement rather than a data type. Cost: the `do`/"Data Interaction" label covering
+  data-less widget interactions, which reads oddly.
+- **Split (lean, 2026-05-24).** Reserve `do` for *data* interaction; a non-data UI
+  interaction becomes its own category, so *dataless* divides into static content (`know`)
+  and non-data UI interaction (the widget case). Likely entails renaming `do`. **This
+  diverges from inherited ground truth** — a deliberate redesign change, not a relabel.
+
+Refines OQ2 (the know/do cut is really about how *dataless* subdivides). Test case: the
+meditation timer. Tentative lean (2026-05-24): split. Not adopted.
+
+## OQ4 — How does the framework represent embedding external media / third-party content?
+
+Raised 2026-05-24, from the meditation-timer example's bonus ("play external videos in-app").
+
+Embedding external media (a YouTube/Vimeo video, an external audio stream, an iframe) is
+neither owned ATProto data nor a public appview read (A7's `read-appview` is ATProto-native).
+It may be popular with app builders, so it gets an official decision rather than silent
+omission.
+
+Candidate shapes:
+
+- **A widget/component.** An "embed" component (`origin:first-party` or community) taking an
+  external URL as config — closest to the NonDataElement/widget path (OQ3).
+- **An external-content node.** A first-class content type holding a URL + media kind,
+  parallel to the static content nodes the wizard already has (`heading`/`paragraph`/`image`).
+- **Out of scope (stretch).** Declared explicitly out of v1, revisited later.
+
+Deferred but officially tracked, not left implicit. Test case: the meditation app's video bonus.
+
+## OQ5 — How does the AppSpec express computed/derived data and algorithms?
+
+Raised 2026-05-24, from the media-ratings example (recommendations: "an algorithm to match my
+interests with similar users among people I follow").
+
+Computation is the hard case for a *declarative*, no-AI framework: you cannot author a
+collaborative-filtering algorithm in a spec. Grounded primitive: the existing wizard has
+**`QueryMethod` / `ProcedureMethod`** (XRPC method declarations — name, I/O record types,
+returns-list). These declare that a computed endpoint *exists* and its I/O *shape*, not its
+logic. (v0 dropped them; restored 2026-05-24 as `methods[]`.)
+
+The question — is "declare the endpoint's shape, leave the logic as implementation" enough,
+and where does the logic live?
+
+- **Out of declarative scope (lean).** A method declares "getRecommendations → list of Media";
+  the matching algorithm is implementation, exactly as a Timer widget's countdown is. The
+  spec stays declarative; behavior is supplied below it. Parallels the widget case (OQ3).
+- **An open-bottom computed component.** The recommendation engine is a first-party or
+  community-contributed component (`origin:community-template`) with parameters — extensibility
+  at the bottom layer, where the moats live. Would let the engine be shared/canonical.
+- **Threading unresolved (v0 P7).** Either way, how a method's output reaches a component/view —
+  the component binds the method, or binds the output dataType with the method as an upstream
+  source — is unsettled.
+
+Related: appview topology (A7 `appview` is where server-side computation lives) and external
+entity identity (recommendations need canonical media IDs across users). Test case:
+media-ratings recommendations. Tentative lean (2026-05-24): declare shape, algorithm is
+implementation, engine likely an open-bottom component. Not adopted.
+
+Update 2026-05-24: the out-of-scope core is now settled by the meta-pattern decision
+(`decisions.md` 2026-05-24 "Behavior is declared by reference"). What remains open: where the
+computed engine lives (first-party vs. community component) and how its output threads the
+chain (v0 P7).
+
+## OQ6 — Data origin: where do a data type's records come from?
+
+Raised 2026-05-24, from the IRL-interests calendar (events populated manually, by external
+subscription, by AI, by a notification source, or by community).
+
+The matrix says *which* lexicon (A4) and *how data is owned/merged across users* (A7), but not
+*where records originate* for a single user's data. Candidate values: **manual** (user types
+them), **external-sync** (ingested from a feed/API, possibly non-ATProto), **generated** (e.g.
+AI-populated), **community** (others contribute). This is a candidate new matrix axis (**A8 —
+data origin**); it also subsumes the media-ratings "seed from Bluesky follows" thread (external
+seeding is the same family).
+
+Distinct from A7: A7 is multi-*user* ownership/merge; A8 is the *source* of a user's records,
+including non-user sources. Open: is data-origin a real axis, and does the spec mark it per
+data type (a `source` facet) or per ingestion mechanism? The sync *logic* is out of scope per
+the meta-pattern (decisions 2026-05-24) — A8 is about declaring the origin, not implementing
+it. The "AI" origin is an *app* feature, not the wizard using AI — no conflict with the no-AI
+constraint (decisions 2026-05-18). Test case: the calendar (#8).
+
+## OQ7 — Background behavior: subscriptions and notifications
+
+Raised 2026-05-24, from the IRL-interests calendar ("subscribes to updates… via notifications
+from the source").
+
+The framework so far models UI + data + user-initiated interactions. A subscription runs *over
+time without the user acting*, and a notification is an output channel *beyond the UI*. Per the
+meta-pattern (decisions 2026-05-24) the polling/delivery *logic* is out of scope; the open
+question is the **declared shape** — how the spec expresses "subscribe to source X; notify on
+change": a dedicated construct, a flavor of the external-source origin (OQ6), or a
+widget/method variant? An instance of the meta-pattern; may earn its own minimal isolating
+example later. Test case: the calendar (#8).
