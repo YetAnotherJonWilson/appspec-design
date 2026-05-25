@@ -230,3 +230,114 @@ vocabulary, their implementations are the open, possibly community-supplied bott
 **not** settle: whether a widget interaction is a `do` (OQ3's classification); where a computed
 engine lives — first-party vs. community component — and how its output threads the chain
 (OQ5 / v0 P7); or how a subscription is modeled (OQ7). Those stay open.
+
+## 2026-05-25 — A requirement is the *plan* (A′); the chain is uniform; content lives on the component
+
+Resolves what a `Requirement` is *for* now that the redesign adds an `Answer` node the existing
+wizard never had — and with it DQ-3 (content granularity) and the Answer-out-edge question
+(OQ1). Decided on the stated primary criterion — **best user experience** — not prior wizard
+decisions or these notes (the wizard is overrulable precedent, not canon).
+
+**The roles.** The **Answer** is what the user *said they want* (verbatim intent). The
+**Requirement** is the user's **plan** for delivering a piece of it — the planning unit between
+intent and the built component. Intent lives on the Answer; the plan on the Requirement. This
+dissolves the redundancy that appeared once Answer existed: a requirement is not a restatement
+of intent, it is the structured, specific plan. (Grounding insight, from the user's building
+experience: planning content *before* building components makes the component step go
+materially smoother — so the requirements column is not friction, it *is* the content plan, the
+payoff.)
+
+**The chain is uniform (A′).** Always `Answer → Requirement(s) → Component → View`. An Answer's
+only out-edge is to the Requirement column; data shape, components, and views are reached
+*through* requirements, never edged into directly. (The **strict** reading of OQ1 — adopted.)
+Granularity is **user-chosen and revisable**:
+
+- One step lets the user **keep the answer as a single requirement** or **break it into several
+  specific, purpose-level requirements**, and **split further later** — one template across the
+  whole range; coarse (one req ≈ the answer) and fine (many) are the same mechanism at different
+  settings.
+- That beat **is** `card:answer-fanout` (2026-05-17) made first-class and user-controlled;
+  "split later" **is** "evolved, not authored once" (2026-05-18) on the requirement column.
+- Offered **every time** (a no-AI wizard can't detect a compound sentence); trivially passed
+  when the answer is already one need.
+
+**Keep-as-one is pre-filled (identity default).** Keeping the answer as one requirement
+pre-fills the requirement's plan text **verbatim from the answer**, editable — confirm/edit, not
+retype. Consistent with blind-to-free-text (2026-05-18): the wizard echoes the raw answer as an
+editable default and derives **no** structure from it; any narrowing is the user's edit. The
+default decomposition is the *identity*; refinement is where the user supplies new structure.
+
+**Content lives on the component, not the requirement (resolves DQ-3).** A requirement is a
+*plan/need* ("the reader needs the schedule"); the rendered **content** (heading, paragraph,
+schedule text, info box) lives on the **component** that fulfills it. v0's `know` slot conflated
+the two (`content`, annotated "the description string IS the requirement") — corrected: every
+requirement carries one `description` (the plan, in the user's words); `know` adds only
+datalessness. (Borrows the *reasoning* of the wizard's `simplify-know-requirements` /
+`block-content-editor` specs — "intent ≠ UI element" — not their verdict.)
+
+**Not settled here.** Whether `navigate` is a real requirement type or view-level structure
+(P3/P4 / A1) stays open — A′ only forecloses an `Answer → View` shortcut. Read-vs-write (OQ2)
+stays open: `know` stays dataless, a data-backed read stays a `do`; tested by #5/#6, not #4. And
+**where on the component** content structure lives — explicit `contentNodes[]` vs. only the
+Inlay `render` — is a separate open question, untouched.
+
+**To apply:** `wizard-flow.md` gains the granularity template (keep-as-one [pre-filled] vs.
+break-down, revisable) between T3 and T4/T5, and T5's "know queues nothing / is its own content"
+note is superseded (content composes on the component). #4 resumes once DQ-2/DQ-4 are ratified.
+
+## 2026-05-25 — Two true-document shape calls from #4: zero-yield answers are kept; topology is data-gated
+
+Two smaller decisions surfaced by the #4 run (DQ-2, DQ-4), both about what a *complete*
+self-contained true-document (decisions 2026-05-16) may contain.
+
+**DQ-2 — a zero-yield answer is kept as a recorded node.** An answer that produces no
+requirement (#4's "make it look nice" — neither know/do/navigate) stays in `answers[]` with no
+requirement edge, rather than being dropped. This is what the answer-node decision already
+implied (2026-05-17: "an answer can also produce zero… a separate node represents the origin
+once") and it makes a stopping point a recorded, revisitable thing (canonical doc: "stopping
+points should feel like wins"; fits A′'s revisability). **Consequence:** the completion predicate
+**permits orphan answers** — an answer need not produce a requirement. (A zero-yield answer that
+is really a theming/styling wish is just a recorded non-requirement for now; whether the schema
+ever models theming is a separate question this does not open.)
+
+**DQ-4 — `topology` is data-gated (optional; present iff the app has data types).** `topology`
+(A7) describes how *data* is owned and merged, so its presence tracks the presence of data. A
+fully dataless app (#4: no data types) **omits** `topology` — forcing a value would invent a
+distribution claim the app doesn't make (against self-contained / no-invention, 2026-05-16), and
+a `"none"` value would smuggle an absence into an axis of four real distribution modes. **Rule:**
+`topology` is required iff `dataTypes` is non-empty — and "has data types" includes *external-read*
+ones, so #5's Bluesky read still carries `read-appview`; only the fully dataless app omits it.
+Makes `topology` optional in the schema (v0 updated).
+
+Together these clear #4's last two Reds; with DQ-3 (A′) that unblocks #4's full build.
+
+## 2026-05-25 — DQ-5: content is an explicit framework `contentNodes[]` on the component; render is derived (option 1)
+
+Closes the content-encoding sub-fork the A′ decision deferred (and the canonical doc's standing
+"content nodes: framework type or Inlay components?" question). Decided on the framework's core
+bet — the visible, traceable map that teaches — and on UX grounds.
+
+**Decision.** A component's static/text content lives in an explicit, framework-owned, ordered
+`contentNodes[]` — the stored source of truth — with a closed kind set inherited from the
+wizard's `ContentNode`: `heading` / `paragraph` / `caption` / `infoBox` / `banner` / `image`.
+The realized Inlay **`render` is derived** from `contentNodes[]` (the wizard compiles it live for
+preview; the generator emits it at build) and is **not stored** in the document. This is option 1
+of DQ-5; option 2 (content only inside an opaque `render`) and option 3 (store both) were rejected.
+
+**Why.** Keeping content first-class on the spec graph is what lets the trace UI show and teach a
+page's structure, and lets a validator/aggregator read it without parsing Inlay — for the whole
+know-led archetype, where content *is* the app. The closed-top cost (the framework owns the
+content-kind set) is small and stable, and the open-bottom is preserved by *realizing* those kinds
+as Inlay primitives at generation. The wizard's own live preview needs no stored render — it
+recompiles from `contentNodes[]` on each edit, exactly as the existing block preview does — so
+option 3's cached render buys nothing in-wizard and only helps an external consumer that has an
+Inlay renderer but not the compiler. Since `contentNodes[]` is canonical under both 1 and 3, a
+cached `render` can be **added later, additively** (matching additive lexicon versioning) if such
+a consumer ever materializes — so option 1 forecloses nothing.
+
+**Scope / still open.** Settles *static content* only. How a **data-bound** component's render is
+represented in the stored doc (an Inlay component reference / `componentType` + the data binding,
+vs. an authored Inlay element) is a separate open question — v0's earlier `render: "<InlayElement>"`
+placeholder is parked for it. The content-composition flow templates (how `contentNodes[]` are
+authored onto a component) remain the next `wizard-flow.md` gap. **Unblocks #4** to its first
+self-contained true-document and `complete` status.

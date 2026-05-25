@@ -136,8 +136,9 @@ Cells where two axes interact in a way that stresses the schema. Each needs an e
 
 - [ ] `origin:community-template` + `card:req-fanin` — provenance and multiplicity together.
 - [ ] `req:navigate` + `view:multi-nav` — the navigate-vs-view-structure test case.
-- [ ] `arch:know-led` + `data:dataless` + `card:zero-datatype` — the static-content
+- [x] `arch:know-led` + `data:dataless` + `card:zero-datatype` — the static-content
       know-led app; tests the "first question commits to a paradigm" tension and the zero case.
+      _(#4 Static info page.)_
 - [ ] `data:new-lexicon`, hand-authored — confirm a spec defining a new lexicon is
       self-contained (the true-document test).
 
@@ -150,7 +151,7 @@ example lands in `examples/`.
 
 | Example | req | arch | origin | data | view | card |
 |---|---|---|---|---|---|---|
-| _(none yet)_ | | | | | | |
+| #4 Static info page | `know` | `know-led` | `first-party` | `dataless` | `single` | `zero-datatype`, `answer-zero`, `one-to-one` |
 
 ---
 
@@ -159,39 +160,39 @@ example lands in `examples/`.
 Check a value when ≥1 example in the ledger exercises it.
 
 **A1 — Requirement type**
-- [ ] `req:know`
+- [x] `req:know` _(#4)_
 - [ ] `req:do`
 - [ ] `req:navigate`
 
 **A2 — App archetype**
 - [ ] `arch:do-led`
-- [ ] `arch:know-led`
+- [x] `arch:know-led` _(#4)_
 - [ ] `arch:mixed`
 
 **A3 — Component origin**
 - [ ] `origin:inlay`
-- [ ] `origin:first-party`
+- [x] `origin:first-party` _(#4)_
 - [ ] `origin:community-template`
 
 **A4 — Data binding**
 - [ ] `data:existing-lexicon`
 - [ ] `data:new-lexicon`
-- [ ] `data:dataless`
+- [x] `data:dataless` _(#4)_
 
 **A5 — View structure**
-- [ ] `view:single`
+- [x] `view:single` _(#4)_
 - [ ] `view:multi`
 - [ ] `view:multi-nav`
 
 **A6 — Linkage cardinality**
-- [ ] `card:one-to-one`
+- [x] `card:one-to-one` _(#4)_
 - [ ] `card:answer-fanout`
-- [ ] `card:answer-zero`
+- [x] `card:answer-zero` _(#4)_
 - [ ] `card:req-fanout`
 - [ ] `card:req-fanin`
 - [ ] `card:component-reuse`
 - [ ] `card:multi-datatype`
-- [ ] `card:zero-datatype`
+- [x] `card:zero-datatype` _(#4)_
 
 **A7 — Data topology**
 - [ ] `topology:single-writer`

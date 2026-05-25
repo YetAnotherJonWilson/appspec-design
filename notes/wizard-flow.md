@@ -14,6 +14,12 @@ template marks which. (The "does it relate to something you already have?" phras
 from `decisions.md` survives as in-line framing inside T9's field-type slot — see
 T9 — rather than as its own template.)
 
+**Update 2026-05-25 (the A′ decision):** incorporated. T3 now routes requirement-bearing
+answers through the new **T3.5** granularity step (keep-as-one / break-down, revisable); T5 no
+longer treats the `know` description as the rendered content (content composes on the
+*component*); OQ1 resolved strict, so T3 has no data-organization route. The component-building
+templates (where know content is actually composed) remain a gap, flagged in T5.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -101,38 +107,58 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   is *derived* from concrete `closed-choice` questions:
   - **Q1 — "Is there data behind this?"** → yes makes it a `do` (data-bound requirement).
   - **Q2 (only if no) — "Is it information to show, or a way to move around the app?"**
-    → `know` (static content) / `navigate` (movement). Q2's existence and the `navigate`
-    option are governed by OQ1.
-  - Whether a separate "describes how your data is organized" route exists (→
-    data-modeling sub-flow, bypassing requirements) is the data-column half of OQ1.
-- **Fan-out:** one answer can yield multiple classifications (a `do` + a data-shape
-  statement, etc.) — per the 2026-05-17 "free-text answers are their own node" decision.
-- **Mutation:**
-  - `do` → queues T4.
-  - `know` → queues T5.
-  - `navigate` → no template yet (requirement vs. view-structure is OQ1).
-  - data-organization (if it exists) → enters the data-modeling sub-flow (T7+).
+    → `know` (static content) / `navigate` (movement). Whether `navigate` survives as a
+    requirement type is P3/A1 (OQ1 resolved strict 2026-05-25 only forecloses an Answer→View
+    shortcut; it does not decide navigate's status).
+- **Answer-zero:** an answer may classify to *nothing* (#4's "make it look nice"). It stays a
+  recorded node in `answers[]` with no requirement edge (decisions 2026-05-25 / 2026-05-17).
+- **Mutation / queues:** a requirement-bearing classification queues **T3.5** (set granularity)
+  — *not* T4/T5 directly. OQ1 resolved strict: there is **no** "describes how your data is
+  organized" route bypassing requirements; a data-shape answer decomposes into requirements via
+  T3.5, which then imply the data model.
 
-### T4 — Define a `do` requirement  *(grounded in OQ2 framing of `do`)*
+### T3.5 — Set requirement granularity: keep-as-one (pre-filled) or break down; revisable  *(grounded — decisions.md 2026-05-25, the A′ decision)*
 
-- **Trigger:** an Answer was classified `do`.
+- **Trigger:** an Answer has a requirement-bearing classification from T3 and no requirement
+  node(s) yet.
+- **Prompt:** "Want to keep this as one thing your app does, or break it into the specific
+  pieces? You can always split it later." *(phrasing TBD — OQ-flow-3)*
+- **Response mode:** `closed-choice` (keep-as-one / break-down), then a `free-text` /
+  `select-from-prior-text` slot per resulting requirement for its plan `description`.
+- **Keep-as-one (identity default):** creates **one** requirement, its `description` **pre-filled
+  verbatim from the answer** and editable. The wizard derives no structure from the text — it
+  echoes it as a default the user confirms/edits (consistent with blind-to-free-text, 2026-05-18).
+- **Break-down:** the user names several specific, purpose-level requirements from the answer
+  (each a `description`). This **is** `card:answer-fanout` made first-class and user-controlled.
+- **Revisable:** a requirement can be split into more later — the same template re-entered on an
+  existing answer (an evolution event, OQ-flow-4).
+- **Mutation:** creates one or more Requirement nodes (type from T3), each linked to the Answer.
+- **Queues:** per requirement — T4 (if `do`) or T5 (if `know`).
+
+### T4 — Define a `do` requirement (verb/object) and attach data  *(grounded in OQ2 framing of `do`)*
+
+- **Trigger:** a `do` Requirement created by T3.5 needs its specifics confirmed and data attached.
 - **Prompt:** "What's the verb — what action is the user performing? And what's the
-  object — what thing is the action on?" *(phrasing TBD)*
+  object — what thing is the action on?" *(phrasing TBD)* — pre-filled from the answer if T3.5
+  was keep-as-one.
 - **Response mode:** `select-from-prior-text` preferred (highlight words from the
   Answer); `free-text` fallback if the words aren't already there.
-- **Mutation:** creates a `do` Requirement node, linked to the Answer.
+- **Mutation:** sets the `do` Requirement's `description` (verb/object), linked to the Answer.
 - **Queues:** T6 (attach a data type — `do` requirements are data-backed per OQ2).
 
-### T5 — Define a `know` requirement  *(grounded — 2026-04-04 `simplify-know-requirements` referenced in OQ2)*
+### T5 — Define a `know` requirement (its plan)  *(updated — decisions.md 2026-05-25 supersedes the old "the description is the content" framing)*
 
-- **Trigger:** an Answer was classified `know`.
-- **Prompt:** "What's the information the user should see here? Write it as you'd
-  want it to appear." *(phrasing TBD)*
-- **Response mode:** `free-text` (the description string *is* the requirement's
-  content; rendered later as static UI).
-- **Mutation:** creates a `know` Requirement node, linked to the Answer. Dataless.
-- **Queues:** nothing further by default. (Per current OQ2 stance, `know` is
-  dataless. If OQ2 resolves the other way, T5 would also queue T6.)
+- **Trigger:** a `know` Requirement created by T3.5 needs its plan `description` set.
+- **Prompt:** "What's the thing the reader needs to know here?" *(phrasing TBD)* — pre-filled
+  from the answer if T3.5 was keep-as-one. *(This elicits the **plan**, not the rendered text —
+  the actual heading/paragraph/etc. is composed on the component; see Queues.)*
+- **Response mode:** `free-text` / `select-from-prior-text`.
+- **Mutation:** sets the `know` Requirement's `description` (the plan). Dataless — no data binding.
+- **Queues:** a **component-content step** — composing the content blocks (heading / paragraph /
+  infoBox / …) on the fulfilling component. **Not yet templated** (the component-building
+  templates are a gap surfaced by #4; whether content is an explicit `contentNodes[]` or lives in
+  the Inlay `render` is the open sub-fork). Under A′, content lives on the component, **not** on
+  this requirement.
 
 ### T6 — Attach a data type to a `do` requirement  *(extrapolated)*
 
@@ -195,13 +221,15 @@ flowchart TD
   T2d --> T3[T3: classify the answer]
   T2k --> T3
   T2m --> T3
-  T3 -->|do| T4[T4: define do requirement]
-  T3 -->|know| T5[T5: define know requirement]
-  T3 -->|data-organization| Sub[data-modeling sub-flow]
+  T3 -->|requirement-bearing| G["T3.5: set granularity — keep-as-one / break down"]
+  T3 -->|nothing| Z((answer-zero: recorded node))
+  G -->|do| T4[T4: define do requirement + data]
+  G -->|know| T5["T5: define know requirement = plan"]
   T4 --> T6[T6: attach a data type]
-  T6 -->|new| Sub
+  T6 -->|new| Sub[data-modeling sub-flow]
   T6 -->|existing| Worklist((back to worklist))
-  T5 --> Worklist
+  T5 --> CC["component-content step (not yet templated)"]
+  CC --> Worklist
   Sub --> Worklist
 ```
 
@@ -209,13 +237,13 @@ flowchart TD
 
 These supplement (do not replace) the broader OQs in `open-questions.md`.
 
-### OQ-flow-1 — What is T3's full option set?
+### OQ-flow-1 — What is T3's full option set?  *(largely resolved 2026-05-25)*
 
-OQ1 in `open-questions.md` (answer-column edge model) governs this. T3's options are the
-flow-side incarnation of "which columns can an Answer edge into": `do` / `know`
-(requirements) always; `data-organization` (data column) and a possible `navigate` /
-`view-structure` option (view column) only under the permissive reading. Resolving OQ1
-fixes T3's option set.
+OQ1 (answer-column edge model) **resolved strict** (decisions 2026-05-25): T3 offers only
+requirement types — no `data-organization` (data-column) route bypassing requirements, and no
+direct view-structure option. So T3 = `do` / `know`, plus `navigate` **iff** it survives as a
+requirement type (P3 / A1, still open). The only remaining open part of this flow-OQ is whether
+`navigate` is in the set.
 
 ### OQ-flow-2 — What's the full list of field types?
 

@@ -22,13 +22,16 @@ The example slate is **finalized at nine apps**, sequenced by an isolation ladde
 **#2–#9** have pre-specs in `examples/apps/`. Design decisions live in `notes/decisions.md`;
 OQ1–OQ7 and the flow OQs in `notes/open-questions.md`.
 
-The work is being set up to run **semi-autonomously**: each app is co-specified first, then an
-agent runs the wizard flow over it under a **block-on-Red** rule — making only local,
-reversible calls and stopping at any decision that resolves or creates an open question,
-queuing it for review rather than guessing.
+The work runs **semi-autonomously** through a harness: each app is co-specified first, then
+the `wizard-interviewer` subagent runs the wizard flow over it under a **block-on-Red** rule —
+making only local, reversible calls and stopping at any decision that resolves or creates an
+open question, queuing it to `notes/decisions-queue.md` for the user rather than guessing.
+`examples/queue.md` holds the live run-state; `notes/decisions.md` stays the ratified log the
+user promotes surfaced decisions into.
 
-**To resume:** read `notes/decisions.md` (latest decisions) and `schema/v0.md` (current
-schema), then the slate table for what's next.
+**To resume:** read `examples/queue.md` (run-state + what's next), `notes/decisions-queue.md`
+(decisions awaiting you), then `notes/decisions.md` and `schema/v0.md` for the ratified
+decisions and current schema.
 
 ## Why a separate repo
 
@@ -44,9 +47,10 @@ private, and leaves open the option of a private remote (`gh repo create --priva
 
 ## Structure
 
-- `notes/` — design decisions and working docs (`decisions.md` logs decisions, `open-questions.md` tracks unresolved questions)
+- `notes/` — design decisions and working docs (`decisions.md` is the ratified log, `open-questions.md` tracks unresolved questions, `decisions-queue.md` is the inbox for decisions a run surfaced and the user has yet to ratify)
 - `schema/` — AppSpec schema drafts, versioned
-- `examples/` — worked examples (`components/`, `apps/`) driving the schema
+- `examples/` — worked examples (`apps/` driving the schema) plus `queue.md`, the live run-state for the slate
+- `.claude/agents/` — the `wizard-interviewer` subagent that runs an example under block-on-Red
 - `mockups/` — column-view and dialog mockups
 
 Directories appear as artifacts land; the list above is the plan, not a constraint.

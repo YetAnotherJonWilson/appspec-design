@@ -10,6 +10,14 @@ This file holds questions without a natural home elsewhere.
 
 ## OQ1 — Answer-column edge model: which columns can an Answer edge into?
 
+**RESOLVED 2026-05-25 → `decisions.md` (the A′ decision): STRICT.** The chain is uniform — an
+Answer's only out-edge is to the Requirement column; data shape and components are reached
+*through* requirements, never edged into directly. The data-column case ("I need multiple lists")
+**decomposes into requirements** that imply the data model; it does not edge to the data column.
+The Component column is not a direct target. *Remaining sliver:* the View/navigate edge is
+entangled with whether `navigate` survives as a requirement type (P3/P4 / A1) and resolves with
+it — A′ only forecloses a direct `Answer → View` shortcut. Original framing kept below for history.
+
 Raised 2026-05-18, from the "multiple lists" scenario.
 
 The linkage chain is Answer → Requirement → (Data type | dataless) → Component → View.
@@ -48,7 +56,8 @@ items-belong-to-categories) or movement-shaped (`req:navigate` + `view:multi-nav
 test case the coverage matrix names), checking whether forced decomposition loses
 information or feels contrived. Related: OQ2 (the know/do cut).
 
-Tentative lean (2026-05-20): permissive, modestly. Not adopted.
+Tentative lean (2026-05-20) was permissive, modestly — **superseded**; strict adopted 2026-05-25
+(see the resolution banner above).
 
 ## OQ2 — Is `know` / `do` data-bound-vs-dataless, or read-vs-write?
 
@@ -89,6 +98,13 @@ What would resolve it: working examples with read-only data views (a directory, 
 and seeing whether forcing them onto `do` loses information or misleads users. Related:
 A1's open question on whether `navigate` is a real type, and OQ1 on whether answers
 reach the data column directly.
+
+Update 2026-05-25 (the A′ decision, `decisions.md`): the data-bound-vs-dataless cut is
+reaffirmed and one prior confusion is cleared — a `know` requirement is a **dataless plan**, and
+the rendered content it implies lives on the **component**, not on the requirement (so `know`
+does not "carry content"; resolves DQ-3). This does **not** close OQ2: the read-vs-write
+alternative — giving a data-backed *read* its own type/binding — is still open, and is tested by
+#5 (feed viewer) and #6, not by #4.
 
 ## OQ3 — Is a non-data UI interaction a `do`, or its own category?
 

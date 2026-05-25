@@ -2,6 +2,18 @@
 
 **Status: in progress** — being built via interview. Last worked: 2026-05-21.
 
+> **Resume note (2026-05-25): re-ground before continuing — the model changed under this file.**
+> Since this was last worked, the harness ran and several decisions were ratified (`notes/decisions.md`,
+> 2026-05-25): **A′** (a requirement is the *plan*; uniform chain Answer→Requirement→Component→View;
+> **content lives on the component**; granularity is user-chosen/revisable via flow step **T3.5**,
+> keep-as-one pre-filled), **OQ1→strict**, and DQ-2/DQ-4/DQ-5. Consequences for #1: A2 ("I need
+> multiple lists") is **no longer OQ1-blocked** — it decomposes into list requirements via T3.5
+> (the strict chain), so those can now be elicited. The R1–R3 framing below **predates A′** and
+> should be **re-modeled**, not taken as-is (R1/R2 become *plans*; R3 navigate stays open under
+> P3/P4). On resume, read `notes/decisions.md` (2026-05-25 entries), `schema/v0.md`, and
+> `notes/wizard-flow.md` first, then re-run via the `wizard-interviewer` subagent. #1 is the
+> recommended next run (`examples/queue.md`).
+
 A single-user grocery list app where the user keeps multiple named lists (e.g. "Target",
 "IGA Grocery Store"). The simplest baseline example for the AppSpec coverage matrix.
 Example #2 will be the same app shared between two users — see `decisions.md` (2026-05-17).
