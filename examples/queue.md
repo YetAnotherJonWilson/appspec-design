@@ -32,7 +32,7 @@ section — known stop points; a run may surface others.
 
 | # | App | File | Status | Prereq | Gated by | Expected Red walls |
 |---|---|---|---|---|---|---|
-| 1 | Grocery list (single user) | `apps/01-grocery-list-single-user.md` | `in-progress` | — | — | OQ1/P1 **resolved** strict (2026-05-25 → A2 decomposes into list reqs); P3/P4 (R3 navigate vs. view structure) still open |
+| 1 | Grocery list (single user) | `apps/01-grocery-list-single-user.md` | `in-progress` | — | — | DQ-6 + DQ-7 **ratified** 2026-05-27 (navigation = view-level structure; realization = `componentType` \| `inlayComponentRef`, render derived). Unblocked; co-spec extension (v2 item read = **A4**) green-lit 2026-05-27; ready for the completion run (emit true-document, enter coverage) |
 | 2 | Grocery list (shared) | `apps/02-grocery-list-shared.md` | `pre-spec` | #1 | — | shared-list identity, tombstone modeling, merge rule (meta-pattern); topology app- vs per-type (note) |
 | 3 | Meditation timer | `apps/03-meditation-timer-single-user.md` | `pre-spec` | — | — | OQ3/P5 (timer = `do`?), P6 (intervals embed vs. ref), OQ4 (external video); file/blob field (note) |
 | 4 | Static info page | `apps/04-static-info-page.md` | `complete` | — | — | (all ratified) DQ-2/DQ-3/DQ-4/DQ-5 cleared; self-contained true-document emitted, coverage entered |
@@ -49,10 +49,12 @@ blocks is still useful.
 
 - **#4 — DONE (2026-05-25).** First `complete` example; coverage entered. Validated the full loop
   including the complete + coverage path.
-- **#1 — Grocery list (recommended next).** OQ1 resolved strict (2026-05-25) **unblocked its main
-  wall** — A2's "multiple lists" answer now decomposes into list requirements. Resuming banks the
-  do-led / new-lexicon / single-writer / answer-fanout corner and is the first test of A′ on a
-  **do-led** app. Only the R3 navigate branch stays partially blocked (P3/P4).
+- **#1 — Grocery list — RUN 2026-05-25 (blocked) → DQ-6 + DQ-7 RATIFIED 2026-05-27.** Now
+  **unblocked**: navigation is view-level structure (the picker→list movement is **drill-down**, not
+  a navigate requirement) and a component's realization is `componentType` | `inlayComponentRef`
+  (render derived). The **co-spec extension** (v2 item read, recorded as **A4**) is **green-lit (2026-05-27)**. The
+  immediate next action is the **completion run** — emit the self-contained `.appspec.json`, set
+  `complete`, and enter coverage.
 - **#3, #5 — isolation runs.** Each isolates one hard factor (widget / blob / nesting; read-
   appview). Expect a few Reds each.
 - **#6 → #9, #2.** #9 needs #5 **and** #6 complete. #2 needs #1 complete (the differential over

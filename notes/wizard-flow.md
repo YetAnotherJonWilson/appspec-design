@@ -17,8 +17,14 @@ T9 — rather than as its own template.)
 **Update 2026-05-25 (the A′ decision):** incorporated. T3 now routes requirement-bearing
 answers through the new **T3.5** granularity step (keep-as-one / break-down, revisable); T5 no
 longer treats the `know` description as the rendered content (content composes on the
-*component*); OQ1 resolved strict, so T3 has no data-organization route. The component-building
-templates (where know content is actually composed) remain a gap, flagged in T5.
+*component*); OQ1 resolved strict, so T3 has no data-organization route.
+
+**Update 2026-05-27 (DQ-6 / DQ-7):** incorporated. `navigate` is dropped as a requirement type, so
+T3's option set is now just `know` / `do` (its movement branch is gone). Navigation is **view-level
+structure**, authored by a new **navigation sub-flow (T10)** queued when ≥2 views exist, plus a
+**drill-down step (T11)** on collection components. The #4 component-building gap is now filled by a
+**component-realization step (T12)**: a component's render is *chosen* (a framework `componentType`
+or an Inlay ref) or, for `know`, composed as `contentNodes` — render is derived, not authored as raw markup.
 
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
@@ -103,19 +109,20 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 ### T3 — Classify the answer, by concrete question (never by naming the type)  *(grounded — decisions.md 2026-05-21)*
 
 - **Trigger:** an unclassified Answer node exists.
-- **Elicitation:** the user is never asked to pick `know` / `do` / `navigate`; the type
-  is *derived* from concrete `closed-choice` questions:
-  - **Q1 — "Is there data behind this?"** → yes makes it a `do` (data-bound requirement).
-  - **Q2 (only if no) — "Is it information to show, or a way to move around the app?"**
-    → `know` (static content) / `navigate` (movement). Whether `navigate` survives as a
-    requirement type is P3/A1 (OQ1 resolved strict 2026-05-25 only forecloses an Answer→View
-    shortcut; it does not decide navigate's status).
+- **Elicitation:** the user is never asked to pick `know` / `do`; the type is *derived* from one
+  concrete `closed-choice` question:
+  - **Q1 — "Is there data behind this?"** → **yes** makes it a `do` (data-bound requirement);
+    **no** makes it a `know` (dataless static content).
+  - There is **no** "movement" option: `navigate` is not a requirement type (DQ-6, 2026-05-27) —
+    movement is view-level structure, authored later by the navigation sub-flow (T10/T11), not
+    classified here. A movement-shaped answer ("a menu between sections") decomposes into its
+    *destination* requirements (each `know`/`do`); the nav structure is implied over those views.
 - **Answer-zero:** an answer may classify to *nothing* (#4's "make it look nice"). It stays a
   recorded node in `answers[]` with no requirement edge (decisions 2026-05-25 / 2026-05-17).
-- **Mutation / queues:** a requirement-bearing classification queues **T3.5** (set granularity)
-  — *not* T4/T5 directly. OQ1 resolved strict: there is **no** "describes how your data is
-  organized" route bypassing requirements; a data-shape answer decomposes into requirements via
-  T3.5, which then imply the data model.
+- **Mutation / queues:** a requirement-bearing classification queues **T3.5** (set granularity) —
+  *not* T4/T5 directly. OQ1 resolved strict: a data-shape answer decomposes into requirements via
+  T3.5 (which imply the data model); a movement answer decomposes into destination requirements
+  (which imply the nav structure). No answer edges to the data, component, or view columns directly.
 
 ### T3.5 — Set requirement granularity: keep-as-one (pre-filled) or break down; revisable  *(grounded — decisions.md 2026-05-25, the A′ decision)*
 
@@ -154,11 +161,9 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   the actual heading/paragraph/etc. is composed on the component; see Queues.)*
 - **Response mode:** `free-text` / `select-from-prior-text`.
 - **Mutation:** sets the `know` Requirement's `description` (the plan). Dataless — no data binding.
-- **Queues:** a **component-content step** — composing the content blocks (heading / paragraph /
-  infoBox / …) on the fulfilling component. **Not yet templated** (the component-building
-  templates are a gap surfaced by #4; whether content is an explicit `contentNodes[]` or lives in
-  the Inlay `render` is the open sub-fork). Under A′, content lives on the component, **not** on
-  this requirement.
+- **Queues:** the **component-realization step (T12)** — for a `know`, composing its content blocks
+  (heading / paragraph / infoBox / …) as `contentNodes` on the fulfilling component (DQ-5 / DQ-7).
+  Under A′, content lives on the component, **not** on this requirement.
 
 ### T6 — Attach a data type to a `do` requirement  *(extrapolated)*
 
@@ -207,6 +212,52 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   typed edge to that DataType.
 - **Queues:** T9 again (offer another field) or exit sub-flow.
 
+### T10 — Navigation sub-flow: chrome navigation over the views  *(grounded — decisions.md 2026-05-27 / DQ-6; inherited navigation-subtypes)*
+
+- **Trigger:** the spec graph has **≥2 views** (matches the inherited gating — nav forms are
+  disabled until views exist). Worklist-queued, not user-initiated.
+- **Auto-default (wizard leads):** a **menu** linking all views is proposed by default (inherited:
+  "every view gets a navigation menu linking to all other views"). The user keeps, customizes, or
+  deletes it — they do not author it from scratch.
+- **Prompt / options:** `closed-choice` over the chrome kinds (the repurposed `navType`):
+  **menu** (max 1 — which views it includes / where it shows), **forward-back** (max 1 — an ordering
+  over views + control style + button labels), **direct link** (multiple — from one view to another).
+- **Response mode:** `closed-choice` (kind) + view references (`select-from-prior` over existing
+  views). Every domain value is a *view reference*, never free text.
+- **Mutation:** creates/updates a **nav component** whose bindings target the **view graph**
+  (`bindings.viewIds`), realized by a framework `componentType` (`menu`/…) via T12. Navigation is
+  **view-level structure**, not a requirement.
+- **Status:** the detailed chrome-config fields (menuItems / menuVisibleOn / pageOrder /
+  navControlType / button text) are **not yet pinned** — no current example exercises chrome nav
+  (#1 is pure drill-down), so they accrete when a chrome-nav example runs.
+- **Future (caveat, DQ-6):** "control the look and feel of a nav component" = pointing its T12
+  realization at an authored component — a future UI feature, **no schema change**.
+
+### T11 — Drill-down: a collection's item-selection opens a detail view  *(grounded — decisions.md 2026-05-27 / DQ-6)*
+
+- **Trigger:** a **collection component** exists (`componentType: "list"`, bound to a collection
+  data type) in some view.
+- **Prompt:** "When someone selects an item in *<this list>*, what happens?" *(phrasing TBD)*
+- **Response mode:** `closed-choice` — **open a detail view** / **nothing**.
+- **Mutation:** if "open a detail view," sets the collection component's **`opensView`** to the
+  `detail` view of that data type (linking to it, or creating it). Data-determined — the
+  master-detail edge, **view-level structure** on the component; not a requirement, not chrome.
+
+### T12 — Choose a component's realization  *(grounded — decisions.md 2026-05-27 / DQ-7; fills the #4 component-content gap)*
+
+- **Trigger:** a component exists with bindings but no realization.
+- **Elicitation:** the realization is **chosen**, not authored as raw markup — exactly one of:
+  - a framework **`componentType`** (closed-top set `list`/`detail`/`form`/`table`/`card`/`menu`/
+    `text`/`checklist`) — render **derived** from the type + the bound data type's fields; some
+    primitives need a small field→role config (`componentConfig`, e.g. label/checkbox fields);
+  - an **`inlayComponentRef`** (open-bottom AT-URI of a chosen/authored Inlay component);
+  - **`contentNodes`** (for a `know` component) — the ordered content blocks (heading / paragraph /
+    infoBox / …), composed here, not on the requirement (DQ-5 / A′).
+- **Response mode:** `closed-choice` (componentType) / `select-from-prior` (Inlay component) /
+  content-block authoring (contentNodes).
+- **Mutation:** sets the chosen realization; **`origin` is derived** (componentType ⇒ first-party;
+  inlayComponentRef ⇒ inlay / community-template). The render is not stored.
+
 ## Onboarding sub-flow (sequential — Mermaid)
 
 The archetype fork and first-intent capture are genuinely sequential and worth a
@@ -218,32 +269,38 @@ flowchart TD
   T1 -->|do-led| T2d[T2: ask for a do-intent]
   T1 -->|know-led| T2k[T2: ask for a know-intent]
   T1 -->|mixed| T2m[T2: ask for either]
-  T2d --> T3[T3: classify the answer]
+  T2d --> T3[T3: classify — data behind it?]
   T2k --> T3
   T2m --> T3
-  T3 -->|requirement-bearing| G["T3.5: set granularity — keep-as-one / break down"]
+  T3 -->|yes ⇒ do / no ⇒ know| G["T3.5: set granularity — keep-as-one / break down"]
   T3 -->|nothing| Z((answer-zero: recorded node))
   G -->|do| T4[T4: define do requirement + data]
   G -->|know| T5["T5: define know requirement = plan"]
   T4 --> T6[T6: attach a data type]
   T6 -->|new| Sub[data-modeling sub-flow]
-  T6 -->|existing| Worklist((back to worklist))
-  T5 --> CC["component-content step (not yet templated)"]
-  CC --> Worklist
+  T6 --> R["T12: choose component realization"]
+  T5 --> R
   Sub --> Worklist
+  R --> Worklist((back to worklist))
+  Worklist -. ≥2 views .-> T10["T10: navigation sub-flow (chrome)"]
+  Worklist -. list component .-> T11["T11: drill-down → detail view"]
+  T10 --> Worklist
+  T11 --> Worklist
 ```
+
+Navigation (T10/T11) is worklist-driven off graph state (≥2 views; a collection component
+exists) — not part of the answer→requirement onboarding path, since it is view-level structure.
 
 ## Open questions specific to the flow
 
 These supplement (do not replace) the broader OQs in `open-questions.md`.
 
-### OQ-flow-1 — What is T3's full option set?  *(largely resolved 2026-05-25)*
+### OQ-flow-1 — What is T3's full option set?  *(RESOLVED 2026-05-27)*
 
-OQ1 (answer-column edge model) **resolved strict** (decisions 2026-05-25): T3 offers only
-requirement types — no `data-organization` (data-column) route bypassing requirements, and no
-direct view-structure option. So T3 = `do` / `know`, plus `navigate` **iff** it survives as a
-requirement type (P3 / A1, still open). The only remaining open part of this flow-OQ is whether
-`navigate` is in the set.
+OQ1 resolved strict (2026-05-25): no data-organization or view-structure route bypasses
+requirements. DQ-6 (2026-05-27) then dropped `navigate` as a requirement type. So **T3 = `do` /
+`know`** (is there data behind it? yes/no), full stop. Movement is view-level structure (T10/T11),
+not a T3 option. This flow-OQ is closed.
 
 ### OQ-flow-2 — What's the full list of field types?
 

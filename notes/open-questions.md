@@ -14,9 +14,13 @@ This file holds questions without a natural home elsewhere.
 Answer's only out-edge is to the Requirement column; data shape and components are reached
 *through* requirements, never edged into directly. The data-column case ("I need multiple lists")
 **decomposes into requirements** that imply the data model; it does not edge to the data column.
-The Component column is not a direct target. *Remaining sliver:* the View/navigate edge is
-entangled with whether `navigate` survives as a requirement type (P3/P4 / A1) and resolves with
-it — A′ only forecloses a direct `Answer → View` shortcut. Original framing kept below for history.
+The Component column is not a direct target. *Remaining sliver — RESOLVED 2026-05-27 (DQ-6):* the
+View/navigate edge. `navigate` is **not** a requirement type; navigation is **view-level
+structure** (drill-down + chrome). A navigation answer ("a menu to move between sections")
+decomposes into the destination requirements that *imply* the nav structure — exactly as a
+data-shape answer implies its data type — so there is **no** direct `Answer → View` edge; the
+structure is reached *through* requirements. This makes the whole chain symmetric and closes OQ1
+fully. Original framing kept below for history.
 
 Raised 2026-05-18, from the "multiple lists" scenario.
 
@@ -105,6 +109,10 @@ the rendered content it implies lives on the **component**, not on the requireme
 does not "carry content"; resolves DQ-3). This does **not** close OQ2: the read-vs-write
 alternative — giving a data-backed *read* its own type/binding — is still open, and is tested by
 #5 (feed viewer) and #6, not by #4.
+
+Update 2026-05-27 (DQ-6, `decisions.md`): `navigate` is dropped as a requirement type (navigation
+is view-level structure), so the dataless branch of the cut is now just `know` — the requirement
+set is `know` / `do`. The read-vs-write question above is unaffected and stays open.
 
 ## OQ3 — Is a non-data UI interaction a `do`, or its own category?
 

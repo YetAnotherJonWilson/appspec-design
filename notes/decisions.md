@@ -341,3 +341,118 @@ vs. an authored Inlay element) is a separate open question — v0's earlier `ren
 placeholder is parked for it. The content-composition flow templates (how `contentNodes[]` are
 authored onto a component) remain the next `wizard-flow.md` gap. **Unblocks #4** to its first
 self-contained true-document and `complete` status.
+
+## 2026-05-27 — Navigation is view-level structure; `navigate` is not a requirement type (DQ-6)
+
+Resolves DQ-6 — P3 (`navigate` status), P4 (where view navigation is encoded), the OQ1 navigate
+sliver, and the canonical "are `know`/`do`/`navigate` the right three?" question. Decided on A′'s
+primary criterion (best UX for the *builder*) and corroborated by the inherited wizard's own
+behavior.
+
+**The requirement set is `know` / `do` — `navigate` is dropped.** Movement between views is never
+*intent* on the requirement column. This diverges deliberately from the inherited wizard (which
+files navigation as a `navigate` requirement with `direct`/`menu`/`forward-back` subtypes), and is
+grounded in what that requirement actually *is* (`wizard.ts` + `.specs/done/navigation-subtypes`):
+it (a) cannot be authored until ≥2 views exist, (b) is auto-derived by default ("every view gets a
+navigation menu linking to all other views"), (c) carries no data and no content — only view
+references (`fromView`/`toView`/`menuItems`/`pageOrder`), and (d) is an app-shell singleton (max
+one menu, one forward-back). Every property is structural; it was *filed* as a requirement but
+*behaves* as view-level structure.
+
+**The symmetry that fixes it (completes A′).** Navigation is to the View column what data-shape is
+to the Data column. Just as A′ makes a data-shape answer ("I need multiple lists") decompose into
+requirements that *imply* the data type (never an `Answer → Data` edge), a navigation answer ("a
+menu to move between sections" / "move back and forth among pages") decomposes into the
+**destination requirements** (each section's `know`/`do` content), and the navigation structure is
+*implied* over the resulting views. Navigation, like data shape, is reached *through* requirements,
+never edged directly — which closes the `Answer → View` sliver A′ left open (OQ1).
+
+**Two structural sub-kinds.**
+- **Drill-down (master-detail):** data-determined destination — selecting a record in a data-bound
+  collection opens *that record's* detail. An affordance of the collection component (`list`) → a
+  detail view (`detail`); lives on the component, not an app-shell singleton.
+- **Chrome:** fixed destinations not tied to a data selection (menu / forward-back / direct link) —
+  the repurposed `navType` set, now a *view-structure* subtype, app-shell-level, gated behind ≥2
+  views and auto-defaulted exactly as inherited.
+
+**Structure vs. realization (the caveat split).** The *structure* — which views connect, ordering,
+which views show the menu, the `navType` kind — is closed-top and not a requirement; settled here,
+permanent. `navType` stays a **closed** set (look-and-feel is rendering, not new navigation
+*kinds*). The *component that realizes* the structure (the menu's look and feel) is a separate
+layer: a framework primitive today, **user-authorable later**. Creating/updating a nav component's
+look-and-feel is a realization-layer feature that never reopens "is navigation a requirement."
+
+**Forward-compatibility (ratified constraint on the encoding).** Nav is encoded as a *component
+with a realization slot* (the DQ-7 model), **not** a bare `navigation` block — so future "control
+the look and feel of nav components" becomes a UI feature that points the realization slot at an
+authored component with **zero schema change**. A bare structural block is rejected for forbidding
+exactly that.
+
+**For #1:** the picker→list movement is **pure drill-down** with an implicit back — no chrome. The
+old navigate sibling of r3 is not laid down; the v1↔v2 link is a drill-down edge on the collection
+component. (Completing #1 also needs one *co-spec extension* — an "open a list → see its items"
+intent for v2 — which is product intent, not part of this decision.)
+
+**To apply:** `wizard-flow.md` — `T3` drops the navigate branch (dataless → `know` or
+answer-zero); add a navigation sub-flow (queued at ≥2 views: auto-default menu, customize/delete,
+forward-back, direct-link) and a drill-down step on collection components. `schema/v0.md` —
+`RequirementType` → `know`/`do`; resolve P3/P4. `coverage-matrix.md` — retire `req:navigate`;
+`view:multi-nav` subdivides into drill-down (#1 covers) and chrome (needs an example). Pairs with
+the DQ-7 realization decision (next).
+
+## 2026-05-27 — A component's realization is `componentType` | `inlayComponentRef`; render is derived (DQ-7)
+
+Resolves DQ-7 — how a *data-bound* component's render is encoded (the leaf DQ-5 explicitly scoped
+out) — and replaces v0's parked `render: "<InlayElement>"` placeholder. Generalizes the
+nav-encoding fold-in (DQ-6) to every component.
+
+**The model (the inherited `Component` shape, adopted).** A component carries **bindings** + a
+**realization**, where the realization is exactly one of:
+- **`componentType`** — a framework rendering primitive from a **closed-top set**
+  (`list`/`detail`/`form`/`table`/`card`/`menu`/`text`/`checklist`, inherited from `wizard.ts`
+  `ComponentType`). Render is **derived** (from the type + the bound data type's fields) and **not
+  stored** — directly parallel to DQ-5 option 1 (render derived from `contentNodes[]`). Some
+  primitives need a small field→role binding (the inherited `checklistConfig`: which field is the
+  label, which the checkbox), so `componentType` may carry a per-type binding config.
+- **`inlayComponentRef`** — an **open-bottom** reference (AT-URI) to a chosen/authored Inlay
+  component. Unbounded, permissionless, collision-free; opaque to the trace UI/validator, not
+  derived.
+- **`contentNodes`** — the static-content realization (DQ-5), for text components.
+
+**`origin` is derived from the realization**, not authored separately: a `componentType` primitive
+⇒ `first-party`; an `inlayComponentRef` ⇒ `inlay`/`community-template`. (Dissolves the run's
+"origin not co-spec-determined" worry.)
+
+**Closed-top, but not frozen, and fed by the open-bottom.** The `componentType` set is closed-top
+(framework-owned; the no-AI wizard offers it by name, the trace UI/validator understand it). It is
+**not** a ceiling on expressiveness — the open-bottom `inlayComponentRef` is the true floor (Inlay
+composes anything HTML can). It is **not bounded by HTML** either: `componentType` is a vocabulary
+of *semantic data-rendering patterns* (a layer above HTML elements), which is open-ended — so
+committing to it is a *curation* cost (ergonomics/traceability), not an expressiveness limit. The
+set grows **additively** (like field types / content kinds, per additive lexicon versioning), and
+there is a **promotion pathway**: a broadly-useful community Inlay component (open-bottom) can
+graduate into the curated closed-top set — the commons/aggregator moat in action. Two registers:
+`componentType` = curated/growable framework register; `inlayComponentRef` = open community
+register.
+
+**Nav folds in identically** (DQ-6): a nav component is a component whose realization is a framework
+primitive (`componentType: "menu"`/forward-back) today or an authored ref later, binding the
+**view graph** rather than a data type — so `bindings` is generalized to admit a view-graph target.
+This is what makes DQ-6's forward-compat caveat free.
+
+**For #1:** `c1` = `componentType: "list"` bound to `List`; `c2` = `componentType: "form"` bound to
+`grocery-item`; the picker→detail drill-down a `list`→`detail` edge. All framework primitives,
+render derived, no stored render, `origin: "first-party"` derived. Unblocks #1's self-contained
+`.appspec.json`.
+
+**Scope / still open.** Settles the *realization encoding*. The detailed **chrome-nav config**
+fields (`menuItems`/`menuVisibleOn`/`pageOrder`/`navControlType`/button text) are **not** pinned
+here — no current example exercises chrome navigation (#1 is pure drill-down), so per the
+accrete-from-examples discipline they are deferred until a chrome-nav example runs. The closed
+`componentType` set is v0-provisional and additively extensible.
+
+**To apply:** `schema/v0.md` — replace the `render` placeholder with `componentType?` (closed set),
+keep `inlayComponentRef?`, render derived, `origin` derived; generalize `bindings` for the
+view-graph (nav) target; add the drill-down edge. `wizard-flow.md` — a component-realization step
+(choose a framework primitive / attach an Inlay ref), superseding the T5 "content step not
+templated" gap. `coverage-matrix.md` — `origin` values now track the realization register.

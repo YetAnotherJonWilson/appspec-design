@@ -28,11 +28,10 @@ the existing wizard.
 |---|---|
 | `req:know` | A dataless informational requirement — static content (heading, paragraph, info box). Carries no data type. |
 | `req:do` | A requirement backed by a data type (or widget); the only type with a data-type binding. Covers both reading and writing that data. |
-| `req:navigate` | Helps a user move between parts of the app. Dataless. |
 
-**Open question (`navigate`):** whether `navigate` is a real requirement type or
-collapses into view-level structure is part of OQ1 (answer-column edge model) in
-`open-questions.md`. Test case: an example pairing `req:navigate` with `view:multi-nav`.
+**Resolved (`navigate`) — 2026-05-27 (DQ-6).** `navigate` is **dropped** as a requirement type; the
+set is `know` / `do`. Movement between views is **view-level structure** (drill-down + chrome),
+tracked on the A5 view axis, not here. Closes the navigate half of OQ1.
 
 **Open question (`know` / `do`):** the cut above is data-bound vs. dataless, not
 read-vs-write — a data-backed read (display a list) is a `do`, not a `know`. Whether that
@@ -62,6 +61,10 @@ Where a component comes from. The open/extensible vocabulary layer.
 | `origin:first-party` | A component we author. |
 | `origin:community-template` | A component instantiated from a community-contributed template. |
 
+**Derived from the realization (DQ-7, 2026-05-27):** a framework `componentType` ⇒ `first-party`;
+an `inlayComponentRef` ⇒ `inlay` / `community-template`. `origin` is stored for this axis but
+*determined* by the component's realization slot, not authored independently.
+
 **Open question:** does the schema describe the *template definition* itself, or only the
 resolved instance plus provenance (template NSID + version + params)? Deferred to the
 example work.
@@ -84,10 +87,10 @@ How many views the app has and whether navigation between them is modeled.
 |---|---|
 | `view:single` | The app is one view. |
 | `view:multi` | Multiple views, no explicit navigation modeled between them. |
-| `view:multi-nav` | Multiple views with navigation between them. |
+| `view:multi-nav` | Multiple views with navigation between them — **view-level structure** (DQ-6). Subdivides into **drill-down** (data-determined: a collection's item-selection opens a detail view) and **chrome** (fixed destinations: menu / forward-back / direct link). |
 
-Tied to the `req:navigate` open question — if navigation is view-level structure, this
-axis is where it lives.
+Navigation is view-level structure (DQ-6, 2026-05-27) — this axis is where it lives, realized by a
+nav component (DQ-7). Track the two `view:multi-nav` variants separately: **drill-down** and **chrome**.
 
 ### A6 — Linkage cardinality (`card:*`)
 
@@ -135,7 +138,9 @@ Not an axis, but the schema must carry it and some examples should exercise it:
 Cells where two axes interact in a way that stresses the schema. Each needs an example.
 
 - [ ] `origin:community-template` + `card:req-fanin` — provenance and multiplicity together.
-- [ ] `req:navigate` + `view:multi-nav` — the navigate-vs-view-structure test case.
+- [ ] `view:multi-nav` (chrome) — a real chrome-navigation app (menu / forward-back across fixed
+      views): the case that exercises nav-as-view-structure + the chrome realization (DQ-6/DQ-7).
+      Drill-down `view:multi-nav` is covered by #1 (grocery list).
 - [x] `arch:know-led` + `data:dataless` + `card:zero-datatype` — the static-content
       know-led app; tests the "first question commits to a paradigm" tension and the zero case.
       _(#4 Static info page.)_
@@ -162,7 +167,7 @@ Check a value when ≥1 example in the ledger exercises it.
 **A1 — Requirement type**
 - [x] `req:know` _(#4)_
 - [ ] `req:do`
-- [ ] `req:navigate`
+- ~~`req:navigate`~~ — retired 2026-05-27 (DQ-6): navigation is view-level structure (see A5).
 
 **A2 — App archetype**
 - [ ] `arch:do-led`
@@ -182,7 +187,8 @@ Check a value when ≥1 example in the ledger exercises it.
 **A5 — View structure**
 - [x] `view:single` _(#4)_
 - [ ] `view:multi`
-- [ ] `view:multi-nav`
+- [ ] `view:multi-nav` — drill-down _(pending #1)_
+- [ ] `view:multi-nav` — chrome _(needs an example)_
 
 **A6 — Linkage cardinality**
 - [x] `card:one-to-one` _(#4)_

@@ -272,3 +272,130 @@ linked OQ/P, without replaying the run.
   structure is built and Green; only the content encoding is open). Generalizes to every
   know-led / content-heavy example (#6 mixed, and any future info/about/link-in-bio page). Does
   **not** block #4's descriptive chain, which is complete.
+
+### DQ-6 — Is the open-a-list / return-to-picker movement a `navigate` requirement, or view-level structure?
+
+- **Raised by:** example #1 (`examples/apps/01-grocery-list-single-user.md`) — 2026-05-25.
+- **Status:** promoted → `decisions.md` 2026-05-27.
+- **Resolution:** navigation is **view-level structure**, not a requirement; `navigate` drops from
+  the requirement set (→ `know`/`do`). Two sub-kinds — **drill-down** (data-determined; collection
+  component `list` → `detail` view) and **chrome** (fixed; repurposed `navType`
+  direct/menu/forward-back, app-shell, auto-defaulted/gated as inherited). Structure (closed-top)
+  vs. realization (a component — framework primitive now, user-authorable later) split; nav is
+  encoded as a component-with-realization-slot so future look-and-feel control needs no schema
+  change. The symmetry with the data-shape case completes A′ (closes the OQ1 `Answer → View`
+  sliver). Detailed chrome-nav config fields deferred until a chrome example runs.
+- **Maps to:** **P3** (`navigate` status) and **P4** (where view navigation is encoded) in
+  `schema/v0.md`, and the **navigate sliver of OQ1** (`open-questions.md` — the View/navigate edge
+  A′ left entangled with this, "A′ only forecloses a direct `Answer → View` shortcut"). Also the A1
+  "are know/do/navigate the right three?" pruning question (`declarative-framework.md`). Matches
+  the example's pre-identified navigate wall. The committed combo `req:navigate + view:multi-nav`
+  (`coverage-matrix.md`) is this test case. No prior DQ covers it.
+- **What the run hit:** under A′, a3 fans out into r3 ("see/select my lists", a `do` in the picker
+  view v1) **and** a movement need — selecting "Target" opens that list's own view (v2: the list's
+  name + its items + the add affordance), with a way back to the picker. Per `decisions.md`
+  2026-05-21 this is a transition between two *logical* views (the "same screen vs. new screen"
+  distinction is below the spec). The flow has no Green disposition for it: it is either a real
+  `navigate` requirement (so a4-style `navigate` node hangs off a3) or it is view-level structure
+  (a transition recorded on the views, no requirement). Neither can be laid down without picking
+  the contested model — so v2's very existence, v2's contents, c2's (add-item form) view
+  placement, and the v1↔v2 link are all parked on this.
+- **Options:**
+  - **`navigate` is a real requirement type.** The movement is a `navigate` Requirement
+    (`navType: direct`/`menu`/`forward-back`, inherited from `wizard.ts`) hanging off a3. Pro:
+    movement stays a first-class, traceable user need on the requirement column; matches the
+    inherited wizard, which has `navigate` with subtypes; keeps the answer→requirement chain
+    uniform (A′) — a3 fans out entirely into requirements. Con: `declarative-framework.md` flags
+    `navigate` as "the squishiest … really about how views connect, which arguably belongs in
+    view-level structure"; a navigate requirement carries no data and no content, so it is a
+    requirement of a different kind than `know`/`do`; risks the requirement column holding
+    plumbing rather than intent.
+  - **Navigation is view-level structure (a `transitions` slot on the view).** No `navigate`
+    requirement; the v1→v2 movement is a transition recorded on the `view` (P4). Pro: keeps the
+    requirement set to the two data/content-bearing kinds (`know`/`do`), matching the canonical
+    doc's lean that navigate "belongs in view-level structure"; movement lives where views live.
+    Con: A3's movement intent then has **no** requirement node — it edges from an answer into the
+    view column, the exact `Answer → View` shortcut A′ foreclosed (so this option needs A′
+    reconciliation: the answer would have to first produce a `do`/`know` requirement that the
+    transition rides alongside, or A′'s strictness is qualified for movement); `card:answer-fanout`
+    would then mean fan-out across columns, not only within requirements.
+  - **Drop `navigate` entirely; movement is implicit in view ordering.** Neither a requirement nor
+    an explicit transition — view adjacency/selection implies the movement. Pro: smallest surface.
+    Con: loses the explicit "you can get back" affordance as a modeled thing; under-specifies
+    multi-view apps; almost certainly too lossy for the `view:multi-nav` cases.
+- **At stake:** whether `navigate` survives as one of the three closed-top requirement types
+  (touching the closed-top vocabulary and the chain's shape), and where view-to-view movement is
+  encoded (P3/P4). It sets the model for **every** multi-view app (#2 shared grocery, and any app
+  with more than one screen) and the `req:navigate + view:multi-nav` committed combo. A wrong call
+  either floods the requirement column with plumbing or pushes movement off the trace graph.
+- **What would resolve it:** a ruling on `navigate`'s status — a real requirement type vs.
+  view-level structure (and, if structure, how it reconciles with A′'s strict no-`Answer → View`
+  rule) — i.e. P3 + P4 settled together, with the OQ1-navigate sliver. (Independently, a "see a
+  list's items" read for v2 needs an answer the agreed co-spec does not currently include — a
+  co-spec extension, *not* part of this framework decision.)
+- **Blocks:** #1's v2 (existence + contents), c2's view placement, the v1↔v2 link, and the
+  `req:navigate` / `view:multi-nav` coverage; #1 reaching `complete`. Generalizes to #2 and every
+  multi-view example.
+
+### DQ-7 — How is a data-bound component's render encoded in the true-document?
+
+- **Raised by:** example #1 (`examples/apps/01-grocery-list-single-user.md`) — 2026-05-25. First
+  data-bound component to be emitted.
+- **Status:** promoted → `decisions.md` 2026-05-27.
+- **Resolution:** a component's realization is exactly one of `componentType` (closed-top framework
+  primitive set; render **derived**, not stored — the DQ-5-option-1 parallel) **or**
+  `inlayComponentRef` (open-bottom; opaque) **or** `contentNodes` (static). `origin` is derived
+  from the realization. The closed `componentType` set grows additively and is fed by a community →
+  closed-top promotion pathway; it caps ergonomics/traceability, not expressiveness (open-bottom
+  `inlayComponentRef` is the floor; `componentType` is a pattern layer above HTML, not bounded by
+  it). Nav folds in (binds the view graph). Detailed chrome-nav config fields deferred until a
+  chrome example runs.
+- **Maps to:** the open question DQ-5 (2026-05-25) **explicitly scoped out** — "How a *data-bound*
+  component's render is represented in the stored doc (an Inlay component reference /
+  `componentType` + the data binding, vs. an authored Inlay element) is a separate open question."
+  Touches the parked `components[].render` placeholder in `schema/v0.md` (`"<InlayElement>"`,
+  flagged parked for exactly this) and the A3 `origin:*` axis (`coverage-matrix.md`). It is the
+  data-bound mirror of DQ-5 (which settled static content); no prior DQ covers the data-bound case.
+- **What the run hit:** #1's c1 ("list picker", binds r3 + the `List` collection) and c2
+  ("add-item form", binds r1 + `grocery-item`) are **data-bound** components. The binding edges
+  (requirement ↔ component ↔ data type) and c1's static `heading` content node are Green. But a
+  self-contained true-document (`decisions.md` 2026-05-16) must encode *how each component renders*
+  — and unlike #4's static content (DQ-5 option 1: `contentNodes[]`, render derived), a data-bound
+  list/form has no `contentNodes[]` to derive from. v0's `render` field is the parked
+  `"<InlayElement>"` placeholder. The component's `origin` (`inlay` / `first-party` /
+  `community-template`) is also not co-spec-determined for a generic data-bound list/form. So
+  c1/c2 cannot be encoded to a leaf without picking this model.
+- **Options:**
+  - **Inlay component reference.** The component stores an `inlayComponentRef` (AT-URI of an Inlay
+    template component, as `wizard.ts` `Component.inlayComponentRef` already does) plus the data
+    binding; the Inlay component reads the bound data. Pro: open-bottom (Inlay supplies the widget
+    vocabulary); matches the inherited wizard field; thin wrapper. Con: the render is opaque to a
+    validator/aggregator/trace UI (must resolve the AT-URI to know what it shows); weakens the
+    self-describing property for data-bound views the way DQ-5 option 2 did for content.
+  - **`componentType` + binding (framework-named render).** The component stores a closed-set
+    `componentType` (`list` / `form` / `table` / `card` / `detail` / `checklist` …, inherited from
+    `wizard.ts` `ComponentType`) + the data binding; the render is **derived** from the type + the
+    bound data type's fields (parallel to DQ-5 option 1's "render derived from `contentNodes[]`").
+    Pro: render structure stays on the spec graph and traceable; consistent with the DQ-5 option-1
+    bet (visible map, derived render); no opaque AT-URI. Con: adds a closed-top `componentType`
+    vocabulary (which widget kinds exist) — more closed-top surface, the same cost DQ-5 accepted
+    for content kinds; the field→widget mapping (which field is the label, which is the value) may
+    need extra binding config (`wizard.ts` has `ChecklistConfig` for exactly this).
+  - **Authored Inlay element (store the render JSON).** The component stores a concrete Inlay
+    element tree. Pro: fully explicit render. Con: the render is hand/opaquely authored JSON, not
+    derived — heavy, and (like DQ-5 option 2/3) puts content/structure inside opaque render the
+    framework otherwise keeps on the graph; redundant with the binding.
+- **At stake:** whether a data-bound component's render is **on the spec graph** (a framework
+  `componentType`, render derived — extending the closed-top surface to widget kinds) or **opaque**
+  (an Inlay ref / authored element — thin wrapper, open-bottom). This is the data-bound mirror of
+  the closed-top/open-bottom line DQ-5 drew for static content, and it sets the encoding for
+  **every** data app's components (#1, #2, #5, #6, #9 — i.e. most of the slate). It also forces the
+  `origin` value for generic data-bound components. A wrong call either bloats the closed-top
+  vocabulary or pushes render off the trace graph the framework is built to teach.
+- **What would resolve it:** a ruling on the `components[].render` shape for data-bound components
+  (Inlay ref vs. `componentType` + derived render vs. authored Inlay), ideally consistent with the
+  DQ-5 option-1 precedent for static content — a `schema/v0.md` shape decision (the subagent does
+  not edit the shape; surfaced for the user). DQ-5 deferred exactly this.
+- **Blocks:** #1 emitting its self-contained `.appspec.json` true-document (the chain is built and
+  Green; only c1/c2's render encoding is open) and reaching `complete`. Generalizes to every
+  data-bound example (#1, #2, #5, #6, #9). Does **not** block #1's descriptive chain.
