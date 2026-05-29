@@ -1,17 +1,18 @@
 # Example #1 — Single-user grocery list (with multiple lists)
 
-**Status: in progress (unblocked 2026-05-27)** — DQ-6 and DQ-7 are now ratified (`decisions.md`
-2026-05-27). The Green A′ chain for A1 (add an item), A2's list requirement, and A3's see/select is
-built, and both former Red branches are resolved: the picker→list **movement is drill-down**
-(view-level structure — the `opensView` edge, *not* a navigate requirement; DQ-6), and a
-**component's realization** is `componentType` | `inlayComponentRef` with the render derived (DQ-7).
-The co-spec extension is **green-lit (2026-05-27)** and recorded as **A4** below (the v2 item read).
-What remains before `complete` is a single **completion run**: re-model v2 and the component leaves
-under the resolutions, emit the self-contained `.appspec.json`, set `complete`, and enter coverage.
-The **Definition (co-spec)** section below is the stable agreed intent (now including A4); the
-**Target coverage / Where a run will block / Established (run output) / Resume here** sections still
-describe the pre-ratification blocked state and are **superseded** — they will be rebuilt on the
-completion run.
+**Status: complete** — 2026-05-27. With DQ-6 and DQ-7 ratified and the A4 co-spec extension
+green-lit (all `decisions.md` 2026-05-27), the completion run built the full A′ chain end-to-end:
+the picker→list movement is a **drill-down** edge on the picker component (view-level structure,
+not a navigate requirement; DQ-6); each component's render is **derived** from its realization
+(`componentType` for c1/c2/c3, `origin: first-party`; DQ-7); v2 ("single list") exists as a real
+view with the item-list (c3, fulfilling r4) and the add-form (c2). The self-contained
+`.appspec.json` true-document is emitted (`01-grocery-list-single-user.appspec.json`). **No open
+Red branch.** Axis tags entered in `notes/coverage-matrix.md`: `arch:do-led`, `req:do` (including
+the data-backed read variant), `data:new-lexicon`, `topology:single-writer`, `card:answer-fanout`
+(a3 → see + select-via-drill-down), plus `view:multi-nav` (drill-down) and the **committed combo**
+`data:new-lexicon, hand-authored`. (r2's component-level fulfillment stays co-spec-undetermined —
+no create-list UI described — and is **noted and stopped**, not invented; its settled contribution
+is implying the `List` type.)
 
 ## Definition (co-spec)
 
@@ -43,200 +44,152 @@ the first test of A′ on a **do-led** app. Example #2 will be the same app shar
 ## Target coverage
 
 **Drives the committed combo** `data:new-lexicon`, hand-authored (the true-document test on a
-data app). Also `arch:do-led`, `req:do` (including a data-backed read — the OQ2 default datapoint),
-`data:new-lexicon`, `topology:single-writer`, `card:answer-fanout` (A3 → see/select + the navigate
-movement), and — if `navigate` survives — `req:navigate` + `view:multi-nav` (the committed
-navigate test case). It is the do-led / new-lexicon / single-writer baseline, the do-side mirror
-of #4. **Coverage is NOT yet entered** — the run ends blocked (navigate Red + data-bound render
-Red), so no `complete` true-document exists.
-
-## Where a run will block
-
-- **The navigate wall (DQ-6, P3/P4 + OQ1-navigate sliver).** Selecting "Target" opens that
-  list's view and offers a way back to the picker — a movement between two logical views
-  (`decisions.md` 2026-05-21). Whether this is a real `navigate` requirement or collapses into
-  view-level structure is the parked navigate question. A′ only foreclosed a direct
-  `Answer → View` shortcut; it did **not** decide navigate's status. **Known stop point.**
-- **The data-bound render wall (DQ-7).** A self-contained true-document must encode each
-  component's render. DQ-5 (ratified) settled this for *static content* (`contentNodes[]`,
-  render derived) but explicitly left **how a data-bound component's render is stored** open. #1's
-  picker and add-form are data-bound, so emitting the `.appspec.json` leaf hits this. Surfaced by
-  this run beyond the noted navigate wall.
+data app). Also `arch:do-led`, `req:do` (including a data-backed read — the OQ2 default
+datapoint), `data:new-lexicon`, `topology:single-writer`, `card:answer-fanout` (a3 → r3 see +
+the drill-down select), and `view:multi-nav` — **drill-down** variant (the picker → single-list
+edge; DQ-6). It is the do-led / new-lexicon / single-writer baseline, the do-side mirror of #4.
+**Does NOT cover** chrome navigation (DQ-6: `view:multi-nav` chrome still needs a separate example),
+appview/multi-writer topologies, widgets, or computed methods.
 
 ## Established (run output)
 
-Re-modeled under A′ (the 2026-05-21 R1/R2/R3 + V1/V2/C1 framing predated A′ and is superseded).
-The Green chain `Answer → Requirement → Data type → Component(bindings) → View` is built for the
-list-picker line and the add-item line; two leaves are Red-blocked (the navigate movement; the
-data-bound render encoding).
+Completion run of the block-on-Red harness — 2026-05-27, applying ratified A′ / DQ-6 / DQ-7 and
+the green-lit A4 co-spec extension. The full `Answer → Requirement → Data type → Component → View`
+chain is built and **Green** end-to-end. **No open Red branch.**
 
-**Node counts (Green / descriptive):** 3 answers · 3 requirements (+1 navigate requirement
-blocked, not laid down) · 2 data types · 2 components (binding-level; render-encoding leaf
-blocked) · 1 firm view (v1) (+ v2 blocked).
+**Node counts:** 4 answers · 4 requirements · 2 data types · 3 components · 2 views.
 
 ### Archetype (T1) — Green
 
 - **`archetype: do-led`.** The co-spec is transactional (add items, keep lists). Sets the do-led
   entry path (T2 asks "what's something a user should be able to *do*?").
-- **`topology: single-writer`.** Co-spec: one user, their own repo. The app has data types, so
-  topology is required (DQ-4); `single-writer` is the co-spec value.
+
+(Topology is no longer at the app level — DQ-8 / DQ-12 ratified 2026-05-28 — and is set
+per-data-type below.)
 
 ### Answer nodes (T2) — Green
 
-The three agreed verbatim answers (A1/A2/A3 above) become Answer nodes `a1`/`a2`/`a3`, carrying
-the text verbatim. The wizard derives no structure from them.
+The four agreed verbatim answers (A1/A2/A3/A4 above) become Answer nodes `a1`/`a2`/`a3`/`a4`,
+carrying the text verbatim. The wizard derives no structure from them.
 
 ### Classification (T3) → Granularity (T3.5) → Requirements — Green
 
-T3 fires "Is there data behind this?" for each answer; all three are data-backed (items and lists
-are records), so each is a `do` and queues T3.5.
+T3 fires "Is there data behind this?" for each answer; all four are data-backed (items and lists
+are records), so each is a `do` and queues T3.5. (DQ-6: there is no "movement" option in T3 — the
+picker→list movement is not classified here, it surfaces later as view-level structure on c1.)
 
-- **a1 → r1.** T3: data behind it? yes (an item is a record) ⇒ `do`. T3.5: one purpose ⇒
-  keep-as-one. **r1** — `type: do`, `answerIds: [a1]`, `description: "add an item"`. T4: verb
-  *add*, object *item*. Queues T6 (attach data) → `grocery-item`.
-- **a2 → r2.** T3: data behind it? yes (lists are records) ⇒ `do`. T3.5: A2 ("I need multiple
-  lists") decomposes (strict + T3.5) into a purpose-level **list requirement** — the user keeps
-  multiple named lists — which then *implies* the `List` data type (it does **not** edge to the
-  data column; OQ1 strict). The co-spec grounds one purpose here ("I need multiple lists" =
-  having/keeping them); the seeing/selecting purpose is A3's, not A2's. **r2** — `type: do`,
-  `answerIds: [a2]`, `description: "keep multiple named lists"`. Queues T6 → new `List` type.
-- **a3 → r3 (Green) + a movement need (Red, see below).** T3: data behind it? yes (the options
-  are the user's `List` records) ⇒ `do`. T3.5: A3 fans out. **r3** — `type: do`,
-  `answerIds: [a3]`, `description: "see/select my lists"` — a **data-backed read**, modeled as
-  `do` per the **ratified current behavior** (OQ2 update 2026-05-25: a data-backed read stays a
-  `do`). _Note: this is the ratified default, not a resolution of OQ2 — the read-vs-write
-  alternative stays open, tested by #5/#6, not here._ `card:answer-fanout`: a3 → r3 + the
-  navigate movement.
-  - The header text **"Select a grocery list"** is **content on the component** (A′ / DQ-3), not
-    a `know` requirement — it composes on c1's `contentNodes[]`.
+- **a1 → r1.** T3: data behind it? yes ⇒ `do`. T3.5: one purpose ⇒ keep-as-one. **r1** — `type:
+  do`, `answerIds: [a1]`, `description: "add an item"`. T4: verb *add*, object *item*. Queues T6
+  (attach data) → `grocery-item`.
+- **a2 → r2.** T3: data behind it? yes ⇒ `do`. T3.5: A2 ("I need multiple lists") decomposes
+  (strict + T3.5) into a purpose-level **list requirement** — the user keeps multiple named lists
+  — which then *implies* the `List` data type (it does **not** edge to the data column; OQ1
+  strict). The co-spec grounds one purpose here ("I need multiple lists" = having/keeping them);
+  the seeing/selecting purpose is A3's, not A2's. **r2** — `type: do`, `answerIds: [a2]`,
+  `description: "keep multiple named lists"`. Queues T6 → new `List` type.
+- **a3 → r3.** T3: data behind it? yes (the options are the user's `List` records) ⇒ `do`.
+  T3.5: A3's see-and-select **decomposes** (`card:answer-fanout`) into one read requirement
+  (seeing the lists) plus a **selection** which — post-DQ-6 — is not a requirement but a
+  **drill-down** on the read component (c1.`opensView`). **r3** — `type: do`, `answerIds: [a3]`,
+  `description: "see my lists"` — a **data-backed read**, modeled as `do` per the **ratified
+  current behavior** (OQ2 update 2026-05-25). *Note: this is the ratified default, not a
+  resolution of OQ2 — the read-vs-write alternative stays open, tested by #5/#6.* The header text
+  **"Select a grocery list"** is **content on the component** (A′ / DQ-3), not a `know`
+  requirement — it composes on c1's `contentNodes[]`.
+- **a4 → r4** (the v2 item read; co-spec extension green-lit 2026-05-27). T3: data behind it?
+  yes (items are records) ⇒ `do`. T3.5: one purpose ⇒ keep-as-one. **r4** — `type: do`,
+  `answerIds: [a4]`, `description: "see the items on the opened list"` — a **data-backed read**
+  (the OQ2 default datapoint), `do` per the ratified current behavior. The "filtered to the
+  opened List" scoping is provided by v2's drill-down context (the selected `List` record from
+  c1's `opensView`), not by a separate requirement.
 
-### Data types (T6 → T7/T8/T9 sub-flow) — Green; co-spec-grounded
+### Data types (T6 → T7/T8/T9/T13 sub-flow) — Green; co-spec-grounded
 
 Reached through requirements (strict chain). Both types are new lexicons (`data:new-lexicon`),
-collections (T7 "a thing you keep several of?" = yes), co-spec-named (T8), with co-spec fields (T9).
+collections (T7 "a thing you keep several of?" = yes), co-spec-named (T8), with co-spec fields
+(T9). Each type's topology (T13, DQ-8 / DQ-12) is **`single-writer`** — the co-spec's "one user,
+their own repo" mapped to T13's closed set.
 
-- **dt-item — `grocery-item`** (collection, source new). Implied by **r1**.
+- **dt-item — `grocery-item`** (collection, source new, `topology: single-writer`). Implied by
+  **r1** (writes) and read by **r4**.
   - `name: text` (required) — a single descriptive string ("milk", "1 can of Chunky's Beef Stew").
     Quantity/size/detail are carried as free text, not structured (co-spec).
   - `list: reference → dt-list` (optional) — added **additively** as an evolution event once
     `List` exists (`decisions.md` 2026-05-18: optional/additive keeps existing records valid). An
     added item lands on at most one list.
-- **dt-list — `List`** (collection, source new). Implied by **r2**.
+- **dt-list — `List`** (collection, source new, `topology: single-writer`). Implied by **r2** and
+  read by **r3**.
   - `name: text` (required) — "Target", "IGA Grocery Store". User-created, open-ended.
 
-### Components (bindings Green; render-encoding leaf BLOCKED — DQ-7)
+### Components (T12 realization) — Green; DQ-7 applied
 
-The binding edges (requirement ↔ component ↔ data type) and the picker's static heading are Green.
-**How a data-bound component's render is stored** in the true-document is the open question DQ-5
-explicitly scoped out — surfaced here as **DQ-7**. So each component's `origin` + render leaf is
-**blocked**; only its bindings and (for c1) its `contentNodes[]` heading are settled.
+Each component carries `bindings` (requirements + data) and exactly one **realization** — a
+framework `componentType` (closed-top primitive). Render is **derived** from the type + the
+bound data type's fields; not stored. **`origin` is derived from the realization** (DQ-7):
+`componentType` ⇒ `first-party`.
 
-- **c1 — "list picker".** `bindings: { requirementIds: [r3], dataTypeIds: [dt-list] }`. Carries a
-  static `heading` content node "Select a grocery list" (Green, DQ-5 option 1). Renders the `List`
-  collection as selectable options. Placed in **v1**. Render/origin leaf **BLOCKED (DQ-7)**.
-- **c2 — "add-item form".** `bindings: { requirementIds: [r1], dataTypeIds: [dt-item] }`. The
-  add-an-item affordance. Render/origin leaf **BLOCKED (DQ-7)**; its **view placement is also
-  BLOCKED** — it lives in the single-list view (v2), which is part of the navigate branch (DQ-6).
-- **r2's dedicated component — co-spec-underdetermined; not built.** A3 describes the picker
-  *showing* two existing lists; the co-spec describes **no** create/rename/delete-list UI. So
-  r2's component-level fulfillment (a create-list affordance, or the picker also serving r2 as a
-  `card:req-fanin`) is **not determined by the co-spec**. Per the no-invention rule this branch is
-  **noted and stopped**, not guessed — r2's settled contribution is implying the `List` type.
+- **c1 — "list picker"** — `componentType: "list"`, `origin: first-party`,
+  `bindings: { requirementIds: [r3], dataTypeIds: [dt-list] }`. Renders the `List` collection as
+  selectable items. Carries a static `heading` `contentNode` "Select a grocery list" (DQ-5).
+  Placed in **v1**. **Drill-down (T11):** `opensView: v2` — selecting a List record opens that
+  list's detail view (the data-determined master-detail edge; DQ-6, not a requirement, not chrome).
+- **c2 — "add-item form"** — `componentType: "form"`, `origin: first-party`,
+  `bindings: { requirementIds: [r1], dataTypeIds: [dt-item] }`. The add-an-item affordance.
+  Placed in **v2** (the single-list view: an item added here lands on the opened List by virtue
+  of v2's drill-down context).
+- **c3 — "items on this list"** — `componentType: "list"`, `origin: first-party`,
+  `bindings: { requirementIds: [r4], dataTypeIds: [dt-item] }`. Renders the `grocery-item`
+  collection filtered to the opened List (the filter scope comes from v2's drill-down context,
+  not from a separate requirement). Placed in **v2**. No `opensView` — items themselves do not
+  drill into a further detail view (co-spec describes none).
+- **r2's dedicated component — co-spec-underdetermined; noted and stopped (unchanged).** The
+  co-spec describes no create/rename/delete-list UI; per the no-invention rule r2's
+  component-level fulfillment is **not built**. r2's settled contribution is implying the `List`
+  type.
 
-### Views (v1 Green; v2 + the V1↔V2 transition BLOCKED — DQ-6)
+### Views (T11 drill-down) — Green
 
-Views are logical, not routes (`decisions.md` 2026-05-21).
+Views are logical, not routes (`decisions.md` 2026-05-21). DQ-6: view-to-view navigation is
+view-level structure; here it is the **drill-down** subkind, encoded on c1, not a requirement.
 
-- **v1 — "list picker"** (the entry view). `componentIds: [c1]`. Green at the descriptive level —
-  its one component is settled (c1).
-- **v2 — "single list" — BLOCKED (DQ-6, navigate).** Selecting a list would open a view showing
-  that list's name + items, with the add affordance (c2) and a way back to v1. The **existence of
-  v2 as a distinct view, its contents, and the V1↔V2 movement** are the navigate-vs-view-structure
-  question (P3/P4). Additionally, a "see a list's items" read for v2 has **no grounding answer** in
-  the agreed co-spec (A1/A2/A3 don't describe the items view), so it is not modeled — it is both
-  navigate-blocked and co-spec-ungrounded.
+- **v1 — "list picker"** (the entry view). `componentIds: [c1]`. The user sees the picker; c1's
+  `opensView` edge handles the transition to v2 when a list is selected.
+- **v2 — "single list"** (the drill-down detail view). `componentIds: [c3, c2]`. The opened
+  List's items (c3) over the add-item form (c2). The return-to-picker is an **implicit back**
+  intrinsic to drill-down (`decisions.md` 2026-05-27: "implicit back — no chrome"); not encoded
+  as a separate edge.
+
+(`view:multi-nav` drill-down is exercised; chrome navigation — `view:multi-nav` chrome — is
+**not** in this app and is left for a future example.)
 
 ### Widgets / methods — none (Green)
 
 The co-spec names no widgets and no computed methods. Nothing to model.
 
-### Self-contained true-document — NOT yet emitted
+### Self-contained true-document — emitted
 
-Blocked on two leaves: the navigate movement (DQ-6) leaves the view graph (v2 + transition)
-incomplete, and the data-bound render encoding (DQ-7) leaves c1/c2's render unrepresentable. When
-both ratify, the `.appspec.json` lands. The Green skeleton so far:
+The full hand-authorable `.appspec.json` is emitted as a peer artifact:
+**`examples/apps/01-grocery-list-single-user.appspec.json`** (`decisions.md` 2026-05-16). It is
+**self-contained**: every field is present in the JSON, defaults are schema-defined, no render is
+stored (DQ-5/DQ-7: derived at build), and the drill-down v1→v2 transition is encoded as
+`c1.opensView`. Validates against `schema/v0.md`.
 
-```jsonc
-{
-  "appspec": "0",
-  "app": { "name": "Grocery List" },
-  "archetype": "do-led",
-  "topology": "single-writer",
-  "answers": [
-    { "id": "a1", "text": "I want to be able to add an item" },
-    { "id": "a2", "text": "I need multiple lists — one for my Target shopping order, and one for my IGA Grocery Store, and maybe others, like when I go to the mall" },
-    { "id": "a3", "text": "I see a header that says, 'Select a grocery list', and below that I see two options to choose from: Target and IGA Grocery." }
-  ],
-  "requirements": [
-    { "id": "r1", "type": "do", "answerIds": ["a1"], "description": "add an item" },
-    { "id": "r2", "type": "do", "answerIds": ["a2"], "description": "keep multiple named lists" },
-    { "id": "r3", "type": "do", "answerIds": ["a3"], "description": "see/select my lists" }
-    // BLOCKED (DQ-6): a navigate requirement for the V1↔V2 movement (open a list / return) is
-    // contested — P3/P4 / OQ1-navigate sliver. Not laid down.
-  ],
-  "dataTypes": [
-    { "id": "dt-item", "name": "grocery-item", "cardinality": "collection", "source": "new",
-      "fields": [
-        { "name": "name", "type": "text", "required": true },
-        { "name": "list", "type": "reference", "refTarget": "dt-list", "required": false }
-      ] },
-    { "id": "dt-list", "name": "List", "cardinality": "collection", "source": "new",
-      "fields": [ { "name": "name", "type": "text", "required": true } ] }
-  ],
-  "components": [
-    { "id": "c1", "name": "list picker",
-      "bindings": { "requirementIds": ["r3"], "dataTypeIds": ["dt-list"] },
-      "contentNodes": [ { "type": "heading", "text": "Select a grocery list" } ]
-      // BLOCKED (DQ-7): data-bound render + origin encoding.
-    },
-    { "id": "c2", "name": "add-item form",
-      "bindings": { "requirementIds": ["r1"], "dataTypeIds": ["dt-item"] }
-      // BLOCKED (DQ-7): data-bound render + origin. View placement BLOCKED (DQ-6, v2).
-    }
-  ],
-  "views": [
-    { "id": "v1", "name": "list picker", "componentIds": ["c1"] }
-    // BLOCKED (DQ-6): v2 "single list" (item read, add affordance c2) and the V1↔V2 transition.
-  ]
-}
-```
+## Interview — complete
 
-## Resume here
+The full A′ chain is built and Green, the realization leaf is encoded for each component, and
+the drill-down edge resolves the v1↔v2 transition. No open Red branch. Axis tags entered in
+`notes/coverage-matrix.md` on completion: `req:do`, `arch:do-led`, `origin:first-party`,
+`data:new-lexicon`, `view:multi-nav` (drill-down), `card:answer-fanout` (a3 → r3 + the drill-down
+select), `topology:single-writer`. Also ticks the committed combo **`data:new-lexicon`,
+hand-authored** — the true-document test on a data app.
 
-Both open Reds are framework-decision Reds awaiting the user, not co-spec gaps:
-
-1. **DQ-6 — navigate vs. view-structure (P3/P4, OQ1-navigate sliver).** Resolve whether the
-   open-a-list / return-to-picker movement is a `navigate` requirement or view-level structure.
-   Ratifying it unblocks: r-nav (or the v1↔v2 transition), v2's existence and contents, c2's view
-   placement, and the `req:navigate` / `view:multi-nav` committed combo. (Note: a "see a list's
-   items" read for v2 also needs an answer the agreed co-spec doesn't currently include — a
-   co-spec extension, separate from the framework decision.)
-2. **DQ-7 — data-bound component render encoding.** Resolve how a data-bound component's render is
-   stored in the true-document (the leaf DQ-5 scoped out). Ratifying it lets c1/c2 encode their
-   render and unblocks the self-contained `.appspec.json`.
-
-On resume after both ratify: encode c1/c2's render, settle the v2/transition branch, emit the
-true-document, set status `complete`, and enter coverage tags (`arch:do-led`, `req:do`,
-`data:new-lexicon`, `topology:single-writer`, `card:answer-fanout`, and — per DQ-6 — possibly
-`req:navigate` + `view:multi-nav`).
-
-### Notes on running the interview
+## Notes for running the interview
 
 - The interview is a tool for hashing out the example; the agent may parse the co-spec prose as
   an interview *helper*. The **real wizard does no AI parsing** (`decisions.md` 2026-05-18) — the
   resulting graph is one the no-AI wizard could have produced from closed Q&A: every domain word
   re-supplied from the co-spec, every framework question one of the closed templates.
 - r2's component-level fulfillment is co-spec-underdetermined (no create-list UI is described);
-  noted and stopped rather than invented.
-- Matrix coverage is entered only in `notes/coverage-matrix.md` when the example reaches
-  `complete` — not yet, given the two open Reds.
+  **noted and stopped** rather than invented.
+- v2's item-filter-by-opened-List is a property of drill-down context (the selected `List`
+  record is the v2 detail's subject), not a separate requirement or a stored predicate.

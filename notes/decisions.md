@@ -456,3 +456,122 @@ keep `inlayComponentRef?`, render derived, `origin` derived; generalize `binding
 view-graph (nav) target; add the drill-down edge. `wizard-flow.md` — a component-realization step
 (choose a framework primitive / attach an Inlay ref), superseding the T5 "content step not
 templated" gap. `coverage-matrix.md` — `origin` values now track the realization register.
+
+## 2026-05-28 — Topology is a property of the data type, not the app (DQ-8, DQ-12)
+
+Resolves **DQ-8** (how the sharing/topology layer enters A′) and **DQ-12** (topology placement:
+app-level vs. per-data-type) in one move — they are the same question framed at two levels.
+
+**The choice.** `topology` is a **closed structural attribute of each data type**, parallel to
+`cardinality` and `source`. The top-level `topology` field is **dropped**. The app's distribution
+mode is whatever its data types add up to.
+
+**A′-symmetric without a new implication kind.** Each data type is reached through a requirement,
+so topology is reached through the data type, which is reached through requirements: the same
+closed-top symmetry DQ-6 chose for nav. The discarded Option 2-as-written ("a sharing answer
+*implies* a topology") would have needed a new kind of edge ("requirement R implies topology T");
+this resolution does not — topology rides existing edges as another structural attribute on the
+data type, set by a closed template in the data-type sub-flow.
+
+**Required and explicit per data type — no silent defaults.** Every data type carries an explicit
+topology value (one of `single-writer` / `multi-writer-merge` / `appview` / `read-appview`). The
+wizard always asks. The trace graph shows the choice — no `single-writer` default that hides the
+fact from the document.
+
+**No co-spec extension needed for #2.** The data-type sub-flow's closed topology template
+("Who writes this data?", four-value closed set) takes its answer by re-supplying the co-spec text —
+"shared between two known users" → `multi-writer-merge` — exactly like cardinality re-supplies
+"I need multiple lists" → `collection`. No new user-voice Answer node is needed; the no-invention
+rule holds because the closed-template answer is a structural choice, not a domain-specific
+question.
+
+**Mixed apps are the normal case.** The canonical illustration is the *user-settings-on-shared-
+grocery* case: `grocery-item` and `List` carry `multi-writer-merge`, while a future `UserSettings`
+data type would carry `single-writer`. #9 also mixes (e.g. Rating shared, Person single-writer).
+Topology mixes freely across data types; the framework imposes no inter-type compatibility rule.
+
+**Dataless apps still omit topology automatically.** No data types → nothing for topology to attach
+to → the field is absent app-wide. The DQ-4 ratification ("a fully dataless app omits topology")
+holds, now as a structural consequence rather than a top-level special-case rule.
+
+**Implications for the example slate.** #1's emitted `.appspec.json` is re-emitted under the new
+shape (topology on each data type, top-level field gone). #2 is *partly* unblocked: topology values
+on `grocery-item` and `List` are now settable from the existing co-spec; the three sharing-machinery
+walls (DQ-9 identity, DQ-10 tombstones, DQ-11 merge rule) remain Red. #5/#6/#9, when their runs
+reach data-typing, will set their respective topology values on each data type.
+
+**To apply:** `schema/v0.md` — drop the top-level `topology` field; add a required
+`topology: "single-writer" | "multi-writer-merge" | "appview" | "read-appview"` slot to each
+`dataTypes[]` entry; update the DQ-4 reference text (the dataless-omits rule now follows
+structurally). `wizard-flow.md` — add a closed topology template to the data-type sub-flow
+(T7-T9 region). `examples/apps/01-grocery-list-single-user.appspec.json` — re-emit with topology
+on each data type. `examples/queue.md` and `examples/apps/02-grocery-list-shared.md` — reflect
+#2's partial unblock (still blocked on DQ-9/10/11). `decisions-queue.md` — mark DQ-8 and DQ-12
+promoted. `coverage-matrix.md` — the topology axis values (`single-writer`,
+`multi-writer-merge`, `appview`, `read-appview`) are unchanged; only their location in the
+document moves.
+
+## 2026-05-28 — Cross-repo record identity is a per-data-type choice on multi-writer-merge types (DQ-9)
+
+Resolves **DQ-9** (how two writers' records denote "the same thing" across repos). The framework
+provides a small closed-set primitive on each `multi-writer-merge` data type — not an invite UI,
+not a grant record type, not silent name-matching.
+
+**The choice.** Each data type with `topology: "multi-writer-merge"` carries a required
+**`mergeIdentity`** slot, with exactly two shapes:
+
+- **`"per-record"`** — each write across repos is a distinct entity in the merged view. The
+  default for items, events, posts, audit-log entries. ATProto's native single-writer-per-repo
+  identity (the rkey/AT-URI) is the identity; merged views just show all writes alongside.
+- **`{ "sharedKey": "<fieldName>" }`** — records with the same value in the named field are
+  treated as the same entity across repos. The user picks which existing field of the type is
+  the key. Suitable for shared containers (lists, settings, profile-like records).
+
+**No new field type, no new record type, no invite ceremony.** Honors no-invention: the user
+nominates an existing field, or accepts the per-record default. Honors closed-top: two values;
+the wizard always knows what to offer.
+
+**Per-data-type, not per-app.** Same shape as topology (DQ-8/DQ-12): an app's data types can
+mix freely. #2's `dt-list` carries `mergeIdentity: { sharedKey: "name" }` (two users' "Target"
+lists merge into one); `dt-item` carries `mergeIdentity: "per-record"` (both users adding "milk"
+produces two items, since that matches typical shared-shopping UX). A future setting type would
+likely be `{ sharedKey: "key" }` or similar.
+
+**Scope: required iff `topology: "multi-writer-merge"`.** For `single-writer` there is no merge;
+for `appview`/`read-appview` identity questions exist but no current example exercises them, so
+the slot is **deferred** there (accrete-from-examples — extend additively when #6/#9 land). A
+data type with non-merge topology omits `mergeIdentity`.
+
+**Wizard authoring — T14 (two-step closed template).** Fires when a new data type's topology is
+set to `multi-writer-merge` (T13). No co-spec extension required.
+
+  *Step 1 (closed-choice):*
+  > "If two users each have a [Type Name], when should they count as the SAME [Type Name] across
+  > both of them?"
+  > — *When a field of theirs matches* → Step 2
+  > — *Never — each user's [Type Name] stays separate* → set `mergeIdentity: "per-record"`
+
+  *Step 2 (closed list of the type's fields):*
+  > "Which field decides they're the same?"
+  > — pick one of the type's existing `fields[]` → set
+  >   `mergeIdentity: { sharedKey: "<fieldName>" }`
+
+**User-coordination edge case (known, accepted).** Two users may independently pick the same
+sharedKey value for unrelated records (one's "Personal" to-do list and the other's "Personal"
+grocery list both happen to be named "Personal"). The framework can't prevent this; the wizard
+should surface it as an explicit consequence when sharedKey is chosen ("lists with the same name
+will merge across users — by design"). The brittleness is real but proportionate to the
+simplicity gain over the heavier alternatives (mutual-grant or invite records).
+
+**Sets up DQ-10 and DQ-11.** Identity is the foundation; tombstones (DQ-10) reference an
+identity, and merge rules (DQ-11) operate on records grouped by it. With DQ-9 ratified those two
+become smaller, more concrete decisions — DQ-10 picks whether a tombstone is a per-rkey marker
+(under `per-record`) or a sharedKey-value marker (under `sharedKey`); DQ-11 picks the conflict
+resolution within identity-groups.
+
+**To apply:** `schema/v0.md` — add a `mergeIdentity: "per-record" | { sharedKey: string }` slot
+to each `dataTypes[]` entry, required when `topology: "multi-writer-merge"`, omitted otherwise.
+`wizard-flow.md` — add T14 (two-step) in the data-modeling sub-flow, queued by T13 when
+multi-writer-merge is chosen. `examples/apps/02-grocery-list-shared.md` — `dt-list:
+{ sharedKey: "name" }`, `dt-item: "per-record"`; #2 partly further unblocked, still on DQ-10/11.
+`decisions-queue.md` — mark DQ-9 promoted.

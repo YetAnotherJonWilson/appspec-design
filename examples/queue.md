@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-05-24._
+rather than guessing. _Updated 2026-05-28._
 
 ## Status legend
 
@@ -32,8 +32,8 @@ section — known stop points; a run may surface others.
 
 | # | App | File | Status | Prereq | Gated by | Expected Red walls |
 |---|---|---|---|---|---|---|
-| 1 | Grocery list (single user) | `apps/01-grocery-list-single-user.md` | `in-progress` | — | — | DQ-6 + DQ-7 **ratified** 2026-05-27 (navigation = view-level structure; realization = `componentType` \| `inlayComponentRef`, render derived). Unblocked; co-spec extension (v2 item read = **A4**) green-lit 2026-05-27; ready for the completion run (emit true-document, enter coverage) |
-| 2 | Grocery list (shared) | `apps/02-grocery-list-shared.md` | `pre-spec` | #1 | — | shared-list identity, tombstone modeling, merge rule (meta-pattern); topology app- vs per-type (note) |
+| 1 | Grocery list (single user) | `apps/01-grocery-list-single-user.md` | `complete` | — | — | (all ratified) DQ-6/DQ-7 cleared and A4 green-lit; self-contained true-document emitted, coverage entered |
+| 2 | Grocery list (shared) | `apps/02-grocery-list-shared.md` | `blocked` | #1 | DQ-10, DQ-11 | tombstone modeling (DQ-10), merge rule (DQ-11). **Resolved 2026-05-28:** DQ-8 + DQ-12 (topology per-data-type, T13); DQ-9 (mergeIdentity per-data-type, T14 — dt-list = sharedKey "name", dt-item = per-record) |
 | 3 | Meditation timer | `apps/03-meditation-timer-single-user.md` | `pre-spec` | — | — | OQ3/P5 (timer = `do`?), P6 (intervals embed vs. ref), OQ4 (external video); file/blob field (note) |
 | 4 | Static info page | `apps/04-static-info-page.md` | `complete` | — | — | (all ratified) DQ-2/DQ-3/DQ-4/DQ-5 cleared; self-contained true-document emitted, coverage entered |
 | 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `pre-spec` | — | — | existing-lexicon binding shape; OQ2 read-on-`do` datapoint (may not block) |
@@ -49,16 +49,22 @@ blocks is still useful.
 
 - **#4 — DONE (2026-05-25).** First `complete` example; coverage entered. Validated the full loop
   including the complete + coverage path.
-- **#1 — Grocery list — RUN 2026-05-25 (blocked) → DQ-6 + DQ-7 RATIFIED 2026-05-27.** Now
-  **unblocked**: navigation is view-level structure (the picker→list movement is **drill-down**, not
-  a navigate requirement) and a component's realization is `componentType` | `inlayComponentRef`
-  (render derived). The **co-spec extension** (v2 item read, recorded as **A4**) is **green-lit (2026-05-27)**. The
-  immediate next action is the **completion run** — emit the self-contained `.appspec.json`, set
-  `complete`, and enter coverage.
-- **#3, #5 — isolation runs.** Each isolates one hard factor (widget / blob / nesting; read-
-  appview). Expect a few Reds each.
-- **#6 → #9, #2.** #9 needs #5 **and** #6 complete. #2 needs #1 complete (the differential over
-  #1). #7 is gated on the overload split (DQ-1), itself gated on #9's cardinality coverage.
+- **#1 — DONE (2026-05-27).** Second `complete` example; coverage entered. Self-contained
+  `.appspec.json` true-document emitted at `examples/apps/01-grocery-list-single-user.appspec.json`.
+  Confirms DQ-6 (drill-down as view-level structure) and DQ-7 (`componentType` realization with
+  render derived) on a data app, and ticks the committed combo **`data:new-lexicon`, hand-authored**
+  — the true-document test on a data app. Unblocks #2 (its prereq).
+- **#2 — BLOCKED (2026-05-27, partly unblocked 2026-05-28).** First interview pass surfaced five
+  Reds; **DQ-8 + DQ-12 + DQ-9 ratified 2026-05-28** — topology per data type (T13); cross-repo
+  identity per data type as a `mergeIdentity` slot (T14: `per-record` | `{ sharedKey: field }`).
+  For #2: `dt-list` = `{ sharedKey: "name" }`; `dt-item` = `per-record`. **DQ-10 / DQ-11**
+  (tombstone modeling, merge rule) remain blocking. After those ratify, the completion run emits
+  #2's `.appspec.json` with the full multi-writer-merge layer applied.
+- **#3, #5 — isolation runs (now the next runnable choices).** Each isolates one hard factor
+  (widget / blob / nesting; read-appview). Expect a few Reds each. **Either is a legal next
+  run** — neither depends on #2's resolution.
+- **#6 → #9.** #9 needs #5 **and** #6 complete. #7 is gated on the overload split (DQ-1), itself
+  gated on #9's cardinality coverage.
 
 This is a recommendation, not a constraint: per block-on-Red, any runnable example is a legal
 next run.
@@ -66,9 +72,12 @@ next run.
 ## Run protocol (block-on-Red)
 
 1. **Pick** the next runnable example (prereqs `complete`, not gated). See *Next up*.
-2. **Delegate** to the `wizard-interviewer` subagent (`.claude/agents/wizard-interviewer.md`),
-   passing that example's file. The intent is already agreed — the subagent runs the flow over
-   it, it does not invent new intent (co-spec rule, `decisions.md`/autonomy plan).
+2. **Read, then delegate.** First read that example's `apps/NN-*.md` yourself — its status
+   header and the agreed co-spec (including any agreed co-spec extensions) — so the brief is
+   grounded and you can sanity-check the run against intent. Then **delegate** to the
+   `wizard-interviewer` subagent (`.claude/agents/wizard-interviewer.md`), passing that example's
+   file. The intent is already agreed — the subagent runs the flow over it, it does not invent
+   new intent (co-spec rule, `decisions.md`/autonomy plan).
 3. The subagent applies `wizard-flow.md` templates, makes **only Green** graph edits and logs
    them, and **queues every Red** to `notes/decisions-queue.md` with full context — never a
    chosen lean. It updates this file's status row for the example.
@@ -80,6 +89,33 @@ next run.
    the subagent enters the example's axis tags in `notes/coverage-matrix.md` (ledger + boxes).
 6. **Repeat.** The slate may grow if a run leaves a matrix axis uncovered (`coverage-matrix.md`:
    "find an uncovered value").
+
+## Leaving a session (exit checklist)
+
+A session can end at any time, so the **last act before stopping** is to leave the standing
+resume surfaces current — so the *next* session resumes from `README.md` (resume path) + this
+file's *Next up* **alone**, with no bespoke handoff note. Needing such a note is the symptom of
+this checklist being skipped. Invoke it with **`/wrap-up`** (`.claude/commands/wrap-up.md` drives
+these steps).
+
+**Owner:** the running session — the main Claude instance and the user, together. The
+`wizard-interviewer` subagent never edits `notes/decisions.md`, `notes/open-questions.md`,
+`notes/wizard-flow.md`, or `schema/v0.md`; keeping them current is the session's job and the user
+is the ratifier.
+
+1. **Promote the decided Reds.** For each `notes/decisions-queue.md` item the user ruled on this
+   session: promote the conclusion into `notes/decisions.md`, update `notes/open-questions.md` (a
+   resolved OQ keeps its line for history), and mark the queue entry `promoted`/`dropped`.
+2. **Propagate into the schema/flow pair.** Reflect every newly-ratified decision in **both**
+   `schema/v0.md` and `notes/wizard-flow.md`, then confirm `decisions.md` ⇄ schema ⇄ flow are in
+   sync — the flow must not lag the decisions (that gap is what forced a hand-listed
+   `wizard-flow.md` into a prior handoff note).
+3. **Update the pointers.** Set *Next up* and the Slate status rows to the real next action, with
+   whatever blocks it named.
+4. **Refresh the README.** If its Current-status prose changed, update it and re-date the stamp.
+5. **Final gate.** Confirm the README resume path + *Next up* alone reconstruct what a handoff
+   note would say. If they don't, a step above is unfinished — complete it, or record the gap
+   knowingly, before stopping.
 
 ## Coverage debt (what the slate must still demonstrate)
 

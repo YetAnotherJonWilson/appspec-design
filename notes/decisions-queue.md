@@ -399,3 +399,308 @@ linked OQ/P, without replaying the run.
 - **Blocks:** #1 emitting its self-contained `.appspec.json` true-document (the chain is built and
   Green; only c1/c2's render encoding is open) and reaching `complete`. Generalizes to every
   data-bound example (#1, #2, #5, #6, #9). Does **not** block #1's descriptive chain.
+
+### DQ-8 — How does the sharing/topology layer enter the answer-driven flow (A′)?
+
+- **Raised by:** example #2 (`examples/apps/02-grocery-list-shared.md`) — 2026-05-27. First run, the
+  differential-over-#1.
+- **Status:** **promoted → `decisions.md` 2026-05-28** (resolved together with DQ-12). Topology is a
+  property of the data type, not the app: a closed structural attribute on each `dataTypes[]` entry,
+  set by a closed template in the data-type sub-flow. A′-symmetric without a new implication kind;
+  no co-spec extension needed for #2; required & explicit per data type.
+- **Maps to:** a new question about A′ (the strict-chain decision, `decisions.md` 2026-05-25) and
+  the `topology` field's relationship to the chain (`schema/v0.md` top-level slot). Touches the
+  closed-top/open-bottom line and OQ1's already-closed strict reading. **Not** pre-listed in the
+  example's *Where a run will block* (a surfaced wall the run hit beyond the three noted Reds; it
+  precedes them — those three depend on a model into which the sharing layer is allowed to be
+  authored at all).
+- **What the run hit:** the co-spec authorizes `topology: multi-writer-merge` (fixed two-user
+  share, client-side repo merge, tombstones). The schema already has `topology` as a top-level
+  field, and #1 set `topology: single-writer` directly off the co-spec — no requirement edge.
+  Trying to extend #2's graph beyond the #1 baseline immediately raises the question: **how does
+  the sharing intent enter A′?** The co-spec gives framework prose ("shared between two known
+  users") but does **not** supply a user-voice answer like "I want to share my lists with my
+  partner" — per no-invention (`decisions.md` 2026-05-18, 2026-05-16), the wizard cannot
+  manufacture one. So the sharing layer's authoring path is undefined: either topology is
+  app-config that bypasses A′, or A′ admits a route by which a sharing answer decomposes into
+  requirements that imply topology, or `topology` itself is reached through a requirement
+  (analogous to how a data-shape answer reaches the data column *through* requirements per the
+  A′ resolution). #1 leaned on `topology` as silently app-level config because `single-writer` is
+  the default behavior; #2 cannot rely on that — every value of `topology` other than
+  `single-writer` is a meaningful claim that should have authoring provenance.
+- **Options:**
+  - **Topology is app-level configuration, outside A′.** The user sets `topology` directly on
+    the app (not through an answer/requirement). Pro: matches how the schema is already shaped
+    (a top-level field, not a downstream-of-requirement field); preserves A′'s strict
+    answer→requirement chain. Con: the sharing layer is then *not* on the trace graph the
+    framework is built to teach — provenance is absent for the most consequential per-app
+    structural choice; an aggregator/validator sees `multi-writer-merge` with no record of why.
+    Pulls topology out of the answer→requirement-driven model the framework otherwise insists on.
+  - **Topology is reached through requirements (A′-consistent).** A sharing-shaped answer ("I
+    want this list shared with my partner") decomposes into requirements that imply
+    `multi-writer-merge` topology — symmetric to the A′ treatment of data-shape and navigation
+    (both reached *through* requirements). Pro: trace-visible authoring; consistent with the A′
+    pattern across data, nav, and now topology; the closed chain becomes uniform on all
+    structural facets. Con: needs a new *kind* of implication ("requirement R implies topology
+    T") the chain does not yet model; opens "what shape of requirement implies which topology?";
+    the co-spec did **not** supply a user-voice answer for this, so the example cannot proceed
+    without a **co-spec extension** (a new agreed answer like "I want this list shared between
+    me and my partner").
+  - **Topology is a hybrid: app-level value, with a recorded provenance answer if any.** The
+    field stays app-level; if the user reached the value via an answer that named sharing intent,
+    that answer is recorded with an annotation linking it to the topology setting (not through
+    A′ — a sibling provenance edge). Pro: keeps the schema shape, adds light provenance. Con: a
+    new edge kind sits beside A′ ("structural-provenance"), partially undoing A′'s uniformity;
+    requires defining when a topology-setting answer is recognized (and the wizard cannot parse
+    it — no-AI — so this likely needs a structured topology-setting interaction, which is
+    option 1 with extra book-keeping).
+- **At stake:** whether **every structural facet of an AppSpec — data shape, navigation,
+  topology — is reached through the same A′ chain**, or whether topology is the exception that
+  rides as app-level config. Sets the model for `topology:multi-writer-merge`, `topology:appview`,
+  and `topology:read-appview` (i.e. #2, #5, #6, #9 — most of the slate's distributed apps), and
+  whether the trace UI shows authoring provenance for an app's distribution mode. The closed-top
+  symmetry decided for nav and data in DQ-6 was a load-bearing call; the topology version is the
+  same question one layer up. Wrong call either pulls topology off the trace graph (option 1) or
+  needs a new wizard interaction the co-spec does not authorize without an extension (option 2).
+- **What would resolve it:** a ruling on whether `topology` is set through an
+  answer→requirement chain (and if so, the kind of requirement/implication involved — a
+  "topology" requirement type? a structural decomposition rule?) or kept as app-level config
+  off the chain. If through-the-chain, a co-spec extension for #2 supplying the user-voice
+  sharing answer is needed before #2 can extend its graph past the baseline.
+- **Blocks:** #2's entire sharing-layer authoring (any extension beyond the #1 baseline; even
+  the Green `topology: multi-writer-merge` value setting depends on knowing whether it has an
+  authoring path or is silently app-config). Cascades to whether DQ-9/DQ-10/DQ-11 (shared-list
+  identity, tombstone modeling, merge rule) need answer/requirement provenance or are
+  structural-config decisions. Generalizes to every distributed-topology example (#2, #5, #6, #9).
+
+### DQ-9 — Shared-list identity across repos: how do two writers agree on "the same list"?
+
+- **Raised by:** example #2 (`examples/apps/02-grocery-list-shared.md`) — 2026-05-27. The
+  differential-over-#1 sharing layer.
+- **Status:** **promoted → `decisions.md` 2026-05-28**. Per-data-type `mergeIdentity` slot on
+  multi-writer-merge data types: `"per-record"` (default for items/events; each write distinct)
+  or `{ sharedKey: "<fieldName>" }` (records with matching field value merge across repos). User
+  nominates an existing field; no new field type, no new record type, no invite UI. Wizard
+  authoring is the two-step **T14** template (yes/no, then field pick). For #2: `dt-list` =
+  `{ sharedKey: "name" }`; `dt-item` = `"per-record"`. Sets up DQ-10/11 as smaller decisions.
+- **Maps to:** a new modeling-fork question downstream of `topology:multi-writer-merge`
+  (`coverage-matrix.md` A7). Touches the inherited data-modeling vocabulary (`dataTypes[]`,
+  `reference`/`refTarget` in `schema/v0.md`) and possibly extends it. Matches the example's
+  pre-identified **shared-list identity** wall. No prior DQ covers it.
+- **What the run hit:** the co-spec has both users writing `List` and `grocery-item` records to
+  their own ATProto repos. For both to add items to "the Target list" they must agree this is
+  the **same** list. Each user's repo independently contains a `List` record; nothing in the #1
+  model says how those two records denote one identity. The co-spec asserts the *outcome*
+  (merged view shows one Target list) but does **not** specify the identity mechanism. No
+  inherited concept exists in `wizard.ts` for cross-repo identity (verified by search). The
+  graph cannot be extended to model how `dt-list` records co-refer across two repos without
+  picking the model.
+- **Options:**
+  - **Shared list ID (UUID/external identifier).** Both users' `List` records carry a
+    framework-blessed shared id (a UUID, or a content-hash, or a co-spec-defined identifier
+    field). Two `List` records merge iff their shared-id matches. Pro: simple data-shape addition
+    (one new field on the `List` type, or a system field); the merge rule has a clear key. Con:
+    requires answering how the id is *created* and *propagated* — does user A pick the id and
+    tell user B? does the wizard generate one? — which is itself an authoring question with no
+    inherited handling; introduces a new field-type or system-field concept.
+  - **Mutual grant / capability record.** A separate record type ("grant" / "share") in each
+    repo names the other repo as a writer for a specific list — the list-identity is the *pair
+    of grants*. Pro: models the sharing as a first-class record (more honest about ATProto's
+    single-writer repos); the spec gains a sharing primitive. Con: adds a record type the
+    co-spec did not name; the merge rule is more complex (resolve identity via the grant edges);
+    overkill for a fixed two-user case.
+  - **Invite record / pairing.** One user creates an "invite" record; the other repo accepts it
+    by writing a paired record; subsequent `List` records under that invite are co-identified.
+    Pro: matches a familiar UX pattern. Con: introduces an interactive sharing flow the co-spec
+    explicitly does not specify (the co-spec gives "two known users" as a fixed starting state,
+    no invite UI); inventing this is forbidden.
+  - **Implicit identity by name within the participant set.** Within a fixed two-user pair,
+    `List` records with the same `name` field are the same list. Pro: simplest — no new schema
+    or data; uses the existing `name` field as the merge key. Con: brittle (rename collisions);
+    no first-class identity construct; merges silently across same-named-but-distinct lists;
+    arguably under-specifies what the framework owes the app.
+- **At stake:** the **data-layer primitive for cross-repo identity** in
+  `topology:multi-writer-merge` (and likely also `topology:appview`). Sets whether the schema
+  gains a shared-id field type, a grant/share record kind, or relies on existing fields. Defines
+  what every multi-writer-merge app must include to be coherent — this is foundational data
+  modeling, not optional sugar. Wrong call either burdens every shared app with an invented
+  ceremony (option 2/3) or leaves the merge undefined (option 4) or adds schema surface
+  prematurely (option 1's id field/type).
+- **What would resolve it:** a ruling on whether shared-record identity is (a) a new
+  framework primitive (system-field/shared-id type, or a grant/invite record kind), (b) authored
+  by the user via existing field-types (the implicit-by-name path), or (c) deferred entirely as
+  out-of-spec (a meta-pattern call: "the framework declares the topology; the identity scheme is
+  per-app implementation"). Likely needs DQ-8 ratified first (whether topology has authoring
+  provenance affects whether identity does too).
+- **Blocks:** #2's sharing-layer data model; the `topology:multi-writer-merge` coverage tag;
+  generalizes to every shared app (#6 review board, #9 social).
+
+### DQ-10 — Tombstone modeling: separate record type vs. field/state on the item
+
+- **Raised by:** example #2 (`examples/apps/02-grocery-list-shared.md`) — 2026-05-27.
+- **Status:** queued.
+- **Maps to:** a new modeling-fork question. Touches `dataTypes[]` shape in `schema/v0.md`
+  (whether a new "tombstone" kind of record-type concept appears, or whether existing field
+  types suffice). Matches the example's pre-identified **tombstone modeling** wall. No prior DQ
+  covers it.
+- **What the run hit:** the co-spec says removal is a **tombstone**, not a delete — so that a
+  merge cannot resurrect a removed item. The co-spec names the *outcome* (tombstones survive
+  merge) but does not specify whether a tombstone is:
+  - a **separate record type** (e.g. a `grocery-item-tombstone` lexicon, written when an item is
+    removed, holding a reference to the removed item's id), or
+  - a **state field** on the existing `grocery-item` (a `deleted: yes-no` field, or a `status`
+    enum), or
+  - a **per-membership event record** (a `list-membership-event` type with `added`/`removed`
+    states), or
+  - something else entirely (a control-plane construct outside `dataTypes[]`).
+  No `grocery-item` tombstone records can be authored, and the merge rule (DQ-11) depends on
+  this — both `r1` ("add an item") and any future "remove an item" requirement need to know
+  what record is written on removal.
+- **Options:**
+  - **Separate tombstone record type.** A new data type (e.g. `grocery-item-tombstone`) with a
+    reference to the removed item's id (and possibly the removing user). Pro: data-pure (no
+    soft-delete state polluting the live record); the merge can union live records and tombstone
+    records cleanly; matches ATProto's append-only-ish event model. Con: every removable record
+    type needs a paired tombstone type — schema doubles; introduces "reference to a removed
+    id" which the current `reference` field type doesn't quite express (the target is gone);
+    adds modeling complexity.
+  - **`deleted: yes-no` field on the item.** Each item carries a soft-delete flag; merge logic
+    treats `deleted: true` as a tombstone (winner over `deleted: false`). Pro: single record
+    type; no new schema surface; minimal. Con: the record *is* still there in the repo (just
+    flagged), not a removal — clashes with the co-spec's "removal" framing; conflates *state* with
+    *event*; doesn't capture *who* removed it.
+  - **Status enum on the item (`active` / `tombstoned`).** Like (2) but as an enum, anticipating
+    other states. Pro: extensible. Con: requires an `enum` field type the schema doesn't have
+    (OQ-flow-2 deferral); otherwise same as (2).
+  - **Per-item event log (membership/lifecycle events).** A `list-membership-event` record type
+    captures add/remove events; the item itself has no state; merged view is a fold over events.
+    Pro: clean event-sourcing model; merge becomes trivial fold; tombstones are just removal
+    events. Con: heavy modeling shift — items as state vs. items as event-folds — pushes
+    complexity onto every shared data type and onto how `do` requirements like "add an item"
+    realize.
+  - **Out of declarative scope (meta-pattern).** Tombstones are an implementation detail of the
+    `multi-writer-merge` topology — the spec declares "this is a multi-writer-merge app," and
+    *how* removal/merge are realized is implementation behind that topology, like a Timer's
+    countdown logic (`decisions.md` 2026-05-24 meta-pattern). Pro: keeps the spec declarative;
+    matches the established "declare presence + I/O shape, logic is implementation" line. Con:
+    "what record gets written on remove" is *user-visible data shape*, not behavior — pushing
+    it out of scope leaves the data model under-described; a hand-authored true-document for #2
+    would then lack a tombstone schema and break the self-contained property.
+- **At stake:** the **data-shape primitive for state-vs-event** in shared topologies. Sets
+  whether the schema needs a tombstone-record concept, a soft-delete field convention, an enum
+  type, an event-sourcing pattern, or treats lifecycle entirely as implementation. Affects every
+  removable data type in every multi-writer-merge / appview app — likely the whole social slate
+  (#2, #6, #9). Wrong call either over-engineers (option 4) or under-describes (option 5) or
+  pollutes data shape with control flags (option 2/3).
+- **What would resolve it:** a ruling on which modeling shape tombstones take in the schema,
+  and whether new field/record concepts are needed (e.g. tombstone-record-kind, enum type,
+  membership-event type). Connects to DQ-11 (merge rule depends on tombstone shape).
+- **Blocks:** #2's removal/tombstone modeling; the merge-rule encoding (DQ-11); generalizes to
+  every multi-writer-merge / appview app's lifecycle.
+
+### DQ-11 — Merge rule: declared intent in the spec, or out-of-scope logic?
+
+- **Raised by:** example #2 (`examples/apps/02-grocery-list-shared.md`) — 2026-05-27.
+- **Status:** queued.
+- **Maps to:** a new question about the **meta-pattern boundary** (`decisions.md` 2026-05-24,
+  "Behavior is declared by reference; its logic is implementation"). Touches both `topology` and
+  `dataTypes[]` in `schema/v0.md`. Matches the example's pre-identified **merge rule** wall and
+  the note that the merge *logic* is implementation; the *intent* may be declared. No prior DQ
+  covers it; closest cousin is DQ-10 (tombstones), which it sits atop.
+- **What the run hit:** the co-spec asserts that on merge, "a removal can't resurrect a removed
+  item" — i.e. tombstones win over live records — but says nothing else about merge semantics
+  (what happens when both users edit the same item? add the same item twice? rename a list
+  divergently?). The schema's `topology: multi-writer-merge` declares the *fact* of merge; it
+  carries no per-merge-rule slot. Two questions sit here:
+  - **What part of the merge rule, if any, is declared in the spec?** (presence and shape vs.
+    full semantics)
+  - **Is the merge rule per-data-type or per-app?** (a `List` and a `grocery-item` may want
+    different rules.)
+- **Options:**
+  - **Out-of-declarative-scope entirely (meta-pattern).** The spec declares
+    `multi-writer-merge`; the merge rule is implementation, like a recommendation algorithm
+    (`decisions.md` 2026-05-24). Pro: consistent with the meta-pattern; keeps the spec
+    declarative. Con: the co-spec asserts a specific rule ("tombstones win") that the spec
+    therefore *cannot* encode — leaves the most important merge guarantee invisible to
+    validators/aggregators; weakens the self-contained property for shared apps.
+  - **Declare a merge-rule reference per topology.** The `topology: multi-writer-merge` setting
+    carries a `mergeRule` slot whose value is a closed-set name (`last-writer-wins` /
+    `union-with-tombstones-winning` / …) — the meta-pattern shape (declare by reference). Pro:
+    fits the meta-pattern's "declare presence + I/O shape, by reference"; gives validators a
+    rule name to consult; closed-top vocabulary keeps it framework-owned. Con: introduces a new
+    closed-top set (merge rules) that must enumerate the realistic options; one app-level rule
+    may not fit when different data types want different rules.
+  - **Declare per-data-type merge rules.** Each data type carries its own merge rule (the
+    `List` type and `grocery-item` type might pick different rules). Pro: matches the
+    topology-placement question (the **NOTE** in the example file about app-level vs. per-type
+    topology); flexible. Con: more schema surface; complicates the "topology is one field"
+    shape; cascades into DQ-8 (is topology itself per-type?).
+  - **Declare merge *intent* in prose, not as a rule reference.** A free-text field on the
+    topology slot describes what the merge should achieve (e.g. "tombstones win, additions
+    union"). Pro: maximally descriptive. Con: free-text is opaque to validators; against the
+    no-AI / closed-top stance.
+  - **Tombstone-shape determines merge rule (no separate merge declaration).** If DQ-10 picks
+    an event-sourcing or tombstone-record model, the merge rule is implied by the shape (fold
+    events / union live with tombstones-winning). Pro: no new schema slot. Con: couples DQ-10
+    and DQ-11 tightly; doesn't let two apps with the same data shape pick different merge rules.
+- **At stake:** how much of the **distributed-app behavior contract** lives in the spec vs.
+  implementation. This is the social-app version of the OQ5 question for computed methods —
+  what shape of behavior gets a declarative slot? Affects every `multi-writer-merge` / `appview`
+  app's coherence as a self-contained true-document. Wrong call either bloats the schema with
+  rule slots that don't generalize, or pushes the most consequential per-app guarantee
+  (correctness of merge) outside the spec where a hand-author can't see it.
+- **What would resolve it:** a ruling on (a) whether merge rules are declared in the schema
+  (and if so, in what shape — closed-set reference, per-data-type, etc.), and (b) the
+  meta-pattern alignment (is "merge rule" of the same kind as "recommendation algorithm" — pure
+  implementation — or of the same kind as "data type" — declared shape?). DQ-10 must be
+  ratified first or in tandem.
+- **Blocks:** #2's tombstone/merge semantics; the `topology:multi-writer-merge` coverage tag's
+  completeness; generalizes to every distributed app.
+
+### DQ-12 — Topology placement: app-level singleton vs. per-data-type
+
+- **Raised by:** example #2 (`examples/apps/02-grocery-list-shared.md`) — 2026-05-27. Listed
+  in the example as a **NOTE** (not pre-identified as a Red wall, but the run brushed it).
+- **Status:** **promoted → `decisions.md` 2026-05-28** (resolved together with DQ-8, same question
+  at two levels). Per-data-type wins: `topology` is a closed structural attribute on each
+  `dataTypes[]` entry; the top-level field is dropped. Required & explicit per data type; the
+  canonical illustration is user-settings (single-writer) layered onto shared grocery
+  (multi-writer-merge). Mixed apps are the normal case.
+- **Maps to:** a new schema-shape question. Touches the `topology` field placement in
+  `schema/v0.md` (currently app-level singleton). Matches the example's pre-identified
+  **topology placement** NOTE. No prior DQ covers it.
+- **What the run hit:** `topology` is currently a top-level app field with one value
+  (`schema/v0.md` line 26). #2's co-spec describes a *uniformly* shared app — every data type
+  (both `List` and `grocery-item`) is multi-writer-merge — so a single app-level value suffices.
+  But the existence of #2 alongside future apps that **mix** topologies (e.g. a shared list app
+  where each user also has a private settings record — single-writer config beside
+  multi-writer-merge shared data) raises the placement question for the schema as a whole. It is
+  flagged in the example file as a NOTE because the #2 run doesn't strictly *need* to resolve it
+  (#2 is uniformly shared), but every future mixed-topology app does. Tracking it now while
+  shared-app modeling is fresh.
+- **Options:**
+  - **Keep `topology` app-level only.** A single field; apps with mixed needs either pick the
+    dominant topology or are factored into multiple apps. Pro: schema simplicity; the matrix's
+    A7 axis already reads as app-level. Con: forces apps that genuinely mix (shared user data +
+    private settings) into either a single-axis claim that misrepresents one half, or into two
+    separate apps that aren't conceptually one.
+  - **Per-data-type `topology` field.** Each `dataTypes[]` entry carries its own `topology`
+    value; the app-level field is dropped (or becomes a roll-up). Pro: faithful to mixed apps;
+    composes with DQ-10/DQ-11 cleanly (each type's tombstone/merge rule is local). Con: most
+    apps have one topology — every spec carries N copies of the same value; the coverage axis
+    becomes per-type, not per-app.
+  - **Hybrid: app-level default + per-data-type override.** `topology` stays app-level (one
+    default value), and each `dataTypes[]` may carry an override. Pro: simple apps stay simple;
+    mixed apps can express the mix. Con: two places to set the same field; consumers must walk
+    both; the matrix-axis semantics are murky (do we tag by app default or per-type?).
+- **At stake:** the **schema-level placement of topology** for mixed-topology apps. Doesn't
+  affect #2 specifically (which is uniformly shared) but does affect every later distributed
+  app (#5 may mix `read-appview` with a private setting, #6 mixes `appview` aggregation with
+  per-user data, etc.). A wrong call now either prevents mixed apps from being modeled honestly
+  or balloons the schema for the common uniform case.
+- **What would resolve it:** a ruling on `topology`'s placement and (if per-type or hybrid) how
+  the A7 coverage axis is tagged. A schema-shape decision (the subagent does not edit the
+  shape). Coupled with DQ-8 (whether topology has authoring provenance via A′ at all) and
+  DQ-11 (per-type merge rules); decide together.
+- **Blocks:** does **not** block #2 (uniformly shared). Surfaces for ratification ahead of the
+  first genuinely mixed-topology example (#5 / #6).

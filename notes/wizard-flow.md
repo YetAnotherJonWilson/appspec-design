@@ -26,6 +26,18 @@ structure**, authored by a new **navigation sub-flow (T10)** queued when ≥2 vi
 **component-realization step (T12)**: a component's render is *chosen* (a framework `componentType`
 or an Inlay ref) or, for `know`, composed as `contentNodes` — render is derived, not authored as raw markup.
 
+**Update 2026-05-28 (DQ-8 / DQ-12):** incorporated. Topology moved from app-level to per-data-type
+(closed structural attribute on each `dataTypes[]` entry), set by a new **topology template (T13)**
+that fires inside the data-modeling sub-flow alongside T7 (cardinality) — required & explicit, no
+silent default. A′-symmetric without a new edge kind: topology rides the existing requirement →
+data-type edge.
+
+**Update 2026-05-28 (DQ-9):** incorporated. Cross-repo record identity for multi-writer-merge data
+types lands as a per-data-type `mergeIdentity` slot, set by a new two-step **T14** template (queued
+by T13 when multi-writer-merge is chosen): step 1 picks `per-record` vs. `field-match`; step 2 (only
+when field-match) picks which existing field is the sharedKey. No new field type, no new record
+type, no invite ceremony.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -211,6 +223,48 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Mutation:** adds a field to the type. If a reference option is chosen, adds a
   typed edge to that DataType.
 - **Queues:** T9 again (offer another field) or exit sub-flow.
+
+### T13 — Set the data type's topology  *(grounded — decisions.md 2026-05-28 / DQ-8 + DQ-12)*
+
+- **Trigger:** a new DataType node exists; topology not yet set. Fires inside the data-modeling
+  sub-flow as a peer of T7 (cardinality) — both are closed structural attributes of the type.
+  Required & explicit; no silent default.
+- **Prompt:** "Who writes this data?" *(phrasing TBD — OQ-flow-3)*
+- **Response mode:** `closed-choice`.
+- **Options:** `single-writer` ("just me / just this user, in my own repo") / `multi-writer-merge`
+  ("a known set of people, each in their own repo — merged client-side") / `appview` ("aggregated
+  across many users, server-side") / `read-appview` ("read from someone else's appview"). *(Label
+  phrasing TBD.)*
+- **Mutation:** sets `dataTypes[].topology` on the type.
+- **Queues:** T9 (add fields) if not yet entered. Mixed-topology apps (e.g. shared lists +
+  per-user settings) are the normal case — each type's topology is set independently.
+
+### T14 — Set the data type's merge identity (only for multi-writer-merge)  *(grounded — decisions.md 2026-05-28 / DQ-9)*
+
+- **Trigger:** a DataType node exists with `topology: "multi-writer-merge"` set (queued by T13).
+  Not queued for any other topology — `single-writer` doesn't merge; `appview`/`read-appview`
+  identity is deferred.
+- **Two-step closed template** (no co-spec extension needed; structural choices throughout).
+
+  **Step 1 — `closed-choice` (yes/no shape):**
+  - **Prompt:** "If two users each have a *<Type Name>*, when should they count as the SAME
+    *<Type Name>* across both of them?"
+  - **Options:**
+    - "When a field of theirs matches" → queues Step 2.
+    - "Never — each user's *<Type Name>* stays separate" → sets `mergeIdentity: "per-record"`;
+      Step 2 is skipped.
+
+  **Step 2 — `closed-choice` over the type's existing fields:**
+  - **Trigger:** Step 1 was "matching field."
+  - **Prompt:** "Which field decides they're the same?"
+  - **Options:** each name in this DataType's `fields[]` (enumerated at runtime).
+  - **Mutation:** sets `mergeIdentity: { sharedKey: "<fieldName>" }`.
+
+- **Transparency note (wizard helper):** when sharedKey is chosen, the wizard surfaces the
+  user-coordination consequence ("two *<Type Name>*s with the same *<fieldName>* will merge
+  across users — by design"). This is not a confirmation step — just disclosure.
+- **Future:** if `appview`/`read-appview` examples surface identity needs (#6/#9), extend this
+  template's trigger and the option set additively rather than inventing a parallel mechanism.
 
 ### T10 — Navigation sub-flow: chrome navigation over the views  *(grounded — decisions.md 2026-05-27 / DQ-6; inherited navigation-subtypes)*
 

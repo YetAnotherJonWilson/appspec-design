@@ -111,9 +111,11 @@ multiplicity "the central design problem."
 
 ### A7 — Data topology (`topology:*`)
 
-How an app's data is owned and merged across users. Distinct from A4: A4 is *what* the
-data is (which lexicon), A7 is *how it is distributed*. ATProto repos are single-writer,
-so "shared" data is always reconstructed by merging repos.
+How a data type's records are owned and merged across users. Distinct from A4: A4 is *what*
+the data is (which lexicon), A7 is *how it is distributed*. ATProto repos are single-writer,
+so "shared" data is always reconstructed by merging repos. Per DQ-8/DQ-12 (2026-05-28),
+topology lives **on each data type**, not at the app level — an example covers an A7 value
+when at least one of its data types carries that value; a mixed-topology app covers multiple.
 
 | Value | Meaning |
 |---|---|
@@ -144,8 +146,8 @@ Cells where two axes interact in a way that stresses the schema. Each needs an e
 - [x] `arch:know-led` + `data:dataless` + `card:zero-datatype` — the static-content
       know-led app; tests the "first question commits to a paradigm" tension and the zero case.
       _(#4 Static info page.)_
-- [ ] `data:new-lexicon`, hand-authored — confirm a spec defining a new lexicon is
-      self-contained (the true-document test).
+- [x] `data:new-lexicon`, hand-authored — confirm a spec defining a new lexicon is
+      self-contained (the true-document test). _(#1 Grocery list — single-user.)_
 
 ---
 
@@ -154,9 +156,10 @@ Cells where two axes interact in a way that stresses the schema. Each needs an e
 Row per worked example; cells list the axis-values it exercises. Empty until the first
 example lands in `examples/`.
 
-| Example | req | arch | origin | data | view | card |
-|---|---|---|---|---|---|---|
-| #4 Static info page | `know` | `know-led` | `first-party` | `dataless` | `single` | `zero-datatype`, `answer-zero`, `one-to-one` |
+| Example | req | arch | origin | data | view | card | topology |
+|---|---|---|---|---|---|---|---|
+| #4 Static info page | `know` | `know-led` | `first-party` | `dataless` | `single` | `zero-datatype`, `answer-zero`, `one-to-one` | — |
+| #1 Grocery list (single user) | `do` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout` | `single-writer` |
 
 ---
 
@@ -166,33 +169,33 @@ Check a value when ≥1 example in the ledger exercises it.
 
 **A1 — Requirement type**
 - [x] `req:know` _(#4)_
-- [ ] `req:do`
+- [x] `req:do` _(#1; includes the data-backed read variant r3/r4 — OQ2 default datapoint)_
 - ~~`req:navigate`~~ — retired 2026-05-27 (DQ-6): navigation is view-level structure (see A5).
 
 **A2 — App archetype**
-- [ ] `arch:do-led`
+- [x] `arch:do-led` _(#1)_
 - [x] `arch:know-led` _(#4)_
 - [ ] `arch:mixed`
 
 **A3 — Component origin**
 - [ ] `origin:inlay`
-- [x] `origin:first-party` _(#4)_
+- [x] `origin:first-party` _(#4, #1)_
 - [ ] `origin:community-template`
 
 **A4 — Data binding**
 - [ ] `data:existing-lexicon`
-- [ ] `data:new-lexicon`
+- [x] `data:new-lexicon` _(#1)_
 - [x] `data:dataless` _(#4)_
 
 **A5 — View structure**
 - [x] `view:single` _(#4)_
 - [ ] `view:multi`
-- [ ] `view:multi-nav` — drill-down _(pending #1)_
+- [x] `view:multi-nav` — drill-down _(#1)_
 - [ ] `view:multi-nav` — chrome _(needs an example)_
 
 **A6 — Linkage cardinality**
 - [x] `card:one-to-one` _(#4)_
-- [ ] `card:answer-fanout`
+- [x] `card:answer-fanout` _(#1; a3 → r3 + the drill-down select on c1)_
 - [x] `card:answer-zero` _(#4)_
 - [ ] `card:req-fanout`
 - [ ] `card:req-fanin`
@@ -201,7 +204,7 @@ Check a value when ≥1 example in the ledger exercises it.
 - [x] `card:zero-datatype` _(#4)_
 
 **A7 — Data topology**
-- [ ] `topology:single-writer`
+- [x] `topology:single-writer` _(#1)_
 - [ ] `topology:multi-writer-merge`
 - [ ] `topology:appview`
 - [ ] `topology:read-appview`

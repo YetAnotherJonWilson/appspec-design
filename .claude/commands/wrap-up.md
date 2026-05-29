@@ -1,0 +1,39 @@
+---
+description: End-of-session exit check — make the standing resume surfaces current so the next session needs no handoff note.
+---
+
+You are wrapping up a working session in this repo. The goal: leave things so the **next**
+session can pick up from `README.md` (resume path) + `examples/queue.md` *Next up* **alone**, with
+no bespoke handoff note. A handoff note being necessary means this wrap-up was skipped or
+incomplete.
+
+**Source of truth:** the *Leaving a session (exit checklist)* in `examples/queue.md`. Read it and
+execute it — do not invent steps, and do not duplicate its text. The summary below is a checklist,
+not a replacement.
+
+**Ownership:** these files are edited by the running session — you and the user, together. The
+`wizard-interviewer` subagent never touches `notes/decisions.md`, `notes/open-questions.md`,
+`notes/wizard-flow.md`, or `schema/v0.md`. The user is the ratifier and can stop at any time, so
+**draft and surface; do not assume** — propose each edit and let the user confirm.
+
+Work through these, reporting what you find and what you change:
+
+1. **Detect undecided vs. decided Reds.** Scan `notes/decisions-queue.md`. For each item still
+   `queued`/`under-review`, the next session is *blocked* on it — say so, don't try to resolve it.
+   For each item the user ruled on this session but isn't yet `promoted`/`dropped`, do step 2.
+2. **Promote the decided Reds.** Draft the promotion into `notes/decisions.md`, the
+   `notes/open-questions.md` update (a resolved OQ keeps its line for history), and the queue
+   entry's `promoted`/`dropped` mark.
+3. **Propagate into the schema/flow pair, and check sync.** For every newly-ratified decision,
+   reflect it in **both** `schema/v0.md` and `notes/wizard-flow.md`. Then verify
+   `decisions.md` ⇄ schema ⇄ flow agree — flag any decision dated more recently than the schema/flow
+   that mentions it, since the flow lagging the decisions is the exact failure this command exists
+   to catch.
+4. **Update the pointers.** Set `examples/queue.md` *Next up* + the Slate status rows to the real
+   next action, naming whatever blocks it.
+5. **Refresh the README.** If the Current-status prose changed, update it and re-date its stamp.
+
+**Final gate — report this explicitly, every run:** can a fresh session reconstruct the immediate
+next action from `README.md` + `examples/queue.md` *Next up* with no chat note? Walk it once and
+say yes/no. List anything that fails the test as still-open so the user can fix it or stop
+knowingly — never report "ready" while a gap remains.
