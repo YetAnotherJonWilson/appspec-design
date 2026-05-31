@@ -538,7 +538,15 @@ linked OQ/P, without replaying the run.
 ### DQ-10 — Tombstone modeling: separate record type vs. field/state on the item
 
 - **Raised by:** example #2 (`examples/apps/02-grocery-list-shared.md`) — 2026-05-27.
-- **Status:** queued.
+- **Status:** **promoted → `decisions.md` 2026-05-30** (resolved together with DQ-11 and the
+  OQ-flow-2 enum extension). Tombstones are not a separate record kind: a data type expresses
+  lifecycle states via a field of new type `enum` (closed-top kind, user-supplied values), and
+  the field optionally carries a `tombstoneValue` — the value that, when present on a record,
+  wins the merge for its identity group. Subsumes the soft-delete Boolean (a 2-value enum)
+  while also expressing richer lifecycles like #2's `pending` / `done` / `removed`. Removability
+  is per-data-type, opted in: a `multi-writer-merge` type without any enum-with-tombstoneValue
+  field has no tombstone semantic. For #2: `dt-item` gains a `status` enum
+  with `tombstoneValue: "removed"`; `dt-list` does not (the co-spec doesn't author list removal).
 - **Maps to:** a new modeling-fork question. Touches `dataTypes[]` shape in `schema/v0.md`
   (whether a new "tombstone" kind of record-type concept appears, or whether existing field
   types suffice). Matches the example's pre-identified **tombstone modeling** wall. No prior DQ
@@ -601,7 +609,14 @@ linked OQ/P, without replaying the run.
 ### DQ-11 — Merge rule: declared intent in the spec, or out-of-scope logic?
 
 - **Raised by:** example #2 (`examples/apps/02-grocery-list-shared.md`) — 2026-05-27.
-- **Status:** queued.
+- **Status:** **promoted → `decisions.md` 2026-05-30** (resolved together with DQ-10 and the
+  OQ-flow-2 enum extension). The merge rule is implicit from the enum field's shape: records
+  grouped by `mergeIdentity` (DQ-9 / DQ-13); within each group, any record whose enum field
+  equals `tombstoneValue` wins. No separate `mergeRule` slot today — non-tombstone resolutions
+  (two writers both set status to non-tombstone values, conflicting writes on other fields)
+  fall back to topology defaults under the meta-pattern (2026-05-24, "behavior is declared by
+  reference; its logic is implementation"). Future explicit merge rules (`last-writer-wins`,
+  `union`, …) can be added additively when an example demands them.
 - **Maps to:** a new question about the **meta-pattern boundary** (`decisions.md` 2026-05-24,
   "Behavior is declared by reference; its logic is implementation"). Touches both `topology` and
   `dataTypes[]` in `schema/v0.md`. Matches the example's pre-identified **merge rule** wall and
@@ -704,3 +719,338 @@ linked OQ/P, without replaying the run.
   DQ-11 (per-type merge rules); decide together.
 - **Blocks:** does **not** block #2 (uniformly shared). Surfaces for ratification ahead of the
   first genuinely mixed-topology example (#5 / #6).
+
+### DQ-13 — Composite sharedKey identity: should `mergeIdentity.sharedKey` admit more than one field?
+
+- **Raised by:** session work on DQ-10 / DQ-11 — 2026-05-30. Surfaced when #2's `dt-item`
+  identity was reconsidered as part of choosing the tombstone shape: the shopping intent wants
+  both users' "milk" on the *Target* list to merge (one item either can update), but **not**
+  "milk on Target" and "milk on Trader Joe's." DQ-9's single-field sharedKey can't express the
+  scoping; with `sharedKey: "name"` alone, all same-named items across lists would collide.
+- **Status:** **promoted → `decisions.md` 2026-05-30, then superseded → `decisions.md`
+  2026-05-30 (later same day)** by the subtractive identity ratification. The composite shape
+  was traded in favor of `mergeIdentity: "per-record" | "system-id"`; framework-supplied opaque
+  ids with an explicit `id` field replace content-keyed merging, and app-level UX
+  ("an item named X already exists — view it, or add another?") replaces the framework-level
+  silent merging composite would have provided. T14 collapses to one step. See the superseding
+  entry for rationale.
+- **Maps to:** an extension of DQ-9 (2026-05-28). Touches the `mergeIdentity` shape in
+  `schema/v0.md` and T14 step 2 in `wizard-flow.md`. Surfaced inline during DQ-10/11
+  ratification; never sat queued as an open Red.
+- **What the run hit:** N/A — surfaced in conversation, not by an interview run.
+- **For #2:** `dt-list` → `{ sharedKey: ["name"] }` (single-field shape now a length-1 list).
+  `dt-item` → `{ sharedKey: ["name", "list"] }` (was `"per-record"`); the `list` field becomes
+  required because identity depends on it being set.
+- **Blocks:** none remaining — ratified inline. Was a prerequisite to #2's completion run
+  (without a coherent items identity, the completion run couldn't emit a self-contained
+  `.appspec.json`).
+
+### DQ-14 — Is a non-data UI interaction (the timer) a `do`, its own requirement type, or non-requirement structure?
+
+- **Raised by:** example #3 (`examples/apps/03-meditation-timer-single-user.md`) — 2026-05-30.
+  First widget-bearing run.
+- **Status:** **promoted → `decisions.md` 2026-05-31** (the four-category refactor). Resolved
+  by replacing `know`/`do` with `show`/`do-ui`/`do-data`/`read`: a non-data UI interaction is
+  `do-ui`, its own first-class requirement type. None of the four options as queued was
+  adopted; the broader move dissolves the question itself — there is no longer a `do` for a
+  widget to be "only," and no growth of a parallel category, because the same
+  re-factoring that adds `do-ui` retires `do` by splitting it into `do-data`/`read` along the
+  read-vs-write line. a3/a4 reclassify (a3 → `read` Preset + `do-ui` Timer; a4 → `do-ui`); a1
+  is answer-zero (recorded only). See [`decisions.md` 2026-05-31](decisions.md) for the
+  rationale and the propagation list.
+- **Maps to:** **OQ3** (`open-questions.md` — non-data UI interaction as its own category) and
+  **P5** (`schema/v0.md` — widget classification parked). Matches the example's pre-identified
+  **OQ3 / P5** wall and (because the timer is the headline action) the **archetype nuance**
+  NOTE in the same file. Also touches the **closed-top requirement-type vocabulary** (the
+  `know`/`do` set after DQ-6) and the inherited wizard's widget-only `do` shape
+  (`wizard.ts` `Requirement.elementId` — max one NonDataElement, valid with no
+  `dataTypeIds`).
+- **What the run hit:** T3 fires on three timer-related Answers and cannot classify any of
+  them under the current closed `know`/`do` set without picking the contested model:
+  - **a1** "shows me a timer that I can interact with" (the headline) — Q1 "is there data
+    behind this?" returns *no* (a timer is a widget, not data), yet it is plainly not
+    static content (`know`); under the redesign lean it falls into a third bucket the set
+    does not include.
+  - **a3** "start a preset" — has data behind it (the Preset to start), *and* is realized
+    by configuring the Timer widget from that Preset. Whether this is a `do` (data-feeds-
+    into-widget) or split (a data `do` + a separate widget interaction) is the same
+    question.
+  - **a4** "set and start the timer from scratch" — explicitly no saved data. The example
+    file's stated **OQ3 test case**: under the inherited reading this is a widget-only
+    `do` (with `elementId` set, no `dataTypeIds`); under the redesign lean it is *not* a
+    `do` and may not be a requirement at all.
+
+  T3's elicitation question ("is there data behind this?") is binary; it has no answer that
+  routes a3 or a4 to the right node, and a1 cannot be classified to `know` (it is not
+  static content) or to `do` (the redesign disputes that). Beyond classification, there is
+  also no template for declaring a widget itself: `wizard-flow.md`'s coverage note records
+  that `widgets[]` (and `methods[]`) "have no template yet — to add when the meditation,
+  media-ratings, and a chrome-nav example run," so even the act of laying down a `Timer`
+  NonDataElement node is templateless. The classification model and the widget-declaration
+  template are entangled — both depend on this.
+- **Options:** (laid out; no recommendation.)
+  - **Keep inherited: a widget interaction is a `do`.** A `do` requirement may bind a
+    NonDataElement (`bindings.widgetId`) instead of or in addition to a data type; widget-only
+    `do` is valid. Pro: zero schema surface added; matches `wizard.ts` `Requirement.elementId`;
+    closed-top set stays `know`/`do`; the data-feeds-into-widget case (a3, "start a preset")
+    is one `do` binding both the Preset data type and the Timer widget. Con: keeps the
+    `do`/"Data Interaction" label covering data-less interactions (the long-noted squishiness
+    in OQ2/OQ3); a4 ("set and start from scratch") becomes a `do` with no data, which reads
+    oddly; preserves the conflation the redesign lean was trying to undo.
+  - **Split: introduce a new requirement type (e.g. `interact` / `widget`) — closed-top vocabulary extension.**
+    `do` reserved for data-bound interaction; a new dataless interactive-UI type covers a4
+    cleanly and a1 (the timer view). Mixed cases (a3 "start a preset") become *either* a
+    `do` binding both data and widget *or* a fan-out into a data `do` + an interactive
+    requirement. Pro: dissolves the `do`/"Data Interaction" misnomer; gives the timer a
+    home in the trace UI as user intent; aligns with the canonical
+    closed-top/open-bottom principle (the new type is closed-top vocabulary). Con: grows
+    the requirement-type set, exactly the kind of change DQ-6 just made *subtractive*
+    (dropping `navigate`); needs a new T3 question or a third T3 branch; renames `do`
+    or accepts the asymmetry; ripples to every example's requirement classification.
+  - **Treat widget interaction as below-the-spec implementation; the requirement is the data plan only.**
+    A widget is implementation behind a `do` (cf. the 2026-05-24 meta-pattern: "behavior is
+    declared by reference; its logic is implementation"). a1/a4 are not requirements at all;
+    a3 is a data `do` ("use a saved preset") and the Timer widget is named in
+    `widgets[]` but not on the requirement column — it is realization-layer surface bound on
+    a component. Pro: keeps requirement-set small (`know`/`do`); matches the existing
+    meta-pattern; widgets behave as named hooks (per 2026-05-24). Con: the headline user
+    intent ("I can interact with a timer") has no node in the requirement column — exactly
+    the opposite of trace-graph visibility the framework bets on; a4's intent is lost.
+  - **Reclassify the timer as content (DQ-5 `contentNodes` extension).** Add an
+    `interactive-widget` content-node kind to the DQ-5 closed set; a timer view becomes a
+    `know` component carrying a widget-content-node. Pro: reuses the DQ-5 mechanism. Con:
+    content nodes are inert/presentational by definition (heading / paragraph / infoBox /
+    image); making them interactive collapses a distinction the framework is built on
+    (data-bound vs. dataless vs. interactive); semantically wrong even if mechanically
+    expedient.
+- **At stake:** the **closed-top requirement-type vocabulary** (`know`/`do` after DQ-6);
+  the redesign's stance on whether `do` is "data interaction" or "any interaction"; how
+  widget intent enters the trace graph; whether the inherited wizard's `Requirement.elementId`
+  shape survives or is restructured; the **archetype nuance** (whether `arch:do-led` covers
+  widget-led apps, which the example file's NOTE explicitly ties to this). A wrong call
+  either keeps a misnamed type (option 1) or grows the closed set just after DQ-6
+  pruned it (option 2) or pushes headline intent off the requirement column (option 3)
+  or breaks the content-node abstraction (option 4). Cascades to **every widget example**
+  (timer here, canvas, calculator, video player — and the OQ4 external-video bonus is
+  the same family).
+- **What would resolve it:** a ruling on (a) whether the closed requirement-type set
+  stays `know`/`do` or gains a third interactive-UI type, (b) whether a widget-only `do`
+  is legal (the inherited shape) or rejected (the redesign lean), and (c) what T3's
+  classification question becomes when "is there data behind this?" doesn't suffice for
+  widget answers. Also: a **widget-declaration template** in `wizard-flow.md` — when does
+  a NonDataElement enter `widgets[]`, by whose initiative, with what name? The closed
+  template shape depends on the classification ruling. The OQ2 read-vs-write split (still
+  open) is a related but separate cut; this DQ does not resolve OQ2.
+- **Blocks:** a1, a3, a4 classification on #3 (three of the seven Answers in the co-spec);
+  the **Timer NonDataElement** ever being authored; #3's headline interaction chain
+  (Answer→Requirement→Component→View for the timer view); the `arch:do-led` resolution for
+  this archetype; the widget-declaration template gap. Does **not** block the data-only
+  branches (a2 "set a preset", a5 data-shape decomposition, a6 "add sounds") on the
+  classification axis — those have their *own* Reds (DQ-15, DQ-16). Generalizes to every
+  future widget app and the OQ4 external-media bonus (DQ-17).
+
+### DQ-15 — Nested/ordered sub-records: how does a Preset model its intervals?
+
+- **Raised by:** example #3 (`examples/apps/03-meditation-timer-single-user.md`) — 2026-05-30.
+- **Status:** queued.
+- **Maps to:** **P6** (`schema/v0.md` — nested/ordered sub-records parked). Matches the
+  example's pre-identified **P6** wall. Touches the closed field-type set
+  (`text`/`number`/`yes-no`/`date`/`reference`/`enum`/`id`) and the inherited wizard's
+  flat-records-plus-references model. No prior DQ covers it. Distinct from
+  OQ-flow-2 / DQ-16 (file/blob field-kind extension is additive, not a structural fork).
+- **What the run hit:** T6 attached a `Preset` data type to r-set-preset and T9 began
+  authoring fields. A Preset's user-meaningful structure includes **an ordered list of
+  intervals** (each an interval with `duration` and `sound`). The v0 closed field-type set
+  has no value that expresses "ordered list of sub-objects":
+  - `reference` (+ `refTarget`) names one record id, not many, and is unordered.
+  - There is no array/list field kind; no embedded-object field kind.
+  - The inherited wizard's `RecordType.fields[]` is also flat — no precedent for embedding.
+  T9 cannot author the `intervals` field without picking a model. The Preset's `name: text`
+  field is Green; the intervals field is the wall. Knock-on: a5's data-shape decomposition
+  ("all presets… should allow intervals, with custom sounds") implies the same shape on
+  whichever path it takes.
+- **Options:**
+  - **Embedded object-array on Preset.** `Preset.intervals: list-of-object { duration:
+    number, sound: reference→Sound, order: number }`, all stored inside the Preset record.
+    Add a new field kind (e.g. `list` or `embedded-object`) to the closed field-type set; the
+    sub-object schema is itself a closed-top field-set. Ordering is positional (array order)
+    or explicit (`order: number`). Pro: matches the user's mental model (a preset *contains*
+    its intervals); one record per preset, no orphans; conceptually closest to the
+    "intervals are part of a preset" co-spec phrasing. Con: introduces nested data-shape
+    surface the schema has avoided; needs a sub-flow for authoring the sub-object's
+    fields (a T9-recursive); ATProto lexicons can express arrays of objects, but multi-writer
+    merge / appview shapes get more complex when records nest; ordering inside an array vs.
+    explicit `order` field is its own sub-question.
+  - **Referenced `Interval` collection + explicit ordering.** A separate `Interval` data type
+    (`{ presetId: reference→Preset, order: number, duration: number, sound: reference→Sound
+    }`); a preset's intervals are reconstructed by querying Intervals with the matching
+    presetId, sorted by `order`. Pro: schema stays flat-records-plus-references — no new
+    field kinds; consistent with #1's grocery-item ↔ List shape (a join on
+    `reference` + a parent-id field); each interval is its own record (editable, removable,
+    re-orderable as discrete operations); generalizes to other "owned ordered sub-record"
+    shapes. Con: ordering lives in a field (`order: number`) the framework doesn't currently
+    treat structurally — sorts/inserts/re-orders are app-level logic; an Interval orphaned
+    by Preset deletion is possible; the co-spec's "a preset has intervals" reads more like
+    containment than join.
+  - **Referenced collection + framework ordering primitive.** Like option 2, but add a
+    framework-owned ordered-list primitive on the Preset that points at an ordered tuple
+    of Interval ids (e.g. `Preset.intervalIds: list-of-reference → Interval`). Pro: keeps
+    Interval as its own record (option 2's pros), but order is structural (the list) not
+    a numeric field. Con: adds a new field kind anyway (list-of-reference); two arrays for
+    one relation if reverse-references are needed; the existence of a list-of-reference
+    field type is itself a closed-top extension that needs its own ratification, and once
+    you have it you may want it for unordered multi-references too.
+  - **Out of scope until a wider sub-record discussion (defer).** Reject this example's
+    intervals modeling until a deliberate sub-record fork is opened across the slate.
+    Pro: doesn't accrete the wrong shape under pressure. Con: blocks #3's main data axis
+    indefinitely; pushes the question to a hypothetical future trigger.
+- **At stake:** whether the schema gains **nested/embedded data-shape** primitives (option 1
+  or 3) or stays flat-records-plus-references (option 2). Sets the model for **every
+  ordered-sub-record relation** in the slate's future (e.g. a habit-tracker's habit-entries,
+  a calendar event's RSVPs, a reviews-board's threaded comments). Touches additive lexicon
+  versioning (an embedded shape is harder to evolve than a separate record type). A wrong
+  call either bloats the field-type set with nested-data surface (options 1/3) or burdens
+  every parent-child relation with ad-hoc parent-id + order fields and app-level sort/insert
+  logic (option 2).
+- **What would resolve it:** a ruling on the modeling shape — embedded-object array,
+  referenced collection with `order` field, list-of-reference primitive, or defer. If
+  embedded, the sub-object's field-set authoring story (T9 recursion?) needs sketching.
+  If referenced, a convention or template for the parent-id + ordering pair. A
+  `schema/v0.md` shape decision (the subagent does not edit the shape).
+- **Blocks:** authoring Preset's `intervals` field; the `Interval` data type (its very
+  existence depends on option 2 or 3); the components/views that render presets; a5's
+  data-shape decomposition; ultimately a2 ("set a preset"), a3 ("start a preset"), and a5
+  data-modeling. Does **not** block a6 ("add sounds") — Sound is a flat record. Generalizes
+  to every nested/ordered sub-record example.
+
+### DQ-16 — file/blob field type: extend the closed field-type set for audio (and binary media) fields?
+
+- **Raised by:** example #3 (`examples/apps/03-meditation-timer-single-user.md`) — 2026-05-30.
+- **Status:** queued.
+- **Maps to:** **OQ-flow-2** (`wizard-flow.md` — closed field-type set, "file/blob still
+  deferred"). Matches the example's pre-identified **file/blob field** NOTE (the example
+  file frames it as not-a-fork but unformalized; the run treats it as Red because authoring
+  the Sound's `audio` field requires a field-type value that does not exist in the closed
+  set, and adding one is a closed-top vocabulary change). Distinct from DQ-15 (a structural
+  modeling fork) — this is a field-kind extension parallel to the DQ-10 `enum` and
+  subtractive-identity `id` extensions.
+- **What the run hit:** T9 on the `Sound` data type ("name: text", "audio: <?>"). The
+  co-spec says custom sounds are user-uploaded audio files. The closed field-type set
+  (`text`/`number`/`yes-no`/`date`/`reference`/`enum`/`id`) has no kind for binary file
+  content. T9's `closed-choice` cannot offer one that doesn't exist; nothing else in the
+  set is a substitute (a `text` URL would shift the storage off-spec; `reference` requires
+  a target data type, not a binary). The audio field is unauthorable.
+- **Options:**
+  - **Add `file`/`blob` as a closed field-type kind.** Extend the set to include a
+    framework-owned binary-content kind (one of `file`/`blob`/`media`; the precise name and
+    whether to subdivide by MIME family is part of the decision). Maps to ATProto's existing
+    `blob` ref shape in lexicons (`{ "$type": "blob", "mimeType": ..., "ref": ..., "size":
+    ... }`). Pro: matches OQ-flow-2's accrete-from-examples discipline (additive lexicon
+    versioning); ATProto already has the wire-level construct, so generation is mechanical;
+    same closed-top/open-bottom shape as `enum` (kind framework-owned, MIME values
+    user/upload-supplied); the meditation app is the canonical triggering example
+    OQ-flow-2 listed; generalizes to image/video apps. Con: closed-top vocabulary grows
+    again (the same cost DQ-6 just pruned in the requirement set); MIME constraints
+    (audio-only vs. any-binary) are themselves a sub-question — one kind or several
+    (`audio`/`image`/`video`/generic-`blob`)?; size-limit/validation semantics are
+    framework or app-level?
+  - **Reference an external URL via `text` field.** Audio lives off-spec (e.g. a CDN); the
+    `audio` field is a `text` URL. Pro: no schema extension; matches the OQ4 spirit
+    (external-media-as-reference). Con: violates the self-contained / true-document stance
+    (`decisions.md` 2026-05-16) — the audio is part of the app's payload, not metadata about
+    something elsewhere; user-uploaded sounds need *somewhere to live*, and the spec
+    doesn't say where; conflates two semantics (a `text` field that happens to be a URL vs.
+    a `text` field that's a label).
+  - **Out of scope — sounds are app implementation (meta-pattern).** The framework declares
+    "Sound has a name + an audio asset"; the asset storage is implementation behind the app
+    (cf. 2026-05-24 meta-pattern). The schema does not model the audio at all. Pro:
+    consistent with the widget/method/source pattern. Con: the *data shape* of a Sound is
+    structural (it is owned ATProto data, not behavior); pushing audio out of scope leaves
+    the data type under-described; analogous to DQ-10 option 5 ("merge rule is
+    implementation"), which the user rejected on the same grounds (data shape is in scope).
+  - **Defer the example branch until OQ-flow-2 is opened broadly.** Same as DQ-15's
+    defer option, scoped to this branch. Pro: doesn't accrete the wrong field-kind under
+    pressure. Con: blocks a6 indefinitely; the meditation app was selected to *force* this
+    decision.
+- **At stake:** whether ATProto's `blob` field type gets a first-class closed-top home in
+  the AppSpec, and the precedent for further OQ-flow-2 extensions (`datetime` and the
+  external-media question — DQ-17 — are next in line). Sets the model for **every binary-
+  media app** (image gallery, audio note app, video clipper). A wrong call either grows
+  the closed-top vocabulary the wrong way (e.g. one `blob` kind when MIME-specific
+  variants were wanted) or leaves the most-baseline user-content app type unrepresentable
+  cleanly.
+- **What would resolve it:** a ruling on (a) whether to extend the closed field-type set
+  with a binary-content kind, (b) one kind (`blob`) or several MIME-grouped kinds
+  (`audio`/`image`/`video`), (c) any field-level constraints (max size, MIME constraint
+  list), and (d) a T9-extension sketch (does the kind sub-flow into a constraints prompt,
+  parallel to `enum`'s values sub-flow?). A `schema/v0.md` shape decision (the subagent
+  does not edit the shape).
+- **Blocks:** a6 ("add sounds") data-modeling — the Sound data type's `audio` field is
+  the wall; consequently c-add-sound (a form to add a Sound) and its view. Cascades to
+  a3 ("start a preset") via Intervals referencing Sounds (the field type for `audio` on
+  Sound is independent of DQ-15, but Intervals reference Sounds, so a3 needs *both*).
+  Generalizes to every binary-media example.
+
+### DQ-17 — External media embedding: how does an in-app video player enter the spec?
+
+- **Raised by:** example #3 (`examples/apps/03-meditation-timer-single-user.md`) — 2026-05-30.
+  The co-spec's *bonus* item; the file's *Where a run will block* marks it BLOCK / defer.
+- **Status:** **classification side resolved → `decisions.md` 2026-05-31** (the four-category
+  refactor): external video is `read` (the app reads/displays external media) layered with
+  `do-ui` (user playback controls). The **binding-shape side stays queued** — how the video's
+  source enters the spec (a new `componentType: "video-player"` value? an external-source
+  field type? OQ-flow-2's `file/blob` extension to remote URLs?) — and is what continues to
+  block #3's a7.
+- **Maps to:** **OQ4** (`open-questions.md` — embedding external media / third-party
+  content). Matches the example's pre-identified **OQ4** wall. Distinct from DQ-14 (a
+  *widget* is interactive UI for the local app; an external video is third-party content)
+  but related — the OQ4 candidate "a widget/component taking an external URL as config" is
+  the same family as the OQ3 widget path. Also touches OQ-flow-2 (a media-URL field type).
+- **What the run hit:** a7 "Bonus: play external videos in-app." T3 fires: Q1 "is there
+  data behind this?" The video itself is not the app's data (it lives on YouTube/Vimeo/an
+  external host) — so the answer is *no*, which would route to `know` (static content),
+  but a video player is not static content. Routes to OQ3 territory (interactive non-data
+  UI) but adds a third-party dimension `widgets` does not currently model (a Timer's
+  countdown is owned; a YouTube embed reaches off-host). T3 has no path; even if DQ-14
+  introduced a widget-type, a video embed may need its own primitive that takes a URL +
+  media kind as config.
+- **Options:** (from OQ4's candidate list, plus run-surfaced expansions.)
+  - **An embed component (open-bottom widget/Inlay).** Treat the video player as a
+    NonDataElement (widget) of kind "embed" or as an `inlayComponentRef` taking a URL
+    config. Pro: reuses existing realization shapes (DQ-7) — Inlay/component refs are the
+    open-bottom register; matches OQ4's "widget/component" candidate; no new closed-top
+    surface. Con: a YouTube embed's iframe-sandbox and security model is non-trivial
+    framework concern (cookies, autoplay policy, fullscreen, ads); pushed onto the
+    open-bottom Inlay, which has no precedent for cross-origin embeds in this design;
+    confounded with DQ-14 (widget classification).
+  - **A first-class external-content node (DQ-5 set extension).** Add an
+    `external-media` content-node kind (or `embed`/`iframe`) to the DQ-5 closed set; the
+    component carries it in `contentNodes[]` alongside heading/paragraph. Pro: parallel to
+    the existing image content-node; uniform with the static-content abstraction (a video
+    is "embedded media" not "interactive widget"); validators see the kind and the URL.
+    Con: content nodes are inert by definition (DQ-5: "render is derived" — but an iframe
+    is not derivable from a URL string in a meaningful presentational sense); collapses
+    the inert-content boundary again (same con as DQ-14 option 4); video playback has
+    interactivity (play/pause) that static content-nodes don't.
+  - **An external-source data type (OQ6 family).** Treat the video as data sourced
+    externally; declare an `ExternalMedia` data type with `topology: read-appview` or a
+    new external-source topology (OQ6 candidate). Pro: data-shape uniformity; aligns with
+    OQ6's external-source axis (#8 calendar). Con: a one-off video is not really a "data
+    type" with records — it's a single asset; bends OQ6 (which is about a *user's* records
+    coming from a non-user source) to cover what is really an embedded asset; heavy.
+  - **Out of v1 scope (stretch).** The OQ4 candidate's third option. The bonus is
+    explicitly *deferred* in the example file. Pro: clearest scope discipline; matches
+    the file's stated stance. Con: a future media app will hit the same wall; doesn't
+    settle the model, only postpones it; the redesign accumulates one more parked item.
+- **At stake:** whether the framework gains an **external-content primitive** at all, and
+  if so where it lives (widget/Inlay register, content-node register, data register, or
+  out of scope). Sets the precedent for every third-party-content app (media embeds,
+  iframes, OAuth-embedded views). Closely entangled with DQ-14 (widget classification);
+  the resolution of DQ-14 likely constrains which OQ4 options remain viable. A wrong call
+  either grows the wrong register or pushes a common app feature out of scope.
+- **What would resolve it:** a ruling on OQ4's candidate shapes (or a defer-to-v2 ruling
+  with explicit scope), ideally after DQ-14 is settled so the widget vs. content vs. data
+  registers are clearer. A `schema/v0.md` shape decision (the subagent does not edit the
+  shape).
+- **Blocks:** a7 (the bonus); does **not** block the rest of #3. Generalizes to every
+  external-media example.

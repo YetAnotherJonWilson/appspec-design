@@ -575,3 +575,364 @@ to each `dataTypes[]` entry, required when `topology: "multi-writer-merge"`, omi
 multi-writer-merge is chosen. `examples/apps/02-grocery-list-shared.md` — `dt-list:
 { sharedKey: "name" }`, `dt-item: "per-record"`; #2 partly further unblocked, still on DQ-10/11.
 `decisions-queue.md` — mark DQ-9 promoted.
+
+## 2026-05-30 — Composite sharedKey: mergeIdentity.sharedKey generalizes to a list of fields (DQ-13)
+
+Resolves **DQ-13** (composite or scoped sharedKey identity). Surfaced during DQ-10/DQ-11
+ratification, when #2's `dt-item` was re-typed from `per-record` to sharedKey identity — the
+shopping intent wants both users' "milk" on the *Target* list to merge into one item either can
+update, but **not** "milk on Target" and "milk on Trader Joe's." DQ-9's single-field sharedKey
+can't express the scoping.
+
+**The choice.** `mergeIdentity.sharedKey` from DQ-9 (a single field name) **generalizes to an
+ordered list of field names**: `{ sharedKey: [string, ...] }`. All listed fields must match for
+two records across repos to be the same entity. The single-field shape from DQ-9 is now a
+length-1 list (`{ sharedKey: ["name"] }`); existing post-DQ-9 specs are migrated by wrapping
+the single name in a list. This generalizes — composite, parent-scoped, and pair-keyed cases
+all express via the same shape.
+
+**Rejected: a reference-scoped variant** (`{ sharedKey: "name", scopedBy: "list" }`). Identical
+match logic to composite, but presumes a parent-child semantic where there often isn't one
+(e.g. a public review keyed by `["place", "author"]` — neither field "scopes" the other), and
+forks the wizard template into "scoped vs. not" for no semantic gain. Composite treats fields
+uniformly.
+
+**Wizard authoring — T14 step 2 becomes multi-select with live consequence rendering.** Step 1
+is unchanged (yes/no shape: matching field vs. per-record). Step 2 picks one-or-more fields from
+the type's `fields[]` and **renders the consequence live as the user picks** — closed-top
+structural guidance under the 2026-05-18 "Guidance, not recommendations" rule. The wizard
+phrases each composite combination's merge consequence without recommending one
+("*items matching `name` AND `list` will merge across users*"; "*items matching `list` only will
+merge regardless of name — every item on the same list will merge into one*"). The framework
+never declares a pick is wrong — the user owns the judgment.
+
+**Per-record stays in the schema and the flow.** #2 no longer exercises `per-record` (both
+data types are now sharedKey). The schema and T14 keep both shapes; we trust #6 / #9 to cover
+`per-record` when their runs reach data-typing — per the 2026-05-24 "the slate may grow if a
+run leaves a matrix axis uncovered" rule. If neither covers it, the slate grows.
+
+**For #2:** `dt-list` → `mergeIdentity: { sharedKey: ["name"] }` (no behavior change from DQ-9);
+`dt-item` → `mergeIdentity: { sharedKey: ["name", "list"] }` (was `"per-record"`). The `list`
+field becomes required on `dt-item` because identity depends on it being set — a structural
+consequence of the sharedKey choice, surfaced as transparency at T14 step 2, not a separate
+ratification.
+
+**To apply:** `schema/v0.md` — change `mergeIdentity` to
+`"per-record" | { sharedKey: [string, ...] }`. `wizard-flow.md` — T14 step 2: multi-select +
+live consequence rendering. `examples/apps/02-grocery-list-shared.md` — update co-spec with the
+new `dt-item` identity and the consequent `list` field becoming required.
+`decisions-queue.md` — add DQ-13, mark promoted.
+
+## 2026-05-30 — Status enum unifies lifecycle and tombstone; enum field type added (DQ-10, DQ-11, OQ-flow-2)
+
+Resolves **DQ-10** (tombstone modeling) and **DQ-11** (merge rule), and extends **OQ-flow-2**
+(field-type list). One ratification — they collapse into a single primitive once the
+narrowing from DQ-9 (identity per data type) plus #2's actual UX (three lifecycle states:
+unchecked / checked-strikethrough / removed) is on the table. A Boolean `deleted` flag is the
+wrong primitive; an enumerable lifecycle is.
+
+**The choice.** A data type expresses lifecycle states via a **field of new closed-top type
+`enum`** with **user-supplied values**:
+
+```jsonc
+{ "name": "status", "type": "enum",
+  "values": ["pending", "done", "removed"],
+  "tombstoneValue": "removed",
+  "required": true }
+```
+
+`enum` joins the closed field-type set (`text` / `number` / `yes-no` / `date` / `reference` /
+`enum`). The kind is framework-owned (closed-top); the `values: [string]` list is user-supplied
+(open-bottom) — matching the closed-top / open-bottom principle and the "blind to free text"
+rule (2026-05-18). Multiple enum fields per type are allowed.
+
+**Tombstone semantics via `tombstoneValue`.** An enum field on a `multi-writer-merge` data type
+**may** declare a `tombstoneValue` — the single enum value that, when present on a record, wins
+the merge for that identity group. The slot is **per-field**, not per-type — a type without
+any enum-with-tombstoneValue field has no tombstone semantic (it's not removable). This
+unifies DQ-10 (where tombstones live) and DQ-11 (what the merge rule is):
+
+- **DQ-10 — tombstones are not a separate record kind.** They are a value on an existing enum
+  field. No paired tombstone record type; no soft-delete Boolean; no event-fold model. The
+  three rejected options (separate-record-kind, soft-delete-Boolean, out-of-scope) are
+  superseded by the enum primitive, which subsumes the soft-delete case (a 2-value enum with
+  one as tombstoneValue) while also expressing richer lifecycles.
+- **DQ-11 — the merge rule is implicit from the field's shape.** Records are grouped by
+  `mergeIdentity` (DQ-9 / DQ-13); within each group, **any record whose enum field equals
+  `tombstoneValue` wins**. Non-tombstone resolutions (two writers both set status to a
+  non-tombstone value; conflicting writes on other fields) fall back to topology defaults —
+  the meta-pattern stance (2026-05-24, "behavior is declared by reference; its logic is
+  implementation"): the spec declares the user-visible guarantee (the tombstone semantic);
+  other field-level conflict resolution is implementation behind the topology. No separate
+  `mergeRule` slot today; future merge rules (`last-writer-wins`, `union`, …) can be added
+  additively when an example demands them.
+
+**Status field is just a field, not a framework-blessed name.** The framework does not reserve
+the name "status." Any field of type `enum` with a `tombstoneValue` participates in merge
+resolution. The grocery example happens to call it `status`; another app might call it
+`state` or `lifecycle`.
+
+**Removability is per-data-type, opted in.** A `multi-writer-merge` data type without any
+enum-with-tombstoneValue field has no tombstone semantic. `dt-list` in #2 has no
+tombstoneValue (the co-spec doesn't author list removal) and stays append-only / additive.
+`dt-item` has `status` with `tombstoneValue: "removed"`. The framework does not require every
+multi-writer-merge type to have a tombstone — it's authorized intent, not a structural
+default.
+
+**Per-record types use the same enum mechanism for lifecycle, with trivial merge.** A
+`per-record` type can carry a `status` enum and a `tombstoneValue`; the "merge" is trivial
+(each repo owns its rkey; a removal is a local repo operation). The same field shape works
+without a special-case; nothing in the schema forks per-record vs. sharedKey for the enum.
+
+**Wizard authoring — T9 extension and a follow-up.** T9's field-type `closed-choice` adds
+`enum` to the option set. When `enum` is chosen, T9 sub-flows:
+
+1. **Values prompt (`free-text`, repeated):** "What are the possible states? Add as many as you
+   need." Each value typed becomes one entry in `values: [string]`.
+2. **Tombstone prompt (`closed-choice`, only on `multi-writer-merge` types):** "Does one of
+   these values mean 'this record is removed' under merge? (Removing in a shared app needs to
+   survive merge so it can't be silently un-removed by another user.)" — `closed-choice` over
+   the values just authored + "none." If a value is picked, sets `tombstoneValue: <value>`. If
+   none, the field stays a non-tombstoning enum.
+
+**For #2:** `dt-item` gains `{ name: "status", type: "enum", values: ["pending", "done",
+"removed"], tombstoneValue: "removed", required: true }`. The co-spec extends with two new
+answers (check-off and remove) that the wizard authors as `do` requirements binding to this
+field. `dt-list` does not gain a status field (the co-spec doesn't author list removal).
+The completion run can now emit #2's self-contained `.appspec.json`.
+
+**Scope / still open.** Settles tombstoning, merge rule for the tombstone case, and the
+enum field-type extension. **Does not settle:** non-tombstone merge resolution (last-writer-wins
+on a name field, union vs. winner-takes-all for conflicting non-tombstone enum values),
+left to meta-pattern implementation and additive merge-rule slots if/when needed. **Does not
+settle:** other OQ-flow-2 candidates (`file/blob`, `datetime`) — those still accrete on demand.
+The 2026-05-18 closed-top field-type set is extended additively, matching additive lexicon
+versioning.
+
+**To apply:** `schema/v0.md` — add `enum` to the closed field-type set, with `values: [string]`
+required for `type: "enum"`; add `tombstoneValue?: string` (must be one of `values`) on enum
+fields; document the per-type implicit merge rule for tombstoneValue-bearing fields.
+`wizard-flow.md` — extend T9's field-type options with `enum`, and add the two-step enum
+sub-flow (values, then tombstoneValue if `multi-writer-merge`). `examples/apps/02-grocery-list-
+shared.md` — extend co-spec with check-off + remove answers; add the `status` field on
+`dt-item`. `notes/open-questions.md` — note OQ-flow-2 partially extended (enum added; `file/blob`,
+`datetime` still deferred). `decisions-queue.md` — mark DQ-10, DQ-11 promoted.
+
+## 2026-05-30 — Subtractive identity model: per-record | system-id with explicit `id` field; supersedes DQ-13's composite sharedKey
+
+**Supersedes** the same-day DQ-13 promotion (composite sharedKey). On reconsideration the
+composite mechanism — content-keyed merge with multi-field shareKey and live consequence
+rendering in T14 step 2 — was traded for a substantially simpler model that lets app-level UX
+handle convergence instead of the framework. DQ-9's option set is reshaped at the same time.
+
+**The choice.**
+
+- **`mergeIdentity` is now `"per-record" | "system-id"`** — the `{ sharedKey: [...] }` shape is
+  dropped from the schema. Both DQ-9's single-field sharedKey (2026-05-28) and DQ-13's composite
+  generalization (2026-05-30, earlier today) are subtracted in favor of system-id as the default
+  cross-repo identity. The `card:identity-composite` line of coverage retires; system-id is the
+  one collaboration-enabling shape.
+- **`system-id` = framework-supplied opaque identifier**, sourced from the writer's rkey on the
+  originating write and copied forward by subsequent writers updating the same logical record (B
+  reads A's record in the merged view, writes a new record in B's repo with `id` = A's rkey, so
+  the two records group as one identity under merge).
+- **Explicit `id` field** — added to the closed field-type set as a new kind: `type: "id"`. Every
+  data type with `mergeIdentity: "system-id"` carries `{ name: "id", type: "id", required: true }`
+  in its `fields[]`, auto-added by the wizard when T14 picks system-id. Not user-authored
+  (values are framework-supplied) but visible in the spec document — the hand-author sees the
+  field and understands the identity from the JSON alone. Parallels the closed-top/visible-graph
+  bet the framework has made at every prior fork (DQ-5 option 1, DQ-7 option 1).
+- **App-level duplicate detection replaces framework-level convergence.** Under the old composite
+  `sharedKey: ["name"]` shape, two users typing "Target" silently merged. Under system-id they
+  don't — they're distinct records with distinct ids. The app (or an Inlay component / community
+  template) surfaces "an item named 'X' already exists — view it, or add another?" at write
+  time, and the user decides. This is open-bottom UX, not closed-top framework structure; it
+  matches the meta-pattern (the framework declares identity + lifecycle; specific UX surfaces
+  are below the spec).
+
+**Why subtract composite (instead of keeping both).**
+
+- The composite mechanic and the user-coordination edge case ("two unrelated 'Personal' lists
+  will merge — by design") are real cognitive surface the no-AI wizard has to teach. The user
+  has to think through "what combination of values makes two records the same?" — a non-obvious
+  modeling question, especially for content-keyed cases that look natural in isolation but
+  collide in practice.
+- System-id removes the question. The wizard asks one yes/no ("can two users collaborate on the
+  same *<Type Name>*?"); the framework supplies an id; downstream identity questions evaporate.
+- The composite case's typical motivation (same-name convergence in shared apps) is better
+  served by app-level "duplicate detected" UX than framework-level silent merging — honest about
+  the trade-off, recoverable, no foot-gun for unrelated same-name records.
+- For genuinely content-keyed cases (a settings record keyed by `"key"`), the user-coordination
+  problem is symmetric, and an explicit id keeps the schema uniform rather than forking into
+  composite-vs-system-id. None of the slate's nine examples require composite; if a future
+  example does, the shape can be re-added additively.
+
+**T14 collapses.** Now one closed-choice step (no step 2), no live consequence rendering:
+
+> **T14 — Set the data type's identity (only for multi-writer-merge).** "If two users each have
+> a *<Type Name>*, should they be able to **collaborate on the same** *<Type Name>* — see each
+> other's via merge, update each other's, mark each other's done/removed?"
+> - **Yes** → `mergeIdentity: "system-id"` (framework auto-adds an `id` field to this type).
+> - **No, each user's stays separate** → `mergeIdentity: "per-record"`.
+
+**Wire-level shape.** For a `system-id` type:
+
+```
+A's repo (originator):
+  at://A/grocery-item/rkey-A
+    { id: "rkey-A", name: "milk", list: "rkey-list", status: "pending" }
+
+B's repo (collaborator, marking done):
+  at://B/grocery-item/rkey-B            // B's own fresh rkey in B's repo
+    { id: "rkey-A", name: "milk", list: "rkey-list", status: "done" }
+```
+
+Both records group by `id` value; merge resolves `status: "removed"` tombstones first (DQ-10),
+then non-tombstone conflicts per topology defaults (DQ-11 / meta-pattern).
+
+**For #2:** both `dt-list` and `dt-item` are re-pegged to `mergeIdentity: "system-id"`. Each
+gains `{ name: "id", type: "id", required: true }` in `fields[]`. The composite scoping concern
+that opened DQ-13 (cross-list `milk`/`milk` collision) evaporates: items are identified by id,
+not by `["name", "list"]`. The required-bumping of `dt-item.list` driven by the previous
+composite identity is no longer needed; the `list` reference goes back to whatever the co-spec
+requires for the data model (still required for the picker UX, but not for identity).
+
+**Per-record coverage** still needs an example. None of the slate's `multi-writer-merge`
+co-specs as currently drafted require per-record (#2 wants collaboration; #6/#9 will go through
+appview or read-appview rather than the merge layer). Per the 2026-05-24 slate-may-grow rule,
+either a future example picks up `mergeIdentity: "per-record"`, or the slate grows when an
+appropriate axis-needing app surfaces.
+
+**Wizard authoring — T9 does not offer `id` as a field-type option.** `type: "id"` is a
+framework-supplied field kind; the wizard adds it only via T14 (when system-id is chosen),
+never as a user-selectable T9 option. A hand-author can still write `{ type: "id" }` directly,
+and a future evolution event can add it to an existing type if it transitions to system-id.
+
+**To apply:** `schema/v0.md` — change `mergeIdentity` to `"per-record" | "system-id"` (drop the
+composite shape); add `id` to the closed field-type set; document the auto-add behavior when
+`mergeIdentity: "system-id"` is set. `wizard-flow.md` — collapse T14 to one step (no
+multi-select, no live consequence rendering); update T14 update banner; document the T13/T14
+hook for auto-adding the id field; T9's option set stays unchanged (`id` is not a T9 option).
+`examples/apps/02-grocery-list-shared.md` — re-peg both data types to system-id; add explicit
+`id` fields; drop the composite-identity / cross-list-scoping passages; refresh Definition /
+Where a run will block / Established / Resume / Target coverage.
+`notes/decisions-queue.md` — mark DQ-13 superseded with a pointer to this entry.
+`examples/queue.md` — Slate row + Next up. `README.md` — re-date.
+
+## 2026-05-31 — Requirement-type set refactored: `show` / `do-ui` / `do-data` / `read` (supersedes `know`/`do`)
+
+**Supersedes** the inherited `know`/`do` requirement-type set. The new closed-top set is the
+four-way factoring of **actor × substrate**, with navigation extruded to view-level structure
+(DQ-6) and design extruded outside the model entirely:
+
+| | Non-data | Data |
+|---|---|---|
+| **App** | `show` (app displays non-data UI) | `read` (app reads and displays data) |
+| **User** | `do-ui` (user interacts with non-data UI state) | `do-data` (user CRUDs data) |
+
+The schema field name `requirements[].type` and its closed-top discipline are unchanged; only
+the value set is replaced. The factoring is complete (every non-navigation, non-design intent
+fits a single cell) and mutually exclusive (the cells don't overlap).
+
+**Two-tier naming.** Schema values are the short forms above; the wizard UI surfaces longer
+human labels:
+
+| Schema value | User-facing label |
+|---|---|
+| `show` | "Display UI" |
+| `do-ui` | "Interact with UI" |
+| `do-data` | "Interact with Data" |
+| `read` | "Get Data" |
+
+The user-facing labels are settled enough to commit; finer wording (button text, helper
+phrasing) stays under OQ-flow-3.
+
+**What "data" means.** *Data* in this framework is **ATProto PDS data** — records that can be
+created, read, updated, deleted. Anything static or hardcoded (a fixed image source baked into
+the app, the literal text of a heading) is **not data** and does not need a data type. The
+litmus is CRUD-ability over a PDS: if the source can change without an app update, it's data
+(`read` or `do-data`); if it requires editing the app to change, it's not data (`show` or
+`do-ui`). This sharpens a class of "is this a field?" ambiguities that have lingered through
+several runs.
+
+**Design lives in components, not in requirements.** Aesthetic preferences ("make it look
+nice") do not produce a requirement; the design of an app is the composition of its
+components, and a component's look-and-feel lives in the component (framework primitive's
+rendering, an Inlay component's authoring, future themes if introduced). If themes are added
+later, they enter the graph through their own slot; today there is no theme construct and
+"make it look nice" remains the recorded answer-zero example.
+
+**Navigation stays view-level structure** (DQ-6, 2026-05-27). The new requirement-type set
+does not re-open navigation; it remains realized through drill-down (`opensView`) and chrome
+(nav components binding the view graph), not as a requirement.
+
+**Fan-out rule for read + UI intents.** An answer that combines reading data with a UI
+interaction (Example #3's a3 "start a preset" — read the Preset, drive the Timer) fans out
+into **two** requirements: a `read` (the data side) and a `do-ui` (the UI side). It does **not**
+collapse into one `do-data` — `do-data` is reserved for CUD on owned data, and a read is not
+CUD. The pragmatic side benefit: if the user omits the `do-ui` requirement, the data side's
+`read` requirement still drives a component whose realization (a Timer `componentType`)
+incidentally captures the interaction, so omission is forgiving.
+
+**Open / unresolved component-declarative answer.** An answer that names a desired component
+the framework's closed `componentType` set does not yet cover sits as an **open**
+component-declaration — recorded, not resolved, no fake placeholder picked. Open answers
+block `complete` the same way an open Red does, and feed the community → closed-top promotion
+pathway (DQ-7). This is general; it applies to any componentType-shaped gap.
+
+**What this resolves.**
+
+- **OQ2** (read-vs-write split inside `do`) — **closed**. Reads are `read`; writes are
+  `do-data`. The data-bound-vs-dataless framing is replaced by the actor × substrate
+  factoring; both dimensions now have explicit values.
+- **OQ3** (non-data UI interaction as `do`?) — **closed**. `do-ui` is its own type; widget
+  interactions classify there, not under `do`. The widget-only-`do` shape is retired (there
+  is no longer a `do` to be widget-only).
+- **A1** (canonical doc: are `know`/`do`/`navigate` the right three?) — **resolved**. No;
+  the right factoring is four-by-axes for in-app intents, plus navigation-as-view-structure.
+- **DQ-14** — **promoted**. The timer's classification follows mechanically: a1 is
+  answer-zero (or fans out into `show` + `do-ui`, depending on how it decomposes), a3 is
+  `read` (Preset) + `do-ui` (Timer), a4 is `do-ui` (no data).
+- **DQ-17** (external video) — **classification side resolved** (external video is `read` of
+  external media + `do-ui` for playback controls). The binding-shape side (how the video's
+  source URL enters the spec, whether `componentType: "video-player"` is the right
+  realization) remains the open Red.
+
+**Implications, propagated.**
+
+- The completed examples re-classify mechanically (no graph structure changes): #1's r1/r2
+  → `do-data`, r3/r4 → `read`; #2's identical-shape requirements follow; #4's `know` content
+  becomes `show`. The OQ2 datapoint footnote on #1's r3/r4 retires (`read` is the cell, no
+  longer a `do` defaulted from OQ2).
+- T3 (`wizard-flow.md`) rewrites: instead of a single binary "is there data behind this?",
+  it asks **two** structural questions — *actor* (you the user, or the app on your behalf)
+  and *substrate* (interacts with data, or with UI only) — producing the four-cell
+  classification.
+- The coverage-matrix A1 axis values are replaced (`req:know`/`req:do` → `req:show`/
+  `req:do-ui`/`req:do-data`/`req:read`); committed-combos that named the old values are
+  re-stamped.
+- The schema's `requirements[].type` enum changes; P2 (the `know`/`do` cut) is now closed
+  by this entry, and P5 (widget-as-`do`) is closed by the disappearance of `do`.
+
+**Why this works (and why now).** The accumulated pressure from #3's run was, fundamentally,
+the same pressure that's been surfacing across every Red since OQ2/OQ3 were raised: the
+`know`/`do` line was *almost* right but kept producing edge cases — widget-only `do`s,
+read-vs-write conflations, answer-zero gymnastics for UI-shaped intents. The four-category
+factoring is the smallest restatement that absorbs all of them. It's subtractive in spirit
+(no new column kinds, no parallel edge types — every value still produces a normal
+Requirement node feeding the existing chain), additive only in the closed-top value set
+(two new values where there were two before).
+
+**To apply:** `schema/v0.md` — `requirements[].type` enum (`show`/`do-ui`/`do-data`/`read`);
+update inline comments; mark P2 and P5 RESOLVED; refresh the Coverage-vs-templates paragraph
+for T3; re-classify the #1 illustrative instance. `wizard-flow.md` — rewrite T3 as the
+two-axis structural question; update/split T4/T5 to cover the four requirement types;
+recognize the open-component-declaration disposition. `notes/open-questions.md` — close OQ2,
+OQ3; note A1 resolved here. `notes/decisions-queue.md` — mark DQ-14 promoted; DQ-17
+classification side resolved with binding-shape side still open.
+`notes/coverage-matrix.md` — replace A1 values; re-stamp #1/#2/#4 ledger rows; refresh
+checklist; update committed combos that named the old values. `examples/apps/01-*.md`,
+`02-*.md`, `04-*.md` (and the two `.appspec.json` files) — re-classify their requirements.
+`examples/apps/03-*.md` — re-classify the partial graph (a1 disposition; a3 fan-out; a4 type;
+a2/a6 retyped); the example remains blocked on DQ-15/DQ-16/DQ-17 (binding-shape side).
+`examples/queue.md` — #3 status text; *Next up*. `README.md` — re-date and refresh status.

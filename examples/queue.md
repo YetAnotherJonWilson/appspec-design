@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-05-28._
+rather than guessing. _Updated 2026-05-31._
 
 ## Status legend
 
@@ -32,11 +32,11 @@ section — known stop points; a run may surface others.
 
 | # | App | File | Status | Prereq | Gated by | Expected Red walls |
 |---|---|---|---|---|---|---|
-| 1 | Grocery list (single user) | `apps/01-grocery-list-single-user.md` | `complete` | — | — | (all ratified) DQ-6/DQ-7 cleared and A4 green-lit; self-contained true-document emitted, coverage entered |
-| 2 | Grocery list (shared) | `apps/02-grocery-list-shared.md` | `blocked` | #1 | DQ-10, DQ-11 | tombstone modeling (DQ-10), merge rule (DQ-11). **Resolved 2026-05-28:** DQ-8 + DQ-12 (topology per-data-type, T13); DQ-9 (mergeIdentity per-data-type, T14 — dt-list = sharedKey "name", dt-item = per-record) |
-| 3 | Meditation timer | `apps/03-meditation-timer-single-user.md` | `pre-spec` | — | — | OQ3/P5 (timer = `do`?), P6 (intervals embed vs. ref), OQ4 (external video); file/blob field (note) |
-| 4 | Static info page | `apps/04-static-info-page.md` | `complete` | — | — | (all ratified) DQ-2/DQ-3/DQ-4/DQ-5 cleared; self-contained true-document emitted, coverage entered |
-| 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `pre-spec` | — | — | existing-lexicon binding shape; OQ2 read-on-`do` datapoint (may not block) |
+| 1 | Grocery list (single user) | `apps/01-grocery-list-single-user.md` | `complete` | — | — | (all ratified) DQ-6/DQ-7 cleared and A4 green-lit; self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1/r2 → `do-data`, r3/r4 → `read`. |
+| 2 | Grocery list (shared) | `apps/02-grocery-list-shared.md` | `complete` | #1 | — | (all ratified) DQ-8/DQ-12/DQ-9 (2026-05-28); DQ-10/DQ-11 + OQ-flow-2 enum extension + subtractive identity (2026-05-30); self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1/r2/r5/r6 → `do-data`, r3/r4 → `read`. |
+| 3 | Meditation timer | `apps/03-meditation-timer-single-user.md` | `blocked` | — | DQ-15, DQ-16, DQ-17 (binding-shape side), open Timer `componentType` | First-pass run 2026-05-30 surfaced four Reds; **DQ-14 promoted 2026-05-31** by the four-category refactor. **Follow-on run 2026-05-31** authored a1 as recorded zero-node, the a3 fan-out (`r-start-preset-read` + `r-start-preset-control`), `r-from-scratch` for a4, the **Timer component `c-timer`** under the open-component-declaration affordance (componentType = `open`, fan-in over three requirements + binding to `dt-preset`), and the `v-timer` view. Three Reds + the open `componentType: timer` still block `complete`: DQ-15 (intervals shape, P6), DQ-16 (file/blob field, OQ-flow-2), DQ-17 (binding shape, OQ4), open componentType resolution (community→closed-top promotion or Inlay ref). |
+| 4 | Static info page | `apps/04-static-info-page.md` | `complete` | — | — | (all ratified) DQ-2/DQ-3/DQ-4/DQ-5 cleared; self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1 → `show`. |
+| 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `pre-spec` | — | — | existing-lexicon binding shape; read-appview specifics |
 | 6 | Public reviews board | `apps/06-reviews-board.md` | `pre-spec` | — | — | appview aggregation marker, place identity, method threading (P7) |
 | 7 | Habit tracker (community-template) | `apps/07-habit-tracker.md` | `pre-spec` | — | **overload split** (DQ-1) | A3 template-def vs. resolved-instance+provenance; computed streak (OQ5, note) |
 | 8 | IRL-interests calendar | `apps/08-interests-calendar.md` | `pre-spec` | — | — | OQ6/A8 data-origin facet, union display; enum field type (note), OQ7 (out of scope here) |
@@ -54,15 +54,27 @@ blocks is still useful.
   Confirms DQ-6 (drill-down as view-level structure) and DQ-7 (`componentType` realization with
   render derived) on a data app, and ticks the committed combo **`data:new-lexicon`, hand-authored**
   — the true-document test on a data app. Unblocks #2 (its prereq).
-- **#2 — BLOCKED (2026-05-27, partly unblocked 2026-05-28).** First interview pass surfaced five
-  Reds; **DQ-8 + DQ-12 + DQ-9 ratified 2026-05-28** — topology per data type (T13); cross-repo
-  identity per data type as a `mergeIdentity` slot (T14: `per-record` | `{ sharedKey: field }`).
-  For #2: `dt-list` = `{ sharedKey: "name" }`; `dt-item` = `per-record`. **DQ-10 / DQ-11**
-  (tombstone modeling, merge rule) remain blocking. After those ratify, the completion run emits
-  #2's `.appspec.json` with the full multi-writer-merge layer applied.
-- **#3, #5 — isolation runs (now the next runnable choices).** Each isolates one hard factor
-  (widget / blob / nesting; read-appview). Expect a few Reds each. **Either is a legal next
-  run** — neither depends on #2's resolution.
+- **#2 — DONE (2026-05-30).** Third `complete` example; coverage entered. Self-contained
+  `.appspec.json` true-document emitted at `examples/apps/02-grocery-list-shared.appspec.json`.
+  Confirms the full multi-writer-merge stack on a shared data app: `topology:multi-writer-merge`
+  per-data-type (DQ-8/DQ-12), `mergeIdentity:"system-id"` with explicit framework `id` field
+  (subtractive identity ratification, supersedes DQ-13), status `enum` with `tombstoneValue`
+  (DQ-10/DQ-11 + OQ-flow-2 partial), and a `card:req-fanin` realization on c3 (extended to
+  `componentType:"checklist"` with `componentConfig` mapping `name`→label, `status`→lifecycle).
+  No new Reds surfaced.
+- **2026-05-31 — Four-category refactor ratified.** `decisions.md` 2026-05-31: the closed-top
+  requirement-type set is `show` / `do-ui` / `do-data` / `read` (factored by actor × substrate);
+  supersedes `know`/`do`. Resolves OQ2, OQ3, A1; promotes DQ-14; closes DQ-17's classification
+  side (binding-shape side still queued). #1/#2/#4 re-classified in lockstep (mechanical). #3
+  unblocked on DQ-14's branch — its DQ-14-cleared work (timer-side requirements + open-
+  componentType realization) is the next subagent run's job; three Reds remain on it.
+- **#3 — partial follow-on DONE (2026-05-31).** Subagent run authored the DQ-14-cleared
+  branches: a1 zero-node, a3 fan-out (`r-start-preset-read` `read` + `r-start-preset-control`
+  `do-ui`), a4 → `r-from-scratch` `do-ui`, `c-timer` component (open realization, fan-in over
+  three requirements + binding to `dt-preset`), `v-timer` view. Stays `blocked`: DQ-15 / DQ-16
+  / DQ-17 (binding) still queued, plus the open `componentType: timer` blocks `complete` on
+  its own until the closed set grows or an Inlay ref is picked.
+- **#5 — runnable.** Isolates read-appview / existing-lexicon. Expect a few Reds.
 - **#6 → #9.** #9 needs #5 **and** #6 complete. #7 is gated on the overload split (DQ-1), itself
   gated on #9's cardinality coverage.
 

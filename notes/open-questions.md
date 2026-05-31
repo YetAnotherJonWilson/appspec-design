@@ -65,6 +65,14 @@ Tentative lean (2026-05-20) was permissive, modestly — **superseded**; strict 
 
 ## OQ2 — Is `know` / `do` data-bound-vs-dataless, or read-vs-write?
 
+**RESOLVED 2026-05-31 → `decisions.md` (the four-category refactor).** Both dimensions are now
+explicit and orthogonal: requirements are factored by **actor** (app vs. user) × **substrate**
+(non-data vs. data), producing the closed-top set `show` / `do-ui` / `do-data` / `read`. The
+old `know`/`do` cut (data-bound vs. dataless) is replaced; reads are `read` (app reads/displays
+data), writes are `do-data` (user CRUDs data). The read-vs-write split that this question kept
+open is settled by giving each its own type, with its own data binding semantics. Original
+framing preserved below for history.
+
 Raised 2026-05-18. Reframed 2026-05-18 after grounding the labels in the existing app
 wizard (`../atproto-app-builder`) — the original framing asserted a read-vs-write
 distinction the wizard does not implement.
@@ -115,6 +123,14 @@ is view-level structure), so the dataless branch of the cut is now just `know` �
 set is `know` / `do`. The read-vs-write question above is unaffected and stays open.
 
 ## OQ3 — Is a non-data UI interaction a `do`, or its own category?
+
+**RESOLVED 2026-05-31 → `decisions.md` (the four-category refactor).** Its own category:
+`do-ui` (user interacts with non-data UI state) is one of the four closed-top requirement
+types. The old `do` is dissolved by the same move (data-bearing user actions become
+`do-data`), so the "widget-only-`do`" awkwardness retires alongside `do` itself. The
+canonical doc's A1 pruning question (are know/do/navigate the right three?) is resolved here:
+no — the right factoring is four-by-axes for in-app intents, plus navigation-as-view-structure.
+Original framing preserved below for history.
 
 Raised 2026-05-24, from the meditation-timer example (set-and-start a timer "from scratch").
 

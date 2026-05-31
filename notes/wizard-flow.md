@@ -38,6 +38,38 @@ by T13 when multi-writer-merge is chosen): step 1 picks `per-record` vs. `field-
 when field-match) picks which existing field is the sharedKey. No new field type, no new record
 type, no invite ceremony.
 
+**Update 2026-05-30 (DQ-10 / DQ-11 + OQ-flow-2 partial):** incorporated. (a) **T9 extended** —
+`enum` joins the closed field-type set, with a sub-flow that authors the `values: [string]`
+list, plus a follow-up `tombstoneValue` prompt on `multi-writer-merge` types. The enum field
+with `tombstoneValue` is the framework's tombstone primitive (DQ-10); the merge rule under
+tombstoning is implicit (records grouped by identity; the tombstoneValue-bearing record wins —
+DQ-11). (b) **No new template for merge rule** — DQ-11 is implicit from the enum field's
+shape; no separate `mergeRule` slot.
+
+**Update 2026-05-30 (subtractive identity, supersedes DQ-13):** incorporated. `mergeIdentity`
+collapses to `"per-record" | "system-id"` (the composite sharedKey shape from DQ-13's
+earlier-same-day promotion is subtracted). **T14 collapses to one closed-choice step** — no
+step 2, no live consequence rendering, no field multi-select. T14 picking `system-id`
+auto-adds a framework-supplied `{ name: "id", type: "id", required: true }` field to the
+type's `fields[]`; the user sees it appear, does not author its values. `id` joins the closed
+field-type set additively (not a T9 option — auto-added only via T14). App-level UX handles
+duplicate detection; the framework no longer merges by content fields.
+
+**Update 2026-05-31 (four-category refactor, supersedes `know`/`do`):** incorporated. The
+closed-top requirement-type set is replaced with the four-way factoring of actor × substrate:
+`show` (app displays non-data UI), `do-ui` (user interacts with non-data UI state), `do-data`
+(user CRUDs data), `read` (app reads/displays data). **T3 rewrites** from a single binary
+"is there data behind this?" to two structural questions in sequence (substrate, then actor),
+producing the four-cell classification. **T4 and T5 generalize**: T4 covers user-action
+requirements (`do-ui` and `do-data`); T5 covers passive/display requirements (`show` and
+`read`). **T6 fires for both `do-data` and `read`** (the two data-bound types). The
+open-component-declaration affordance becomes a recognized option in T12 — when no closed
+`componentType` covers the user's desired realization, the component is recorded with an open
+realization and the spec stays incomplete until it resolves. Closes OQ2 (read-vs-write split),
+OQ3 (widget-as-`do`), the canonical-doc A1 question. Promotes DQ-14 (timer classification);
+DQ-17's classification side closes here (external video = `read` + `do-ui`) with its
+binding-shape side still queued.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -118,23 +150,49 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Mutation:** creates an Answer node carrying the verbatim text.
 - **Queues:** T3.
 
-### T3 — Classify the answer, by concrete question (never by naming the type)  *(grounded — decisions.md 2026-05-21)*
+### T3 — Classify the answer, by structural questions (never by naming the type)  *(grounded — decisions.md 2026-05-21, four-category refactor 2026-05-31)*
 
 - **Trigger:** an unclassified Answer node exists.
-- **Elicitation:** the user is never asked to pick `know` / `do`; the type is *derived* from one
-  concrete `closed-choice` question:
-  - **Q1 — "Is there data behind this?"** → **yes** makes it a `do` (data-bound requirement);
-    **no** makes it a `know` (dataless static content).
+- **Elicitation:** the user is never asked to pick the type by name; the type is *derived* from
+  two closed-choice questions in sequence (decisions 2026-05-31, the four-category refactor):
+  - **Q1 — Substrate: "Does this involve data — something stored in the user's PDS that can be
+    created, read, updated, or deleted?"** → yes / no.
+  - **Q2 — Actor: "Is this something *you* do in the app, or something *the app* does on its
+    own (display, present)?"** → user / app.
+  - The combination produces one of four cells (user-facing labels in parentheses):
+
+    | | no (non-data) | yes (data) |
+    |---|---|---|
+    | **app** | `show` (Display UI) | `read` (Get Data) |
+    | **user** | `do-ui` (Interact with UI) | `do-data` (Interact with Data) |
+
   - There is **no** "movement" option: `navigate` is not a requirement type (DQ-6, 2026-05-27) —
-    movement is view-level structure, authored later by the navigation sub-flow (T10/T11), not
-    classified here. A movement-shaped answer ("a menu between sections") decomposes into its
-    *destination* requirements (each `know`/`do`); the nav structure is implied over those views.
+    movement is view-level structure, authored later by the navigation sub-flow (T10/T11). A
+    movement-shaped answer ("a menu between sections") decomposes into its *destination*
+    requirements (each of the four cells); the nav structure is implied over those views.
+- **Fan-out for read + UI intents (decisions 2026-05-31):** an answer that combines reading data
+  with a UI interaction (Example #3's a3 "start a preset" — read the Preset, drive the Timer)
+  fans out via T3.5 into **two** requirements — a `read` and a `do-ui` — rather than collapsing
+  into one `do-data`. The fan-out path is the right path; users may omit the `do-ui` half, and
+  the `read` requirement's component realization will incidentally capture the interaction
+  (graceful failure).
 - **Answer-zero:** an answer may classify to *nothing* (#4's "make it look nice"). It stays a
-  recorded node in `answers[]` with no requirement edge (decisions 2026-05-25 / 2026-05-17).
+  recorded node in `answers[]` with no requirement edge (decisions 2026-05-25 / 2026-05-17). The
+  four-category refactor shrinks this class — most intents that previously felt like answer-zero
+  candidates now fit a cell — so answer-zero is reserved for genuinely orphan / aesthetic
+  intents.
+- **Open component-declaration (decisions 2026-05-31):** an answer that names a desired
+  component the framework's closed `componentType` set does not yet cover (Example #3's a1 "show
+  me a timer") may be left **open** at T12 (component-realization) rather than forced to a
+  resolved leaf. The Answer and its Requirement(s) are recorded; the component's realization
+  carries an `open` marker; the spec stays incomplete (blocks `complete`) until either the
+  closed set grows (via the community→closed-top promotion pathway, DQ-7) or the user picks a
+  different realization.
 - **Mutation / queues:** a requirement-bearing classification queues **T3.5** (set granularity) —
-  *not* T4/T5 directly. OQ1 resolved strict: a data-shape answer decomposes into requirements via
-  T3.5 (which imply the data model); a movement answer decomposes into destination requirements
-  (which imply the nav structure). No answer edges to the data, component, or view columns directly.
+  *not* T4/T5 directly. OQ1 resolved strict: a data-shape answer decomposes into requirements
+  via T3.5 (which imply the data model); a movement answer decomposes into destination
+  requirements (which imply the nav structure). No answer edges to the data, component, or view
+  columns directly.
 
 ### T3.5 — Set requirement granularity: keep-as-one (pre-filled) or break down; revisable  *(grounded — decisions.md 2026-05-25, the A′ decision)*
 
@@ -154,32 +212,38 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Mutation:** creates one or more Requirement nodes (type from T3), each linked to the Answer.
 - **Queues:** per requirement — T4 (if `do`) or T5 (if `know`).
 
-### T4 — Define a `do` requirement (verb/object) and attach data  *(grounded in OQ2 framing of `do`)*
+### T4 — Define a user-action requirement (verb/object) and attach data if data-bound  *(generalized 2026-05-31; covers `do-ui` and `do-data`)*
 
-- **Trigger:** a `do` Requirement created by T3.5 needs its specifics confirmed and data attached.
+- **Trigger:** a `do-ui` or `do-data` Requirement created by T3.5 needs its specifics confirmed
+  (and data attached if `do-data`).
 - **Prompt:** "What's the verb — what action is the user performing? And what's the
   object — what thing is the action on?" *(phrasing TBD)* — pre-filled from the answer if T3.5
   was keep-as-one.
 - **Response mode:** `select-from-prior-text` preferred (highlight words from the
   Answer); `free-text` fallback if the words aren't already there.
-- **Mutation:** sets the `do` Requirement's `description` (verb/object), linked to the Answer.
-- **Queues:** T6 (attach a data type — `do` requirements are data-backed per OQ2).
+- **Mutation:** sets the requirement's `description` (verb/object), linked to the Answer.
+- **Queues:** if `do-data`, **T6** (attach a data type — the requirement is data-backed by
+  definition of the cell). If `do-ui`, **T12** (component-realization) directly — no data attach
+  step; any accompanying data flow rides a peer `read` requirement fanned out at T3.5.
 
-### T5 — Define a `know` requirement (its plan)  *(updated — decisions.md 2026-05-25 supersedes the old "the description is the content" framing)*
+### T5 — Define a passive/display requirement (its plan) and attach data if data-bound  *(generalized 2026-05-31; covers `show` and `read`)*
 
-- **Trigger:** a `know` Requirement created by T3.5 needs its plan `description` set.
-- **Prompt:** "What's the thing the reader needs to know here?" *(phrasing TBD)* — pre-filled
-  from the answer if T3.5 was keep-as-one. *(This elicits the **plan**, not the rendered text —
-  the actual heading/paragraph/etc. is composed on the component; see Queues.)*
+- **Trigger:** a `show` or `read` Requirement created by T3.5 needs its plan `description` set.
+- **Prompt:** "What's the thing the reader needs to see / know here?" *(phrasing TBD)* — pre-filled
+  from the answer if T3.5 was keep-as-one. *(This elicits the **plan**, not the rendered text or
+  data binding — actual content is composed on the component; data binding is the next step for
+  `read`.)*
 - **Response mode:** `free-text` / `select-from-prior-text`.
-- **Mutation:** sets the `know` Requirement's `description` (the plan). Dataless — no data binding.
-- **Queues:** the **component-realization step (T12)** — for a `know`, composing its content blocks
+- **Mutation:** sets the requirement's `description` (the plan). Dataless for `show`; data
+  binding lives on the component for `read`.
+- **Queues:** if `read`, **T6** (attach a data type — the requirement is data-backed). If `show`,
+  the **component-realization step (T12)** directly — composing content blocks
   (heading / paragraph / infoBox / …) as `contentNodes` on the fulfilling component (DQ-5 / DQ-7).
   Under A′, content lives on the component, **not** on this requirement.
 
-### T6 — Attach a data type to a `do` requirement  *(extrapolated)*
+### T6 — Attach a data type to a data-bound requirement (`do-data` or `read`)  *(extrapolated; generalized 2026-05-31)*
 
-- **Trigger:** a `do` Requirement exists with no data type bound.
+- **Trigger:** a `do-data` or `read` Requirement exists with no data type bound.
 - **Prompt:** "What thing in the app does this involve? An existing one, or
   something new?"
 - **Response mode:** `closed-choice`.
@@ -206,7 +270,7 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Mutation:** sets the type's name. Creates the DataType node.
 - **Queues:** T9.
 
-### T9 — Add a field  *(extrapolated for the slot; field-type list and the reference framing are grounded — verbatim in decisions.md)*
+### T9 — Add a field  *(extrapolated for the slot; field-type list and the reference framing are grounded — verbatim in decisions.md; enum branch grounded — decisions.md 2026-05-30 / DQ-10)*
 
 - **Trigger:** a DataType node exists but has no fields, or the user opts to add
   another.
@@ -214,15 +278,36 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   field type.
 - **Response mode:**
   - Field name: `select-from-prior-text` or `free-text`.
-  - Field type: `closed-choice` over `text` / `number` / `yes-no` / `date`, plus
-    `reference to <existing type>` for **each existing DataType in the spec** —
+  - Field type: `closed-choice` over `text` / `number` / `yes-no` / `date` / `enum`,
+    plus `reference to <existing type>` for **each existing DataType in the spec** —
     these reference options only appear when ≥1 other type exists. (See OQ-flow-2
     for the field-type list.) The decisions.md prompt "does it relate to something
     you already have?" is shown as in-line help / section header above the
     reference options, not as a separate question.
 - **Mutation:** adds a field to the type. If a reference option is chosen, adds a
-  typed edge to that DataType.
-- **Queues:** T9 again (offer another field) or exit sub-flow.
+  typed edge to that DataType. If `enum` is chosen, sub-flows into T9-enum.
+- **Queues:** T9 again (offer another field), T9-enum (for enums), or exit sub-flow.
+
+#### T9-enum — Author an enum field's values and (when applicable) its tombstoneValue  *(grounded — decisions.md 2026-05-30 / DQ-10 + DQ-11)*
+
+- **Trigger:** an enum field was just added by T9 and its `values: [string]` is empty.
+- **Step 1 — values (`free-text`, repeated):**
+  - **Prompt:** "What are the possible states? Add as many as you need."
+  - **Response mode:** `free-text`, one entry at a time; user can keep adding until done.
+  - **Mutation:** appends each entry to `fields[].values[]`.
+- **Step 2 — tombstoneValue (`closed-choice`, only when the type's `topology = "multi-writer-merge"`):**
+  - **Prompt:** "Does one of these values mean 'this record is removed' under merge? Removing in
+    a shared app needs to survive merge so it can't be silently un-removed by another user."
+  - **Options:** each value from step 1 + "none."
+  - **Mutation:** if a value is picked, sets `fields[].tombstoneValue: <value>`. If "none," the
+    field stays a non-tombstoning enum. Only one tombstoneValue per field; a type may have
+    multiple enum fields but typically only one (the lifecycle) carries a tombstoneValue.
+- **Transparency note:** when a tombstoneValue is set, the wizard surfaces the merge consequence
+  ("a record with `<fieldName> = <tombstoneValue>` will win over any other write in its identity
+  group across users — by design"). Disclosure, not gated.
+- **Skipped on `single-writer` and `per-record` types** for now — `per-record` could carry a
+  tombstoneValue but the merge is trivial (each repo owns its rkey); deferred until an example
+  demands a uniform lifecycle treatment across topologies.
 
 ### T13 — Set the data type's topology  *(grounded — decisions.md 2026-05-28 / DQ-8 + DQ-12)*
 
@@ -239,30 +324,38 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Queues:** T9 (add fields) if not yet entered. Mixed-topology apps (e.g. shared lists +
   per-user settings) are the normal case — each type's topology is set independently.
 
-### T14 — Set the data type's merge identity (only for multi-writer-merge)  *(grounded — decisions.md 2026-05-28 / DQ-9)*
+### T14 — Set the data type's merge identity (only for multi-writer-merge)  *(grounded — decisions.md 2026-05-28 / DQ-9; collapsed to one step per the subtractive identity ratification, 2026-05-30, which supersedes DQ-13)*
 
 - **Trigger:** a DataType node exists with `topology: "multi-writer-merge"` set (queued by T13).
   Not queued for any other topology — `single-writer` doesn't merge; `appview`/`read-appview`
   identity is deferred.
-- **Two-step closed template** (no co-spec extension needed; structural choices throughout).
+- **One-step closed template** (no step 2, no live consequence rendering, no field selection —
+  the subtractive identity ratification eliminated the content-keyed shape).
 
-  **Step 1 — `closed-choice` (yes/no shape):**
-  - **Prompt:** "If two users each have a *<Type Name>*, when should they count as the SAME
-    *<Type Name>* across both of them?"
-  - **Options:**
-    - "When a field of theirs matches" → queues Step 2.
-    - "Never — each user's *<Type Name>* stays separate" → sets `mergeIdentity: "per-record"`;
-      Step 2 is skipped.
+  **Prompt:** "If two users each have a *<Type Name>*, should they be able to **collaborate on
+  the same** *<Type Name>* — see each other's via merge, update each other's, mark each
+  other's done/removed?"
 
-  **Step 2 — `closed-choice` over the type's existing fields:**
-  - **Trigger:** Step 1 was "matching field."
-  - **Prompt:** "Which field decides they're the same?"
-  - **Options:** each name in this DataType's `fields[]` (enumerated at runtime).
-  - **Mutation:** sets `mergeIdentity: { sharedKey: "<fieldName>" }`.
+  **Response mode:** `closed-choice` (yes/no shape).
 
-- **Transparency note (wizard helper):** when sharedKey is chosen, the wizard surfaces the
-  user-coordination consequence ("two *<Type Name>*s with the same *<fieldName>* will merge
-  across users — by design"). This is not a confirmation step — just disclosure.
+  **Options:**
+  - **"Yes — they can each see and update each other's via merge"** → sets
+    `mergeIdentity: "system-id"`; **side-effect:** the framework auto-adds the field
+    `{ name: "id", type: "id", required: true }` to this type's `fields[]` if not already
+    present. The user sees the new field appear; values are framework-supplied (the writer's
+    rkey on creation; copied forward by collaborators).
+  - **"No — each user's *<Type Name>* stays separate"** → sets `mergeIdentity: "per-record"`;
+    no field auto-added.
+
+- **Transparency note (wizard helper, system-id case):** the wizard surfaces the collaboration
+  semantic plainly ("two users can update the same *<Type Name>* — when one marks it done or
+  removes it, that's what both see"). Plus a note about same-name distinctness ("two users
+  independently creating a *<Type Name>* with the same name will produce two *<Type Name>*s —
+  the app surfaces existing matches when adding"). Disclosure, not gated.
+- **Why no composite shape:** the framework no longer offers content-keyed merging
+  (`{ sharedKey: [field, ...] }` from the now-superseded DQ-13). The "same-name = same thing"
+  semantic is moved to app-level UX (component or community-template behavior), per the
+  meta-pattern — framework provides identity + lifecycle, app provides duplicate-detection UX.
 - **Future:** if `appview`/`read-appview` examples surface identity needs (#6/#9), extend this
   template's trigger and the option set additively rather than inventing a parallel mechanism.
 
@@ -297,7 +390,7 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   `detail` view of that data type (linking to it, or creating it). Data-determined — the
   master-detail edge, **view-level structure** on the component; not a requirement, not chrome.
 
-### T12 — Choose a component's realization  *(grounded — decisions.md 2026-05-27 / DQ-7; fills the #4 component-content gap)*
+### T12 — Choose a component's realization  *(grounded — decisions.md 2026-05-27 / DQ-7; fills the #4 component-content gap; open option added 2026-05-31)*
 
 - **Trigger:** a component exists with bindings but no realization.
 - **Elicitation:** the realization is **chosen**, not authored as raw markup — exactly one of:
@@ -305,12 +398,20 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
     `text`/`checklist`) — render **derived** from the type + the bound data type's fields; some
     primitives need a small field→role config (`componentConfig`, e.g. label/checkbox fields);
   - an **`inlayComponentRef`** (open-bottom AT-URI of a chosen/authored Inlay component);
-  - **`contentNodes`** (for a `know` component) — the ordered content blocks (heading / paragraph /
-    infoBox / …), composed here, not on the requirement (DQ-5 / A′).
+  - **`contentNodes`** (for a `show` component) — the ordered content blocks (heading / paragraph /
+    infoBox / …), composed here, not on the requirement (DQ-5 / A′);
+  - **open** (decisions 2026-05-31) — the user describes a kind of component the framework's
+    closed `componentType` set does not yet cover. The wizard records the description as an
+    *open* realization (exact schema-shape detail TBD on first occurrence); the spec **blocks
+    `complete`** until either the closed set grows (via the community→closed-top promotion
+    pathway, DQ-7) or the user picks a different realization. Common case: a `do-ui` requirement
+    whose realization is a widget kind (timer, calculator, video-player) not yet in the closed
+    set.
 - **Response mode:** `closed-choice` (componentType) / `select-from-prior` (Inlay component) /
-  content-block authoring (contentNodes).
-- **Mutation:** sets the chosen realization; **`origin` is derived** (componentType ⇒ first-party;
-  inlayComponentRef ⇒ inlay / community-template). The render is not stored.
+  content-block authoring (contentNodes) / free-text + open marker (open).
+- **Mutation:** sets the chosen realization; **`origin` is derived** for resolved realizations
+  (componentType ⇒ first-party; inlayComponentRef ⇒ inlay / community-template). The render is
+  not stored. An open realization records the user's description but does not set `origin`.
 
 ## Onboarding sub-flow (sequential — Mermaid)
 
@@ -323,19 +424,22 @@ flowchart TD
   T1 -->|do-led| T2d[T2: ask for a do-intent]
   T1 -->|know-led| T2k[T2: ask for a know-intent]
   T1 -->|mixed| T2m[T2: ask for either]
-  T2d --> T3[T3: classify — data behind it?]
+  T2d --> T3[T3: classify — substrate, then actor]
   T2k --> T3
   T2m --> T3
-  T3 -->|yes ⇒ do / no ⇒ know| G["T3.5: set granularity — keep-as-one / break down"]
+  T3 -->|"show / do-ui / do-data / read"| G["T3.5: set granularity — keep-as-one / break down (fan-out for read+do-ui)"]
   T3 -->|nothing| Z((answer-zero: recorded node))
-  G -->|do| T4[T4: define do requirement + data]
-  G -->|know| T5["T5: define know requirement = plan"]
-  T4 --> T6[T6: attach a data type]
+  G -->|do-ui or do-data| T4[T4: define user-action requirement]
+  G -->|show or read| T5["T5: define passive/display requirement"]
+  T4 -->|do-data| T6[T6: attach a data type]
+  T4 -->|do-ui| R["T12: choose component realization"]
+  T5 -->|read| T6
+  T5 -->|show| R
   T6 -->|new| Sub[data-modeling sub-flow]
-  T6 --> R["T12: choose component realization"]
-  T5 --> R
+  T6 --> R
+  R -->|"closed componentType / Inlay / contentNodes"| Worklist((back to worklist))
+  R -->|open| OpenC((open realization — blocks complete))
   Sub --> Worklist
-  R --> Worklist((back to worklist))
   Worklist -. ≥2 views .-> T10["T10: navigation sub-flow (chrome)"]
   Worklist -. list component .-> T11["T11: drill-down → detail view"]
   T10 --> Worklist
@@ -349,12 +453,14 @@ exists) — not part of the answer→requirement onboarding path, since it is vi
 
 These supplement (do not replace) the broader OQs in `open-questions.md`.
 
-### OQ-flow-1 — What is T3's full option set?  *(RESOLVED 2026-05-27)*
+### OQ-flow-1 — What is T3's full option set?  *(RESOLVED 2026-05-27, re-resolved 2026-05-31)*
 
 OQ1 resolved strict (2026-05-25): no data-organization or view-structure route bypasses
-requirements. DQ-6 (2026-05-27) then dropped `navigate` as a requirement type. So **T3 = `do` /
-`know`** (is there data behind it? yes/no), full stop. Movement is view-level structure (T10/T11),
-not a T3 option. This flow-OQ is closed.
+requirements. DQ-6 (2026-05-27) then dropped `navigate` as a requirement type. The original
+binary `do`/`know` resolution was superseded on 2026-05-31 by the four-category refactor:
+**T3 = `show` / `do-ui` / `do-data` / `read`**, derived from two structural questions (substrate,
+then actor). Movement is still view-level structure (T10/T11), not a T3 option. This flow-OQ
+remains closed.
 
 ### OQ-flow-2 — What's the full list of field types?
 
@@ -362,6 +468,20 @@ not a T3 option. This flow-OQ is closed.
 another-type* (to express the `list → List` edge in Example #1). Other plausible
 additions: enum (closed set), file/blob, datetime-vs-date. Defer until examples
 demand them.
+
+**Update 2026-05-30 (DQ-10 / DQ-11 ratification):** `enum` added — the closed field-type
+set is now `text` / `number` / `yes-no` / `date` / `reference` / `enum`. Enum fields carry a
+user-supplied `values: [string]` (closed-top kind, open-bottom values), and may carry a
+`tombstoneValue` on `multi-writer-merge` data types (the value that wins the merge for the
+identity group — DQ-10 / DQ-11). `file/blob` and `datetime` still deferred; the
+accrete-from-examples rule holds.
+
+**Update 2026-05-30 (subtractive identity, supersedes DQ-13):** `id` added — the closed
+field-type set is now `text` / `number` / `yes-no` / `date` / `reference` / `enum` / `id`.
+An `id` field is framework-supplied (value = the writer's rkey on the originating write;
+copied forward by collaborators); it is **not** a T9 option (the wizard never offers it as a
+user-pick), it is **only** auto-added by T14 when `mergeIdentity: "system-id"` is set. A
+hand-author may write `{ type: "id" }` directly.
 
 ### OQ-flow-3 — Phrasing.
 

@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-05-28._
+_Updated 2026-05-31._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -18,12 +18,19 @@ them. A first schema cut exists at **`schema/v0.md`** — grounded in the canoni
 existing wizard's types, with OQ-governed slots left as explicit holes.
 
 The example slate is **finalized at nine apps**, sequenced by an isolation ladder
-(`notes/decisions.md`, 2026-05-24). **#4** (static info page) and **#1** (single-user grocery)
-are `complete`; **#2** (shared grocery) is partly unblocked — three ratifications landed
-2026-05-28 (topology per-data-type via T13, DQ-8/DQ-12; cross-repo identity per-data-type via
-T14, DQ-9) — and now waits on DQ-10 (tombstone modeling) and DQ-11 (merge rule). **#3, #5–#9**
-have pre-specs in `examples/apps/`. Design decisions live in `notes/decisions.md`; OQ1–OQ7 and
-the flow OQs in `notes/open-questions.md`.
+(`notes/decisions.md`, 2026-05-24). **#4** (static info page), **#1** (single-user grocery),
+and **#2** (shared grocery) are `complete`. **#3** (meditation timer) is `blocked` on three
+Reds (DQ-15 intervals shape, DQ-16 file/blob field, DQ-17 video-binding shape) after its
+first-pass run (2026-05-30) and a 2026-05-31 partial reclassification. **#5–#9** have pre-specs
+in `examples/apps/`.
+
+**2026-05-31 — Four-category requirement-type refactor** (`decisions.md` 2026-05-31). The
+inherited `know`/`do` set is replaced by `show` / `do-ui` / `do-data` / `read` — the four-way
+factoring of actor × substrate, with navigation as view-level structure (DQ-6) and design
+extruded from the model. Resolves OQ2, OQ3, the canonical-doc A1 question; promotes DQ-14;
+closes DQ-17's classification side. Completed examples are re-classified mechanically; #3's
+partial graph re-types and unblocks DQ-14's branch. Design decisions live in
+`notes/decisions.md`; OQ1–OQ7 and the flow OQs in `notes/open-questions.md`.
 
 The work runs **semi-autonomously** through a harness: each app is co-specified first, then
 the `wizard-interviewer` subagent runs the wizard flow over it under a **block-on-Red** rule —
@@ -33,10 +40,11 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 user promotes surfaced decisions into.
 
 **To resume:** read `examples/queue.md` (run-state + what's next), `notes/decisions-queue.md`
-(decisions awaiting you), then `notes/decisions.md` (ratified decisions) and the matched
-`schema/v0.md` + `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow
-that *produces* one. Before delegating a run, confirm the flow reflects the latest ratified
-decisions (it lags them until propagated).
+(decisions awaiting you), then `notes/decisions.md` (ratified decisions; the 2026-05-31
+four-category refactor is the latest load-bearing entry) and the matched `schema/v0.md` +
+`notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces*
+one. Before delegating a run, confirm the flow reflects the latest ratified decisions (it lags
+them until propagated).
 
 ## Why a separate repo
 

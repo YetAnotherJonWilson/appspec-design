@@ -21,21 +21,26 @@ and (b) each committed "interesting combination" (below) has an example.
 
 ### A1 — Requirement type (`req:*`)
 
-What kind of help a requirement expresses. Framework-defined closed set, inherited from
-the existing wizard.
+What kind of help a requirement expresses. Framework-defined closed set. As of 2026-05-31 the
+set is the four-way factoring of **actor × substrate** (decisions 2026-05-31, the four-category
+refactor that superseded the inherited `know`/`do` cut).
 
 | Value | Meaning |
 |---|---|
-| `req:know` | A dataless informational requirement — static content (heading, paragraph, info box). Carries no data type. |
-| `req:do` | A requirement backed by a data type (or widget); the only type with a data-type binding. Covers both reading and writing that data. |
+| `req:show` | App displays non-data UI — static content (heading, paragraph, info box). Dataless. (User-facing label: "Display UI".) |
+| `req:do-ui` | User interacts with non-data UI state (timer, calculator). Dataless at the requirement layer. (User-facing: "Interact with UI".) |
+| `req:do-data` | User CRUDs data — create/update/delete on PDS records. Always data-bound. (User-facing: "Interact with Data".) |
+| `req:read` | App reads and displays data (collections, detail, feed views). Always data-bound. (User-facing: "Get Data".) |
 
-**Resolved (`navigate`) — 2026-05-27 (DQ-6).** `navigate` is **dropped** as a requirement type; the
-set is `know` / `do`. Movement between views is **view-level structure** (drill-down + chrome),
-tracked on the A5 view axis, not here. Closes the navigate half of OQ1.
+**Resolved (`navigate`) — 2026-05-27 (DQ-6).** `navigate` is **dropped** as a requirement type.
+Movement between views is **view-level structure** (drill-down + chrome), tracked on the A5
+view axis, not here. Closes the navigate half of OQ1.
 
-**Open question (`know` / `do`):** the cut above is data-bound vs. dataless, not
-read-vs-write — a data-backed read (display a list) is a `do`, not a `know`. Whether that
-is the right axis is OQ2 in `open-questions.md`.
+**Resolved (`know`/`do` cut) — 2026-05-31 (four-category refactor).** The inherited `know`/`do`
+cut is superseded by the four-way factoring above. Reads get their own type (`read`) with its
+own data binding (the read-vs-write split this slot held open under OQ2); non-data UI
+interactions get their own type (`do-ui`) instead of awkwardly riding `do` (closes OQ3). The
+content-on-component rule (DQ-3) carries through `show`.
 
 ### A2 — App archetype (`arch:*`)
 
@@ -158,8 +163,9 @@ example lands in `examples/`.
 
 | Example | req | arch | origin | data | view | card | topology |
 |---|---|---|---|---|---|---|---|
-| #4 Static info page | `know` | `know-led` | `first-party` | `dataless` | `single` | `zero-datatype`, `answer-zero`, `one-to-one` | — |
-| #1 Grocery list (single user) | `do` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout` | `single-writer` |
+| #4 Static info page | `show` | `know-led` | `first-party` | `dataless` | `single` | `zero-datatype`, `answer-zero`, `one-to-one` | — |
+| #1 Grocery list (single user) | `do-data`, `read` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout` | `single-writer` |
+| #2 Grocery list (shared) | `do-data`, `read` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout`, `req-fanin` | `multi-writer-merge` |
 
 ---
 
@@ -168,8 +174,12 @@ example lands in `examples/`.
 Check a value when ≥1 example in the ledger exercises it.
 
 **A1 — Requirement type**
-- [x] `req:know` _(#4)_
-- [x] `req:do` _(#1; includes the data-backed read variant r3/r4 — OQ2 default datapoint)_
+- [x] `req:show` _(#4 — all five content blocks)_
+- [ ] `req:do-ui` _(pending; expected from #3 after DQ-15/DQ-16/DQ-17 binding-shape side resolves)_
+- [x] `req:do-data` _(#1 r1/r2 — add an item, keep multiple named lists; #2 same plus check-off/remove)_
+- [x] `req:read` _(#1 r3/r4 — see my lists, see items on the opened list; #2 same)_
+- ~~`req:know`~~ — superseded 2026-05-31 (four-category refactor); dataless content is now `show`.
+- ~~`req:do`~~ — superseded 2026-05-31; user writes are `do-data`, app reads are `read`, UI interactions are `do-ui`.
 - ~~`req:navigate`~~ — retired 2026-05-27 (DQ-6): navigation is view-level structure (see A5).
 
 **A2 — App archetype**
@@ -198,13 +208,13 @@ Check a value when ≥1 example in the ledger exercises it.
 - [x] `card:answer-fanout` _(#1; a3 → r3 + the drill-down select on c1)_
 - [x] `card:answer-zero` _(#4)_
 - [ ] `card:req-fanout`
-- [ ] `card:req-fanin`
+- [x] `card:req-fanin` _(#2; c3 binds r4 + r5 + r6 — items-list/check-off/remove fold onto one checklist component)_
 - [ ] `card:component-reuse`
 - [ ] `card:multi-datatype`
 - [x] `card:zero-datatype` _(#4)_
 
 **A7 — Data topology**
 - [x] `topology:single-writer` _(#1)_
-- [ ] `topology:multi-writer-merge`
+- [x] `topology:multi-writer-merge` _(#2; both `dt-item` and `dt-list` `mergeIdentity:"system-id"` with framework-supplied `id` field; `dt-item.status` is the first `type:"enum"` field, carrying `tombstoneValue:"removed"`)_
 - [ ] `topology:appview`
 - [ ] `topology:read-appview`

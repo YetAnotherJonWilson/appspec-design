@@ -1,12 +1,14 @@
 # Example #4 — Static info page
 
-**Status: complete** — 2026-05-25. The full A′ chain is built and the self-contained
-`.appspec.json` true-document is emitted. DQ-5 is ratified (`decisions.md` 2026-05-25,
-option 1): content lives in an explicit framework `contentNodes[]` on the component (closed
-kind set `heading`/`paragraph`/`caption`/`infoBox`/`banner`/`image`); the Inlay `render` is
-**derived, not stored**. With DQ-2/DQ-3/DQ-4 also ratified, no Red branch remains. The
-instantiation below is a **co-spec draft** — swap the domain if you prefer. A single-page,
-**dataless, know-led** app: the static-content baseline.
+**Status: complete** — 2026-05-25; re-classified 2026-05-31 under the four-category refactor
+(decisions 2026-05-31): the single content requirement r1 is now `type: "show"` (app displays
+non-data UI), superseding the old `know` value. The full A′ chain is built and the
+self-contained `.appspec.json` true-document is emitted. DQ-5 is ratified (`decisions.md`
+2026-05-25, option 1): content lives in an explicit framework `contentNodes[]` on the component
+(closed kind set `heading`/`paragraph`/`caption`/`infoBox`/`banner`/`image`); the Inlay
+`render` is **derived, not stored**. With DQ-2/DQ-3/DQ-4 also ratified, no Red branch remains.
+The instantiation below is a **co-spec draft** — swap the domain if you prefer. A single-page,
+**dataless** app driven by `show` content: the static-content baseline.
 
 ## Definition (co-spec draft)
 
@@ -18,9 +20,9 @@ types** — every element is static content the author types once; the reader on
 ## Target coverage
 
 **Drives the committed combo** `arch:know-led + data:dataless + card:zero-datatype` — the
-static-content know-led app. Also `req:know`, `view:single`, `card:answer-zero` (an answer that
+static-content know-led app. Also `req:show`, `view:single`, `card:answer-zero` (an answer that
 yields no requirement — "make it look nice"), `origin:first-party` (we author the content). It
-is the simplest end of the know-led/dataless region — a **baseline**, the know-side mirror of #1.
+is the simplest end of the know-led/dataless region — a **baseline**, the display-side mirror of #1.
 **Does NOT cover** any data, topology, or computation.
 
 ## Where a run blocked (all now ratified)
@@ -72,17 +74,19 @@ intent — they are ordered content that lives on the component. The re-modeled 
   about the workshop**. (Verbatim re-supply of the co-spec Definition; the wizard derives no
   structure from it.)
 - **a2** — "Make it look nice." A **recorded zero-node** (DQ-2, ratified): kept in `answers[]`
-  with **no** requirement edge. It is an aesthetic wish, not a `know`/`do`/`navigate` need; T3
-  yields nothing for it. (`card:answer-zero`.)
+  with **no** requirement edge. It is an aesthetic wish — design lives in components, not in the
+  requirement graph (decisions 2026-05-31) — and T3 yields nothing for it. (`card:answer-zero`.)
 
 ### Classification (T3) — Green
 
-T3 fires "Is there data behind this?" The co-spec answers it globally: *"No records, no data
-types — every element is static content the author types once."*
+T3 (post-2026-05-31) asks two structural questions: **Q1 substrate** ("Does this involve data?")
+and **Q2 actor** ("Is this something you do, or something the app does on its own?"). The
+co-spec answers Q1 globally — *"No records, no data types — every element is static content the
+author types once."*
 
-- **a1 → dataless `know`.** Q1 "is there data behind this?" = no (co-spec). Q2 "information to
-  show, or a way to move around?" = information to show ⇒ `know` (single page, no movement, so
-  the `navigate` half of OQ1 is not engaged). Requirement-bearing ⇒ queues T3.5.
+- **a1 → `show`.** Q1 substrate = no (co-spec). Q2 actor = app (the app displays the content;
+  the user doesn't interact with it). Cell: (no data, app) ⇒ **`show`**. Requirement-bearing ⇒
+  queues T3.5.
 - **a2 → zero requirements** (`card:answer-zero`); recorded zero-node per DQ-2. No T3.5.
 
 ### Granularity (T3.5) → Requirement (T5) — Green
@@ -90,12 +94,12 @@ types — every element is static content the author types once."*
 T3.5 offers keep-as-one (pre-filled) vs. purpose-level break-down, revisable. Decomposing a1 to
 one-requirement-per-content-block is the **requirement-per-UI-element trap the A′ decision warns
 against** — the five elements are content, not five plans. The right setting here is
-**keep-as-one** (the identity default): one `know` requirement whose plan is the page's
+**keep-as-one** (the identity default): one `show` requirement whose plan is the page's
 informational intent. (A small purpose-level break-down — e.g. "the practical details" vs. "the
 pitch" — would be equally legal and is revisable later; the co-spec gives one purpose, so
 keep-as-one is the faithful read.)
 
-- **r1** — `type: know`, `answerIds: [a1]`, **`description` (the plan): "show everything about
+- **r1** — `type: show`, `answerIds: [a1]`, **`description` (the plan): "show everything about
   the workshop"** — pre-filled verbatim-derived from a1, the user's confirm/edit. Dataless: no
   data binding. The rendered content does **not** live here (A′ / DQ-3) — it composes on the
   component.
@@ -161,7 +165,7 @@ defaults are schema-defined, and the Inlay render is derived at build, not read 
   "requirements": [
     {
       "id": "r1",
-      "type": "know",
+      "type": "show",
       "answerIds": ["a1"],
       "description": "show everything about the workshop"
     }
@@ -207,12 +211,12 @@ Notes on self-containedness:
 
 ## Interview — complete
 
-The full A′ chain is built and Green and the last leaf is encoded: `a1 (intent) → r1 (know,
+The full A′ chain is built and Green and the last leaf is encoded: `a1 (intent) → r1 (show,
 plan) → c1 (content component, contentNodes[]) → v1 (single view)`, with `a2` a recorded
 zero-node and `topology` omitted. The self-contained `.appspec.json` true-document is emitted
 above. **No open Red branch** — DQ-2/DQ-3/DQ-4/DQ-5 are all ratified.
 
-Axis tags entered in `notes/coverage-matrix.md` on completion: `req:know`, `arch:know-led`,
+Axis tags entered in `notes/coverage-matrix.md` on completion: `req:show`, `arch:know-led`,
 `origin:first-party`, `data:dataless`, `view:single`, `card:zero-datatype`, `card:answer-zero`,
 and `card:one-to-one` (r1 → c1 → v1, the baseline one-to-one chain). This also ticks the
 committed combo `arch:know-led + data:dataless + card:zero-datatype` — the static-content
@@ -220,10 +224,10 @@ know-led app.
 
 ### Flow gap surfaced
 
-The **component-building / content-composition templates** — how a `know` requirement's content
+The **component-building / content-composition templates** — how a `show` requirement's content
 blocks (heading / paragraph / infoBox / …) are composed onto its fulfilling component — are a
-flow gap this example surfaces. Already flagged in `wizard-flow.md` T5 ("the component-content
-step is not yet templated"). Not built here; noted for the flow work.
+flow gap this example surfaced. The T12 component-realization step (added 2026-05-27 / DQ-7,
+extended 2026-05-31 to recognize open realizations) now fills it. Noted for history.
 
 ## Notes for running the interview
 

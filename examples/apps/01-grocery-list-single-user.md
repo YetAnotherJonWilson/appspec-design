@@ -1,18 +1,21 @@
 # Example #1 — Single-user grocery list (with multiple lists)
 
-**Status: complete** — 2026-05-27. With DQ-6 and DQ-7 ratified and the A4 co-spec extension
-green-lit (all `decisions.md` 2026-05-27), the completion run built the full A′ chain end-to-end:
-the picker→list movement is a **drill-down** edge on the picker component (view-level structure,
-not a navigate requirement; DQ-6); each component's render is **derived** from its realization
-(`componentType` for c1/c2/c3, `origin: first-party`; DQ-7); v2 ("single list") exists as a real
-view with the item-list (c3, fulfilling r4) and the add-form (c2). The self-contained
-`.appspec.json` true-document is emitted (`01-grocery-list-single-user.appspec.json`). **No open
-Red branch.** Axis tags entered in `notes/coverage-matrix.md`: `arch:do-led`, `req:do` (including
-the data-backed read variant), `data:new-lexicon`, `topology:single-writer`, `card:answer-fanout`
-(a3 → see + select-via-drill-down), plus `view:multi-nav` (drill-down) and the **committed combo**
-`data:new-lexicon, hand-authored`. (r2's component-level fulfillment stays co-spec-undetermined —
-no create-list UI described — and is **noted and stopped**, not invented; its settled contribution
-is implying the `List` type.)
+**Status: complete** — 2026-05-27; re-classified 2026-05-31 under the four-category refactor
+(decisions 2026-05-31). r1/r2 (user-driven writes) are now `do-data`; r3/r4 (app reads-and-
+displays) are now `read`. The OQ2-default-datapoint framing on r3/r4 retires (`read` is the
+cell, no longer a `do` defaulted from OQ2). With DQ-6 and DQ-7 ratified and the A4 co-spec
+extension green-lit (all `decisions.md` 2026-05-27), the completion run built the full A′ chain
+end-to-end: the picker→list movement is a **drill-down** edge on the picker component
+(view-level structure, not a navigate requirement; DQ-6); each component's render is **derived**
+from its realization (`componentType` for c1/c2/c3, `origin: first-party`; DQ-7); v2 ("single
+list") exists as a real view with the item-list (c3, fulfilling r4) and the add-form (c2). The
+self-contained `.appspec.json` true-document is emitted (`01-grocery-list-single-user.appspec.json`,
+also re-classified). **No open Red branch.** Axis tags entered in `notes/coverage-matrix.md`:
+`arch:do-led`, `req:do-data`, `req:read`, `data:new-lexicon`, `topology:single-writer`,
+`card:answer-fanout` (a3 → see + select-via-drill-down), plus `view:multi-nav` (drill-down) and
+the **committed combo** `data:new-lexicon, hand-authored`. (r2's component-level fulfillment
+stays co-spec-undetermined — no create-list UI described — and is **noted and stopped**, not
+invented; its settled contribution is implying the `List` type.)
 
 ## Definition (co-spec)
 
@@ -31,8 +34,8 @@ the first test of A′ on a **do-led** app. Example #2 will be the same app shar
   options to choose from: Target and IGA Grocery." (Answer to "what's the first thing you
   see?")
 - **A4** — "When I open one of my lists, I see the items on it." *(Co-spec extension, green-lit
-  2026-05-27 — the v2 item read that A1–A3 didn't include. Drives v2's item-read `do` requirement: a
-  `list` of grocery-item filtered to the opened List.)*
+  2026-05-27 — the v2 item read that A1–A3 didn't include. Drives v2's item-read `read` requirement
+  (re-classified 2026-05-31): a `list` of grocery-item filtered to the opened List.)*
 
 ### Co-spec data shapes (grounded, reusable)
 
@@ -44,10 +47,11 @@ the first test of A′ on a **do-led** app. Example #2 will be the same app shar
 ## Target coverage
 
 **Drives the committed combo** `data:new-lexicon`, hand-authored (the true-document test on a
-data app). Also `arch:do-led`, `req:do` (including a data-backed read — the OQ2 default
-datapoint), `data:new-lexicon`, `topology:single-writer`, `card:answer-fanout` (a3 → r3 see +
-the drill-down select), and `view:multi-nav` — **drill-down** variant (the picker → single-list
-edge; DQ-6). It is the do-led / new-lexicon / single-writer baseline, the do-side mirror of #4.
+data app). Also `arch:do-led`, `req:do-data` (writes — r1, r2), `req:read` (data-backed reads —
+r3, r4; their own first-class cell after the 2026-05-31 four-category refactor),
+`data:new-lexicon`, `topology:single-writer`, `card:answer-fanout` (a3 → r3 see + the drill-down
+select), and `view:multi-nav` — **drill-down** variant (the picker → single-list edge; DQ-6).
+It is the do-led / new-lexicon / single-writer baseline, the action-side mirror of #4.
 **Does NOT cover** chrome navigation (DQ-6: `view:multi-nav` chrome still needs a separate example),
 appview/multi-writer topologies, widgets, or computed methods.
 
@@ -74,34 +78,37 @@ carrying the text verbatim. The wizard derives no structure from them.
 
 ### Classification (T3) → Granularity (T3.5) → Requirements — Green
 
-T3 fires "Is there data behind this?" for each answer; all four are data-backed (items and lists
-are records), so each is a `do` and queues T3.5. (DQ-6: there is no "movement" option in T3 — the
-picker→list movement is not classified here, it surfaces later as view-level structure on c1.)
+T3 (post-2026-05-31 four-category refactor) asks two structural questions: **Q1 substrate**
+("does this involve data — PDS records?") and **Q2 actor** ("is this something *you* do, or
+something *the app* does on its own?"). All four answers here are data-backed (items and lists
+are records); the actor question splits the user-driven writes (a1, a2) from the app-driven
+reads (a3, a4). (DQ-6: there is no "movement" option — the picker→list movement is not
+classified here; it surfaces later as view-level structure on c1.)
 
-- **a1 → r1.** T3: data behind it? yes ⇒ `do`. T3.5: one purpose ⇒ keep-as-one. **r1** — `type:
-  do`, `answerIds: [a1]`, `description: "add an item"`. T4: verb *add*, object *item*. Queues T6
-  (attach data) → `grocery-item`.
-- **a2 → r2.** T3: data behind it? yes ⇒ `do`. T3.5: A2 ("I need multiple lists") decomposes
-  (strict + T3.5) into a purpose-level **list requirement** — the user keeps multiple named lists
-  — which then *implies* the `List` data type (it does **not** edge to the data column; OQ1
-  strict). The co-spec grounds one purpose here ("I need multiple lists" = having/keeping them);
-  the seeing/selecting purpose is A3's, not A2's. **r2** — `type: do`, `answerIds: [a2]`,
-  `description: "keep multiple named lists"`. Queues T6 → new `List` type.
-- **a3 → r3.** T3: data behind it? yes (the options are the user's `List` records) ⇒ `do`.
-  T3.5: A3's see-and-select **decomposes** (`card:answer-fanout`) into one read requirement
-  (seeing the lists) plus a **selection** which — post-DQ-6 — is not a requirement but a
-  **drill-down** on the read component (c1.`opensView`). **r3** — `type: do`, `answerIds: [a3]`,
-  `description: "see my lists"` — a **data-backed read**, modeled as `do` per the **ratified
-  current behavior** (OQ2 update 2026-05-25). *Note: this is the ratified default, not a
-  resolution of OQ2 — the read-vs-write alternative stays open, tested by #5/#6.* The header text
-  **"Select a grocery list"** is **content on the component** (A′ / DQ-3), not a `know`
-  requirement — it composes on c1's `contentNodes[]`.
-- **a4 → r4** (the v2 item read; co-spec extension green-lit 2026-05-27). T3: data behind it?
-  yes (items are records) ⇒ `do`. T3.5: one purpose ⇒ keep-as-one. **r4** — `type: do`,
-  `answerIds: [a4]`, `description: "see the items on the opened list"` — a **data-backed read**
-  (the OQ2 default datapoint), `do` per the ratified current behavior. The "filtered to the
-  opened List" scoping is provided by v2's drill-down context (the selected `List` record from
-  c1's `opensView`), not by a separate requirement.
+- **a1 → r1.** T3: Q1 yes (a `grocery-item` record), Q2 user (the user adds it) ⇒ `do-data`.
+  T3.5: one purpose ⇒ keep-as-one. **r1** — `type: do-data`, `answerIds: [a1]`,
+  `description: "add an item"`. T4: verb *add*, object *item*. Queues T6 (attach data) →
+  `grocery-item`.
+- **a2 → r2.** T3: Q1 yes (`List` records), Q2 user (the user keeps/creates them) ⇒ `do-data`.
+  T3.5: A2 ("I need multiple lists") decomposes (strict + T3.5) into a purpose-level **list
+  requirement** — the user keeps multiple named lists — which then *implies* the `List` data
+  type (it does **not** edge to the data column; OQ1 strict). The co-spec grounds one purpose
+  here ("I need multiple lists" = having/keeping them); the seeing/selecting purpose is A3's,
+  not A2's. **r2** — `type: do-data`, `answerIds: [a2]`, `description: "keep multiple named
+  lists"`. Queues T6 → new `List` type.
+- **a3 → r3.** T3: Q1 yes (the options are the user's `List` records), Q2 app (the app displays
+  them) ⇒ `read`. T3.5: A3's see-and-select **decomposes** (`card:answer-fanout`) into one read
+  requirement (seeing the lists) plus a **selection** which — post-DQ-6 — is not a requirement
+  but a **drill-down** on the read component (c1.`opensView`). **r3** — `type: read`,
+  `answerIds: [a3]`, `description: "see my lists"` — a data-backed read in its own first-class
+  cell after 2026-05-31 (OQ2 closed by the same refactor). The header text **"Select a grocery
+  list"** is **content on the component** (A′ / DQ-3), not a `show` requirement — it composes
+  on c1's `contentNodes[]`.
+- **a4 → r4** (the v2 item read; co-spec extension green-lit 2026-05-27). T3: Q1 yes (items are
+  records), Q2 app (the app displays the filtered item list) ⇒ `read`. T3.5: one purpose ⇒
+  keep-as-one. **r4** — `type: read`, `answerIds: [a4]`, `description: "see the items on the
+  opened list"`. The "filtered to the opened List" scoping is provided by v2's drill-down
+  context (the selected `List` record from c1's `opensView`), not by a separate requirement.
 
 ### Data types (T6 → T7/T8/T9/T13 sub-flow) — Green; co-spec-grounded
 
@@ -178,10 +185,10 @@ stored (DQ-5/DQ-7: derived at build), and the drill-down v1→v2 transition is e
 
 The full A′ chain is built and Green, the realization leaf is encoded for each component, and
 the drill-down edge resolves the v1↔v2 transition. No open Red branch. Axis tags entered in
-`notes/coverage-matrix.md` on completion: `req:do`, `arch:do-led`, `origin:first-party`,
-`data:new-lexicon`, `view:multi-nav` (drill-down), `card:answer-fanout` (a3 → r3 + the drill-down
-select), `topology:single-writer`. Also ticks the committed combo **`data:new-lexicon`,
-hand-authored** — the true-document test on a data app.
+`notes/coverage-matrix.md` on completion: `req:do-data`, `req:read`, `arch:do-led`,
+`origin:first-party`, `data:new-lexicon`, `view:multi-nav` (drill-down), `card:answer-fanout`
+(a3 → r3 + the drill-down select), `topology:single-writer`. Also ticks the committed combo
+**`data:new-lexicon`, hand-authored** — the true-document test on a data app.
 
 ## Notes for running the interview
 
