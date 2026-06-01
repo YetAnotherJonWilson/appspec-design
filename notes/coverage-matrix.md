@@ -166,6 +166,7 @@ example lands in `examples/`.
 | #4 Static info page | `show` | `know-led` | `first-party` | `dataless` | `single` | `zero-datatype`, `answer-zero`, `one-to-one` | — |
 | #1 Grocery list (single user) | `do-data`, `read` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout` | `single-writer` |
 | #2 Grocery list (shared) | `do-data`, `read` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout`, `req-fanin` | `multi-writer-merge` |
+| #3 Meditation timer (single user) | `do-ui`, `do-data`, `read` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout`, `answer-zero`, `req-fanin` | `single-writer` |
 
 ---
 
@@ -175,46 +176,46 @@ Check a value when ≥1 example in the ledger exercises it.
 
 **A1 — Requirement type**
 - [x] `req:show` _(#4 — all five content blocks)_
-- [ ] `req:do-ui` _(pending; expected from #3 after DQ-15/DQ-16/DQ-17 binding-shape side resolves)_
-- [x] `req:do-data` _(#1 r1/r2 — add an item, keep multiple named lists; #2 same plus check-off/remove)_
-- [x] `req:read` _(#1 r3/r4 — see my lists, see items on the opened list; #2 same)_
+- [x] `req:do-ui` _(#3 — `r-start-preset-control`, `r-from-scratch`: timer interactions on non-data UI state)_
+- [x] `req:do-data` _(#1 r1/r2 — add an item, keep multiple named lists; #2 same plus check-off/remove; #3 — set preset, configure intervals, add sound, save video)_
+- [x] `req:read` _(#1 r3/r4 — see my lists, see items on the opened list; #2 same; #3 — start-preset read, list videos, play video)_
 - ~~`req:know`~~ — superseded 2026-05-31 (four-category refactor); dataless content is now `show`.
 - ~~`req:do`~~ — superseded 2026-05-31; user writes are `do-data`, app reads are `read`, UI interactions are `do-ui`.
 - ~~`req:navigate`~~ — retired 2026-05-27 (DQ-6): navigation is view-level structure (see A5).
 
 **A2 — App archetype**
-- [x] `arch:do-led` _(#1)_
+- [x] `arch:do-led` _(#1, #3)_
 - [x] `arch:know-led` _(#4)_
 - [ ] `arch:mixed`
 
 **A3 — Component origin**
 - [ ] `origin:inlay`
-- [x] `origin:first-party` _(#4, #1)_
+- [x] `origin:first-party` _(#4, #1, #3 — forms + list; the two open-realization components carry no origin)_
 - [ ] `origin:community-template`
 
 **A4 — Data binding**
 - [ ] `data:existing-lexicon`
-- [x] `data:new-lexicon` _(#1)_
+- [x] `data:new-lexicon` _(#1, #3 — Preset, Sound, Video all `source:new`)_
 - [x] `data:dataless` _(#4)_
 
 **A5 — View structure**
 - [x] `view:single` _(#4)_
 - [ ] `view:multi`
-- [x] `view:multi-nav` — drill-down _(#1)_
+- [x] `view:multi-nav` — drill-down _(#1; #3 — video list → player detail)_
 - [ ] `view:multi-nav` — chrome _(needs an example)_
 
 **A6 — Linkage cardinality**
 - [x] `card:one-to-one` _(#4)_
-- [x] `card:answer-fanout` _(#1; a3 → r3 + the drill-down select on c1)_
-- [x] `card:answer-zero` _(#4)_
+- [x] `card:answer-fanout` _(#1; a3 → r3 + the drill-down select on c1; #3 — a3 → read + do-ui, a7 → save + list + play)_
+- [x] `card:answer-zero` _(#4; #3 — a1 the timer-premise answer, no requirement edge)_
 - [ ] `card:req-fanout`
-- [x] `card:req-fanin` _(#2; c3 binds r4 + r5 + r6 — items-list/check-off/remove fold onto one checklist component)_
+- [x] `card:req-fanin` _(#2; c3 binds r4 + r5 + r6 — items-list/check-off/remove fold onto one checklist component; #3 — c-timer binds 2 do-ui + 1 read)_
 - [ ] `card:component-reuse`
 - [ ] `card:multi-datatype`
 - [x] `card:zero-datatype` _(#4)_
 
 **A7 — Data topology**
-- [x] `topology:single-writer` _(#1)_
+- [x] `topology:single-writer` _(#1; #3 — Preset, Sound, Video)_
 - [x] `topology:multi-writer-merge` _(#2; both `dt-item` and `dt-list` `mergeIdentity:"system-id"` with framework-supplied `id` field; `dt-item.status` is the first `type:"enum"` field, carrying `tombstoneValue:"removed"`)_
 - [ ] `topology:appview`
 - [ ] `topology:read-appview`

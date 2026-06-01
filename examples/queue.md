@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-05-31._
+rather than guessing. _Updated 2026-06-01._
 
 ## Status legend
 
@@ -34,7 +34,7 @@ section — known stop points; a run may surface others.
 |---|---|---|---|---|---|---|
 | 1 | Grocery list (single user) | `apps/01-grocery-list-single-user.md` | `complete` | — | — | (all ratified) DQ-6/DQ-7 cleared and A4 green-lit; self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1/r2 → `do-data`, r3/r4 → `read`. |
 | 2 | Grocery list (shared) | `apps/02-grocery-list-shared.md` | `complete` | #1 | — | (all ratified) DQ-8/DQ-12/DQ-9 (2026-05-28); DQ-10/DQ-11 + OQ-flow-2 enum extension + subtractive identity (2026-05-30); self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1/r2/r5/r6 → `do-data`, r3/r4 → `read`. |
-| 3 | Meditation timer | `apps/03-meditation-timer-single-user.md` | `blocked` | — | DQ-15, DQ-16, DQ-17 (binding-shape side), open Timer `componentType` | First-pass run 2026-05-30 surfaced four Reds; **DQ-14 promoted 2026-05-31** by the four-category refactor. **Follow-on run 2026-05-31** authored a1 as recorded zero-node, the a3 fan-out (`r-start-preset-read` + `r-start-preset-control`), `r-from-scratch` for a4, the **Timer component `c-timer`** under the open-component-declaration affordance (componentType = `open`, fan-in over three requirements + binding to `dt-preset`), and the `v-timer` view. Three Reds + the open `componentType: timer` still block `complete`: DQ-15 (intervals shape, P6), DQ-16 (file/blob field, OQ-flow-2), DQ-17 (binding shape, OQ4), open componentType resolution (community→closed-top promotion or Inlay ref). |
+| 3 | Meditation timer | `apps/03-meditation-timer-single-user.md` | `complete` | — | — | (all ratified) First-pass 2026-05-30 (4 Reds); **DQ-14 promoted 2026-05-31**; **DQ-15/DQ-16/DQ-17 + open-componentType ratified 2026-06-01**; **DQ-18 resolved 2026-06-01 (later)** — a7 is a saved video library (`Video {title, url}`, `do-data`+`read`, data-bound `componentType:"open"` player; not DQ-17's static `external-media` node). The **round-2 completion run 2026-06-01 (later)** authored the a7 Video branch, re-emitted the self-contained true-document at `03-*.appspec.json`, and entered coverage. No new Red. |
 | 4 | Static info page | `apps/04-static-info-page.md` | `complete` | — | — | (all ratified) DQ-2/DQ-3/DQ-4/DQ-5 cleared; self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1 → `show`. |
 | 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `pre-spec` | — | — | existing-lexicon binding shape; read-appview specifics |
 | 6 | Public reviews board | `apps/06-reviews-board.md` | `pre-spec` | — | — | appview aggregation marker, place identity, method threading (P7) |
@@ -68,12 +68,18 @@ blocks is still useful.
   side (binding-shape side still queued). #1/#2/#4 re-classified in lockstep (mechanical). #3
   unblocked on DQ-14's branch — its DQ-14-cleared work (timer-side requirements + open-
   componentType realization) is the next subagent run's job; three Reds remain on it.
-- **#3 — partial follow-on DONE (2026-05-31).** Subagent run authored the DQ-14-cleared
-  branches: a1 zero-node, a3 fan-out (`r-start-preset-read` `read` + `r-start-preset-control`
-  `do-ui`), a4 → `r-from-scratch` `do-ui`, `c-timer` component (open realization, fan-in over
-  three requirements + binding to `dt-preset`), `v-timer` view. Stays `blocked`: DQ-15 / DQ-16
-  / DQ-17 (binding) still queued, plus the open `componentType: timer` blocks `complete` on
-  its own until the closed set grows or an Inlay ref is picked.
+- **#3 — DONE (2026-06-01 later).** Fourth `complete` example; coverage entered. Self-contained
+  `.appspec.json` true-document emitted at `examples/apps/03-meditation-timer-single-user.appspec.json`.
+  The 2026-06-01 completion run cleared DQ-15/16/17 + open-componentType (timer side); the **round-2
+  completion run (2026-06-01 later)** authored the a7 **saved video library** on the resolved DQ-18
+  ruling: a `Video {title, url}` data type (url = embed link via the DQ-16 external-URL `text` path),
+  `do-data` (save) + `read` (list) + `read` (play), the `c-video-form` / `c-video-list` /
+  `c-video-player` components, the video-list→player **drill-down**, and a `v-video` detail view —
+  the player realized as a terminal `componentType:"open"` data-bound component (the `c-timer`
+  pattern). Final graph: 7 answers, 9 requirements, 3 data types, 6 components, 2 views. Ticks
+  **`req:do-ui`** (first exercise). No new Red. NB the `external-media` content-node (DQ-17 static
+  carrier) stays un-exercised — a7 uses the data-bound `open` path; chrome `view:multi-nav` also
+  stays uncovered (drill-down only). Both await future examples.
 - **#5 — runnable.** Isolates read-appview / existing-lexicon. Expect a few Reds.
 - **#6 → #9.** #9 needs #5 **and** #6 complete. #7 is gated on the overload split (DQ-1), itself
   gated on #9's cardinality coverage.

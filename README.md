@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-05-31._
+_Updated 2026-06-01._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -19,10 +19,11 @@ existing wizard's types, with OQ-governed slots left as explicit holes.
 
 The example slate is **finalized at nine apps**, sequenced by an isolation ladder
 (`notes/decisions.md`, 2026-05-24). **#4** (static info page), **#1** (single-user grocery),
-and **#2** (shared grocery) are `complete`. **#3** (meditation timer) is `blocked` on three
-Reds (DQ-15 intervals shape, DQ-16 file/blob field, DQ-17 video-binding shape) after its
-first-pass run (2026-05-30) and a 2026-05-31 partial reclassification. **#5–#9** have pre-specs
-in `examples/apps/`.
+**#2** (shared grocery), and **#3** (meditation timer) are `complete`. #3 closed on 2026-06-01
+across its remaining Reds (DQ-15 embedded `object-list`; DQ-16 `blob`-or-URL media; DQ-17
+`external-media` content-node, scoped to static embeds; open `componentType` accepted as terminal;
+DQ-18 — a7 resolved to a saved video library, data-bound `componentType:"open"` player) over two
+completion runs. **#5–#9** have pre-specs in `examples/apps/`.
 
 **2026-05-31 — Four-category requirement-type refactor** (`decisions.md` 2026-05-31). The
 inherited `know`/`do` set is replaced by `show` / `do-ui` / `do-data` / `read` — the four-way
@@ -41,7 +42,9 @@ user promotes surfaced decisions into.
 
 **To resume:** read `examples/queue.md` (run-state + what's next), `notes/decisions-queue.md`
 (decisions awaiting you), then `notes/decisions.md` (ratified decisions; the 2026-05-31
-four-category refactor is the latest load-bearing entry) and the matched `schema/v0.md` +
+four-category refactor is the latest load-bearing *conceptual* entry, with the two 2026-06-01
+entries — #3's field-type/realization rulings and the a7 saved-media resolution — the most
+recent) and the matched `schema/v0.md` +
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces*
 one. Before delegating a run, confirm the flow reflects the latest ratified decisions (it lags
 them until propagated).

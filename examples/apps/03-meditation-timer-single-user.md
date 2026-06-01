@@ -1,16 +1,40 @@
 # Example #3 — Meditation timer (single-user)
 
-**Status: blocked** — interview run 2026-05-30 (first pass); follow-on run 2026-05-31 (post
-DQ-14 ratification, four-category refactor) laid down the timer-side requirements + Timer
-component (open realization) + the timer view. **Three Reds remain blocking** (DQ-15
-intervals shape, DQ-16 file/blob field, DQ-17 external-video binding shape — DQ-17's
-classification side closed alongside DQ-14, but the binding shape is still queued); each
-parks a distinct branch. **Complete is also blocked on the open `componentType` for Timer**
-(blocks `complete` until the closed set grows to include `timer` via the community→closed-top
-promotion path, per `decisions.md` 2026-05-31). T1 + T2 + T3 (full classification) + T3.5/T4/T5
-(for a2/a3/a4/a6) + T6 (partial for `r-set-preset`, `r-add-sound`) + T7/T8/T9/T13 (partial
-for Preset/Sound) + T12 (Timer open realization) are Green. This file is the agreed app
-definition + the partial worked graph + the resume point.
+**Status: complete — round-2 completion run 2026-06-01 (later) authored the a7 Video branch; no open Red; coverage entered.**
+Interview run 2026-05-30 (first pass); follow-on run 2026-05-31 (post DQ-14 ratification,
+four-category refactor) laid down the timer-side requirements + Timer component (open realization) +
+the timer view. The **four remaining blockers were ratified 2026-06-01** (`decisions.md` 2026-06-01)
+and the **completion run (2026-06-01)** authored the now-Green branches: `Preset.intervals`
+(`object-list`), `Sound.audio` (`blob`), the preset-form + add-sound components, the a5 decomposition,
+and finalized `c-timer` as `componentType: "open"`; it emitted
+`examples/apps/03-meditation-timer-single-user.appspec.json` for that Green graph. That run surfaced
+**DQ-18** (a7's video `src` provenance) and blocked a7. **DQ-18 was resolved** (`decisions.md`
+2026-06-01 later) by an **agreed co-spec extension**: a7 is a **saved video library** (see the
+Source-intent extension above) — a `Video` data type `{ title: text, url: text }`, classified
+`do-data` (save) + `read` (list/pick + display), the selected embed shown by a **data-bound player
+component** realized by `componentType:"open"` (the `c-timer` pattern). It does **not** use DQ-17's
+`external-media` content-node (that is the static-embed carrier). The **round-2 completion run
+(2026-06-01 later)** authored the a7 branch — `dt-video`, `r-save-video`/`r-list-videos`/`r-play-video`,
+`c-video-form`/`c-video-list`/`c-video-player`, and a `v-video` drill-down player view — re-emitted the
+`.appspec.json`, set **`complete`**, and entered coverage. **No new Red surfaced.** The four 2026-06-01
+rulings were:
+- **DQ-15** — `Preset.intervals` is an embedded **`object-list`** field (`{ duration: number,
+  sound: reference→Sound }`), positional order, authored by the **T9-object** one-level recursion.
+- **DQ-16** — media is a **`blob`** field (optional `accept`/`maxSize`) **or** an external-URL
+  `text` field, routed by the **T9-media** chooser. `Sound.audio` uses **blob** with `accept:
+  ["audio/*"]` (the co-spec answers "upload," not "link").
+- **DQ-17** — the a7 video bonus is a **`show` + `do-ui`** pair realized by an **`external-media`**
+  content-node (`src` URL + `mediaKind: "video"`); closes OQ4. (Classification refined from the
+  2026-05-31 `read` to `show` — external media is not PDS data.) **The bonus is now modeled.**
+- **Open `componentType`** — `c-timer` is finalized as **`componentType: "open"` accepted as
+  terminal** (no `timer` primitive minted on first sighting; no Inlay ref forced). The completion
+  predicate permits an open-realization component.
+
+**No open Red.** Both completion runs are done: the 2026-06-01 run cleared DQ-15/16/17 and the
+2026-06-01 (later) round-2 run authored the a7 Video branch on the resolved DQ-18 ruling. The full
+chain is Green: T1 + T2 + T3 + T3.5/T4/T5 (a2/a3/a4/a5/a6/a7) + T6 + T7/T8/T9/T13 (Preset + Sound +
+Video) + T11 (video-list drill-down) + T12 (Timer open + three forms + video-list + open player).
+This file is the agreed app definition + the worked graph; the example is `complete`.
 
 A single-user meditation app centered on an interactive timer, with saved presets, custom
 interval sounds, and (bonus) embedded external video. Chosen as an *addition* to the C–F
@@ -31,6 +55,14 @@ re-supplies every domain word into structured slots rather than parsing this pro
 >          1. with custom sounds.
 >    3. I should be able to add sounds.
 >    4. Bonus: play external videos in-app.
+
+**Agreed co-spec extension (2026-06-01) — a7 clarified.** "Play external videos in-app" means a
+**saved video library**: the user can *enter* a video embed URL, *save* it, *give it a title*,
+*list* the saved videos, and *pick* one; once selected, the embed *displays/plays* the video
+in-app. So a7 is owned PDS data (a `Video` collection with a title + an embed-URL field), not a
+fixed baked-in embed — structurally #1's save → list → drill-down → display pattern, with the
+detail view rendering the saved URL as an embed. (Resolves DQ-18; revises DQ-17's carrier — see
+the parked-decisions section.)
 
 ## Why this example earns a slot
 
@@ -132,7 +164,7 @@ Verbatim from the co-spec, one Answer node per intent sentence. All Green.
 - `a4` — "I want to be able to just set and start the timer from scratch."
 - `a5` — "All presets and impromptu timer settings should allow intervals, with custom sounds."
 - `a6` — "I should be able to add sounds."
-- `a7` — "Bonus: play external videos in-app." (deferred via DQ-17.)
+- `a7` — "Bonus: play external videos in-app." (now a saved video library — DQ-18.)
 
 ### T3 — classification (post-2026-05-31 four-category refactor)
 
@@ -160,8 +192,13 @@ a1/a3/a4 were authored in the 2026-05-31 follow-on run (see T3.5/T4/T5 below).
   hits DQ-15 (intervals shape) and DQ-16 (sounds blob). Specifics not yet authored.
 - **`a6` — Green: `do-data`** (re-typed from `do`). Adding a sound is a user-driven write on
   the Sound collection.
-- **`a7` — Green classification (`read` + `do-ui`); requirement-authoring side still BLOCKED
-  on DQ-17** (binding shape — how the video's source enters the spec).
+- **`a7` — Green: fan-out into `do-data` + `read` (×2).** Reclassified by the DQ-18 ruling: a7
+  is a **saved video library** (agreed co-spec extension), so it is owned PDS data, not a fixed
+  external embed. It fans out into a `do-data` (save a video: title + url), a `read` (list/pick the
+  saved videos), and a `read` (display the selected video — the app reads the saved `url` and
+  renders the embed). Q1 substrate = yes (a `Video` record is PDS data); the save side is Q2 user,
+  the list/display sides are Q2 app. Supersedes the earlier `read` + `do-ui` reading (which assumed
+  a fixed literal embed). Three requirement nodes authored (see T3.5/T4/T5 below).
 
 ### T3.5 / T4 / T5 — granularity + define requirements
 
@@ -189,14 +226,24 @@ Both requirements link to the same Answer `a3` via `answerIds`. Fan-in note (`ca
 both `r-start-preset-control` and `r-from-scratch` realize via the **same** Timer component
 — two requirements, one component (see T12 below).
 
-**Not yet authored:**
-- For `a7`: pending DQ-17 binding shape (classification = `read` + `do-ui` is settled, but
-  the encoding of the video source / video-player component realization is still queued).
+For `a7` (saved video library) — **authored by the round-2 completion run (DQ-18 resolved):**
+T3.5 break-down (the answer is a compound save→list→play need, the same fan-out as #1's read/write
+split) → three requirements:
+- `r-save-video` — type `do-data`, from `a7`, description "enter and save a video (a title and an
+  embed URL)". (T4 — user-action requirement; T6 binds `dt-video`.)
+- `r-list-videos` — type `read`, from `a7`, description "list and pick from the saved videos".
+  (T5 — passive/display read; T6 binds `dt-video`.)
+- `r-play-video` — type `read`, from `a7`, description "display the selected video (read its saved
+  URL and render the embed)". (T5 — passive/display read; T6 binds `dt-video`.) `card:answer-fanout`
+  (one answer → three requirements).
 
-For `a5` (data-shape decomposition): T3.5 could break it down ("configure intervals on a
-preset", "attach a sound to an interval"), but every resulting requirement would bind to
-data types whose shape is parked on DQ-15 / DQ-16. **BLOCKED at the binding step on
-DQ-15 / DQ-16.** No requirement nodes laid down for a5 yet; revisit once those clear.
+For `a5` (data-shape decomposition) — **authored by the completion run (DQ-15/DQ-16 cleared):**
+T3.5 keep-as-one → one `do-data` requirement `r-configure-intervals` ("configure intervals,
+each with a custom sound, on a preset"), from `a5`. Under A′-strict this is the data-shape
+answer's requirement that *implies* the data model (the `Preset.intervals` `object-list` whose
+sub-object references `Sound`) — the same shape as #1's a2 ("multiple lists") → "keep multiple
+named lists". T6 binds it to `dt-preset`; it co-realizes via the preset-form component (with
+`r-set-preset`).
 
 ### T6 — attach a data type to a data-bound requirement (`do-data` or `read`)
 
@@ -215,6 +262,13 @@ DQ-15 / DQ-16.** No requirement nodes laid down for a5 yet; revisit once those c
   layer; the data flow lives on its peer `r-start-preset-read`. T12 (component realization)
   is queued directly.
 - **`r-from-scratch` (`do-ui`) — no T6.** Dataless; T12 queued directly.
+- **`r-save-video` (`do-data`) → new data type `Video`.** Entered the data-modeling sub-flow
+  (see below).
+- **`r-list-videos` (`read`) → existing data type `Video` (`dt-video`).** Re-uses the type
+  authored for `r-save-video` (read/write co-use on one data type — same `card:req-fanin`-shaped
+  re-use as `dt-preset` across `r-set-preset`/`r-start-preset-read`; not `card:multi-datatype`).
+- **`r-play-video` (`read`) → existing data type `Video` (`dt-video`).** The app reads the
+  selected record's `url` and renders the embed.
 
 ### T7 / T13 / T8 — Preset data type (partial)
 
@@ -233,14 +287,13 @@ topology: "single-writer", fields: [...partial...] }`.
 
 - **`name: text, required: true` — Green.** Co-spec implies a named preset (the user picks
   one to "start").
-- **`intervals: <?>` — BLOCKED on DQ-15 (P6).** An ordered list of intervals, each with a
-  duration and a sound, has no expression in the v0 closed field-type set
-  (`text`/`number`/`yes-no`/`date`/`reference`/`enum`/`id`). The intervals field is
-  unauthorable until DQ-15 is ratified.
-
-Consequences: **`Interval` data type** is not laid down (its very existence depends on the
-DQ-15 ruling — option 1 makes intervals sub-objects on Preset; option 2 makes Interval its
-own data type referenced from Preset; option 3 a list-of-reference; option 4 deferred).
+- **`intervals: object-list, required: true` — Green (DQ-15 ratified).** An embedded ordered
+  array of sub-objects, authored via the T9-object one-level recursion: each interval is
+  `{ duration: number (required), sound: reference→dt-sound (optional) }`. Positional ordering
+  (array order); no `order` field (DQ-15). No separate `Interval` data type is laid down — the
+  DQ-15 rule embeds interior, co-edited sub-data (intervals are the *shape of a preset*, not
+  independent-lifecycle records like #1's grocery-items). The sub-object's `sound` reference
+  points at the `Sound` collection (`dt-sound`).
 
 ### T7 / T13 / T8 — Sound data type (partial)
 
@@ -258,8 +311,29 @@ topology: "single-writer", fields: [...partial...] }`.
 
 - **`name: text, required: true` — Green.** Co-spec implies a named sound (the user picks
   one when configuring an interval).
-- **`audio: <?>` — BLOCKED on DQ-16 (OQ-flow-2 file/blob).** Audio files have no field-type
-  value in the v0 closed set. The audio field is unauthorable until DQ-16 is ratified.
+- **`audio: blob, accept: ["audio/*"], required: true` — Green (DQ-16 ratified).** Routed by
+  the T9-media chooser: the co-spec answers "upload" (custom sounds are user-uploaded audio
+  files), so the field is `blob` (framework-owned binary content) with an `accept` MIME-glob
+  constraint of `audio/*`. No `maxSize` set (the co-spec doesn't author one). Not the external-
+  URL/`text` path (which would be for *linked* media).
+
+### T7 / T13 / T8 / T9 — Video data type (authored by the round-2 completion run, DQ-18)
+
+Inside the data-modeling sub-flow for `Video` (entered from `r-save-video`'s T6):
+
+- **T7 cardinality — Green: `collection`.** "A thing you keep several of?" → yes (the co-spec
+  extension says "list the saved videos" — a managed library).
+- **T13 topology — Green: `single-writer`.** Single-user app; the video library is owned PDS data.
+- **T8 name — Green: `Video`.** Co-spec-extension word, re-supplied verbatim.
+- **`title: text, required: true` — Green.** The user "gives it a title"; the title is what the
+  list shows for picking.
+- **`url: text, required: true` — Green.** The embed URL. Routed by the T9-media chooser to the
+  **external-URL / `text`** path (DQ-16): the video lives on its third-party host — only the link
+  is owned — so it is a plain `text` URL field, **not** a `blob` (no upload of the video itself).
+  No structural media mark is stored (the accepted DQ-16 tradeoff).
+
+Data type: `dt-video = { name: "Video", cardinality: "collection", source: "new",
+topology: "single-writer", fields: [ {title: text, required}, {url: text, required} ] }`.
 
 ### T12 — component realizations (Timer + parked components)
 
@@ -311,73 +385,124 @@ Notes on this realization:
   for this case. (`widgets[]` survives in v0 for any case where a reusable non-data element
   is bound across components, but #3 doesn't exercise that path under the new model.)
 
-**Components still parked:**
-- For `r-set-preset`: a preset-form component bound to `dt-preset`. Blocked on DQ-15 (the
-  `intervals` field is part of authoring a preset).
-- For `r-add-sound`: an add-sound form component bound to `dt-sound`. Blocked on DQ-16.
-- For `a7` (external video): component realization queued on DQ-17 binding shape.
+**`c-timer` finalized (open accepted as terminal, 2026-06-01).** `componentType: "open"` is now
+the **terminal** realization (DQ-15/16/17 session ruling): no `timer` primitive minted on first
+sighting, no Inlay ref forced. The completion predicate permits an open-realization component, so
+`c-timer` no longer blocks `complete`. The recorded component `name` carries the desired-kind
+description ("interactive countdown timer the user can start, pause, and reset; optionally
+configured from a saved Preset"). `origin` is **not** set (open realizations don't derive one).
+Fan-in over `r-start-preset-control` + `r-from-scratch` + `r-start-preset-read`, bound to `dt-preset`.
+
+**Components authored by the completion run (DQ-15/DQ-16 cleared):**
+- **`c-preset-form`** — `componentType: "form"`, `origin: "first-party"`, binds
+  `r-set-preset` + `r-configure-intervals` to `dt-preset`. The form authors a Preset's `name`
+  and its `intervals` `object-list` (each interval's `duration` + `sound` reference). `card:req-fanin`
+  (two requirements, one component).
+- **`c-add-sound`** — `componentType: "form"`, `origin: "first-party"`, binds `r-add-sound`
+  to `dt-sound`. Authors a Sound's `name` + `audio` blob upload.
+
+**a7 video components authored by the round-2 completion run (DQ-18 resolved):**
+- **`c-video-form`** — `componentType: "form"`, `origin: "first-party"`, binds `r-save-video`
+  to `dt-video`. Authors a Video's `title` + `url`.
+- **`c-video-list`** — `componentType: "list"`, `origin: "first-party"`, binds `r-list-videos`
+  to `dt-video`; shows the saved videos' titles. Carries a **drill-down `opensView: "v-video"`**
+  (T11): selecting a video opens the player detail view — exactly #1's `c1` list-picker→detail
+  shape over a new data type.
+- **`c-video-player`** — **`componentType: "open"` (terminal)**, binds `r-play-video` to
+  `dt-video`. The data-bound player that reads the selected record's `url` and renders/plays the
+  embed. No `timer`/`video-player` primitive exists in the closed set, so this takes the same
+  open-realization disposition as `c-timer` (DQ-7 / open-as-terminal, 2026-06-01): the desired
+  kind is recorded in the component `name`; `origin` is **not** set; the embed's playback controls
+  are the open-bottom player's, not framework surface. An Inlay ref or a promoted closed
+  `video-player` primitive (on demonstrated reuse) are the resolvable-waypoint alternatives — no
+  schema change, no re-spec. **NB:** this is the DQ-18 data-bound path; a7 does **not** use the
+  `external-media` content-node (the static-embed carrier, kept but un-exercised by #3).
 
 ### Views
 
-**`v-timer` — the timer view.** A single view containing `c-timer`. The co-spec doesn't
-explicitly name views, but under "shows me a timer" + a3 ("start a preset" — reads a Preset
-into the timer) + a4 ("set and start from scratch") a single view containing the Timer is
-the conservative read consistent with the co-spec's framing of one app premise. If preset
-management lands later (preset list, preset form), additional views may be needed and a
-chrome-nav consideration would follow at T10 (≥2 views) — but those branches are blocked on
-DQ-15.
+**`v-timer` — the primary view (`view:multi-nav`, drill-down).** Holds the timer-side
+components `c-timer`, `c-preset-form`, `c-add-sound`, **plus** the video-library components
+`c-video-form` and `c-video-list`. The co-spec is timer-centric ("shows me a timer") and names
+no screens or chrome navigation; preset-setting, sound-adding, and video-saving/listing are all
+supporting actions on the one main surface. The conservative, no-invention read kept from the
+prior run extends to a7: the video form + list sit in `v-timer` alongside the timer and its
+forms, rather than being split into a separate video-library view that would force a
+timer↔video **chrome-nav** structure the co-spec does not describe (and which #3 is scoped *not*
+to cover). #1's precedent governs the only navigation that *is* present — the data-determined
+**drill-down** from the video list to a player detail view.
 
 ```jsonc
 {
   "id": "v-timer",
   "name": "timer",
-  "componentIds": ["c-timer"]
+  "componentIds": ["c-timer", "c-preset-form", "c-add-sound", "c-video-form", "c-video-list"]
 }
 ```
 
-No T10 (chrome navigation) sub-flow fires — only one view exists, so the ≥2-views trigger
-is not met. No T11 (drill-down) — `c-timer` is not a collection component.
+**`v-video` — the drill-down player detail view.** Holds `c-video-player`. Reached only via
+`c-video-list`'s `opensView` edge (selecting a saved video) — exactly #1's picker→single-list
+shape (`c1.opensView → v2`), over the Video data type instead of List/grocery-item.
 
-### Summary update — what's done vs. blocked (as of 2026-05-31 follow-on)
+```jsonc
+{
+  "id": "v-video",
+  "name": "video player",
+  "componentIds": ["c-video-player"]
+}
+```
 
-- **Green graph (extended):** archetype, 7 Answers (all classified), **5 Requirements**
-  (`r-set-preset` `do-data`, `r-add-sound` `do-data`, `r-start-preset-read` `read`,
-  `r-start-preset-control` `do-ui`, `r-from-scratch` `do-ui`), **1 Component** (`c-timer`,
-  open realization, fan-in over three requirements + one data binding to `dt-preset`),
-  **1 View** (`v-timer`), 2 partial DataTypes (`dt-preset.name`, `dt-sound.name`, plus
-  cardinality + topology on each).
-- **New Green this run:** 3 new requirements (a3 fan-out × 2, a4 × 1), 1 new Component (open
-  realization), 1 new View, 1 new binding edge (`r-start-preset-read` ↔ `dt-preset`).
-- **Blocked branches still queued:** Preset intervals + Interval data type + a5
-  decomposition + preset-form component (DQ-15); Sound audio + add-sound form component
-  (DQ-16); a7 external-video component realization (DQ-17 binding side); the open
-  `componentType: "timer"` itself blocks `complete` until the closed set grows.
-- **Reds queued:** DQ-15, DQ-16, DQ-17 (binding side). (DQ-14 promoted 2026-05-31; DQ-17
-  classification side resolved alongside.)
+**T11 (drill-down) fires** on `c-video-list` (a `list` collection component bound to a collection
+data type): item-selection opens the `v-video` detail view (`opensView: "v-video"`).
+**No T10 (chrome navigation) sub-flow fires:** although the graph now has ≥2 views, the only
+view-to-view link the co-spec describes is the video drill-down; folding the video library into
+`v-timer` keeps the timer and video sections on one surface, so no chrome menu/forward-back is
+manufactured (matching #1, which also has two views and uses drill-down only — no chrome). The
+chrome `view:multi-nav` variant remains uncovered by the slate, as scoped.
 
-## Resume here (next session)
+### Summary update — what's done (as of the 2026-06-01-later round-2 completion run)
 
-The 2026-05-31 follow-on run extended the graph (a1 zero-node Green; a3 fan-out into
-`r-start-preset-read` + `r-start-preset-control`; a4 → `r-from-scratch`; `c-timer` laid
-down with open realization, fan-in over three requirements + binding to `dt-preset`;
-`v-timer` placed). The remaining Reds and their resolutions:
+- **Green graph (final, emitted to `03-*.appspec.json`):** archetype `do-led`; **7 Answers**
+  (a1 zero-node; a2–a7, a7 now a full fan-out); **9 Requirements** (`r-set-preset` `do-data`,
+  `r-start-preset-read` `read`, `r-start-preset-control` `do-ui`, `r-from-scratch` `do-ui`,
+  `r-configure-intervals` `do-data` [a5], `r-add-sound` `do-data`, `r-save-video` `do-data` [a7],
+  `r-list-videos` `read` [a7], `r-play-video` `read` [a7]); **3 DataTypes** — `dt-preset`
+  (`name: text`; `intervals: object-list` of `{ duration: number, sound: reference→dt-sound }`),
+  `dt-sound` (`name: text`; `audio: blob, accept: ["audio/*"]`), and `dt-video`
+  (`title: text`; `url: text` — external-URL/`text` path), all `collection` / `single-writer`;
+  **6 Components** — `c-timer` (`open`, terminal; fan-in over three requirements + binding
+  `dt-preset`), `c-preset-form` (`form`, binds `r-set-preset` + `r-configure-intervals` →
+  `dt-preset`), `c-add-sound` (`form`, binds `r-add-sound` → `dt-sound`), `c-video-form`
+  (`form`, binds `r-save-video` → `dt-video`), `c-video-list` (`list`, binds `r-list-videos` →
+  `dt-video`, `opensView: "v-video"`), `c-video-player` (`open`, terminal; binds `r-play-video`
+  → `dt-video`); **2 Views** — `v-timer` (timer + 3 forms + video list; primary surface) and
+  `v-video` (drill-down player detail).
+- **New Green this round-2 run (a7 branch):** `dt-video`; the three a7 requirements; the three
+  video components; the video-list→player drill-down (`opensView`); the `v-video` detail view;
+  `c-video-list` placed in `v-timer`. a7 reclassified `do-data` + `read` (×2) per DQ-18.
+- **Reds queued this run:** none. (DQ-18 resolved before the run; DQ-15/DQ-16/DQ-17 +
+  open-componentType promoted 2026-06-01.)
+- **Status:** `complete`. Coverage entered.
 
-- **DQ-15 ratified** → author Preset.intervals, lay down (or fold in) the Interval data
-  type, build the preset-form component, decompose a5 into requirements that bind cleanly.
-  Also unblocks `c-timer`'s data side (`dt-preset` becomes fully realized; the Timer can
-  render its intervals on a started preset).
-- **DQ-16 ratified** → author Sound.audio, build the add-sound form component.
-- **DQ-17 binding-shape ratified** → encode a7's component realization (or accept the
-  explicit defer); build (or don't) a video-embedding component. (Classification side
-  already resolved by the four-category refactor.)
-- **Open `componentType: timer` resolution** → either the closed `componentType` set grows
-  to include `timer` (community→closed-top promotion path, DQ-7) or the user picks a
-  different realization (an Inlay ref) for `c-timer`. Until then, `c-timer`'s open
-  realization blocks `complete` even if DQ-15/DQ-16/DQ-17 ratify.
+## Resume here
 
-If any of DQ-15 / DQ-16 / DQ-17 ratifies independently, its branch unblocks; the others
-remain parked. Everything Green above persists. `complete` requires *all* of: DQ-15, DQ-16,
-DQ-17 (binding), and the open Timer `componentType` resolution.
+`complete` — both completion runs are done and the self-contained true-document is emitted at
+`examples/apps/03-meditation-timer-single-user.appspec.json` (3 data types, 9 requirements, 6
+components, 2 views; two open-realization terminal components, `c-timer` and `c-video-player`).
+No open Red. Coverage entered in `notes/coverage-matrix.md`.
+
+Coverage tags entered: `arch:do-led`; `req:do-ui` (timer interactions — first exercise),
+`req:do-data` (set preset / configure intervals / add sound / save video),
+`req:read` (start-preset read / list videos / play video); `origin:first-party`;
+`data:new-lexicon`; `view:multi-nav` (drill-down — video list → player); `topology:single-writer`;
+`card:answer-fanout` (a3 → 2 reqs; a7 → 3 reqs), `card:answer-zero` (a1), `card:req-fanin`
+(c-timer over 3 requirements).
+
+NB on un-exercised values: `card:multi-datatype` is **not** exercised (intervals embed — no
+`Interval` data type; `sound`/`video` bindings are each one data type per requirement). The
+**`external-media` content-node** (DQ-17) is also **not** exercised — a7's player exercises
+`componentType:"open"` **data-bound** instead (the DQ-18 data-bound path); `external-media`
+remains the static/fixed-embed carrier, awaiting a future fixed-embed example. Chrome
+`view:multi-nav` likewise stays uncovered (#3 uses drill-down only).
 
 ## Notes for running the interview later
 

@@ -278,15 +278,18 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   field type.
 - **Response mode:**
   - Field name: `select-from-prior-text` or `free-text`.
-  - Field type: `closed-choice` over `text` / `number` / `yes-no` / `date` / `enum`,
+  - Field type: `closed-choice` over `text` / `number` / `yes-no` / `date` / `enum` /
+    **`file / media`** (a *router*, DQ-16) / **`a list of …`** (the `object-list` router, DQ-15),
     plus `reference to <existing type>` for **each existing DataType in the spec** —
     these reference options only appear when ≥1 other type exists. (See OQ-flow-2
     for the field-type list.) The decisions.md prompt "does it relate to something
     you already have?" is shown as in-line help / section header above the
     reference options, not as a separate question.
 - **Mutation:** adds a field to the type. If a reference option is chosen, adds a
-  typed edge to that DataType. If `enum` is chosen, sub-flows into T9-enum.
-- **Queues:** T9 again (offer another field), T9-enum (for enums), or exit sub-flow.
+  typed edge to that DataType. If `enum` is chosen, sub-flows into T9-enum; if
+  `file / media`, into **T9-media**; if `a list of …`, into **T9-object**.
+- **Queues:** T9 again (offer another field), T9-enum / T9-media / T9-object (per the
+  chosen branch), or exit sub-flow.
 
 #### T9-enum — Author an enum field's values and (when applicable) its tombstoneValue  *(grounded — decisions.md 2026-05-30 / DQ-10 + DQ-11)*
 
@@ -308,6 +311,36 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Skipped on `single-writer` and `per-record` types** for now — `per-record` could carry a
   tombstoneValue but the merge is trivial (each repo owns its rkey); deferred until an example
   demands a uniform lifecycle treatment across topologies.
+
+#### T9-media — Choose how a media/file field is stored: upload (blob) or external link (URL)  *(grounded — decisions.md 2026-06-01 / DQ-16)*
+
+- **Trigger:** the user picked `file / media` as the field type in T9.
+- **Prompt:** "How is this <file/media> stored — uploaded into the app, or linked from somewhere
+  else by URL?" *(phrasing TBD — OQ-flow-3)*
+- **Response mode:** `closed-choice` over two options:
+  - **Upload into the app** → the field becomes type **`blob`**. Optional follow-ups:
+    *what kinds of file?* → `accept` (a MIME-glob list, e.g. `audio/*`; offered, skippable);
+    *a size limit?* → `maxSize` (optional, user-settable).
+  - **Link externally (URL)** → the field becomes a plain **`text`** field holding the URL. No
+    structural media mark is stored (accepted tradeoff, DQ-16) — the routing is authoring-time only.
+- **Mutation:** sets `type: "blob"` (+ optional `accept`/`maxSize`) or `type: "text"` accordingly.
+- **Queues:** back to T9 (offer another field) or exit sub-flow.
+
+#### T9-object — Author an embedded ordered sub-record (`object-list`)  *(grounded — decisions.md 2026-06-01 / DQ-15)*
+
+- **Trigger:** the user picked `a list of …` (the object-list router) as the field type in T9.
+- **Framing:** use this for sub-data that is **interior** to this type and edited *with* it (no
+  independent identity, ordering intrinsic) — e.g. a preset's intervals. For sub-data with its
+  own lifecycle (added/removed on its own), use a `reference` to a separate collection instead
+  (the #1 grocery-item rule); the prompt names both so the user routes correctly.
+- **Prompt:** "Each <field name> is a small repeating thing with its own details. What do you
+  record about each one?" → then author the sub-object's fields by a **one-level T9 recursion**.
+- **Response mode:** the sub-object's field-set is authored by re-entering T9 (field name → field
+  type) over the closed scalar / `reference` / `enum` / `blob` types. **`a list of …` is NOT
+  offered inside the recursion** — v0 caps nesting at one level.
+- **Mutation:** sets `type: "object-list"` with a nested `fields[]`. Ordering is **positional**
+  (array order) — no `order` field is added.
+- **Queues:** back to T9 (offer another field on the parent) or exit sub-flow.
 
 ### T13 — Set the data type's topology  *(grounded — decisions.md 2026-05-28 / DQ-8 + DQ-12)*
 
@@ -399,19 +432,31 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
     primitives need a small field→role config (`componentConfig`, e.g. label/checkbox fields);
   - an **`inlayComponentRef`** (open-bottom AT-URI of a chosen/authored Inlay component);
   - **`contentNodes`** (for a `show` component) — the ordered content blocks (heading / paragraph /
-    infoBox / …), composed here, not on the requirement (DQ-5 / A′);
-  - **open** (decisions 2026-05-31) — the user describes a kind of component the framework's
-    closed `componentType` set does not yet cover. The wizard records the description as an
-    *open* realization (exact schema-shape detail TBD on first occurrence); the spec **blocks
-    `complete`** until either the closed set grows (via the community→closed-top promotion
-    pathway, DQ-7) or the user picks a different realization. Common case: a `do-ui` requirement
-    whose realization is a widget kind (timer, calculator, video-player) not yet in the closed
-    set.
+    infoBox / `external-media` / …), composed here, not on the requirement (DQ-5 / A′). The
+    **`external-media`** block (DQ-17, 2026-06-01) embeds a **static / fixed-literal** third-party
+    video/audio: it carries a literal `src` URL + `mediaKind` (`video`/`audio`); the player's
+    playback controls are the open-bottom embed's, not framework surface (a static external embed is
+    a `show` realization + an optional `do-ui` peer, not a `read`). **Saved / data-bound external
+    media** (e.g. a user's video library, #3's a7) is *not* this block — it is a normal data-bound
+    component (T6 attaches the data type whose `text` url field holds the link; T12 picks the
+    realization, `componentType:"open"` for a player not yet in the closed set), classified
+    `do-data` + `read` (DQ-18, 2026-06-01);
+  - **open** (decisions 2026-05-31; refined 2026-06-01) — the user describes a kind of component the
+    framework's closed `componentType` set does not yet cover. The wizard records the description as
+    an *open* realization (`componentType: "open"`). By default this is a **blocking hole** — the
+    spec is incomplete until the closed set grows (community→closed-top pathway, DQ-7) or another
+    realization is chosen. **But the user may explicitly accept the open realization as TERMINAL**
+    (DQ-15/16/17 session, 2026-06-01): the completion predicate then permits the open-realization
+    component (the realization-layer parallel to DQ-2 orphan answers), at the cost of a
+    not-fully-derivable render. Common case: a `do-ui` requirement whose realization is a widget kind
+    (timer, calculator, video-player) not yet in the closed set — e.g. #3's `c-timer`, accepted open.
 - **Response mode:** `closed-choice` (componentType) / `select-from-prior` (Inlay component) /
-  content-block authoring (contentNodes) / free-text + open marker (open).
+  content-block authoring (contentNodes, incl. external-media) / free-text + open marker, then a
+  *block-or-accept* confirm for the open case (open).
 - **Mutation:** sets the chosen realization; **`origin` is derived** for resolved realizations
   (componentType ⇒ first-party; inlayComponentRef ⇒ inlay / community-template). The render is
-  not stored. An open realization records the user's description but does not set `origin`.
+  not stored. An open realization records the user's description and (if accepted as terminal) sets
+  `componentType: "open"`; it does not set `origin`.
 
 ## Onboarding sub-flow (sequential — Mermaid)
 
@@ -438,7 +483,7 @@ flowchart TD
   T6 -->|new| Sub[data-modeling sub-flow]
   T6 --> R
   R -->|"closed componentType / Inlay / contentNodes"| Worklist((back to worklist))
-  R -->|open| OpenC((open realization — blocks complete))
+  R -->|open| OpenC((open realization — blocks complete unless accepted as terminal))
   Sub --> Worklist
   Worklist -. ≥2 views .-> T10["T10: navigation sub-flow (chrome)"]
   Worklist -. list component .-> T11["T11: drill-down → detail view"]
@@ -482,6 +527,14 @@ An `id` field is framework-supplied (value = the writer's rkey on the originatin
 copied forward by collaborators); it is **not** a T9 option (the wizard never offers it as a
 user-pick), it is **only** auto-added by T14 when `mergeIdentity: "system-id"` is set. A
 hand-author may write `{ type: "id" }` directly.
+
+**Update 2026-06-01 (DQ-16 / DQ-15):** `blob` and `object-list` added — the closed field-type
+set is now `text` / `number` / `yes-no` / `date` / `reference` / `enum` / `id` / `blob` /
+`object-list`. `blob` is framework-owned binary content (optional `accept` MIME-glob + optional
+`maxSize`), reached via the **T9-media** chooser (which also routes the *external-URL* case to a
+plain `text` field — no blob). `object-list` is an embedded ordered sub-record array with a
+one-level nested field-set, reached via **T9-object**. `datetime` is the remaining deferred
+candidate; the accrete-from-examples rule holds.
 
 ### OQ-flow-3 — Phrasing.
 

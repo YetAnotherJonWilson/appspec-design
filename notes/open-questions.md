@@ -155,6 +155,22 @@ meditation timer. Tentative lean (2026-05-24): split. Not adopted.
 
 ## OQ4 — How does the framework represent embedding external media / third-party content?
 
+**RESOLVED 2026-06-01 → `decisions.md` (DQ-17 + DQ-18): a two-case answer, by whether the media
+source is static or owned.**
+
+1. **Static / fixed embed** → a new closed content-node kind **`external-media`** (`src` literal URL
+   + `mediaKind` `video`/`audio` + optional `title`), parallel to `image`, composed on a `show`
+   component. The component declaratively names what to embed; the player's interactivity is the
+   open-bottom embed's, not framework surface (DQ-5 reconciled). Classification `show` + `do-ui`.
+   (Kept by decision; currently un-exercised by the slate — awaits a fixed-embed example.)
+2. **Saved / data-bound media** → a **`text` url field** on a data type (the source, the DQ-16
+   external-URL pattern) **+ a data-bound player component** realized by `componentType:"open"` /
+   Inlay (the display). Classification `do-data` (save) + `read` (list/display). This is #3's a7
+   (a saved video library); it reuses only existing constructs — no bespoke node.
+
+The widget/Inlay-only and external-source-data-type candidates were not taken. Original framing
+preserved below for history.
+
 Raised 2026-05-24, from the meditation-timer example's bonus ("play external videos in-app").
 
 Embedding external media (a YouTube/Vimeo video, an external audio stream, an iframe) is

@@ -936,3 +936,202 @@ checklist; update committed combos that named the old values. `examples/apps/01-
 `examples/apps/03-*.md` — re-classify the partial graph (a1 disposition; a3 fan-out; a4 type;
 a2/a6 retyped); the example remains blocked on DQ-15/DQ-16/DQ-17 (binding-shape side).
 `examples/queue.md` — #3 status text; *Next up*. `README.md` — re-date and refresh status.
+
+## 2026-06-01 — #3's four remaining Reds ratified: embedded sub-records; media field (blob | URL) with a chooser; external-media content-node; open componentType as terminal
+
+The four items that kept #3 (meditation timer) `blocked` after the four-category refactor are
+ruled, together, in one ratification session. Each is a schema-shape call the
+`wizard-interviewer` surfaced and queued; the user (ratifier) decided. Net effect: #3 has **no
+open Red** — a completion run can author the remaining graph (Preset intervals, Sound audio,
+the video bonus, the timer realization) and emit a self-contained true-document.
+
+### DQ-15 — Ordered sub-records are an embedded `object-list` field (RESOLVED, closes P6)
+
+A data type field may be of a new closed-top kind **`object-list`**: an **ordered array of
+embedded sub-objects**, each conforming to a nested closed field-set authored by a one-level
+T9 recursion. Ordering is **positional** (array order); no explicit `order` field. Maps to a
+lexicon `array of object`. The deciding rule, generalizable across the slate:
+
+> **Embed** sub-data that is *interior* to its parent and co-edited with it (no independent
+> identity, never queried across parents, ordering intrinsic). **Reference** sub-data with an
+> *independent lifecycle* (added/removed/edited on its own — e.g. #1's grocery-items).
+
+This is why intervals embed but grocery-items reference: the #1 grocery-item↔List precedent is
+a *false friend* (items are first-class primary data; intervals are the shape of a preset). The
+multi-writer-merge complication that embedding raises does not bite here (#3 is single-user, and
+that complication is itself the signal to use a reference instead).
+
+**Scope guard:** nesting is capped at **one level** in v0 — an embedded sub-object's fields are
+scalar / `reference` / `enum` / `blob`, **not** a further `object-list`. Revisit only if an
+example forces deeper nesting.
+
+For #3: `Preset.intervals: object-list` of `{ duration: number, sound: reference→Sound }`.
+
+### DQ-16 — Media is a `blob` field *or* an external URL, chosen by a template (RESOLVED, closes the file/blob part of OQ-flow-2)
+
+Two media-storage paths, both supported, with an authoring-time chooser:
+
+- **`blob`** — a new closed-top field kind for framework-owned binary content; maps to ATProto's
+  native blob (`{ $type: "blob", mimeType, ref, size }`). Optional **`accept`** (a MIME-glob
+  constraint list, e.g. `["audio/*"]`) and optional **`maxSize`** (user-settable size limit). Both
+  optional. One `blob` kind with an `accept` constraint — *not* MIME-specific kinds
+  (`audio`/`image`/`video`) — mirroring how `enum` is one framework-owned kind with a user-supplied
+  `values` set (right axis to grow: constraint, not kind).
+- **External URL** — media that lives off-spec, stored as a plain **`text`** field holding the URL.
+
+A new **media-choice template (T9-media)** asks the author *upload into the app (blob) or link to
+an external file (URL)?* when they add a file/media field, and routes accordingly.
+
+**Accepted tradeoff:** the external-URL case is an ordinary `text` field, so "this text is a media
+URL" is **not** a stored structural distinction — the choice is authoring-time routing, not a
+typed mark. Honest cost the user accepted; if a future example needs media-URLs marked
+structurally, a `text` `format` annotation is the additive follow-on (deferred — avoids opening
+"what other formats?" now). Size-limit *semantics* (enforcement, defaults) stay app-level for now.
+
+For #3: `Sound.audio` uses **blob** with `accept: ["audio/*"]` (the co-spec answers "upload," not
+"link").
+
+### DQ-17 — External media is an `external-media` content-node (RESOLVED, closes OQ4)
+
+The DQ-5 closed content-node set gains a new kind **`external-media`**: `{ type:
+"external-media", src: <external URL>, mediaKind: "video" | "audio", title?: string }`, parallel
+to the existing `image` node. The component declaratively names *what external media to embed*;
+the **player's interactivity (play/pause/fullscreen) is the embedded third-party thing's, not
+framework surface** — this is how the choice reconciles with "content nodes are inert" (DQ-5):
+the node is inert *from the framework's view* (it just says "embed URL X"), and the live player
+is open-bottom. Settles OQ4 by adopting its "external-content node" candidate over the
+widget/Inlay and external-source-data-type candidates.
+
+**Classification refinement (flagged — reverses the 2026-05-31 `read` label for this case):** the
+2026-05-31 four-category entry recorded external video as `read` + `do-ui`. But that entry's own
+*"what data means"* litmus reserves `read` for **PDS data**, and external media is explicitly
+*not* PDS data. Under the litmus, the coherent classification is **`show`** (app displays non-data
+UI — the embed) **+ `do-ui`** (user controls playback), with the `external-media` content-node as
+the `show` component's realization. `read` stays reserved for PDS-data reads. (Surfaced for
+objection; adopted as the consistent reading.)
+
+For #3's a7 (the bonus): `show` ("play external videos in-app") + `do-ui` (playback), realized by
+a component carrying an `external-media` node. The bonus is now *modeled*, not deferred.
+
+### Open `componentType` is a legal **terminal** realization (refines the 2026-05-31 open-component-declaration)
+
+A component whose realization the closed `componentType` set does not yet cover may be **accepted
+as terminal** with `componentType: "open"` (plus the recorded user description of the desired
+kind) — *not only* held as a blocking hole. The user makes the call per component.
+
+This **refines** the 2026-05-31 stance that an open realization "blocks `complete` the same way an
+open Red does": an open realization is a blocking hole *until resolved or explicitly accepted*. On
+acceptance it is terminal, and the **completion predicate permits open-realization components** —
+the realization-layer parallel to DQ-2's orphan answers (a `complete` true-document may contain a
+recorded node with no derivable downstream artifact).
+
+**Accepted tradeoff:** such a document's render is **not fully derivable** (a generator hitting
+`componentType: "open"` has the description, not a concrete realization) — a real softening of the
+self-contained property, accepted deliberately. An open realization continues to **feed the
+community → closed-top promotion pathway** (DQ-7): it is a recorded demand for a future primitive.
+
+For #3: `c-timer` is finalized as `componentType: "open"` (timer is the first instance) — no
+`timer` primitive minted on first sighting (promotion wants demonstrated reuse), no Inlay ref
+forced.
+
+**Grounding (existing-wizard placeholders) + the waypoint property.** This mirrors how the
+existing app wizard uses **placeholders**: sometimes a realization isn't yet possible because the
+user must first find or build a suitable component (possibly one they plug in themselves later),
+and that must not block speccing the rest of the app. So `componentType: "open"` is *not* a novel
+softening — it is that inherited deferred-realization pattern, and it is the open-bottom
+philosophy applied at the component layer (the user/community supplies the realization below the
+framework). The "render not fully derivable" cost is the *point*, not a defect: an open slot is an
+explicit **hand-off** ("here is a component you'll need to supply"). Crucially, `"open"` is a
+**resolvable waypoint, not a dead end** — it can later become an `inlayComponentRef` or a promoted
+closed `componentType` with **no schema change and no re-spec**; the user just fills the slot. So
+specification and realization are cleanly separable: the spec is complete *as a spec* even when the
+app is not yet fully buildable. The only practical requirement is that an open realization carry
+enough description to be an actionable hand-off — which the recorded component description provides.
+
+### What this resolves
+
+- **P6** (nested/ordered sub-records, `schema/v0.md`) — **closed** by `object-list` (DQ-15).
+- **OQ4** (embedding external media) — **closed** by the `external-media` content-node (DQ-17).
+- **OQ-flow-2** (field-type list) — **`file/blob` part closed** (DQ-16); `datetime` still deferred.
+- **DQ-15 / DQ-16 / DQ-17** — promoted from `decisions-queue.md`.
+- The open `componentType` finalization rule — settled (open is terminal-on-acceptance).
+- #3 has **no open Red**; it can run to `complete`.
+
+### To apply
+
+`schema/v0.md` — add `object-list` field kind + nested sub-field shape; add `blob` kind (+
+`accept`, `maxSize`) and note the `text`-URL alternative + chooser; add `external-media` to the
+content-node closed set; document `componentType: "open"` as a terminal realization and extend the
+completion-predicate note; mark **P6 RESOLVED**; refresh the Coverage-vs-templates paragraph
+(T9-media, T9-object recursion, open-as-terminal). `wizard-flow.md` — extend T9's field-type
+choice with a "file / media" router and an `object-list` option; add **T9-media** (upload-vs-link)
+and **T9-object** (one-level embedded-object field recursion) sub-flows; update **T12** so `open`
+may be *accepted as terminal* (not only blocking) and so `external-media` is a `show`
+content-block; update OQ-flow-2 (field-type list `+ blob`, `+ object-list`; file/blob resolved).
+`notes/open-questions.md` — mark **OQ4 RESOLVED**. `notes/decisions-queue.md` — mark DQ-15 /
+DQ-16 / DQ-17 promoted. `examples/apps/03-*.md` — record the four rulings; status → ready for the
+completion run. `examples/queue.md` — #3 row + *Next up* (Reds ratified; completion run is next).
+`README.md` — re-date, refresh status. `notes/coverage-matrix.md` — entered when #3 reaches
+`complete` after the run.
+
+## 2026-06-01 (later) — #3's a7 clarified to a saved-video library: DQ-18 resolved, DQ-17 scoped to static embeds, OQ4 gets a two-case answer
+
+The completion run surfaced **DQ-18** (where does the a7 external-video `src` come from?) and
+blocked rather than invent one. The user clarified the a7 intent (now an **agreed co-spec
+extension**, recorded in `examples/apps/03-*.md`): "play external videos in-app" means a **saved
+video library** — the user enters a video embed URL, saves it, titles it, lists the saved videos,
+picks one, and the selected embed displays/plays. This is owned PDS data, not a fixed embed.
+
+### DQ-18 — RESOLVED: the video `src` is a saved data field, not a literal
+
+a7 is **structurally #1's pattern** — save → list → drill-down → display — with the detail
+rendering an embed instead of text:
+
+- A **`Video` data type** (collection, `single-writer`, new) with `{ title: text, url: text }` —
+  `url` holds the embed link, using the **external-URL-in-`text`** path ratified in DQ-16 (not a
+  `blob`: the video lives on its third-party host, only the link is owned).
+- **a7 fans out** into `do-data` (save a video: title + url), `read` (list/pick saved videos), and
+  the **display of the selected video** — `read` (the app reads the saved `url` and renders it),
+  realized by a **data-bound player component**. The embed's own playback controls are the
+  open-bottom player's, not framework surface (the DQ-17 reconciliation carries over).
+- The player component's realization is **`componentType: "open"`** (terminal) — no video-player
+  primitive exists in the closed set, so it takes the same open-realization disposition as
+  `c-timer`, binding the `Video` data type. (An Inlay ref is the alternative; promotion to a closed
+  `video-player` primitive awaits demonstrated reuse, per DQ-7.)
+
+So a7's classification is **`do-data` + `read`** (saved data), superseding the earlier-today
+`show` + `do-ui` reading, which assumed a fixed literal embed.
+
+### DQ-17 — SCOPED (kept, not reverted): `external-media` is the *static-embed* carrier
+
+The `external-media` content-node added under DQ-17 is **retained by user decision**, but its role
+is now precise: it is the carrier for a **static / fixed-literal** external embed (e.g. a baked-in
+about-page intro video) — `src` is an inert literal. **#3's a7 does *not* use it** (a7 is
+data-bound). The construct is therefore **currently un-exercised by the slate** — a deliberate
+exception to accrete-from-examples, kept because the fixed-embed case is plausible and the node is
+cheap; the first static-embed example will exercise it.
+
+### OQ4 — two-case resolution
+
+Embedding external media resolves into **two** shapes, by whether the source is static or owned:
+
+1. **Static / fixed embed** → an **`external-media` content-node** (literal `src` + `mediaKind`),
+   composed on a `show` component. (DQ-17's construct; awaits a demonstrating example.)
+2. **Saved / data-bound media** → a **`text` url field** on a data type (the source, DQ-16
+   pattern) **+ a data-bound player component** realized by `componentType: "open"` / Inlay (the
+   display). This is #3's a7.
+
+No new closed-top surface beyond what DQ-16/DQ-17 already added; the data-bound case is entirely
+existing constructs (data type + `text` field + open realization + drill-down).
+
+### To apply
+
+`schema/v0.md` — annotate the `external-media` content-node as the *static-literal* carrier and
+note the data-bound external-media path (url field + open-realization player component); no shape
+change (external-media stays). `notes/open-questions.md` — rewrite the OQ4 resolution as the
+two-case answer. `notes/decisions-queue.md` — mark **DQ-18 promoted**; add a scoping note to DQ-17
+(kept, static-only, #3 uses the data-bound path). `notes/wizard-flow.md` — brief note that
+data-bound external media is a normal data-bound component (T6 + T12-open), distinct from the
+`external-media` content-block (static). `examples/apps/03-*.md` — co-spec extension recorded;
+status → a7 authorable, round-2 completion run next. `examples/queue.md` — #3 row + *Next up*.
+`notes/coverage-matrix.md` — entered when #3 reaches `complete` after the a7 run.

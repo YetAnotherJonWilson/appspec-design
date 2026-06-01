@@ -852,7 +852,9 @@ linked OQ/P, without replaying the run.
 ### DQ-15 — Nested/ordered sub-records: how does a Preset model its intervals?
 
 - **Raised by:** example #3 (`examples/apps/03-meditation-timer-single-user.md`) — 2026-05-30.
-- **Status:** queued.
+- **Status:** **promoted → `decisions.md` 2026-06-01.** Embedded `object-list` field kind (option 1):
+  an ordered array of embedded sub-objects, one-level nested field-set, positional ordering.
+  Rule: embed interior co-edited sub-data; reference independent-lifecycle data. Closes P6.
 - **Maps to:** **P6** (`schema/v0.md` — nested/ordered sub-records parked). Matches the
   example's pre-identified **P6** wall. Touches the closed field-type set
   (`text`/`number`/`yes-no`/`date`/`reference`/`enum`/`id`) and the inherited wizard's
@@ -926,7 +928,10 @@ linked OQ/P, without replaying the run.
 ### DQ-16 — file/blob field type: extend the closed field-type set for audio (and binary media) fields?
 
 - **Raised by:** example #3 (`examples/apps/03-meditation-timer-single-user.md`) — 2026-05-30.
-- **Status:** queued.
+- **Status:** **promoted → `decisions.md` 2026-06-01 (expanded).** Both paths: a single `blob` kind
+  (optional `accept` MIME-glob + optional `maxSize`) **and** external-URL-in-`text`, routed by a new
+  **T9-media** upload-vs-link chooser. Not MIME-specific kinds. #3's `Sound.audio` uses blob. Closes
+  the file/blob part of OQ-flow-2 (`datetime` still deferred).
 - **Maps to:** **OQ-flow-2** (`wizard-flow.md` — closed field-type set, "file/blob still
   deferred"). Matches the example's pre-identified **file/blob field** NOTE (the example
   file frames it as not-a-fork but unformalized; the run treats it as Red because authoring
@@ -995,12 +1000,13 @@ linked OQ/P, without replaying the run.
 
 - **Raised by:** example #3 (`examples/apps/03-meditation-timer-single-user.md`) — 2026-05-30.
   The co-spec's *bonus* item; the file's *Where a run will block* marks it BLOCK / defer.
-- **Status:** **classification side resolved → `decisions.md` 2026-05-31** (the four-category
-  refactor): external video is `read` (the app reads/displays external media) layered with
-  `do-ui` (user playback controls). The **binding-shape side stays queued** — how the video's
-  source enters the spec (a new `componentType: "video-player"` value? an external-source
-  field type? OQ-flow-2's `file/blob` extension to remote URLs?) — and is what continues to
-  block #3's a7.
+- **Status:** **promoted → `decisions.md` 2026-06-01, then SCOPED → `decisions.md` 2026-06-01
+  (later).** The `external-media` content-node kind was added (`src` literal URL + `mediaKind` +
+  optional `title`, parallel to `image`). **Scoped by DQ-18:** it is the carrier for **static /
+  fixed-literal** embeds only; **#3's a7 does *not* use it** (a7's video library is saved data —
+  see DQ-18). The node is **kept by user decision** but is **currently un-exercised by the slate**
+  (a deliberate accrete-from-examples exception, awaiting a fixed-embed example). OQ4 now has a
+  **two-case** resolution (static→this node; data-bound→url field + player component).
 - **Maps to:** **OQ4** (`open-questions.md` — embedding external media / third-party
   content). Matches the example's pre-identified **OQ4** wall. Distinct from DQ-14 (a
   *widget* is interactive UI for the local app; an external video is third-party content)
@@ -1054,3 +1060,67 @@ linked OQ/P, without replaying the run.
   shape).
 - **Blocks:** a7 (the bonus); does **not** block the rest of #3. Generalizes to every
   external-media example.
+
+### DQ-18 — Where does the a7 external-video `src` come from: a fixed baked-in URL, runtime user input, or saved data?
+
+- **Raised by:** example #3 (`examples/apps/03-meditation-timer-single-user.md`) — 2026-06-01,
+  surfaced by the completion run.
+- **Status:** **promoted → `decisions.md` 2026-06-01 (later).** Resolved by an agreed co-spec
+  extension: a7 is a **saved video library** (option "saved as data"). Source = a `text` `url`
+  field on a `Video` data type (DQ-16 external-URL pattern); a7 = `do-data` (save title+url) +
+  `read` (list/pick + display the selected embed), displayed by a **data-bound player component**
+  realized by `componentType:"open"` (the `c-timer` pattern). Does **not** use DQ-17's
+  `external-media` content-node. Classification supersedes the earlier-today `show`+`do-ui` (which
+  assumed a fixed literal).
+- **Maps to:** **OQ4** (now RESOLVED for the binding *shape* by DQ-17) — this is the residual
+  *source-provenance* sub-fork DQ-17 did **not** settle. Also touches the **A1 requirement-type
+  cell** for a7 (`show`+`do-ui` vs. `read`/`do-data`) and the self-contained / no-invention
+  stance (`decisions.md` 2026-05-16, 2026-05-18). New question.
+- **What the run hit:** DQ-17 (ratified 2026-06-01) settled that a7 ("Bonus: play external
+  videos in-app") is classified `show` + `do-ui` and realized by a component carrying an
+  **`external-media`** content-node (`{ src: <URL>, mediaKind: "video", title? }`). To emit that
+  node in the self-contained true-document, the run must supply a concrete `src`. The co-spec
+  provides **no URL**, and phrases the intent as a *capability* — "play external **videos**
+  in-app" (plural). A content-node `src` is an inert literal (like an `image` node's `src` or a
+  heading's `text`), which models **one fixed, baked-in** video — not a capability to play
+  arbitrary external videos. The run cannot lay down the `external-media` node without either
+  inventing a URL or deciding where the URL comes from — a structural fork DQ-17's classification
+  presumes away.
+- **Options:**
+  - **Fixed baked-in URL (literal `src` content-node).** The co-spec author supplies one specific
+    external video URL; the `external-media` node carries it literally. Pro: exactly the DQ-17
+    shape, no new construct; `show` + `do-ui` classification holds; render derivable up to the
+    embed. Con: needs a co-spec extension (the user must name the URL) — the run cannot invent one
+    without violating no-invention; models a *single fixed embed*, which fits "play **a** video"
+    but not the co-spec's plural "play external videos" capability.
+  - **Runtime user-pasted URL (a `do-ui` input feeding a player).** The user pastes/enters a video
+    URL at runtime; the app embeds whatever they provide. Pro: matches the plural-capability
+    reading; no baked-in URL needed, so no co-spec extension and no invention; classification stays
+    `show` (the embed) + `do-ui` (entering the URL + playback). Con: an inert `external-media`
+    content-node with a literal `src` is the **wrong carrier** (its `src` is fixed, not a runtime
+    slot) — this needs either a `do-ui` text-input feeding a player realization, or a new "src comes
+    from a UI field" binding the schema does not yet model; DQ-17's content-node shape does not cover
+    it.
+  - **Saved as data (a data type with a URL/blob field → `read`/`do-data`).** Video references are
+    PDS records the user manages (e.g. a `Video { name, url }` collection); a7 becomes `do-data`
+    (add a video) + `read` (display/play one). Pro: uniform with the rest of the app's owned data;
+    no baked-in URL; fully self-contained. Con: **contradicts DQ-17's ratified classification**
+    (`show`+`do-ui`, explicitly *not* `read` because external media is not PDS data) — the URL would
+    be PDS data even if the video isn't; re-opens the classification DQ-17 just closed; heavier than
+    a bonus warrants.
+- **At stake:** whether a7 can be modeled at all without a co-spec extension, and which A1 cell it
+  truly occupies. The three readings diverge on classification (`show`+`do-ui` vs. `read`/`do-data`)
+  and on whether the `external-media` content-node (DQ-17's chosen carrier) is even the right
+  structure — a fixed literal `src` (option 1) is the only reading that fits the content-node as
+  ratified, and it is the one the co-spec does not supply data for. Sets the precedent for every
+  "embed external media the app can play" feature (where does the src come from?).
+- **What would resolve it:** either (a) a **co-spec extension** naming a specific fixed video URL
+  (makes option 1 Green, no framework decision needed), or (b) a ruling that "play external videos"
+  is a runtime-input capability and a sketch of how a runtime `src` binds to an `external-media`-style
+  realization (option 2 — a small schema/flow extension), or (c) a ruling to model it as owned data
+  (option 3 — which re-opens DQ-17's classification). Until one is chosen, the a7 `external-media`
+  node cannot be authored without invention.
+- **Blocks:** a7's component + content-node + view (the bonus). Does **not** block the rest of #3 —
+  the timer, presets (incl. `intervals` object-list), and sounds (incl. `audio` blob) branches are
+  all Green and emitted. #3 reaches `blocked` (not `complete`) solely on this branch; coverage is
+  **not** entered until it resolves.
