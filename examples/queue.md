@@ -36,7 +36,7 @@ section — known stop points; a run may surface others.
 | 2 | Grocery list (shared) | `apps/02-grocery-list-shared.md` | `complete` | #1 | — | (all ratified) DQ-8/DQ-12/DQ-9 (2026-05-28); DQ-10/DQ-11 + OQ-flow-2 enum extension + subtractive identity (2026-05-30); self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1/r2/r5/r6 → `do-data`, r3/r4 → `read`. |
 | 3 | Meditation timer | `apps/03-meditation-timer-single-user.md` | `complete` | — | — | (all ratified) First-pass 2026-05-30 (4 Reds); **DQ-14 promoted 2026-05-31**; **DQ-15/DQ-16/DQ-17 + open-componentType ratified 2026-06-01**; **DQ-18 resolved 2026-06-01 (later)** — a7 is a saved video library (`Video {title, url}`, `do-data`+`read`, data-bound `componentType:"open"` player; not DQ-17's static `external-media` node). The **round-2 completion run 2026-06-01 (later)** authored the a7 Video branch, re-emitted the self-contained true-document at `03-*.appspec.json`, and entered coverage. No new Red. |
 | 4 | Static info page | `apps/04-static-info-page.md` | `complete` | — | — | (all ratified) DQ-2/DQ-3/DQ-4/DQ-5 cleared; self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1 → `show`. |
-| 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `pre-spec` | — | — | existing-lexicon binding shape; read-appview specifics |
+| 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `blocked` | — | **DQ-19**, DQ-20 | First run 2026-06-03: Green answer/requirement layer + `dt-post` existing-lexicon attributes (`read-appview` topology) emitted; **DQ-19** (existing-lexicon field/binding shape) + DQ-20 (do-ui handle-picker realization) queued. OQ2 confirmed closed (external read → `read`). |
 | 6 | Public reviews board | `apps/06-reviews-board.md` | `pre-spec` | — | — | appview aggregation marker, place identity, method threading (P7) |
 | 7 | Habit tracker (community-template) | `apps/07-habit-tracker.md` | `pre-spec` | — | **overload split** (DQ-1) | A3 template-def vs. resolved-instance+provenance; computed streak (OQ5, note) |
 | 8 | IRL-interests calendar | `apps/08-interests-calendar.md` | `pre-spec` | — | — | OQ6/A8 data-origin facet, union display; enum field type (note), OQ7 (out of scope here) |
@@ -80,7 +80,15 @@ blocks is still useful.
   **`req:do-ui`** (first exercise). No new Red. NB the `external-media` content-node (DQ-17 static
   carrier) stays un-exercised — a7 uses the data-bound `open` path; chrome `view:multi-nav` also
   stays uncovered (drill-down only). Both await future examples.
-- **#5 — runnable.** Isolates read-appview / existing-lexicon. Expect a few Reds.
+- **#5 — BLOCKED (2026-06-03).** First run. Green answer/requirement layer (a1/a2 → r1 `do-ui`
+  picker + r2 `read` feed) and the `dt-post` existing-lexicon data type's Green attributes
+  (`source:existing-lexicon`, `lexicon.nsid:app.bsky.feed.post`, `cardinality:collection`,
+  `topology:read-appview`) emitted to a **partial** `examples/apps/05-bluesky-feed-viewer.appspec.json`.
+  Two Reds queued: **DQ-19** (load-bearing — how an existing-lexicon type carries its fields/version
+  and stays self-contained; blocks `dt-post.fields[]`, the feed component, the view) and **DQ-20**
+  (the no-data `do-ui` handle-picker realization). OQ2 (read-vs-write) confirmed closed by the
+  four-category refactor — external read → `read`, no info lost. The user reviews DQ-19/DQ-20;
+  ratifying DQ-19 also unblocks #6/#9's existing-lexicon consumption.
 - **#6 → #9.** #9 needs #5 **and** #6 complete. #7 is gated on the overload split (DQ-1), itself
   gated on #9's cardinality coverage.
 

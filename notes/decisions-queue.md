@@ -1124,3 +1124,146 @@ linked OQ/P, without replaying the run.
   the timer, presets (incl. `intervals` object-list), and sounds (incl. `audio` blob) branches are
   all Green and emitted. #3 reaches `blocked` (not `complete`) solely on this branch; coverage is
   **not** entered until it resolves.
+
+### DQ-19 — Existing-lexicon binding shape: how does a `source: "existing-lexicon"` data type carry its field set (and version) and stay a self-contained true-document?
+
+- **Raised by:** example #5 (`examples/apps/05-bluesky-feed-viewer.md`) — 2026-06-03. First
+  `existing-lexicon` / `read-appview` run. The example's pre-identified **existing-lexicon
+  binding shape = BLOCK** wall.
+- **Status:** queued.
+- **Maps to:** a new schema-shape question on `dataTypes[]` for `source: "existing-lexicon"`
+  (`schema/v0.md` — `source`, `lexicon: { nsid }`, and the `fields[]` array, which v0 specifies
+  for the *new*-lexicon case but never resolved for the existing-lexicon case). Touches the
+  **self-contained / true-document** stance (`decisions.md` 2026-05-16: "everything needed to
+  reconstruct the app's meaning is in the JSON") and the closed-top/open-bottom line (a lexicon is
+  the canonical open-bottom data dialect). Grounded against the inherited wizard's `RecordType`
+  (`wizard.ts`: `source: 'new' | 'adopted'`, with `adoptedNsid` + `adoptedSchema` — *the full
+  schema JSON for reference* — for the adopted case), which v0 trimmed to `lexicon: { nsid }`
+  without deciding the field story. No prior DQ covers it (DQ-15/DQ-16 extended fields for
+  *new*-lexicon authoring; this is about *referencing an external published* lexicon).
+- **What the run hit:** `r2` (`read`) fired T6 → the data-modeling sub-flow for `app.bsky.feed.post`,
+  which the co-spec names as an **existing published lexicon** (no new lexicon authored). T7
+  (cardinality = `collection`), T8 (name + `lexicon.nsid = "app.bsky.feed.post"`), and T13
+  (`topology = "read-appview"`) are all Green. But **T9 (add fields)** has no defined behavior for an
+  existing lexicon: the field set is owned *externally* by the published lexicon, not authored by the
+  user. The run cannot lay down `dt-post.fields[]` without picking how an existing-lexicon binding
+  represents (or omits) its fields — and that choice determines whether the emitted `.appspec.json`
+  is still self-contained.
+- **Options:** (laid out; no recommendation.)
+  - **Reference by NSID only (+ optional version), no inlined fields.** `dt-post` carries
+    `source: "existing-lexicon"`, `lexicon: { nsid, version? }`, and **no** `fields[]`; the field
+    shape is resolved by fetching/looking up the published lexicon. Pro: minimal; the lexicon stays
+    the single source of truth (no drift between an inlined copy and the canonical lexicon); matches
+    the closed-top/open-bottom "lexicons are an existing community JSON dialect we compose, not
+    re-author" framing (canonical doc). Con: **breaks self-containedness** — a validator/aggregator/
+    trace UI cannot know the post's shape (or render a derived `componentType` whose render depends on
+    the bound type's fields) without resolving the NSID against a live registry; a true-document is no
+    longer self-describing; pins the spec's meaning to an external, possibly-mutable lexicon.
+  - **Inline a frozen snapshot of the external lexicon's fields (the inherited `adoptedSchema`
+    shape).** `dt-post` carries `source: "existing-lexicon"`, `lexicon: { nsid, version }`, **and** a
+    `fields[]` (or a full embedded `lexicon.schema`) that copies the external lexicon's shape at adopt
+    time. Pro: fully self-contained — the true-document carries everything needed to render/validate;
+    matches `wizard.ts` `RecordType.adoptedSchema` ("full schema JSON for reference"); a derived
+    `componentType` render has fields to derive from. Con: the inlined copy can **drift** from the
+    canonical lexicon as the latter evolves; raises "which version, and what happens on upstream
+    change?" (a freeze + explicit re-adopt step?); duplicates a large external schema into every
+    consumer; the appspec field-type closed set may not losslessly express every lexicon construct
+    (`app.bsky.feed.post` has unions, facets, blob embeds — possibly beyond v0's
+    `text`/`number`/`yes-no`/`date`/`reference`/`enum`/`id`/`blob`/`object-list` set), forcing either
+    a lossy projection or an extension of the field-type set.
+  - **Reference by NSID + a thin declared projection of just the fields the app uses.** `dt-post`
+    references the NSID and lists **only the subset of fields the components actually bind** (e.g.
+    `text`, `author`, `createdAt` for a feed display), not the whole lexicon. Pro: self-contained for
+    *what the app uses*; avoids copying the entire external schema; sidesteps un-expressible lexicon
+    constructs the app ignores. Con: a partial copy still drifts; introduces a "projection" concept
+    (which fields, validated how against the upstream?) the schema doesn't have; blurs whether
+    `fields[]` on an existing-lexicon type is authoritative or a convenience view; the projection is a
+    new authoring step with no template.
+  - **Defer existing-lexicon field representation until a deliberate lexicon-adoption fork.** Reject
+    pinning the shape under #5's pressure; resolve it as a cross-slate decision (it recurs in #6 and
+    #9). Pro: avoids accreting the wrong shape; the question genuinely spans the read-appview/appview
+    examples. Con: blocks #5 entirely (its only data type is existing-lexicon); #5 is the isolating
+    example chosen to *force* this decision (per the isolation-ladder rationale, `decisions.md`
+    2026-05-24).
+- **At stake:** whether an AppSpec that consumes an **external published lexicon** remains a
+  **self-contained true-document** — the load-bearing property the framework bets the aggregator moat
+  on (`decisions.md` 2026-05-16) — or whether existing-lexicon types are an explicit exception that
+  pin meaning to an external registry. Sets the model for **every** `data:existing-lexicon` /
+  `read-appview` / `appview` consumer (#5, #6, #9 — the whole social half of the slate) and any app
+  adopting a published lexicon. It also forces a secondary question: whether the appspec field-type
+  closed set must grow to losslessly project real lexicons (unions, facets, embeds), or accept a
+  lossy projection, or treat the lexicon as opaque. A wrong call either breaks self-containedness for
+  the most reuse-heavy app class or balloons every spec with drifting copies of large external
+  schemas.
+- **What would resolve it:** a ruling on the `dataTypes[]` shape for `source: "existing-lexicon"` —
+  (a) NSID-reference-only vs. inlined-snapshot vs. thin-projection; (b) whether/how a version is
+  pinned and what happens on upstream evolution; (c) if fields are inlined, whether the appspec
+  field-type set must extend to cover lexicon constructs it can't currently express (or accept a
+  lossy projection / opaque carry). A `schema/v0.md` shape decision (the subagent does not edit the
+  shape; surfaced for the user).
+- **Blocks:** #5's `dt-post.fields[]`; the feed read component (`c-feed`) realization (a derived
+  `componentType` render depends on the bound type's fields — see the secondary realization fork in
+  DQ-20's sibling note below); the feed view; #5 reaching a self-contained `.appspec.json` and
+  `complete`. Generalizes to **#6** (appview aggregation over published lexicons) and **#9**
+  (read-appview + appview compose) — i.e. the read/social half of the slate. Does **not** block #5's
+  Green answer/requirement layer or the `dt-post` Green attributes (cardinality, source, nsid,
+  topology), which are emitted in the partial `.appspec.json`.
+
+### DQ-20 — Realization of a non-data-bound `do-ui` input (the handle-picker): `form`-with-no-data, `open`-as-terminal, or an Inlay ref?
+
+- **Raised by:** example #5 (`examples/apps/05-bluesky-feed-viewer.md`) — 2026-06-03.
+- **Status:** queued.
+- **Maps to:** the **component-realization step (T12)** (`wizard-flow.md`) and the
+  `components[].componentType` closed set + the `"open"`-as-terminal disposition (`schema/v0.md`;
+  ratified `decisions.md` 2026-06-01, the open-componentType-as-terminal rule). Touches the
+  closed-top `componentType` vocabulary and the question of what realizes a `do-ui` requirement that
+  binds **no** data type. Related to — but distinct from — #3's `c-timer` (a `do-ui` widget accepted
+  as `componentType: "open"`): here the `do-ui` is an *input that drives an external read*, not a
+  self-contained widget. No prior DQ covers the no-data `do-ui` input realization specifically.
+- **What the run hit:** `r1` (`do-ui`, "pick a handle/feed") fired T4 → T12 (component realization;
+  no data attach, since `do-ui` is dataless at the requirement layer). The handle-picker is a
+  free-text/handle **input** that, on submit, parameterizes the external feed read (`r2`). T12's
+  closed `componentType` set (`list`/`detail`/`form`/`table`/`card`/`menu`/`text`/`checklist`/`open`)
+  offers no clean fit: `form` is the input shape, but a `form`'s render **derives from a bound data
+  type's fields** (per DQ-7) — and this input binds **no** data type (it produces a transient
+  parameter, not a PDS record), so there are no fields to derive from. The run cannot finalize the
+  realization without picking a model.
+- **Options:** (laid out; no recommendation.)
+  - **`componentType: "form"` with no data binding.** Treat the handle-picker as a form whose output
+    is a transient UI parameter rather than a record. Pro: reuses an existing closed primitive; an
+    input form is the obvious shape. Con: every other `form` in the slate (#1 add-item, #2, #3) is
+    **data-bound** and derives its fields from the bound data type; a `form` with no `dataTypeIds`
+    has no field-derivation source — so this either needs a new "form whose fields are declared
+    inline / are UI-only params" sub-shape, or it stretches `form`'s meaning; the parameter→read
+    wiring (the submitted handle drives `r2`'s read) has no modeled binding.
+  - **`componentType: "open"`, accepted as terminal (the #3 `c-timer` pattern).** Record the picker
+    as an open realization with a description ("handle/feed picker input that parameterizes the feed
+    read"). Pro: matches the ratified open-as-terminal disposition (`decisions.md` 2026-06-01) — a
+    `do-ui` realization the closed set doesn't cover; no fake primitive minted; feeds the
+    community→closed-top promotion pathway. Con: the **accept-as-terminal call is the user's per
+    component** (the agent may not make it); an open realization softens self-containedness (render
+    not derivable); a handle-input may be common enough to deserve a closed primitive rather than an
+    open slot, which is itself a (deferred) judgment.
+  - **`inlayComponentRef` — an open-bottom Inlay search/picker component.** Point the realization at
+    an authored/chosen Inlay handle-search component (AT-URI). Pro: open-bottom register handles a
+    rich picker (typeahead, validation) better than a closed primitive; the co-spec's own lean is
+    `origin:inlay` for the feed side, and the picker is the same register. Con: opaque to the trace
+    UI/validator; requires an actual Inlay component to reference (none named by the co-spec — so the
+    AT-URI would be invented, against no-invention, unless the co-spec is extended to name one).
+- **At stake:** how a **dataless `do-ui` input that parameterizes a read** is realized — the first
+  such case in the slate (the handle/feed picker). Sets a precedent for every "user-supplied
+  parameter that drives an external/appview read" (handle pickers, search boxes, filter inputs —
+  recurring in #6 and #9). Also sketches the missing **parameter→read binding**: how a `do-ui`
+  input's value reaches the `read` it drives (the schema currently has no edge for "this UI input
+  parameterizes that read"). A wrong call either overloads `form` with a no-data variant, or accepts
+  an open slot for what may warrant a primitive, or pins to an un-named Inlay ref.
+- **What would resolve it:** a ruling on (a) the realization for a no-data `do-ui` input
+  (`form`-no-data vs. `open`-terminal vs. `inlay`), and (b) whether/how the input's value **binds to
+  the read it parameterizes** (a new edge, or left as app-level wiring per the meta-pattern). Lower
+  stakes than DQ-19 and partially analogous to #3's resolved `c-timer`; but the parameter→read
+  binding is a genuinely new sub-question. A `schema/v0.md` / `wizard-flow.md` decision (the subagent
+  does not edit the shape).
+- **Blocks:** #5's handle-picker component (`c-handle-picker`) and its view placement; the
+  parameter→read wiring between `r1` and `r2`. Does **not** independently block the data layer
+  (that's DQ-19), and does **not** block #5's Green answer/requirement nodes. Both DQ-19 and DQ-20
+  must clear for #5 to reach a self-contained `.appspec.json`.

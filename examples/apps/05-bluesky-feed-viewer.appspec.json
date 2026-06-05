@@ -1,0 +1,27 @@
+{
+  "//": "PARTIAL — in-progress, NOT a self-contained true-document. Interview run 2026-06-03 ended BLOCKED on DQ-19 (existing-lexicon field/binding shape) and DQ-20 (do-ui handle-picker realization). Only the unambiguously-Green nodes are emitted. dt-post.fields[] is omitted (DQ-19); the read component (c-feed), handle-picker component (c-handle-picker), and views are omitted (blocked). See 05-bluesky-feed-viewer.md 'Established (run output)'.",
+  "appspec": "0",
+  "app": {
+    "name": "Bluesky Feed Viewer",
+    "description": "Shows posts from a chosen Bluesky handle/feed, read from the public Bluesky appview. Owns no data."
+  },
+  "archetype": "know-led",
+  "answers": [
+    { "id": "a1", "text": "The user picks a handle." },
+    { "id": "a2", "text": "The app reads that account's posts from the public Bluesky appview and displays them." }
+  ],
+  "requirements": [
+    { "id": "r1", "type": "do-ui", "answerIds": ["a1"], "description": "pick a handle/feed to view" },
+    { "id": "r2", "type": "read",  "answerIds": ["a2"], "description": "see the posts from the chosen account" }
+  ],
+  "dataTypes": [
+    {
+      "id": "dt-post",
+      "name": "post",
+      "cardinality": "collection",
+      "source": "existing-lexicon",
+      "lexicon": { "nsid": "app.bsky.feed.post" },
+      "topology": "read-appview"
+    }
+  ]
+}
