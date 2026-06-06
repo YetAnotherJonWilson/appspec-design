@@ -1130,7 +1130,13 @@ linked OQ/P, without replaying the run.
 - **Raised by:** example #5 (`examples/apps/05-bluesky-feed-viewer.md`) — 2026-06-03. First
   `existing-lexicon` / `read-appview` run. The example's pre-identified **existing-lexicon
   binding shape = BLOCK** wall.
-- **Status:** queued.
+- **Status:** **promoted → `decisions.md` 2026-06-04.** Resolved as a **declared projection
+  accreted by component binding** (queue-option 3 + option-2 version pin): the existing-lexicon
+  type carries `source` + `lexicon: { nsid }` (NSID-only); the published lexicon is consulted live
+  *only at authoring* as a field-picker; T9 field-authoring is deferred; component binding (T12)
+  snapshots the bound subset into `fields[]`; only that projection is persisted, so the emitted
+  doc stays self-contained. Field-type-set growth for un-expressible lexicon constructs is
+  deferred by construction (only a real binding forces it).
 - **Maps to:** a new schema-shape question on `dataTypes[]` for `source: "existing-lexicon"`
   (`schema/v0.md` — `source`, `lexicon: { nsid }`, and the `fields[]` array, which v0 specifies
   for the *new*-lexicon case but never resolved for the existing-lexicon case). Touches the
@@ -1212,7 +1218,10 @@ linked OQ/P, without replaying the run.
 ### DQ-20 — Realization of a non-data-bound `do-ui` input (the handle-picker): `form`-with-no-data, `open`-as-terminal, or an Inlay ref?
 
 - **Raised by:** example #5 (`examples/apps/05-bluesky-feed-viewer.md`) — 2026-06-03.
-- **Status:** queued.
+- **Status:** **promoted → `decisions.md` 2026-06-04.** (a) The handle-picker is realized as
+  `componentType: "open"`, **accepted as terminal** (the #3 `c-timer` pattern); `form`-no-data and
+  `inlay` rejected. (b) The parameter→read wiring stays **app-level (meta-pattern)** — no new
+  schema edge for "this `do-ui` input parameterizes that `read`."
 - **Maps to:** the **component-realization step (T12)** (`wizard-flow.md`) and the
   `components[].componentType` closed set + the `"open"`-as-terminal disposition (`schema/v0.md`;
   ratified `decisions.md` 2026-06-01, the open-componentType-as-terminal rule). Touches the

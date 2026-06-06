@@ -122,6 +122,10 @@ Update 2026-05-27 (DQ-6, `decisions.md`): `navigate` is dropped as a requirement
 is view-level structure), so the dataless branch of the cut is now just `know` — the requirement
 set is `know` / `do`. The read-vs-write question above is unaffected and stays open.
 
+Update 2026-06-04: #5 (feed viewer) ran as the read-appview test case named above and confirmed
+the resolved classification — a pure external-data display is `read` (external read → `read`, no
+information lost). A positive datapoint for the four-category refactor; OQ2 stays resolved.
+
 ## OQ3 — Is a non-data UI interaction a `do`, or its own category?
 
 **RESOLVED 2026-05-31 → `decisions.md` (the four-category refactor).** Its own category:
@@ -240,6 +244,10 @@ data type (a `source` facet) or per ingestion mechanism? The sync *logic* is out
 the meta-pattern (decisions 2026-05-24) — A8 is about declaring the origin, not implementing
 it. The "AI" origin is an *app* feature, not the wizard using AI — no conflict with the no-AI
 constraint (decisions 2026-05-18). Test case: the calendar (#8).
+
+Update 2026-06-04: #5 (feed viewer) set `topology:read-appview` (Green ratified value) without
+reopening this question; whether read-appview is better modeled as an A8 data-origin facet than a
+topology value **remains standing**. Test case stays #8 (calendar).
 
 ## OQ7 — Background behavior: subscriptions and notifications
 

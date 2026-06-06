@@ -70,6 +70,18 @@ OQ3 (widget-as-`do`), the canonical-doc A1 question. Promotes DQ-14 (timer class
 DQ-17's classification side closes here (external video = `read` + `do-ui`) with its
 binding-shape side still queued.
 
+**Update 2026-06-04 (DQ-19 / DQ-20):** incorporated. (a) For a `source: "existing-lexicon"` data
+type, **T9 field-authoring is deferred** — the user owns none of the external shape. The published
+lexicon is consulted **live at authoring only**, as a field-picker source. **T12 grows the type's
+`fields[]`**: when a component binds an existing-lexicon type, the user picks which fields it shows
+from that consulted lexicon, and each picked field is snapshotted into `fields[]` as a v0
+closed-set type (a *declared projection* — only the bound subset is persisted, the binding NSID-only,
+drift bounded by the NSID's compatible-only-evolution contract, so the doc stays
+self-contained). (b) A **no-data `do-ui` input** (the handle-picker) is
+realized as `componentType: "open"`, **accepted as terminal** (the #3 `c-timer` instance) — `form`
+presumes a bound data type, an Inlay ref would be invented. (c) How that input's value **reaches
+the read it parameterizes** stays **app-level wiring** (meta-pattern) — **no new schema edge**.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -290,6 +302,12 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   `file / media`, into **T9-media**; if `a list of …`, into **T9-object**.
 - **Queues:** T9 again (offer another field), T9-enum / T9-media / T9-object (per the
   chosen branch), or exit sub-flow.
+- **Existing-lexicon (DQ-19, 2026-06-04):** T9 is **skipped/deferred** when the data type's
+  `source: "existing-lexicon"` — the user authors no fields, because the shape is owned by the
+  published lexicon. The field set is instead **accreted at T12**: each component that binds this
+  type picks its fields from the live-consulted lexicon, and those picks are snapshotted into
+  `fields[]` (a *declared projection*; only the bound subset persists, the binding NSID-only, drift
+  bounded by the NSID contract, so the doc stays self-contained). See T12.
 
 #### T9-enum — Author an enum field's values and (when applicable) its tombstoneValue  *(grounded — decisions.md 2026-05-30 / DQ-10 + DQ-11)*
 
@@ -457,6 +475,20 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   (componentType ⇒ first-party; inlayComponentRef ⇒ inlay / community-template). The render is
   not stored. An open realization records the user's description and (if accepted as terminal) sets
   `componentType: "open"`; it does not set `origin`.
+- **Existing-lexicon field projection (DQ-19, 2026-06-04):** when the component binds a data type
+  whose `source: "existing-lexicon"`, T12 **also populates that type's `fields[]`**. The wizard
+  consults the published lexicon (`lexicon.nsid`) live and offers its fields as
+  a `select-from-prior`-style picker; the user picks which fields this component shows; each pick is
+  snapshotted to the type's `fields[]` as a v0 closed-set field type (the union over all binding
+  components). Only the projection persists — the lexicon is neither embedded nor re-resolved
+  downstream. A picked field whose lexicon construct the closed field-type set cannot express
+  (union/facet/blob-embed) is what would force a field-type extension — deferred until a real
+  binding needs it.
+- **No-data `do-ui` input (DQ-20, 2026-06-04):** a component realizing a `do-ui` that binds **no**
+  data type (the handle-picker) has no projection step. It takes **`componentType: "open"`,
+  accepted as terminal** (the `c-timer` instance); `form` is rejected (no bound type to derive
+  fields from), `inlay` is rejected (no co-spec-named component to reference). Its submitted value
+  reaches the `read` it parameterizes as **app-level wiring** (meta-pattern) — no schema edge.
 
 ## Onboarding sub-flow (sequential — Mermaid)
 
@@ -535,6 +567,13 @@ set is now `text` / `number` / `yes-no` / `date` / `reference` / `enum` / `id` /
 plain `text` field — no blob). `object-list` is an embedded ordered sub-record array with a
 one-level nested field-set, reached via **T9-object**. `datetime` is the remaining deferred
 candidate; the accrete-from-examples rule holds.
+
+**Update 2026-06-04 (DQ-19 — touched, not extended):** adopting an *existing* lexicon does **not**
+grow this list. The existing-lexicon `fields[]` is a declared projection of only the fields a
+component binds (T12), each mapped to a v0 closed-set type — so lexicon constructs beyond the set
+(unions, facets, blob embeds) are never projected unless a component actually binds one. The
+field-type set therefore stays as-is; a real binding of an un-expressible construct, in a future
+example, is what would force a deliberate extension. The accrete-from-examples rule holds.
 
 ### OQ-flow-3 — Phrasing.
 

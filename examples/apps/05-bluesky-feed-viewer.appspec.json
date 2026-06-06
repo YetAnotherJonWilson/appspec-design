@@ -1,5 +1,5 @@
 {
-  "//": "PARTIAL — in-progress, NOT a self-contained true-document. Interview run 2026-06-03 ended BLOCKED on DQ-19 (existing-lexicon field/binding shape) and DQ-20 (do-ui handle-picker realization). Only the unambiguously-Green nodes are emitted. dt-post.fields[] is omitted (DQ-19); the read component (c-feed), handle-picker component (c-handle-picker), and views are omitted (blocked). See 05-bluesky-feed-viewer.md 'Established (run output)'.",
+  "//": "COMPLETE self-contained true-document. Authored 2026-06-04 after DQ-19 (existing-lexicon binding = declared projection accreted by component binding) and DQ-20 (no-data do-ui = open-terminal; parameter→read = app-level wiring) ratified in decisions.md. dt-post.fields[] is the declared projection (only the fields c-feed binds); ATProto lexicons have no content version (verified at atproto.com/specs/lexicon) and the language version (1) is uninformative, so the binding is NSID-only and the NSID's compatible-only-evolution rule is the drift contract — the doc stays self-contained with no live NSID resolution downstream. See 05-bluesky-feed-viewer.md 'Completion run'.",
   "appspec": "0",
   "app": {
     "name": "Bluesky Feed Viewer",
@@ -21,7 +21,31 @@
       "cardinality": "collection",
       "source": "existing-lexicon",
       "lexicon": { "nsid": "app.bsky.feed.post" },
-      "topology": "read-appview"
+      "//lexicon": "NSID-only (verified against atproto.com/specs/lexicon): a lexicon has NO per-schema content version — its only version is `lexicon: 1`, the Lexicon LANGUAGE version (fixed at 1, identical across all lexicons), which is uninformative and so not carried. The NSID IS the shape contract: evolution within an NSID must stay backwards-compatible (new fields optional; non-optional fields never removed; types never change; fields never renamed), and a breaking change requires a NEW NSID (V2/V3 convention). So the projected required fields text/createdAt cannot break under this NSID. A content CID (integrity) is the future additive pin once the lexicon-resolution RFC ships (#3074); ATProto has not yet finalized version pinning, so none is invented here.",
+      "topology": "read-appview",
+      "//fields": "Declared projection (DQ-19): only the fields c-feed binds, snapshotted from the consulted lexicon as v0 closed-set types. Author identity is appview-ambient (not a post-record field); embed (a lexicon union) is not projected — projecting it would force a deferred field-type extension.",
+      "fields": [
+        { "name": "text", "type": "text", "required": true },
+        { "name": "createdAt", "type": "date", "required": true }
+      ]
     }
+  ],
+  "components": [
+    {
+      "id": "c-handle-picker",
+      "name": "handle / feed picker — free-text handle input that parameterizes the feed read (no closed primitive yet; accepted open-terminal, DQ-20a)",
+      "bindings": { "requirementIds": ["r1"] },
+      "componentType": "open"
+    },
+    {
+      "id": "c-feed",
+      "name": "feed",
+      "bindings": { "requirementIds": ["r2"], "dataTypeIds": ["dt-post"] },
+      "componentType": "list",
+      "origin": "first-party"
+    }
+  ],
+  "views": [
+    { "id": "v-feed", "name": "feed viewer", "componentIds": ["c-handle-picker", "c-feed"] }
   ]
 }

@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-06-01._
+_Updated 2026-06-04._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -19,11 +19,15 @@ existing wizard's types, with OQ-governed slots left as explicit holes.
 
 The example slate is **finalized at nine apps**, sequenced by an isolation ladder
 (`notes/decisions.md`, 2026-05-24). **#4** (static info page), **#1** (single-user grocery),
-**#2** (shared grocery), and **#3** (meditation timer) are `complete`. #3 closed on 2026-06-01
-across its remaining Reds (DQ-15 embedded `object-list`; DQ-16 `blob`-or-URL media; DQ-17
-`external-media` content-node, scoped to static embeds; open `componentType` accepted as terminal;
-DQ-18 — a7 resolved to a saved video library, data-bound `componentType:"open"` player) over two
-completion runs. **#5–#9** have pre-specs in `examples/apps/`.
+**#2** (shared grocery), **#3** (meditation timer), and **#5** (Bluesky feed viewer) are
+`complete`. #3 closed on 2026-06-01 across its remaining Reds (DQ-15 embedded `object-list`;
+DQ-16 `blob`-or-URL media; DQ-17 `external-media` content-node, scoped to static embeds; open
+`componentType` accepted as terminal; DQ-18 — a7 resolved to a saved video library, data-bound
+`componentType:"open"` player) over two completion runs. **#5** closed on 2026-06-04 — its first
+run isolated **read-appview** and blocked on DQ-19/DQ-20; both ratified (DQ-19: an
+`existing-lexicon` type's `fields[]` is a **declared projection accreted by component binding**,
+keeping the doc self-contained; DQ-20: no-data `do-ui` = `open`-terminal, parameter→read =
+app-level wiring). **#6–#9** have pre-specs in `examples/apps/`.
 
 **2026-05-31 — Four-category requirement-type refactor** (`decisions.md` 2026-05-31). The
 inherited `know`/`do` set is replaced by `show` / `do-ui` / `do-data` / `read` — the four-way
@@ -42,9 +46,9 @@ user promotes surfaced decisions into.
 
 **To resume:** read `examples/queue.md` (run-state + what's next), `notes/decisions-queue.md`
 (decisions awaiting you), then `notes/decisions.md` (ratified decisions; the 2026-05-31
-four-category refactor is the latest load-bearing *conceptual* entry, with the two 2026-06-01
-entries — #3's field-type/realization rulings and the a7 saved-media resolution — the most
-recent) and the matched `schema/v0.md` +
+four-category refactor is the latest load-bearing *conceptual* entry, with the 2026-06-04 entry —
+#5's DQ-19 existing-lexicon binding (declared projection accreted by component binding) + DQ-20 —
+the most recent) and the matched `schema/v0.md` +
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces*
 one. Before delegating a run, confirm the flow reflects the latest ratified decisions (it lags
 them until propagated).

@@ -1,6 +1,8 @@
 # Example #5 — Bluesky feed viewer
 
-**Status: blocked** — interview run 2026-06-03 (first run). Isolates **read-appview** —
+**Status: complete** — interview run 2026-06-03 (first run) ended blocked on DQ-19 + DQ-20; both
+**ratified 2026-06-04** (`decisions.md`) and the completion authored in-session, emitting the
+self-contained `05-bluesky-feed-viewer.appspec.json` and entering coverage. Isolates **read-appview** —
 consuming existing external ATProto data, displayed, with no owned data. Prerequisite for the
 #9 capstone. Co-spec drafted 2026-05-24 (pre four-category refactor; re-classified mechanically
 in the run — see below).
@@ -77,44 +79,54 @@ not on `do` (the read-vs-write evidence point resolved cleanly in #5's favor; se
   - `topology = "read-appview"` (T13 — co-spec drives it; one of the four ratified closed
     topology values per DQ-8/DQ-12, set by re-supplying co-spec text "read from the public
     Bluesky appview"). **Green.**
-  - `fields[]` — **BLOCKED (DQ-19).** For an *existing published lexicon*, the field set is
-    defined externally (by the published `app.bsky.feed.post` lexicon), not authored by the user
-    via T9. The schema never resolved how an `existing-lexicon` data type carries (or omits, or
-    inlines, or versions) its fields and still stays a self-contained true-document. The inherited
-    wizard (`wizard.ts` `RecordType`) copied the full external schema in via `adoptedSchema` +
-    `adoptedNsid`; v0 trimmed that to `lexicon: { nsid }` and never decided the field story. This
-    is the pre-identified "existing-lexicon binding shape = BLOCK."
+  - `fields[]` — **RATIFIED (DQ-19, 2026-06-04).** For an existing-lexicon type, `fields[]` is a
+    **declared projection accreted by component binding** (not authored at T9): the published
+    lexicon is consulted live only at authoring as a field-picker, and the fields a component binds
+    are snapshotted in. Only the projection persists (the binding is NSID-only; drift bounded by the
+    NSID contract, not an invented pin — see below), so the doc stays self-contained. **Agreed
+    `c-feed` projection** (the minimal faithful feed-display set from `app.bsky.feed.post`): `text`
+    (type `text`, required) and `createdAt` (type `date`, required). Author identity
+    (handle/displayName) is **not** a post-record field — the `read-appview` surfaces it as ambient
+    appview context, so it is not projected. `embed` (a lexicon union) is **not** projected: the
+    minimal display doesn't bind it, and projecting a union would force a field-type extension the
+    ruling defers until a real binding needs it. **No version field (verified against
+    `atproto.com/specs/lexicon`, 2026-06-04):** ATProto lexicons have **no content version** — only
+    `lexicon: 1`, the language version, identical across all lexicons and uninformative, so it is
+    **not carried** (NSID-only binding). The NSID is the shape contract (compatible-only evolution;
+    breaking change ⇒ new NSID), so the projected required fields can't break under this NSID. A
+    content CID (integrity) is the future additive handle once lexicon-resolution (RFC #3074) ships.
 
-### Blocked branches (parked on the Reds)
+### Completion run (authored 2026-06-04 — both Reds ratified)
 
-- **`dt-post.fields[]`** — blocked on **DQ-19** (existing-lexicon field/binding shape).
-- **Read component (`c-feed`)** — a feed/list display bound to `dt-post`. Its **realization**
-  (the co-spec leans `origin:inlay`; alternatives: `componentType:"list"`, or `"open"`-terminal)
-  can't be derived because `componentType` render derives from *the bound data type's fields* —
-  which are unresolved (DQ-19). Blocked on DQ-19; a secondary realization fork is noted there.
-- **Handle-picker component (`c-handle-picker`)** — realizes `r1` (`do-ui`, no data binding).
-  No closed `componentType` cleanly covers a non-data-bound free-text/handle input: `form`
-  presumes a bound data type to derive its fields; the alternatives are `"open"`-as-terminal
-  (the ratified #3 `c-timer` pattern) or an Inlay search/picker ref. Choosing among
-  {`form`-no-data, `open`-terminal, `inlay`} is a user realization call → **DQ-20**.
-- **Views** — `v-feed` (the feed display) and the picker placement depend on both components
-  above; parked.
+DQ-19 + DQ-20 ratified (`decisions.md` 2026-06-04); the previously-parked branches authored as
+Green and the self-contained `.appspec.json` emitted. The session authored the completion inline
+(the discovery run on 2026-06-03 surfaced the Reds; post-ratification authoring is transcription
+of the agreed graph).
 
-### Resume here
+- **`dt-post.fields[]`** — the agreed **declared projection** (DQ-19): `text` (type `text`,
+  required) + `createdAt` (type `date`, required). The binding is **NSID-only** (`lexicon: { nsid }`)
+  — ATProto has no content version and the language version (`lexicon: 1`) is uninformative; drift is
+  bounded by the NSID contract. Author identity is appview-ambient (not projected); `embed` (a union)
+  is not projected (would force a deferred field-type extension).
+- **Read component `c-feed`** — `componentType: "list"`, `origin: "first-party"` (derived), binds
+  `r2` + `dt-post`; render derived from the projected fields (the #1 list-primitive pattern). The
+  co-spec's provisional `origin:inlay` lean is not needed at this projection — a framework `list`
+  keeps the render on the trace graph; `inlay`/`card` stay available if a richer projection later
+  demands them.
+- **Handle-picker component `c-handle-picker`** — `componentType: "open"`, accepted as **terminal**
+  (DQ-20a, the `c-timer` pattern), binds `r1` only (no data type). Its submitted handle drives
+  `r2`'s read as **app-level wiring** (DQ-20b) — no modeled edge.
+- **View `v-feed`** — a **single** view holding `[c-handle-picker, c-feed]` (pick a handle, see the
+  feed in-place). No nav structure: the picker→feed relation is neither a data drill-down (the
+  picker is not a collection) nor chrome — one screen is the faithful minimal model. Ticks
+  `view:single`, **not** `view:multi-nav` (that combo still awaits a chrome example).
 
-Both Reds must be ratified before #5 can extend past the data-type attributes:
+### Coverage ticked
 
-1. **DQ-19** (load-bearing) — existing-lexicon field/binding shape. Unblocks `dt-post.fields[]`,
-   the `c-feed` realization, and the view. Generalizes to #6 and #9 (every existing-lexicon /
-   read-appview consumer) and any app adopting a published lexicon.
-2. **DQ-20** (secondary, lower-stakes) — realization of a non-data-bound `do-ui` input
-   (the handle-picker). Analogous to #3's resolved open-as-terminal (`c-timer`), but the
-   accept-as-terminal call is the user's per component, and `inlay`/`form`-no-data are live
-   alternatives.
-
-Once DQ-19 ratifies, the completion run authors `dt-post.fields[]` per the ruling, finalizes
-`c-feed` + `c-handle-picker` realizations (DQ-20), lays down `v-feed`, and emits the
-self-contained `.appspec.json`.
+`arch:know-led`; **`data:existing-lexicon`** (first exercise — the projection-by-binding model);
+**`topology:read-appview`** (first exercise); `req:read`; `req:do-ui` (re-exercise, first was #3);
+`view:single`; `componentType:"open"` re-exercise (the no-data `do-ui` input case). Final graph:
+2 answers, 2 requirements, 1 data type, 2 components, 1 view.
 
 ### Confirmations (evidence points, no Red)
 

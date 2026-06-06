@@ -167,6 +167,7 @@ example lands in `examples/`.
 | #1 Grocery list (single user) | `do-data`, `read` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout` | `single-writer` |
 | #2 Grocery list (shared) | `do-data`, `read` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout`, `req-fanin` | `multi-writer-merge` |
 | #3 Meditation timer (single user) | `do-ui`, `do-data`, `read` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout`, `answer-zero`, `req-fanin` | `single-writer` |
+| #5 Bluesky feed viewer | `do-ui`, `read` | `know-led` | `first-party` | `existing-lexicon` | `single` | `one-to-one` | `read-appview` |
 
 ---
 
@@ -176,36 +177,36 @@ Check a value when ≥1 example in the ledger exercises it.
 
 **A1 — Requirement type**
 - [x] `req:show` _(#4 — all five content blocks)_
-- [x] `req:do-ui` _(#3 — `r-start-preset-control`, `r-from-scratch`: timer interactions on non-data UI state)_
+- [x] `req:do-ui` _(#3 — `r-start-preset-control`, `r-from-scratch`: timer interactions on non-data UI state; #5 r1 — pick a handle, a no-data input parameterizing an external read)_
 - [x] `req:do-data` _(#1 r1/r2 — add an item, keep multiple named lists; #2 same plus check-off/remove; #3 — set preset, configure intervals, add sound, save video)_
-- [x] `req:read` _(#1 r3/r4 — see my lists, see items on the opened list; #2 same; #3 — start-preset read, list videos, play video)_
+- [x] `req:read` _(#1 r3/r4 — see my lists, see items on the opened list; #2 same; #3 — start-preset read, list videos, play video; #5 r2 — read the chosen account's posts from the appview)_
 - ~~`req:know`~~ — superseded 2026-05-31 (four-category refactor); dataless content is now `show`.
 - ~~`req:do`~~ — superseded 2026-05-31; user writes are `do-data`, app reads are `read`, UI interactions are `do-ui`.
 - ~~`req:navigate`~~ — retired 2026-05-27 (DQ-6): navigation is view-level structure (see A5).
 
 **A2 — App archetype**
 - [x] `arch:do-led` _(#1, #3)_
-- [x] `arch:know-led` _(#4)_
+- [x] `arch:know-led` _(#4; #5 — pure display of posts with one small selection)_
 - [ ] `arch:mixed`
 
 **A3 — Component origin**
 - [ ] `origin:inlay`
-- [x] `origin:first-party` _(#4, #1, #3 — forms + list; the two open-realization components carry no origin)_
+- [x] `origin:first-party` _(#4, #1, #3 — forms + list; #5 — c-feed `list`; the open-realization components, incl. #5's c-handle-picker, carry no origin)_
 - [ ] `origin:community-template`
 
 **A4 — Data binding**
-- [ ] `data:existing-lexicon`
+- [x] `data:existing-lexicon` _(#5 — `app.bsky.feed.post` as a declared projection accreted by component binding, DQ-19; only the bound `text`/`createdAt` subset + a pinned version persists)_
 - [x] `data:new-lexicon` _(#1, #3 — Preset, Sound, Video all `source:new`)_
 - [x] `data:dataless` _(#4)_
 
 **A5 — View structure**
-- [x] `view:single` _(#4)_
+- [x] `view:single` _(#4; #5 — picker + feed in one view)_
 - [ ] `view:multi`
 - [x] `view:multi-nav` — drill-down _(#1; #3 — video list → player detail)_
 - [ ] `view:multi-nav` — chrome _(needs an example)_
 
 **A6 — Linkage cardinality**
-- [x] `card:one-to-one` _(#4)_
+- [x] `card:one-to-one` _(#4; #5 — a1→r1→c-handle-picker, a2→r2→c-feed, each component in the one view)_
 - [x] `card:answer-fanout` _(#1; a3 → r3 + the drill-down select on c1; #3 — a3 → read + do-ui, a7 → save + list + play)_
 - [x] `card:answer-zero` _(#4; #3 — a1 the timer-premise answer, no requirement edge)_
 - [ ] `card:req-fanout`
@@ -218,4 +219,4 @@ Check a value when ≥1 example in the ledger exercises it.
 - [x] `topology:single-writer` _(#1; #3 — Preset, Sound, Video)_
 - [x] `topology:multi-writer-merge` _(#2; both `dt-item` and `dt-list` `mergeIdentity:"system-id"` with framework-supplied `id` field; `dt-item.status` is the first `type:"enum"` field, carrying `tombstoneValue:"removed"`)_
 - [ ] `topology:appview`
-- [ ] `topology:read-appview`
+- [x] `topology:read-appview` _(#5 — `dt-post` reads the public Bluesky appview; app owns no data)_

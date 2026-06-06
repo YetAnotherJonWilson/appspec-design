@@ -1135,3 +1135,109 @@ data-bound external media is a normal data-bound component (T6 + T12-open), dist
 `external-media` content-block (static). `examples/apps/03-*.md` — co-spec extension recorded;
 status → a7 authorable, round-2 completion run next. `examples/queue.md` — #3 row + *Next up*.
 `notes/coverage-matrix.md` — entered when #3 reaches `complete` after the a7 run.
+
+## 2026-06-04 — #5's existing-lexicon binding (DQ-19) and the no-data `do-ui` input (DQ-20) resolved
+
+Example #5 (Bluesky feed viewer) blocked its first run on two Reds — how a `source:
+"existing-lexicon"` data type carries its fields and stays a self-contained true-document
+(**DQ-19**, load-bearing), and how the no-data handle-picker `do-ui` is realized plus how its
+value reaches the read it drives (**DQ-20**). Both ratified here; #5 is unblocked.
+
+### DQ-19 — RESOLVED: existing-lexicon fields are a **declared projection, accreted by component binding**
+
+An existing-lexicon data type stays a self-contained true-document by **separating what is
+consulted from what is persisted**:
+
+- **At adopt time** (the data-modeling sub-flow for an existing-lexicon `read`): the type carries
+  `source: "existing-lexicon"` and `lexicon: { nsid }` (NSID-only; see the drift note). The published lexicon is
+  **consulted live** from the registry — purely as an **authoring-time field-picker source**. **No
+  `fields[]` is authored up front** (T9's "author fields" is deferred for the existing-lexicon
+  case — the user owns none of the shape, so there is nothing to author).
+- **At component realization** (T12): when a component binds the existing-lexicon type, the user
+  picks *which* fields it shows, from a picker populated by that consulted lexicon. Each picked
+  field is **snapshotted into the data type's `fields[]`** at that moment, as a v0 closed-set
+  field type. `fields[]` is therefore the **union of fields the app's components actually bind** —
+  assembled as a byproduct of authoring, requiring no foreknowledge of "the subset the app uses."
+- **The emitted true-document persists only the projected snapshot** (the bound subset; the
+  binding is NSID-only — see the drift note), never the whole external schema and never a live NSID reference. Consumers /
+  validators / the trace UI need no network — **self-containedness holds for everyone
+  downstream**. The registry lookup is an authoring-time dependency only (unavoidable, and fine,
+  when adopting external data).
+
+This is queue-option 3 (thin projection) refined with option 2's version handle and a mechanism that
+answers "how does anyone know the subset before components exist?" — they don't; it falls out of
+authoring. It rejects option 1 (NSID-reference-only — breaks self-containedness, the property the
+aggregator moat is bet on, `decisions.md` 2026-05-16) and option 4 (defer — would defeat #5, the
+isolating example chosen to *force* this).
+
+**Field-type-expressiveness deferred by construction.** A real lexicon (`app.bsky.feed.post`)
+carries unions, facets, blob embeds beyond v0's closed field-type set. The projection sidesteps
+this: you can only bind fields you can express (the picker offers lexicon fields, the snapshot is
+v0-typed), so constructs no component touches are simply never projected. The closed field-type
+set therefore does **not** grow speculatively here. If a future component genuinely needs to bind
+an un-expressible construct, *that real binding* — in a later example — is what forces the
+field-type-set question, not #5.
+
+**Drift** is bounded by ATProto's own contract, not an invented pin (verified against
+`atproto.com/specs/lexicon`, 2026-06-04): a lexicon has **no content version** — only `lexicon: 1`,
+the *language* version (`lexicon: 1`, identical across all lexicons and uninformative, so **not
+carried** — the binding is **NSID-only**). The **NSID is the shape contract** — evolution
+within it must be backwards-compatible (new fields optional; non-optional never removed; types never
+change; fields never renamed), and a breaking change requires a **new NSID** (V2/V3 convention). So
+the projected required fields (`text`/`createdAt`) cannot break under `app.bsky.feed.post`. A content
+**CID** (integrity) is the right *future* additive handle once the lexicon-resolution RFC (#3074)
+ships — but ATProto has not itself finalized version pinning (the RFC says so explicitly), so none is
+invented here. (Corrects an earlier in-session date-stamp `version`, which implied a precision
+ATProto does not provide.)
+
+### DQ-20 — RESOLVED: the handle-picker is `open`-terminal; the parameter→read wiring is app-level
+
+**(a) Realization.** The no-data `do-ui` handle-picker is realized as **`componentType: "open"`,
+accepted as terminal** — the ratified open-as-terminal disposition (the #3 `c-timer` pattern,
+2026-06-01). No fake primitive is minted for a handle input on first sighting; it feeds the
+community→closed-top promotion pathway. `form`-with-no-data was rejected (every other `form`
+derives its fields from a bound data type; a no-data form has no field-derivation source and would
+stretch `form`'s meaning); an `inlay` ref was rejected (the co-spec names no Inlay picker
+component, so the AT-URI would be invented — against no-invention). The accept-as-terminal call is
+the user's per component, made here for `c-handle-picker`.
+
+**(b) Parameter→read wiring.** How the picker's submitted handle reaches the feed `read` it
+parameterizes stays **app-level wiring, per the meta-pattern** (`decisions.md` 2026-05-24,
+"behavior is declared by reference; its logic is implementation"). **No new schema edge** for
+"this `do-ui` input parameterizes that `read`." The two requirements (`r1` `do-ui`, `r2` `read`)
+and their components are recorded; the dependency that the read is driven by the picker's value is
+implementation behind the spec, like a timer's countdown. This keeps the schema from growing an
+input→read edge on the first sighting; if search/filter inputs recur in #6/#9 and the invisibility
+of the dependency proves costly, a modeled edge can be added additively then.
+
+### What this resolves
+
+- **DQ-19 / DQ-20** — promoted from `decisions-queue.md`.
+- **#5's data layer** — `dt-post.fields[]` is now authorable (a projection accreted by `c-feed`'s
+  binding); `c-feed` and `c-handle-picker` realizations and the feed view are unblocked. #5 can
+  run to a self-contained `.appspec.json` and `complete`.
+- **No new OQ** — DQ-19 was a new schema-shape question (not an existing OQ); DQ-20 a flow-step +
+  meta-pattern application. OQ-flow-2 (field-type list) is *touched but not extended*: lexicon
+  constructs may force growth in a future example, not now.
+- **Generalizes** to **#6** (appview aggregation over published lexicons) and **#9** (read-appview
+  + appview compose) — the read/social half of the slate now has its existing-lexicon binding
+  model.
+
+### To apply
+
+`schema/v0.md` — keep `dataTypes[].lexicon` as `{ nsid }` (NSID-only — no version field); document
+`fields[]` for `source: "existing-lexicon"` as a **declared projection accreted by component binding**
+(consulted live at authoring, snapshot persisted, drift bounded by the NSID contract);
+note the self-containedness reconciliation
+and the by-construction field-type deferral; refresh the Coverage-vs-templates paragraph (T9
+deferred for existing-lexicon; T12 grows `fields[]`). `notes/wizard-flow.md` — add a 2026-06-04
+update banner; note T9's field-authoring is deferred for existing-lexicon; extend **T12** so a
+component binding an existing-lexicon type picks its fields from the consulted lexicon and
+snapshots them to the type's `fields[]`; record the handle-picker as an `open`-terminal instance
+and the parameter→read wiring as app-level; touch OQ-flow-2 (field-type growth deferred, not
+forced). `notes/open-questions.md` — no resolution to record (no existing OQ maps); leave as-is.
+`notes/decisions-queue.md` — mark **DQ-19 / DQ-20 promoted**. `examples/apps/05-*.md` — record the
+two rulings + the agreed `c-feed` field projection; status → ready for the completion run.
+`examples/queue.md` — #5 row + *Next up* (Reds ratified; completion run next). `README.md` —
+re-date, refresh status. `notes/coverage-matrix.md` — entered when #5 reaches `complete` after the
+run.
