@@ -84,7 +84,7 @@ not on `do` (the read-vs-write evidence point resolved cleanly in #5's favor; se
     lexicon is consulted live only at authoring as a field-picker, and the fields a component binds
     are snapshotted in. Only the projection persists (the binding is NSID-only; drift bounded by the
     NSID contract, not an invented pin — see below), so the doc stays self-contained. **Agreed
-    `c-feed` projection** (the minimal faithful feed-display set from `app.bsky.feed.post`): `text`
+    feed-component projection** (the minimal faithful feed-display set from `app.bsky.feed.post`; bound by `c-feed-viewer` after the 2026-06-07 re-author): `text`
     (type `text`, required) and `createdAt` (type `date`, required). Author identity
     (handle/displayName) is **not** a post-record field — the `read-appview` surfaces it as ambient
     appview context, so it is not projected. `embed` (a lexicon union) is **not** projected: the
@@ -108,25 +108,34 @@ of the agreed graph).
   — ATProto has no content version and the language version (`lexicon: 1`) is uninformative; drift is
   bounded by the NSID contract. Author identity is appview-ambient (not projected); `embed` (a union)
   is not projected (would force a deferred field-type extension).
-- **Read component `c-feed`** — `componentType: "list"`, `origin: "first-party"` (derived), binds
-  `r2` + `dt-post`; render derived from the projected fields (the #1 list-primitive pattern). The
-  co-spec's provisional `origin:inlay` lean is not needed at this projection — a framework `list`
-  keeps the render on the trace graph; `inlay`/`card` stay available if a richer projection later
-  demands them.
-- **Handle-picker component `c-handle-picker`** — `componentType: "open"`, accepted as **terminal**
-  (DQ-20a, the `c-timer` pattern), binds `r1` only (no data type). Its submitted handle drives
-  `r2`'s read as **app-level wiring** (DQ-20b) — no modeled edge.
-- **View `v-feed`** — a **single** view holding `[c-handle-picker, c-feed]` (pick a handle, see the
-  feed in-place). No nav structure: the picker→feed relation is neither a data drill-down (the
-  picker is not a collection) nor chrome — one screen is the faithful minimal model. Ticks
-  `view:single`, **not** `view:multi-nav` (that combo still awaits a chrome example).
+- **Integrated component `c-feed-viewer`** (re-authored 2026-06-07, `decisions.md` 2026-06-07) —
+  `componentType: "open"` (accepted as **terminal**), binds **both** `r1` and `r2` plus `dt-post`. Under
+  the **consumer-cardinality criterion** the handle input has a single consumer and no purpose of its
+  own, so it is the **parameter-entry affordance of the feed read** — one integrated component, not two.
+  The input's value parameterizes the read **internally** (no `parameterizes` edge — the tie is internal
+  to one component, the timer-analogy case). An input-atop-a-list is a compound the closed `componentType`
+  set has no primitive for, so the realization is `open`; the cost of integration is that the feed's
+  derived `list` render is given up (a future `search-list` primitive could reclaim it — a coverage
+  question, not an open decision). `dt-post.fields[]` is still the DQ-19 projection, now accreted by this
+  component's binding.
+  - *Supersedes the original 2026-06-04 two-component authoring* (`c-handle-picker` `open` + `c-feed`
+    `list`, tied by DQ-20b "app-level wiring"). That disposition was revised: when input and read are
+    *separate* components the tie is a modeled `parameterizes` edge (T11 species B) — but #5 under the
+    default is **one** component, so neither the second component nor the edge appears here.
+- **View `v-feed`** — a **single** view holding `[c-feed-viewer]`. One screen is the faithful minimal
+  model. Ticks `view:single`, **not** `view:multi-nav` (that combo still awaits a chrome example).
+- **Parameter edge unexercised.** Because #5 collapses to one component, the `parameterizes`
+  component-target species (a `do-ui` input feeding a *separate* read) is **not** exercised by the slate
+  — coverage debt tracked for **#6** (its search/filter inputs are the expected first genuine case).
 
 ### Coverage ticked
 
 `arch:know-led`; **`data:existing-lexicon`** (first exercise — the projection-by-binding model);
 **`topology:read-appview`** (first exercise); `req:read`; `req:do-ui` (re-exercise, first was #3);
-`view:single`; `componentType:"open"` re-exercise (the no-data `do-ui` input case). Final graph:
-2 answers, 2 requirements, 1 data type, 2 components, 1 view.
+`view:single`; `componentType:"open"` re-exercise (now the integrated input-atop-list compound). Final
+graph (re-authored 2026-06-07): 2 answers, 2 requirements, 1 data type, **1 component** (integrated), 1
+view. NB #5 no longer independently exercises `componentType:"list"` (that stays covered by #1); and the
+`parameterizes` component-target species is **unexercised** (debt for #6).
 
 ### Confirmations (evidence points, no Red)
 

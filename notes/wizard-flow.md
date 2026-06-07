@@ -22,7 +22,8 @@ longer treats the `know` description as the rendered content (content composes o
 **Update 2026-05-27 (DQ-6 / DQ-7):** incorporated. `navigate` is dropped as a requirement type, so
 T3's option set is now just `know` / `do` (its movement branch is gone). Navigation is **view-level
 structure**, authored by a new **navigation sub-flow (T10)** queued when ≥2 views exist, plus a
-**drill-down step (T11)** on collection components. The #4 component-building gap is now filled by a
+**parameter-edge step (T11)** (drill-down on collection components, generalized 2026-06-07 to also wire a
+do-ui input to a separate read). The #4 component-building gap is now filled by a
 **component-realization step (T12)**: a component's render is *chosen* (a framework `componentType`
 or an Inlay ref) or, for `know`, composed as `contentNodes` — render is derived, not authored as raw markup.
 
@@ -81,6 +82,19 @@ self-contained). (b) A **no-data `do-ui` input** (the handle-picker) is
 realized as `componentType: "open"`, **accepted as terminal** (the #3 `c-timer` instance) — `form`
 presumes a bound data type, an Inlay ref would be invented. (c) How that input's value **reaches
 the read it parameterizes** stays **app-level wiring** (meta-pattern) — **no new schema edge**.
+*(Clause (c) was revised 2026-06-07 — see below.)*
+
+**Update 2026-06-07 (component grouping + parameter edge):** revisits #5's r1/r2 relationship and
+revises DQ-20(b). (1) New step **T15** forms components from requirements (was an unwritten default of
+one-per-requirement). For a `do-ui` input feeding a `read`, T15 surfaces a **one-vs-two** choice on the
+**consumer-cardinality criterion**: a single-consumer input with no purpose of its own folds into its
+consumer as **one integrated component** (default); else they are separate. (2) **T11 is generalized**
+from drill-down into the **parameter edge** (`opensView` renamed to **`parameterizes`**): drill-down is
+its view-target species, and a do-ui input feeding a separate read is its new component-target species.
+(3) This **supersedes clause (c)** above — when the input and read are separate components, the tie is a
+modeled `parameterizes` edge, **not** app-level wiring. (4) **#5 re-authored to one integrated
+component** under the default (its picker has a single consumer); the parameter edge ships
+documented-but-unexercised, awaiting #6.
 
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
@@ -431,15 +445,59 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Future (caveat, DQ-6):** "control the look and feel of a nav component" = pointing its T12
   realization at an authored component — a future UI feature, **no schema change**.
 
-### T11 — Drill-down: a collection's item-selection opens a detail view  *(grounded — decisions.md 2026-05-27 / DQ-6)*
+### T11 — Parameter edge: a component's output parameterizes a read  *(grounded — decisions.md 2026-05-27 / DQ-6; GENERALIZED 2026-06-07 from drill-down to the parameter edge)*
 
-- **Trigger:** a **collection component** exists (`componentType: "list"`, bound to a collection
-  data type) in some view.
-- **Prompt:** "When someone selects an item in *<this list>*, what happens?" *(phrasing TBD)*
-- **Response mode:** `closed-choice` — **open a detail view** / **nothing**.
-- **Mutation:** if "open a detail view," sets the collection component's **`opensView`** to the
-  `detail` view of that data type (linking to it, or creating it). Data-determined — the
-  master-detail edge, **view-level structure** on the component; not a requirement, not chrome.
+Draws the **`parameterizes`** edge — a component's output supplies a parameter to a read. It has
+**two species**, by two triggers; drill-down is the first, the do-ui-input-to-read the second.
+
+- **Species A — drill-down (collection item selection → detail view).**
+  - **Trigger:** a **collection component** exists (`componentType: "list"`, bound to a collection
+    data type) in some view.
+  - **Prompt:** "When someone selects an item in *<this list>*, what happens?" *(phrasing TBD)*
+  - **Response mode:** `closed-choice` — **open a detail view** / **nothing**.
+  - **Mutation:** if "open a detail view," sets the collection component's **`parameterizes`** to the
+    **`detail` view** of that data type (linking to it, or creating it) — the view-target species.
+    Data-determined; the master-detail edge, **view-level structure** on the component.
+- **Species B — do-ui input → read component (in-place).**
+  - **Trigger:** a `do-ui` input component and the **read it drives** were realized as **separate**
+    components (T15 chose two, not one integrated component — the consumer-cardinality criterion).
+  - **Prompt:** "When someone supplies a value in *<this input>*, which read does it drive?"
+    *(phrasing TBD)*
+  - **Response mode:** `select-from-prior` — pick the consuming read component.
+  - **Mutation:** sets the input component's **`parameterizes`** to the **read component** it feeds —
+    the component-target species. The consumer stays on screen; nothing navigates.
+- **Both species:** the target id resolves by namespace (a view vs. a component), and that determines
+  whether the edge navigates — not stored separately. The edge is **not a requirement, not chrome**.
+  Species B replaces the former "app-level wiring, no schema edge" disposition (DQ-20b), now superseded
+  (`decisions.md` 2026-06-07): the input-to-read tie that crosses a component boundary is modeled
+  structure, not implementation.
+
+### T15 — Group requirements into components  *(grounded — decisions.md 2026-06-07; fills the long-missing component-formation step)*
+
+The step that **forms component nodes from requirements** — previously implicit (the flow silently
+defaulted to one component per requirement, which is what gave #5 two components without ever asking).
+It runs after a view's requirements are defined and before T12 realizes each component.
+
+- **Trigger:** a view's requirements exist with no components formed yet (or a `do-ui` input requirement
+  and a `read` requirement coexist and have not been grouped).
+- **Default:** **one component per requirement.** Most requirements map to their own component; T15 is
+  silent and just creates them.
+- **The interesting case — a `do-ui` input that feeds a `read`:** T15 surfaces the **one-vs-two**
+  choice, with a default set by the **consumer-cardinality criterion**:
+  - **One integrated component (the default when** the input's value has a **single consumer** and the
+    input has **no independent purpose**): the input is the parameter-entry affordance of its consumer.
+    One component binds **both** requirements (`requirementIds: [input, read]`). The input-to-read tie is
+    **internal** to that component — no edge (the timer-countdown analogy genuinely holds here).
+  - **Two separate components (the default when** the value feeds **several** consumers, or the input has
+    an **independent purpose**, or the user wants to **reuse** the input): one component per requirement,
+    and T11 (species B) draws the **`parameterizes`** edge from input to read.
+- **Prompt (the interesting case):** "Is *<this input>* part of *<the thing it drives>*, or its own
+  reusable piece used elsewhere?" *(phrasing TBD)* — pre-answered by the criterion; the user confirms or
+  overrides.
+- **Response mode:** `closed-choice` — **one integrated component** / **two linked components**.
+- **Mutation:** creates the component node(s) and their `bindings.requirementIds`. If two, queues T11
+  (species B). Either way, queues T12 to realize each component.
+- **Revisable:** re-enterable to split an integrated component or merge two (an evolution event).
 
 ### T12 — Choose a component's realization  *(grounded — decisions.md 2026-05-27 / DQ-7; fills the #4 component-content gap; open option added 2026-05-31)*
 
@@ -484,11 +542,16 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   downstream. A picked field whose lexicon construct the closed field-type set cannot express
   (union/facet/blob-embed) is what would force a field-type extension — deferred until a real
   binding needs it.
-- **No-data `do-ui` input (DQ-20, 2026-06-04):** a component realizing a `do-ui` that binds **no**
-  data type (the handle-picker) has no projection step. It takes **`componentType: "open"`,
-  accepted as terminal** (the `c-timer` instance); `form` is rejected (no bound type to derive
-  fields from), `inlay` is rejected (no co-spec-named component to reference). Its submitted value
-  reaches the `read` it parameterizes as **app-level wiring** (meta-pattern) — no schema edge.
+- **No-data `do-ui` input (DQ-20, 2026-06-04; wiring revised 2026-06-07):** a component realizing a
+  `do-ui` that binds **no** data type (the handle-picker) has no projection step. When realized as its
+  own component it takes **`componentType: "open"`, accepted as terminal** (the `c-timer` instance);
+  `form` is rejected (no bound type to derive fields from), `inlay` is rejected (no co-spec-named
+  component to reference). **But whether it is its own component at all is now T15's call** (the
+  consumer-cardinality criterion): a single-consumer input with no purpose of its own folds into the
+  read it drives as **one integrated component** (no separate picker, no edge — the tie is internal).
+  Only when T15 keeps them **separate** does the input's value reach the read via the **`parameterizes`
+  edge** (T11 species B) — superseding the former "app-level wiring, no schema edge" (DQ-20b), now
+  revised (`decisions.md` 2026-06-07).
 
 ## Onboarding sub-flow (sequential — Mermaid)
 
@@ -509,22 +572,25 @@ flowchart TD
   G -->|do-ui or do-data| T4[T4: define user-action requirement]
   G -->|show or read| T5["T5: define passive/display requirement"]
   T4 -->|do-data| T6[T6: attach a data type]
-  T4 -->|do-ui| R["T12: choose component realization"]
+  T4 -->|do-ui| T15
   T5 -->|read| T6
-  T5 -->|show| R
+  T5 -->|show| T15
   T6 -->|new| Sub[data-modeling sub-flow]
-  T6 --> R
+  T6 --> T15["T15: group requirements into components"]
+  T15 --> R["T12: choose component realization"]
   R -->|"closed componentType / Inlay / contentNodes"| Worklist((back to worklist))
   R -->|open| OpenC((open realization — blocks complete unless accepted as terminal))
   Sub --> Worklist
   Worklist -. ≥2 views .-> T10["T10: navigation sub-flow (chrome)"]
-  Worklist -. list component .-> T11["T11: drill-down → detail view"]
+  Worklist -. list component .-> T11["T11: parameter edge — drill-down / input→read"]
+  Worklist -. input + separate read .-> T11
   T10 --> Worklist
   T11 --> Worklist
 ```
 
-Navigation (T10/T11) is worklist-driven off graph state (≥2 views; a collection component
-exists) — not part of the answer→requirement onboarding path, since it is view-level structure.
+Navigation and parameter wiring (T10/T11) are worklist-driven off graph state (≥2 views; a collection
+component; or a `do-ui` input realized as a component separate from the read it drives) — not part of
+the answer→requirement onboarding path, since they are view-level / cross-component structure.
 
 ## Open questions specific to the flow
 

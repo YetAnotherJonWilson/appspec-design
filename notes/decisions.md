@@ -1241,3 +1241,96 @@ two rulings + the agreed `c-feed` field projection; status → ready for the com
 `examples/queue.md` — #5 row + *Next up* (Reds ratified; completion run next). `README.md` —
 re-date, refresh status. `notes/coverage-matrix.md` — entered when #5 reaches `complete` after the
 run.
+
+## 2026-06-07 — #5 revisited: component grouping (T15) and the parameter edge (revises DQ-20b)
+
+Re-opened #5's `r1`/`r2` relationship (the handle-picker `do-ui` and the feed `read`). Two coupled
+defects surfaced, both traceable to one missing piece of the model: **the flow had no
+component-formation step.** T12 realizes a component that already exists; T3.5 sets requirement
+granularity — but nothing decided how requirements **group into components**. #5's two components
+(`c-handle-picker`, `c-feed`) were therefore not derived from any principle; they fell out of a silent
+default of **one component per requirement**. That silent default is the root cause.
+
+### Issue 1 — RESOLVED: the consumer-cardinality criterion, made explicit as step **T15**
+
+Whether a `do-ui` input and the `read` it drives are **one component or two** is now decided by a named
+criterion, surfaced to the user (no longer silent):
+
+- **Single consumer + no independent purpose → one integrated component (default).** When the input's
+  value has exactly one consumer and the input has no purpose of its own, the input **is the
+  parameter-entry affordance of its consumer** — the way you enter a parameter for that read, like a
+  form's submit field is part of the form. One component binds both requirements
+  (`bindings.requirementIds: [input, read]`).
+- **Multiple consumers, or independent purpose, or reuse → two separate components.** The boundary is
+  real; the input is its own component, and its value reaches the read via the parameter edge (Issue 2).
+
+The user may **override** either default (e.g. choose two for reuse even at single-consumer). This is
+made first-class as new flow step **T15 — group requirements into components**, run after a view's
+requirements are defined and before T12 realizes them. The default is one-component-per-requirement;
+the interesting case (a `do-ui` input feeding a `read`) surfaces the one-vs-two choice with the
+criterion as the pre-set default.
+
+### Issue 2 — RESOLVED: generalize drill-down (`opensView`) into the parameter edge (`parameterizes`)
+
+DQ-20(b) had left the input-to-read tie as **"app-level wiring, no schema edge"** — justified by analogy
+to #3's timer (internal logic the app just displays). That analogy **fails for the two-component case**:
+the timer's countdown is *internal* to one component, whereas a picker feeding a *separate* read makes
+the app actively route one component's output into another's input — a tie that **crosses a component
+boundary** and is genuine app structure, not implementation.
+
+Crucially, the model **already** edges a structurally identical act: **drill-down** (`opensView`) — a
+collection's item-selection **opens + parameterizes** a detail view. Drill-down is just the special case
+where the UI act is "select an item" and the parameter is the item's identity; the handle-picker is the
+general case where the UI act is "supply a value" and the parameter is that value. The model was being
+inconsistent with itself — edging item-selection but declaring the identical input-selection invisible.
+
+**Resolution:** generalize `opensView` into a **parameter edge, `parameterizes`** — a component's output
+parameterizes the read named on it. Two species, discriminated by the target id's namespace:
+
+- **View target = drill-down** (the original `opensView` semantics): a collection's item-selection opens
+  and parameterizes that detail view. Navigation happens.
+- **Read-component target = in-place parameterized read** (new): a `do-ui` input feeds a sibling read
+  that stays on screen. No navigation.
+
+Navigation is **derived** from the target's kind (view navigates; component stays in place), not stored —
+consistent with the model's derive-don't-store habit (`origin`, render). No `targetKind` discriminator;
+additive if the trace UI later wants one. The field is **renamed `opensView` → `parameterizes`**
+throughout (schema, flow, and the three existing drill-downs in #1/#2/#3 migrate mechanically). This
+**supersedes DQ-20(b)** for the two-component case; DQ-20(a) (the `open`-terminal realization of a
+standalone no-data `do-ui` input) stands.
+
+The two issues are one lever: **consumer cardinality decides both** the grouping (T15) and whether the
+tie is internal (one component, no edge) or modeled structure (two components, a `parameterizes` edge).
+
+### #5 itself — re-authored to ONE integrated component (option (a))
+
+Under the ratified default, #5's picker has a single consumer and no independent purpose, so #5
+**collapses to one integrated component** binding both `r1` and `r2` (`componentType: "open"`, since an
+input-atop-a-list is a compound the closed set has no primitive for — `c-feed`'s derived `list` render
+is given up as the cost of integration). The `parameterizes` edge is therefore **not exercised by #5** —
+it ships documented-but-unexercised (like `external-media`), tracked as coverage debt for **#6** (whose
+search/filter inputs are the expected first genuine multi-consumer / separate-component case). Chosen
+over keeping #5 two-component-for-coverage because one component is the faithful model for *this* app.
+
+### What this resolves / opens
+
+- **Issue 1 / Issue 2** — resolved here; no new Red.
+- **DQ-20(b)** — revised (superseded for the two-component case); DQ-20(a) stands.
+- **No new OQ.** The compound-render question (should an input-atop-list eventually become a `search-list`
+  closed primitive?) is a future *coverage* question, not an open decision — flagged, not opened.
+- **Coverage debt:** the `parameterizes` component-target species (in-place input→read) is unexercised
+  until #6.
+
+### To apply
+
+`schema/v0.md` — rename `opensView` → `parameterizes` (generalized: view or read-component target,
+navigation derived); note the consumer-cardinality grouping on `bindings.requirementIds`; T15 in the
+linkage check; update the #1 illustrative instance. **Done.** `notes/wizard-flow.md` — add **T15**
+(component grouping); **generalize T11** into the parameter edge (two species); revise the T12 no-data
+`do-ui` note and the 2026-06-04 banner clause (c); update the mermaid. **Done.**
+`notes/open-questions.md` — no existing OQ maps; leave as-is. `examples/apps/05-*.appspec.json` +
+`05-*.md` — re-author to one integrated component; update completion-run notes. `examples/apps/0{1,2,3}-*`
+— mechanical `opensView` → `parameterizes` rename (JSON + narrative). `examples/queue.md` — #5 row + a
+coverage-debt note for the parameter edge. `README.md` — re-date, refresh status.
+`notes/coverage-matrix.md` — update #5's entry (1 component; `componentType:"list"` no longer #5's;
+parameter-edge species un-exercised).

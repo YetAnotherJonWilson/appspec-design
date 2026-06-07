@@ -405,7 +405,7 @@ Fan-in over `r-start-preset-control` + `r-from-scratch` + `r-start-preset-read`,
 - **`c-video-form`** — `componentType: "form"`, `origin: "first-party"`, binds `r-save-video`
   to `dt-video`. Authors a Video's `title` + `url`.
 - **`c-video-list`** — `componentType: "list"`, `origin: "first-party"`, binds `r-list-videos`
-  to `dt-video`; shows the saved videos' titles. Carries a **drill-down `opensView: "v-video"`**
+  to `dt-video`; shows the saved videos' titles. Carries a **drill-down `parameterizes: "v-video"`**
   (T11): selecting a video opens the player detail view — exactly #1's `c1` list-picker→detail
   shape over a new data type.
 - **`c-video-player`** — **`componentType: "open"` (terminal)**, binds `r-play-video` to
@@ -440,8 +440,8 @@ to cover). #1's precedent governs the only navigation that *is* present — the 
 ```
 
 **`v-video` — the drill-down player detail view.** Holds `c-video-player`. Reached only via
-`c-video-list`'s `opensView` edge (selecting a saved video) — exactly #1's picker→single-list
-shape (`c1.opensView → v2`), over the Video data type instead of List/grocery-item.
+`c-video-list`'s `parameterizes` edge (selecting a saved video) — exactly #1's picker→single-list
+shape (`c1.parameterizes → v2`), over the Video data type instead of List/grocery-item.
 
 ```jsonc
 {
@@ -452,7 +452,7 @@ shape (`c1.opensView → v2`), over the Video data type instead of List/grocery-
 ```
 
 **T11 (drill-down) fires** on `c-video-list` (a `list` collection component bound to a collection
-data type): item-selection opens the `v-video` detail view (`opensView: "v-video"`).
+data type): item-selection opens the `v-video` detail view (`parameterizes: "v-video"`).
 **No T10 (chrome navigation) sub-flow fires:** although the graph now has ≥2 views, the only
 view-to-view link the co-spec describes is the video drill-down; folding the video library into
 `v-timer` keeps the timer and video sections on one surface, so no chrome menu/forward-back is
@@ -473,11 +473,11 @@ chrome `view:multi-nav` variant remains uncovered by the slate, as scoped.
   `dt-preset`), `c-preset-form` (`form`, binds `r-set-preset` + `r-configure-intervals` →
   `dt-preset`), `c-add-sound` (`form`, binds `r-add-sound` → `dt-sound`), `c-video-form`
   (`form`, binds `r-save-video` → `dt-video`), `c-video-list` (`list`, binds `r-list-videos` →
-  `dt-video`, `opensView: "v-video"`), `c-video-player` (`open`, terminal; binds `r-play-video`
+  `dt-video`, `parameterizes: "v-video"`), `c-video-player` (`open`, terminal; binds `r-play-video`
   → `dt-video`); **2 Views** — `v-timer` (timer + 3 forms + video list; primary surface) and
   `v-video` (drill-down player detail).
 - **New Green this round-2 run (a7 branch):** `dt-video`; the three a7 requirements; the three
-  video components; the video-list→player drill-down (`opensView`); the `v-video` detail view;
+  video components; the video-list→player drill-down (`parameterizes`); the `v-video` detail view;
   `c-video-list` placed in `v-timer`. a7 reclassified `do-data` + `read` (×2) per DQ-18.
 - **Reds queued this run:** none. (DQ-18 resolved before the run; DQ-15/DQ-16/DQ-17 +
   open-componentType promoted 2026-06-01.)

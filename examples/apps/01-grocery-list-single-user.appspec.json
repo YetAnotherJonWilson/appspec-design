@@ -85,7 +85,7 @@
       "contentNodes": [
         { "type": "heading", "text": "Select a grocery list" }
       ],
-      "opensView": "v2"
+      "parameterizes": "v2"
     },
     {
       "id": "c3",

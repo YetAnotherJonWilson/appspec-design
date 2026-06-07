@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-06-04._
+_Updated 2026-06-07._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -26,8 +26,17 @@ DQ-16 `blob`-or-URL media; DQ-17 `external-media` content-node, scoped to static
 `componentType:"open"` player) over two completion runs. **#5** closed on 2026-06-04 — its first
 run isolated **read-appview** and blocked on DQ-19/DQ-20; both ratified (DQ-19: an
 `existing-lexicon` type's `fields[]` is a **declared projection accreted by component binding**,
-keeping the doc self-contained; DQ-20: no-data `do-ui` = `open`-terminal, parameter→read =
-app-level wiring). **#6–#9** have pre-specs in `examples/apps/`.
+keeping the doc self-contained; DQ-20: no-data `do-ui` = `open`-terminal). **#6–#9** have pre-specs
+in `examples/apps/`.
+
+**2026-06-07 — #5 revisited: component grouping + the parameter edge** (`decisions.md` 2026-06-07).
+Re-opening #5's picker/feed relationship exposed that the flow had **no component-formation step** —
+its two components fell out of a silent one-per-requirement default. Two fixes: a new flow step **T15**
+groups requirements into components by the **consumer-cardinality criterion** (a single-consumer input
+with no purpose of its own folds into the read it drives); and drill-down's `opensView` is generalized
+into the **`parameterizes`** edge (view-target = drill-down, read-component-target = in-place
+input→read), **superseding DQ-20(b)**'s "app-level wiring." #5 re-authored to **one integrated
+component** under the default; the parameter edge ships documented-but-unexercised (debt → #6).
 
 **2026-05-31 — Four-category requirement-type refactor** (`decisions.md` 2026-05-31). The
 inherited `know`/`do` set is replaced by `show` / `do-ui` / `do-data` / `read` — the four-way
@@ -46,9 +55,9 @@ user promotes surfaced decisions into.
 
 **To resume:** read `examples/queue.md` (run-state + what's next), `notes/decisions-queue.md`
 (decisions awaiting you), then `notes/decisions.md` (ratified decisions; the 2026-05-31
-four-category refactor is the latest load-bearing *conceptual* entry, with the 2026-06-04 entry —
-#5's DQ-19 existing-lexicon binding (declared projection accreted by component binding) + DQ-20 —
-the most recent) and the matched `schema/v0.md` +
+four-category refactor is the latest load-bearing *conceptual* entry, with the 2026-06-07 entry —
+#5 revisited: the consumer-cardinality grouping criterion (T15) + the generalized `parameterizes`
+edge (revising DQ-20b) — the most recent) and the matched `schema/v0.md` +
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces*
 one. Before delegating a run, confirm the flow reflects the latest ratified decisions (it lags
 them until propagated).

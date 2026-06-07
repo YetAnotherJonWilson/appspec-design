@@ -183,7 +183,7 @@
         "requirementIds": ["r-list-videos"],
         "dataTypeIds": ["dt-video"]
       },
-      "opensView": "v-video"
+      "parameterizes": "v-video"
     },
     {
       "id": "c-video-player",

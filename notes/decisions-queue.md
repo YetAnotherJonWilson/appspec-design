@@ -1218,10 +1218,13 @@ linked OQ/P, without replaying the run.
 ### DQ-20 — Realization of a non-data-bound `do-ui` input (the handle-picker): `form`-with-no-data, `open`-as-terminal, or an Inlay ref?
 
 - **Raised by:** example #5 (`examples/apps/05-bluesky-feed-viewer.md`) — 2026-06-03.
-- **Status:** **promoted → `decisions.md` 2026-06-04.** (a) The handle-picker is realized as
-  `componentType: "open"`, **accepted as terminal** (the #3 `c-timer` pattern); `form`-no-data and
-  `inlay` rejected. (b) The parameter→read wiring stays **app-level (meta-pattern)** — no new
-  schema edge for "this `do-ui` input parameterizes that `read`."
+- **Status:** **promoted → `decisions.md` 2026-06-04; clause (b) REVISED → `decisions.md` 2026-06-07.**
+  (a) The handle-picker is realized as `componentType: "open"`, **accepted as terminal** (the #3
+  `c-timer` pattern); `form`-no-data and `inlay` rejected — **stands.** (b) ~~The parameter→read wiring
+  stays app-level (meta-pattern) — no new schema edge.~~ **Superseded 2026-06-07:** when the input and
+  read are *separate* components the tie is the modeled **`parameterizes`** edge (generalized from
+  `opensView`); and whether they are separate at all is now the consumer-cardinality call (flow T15).
+  See the 2026-06-07 entry in `decisions.md`.
 - **Maps to:** the **component-realization step (T12)** (`wizard-flow.md`) and the
   `components[].componentType` closed set + the `"open"`-as-terminal disposition (`schema/v0.md`;
   ratified `decisions.md` 2026-06-01, the open-componentType-as-terminal rule). Touches the

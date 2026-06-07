@@ -99,7 +99,7 @@ classified here; it surfaces later as view-level structure on c1.)
 - **a3 → r3.** T3: Q1 yes (the options are the user's `List` records), Q2 app (the app displays
   them) ⇒ `read`. T3.5: A3's see-and-select **decomposes** (`card:answer-fanout`) into one read
   requirement (seeing the lists) plus a **selection** which — post-DQ-6 — is not a requirement
-  but a **drill-down** on the read component (c1.`opensView`). **r3** — `type: read`,
+  but a **drill-down** on the read component (c1.`parameterizes`). **r3** — `type: read`,
   `answerIds: [a3]`, `description: "see my lists"` — a data-backed read in its own first-class
   cell after 2026-05-31 (OQ2 closed by the same refactor). The header text **"Select a grocery
   list"** is **content on the component** (A′ / DQ-3), not a `show` requirement — it composes
@@ -108,7 +108,7 @@ classified here; it surfaces later as view-level structure on c1.)
   records), Q2 app (the app displays the filtered item list) ⇒ `read`. T3.5: one purpose ⇒
   keep-as-one. **r4** — `type: read`, `answerIds: [a4]`, `description: "see the items on the
   opened list"`. The "filtered to the opened List" scoping is provided by v2's drill-down
-  context (the selected `List` record from c1's `opensView`), not by a separate requirement.
+  context (the selected `List` record from c1's `parameterizes`), not by a separate requirement.
 
 ### Data types (T6 → T7/T8/T9/T13 sub-flow) — Green; co-spec-grounded
 
@@ -138,7 +138,7 @@ bound data type's fields; not stored. **`origin` is derived from the realization
 - **c1 — "list picker"** — `componentType: "list"`, `origin: first-party`,
   `bindings: { requirementIds: [r3], dataTypeIds: [dt-list] }`. Renders the `List` collection as
   selectable items. Carries a static `heading` `contentNode` "Select a grocery list" (DQ-5).
-  Placed in **v1**. **Drill-down (T11):** `opensView: v2` — selecting a List record opens that
+  Placed in **v1**. **Drill-down (T11):** `parameterizes: v2` — selecting a List record opens that
   list's detail view (the data-determined master-detail edge; DQ-6, not a requirement, not chrome).
 - **c2 — "add-item form"** — `componentType: "form"`, `origin: first-party`,
   `bindings: { requirementIds: [r1], dataTypeIds: [dt-item] }`. The add-an-item affordance.
@@ -147,7 +147,7 @@ bound data type's fields; not stored. **`origin` is derived from the realization
 - **c3 — "items on this list"** — `componentType: "list"`, `origin: first-party`,
   `bindings: { requirementIds: [r4], dataTypeIds: [dt-item] }`. Renders the `grocery-item`
   collection filtered to the opened List (the filter scope comes from v2's drill-down context,
-  not from a separate requirement). Placed in **v2**. No `opensView` — items themselves do not
+  not from a separate requirement). Placed in **v2**. No `parameterizes` — items themselves do not
   drill into a further detail view (co-spec describes none).
 - **r2's dedicated component — co-spec-underdetermined; noted and stopped (unchanged).** The
   co-spec describes no create/rename/delete-list UI; per the no-invention rule r2's
@@ -160,7 +160,7 @@ Views are logical, not routes (`decisions.md` 2026-05-21). DQ-6: view-to-view na
 view-level structure; here it is the **drill-down** subkind, encoded on c1, not a requirement.
 
 - **v1 — "list picker"** (the entry view). `componentIds: [c1]`. The user sees the picker; c1's
-  `opensView` edge handles the transition to v2 when a list is selected.
+  `parameterizes` edge handles the transition to v2 when a list is selected.
 - **v2 — "single list"** (the drill-down detail view). `componentIds: [c3, c2]`. The opened
   List's items (c3) over the add-item form (c2). The return-to-picker is an **implicit back**
   intrinsic to drill-down (`decisions.md` 2026-05-27: "implicit back — no chrome"); not encoded
@@ -179,7 +179,7 @@ The full hand-authorable `.appspec.json` is emitted as a peer artifact:
 **`examples/apps/01-grocery-list-single-user.appspec.json`** (`decisions.md` 2026-05-16). It is
 **self-contained**: every field is present in the JSON, defaults are schema-defined, no render is
 stored (DQ-5/DQ-7: derived at build), and the drill-down v1→v2 transition is encoded as
-`c1.opensView`. Validates against `schema/v0.md`.
+`c1.parameterizes`. Validates against `schema/v0.md`.
 
 ## Interview — complete
 
