@@ -1334,3 +1334,117 @@ linkage check; update the #1 illustrative instance. **Done.** `notes/wizard-flow
 coverage-debt note for the parameter edge. `README.md` — re-date, refresh status.
 `notes/coverage-matrix.md` — update #5's entry (1 component; `componentType:"list"` no longer #5's;
 parameter-edge species un-exercised).
+
+## 2026-06-08 — #6 appview cluster: aggregation marker, place identity, method threading, parameterizes species (DQ-21..24)
+
+First run of #6 (public reviews board) blocked on four entangled Reds — the **appview cluster**.
+All four ratified together (in session). #6 is the slate's isolating example for
+**owned-and-aggregated (appview) data over open membership** — contrast #2 (client-side merge,
+fixed set) and #5 (read-appview of *someone else's* appview, owning nothing).
+
+### DQ-21 — The appview aggregation marker is PER-QUERY (on the method), not per-data-type
+
+An appview is **read-side infrastructure** — a server-side service that indexes records from many
+repos and answers aggregate queries. It is **orthogonal to write/ownership topology**
+(`single-writer` / `multi-writer-merge`), which describes who can write a *logical record*. The
+per-data-type `topology` field was conflating the two.
+
+Resolution: **owned appview aggregation lives on the method.** A `methods[]` entry gains
+`served: "appview"` (the query is answered by a server-side cross-repo aggregation). **`Review.topology
+= "single-writer"`** — each author owns their review in their own repo; nobody co-edits it. The A7
+`appview` axis is ticked by the **presence of an appview-served method**, not a type's topology value.
+
+Consequence: **`"appview"` is removed from the `dataTypes[].topology` enum** (→ `single-writer |
+multi-writer-merge | read-appview`). `read-appview` **stays** — it is a distinct *external-read
+provenance* value (#5: a data type read from someone else's appview), not owned aggregation; the two
+do not share a home.
+
+Rejected: per-data-type `topology:"appview"` (conflates ownership with aggregation; names no query;
+leaves identity homeless); app-level marker (re-introduces the app-level topology field DQ-8/DQ-12
+deliberately dropped; two mechanisms for one axis).
+
+Payoff: shrinks DQ-22 (no review-*record* merge identity — reviews are single-writer / per-record)
+and gives DQ-23 a home (the marker sits where the query's I/O is declared).
+
+### DQ-22 — A place is OWNED data (`Place`), referenced cross-repo; no system-id
+
+`Review.place` needs a shared identity so two users' reviews of the same café group under one place.
+Resolution: **an owned `Place` data type** (`single-writer`, `source: new`); `Review.place` is a
+**`reference → Place`** that may point at a `Place` record in **another user's repo** — an ordinary
+ATProto AT-URI strong reference. This is the slate's **first cross-repo reference**; no schema change
+is needed (ATProto refs are repo-agnostic), but the `reference` note now records that a target may
+live in another repo.
+
+**No system-id.** system-id exists for *merge* topology (collaborators co-editing one logical record).
+A `Place` is created once and *referenced*, never co-edited — so a plain cross-repo reference
+suffices. (This corrects the queue's option-1 framing, which assumed system-id.)
+
+The **duplicate-place problem** (A and B independently create "Blue Bottle" → two `Place` records,
+reviews split) is handled by **search-before-create** app-UX — realized, not hand-waved, as the DQ-24
+**component-target** `parameterizes` (place-search → in-place results). This matches how every real
+review site canonicalizes, and is the same family as #9's media-identity question.
+
+Chosen over an external canonical id (option 2): owned `Place` hits the intended `card:multi-datatype`
+(a place view binds Place + Review) and `card:req-fanin`, is natural ATProto, and sets up DQ-24's
+drill-down — whereas an external id needs an identity authority the co-spec doesn't name and forfeits
+`card:multi-datatype`. Content-keyed identity (option 3) stays rejected (subtractive-identity
+ratification, 2026-05-30). Out-of-scope (option 4) under-describes user-visible data shape (the DQ-10
+objection).
+
+### DQ-23 — Method threading (P7 RESOLVED): component binds the method; query input declared + parameterizes
+
+P7 (how a declared method's output threads the chain) resolves on its first concrete exercise:
+
+**(a) Output threading — the component binds the METHOD.** A `read` of aggregated/derived data binds
+the method (`bindings.methodIds`), not just the output data type; the render derives from the method's
+declared `returns` (`list of Review`). This keeps the appview thread visible/traceable — a
+`Review`-only binding can't say *which* reviews or *how aggregated* (the same `Review` type also backs
+"my reviews"). Binding the method subsumes the output type. Chosen over component-binds-output-type
+(threading goes implicit). New binding target **`methodIds`** on `components[].bindings`.
+
+**(b) Query input — BOTH a method input slot AND the `parameterizes` edge** (they answer different
+questions). The inherited `QueryMethod` had no query-input slot (output only — a real shape gap). Fix:
+**`input?: {dataTypeId}` now applies to queries too** (it already existed for procedures). So
+`getReviewsForPlace` self-describes: `kind: query`, `input: {dataTypeId: dt-place}`, `returns:
+{dataTypeId: dt-review, list: true}`. The **runtime value** (which place) rides the **`parameterizes`
+edge** (DQ-24). Static signature vs. data flow — not competing.
+
+**P7 / OQ5 alignment:** a method declares I/O **shape**; the aggregation **engine** (the cross-repo
+merge) stays out-of-scope implementation (meta-pattern, 2026-05-24). OQ5's threading sub-question is
+now answered (component-binds-method); the engine-location sub-question (first-party vs. community
+computed component) stays open for #9's recommendation case.
+
+### DQ-24 — Both `parameterizes` species, via a co-spec extension for the place-selection affordance
+
+The Definition establishes the reviews read is *parameterized by a place* but under-specifies the
+**selection affordance** — product intent the agent may not invent. Resolution: a **co-spec extension**
+(authored by the user, recorded in `06-reviews-board.md`) names it, and #6 exercises **both**
+`parameterizes` species:
+
+- **Read path = drill-down (view-target):** a browsable place list (`getPlaces`, appview-served) →
+  place-detail view; selecting a place `parameterizes` the detail view holding the reviews read.
+- **Write path = search-before-create (component-target):** a place-search `do-ui` input
+  `parameterizes` an in-place place-results read — the #5 debt species, now first genuinely exercised.
+  **This is required, not optional:** owned-`Place` identity (DQ-22) only works with dedup, and dedup
+  *is* search-before-create.
+
+Coverage correction: owned-`Place` makes the *read* path a drill-down, which is **already covered**
+(#1/#2) — so the genuinely-unexercised **component-target** species is cleared by the *write* path's
+search input, not the read path. #6 thus exercises both species without contrivance (both fall out of
+owned-`Place`). A "my reviews" view + review-card reuse (`view:multi`, `card:component-reuse`) are
+**not** folded in — left as separate coverage debt rather than crammed.
+
+### To apply
+
+- `schema/v0.md` — **DONE:** `methods[].served?:"appview"`; `input` applies to queries;
+  `bindings.methodIds?`; remove `"appview"` from `dataTypes[].topology`; cross-repo `reference` note;
+  P7 marked resolved; flow-template appendix updated.
+- `notes/wizard-flow.md` — **DONE:** T13 drops the `appview` option; new **T16** authors an appview
+  query method (input + returns + `served:"appview"`) and the method binding; T11/T15 already carry
+  both `parameterizes` species (#6 exercises both); mermaid updated.
+- `notes/open-questions.md` — **DONE:** OQ5 threading sub-question resolved (component-binds-method;
+  engine still open for #9).
+- `examples/apps/06-reviews-board.md` — **DONE:** co-spec extension authored into the Definition;
+  status updated (cluster ratified; completion run runnable).
+- `notes/decisions-queue.md` — DQ-21..24 marked `promoted → 2026-06-08`.
+- `examples/queue.md` + `README.md` — #6 row + *Next up* (completion run runnable); re-date.

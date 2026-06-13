@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-06-07._
+rather than guessing. _Updated 2026-06-08._
 
 ## Status legend
 
@@ -37,7 +37,7 @@ section — known stop points; a run may surface others.
 | 3 | Meditation timer | `apps/03-meditation-timer-single-user.md` | `complete` | — | — | (all ratified) First-pass 2026-05-30 (4 Reds); **DQ-14 promoted 2026-05-31**; **DQ-15/DQ-16/DQ-17 + open-componentType ratified 2026-06-01**; **DQ-18 resolved 2026-06-01 (later)** — a7 is a saved video library (`Video {title, url}`, `do-data`+`read`, data-bound `componentType:"open"` player; not DQ-17's static `external-media` node). The **round-2 completion run 2026-06-01 (later)** authored the a7 Video branch, re-emitted the self-contained true-document at `03-*.appspec.json`, and entered coverage. No new Red. |
 | 4 | Static info page | `apps/04-static-info-page.md` | `complete` | — | — | (all ratified) DQ-2/DQ-3/DQ-4/DQ-5 cleared; self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1 → `show`. |
 | 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `complete` | — | — | (all ratified) First run 2026-06-03 blocked on DQ-19/DQ-20; **both ratified 2026-06-04** — DQ-19 (existing-lexicon `fields[]` = declared projection accreted by component binding) + DQ-20 (no-data `do-ui` = `open`-terminal). Self-contained true-document emitted, coverage entered. Ticks **`data:existing-lexicon`** + **`topology:read-appview`** (both first exercise). OQ2 confirmed closed (external read → `read`). **Re-authored 2026-06-07** (decisions.md 2026-06-07): the r1/r2 relationship revisited — under the new **consumer-cardinality criterion** (flow T15) the picker+feed collapse to **one integrated component**; DQ-20(b)'s "app-level wiring" superseded by the generalized **`parameterizes`** edge (`opensView` renamed/generalized), which #5 no longer exercises (debt → #6). |
-| 6 | Public reviews board | `apps/06-reviews-board.md` | `pre-spec` | — | — | appview aggregation marker, place identity, method threading (P7) |
+| 6 | Public reviews board | `apps/06-reviews-board.md` | `complete` | — | — | (all ratified) First run 2026-06-07 blocked on DQ-21..24; **all four ratified 2026-06-08** — **DQ-21** per-query appview marker (`methods[].served:"appview"`, `Review` single-writer), **DQ-22** owned `Place` referenced cross-repo (first cross-repo reference; no system-id), **DQ-23** read-binds-method + query `input` slot + `parameterizes` (**P7 resolved**), **DQ-24** co-spec extension (place-list drill-down + search-before-create; **both** `parameterizes` species). **Completion run 2026-06-08** authored the full graph (4 answers · 7 reqs · 2 data types · 2 appview methods · 5 components · 2 views), emitted `06-reviews-board.appspec.json`, entered coverage. Ticks **`topology:appview`** (first), `arch:mixed`, `card:multi-datatype`, `card:req-fanin`, both `parameterizes` species. No new Red. `view:multi`/`card:component-reuse` left as debt. |
 | 7 | Habit tracker (community-template) | `apps/07-habit-tracker.md` | `pre-spec` | — | **overload split** (DQ-1) | A3 template-def vs. resolved-instance+provenance; computed streak (OQ5, note) |
 | 8 | IRL-interests calendar | `apps/08-interests-calendar.md` | `pre-spec` | — | — | OQ6/A8 data-origin facet, union display; enum field type (note), OQ7 (out of scope here) |
 | 9 | Media ratings + recommendations | `apps/09-media-ratings.md` | `pre-spec` | #5, #6 | — | OQ5/P7 computed threading, media identity, seed-vs-live (OQ6), read-appview+appview compose |
@@ -102,21 +102,28 @@ blocks is still useful.
   (`c-feed-viewer`, `open`, binds r1+r2+dt-post). Revised final graph: 2 answers, 2 requirements, 1 data
   type, **1 component**, 1 view. The `parameterizes` component-target species is **unexercised** — debt
   for #6. Coverage axes unchanged (the lost `componentType:"list"` exercise stays covered by #1).
-- **#6 → #9.** Both are now runnable on the existing-lexicon front (#5's DQ-19 model generalizes to
-  them). #9 needs #5 **and** #6 complete. #6 (public reviews board) carries its own expected Reds —
-  appview aggregation marker, place identity, method threading (P7) — **and now also the first genuine
-  test of the `parameterizes` edge** (its search/filter inputs are the expected separate-component
-  input→read case, #5's unexercised debt). #7 is gated on the overload split (DQ-1), itself gated on
-  #9's cardinality coverage.
+- **#6 — DONE (2026-06-08).** Sixth `complete` example; coverage entered. Self-contained
+  `.appspec.json` true-document emitted at `examples/apps/06-reviews-board.appspec.json`. The first
+  run (2026-06-07) blocked on the four-Red appview cluster (DQ-21..24); **all four ratified 2026-06-08**
+  and the **completion run (2026-06-08)** authored the full graph over them + the agreed co-spec
+  extension. Confirms owned appview aggregation: `Review` is `single-writer`, the aggregation is
+  per-query (`getReviewsForPlace`/`getPlaces`, both `served:"appview"`, DQ-21 — the first `methods[]`
+  nodes in the slate); `Place` is owned data referenced **cross-repo** (DQ-22, first cross-repo
+  reference; no system-id); the reads **bind the method** (`bindings.methodIds`, DQ-23/P7); and **both**
+  `parameterizes` species are drawn (DQ-24): place-list→place-detail **drill-down (view-target)** and
+  place-search→in-place-results **component-target** (the #5 debt, now exercised). Final graph: 4
+  answers, 7 requirements, 2 data types, 2 methods, 5 components, 2 views. Ticks **`topology:appview`**
+  (first), `arch:mixed`, `card:multi-datatype`, `card:req-fanin`, both `parameterizes` species. No new
+  Red. The "my reviews" view + review-card reuse (`view:multi`, `card:component-reuse`) deliberately
+  **not** built — separate coverage debt.
+- **#9** now has both prereqs (#5 **and** #6) `complete` — it is **runnable**. #7 is gated on the
+  overload split (DQ-1), itself gated on #9's cardinality coverage; #8 is runnable (`pre-spec`, ungated).
 
-**Immediate next action: run #6 (public reviews board).** Prereqs clear, not gated; co-spec exists at
-`examples/apps/06-reviews-board.md` (`pre-spec`). Co-spec review first, then delegate the interview to
-the `wizard-interviewer` subagent under block-on-Red. Expected Red walls: appview aggregation marker,
-place identity, method threading (P7) — plus the first genuine exercise of the new `parameterizes` edge.
-(No open Red blocks it: the only `queued` item is DQ-1, which gates #7, not #6.)
-
-This is a recommendation, not a constraint: per block-on-Red, any runnable example is a legal
-next run.
+**Immediate next action: run #9 (Media ratings + recommendations) — its prereqs #5 and #6 are now
+`complete`.** #9 is the capstone (read-appview + owned appview + computed data / OQ5); expect Red walls
+(OQ5/P7 computed-engine location, media identity, seed-vs-live OQ6). #8 (IRL-interests calendar,
+`pre-spec`, ungated) is the other runnable option. Per block-on-Red, any runnable example is a legal
+next run; a run that blocks is still useful.
 
 ## Run protocol (block-on-Red)
 

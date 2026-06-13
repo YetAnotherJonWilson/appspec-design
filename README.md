@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-06-07._
+_Updated 2026-06-08._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -19,15 +19,32 @@ existing wizard's types, with OQ-governed slots left as explicit holes.
 
 The example slate is **finalized at nine apps**, sequenced by an isolation ladder
 (`notes/decisions.md`, 2026-05-24). **#4** (static info page), **#1** (single-user grocery),
-**#2** (shared grocery), **#3** (meditation timer), and **#5** (Bluesky feed viewer) are
-`complete`. #3 closed on 2026-06-01 across its remaining Reds (DQ-15 embedded `object-list`;
+**#2** (shared grocery), **#3** (meditation timer), **#5** (Bluesky feed viewer), and **#6**
+(public reviews board) are `complete`. #3 closed on 2026-06-01 across its remaining Reds (DQ-15 embedded `object-list`;
 DQ-16 `blob`-or-URL media; DQ-17 `external-media` content-node, scoped to static embeds; open
 `componentType` accepted as terminal; DQ-18 — a7 resolved to a saved video library, data-bound
 `componentType:"open"` player) over two completion runs. **#5** closed on 2026-06-04 — its first
 run isolated **read-appview** and blocked on DQ-19/DQ-20; both ratified (DQ-19: an
 `existing-lexicon` type's `fields[]` is a **declared projection accreted by component binding**,
-keeping the doc self-contained; DQ-20: no-data `do-ui` = `open`-terminal). **#6–#9** have pre-specs
-in `examples/apps/`.
+keeping the doc self-contained; DQ-20: no-data `do-ui` = `open`-terminal). **#6** (public reviews
+board) closed on 2026-06-08 — its first run blocked on the appview cluster (DQ-21..24); all four were
+ratified and the completion run authored the graph (see below). **#7–#9** have pre-specs in
+`examples/apps/`.
+
+**2026-06-08 — #6 appview cluster ratified (DQ-21..24)** (`decisions.md` 2026-06-08). #6's first run
+blocked on four entangled Reds; all four ratified together. **Owned appview aggregation is read-side
+infra, marked per-query** (`methods[].served:"appview"`) — *not* a per-type topology (DQ-21; owned
+`appview` dropped from the topology enum; aggregated records are `single-writer`). A shared entity is
+**owned data referenced cross-repo** (DQ-22: a `Place` type, AT-URI reference, no system-id — the
+slate's first cross-repo ref). **P7 resolved** (DQ-23): a read **binds the method**
+(`bindings.methodIds`), the query gains an `input` slot, and `parameterizes` carries the runtime
+parameter. A **co-spec extension** (DQ-24) names the place-selection affordance, so #6 exercises
+**both** `parameterizes` species (drill-down + the previously-unexercised in-place input→read). New
+flow step **T16** authors appview query methods. The **completion run (2026-06-08)** then authored
+the full graph (4 answers · 7 reqs · 2 data types · 2 appview methods · 5 components · 2 views) over
+the ratified cluster + the co-spec extension, emitted `06-reviews-board.appspec.json`, and entered
+coverage (**`topology:appview`** first; both `parameterizes` species) — **#6 is `complete`**, no new
+Red.
 
 **2026-06-07 — #5 revisited: component grouping + the parameter edge** (`decisions.md` 2026-06-07).
 Re-opening #5's picker/feed relationship exposed that the flow had **no component-formation step** —
@@ -55,9 +72,9 @@ user promotes surfaced decisions into.
 
 **To resume:** read `examples/queue.md` (run-state + what's next), `notes/decisions-queue.md`
 (decisions awaiting you), then `notes/decisions.md` (ratified decisions; the 2026-05-31
-four-category refactor is the latest load-bearing *conceptual* entry, with the 2026-06-07 entry —
-#5 revisited: the consumer-cardinality grouping criterion (T15) + the generalized `parameterizes`
-edge (revising DQ-20b) — the most recent) and the matched `schema/v0.md` +
+four-category refactor is the latest load-bearing *conceptual* entry, with the 2026-06-08 entry —
+the #6 appview cluster (per-query appview marker, owned cross-repo `Place`, P7 resolved, both
+`parameterizes` species) — the most recent) and the matched `schema/v0.md` +
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces*
 one. Before delegating a run, confirm the flow reflects the latest ratified decisions (it lags
 them until propagated).

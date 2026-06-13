@@ -1279,3 +1279,296 @@ linked OQ/P, without replaying the run.
   parameter→read wiring between `r1` and `r2`. Does **not** independently block the data layer
   (that's DQ-19), and does **not** block #5's Green answer/requirement nodes. Both DQ-19 and DQ-20
   must clear for #5 to reach a self-contained `.appspec.json`.
+
+### DQ-21 — Appview aggregation: how is `topology: "appview"` marked, and where (app-level vs. per-data-type vs. per-query)?
+
+- **Raised by:** example #6 (`examples/apps/06-reviews-board.md`) — 2026-06-07. First run; first
+  example to exercise `topology:appview` for **owned-and-aggregated** data (contrast #5's
+  `read-appview`, which reads *someone else's* appview and owns nothing).
+- **Status:** promoted → `decisions.md` 2026-06-08. **Per-query marker** (`methods[].served:"appview"`;
+  `Review.topology = single-writer`); owned `appview` removed from the per-type topology enum.
+- **Maps to:** **A7** `topology:appview` (`coverage-matrix.md`) and the `dataTypes[].topology`
+  slot (`schema/v0.md`, where `appview`/`read-appview` identity is annotated "**deferred until
+  exercised**"). Also touches the **per-data-type topology placement** ratified for the
+  single-writer / multi-writer-merge cases (DQ-8/DQ-12, `decisions.md` 2026-05-28) — whether that
+  placement is the right home for the *aggregation* marker too. Matches the example's
+  pre-identified **appview aggregation marker** wall. No prior DQ resolves the appview case (DQ-8/
+  DQ-12 settled placement for the *non-appview* topologies; DQ-19/DQ-20 settled #5's *read*-appview
+  consumption, not owned aggregation).
+- **What the run hit:** the data-modeling sub-flow for `Review` reaches **T13** ("Who writes this
+  data?"). The co-spec authorizes `appview` ("open membership, so an **appview** merges the repos
+  and answers 'give me the reviews for place X'"). T13's closed set *includes* `appview`, so
+  re-supplying the value is mechanically available — but two things are unresolved the moment it is
+  set:
+  - **(a) Where does the aggregation marker live?** DQ-8/DQ-12 put topology *per data type*, with
+    the canonical motivation being **mixed** apps (shared lists + private settings). An appview is
+    not obviously a property of one data type: it is a *server-side merge endpoint* that spans many
+    users' `Review` repos and is queried *by place*. The marker could sit (i) on the `Review` data
+    type (`topology: "appview"`, consistent with DQ-8/DQ-12), (ii) **app-level** (the app declares
+    "this is an appview-backed app"), or (iii) **per-query** — on the aggregation method
+    (`getReviewsForPlace`) rather than the data type, since the query is what the appview actually
+    serves. The example's own *Where a run will block* names exactly this fork ("app-level vs.
+    per-query markers").
+  - **(b) What does `appview` *commit the document to*** beyond a label? The schema explicitly
+    **defers** appview identity/aggregation modeling ("appview/read-appview identity deferred until
+    exercised"). Setting the value without resolving (a) writes a label whose downstream contract
+    (how merge identity works across repos — see DQ-22; how a query reaches it — see DQ-23) is
+    undefined. Unlike `single-writer` (no merge) the appview value is a load-bearing structural
+    claim.
+- **Options:** (laid out; no recommendation.)
+  - **Per-data-type `topology: "appview"` (extend DQ-8/DQ-12 as-is).** `Review` carries
+    `topology: "appview"`; the aggregation is understood as a property of how that type is
+    distributed. Pro: zero schema-shape change — reuses the ratified per-type slot; uniform with
+    `single-writer`/`multi-writer-merge`/`read-appview`; mixed-topology apps (a per-user `Place`
+    + an aggregated `Review`) compose. Con: an appview is a *cross-user endpoint*, not really an
+    attribute of one repo's records — the per-type slot may under-describe "there is a server-side
+    aggregator"; says nothing about *which* query the appview answers; the identity question
+    (DQ-22) still has no home.
+  - **App-level appview marker.** A top-level flag/section declaring the app is appview-backed
+    (and naming the aggregated types/queries). Pro: matches the intuition that an appview is an
+    app-wide piece of infrastructure; one place to find "is this aggregated server-side." Con:
+    re-introduces an app-level topology field DQ-8/DQ-12 deliberately **dropped**; forks topology
+    into "per-type for ownership, app-level for aggregation" — two mechanisms for one axis;
+    cuts against the per-type uniformity just ratified.
+  - **Per-query marker (topology on the method, not the type).** The aggregation lives on
+    `methods[]` (the `getReviewsForPlace` query is marked as appview-served); the `Review` data
+    type carries only its *ownership* topology (each review is `single-writer` in its author's
+    repo — what's aggregated is the *read*, via the query). Pro: most faithful to ATProto's actual
+    shape — reviews ARE single-writer records; the appview is a *read-side* merge expressed as a
+    query; cleanly separates ownership (per-type) from aggregation (per-query); ties directly to
+    the method-threading question (DQ-23). Con: needs the methods construct to carry a topology/
+    appview marker (a new slot on `methods[]`); splits the A7 axis's "appview" value across the
+    type and the query (coverage-tagging ambiguity); the wizard needs a template to set it.
+  - **Defer the appview marker until the place-identity + method-threading questions are settled
+    together.** Treat #6's appview layer as one entangled decision (DQ-21/22/23) and resolve the
+    marker only once identity (DQ-22) and threading (DQ-23) pick a shape. Pro: avoids pinning the
+    marker before its downstream contract exists. Con: blocks #6's entire data + aggregation layer;
+    #6 is the isolating example chosen to *force* the appview decision.
+- **At stake:** the **model for every owned-and-aggregated (appview) app** (#6 and the #6 half of
+  #9's capstone). Sets whether aggregation is a per-type attribute, an app-level fact, or a
+  per-query endpoint property — which in turn determines where merge identity (DQ-22) and method
+  threading (DQ-23) attach. A wrong call either under-describes the aggregator (per-type label
+  only), re-forks the topology axis (app-level), or grows the methods construct prematurely
+  (per-query). Tightly coupled to DQ-22 (identity) and DQ-23 (threading) — likely decided together.
+- **What would resolve it:** a ruling on (a) the marker's **placement** (per-type / app-level /
+  per-query) and (b) what the `appview` value **commits the document to** (does it require a
+  companion identity slot — DQ-22 — and a companion query — DQ-23?). A `schema/v0.md` shape
+  decision (the subagent does not edit the shape; surfaced for the user).
+- **Blocks:** `Review`'s topology (T13) and therefore the whole `Review` data type completion;
+  #6's aggregation layer; #6 reaching a self-contained `.appspec.json`. Generalizes to #9
+  (read-appview + appview compose). Does **not** block #6's Green answer/requirement nodes or
+  `Review`'s co-spec-named scalar fields (`score`, `comment`).
+
+### DQ-22 — Place identity across repos: own `Place` records, or a canonical/external place ID, so two users review the same place?
+
+- **Raised by:** example #6 (`examples/apps/06-reviews-board.md`) — 2026-06-07. The appview's
+  core modeling problem.
+- **Status:** promoted → `decisions.md` 2026-06-08. **Owned `Place`** (single-writer), `Review.place`
+  = cross-repo `reference → Place`, **no system-id**; duplicates via search-before-create.
+- **Maps to:** a new modeling-fork question for `topology:appview` identity — the appview cousin of
+  the multi-writer-merge identity decision (**DQ-9** / subtractive-identity ratification,
+  `decisions.md` 2026-05-28 / 2026-05-30), which the schema **explicitly scopes to merge topology
+  only** ("appview/read-appview identity deferred until exercised"). Touches `dataTypes[]` shape
+  (a possible `Place` type and/or a new identity field kind) in `schema/v0.md`. Grounded against
+  `wizard.ts`, which has **no** cross-repo / canonical-entity identity primitive (verified —
+  `RecordType` has only `source: new|adopted`, no shared/canonical id concept). Matches the
+  example's pre-identified **place identity** wall. A smaller cousin of #9's media-identity question.
+- **What the run hit:** classifying a1 (`do-data`, "write a review") and attaching its data type
+  (`Review`) reaches the `Review.place` reference in T9. The co-spec requires that **two users
+  reviewing the same café produce reviews the appview can group under one place** ("aggregated
+  across everyone … reviews for place X"). For that, "place X" needs a **shared identity** every
+  reviewer's `Review` agrees on — but the co-spec does not say what a place *is* in the data model.
+  `Review.place` cannot be authored (and the appview cannot group by place) without picking the
+  identity model. This is structurally the DQ-9 question (how do independent repos denote "the same
+  thing?") but in the *appview* setting, which DQ-9's resolution explicitly did not cover.
+- **Options:** (laid out; no recommendation.)
+  - **Own `Place` records with a framework system-id (the appview analogue of `system-id`).** A
+    `Place` data type is owned data; a `Place`'s cross-repo identity is a framework-supplied opaque
+    id (the subtractive-identity `system-id` mechanism, `decisions.md` 2026-05-30), so a `Place`
+    first created by user A and referenced by user B's review groups under one id. `Review.place` is
+    a `reference → Place`. Pro: reuses the ratified system-id primitive; uniform with the
+    multi-writer-merge identity model; `Place` stays first-class owned data. Con: system-id was
+    designed for *merge* topology, not appview — extending it needs a ruling (does an appview
+    `Place` carry `mergeIdentity`? the slot is currently "required iff multi-writer-merge");
+    the "two users independently create the same place" duplicate problem is exactly the
+    app-level-duplicate-detection case system-id pushes to app UX (acceptable, but it means the
+    appview may see two `Place` records for one real café until reconciled).
+  - **Canonical / external place ID (no owned `Place` type).** A place is identified by an
+    *external canonical id* (e.g. a maps/POI id, a geo-hash, a URL) carried directly on the
+    `Review` (`Review.placeId: text` or a new `external-id` field kind). Two reviews group iff their
+    `placeId` matches. Pro: no owned `Place` type to reconcile; the canonical id is globally agreed
+    by construction (every reviewer of the same café uses the same maps id), so the appview groups
+    cleanly with no duplicate-place problem; lightest data model. Con: introduces dependence on an
+    external identity authority the framework does not model (which registry? what format?) — an
+    invention risk unless the co-spec names one; loses `Place` as queryable owned data (no place
+    metadata — name, address — unless separately modeled); a plain `text` placeId carries no
+    structural "this is a canonical external id" mark (the DQ-16 text-URL tradeoff, one level up).
+  - **Own `Place` records keyed by content (a re-opened composite/content-key identity).** A
+    `Place` type whose identity is a content key (e.g. name + address); reviews reference a place by
+    that key. Pro: no external authority; places are owned, queryable data. Con: this is exactly
+    the **content-keyed sharedKey** shape the subtractive-identity ratification (`decisions.md`
+    2026-05-30) **removed** in favor of system-id — re-opening it re-introduces the
+    same-name-collision foot-gun that ratification rejected; inconsistent with the ratified
+    identity direction.
+  - **Defer place identity to app-level / out of declarative scope (meta-pattern).** The spec
+    declares `Review` references "a place"; *how* place identity is established is implementation
+    behind the appview (the meta-pattern, `decisions.md` 2026-05-24). Pro: keeps the schema
+    declarative; matches "declare presence + shape, logic is implementation." Con: place identity
+    is **user-visible data shape** (it determines what `Review.place` *is*), not behavior — pushing
+    it out leaves the data model under-described and the appview's grouping key invisible to a
+    validator (the same objection that defeated the out-of-scope option for DQ-10 tombstones).
+- **At stake:** the **cross-repo entity-identity primitive for the appview topology** — whether the
+  framework reuses system-id, adds an external/canonical-id field kind, re-opens content-keying, or
+  defers. Sets the model for every appview app that aggregates reviews/ratings/annotations *about a
+  shared external or owned entity* (#6 places, #9 media — the capstone's media-identity question is
+  the same family one size up). A wrong call either stretches a merge-only primitive into appview,
+  invents an external authority, re-introduces a rejected foot-gun, or hides the grouping key.
+- **What would resolve it:** a ruling on (a) whether a place is **owned data** (a `Place` type) or
+  an **external canonical id**, (b) which identity mechanism groups reviews across repos (system-id
+  / external-id field kind / content key / deferred), and (c) whether the `mergeIdentity` slot (or a
+  new appview-identity slot) extends to `topology:appview`. A `schema/v0.md` shape decision (the
+  subagent does not edit the shape). Coupled with DQ-21 (the appview marker) and DQ-23 (threading).
+- **Blocks:** the `Place` data type (its very existence depends on owned-vs-external), `Review.place`
+  (the reference cannot be authored), the appview's grouping key, and #6's data layer; #6 reaching
+  `complete`. Generalizes to #9. Does **not** block a1/a2/r1/r2 (Green) or `Review`'s scalar fields.
+
+### DQ-23 — Method threading (P7): how does `getReviewsForPlace`'s output feed the place-detail component, and how is the query's input (the place) declared?
+
+- **Raised by:** example #6 (`examples/apps/06-reviews-board.md`) — 2026-06-07. First example to
+  exercise a query method whose output drives a component.
+- **Status:** promoted → `decisions.md` 2026-06-08. **(a)** component **binds the method** (`methodIds`);
+  **(b)** broaden `input` to queries **and** `parameterizes` for the runtime value. **P7 resolved.**
+- **Maps to:** **P7** (`schema/v0.md` — "how computed/derived data threads the chain," parked) and
+  **OQ5** (`open-questions.md` — computed/derived data). Touches the `methods[]` construct
+  (restored in v0) and `components[].bindings`. Grounded against `wizard.ts` `QueryMethod`
+  (`{ name, description, returnsRecordType, returnsList }`) — which **has no input/parameter field**
+  (verified): the inherited shape cannot express `getReviewsForPlace(place)`'s *input*, only its
+  output. Matches the example's pre-identified **method threading (P7)** wall. P7's own test case
+  was named as media-ratings (#9); #6 hits it first, in a simpler form (aggregation query, no
+  recommendation algorithm).
+- **What the run hit:** r2 (`read`, "show all reviews of a given place") is realized by reading the
+  appview's aggregation. The co-spec names the query: `getReviewsForPlace → list of Review`. Two
+  threading questions block authoring the read component:
+  - **(a) Output threading (P7 proper).** Does the place-detail/reviews component **bind the method**
+    (`getReviewsForPlace`) directly, or bind the **output data type** (`Review`) with the method as
+    an upstream source? v0 parks exactly this ("does a component bind a method, or just the method's
+    output dataType?"). The component cannot be realized without choosing.
+  - **(b) Input declaration (a gap surfaced beyond P7's framing).** `getReviewsForPlace` takes a
+    **place** as input — but the inherited `QueryMethod` shape (and v0's `methods[]`, which mirrors
+    it: `returns` only, `input` only on procedures) has **no query-input slot**. The query's
+    parameter (the place identity from DQ-22) has nowhere to be declared. Expressing "this query is
+    parameterized by a place" needs either a new `input` on query methods, or it rides the
+    **`parameterizes` edge** (the component supplying the place parameterizes the read) — which ties
+    this to DQ-24.
+- **Options:** (laid out; no recommendation.)
+  - **(a-i) Component binds the method.** The reviews component's bindings name `getReviewsForPlace`;
+    the render derives from the method's declared `returns` shape (`list of Review`). Pro: explicit —
+    the component's data source is the named endpoint; a validator sees "this view is served by that
+    query"; matches "declare by reference" (meta-pattern). Con: adds a method-binding to
+    `components[].bindings` (a new binding target beyond `dataTypeIds`/`viewIds`/`widgetId`); the
+    component now depends on two constructs (the method and, transitively, its output type).
+  - **(a-ii) Component binds the output data type; the method is an upstream source.** The component
+    binds `Review` (as any `read` does); the fact that `Review` here arrives via `getReviewsForPlace`
+    is recorded on the data type / method, not the component. Pro: components stay uniform (always
+    bind data types); the appview-vs-direct-read distinction lives on the data layer (ties to DQ-21's
+    per-type-vs-per-query fork). Con: the component no longer shows *which* query feeds it (the
+    place-parameterized aggregation is invisible at the component); threading is implicit.
+  - **(b-i) Add a query `input` slot to `methods[]`.** Extend the query shape with
+    `input?: { dataTypeId }` (or a place-id parameter), so `getReviewsForPlace`'s place parameter is
+    declared. Pro: makes the query self-describing (input + output); fixes the inherited
+    `QueryMethod` input gap. Con: grows the methods construct; raises "what *kind* of input — a data
+    type, a scalar place-id, an identity from DQ-22?"; the value's *runtime source* (the selected
+    place) still needs wiring (the `parameterizes` edge, DQ-24).
+  - **(b-ii) The place parameter rides the `parameterizes` edge, not a method input.** The component
+    that supplies the place (a place selector / detail) `parameterizes` the reviews read; no method
+    input slot is added. Pro: reuses the generalized `parameterizes` edge (`decisions.md`
+    2026-06-07); no methods-construct growth. Con: the method's I/O shape is then incomplete on its
+    own (input only visible via the edge); blurs whether the parameter is the *method's* input or the
+    *component's* read parameter (which is precisely DQ-24's question).
+  - **Defer (resolve with DQ-21/DQ-22).** Method threading depends on whether aggregation is even
+    per-query (DQ-21) and what a place *is* (DQ-22). Pro: avoids threading a query whose placement
+    and parameter type are unsettled. Con: blocks the reviews read component and #6's read side.
+- **At stake:** the **P7 resolution** — how a declared method's output reaches the UI, plus the
+  surfaced **query-input gap** in the methods construct. Sets the model for every computed/aggregated
+  read (#6 aggregation, #9 recommendations). It is P7's first concrete exercise; a wrong call either
+  grows `components[].bindings` and `methods[]` prematurely, or leaves the query-to-UI thread
+  implicit and the query's input undeclarable. Tightly coupled to DQ-21 (is aggregation per-query?)
+  and DQ-24 (does the place parameter ride the `parameterizes` edge?).
+- **What would resolve it:** a ruling on (a) method-output threading (component-binds-method vs.
+  component-binds-output-type), (b) how a **query's input** is declared (a new `methods[]` input slot
+  vs. the `parameterizes` edge vs. both), and the P7 / OQ5 alignment (is the aggregation engine
+  out-of-scope implementation, a first-party computed component, or community?). A `schema/v0.md` +
+  `wizard-flow.md` decision (the subagent does not edit the shape).
+- **Blocks:** the reviews-read / place-detail component realization; the `getReviewsForPlace` method
+  authoring (its input is undeclarable); #6's read side; #6 reaching `complete`. Generalizes to #9
+  (P7's named capstone test). Does **not** block a2/r2 as Green nodes, only their component leaf.
+
+### DQ-24 — The first genuine `parameterizes` exercise: how is "a given place" selected and threaded to the reviews read — drill-down (view target) or do-ui input → read (component target)?
+
+- **Raised by:** example #6 (`examples/apps/06-reviews-board.md`) — 2026-06-07. The
+  `parameterizes` edge's first genuine test — #5's documented-but-unexercised debt
+  (`decisions.md` 2026-06-07).
+- **Status:** promoted → `decisions.md` 2026-06-08. **Full co-spec extension** (place-list drill-down +
+  search-before-create); #6 exercises **both** `parameterizes` species.
+- **Maps to:** the **`parameterizes`** edge and **T15** (component grouping by the
+  consumer-cardinality criterion) — both ratified `decisions.md` 2026-06-07; the edge shipped
+  *documented-but-unexercised*, with #6 named as where it would first fire. Touches
+  `components[].parameterizes` and `bindings.requirementIds` (`schema/v0.md`). Matches the
+  brief's pre-identified **first genuine `parameterizes` exercise** wall. No prior DQ resolves it
+  (DQ-20(b) was the *unexercised* precursor; #5 collapsed to one component and never drew the edge).
+- **What the run hit:** r2 reads "all reviews of **a given place**" — so the app must let the user
+  identify *which* place, and that selection must reach the reviews read (and, per DQ-23, the
+  `getReviewsForPlace` query). This is exactly the `parameterizes` situation, and the **species is
+  ambiguous from the Definition alone**:
+  - **View-target (drill-down):** if places are an owned, listable `Place` collection (DQ-22
+    option 1), the natural shape is a **place list → place-detail view**, where selecting a place
+    *drill-down-parameterizes* the detail view (the original `opensView` semantics). The reviews
+    read lives in the detail view, parameterized by the selected place.
+    But the **Definition does not describe a place list** — it describes writing a review and showing
+    a given place's reviews; a browsable list of places is in the *provisional sketch / target
+    coverage*, **not** the agreed Definition. Asserting a place-list drill-down would **invent
+    product intent** the co-spec does not authorize.
+  - **Component-target (do-ui input → read):** if "a given place" is supplied by a **search/filter
+    input** (type a place / paste a canonical id), that input `parameterizes` a sibling reviews-read
+    component that stays on screen (the in-place species, #5's debt). This fits DQ-22 option 2
+    (external canonical id) more naturally. But the **Definition does not describe a search input
+    either** — it is, again, sketch/target-coverage material.
+  In short: the Definition establishes that the reviews read **is parameterized by a place**, but
+  does **not** specify the **selection affordance** (browse-a-list vs. search-an-input), so the
+  `parameterizes` **species cannot be chosen without inventing intent** — and the species choice is
+  also entangled with place identity (DQ-22: owned `Place` ⇒ drill-down is natural; external id ⇒
+  input is natural) and method threading (DQ-23).
+- **Options:** (laid out; no recommendation. The first two require a co-spec extension to choose
+  honestly.)
+  - **Drill-down (view-target species) over a `Place` collection — needs a co-spec extension.** A
+    place list (read) whose item-selection `parameterizes` a place-detail view holding the reviews
+    read. Pro: exercises the original drill-down species cleanly; gives `card:req-fanin` (the
+    place-detail serves "see place" + "see its reviews") and a real `view:multi-nav` drill-down;
+    natural if DQ-22 picks owned `Place` records. Con: the Definition names **no** place-browsing
+    UI — adopting this **invents intent** unless the co-spec is extended to authorize a place list;
+    presumes DQ-22's owned-`Place` answer.
+  - **Do-ui input → read (component-target species) — needs a co-spec extension.** A place
+    search/filter `do-ui` input that `parameterizes` an in-place reviews-read component (the #5-debt
+    species). Pro: exercises the *new* (unexercised) species the brief targets; natural if DQ-22
+    picks an external canonical id. Con: the Definition names **no** search input — also **invents
+    intent** without a co-spec extension; presumes DQ-22's external-id answer.
+  - **Record the parameterization abstractly; defer the species until DQ-22/DQ-23 and a co-spec
+    selection-affordance extension.** Note that the reviews read is place-parameterized (Green at
+    the *descriptive* level) but **do not draw the edge** until (i) place identity (DQ-22) fixes
+    whether selection is over owned records or an external id, (ii) method threading (DQ-23) fixes
+    where the parameter attaches, and (iii) the co-spec is extended to name the selection affordance.
+    Pro: no invented intent; no premature species commitment. Con: the `parameterizes` edge stays
+    **unexercised again** (the debt rolls forward); #6's read-side UI is unbuildable until resolved.
+- **At stake:** whether #6 actually **exercises the `parameterizes` edge** (and which species), and
+  whether doing so requires a **co-spec extension** for the place-selection affordance (the
+  Definition under-specifies it). Sets the precedent for every "select/identify an entity, then read
+  data about it" UI in the appview/social half of the slate (#9). The species choice is **not
+  free** — it is determined by DQ-22 (identity) and DQ-23 (threading), so this is best decided
+  *after* (or with) them, plus a co-spec extension naming the selection UI.
+- **What would resolve it:** (a) a ruling on DQ-22 (owned `Place` ⇒ drill-down; external id ⇒
+  input) and DQ-23 (where the parameter attaches), and (b) a **co-spec extension** stating the
+  place-selection affordance (a browsable place list, or a search/filter input) — product intent
+  the agent may not invent. With both, the species follows and the edge is drawn (Green).
+- **Blocks:** the reviews-read component's view placement and the v1↔(place-detail) transition (or
+  the in-place input→read wiring); #6's read-side UI; #6 reaching `complete`. Does **not** block
+  a1/a2/r1/r2 as Green nodes. The `parameterizes` edge remains coverage debt until this resolves.

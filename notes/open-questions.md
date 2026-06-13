@@ -226,6 +226,16 @@ Update 2026-05-24: the out-of-scope core is now settled by the meta-pattern deci
 computed engine lives (first-party vs. community component) and how its output threads the
 chain (v0 P7).
 
+Update 2026-06-08 (#6 / DQ-23 — threading RESOLVED, P7 closed): the output-threading sub-question is
+answered — a read component **binds the method** (`bindings.methodIds`), render derived from the
+method's declared `returns` (chosen over binding the raw output dataType, which hides the query). The
+surfaced **query-input gap** (the inherited `QueryMethod` had output only) is fixed by broadening
+`input?:{dataTypeId}` to query methods; the runtime parameter rides the `parameterizes` edge. Owned
+appview aggregation is marked per-query (`methods[].served:"appview"`, DQ-21), not as a data-type
+topology. **Still open:** where the *computed* engine lives (first-party vs. community component) —
+the engine-location sliver, test case #9 (recommendations). #6 exercised only an aggregation query
+(no recommendation algorithm), so it did not force the engine-location call.
+
 ## OQ6 — Data origin: where do a data type's records come from?
 
 Raised 2026-05-24, from the IRL-interests calendar (events populated manually, by external

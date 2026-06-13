@@ -97,6 +97,13 @@ How many views the app has and whether navigation between them is modeled.
 Navigation is view-level structure (DQ-6, 2026-05-27) — this axis is where it lives, realized by a
 nav component (DQ-7). Track the two `view:multi-nav` variants separately: **drill-down** and **chrome**.
 
+**`parameterizes` edge species (not an A5 box — edge-level, tracked here for completeness).** The
+generalized `parameterizes` edge (2026-06-07) has two species: **view-target** (drill-down — under
+`view:multi-nav` above; #1/#3/#6) and **component-target** (a `do-ui` input feeding an in-place sibling
+read; nothing navigates, no extra view). The component-target species is **first genuinely exercised by
+#6** (`c-place-search → c-place-results`, search-before-create) — it was the #5 debt (#5 collapsed to one
+integrated component and never drew the edge). Both species are now covered.
+
 ### A6 — Linkage cardinality (`card:*`)
 
 The multiplicity shapes across the column links. Structural — it *emerges* from how an
@@ -119,15 +126,19 @@ multiplicity "the central design problem."
 How a data type's records are owned and merged across users. Distinct from A4: A4 is *what*
 the data is (which lexicon), A7 is *how it is distributed*. ATProto repos are single-writer,
 so "shared" data is always reconstructed by merging repos. Per DQ-8/DQ-12 (2026-05-28),
-topology lives **on each data type**, not at the app level — an example covers an A7 value
-when at least one of its data types carries that value; a mixed-topology app covers multiple.
+write/ownership topology lives **on each data type**, not at the app level — an example covers a
+per-type A7 value when at least one of its data types carries that value; a mixed-topology app covers
+multiple. **Exception (DQ-21, 2026-06-08):** owned `appview` aggregation is **not** a per-type
+topology value — it is read-side infra, marked **per-query** on `methods[].served:"appview"`; the
+records aggregated are themselves `single-writer`. So `topology:appview` ticks on the **presence of an
+appview-served method**, not a data type's topology.
 
 | Value | Meaning |
 |---|---|
 | `topology:single-writer` | Each user reads and writes only their own repo. |
 | `topology:multi-writer-merge` | Fixed, known set of participants; each writes their own repo; clients merge the events (no appview). |
-| `topology:appview` | Open or large membership; repos merged via an appview. |
-| `topology:read-appview` | The app reads an existing public appview (e.g. displays Bluesky posts) rather than owning the data. |
+| `topology:appview` | Open or large membership; owned records (each `single-writer`) merged server-side via an **owned appview**, marked per-query as `methods[].served:"appview"` (DQ-21). Ticks on an appview-served method, not a type topology. |
+| `topology:read-appview` | The app reads an existing **external** public appview (e.g. displays Bluesky posts) rather than owning the data. A per-type provenance value — distinct from owned `appview`. |
 
 ---
 
@@ -168,6 +179,7 @@ example lands in `examples/`.
 | #2 Grocery list (shared) | `do-data`, `read` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout`, `req-fanin` | `multi-writer-merge` |
 | #3 Meditation timer (single user) | `do-ui`, `do-data`, `read` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout`, `answer-zero`, `req-fanin` | `single-writer` |
 | #5 Bluesky feed viewer | `do-ui`, `read` | `know-led` | — (single `open` component, no origin) | `existing-lexicon` | `single` | `req-fanin` | `read-appview` |
+| #6 Public reviews board | `do-data`, `do-ui`, `read` | `mixed` | `first-party` (list/form; `c-place-detail` + `c-place-search` are `open`, no origin) | `new-lexicon` | `multi-nav` (drill-down) | `multi-datatype`, `req-fanin`, `answer-fanout` | `appview`, `single-writer` |
 
 ---
 
@@ -177,9 +189,9 @@ Check a value when ≥1 example in the ledger exercises it.
 
 **A1 — Requirement type**
 - [x] `req:show` _(#4 — all five content blocks)_
-- [x] `req:do-ui` _(#3 — `r-start-preset-control`, `r-from-scratch`: timer interactions on non-data UI state; #5 r1 — pick a handle, a no-data input; folded with r2 into one integrated component, 2026-06-07)_
-- [x] `req:do-data` _(#1 r1/r2 — add an item, keep multiple named lists; #2 same plus check-off/remove; #3 — set preset, configure intervals, add sound, save video)_
-- [x] `req:read` _(#1 r3/r4 — see my lists, see items on the opened list; #2 same; #3 — start-preset read, list videos, play video; #5 r2 — read the chosen account's posts from the appview)_
+- [x] `req:do-ui` _(#3 — `r-start-preset-control`, `r-from-scratch`: timer interactions on non-data UI state; #5 r1 — pick a handle, a no-data input; #6 r5 — search existing places by name, a no-data input)_
+- [x] `req:do-data` _(#1 r1/r2 — add an item, keep multiple named lists; #2 same plus check-off/remove; #3 — set preset, configure intervals, add sound, save video; #6 r1/r7 — write a review, add a new place)_
+- [x] `req:read` _(#1 r3/r4 — see my lists, see items on the opened list; #2 same; #3 — start-preset read, list videos, play video; #5 r2 — read the chosen account's posts; #6 r2/r3/r4/r6 — reviews-of-a-place, place list, place info, search results)_
 - ~~`req:know`~~ — superseded 2026-05-31 (four-category refactor); dataless content is now `show`.
 - ~~`req:do`~~ — superseded 2026-05-31; user writes are `do-data`, app reads are `read`, UI interactions are `do-ui`.
 - ~~`req:navigate`~~ — retired 2026-05-27 (DQ-6): navigation is view-level structure (see A5).
@@ -187,36 +199,36 @@ Check a value when ≥1 example in the ledger exercises it.
 **A2 — App archetype**
 - [x] `arch:do-led` _(#1, #3)_
 - [x] `arch:know-led` _(#4; #5 — pure display of posts with one small selection)_
-- [ ] `arch:mixed`
+- [x] `arch:mixed` _(#6 — write a review = do-data; browse aggregated reviews = read)_
 
 **A3 — Component origin**
 - [ ] `origin:inlay`
-- [x] `origin:first-party` _(#4, #1, #3 — forms + list; open-realization components carry no origin — #5's single integrated component is `open`, so #5 no longer contributes here after the 2026-06-07 re-author)_
+- [x] `origin:first-party` _(#4, #1, #3 — forms + list; #6 — c-place-list/c-place-results (`list`), c-write-review (`form`); open-realization components carry no origin — #5's single integrated component is `open`; #6's c-place-detail + c-place-search are `open`)_
 - [ ] `origin:community-template`
 
 **A4 — Data binding**
 - [x] `data:existing-lexicon` _(#5 — `app.bsky.feed.post` as a declared projection accreted by component binding, DQ-19; only the bound `text`/`createdAt` subset persists, NSID-only — no version carried)_
-- [x] `data:new-lexicon` _(#1, #3 — Preset, Sound, Video all `source:new`)_
+- [x] `data:new-lexicon` _(#1, #3 — Preset, Sound, Video all `source:new`; #6 — Review, Place both `source:new`)_
 - [x] `data:dataless` _(#4)_
 
 **A5 — View structure**
 - [x] `view:single` _(#4; #5 — the integrated feed-viewer in one view)_
 - [ ] `view:multi`
-- [x] `view:multi-nav` — drill-down _(#1; #3 — video list → player detail)_
+- [x] `view:multi-nav` — drill-down _(#1; #3 — video list → player detail; #6 — place list → place-detail (view-target `parameterizes`))_
 - [ ] `view:multi-nav` — chrome _(needs an example)_
 
 **A6 — Linkage cardinality**
 - [x] `card:one-to-one` _(#4 — each answer/requirement to its own component)_
-- [x] `card:answer-fanout` _(#1; a3 → r3 + the drill-down select on c1; #3 — a3 → read + do-ui, a7 → save + list + play)_
+- [x] `card:answer-fanout` _(#1; a3 → r3 + the drill-down select on c1; #3 — a3 → read + do-ui, a7 → save + list + play; #6 — a3 → r2/r3/r4, a4 → r5/r6/r7)_
 - [x] `card:answer-zero` _(#4; #3 — a1 the timer-premise answer, no requirement edge)_
 - [ ] `card:req-fanout`
-- [x] `card:req-fanin` _(#2; c3 binds r4 + r5 + r6 — items-list/check-off/remove fold onto one checklist component; #3 — c-timer binds 2 do-ui + 1 read; #5 — c-feed-viewer binds r1 do-ui + r2 read, the consumer-cardinality fold, 2026-06-07)_
+- [x] `card:req-fanin` _(#2; c3 binds r4 + r5 + r6 — items-list/check-off/remove fold onto one checklist component; #3 — c-timer binds 2 do-ui + 1 read; #5 — c-feed-viewer binds r1 do-ui + r2 read, the consumer-cardinality fold, 2026-06-07; #6 — c-place-detail binds r4 see-place + r2 reviews-read)_
 - [ ] `card:component-reuse`
-- [ ] `card:multi-datatype`
+- [x] `card:multi-datatype` _(#6 — c-place-detail binds `Place` (info) + `Review` (via getReviewsForPlace) in one place-detail component, DQ-22/DQ-24)_
 - [x] `card:zero-datatype` _(#4)_
 
 **A7 — Data topology**
-- [x] `topology:single-writer` _(#1; #3 — Preset, Sound, Video)_
+- [x] `topology:single-writer` _(#1; #3 — Preset, Sound, Video; #6 — `Review` and `Place` are both single-writer; the aggregation is per-query, not a type topology)_
 - [x] `topology:multi-writer-merge` _(#2; both `dt-item` and `dt-list` `mergeIdentity:"system-id"` with framework-supplied `id` field; `dt-item.status` is the first `type:"enum"` field, carrying `tombstoneValue:"removed"`)_
-- [ ] `topology:appview`
+- [x] `topology:appview` _(#6 — owned aggregation: `getReviewsForPlace` + `getPlaces` both `served:"appview"`; the records are `single-writer`, the marker is per-query, DQ-21)_
 - [x] `topology:read-appview` _(#5 — `dt-post` reads the public Bluesky appview; app owns no data)_

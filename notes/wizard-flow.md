@@ -96,6 +96,18 @@ modeled `parameterizes` edge, **not** app-level wiring. (4) **#5 re-authored to 
 component** under the default (its picker has a single consumer); the parameter edge ships
 documented-but-unexercised, awaiting #6.
 
+**Update 2026-06-08 (#6 appview cluster, DQ-21..24):** incorporated. (1) **T13 drops the `appview`
+option** — owned appview aggregation is no longer a per-data-type topology value; it moves to a
+per-query marker. T13 now offers `single-writer`/`multi-writer-merge`/`read-appview` (DQ-21).
+(2) New step **T16** authors an appview query method — its `served:"appview"` marker, its `input`
+(now legal on queries, not just procedures), and its `returns` — then binds it to the read component
+via `bindings.methodIds` (DQ-21/DQ-23; P7 resolved: a read **binds the method**, render derived from
+`returns`). (3) **Both `parameterizes` species are first genuinely exercised by #6** (DQ-24): the
+read path is a place-list→place-detail **drill-down** (view-target), the write path a place-search
+**input→in-place results** (component-target, the #5 debt) — both authored under a co-spec extension
+naming the place-selection affordance. (4) T14's "appview identity deferred" note is retired —
+appview identity is owned `Place` data referenced cross-repo (DQ-22), no merge identity.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -382,9 +394,13 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Prompt:** "Who writes this data?" *(phrasing TBD — OQ-flow-3)*
 - **Response mode:** `closed-choice`.
 - **Options:** `single-writer` ("just me / just this user, in my own repo") / `multi-writer-merge`
-  ("a known set of people, each in their own repo — merged client-side") / `appview` ("aggregated
-  across many users, server-side") / `read-appview` ("read from someone else's appview"). *(Label
-  phrasing TBD.)*
+  ("a known set of people, each in their own repo — merged client-side") / `read-appview` ("read
+  from someone else's appview"). *(Label phrasing TBD.)*
+- **NB (DQ-21, 2026-06-08):** owned **appview aggregation is NOT a topology option here** — an appview
+  is read-side infra, orthogonal to write ownership. Records aggregated by an owned appview (e.g. #6's
+  `Review`) are `single-writer`; the aggregation is authored as a query method in **T16**
+  (`methods[].served:"appview"`). `read-appview` (reading someone *else's* appview, #5) stays — it is
+  external-read provenance, a different thing.
 - **Mutation:** sets `dataTypes[].topology` on the type.
 - **Queues:** T9 (add fields) if not yet entered. Mixed-topology apps (e.g. shared lists +
   per-user settings) are the normal case — each type's topology is set independently.
@@ -392,8 +408,8 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 ### T14 — Set the data type's merge identity (only for multi-writer-merge)  *(grounded — decisions.md 2026-05-28 / DQ-9; collapsed to one step per the subtractive identity ratification, 2026-05-30, which supersedes DQ-13)*
 
 - **Trigger:** a DataType node exists with `topology: "multi-writer-merge"` set (queued by T13).
-  Not queued for any other topology — `single-writer` doesn't merge; `appview`/`read-appview`
-  identity is deferred.
+  Not queued for any other topology — `single-writer` doesn't merge; `read-appview` reads external
+  data; owned appview identity is a cross-repo `Place`-style reference (DQ-22), not a merge.
 - **One-step closed template** (no step 2, no live consequence rendering, no field selection —
   the subtractive identity ratification eliminated the content-keyed shape).
 
@@ -421,8 +437,10 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   (`{ sharedKey: [field, ...] }` from the now-superseded DQ-13). The "same-name = same thing"
   semantic is moved to app-level UX (component or community-template behavior), per the
   meta-pattern — framework provides identity + lifecycle, app provides duplicate-detection UX.
-- **Future:** if `appview`/`read-appview` examples surface identity needs (#6/#9), extend this
-  template's trigger and the option set additively rather than inventing a parallel mechanism.
+- **Appview identity (DQ-22, 2026-06-08 — was "Future"):** #6 surfaced it and it needed **no** new
+  merge mechanism — an aggregated entity is owned data (a `Place` type, `single-writer`) referenced
+  **cross-repo** by AT-URI; the appview groups reviews by that reference. No `mergeIdentity` on
+  appview types. If #9 surfaces a genuinely new identity need, extend additively as before.
 
 ### T10 — Navigation sub-flow: chrome navigation over the views  *(grounded — decisions.md 2026-05-27 / DQ-6; inherited navigation-subtypes)*
 
@@ -553,6 +571,37 @@ It runs after a view's requirements are defined and before T12 realizes each com
   edge** (T11 species B) — superseding the former "app-level wiring, no schema edge" (DQ-20b), now
   revised (`decisions.md` 2026-06-07).
 
+### T16 — Author an appview query method and bind it to its read  *(grounded — decisions.md 2026-06-08 / DQ-21 + DQ-23; the first `methods[]` template)*
+
+Fires when a `read` is served by a **server-side aggregation** rather than a direct read of an
+owned/external type — the appview case (#6: "all reviews of a given place, aggregated across
+everyone"). The first template to author a `methods[]` node.
+
+- **Trigger:** a `read` requirement whose data arrives via an appview aggregation (the co-spec names a
+  query, e.g. `getReviewsForPlace`), reached from T6 when the read's source is an owned type aggregated
+  across many writers. A direct read of a single-writer / external type does **not** fire T16 — it
+  binds the data type as usual.
+- **Step 1 — declare the method:**
+  - **name** (`free-text`, re-supplied — `getReviewsForPlace`) + **kind** (`closed-choice`
+    `query`/`procedure`; an aggregation read is `query`).
+  - **served** (`closed-choice`): mark `served: "appview"` when the query is answered by a server-side
+    cross-repo aggregation — the marker that this is owned-appview infra (DQ-21). A purely local
+    computed method leaves it unset.
+  - **returns** (`select-from-prior` over data types + a list yes/no): e.g.
+    `{ dataTypeId: dt-review, list: true }`.
+  - **input** (`select-from-prior`, optional — DQ-23): the query's parameter, e.g.
+    `{ dataTypeId: dt-place }`. This is the *static signature*; the runtime value is wired by
+    `parameterizes` (T11).
+- **Step 2 — bind it to the read component:** the read component surfacing the aggregation sets
+  `bindings.methodIds: [<method>]` (DQ-23 / P7 — the component binds the **method**, render derived
+  from `returns`), rather than binding the raw output data type (reachable via `returns.dataTypeId`).
+- **Mutation:** creates the `methods[]` node; sets `bindings.methodIds` on the consuming read component.
+- **Queues:** T11 (parameter edge) when the query's `input` value comes from a selection affordance
+  (a drill-down place-detail, or a search input — DQ-24).
+- **Engine is implementation:** T16 declares the I/O **shape** only; the cross-repo merge logic is out
+  of declarative scope (meta-pattern). Whether a *computed* engine (e.g. #9 recommendations) is
+  first-party or community is OQ5's remaining open sliver.
+
 ## Onboarding sub-flow (sequential — Mermaid)
 
 The archetype fork and first-intent capture are genuinely sequential and worth a
@@ -584,13 +633,16 @@ flowchart TD
   Worklist -. ≥2 views .-> T10["T10: navigation sub-flow (chrome)"]
   Worklist -. list component .-> T11["T11: parameter edge — drill-down / input→read"]
   Worklist -. input + separate read .-> T11
+  Worklist -. read served by aggregation .-> T16["T16: author appview query method + bind"]
   T10 --> Worklist
   T11 --> Worklist
+  T16 --> Worklist
 ```
 
-Navigation and parameter wiring (T10/T11) are worklist-driven off graph state (≥2 views; a collection
-component; or a `do-ui` input realized as a component separate from the read it drives) — not part of
-the answer→requirement onboarding path, since they are view-level / cross-component structure.
+Navigation, parameter wiring, and method authoring (T10/T11/T16) are worklist-driven off graph state
+(≥2 views; a collection component; a `do-ui` input realized separately from the read it drives; or a
+read served by an appview aggregation) — not part of the answer→requirement onboarding path, since
+they are view-level / cross-component / aggregation structure.
 
 ## Open questions specific to the flow
 
