@@ -40,7 +40,7 @@ section — known stop points; a run may surface others.
 | 6 | Public reviews board | `apps/06-reviews-board.md` | `complete` | — | — | (all ratified) First run 2026-06-07 blocked on DQ-21..24; **all four ratified 2026-06-08** — **DQ-21** per-query appview marker (`methods[].served:"appview"`, `Review` single-writer), **DQ-22** owned `Place` referenced cross-repo (first cross-repo reference; no system-id), **DQ-23** read-binds-method + query `input` slot + `parameterizes` (**P7 resolved**), **DQ-24** co-spec extension (place-list drill-down + search-before-create; **both** `parameterizes` species). **Completion run 2026-06-08** authored the full graph (4 answers · 7 reqs · 2 data types · 2 appview methods · 5 components · 2 views), emitted `06-reviews-board.appspec.json`, entered coverage. Ticks **`topology:appview`** (first), `arch:mixed`, `card:multi-datatype`, `card:req-fanin`, both `parameterizes` species. No new Red. `view:multi`/`card:component-reuse` left as debt. |
 | 7 | Habit tracker (community-template) | `apps/07-habit-tracker.md` | `pre-spec` | — | **overload split** (DQ-1) | A3 template-def vs. resolved-instance+provenance; computed streak (OQ5, note) |
 | 8 | IRL-interests calendar | `apps/08-interests-calendar.md` | `pre-spec` | — | — | OQ6/A8 data-origin facet, union display; enum field type (note), OQ7 (out of scope here) |
-| 9 | Media ratings + recommendations | `apps/09-media-ratings.md` | `pre-spec` | #5, #6 | — | OQ5/P7 computed threading, media identity, seed-vs-live (OQ6), read-appview+appview compose |
+| 9 | Media ratings + recommendations | `apps/09-media-ratings.md` | `complete` | #5, #6 | — | (all ratified) First run 2026-06-13 blocked on DQ-25..29; **all five ratified 2026-06-13** — **DQ-25** hybrid kind-discriminated media identity (owned `Media {kind,title,externalId}` + the new `external-id` field kind, authority-agnostic), **DQ-26** `served:"computed"` marker + engine `origin`/`provenance` on the method (OQ5 CLOSED), **DQ-27** LIVE read-appview follow list (OQ6 → #8), **DQ-28** `derivesFrom` multi-corpus slot (no edge), **DQ-29** media-selection affordances (rate-flow kind-picker→catalog; read-flow search→drill-down). **Completion run 2026-06-13** authored the full graph (3 answers · 7 reqs · 3 data types · 2 methods · 6 components · 2 views), emitted `09-media-ratings.appspec.json`, entered coverage. Ticks **`served:"computed"`** (first), **`origin:community-template`** (first; on the method-engine), **`external-id`** field (first), `topology:appview`+`read-appview`+`single-writer` together, `data:existing-lexicon`+`new-lexicon`, `card:req-fanin`/`multi-datatype`/`zero-datatype`, both `parameterizes` species. Committed-combo `origin:community-template`+`card:req-fanin` covered. No new Red. `card:component-reuse` + `view:multi-nav` chrome left as debt. **The capstone is complete.** |
 
 ## Next up
 
@@ -116,14 +116,31 @@ blocks is still useful.
   (first), `arch:mixed`, `card:multi-datatype`, `card:req-fanin`, both `parameterizes` species. No new
   Red. The "my reviews" view + review-card reuse (`view:multi`, `card:component-reuse`) deliberately
   **not** built — separate coverage debt.
-- **#9** now has both prereqs (#5 **and** #6) `complete` — it is **runnable**. #7 is gated on the
-  overload split (DQ-1), itself gated on #9's cardinality coverage; #8 is runnable (`pre-spec`, ungated).
+- **#9 — COMPLETE (2026-06-13).** The capstone. First run 2026-06-13 composed #5 (read-appview) + #6
+  (owned appview aggregation) and blocked at five entangled Reds (DQ-25..29); **all five ratified
+  2026-06-13**, and the **completion run (2026-06-13)** authored the full graph over them — **no new
+  Red**. Final graph: 3 answers · 7 requirements · 3 data types · 2 methods · 6 components · 2 views,
+  emitted at `examples/apps/09-media-ratings.appspec.json`. The genuinely-new third layer is now
+  modeled: **DQ-25** hybrid kind-discriminated media identity (owned `Media {kind,title,externalId}`
+  with the new `external-id` field kind, authority-agnostic `[tmdb,isbn,musicbrainz]`); **DQ-26**
+  `m-get-recommendations` is `served:"computed"` (slate's first derivation marker — does NOT tick
+  `topology:appview`) with `origin:"community-template"` + `provenance` on the **method** (the engine;
+  OQ5 CLOSED — feeds #7's DQ-1); **DQ-27** `dt-follow` is a LIVE `read-appview` read of
+  `app.bsky.graph.follow` (OQ6 seed-into-owned deferred to #8); **DQ-28** `getRecommendations.derivesFrom
+  = ["dt-follow","dt-rating"]` (multi-corpus, no `input`, no edge); **DQ-29** rate-flow = kind-picker→catalog
+  (folded into `c-rate-media`), read-flow = search→drill-down. Ticks **`served:"computed"`**,
+  **`origin:community-template`**, **`external-id`** (all first), `topology:appview`+`read-appview`+`single-writer`
+  together, `data:existing-lexicon`+`new-lexicon`, `card:req-fanin`/`multi-datatype`/`zero-datatype`,
+  both `parameterizes` species; covers the committed combo `origin:community-template`+`card:req-fanin`.
+  **Debt:** `card:component-reuse` (the two drill-downs target one view via two edges, not a reused
+  component) and `view:multi-nav` chrome remain uncovered. See
+  `examples/apps/09-media-ratings.md` *Completion run*.
 
-**Immediate next action: run #9 (Media ratings + recommendations) — its prereqs #5 and #6 are now
-`complete`.** #9 is the capstone (read-appview + owned appview + computed data / OQ5); expect Red walls
-(OQ5/P7 computed-engine location, media identity, seed-vs-live OQ6). #8 (IRL-interests calendar,
-`pre-spec`, ungated) is the other runnable option. Per block-on-Red, any runnable example is a legal
-next run; a run that blocks is still useful.
+**Immediate next action: run #8** (IRL-interests calendar, `pre-spec`, ungated) — the remaining
+runnable example and the **named OQ6/A8 data-origin test case** (where DQ-27's deferred
+seed-into-owned follow-list facet lands). With #9 complete, #8 and #7 (gated on DQ-1, which #9's
+DQ-26 engine-location ruling now feeds) are the open frontier. Per block-on-Red, any runnable example
+is a legal next run; a run that blocks is still useful.
 
 ## Run protocol (block-on-Red)
 

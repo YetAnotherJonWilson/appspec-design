@@ -102,7 +102,10 @@ generalized `parameterizes` edge (2026-06-07) has two species: **view-target** (
 `view:multi-nav` above; #1/#3/#6) and **component-target** (a `do-ui` input feeding an in-place sibling
 read; nothing navigates, no extra view). The component-target species is **first genuinely exercised by
 #6** (`c-place-search → c-place-results`, search-before-create) — it was the #5 debt (#5 collapsed to one
-integrated component and never drew the edge). Both species are now covered.
+integrated component and never drew the edge). Both species are now covered. **#9 re-exercises both:**
+component-target (`c-media-search → c-media-results`, search owned media) and view-target
+(`c-media-results → v-media-detail`, drill into a media's aggregated ratings; `c-recommendations`
+also view-targets `v-media-detail`).
 
 ### A6 — Linkage cardinality (`card:*`)
 
@@ -155,7 +158,9 @@ Not an axis, but the schema must carry it and some examples should exercise it:
 
 Cells where two axes interact in a way that stresses the schema. Each needs an example.
 
-- [ ] `origin:community-template` + `card:req-fanin` — provenance and multiplicity together.
+- [x] `origin:community-template` + `card:req-fanin` — provenance and multiplicity together.
+      _(#9 — the computed recommendation engine is `origin:"community-template"` with `provenance` on
+      the method, and `c-media-detail` fans in the media-info display + r2 aggregated-ratings read.)_
 - [ ] `view:multi-nav` (chrome) — a real chrome-navigation app (menu / forward-back across fixed
       views): the case that exercises nav-as-view-structure + the chrome realization (DQ-6/DQ-7).
       Drill-down `view:multi-nav` is covered by #1 (grocery list).
@@ -180,6 +185,7 @@ example lands in `examples/`.
 | #3 Meditation timer (single user) | `do-ui`, `do-data`, `read` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout`, `answer-zero`, `req-fanin` | `single-writer` |
 | #5 Bluesky feed viewer | `do-ui`, `read` | `know-led` | — (single `open` component, no origin) | `existing-lexicon` | `single` | `req-fanin` | `read-appview` |
 | #6 Public reviews board | `do-data`, `do-ui`, `read` | `mixed` | `first-party` (list/form; `c-place-detail` + `c-place-search` are `open`, no origin) | `new-lexicon` | `multi-nav` (drill-down) | `multi-datatype`, `req-fanin`, `answer-fanout` | `appview`, `single-writer` |
+| #9 Media ratings + recommendations | `do-data`, `do-ui`, `read` | `mixed` | `first-party` (list components; `community-template` on the computed recommendation **method** — engine, not display component; `c-rate-media`/`c-media-search`/`c-media-detail` are `open`, no origin) | `existing-lexicon` (follows), `new-lexicon` (Rating, Media) | `multi-nav` (drill-down) | `req-fanin`, `multi-datatype`, `answer-fanout`, `zero-datatype` | `single-writer`, `read-appview`, `appview` |
 
 ---
 
@@ -189,9 +195,9 @@ Check a value when ≥1 example in the ledger exercises it.
 
 **A1 — Requirement type**
 - [x] `req:show` _(#4 — all five content blocks)_
-- [x] `req:do-ui` _(#3 — `r-start-preset-control`, `r-from-scratch`: timer interactions on non-data UI state; #5 r1 — pick a handle, a no-data input; #6 r5 — search existing places by name, a no-data input)_
-- [x] `req:do-data` _(#1 r1/r2 — add an item, keep multiple named lists; #2 same plus check-off/remove; #3 — set preset, configure intervals, add sound, save video; #6 r1/r7 — write a review, add a new place)_
-- [x] `req:read` _(#1 r3/r4 — see my lists, see items on the opened list; #2 same; #3 — start-preset read, list videos, play video; #5 r2 — read the chosen account's posts; #6 r2/r3/r4/r6 — reviews-of-a-place, place list, place info, search results)_
+- [x] `req:do-ui` _(#3 — `r-start-preset-control`, `r-from-scratch`: timer interactions on non-data UI state; #5 r1 — pick a handle, a no-data input; #6 r5 — search existing places by name, a no-data input; #9 r5/r6 — kind-picker + catalog lookup, search owned media)_
+- [x] `req:do-data` _(#1 r1/r2 — add an item, keep multiple named lists; #2 same plus check-off/remove; #3 — set preset, configure intervals, add sound, save video; #6 r1/r7 — write a review, add a new place; #9 r1 — record a rating)_
+- [x] `req:read` _(#1 r3/r4 — see my lists, see items on the opened list; #2 same; #3 — start-preset read, list videos, play video; #5 r2 — read the chosen account's posts; #6 r2/r3/r4/r6 — reviews-of-a-place, place list, place info, search results; #9 r2/r3/r4/r7 — ratings-of-a-media, follows, recommendations, media search results)_
 - ~~`req:know`~~ — superseded 2026-05-31 (four-category refactor); dataless content is now `show`.
 - ~~`req:do`~~ — superseded 2026-05-31; user writes are `do-data`, app reads are `read`, UI interactions are `do-ui`.
 - ~~`req:navigate`~~ — retired 2026-05-27 (DQ-6): navigation is view-level structure (see A5).
@@ -199,36 +205,45 @@ Check a value when ≥1 example in the ledger exercises it.
 **A2 — App archetype**
 - [x] `arch:do-led` _(#1, #3)_
 - [x] `arch:know-led` _(#4; #5 — pure display of posts with one small selection)_
-- [x] `arch:mixed` _(#6 — write a review = do-data; browse aggregated reviews = read)_
+- [x] `arch:mixed` _(#6 — write a review = do-data; browse aggregated reviews = read; #9 — record a rating = do-data; consume others' ratings + recommendations = read)_
 
 **A3 — Component origin**
 - [ ] `origin:inlay`
 - [x] `origin:first-party` _(#4, #1, #3 — forms + list; #6 — c-place-list/c-place-results (`list`), c-write-review (`form`); open-realization components carry no origin — #5's single integrated component is `open`; #6's c-place-detail + c-place-search are `open`)_
-- [ ] `origin:community-template`
+- [x] `origin:community-template` _(#9 — the computed recommendation **method** `m-get-recommendations` carries `origin:"community-template"` + `provenance` (a sourced community computed component, DQ-26). NB: provenance lives on the METHOD (the engine is the method's logic), not on a display component; `c-recommendations` is a normal first-party read binding it. The slate's first community-template exercise — feeds #7's DQ-1 engine-location question.)_
 
 **A4 — Data binding**
-- [x] `data:existing-lexicon` _(#5 — `app.bsky.feed.post` as a declared projection accreted by component binding, DQ-19; only the bound `text`/`createdAt` subset persists, NSID-only — no version carried)_
-- [x] `data:new-lexicon` _(#1, #3 — Preset, Sound, Video all `source:new`; #6 — Review, Place both `source:new`)_
+- [x] `data:existing-lexicon` _(#5 — `app.bsky.feed.post` as a declared projection accreted by component binding, DQ-19; only the bound `text`/`createdAt` subset persists, NSID-only — no version carried; #9 — `app.bsky.graph.follow` LIVE read-appview, projection `subject` only, DQ-27)_
+- [x] `data:new-lexicon` _(#1, #3 — Preset, Sound, Video all `source:new`; #6 — Review, Place both `source:new`; #9 — Rating, Media both `source:new`, Media carrying the first `external-id` field)_
 - [x] `data:dataless` _(#4)_
 
 **A5 — View structure**
 - [x] `view:single` _(#4; #5 — the integrated feed-viewer in one view)_
 - [ ] `view:multi`
-- [x] `view:multi-nav` — drill-down _(#1; #3 — video list → player detail; #6 — place list → place-detail (view-target `parameterizes`))_
+- [x] `view:multi-nav` — drill-down _(#1; #3 — video list → player detail; #6 — place list → place-detail (view-target `parameterizes`); #9 — media results → media-detail, and recommendations → media-detail (two view-target drill-downs into one detail view))_
 - [ ] `view:multi-nav` — chrome _(needs an example)_
 
 **A6 — Linkage cardinality**
 - [x] `card:one-to-one` _(#4 — each answer/requirement to its own component)_
-- [x] `card:answer-fanout` _(#1; a3 → r3 + the drill-down select on c1; #3 — a3 → read + do-ui, a7 → save + list + play; #6 — a3 → r2/r3/r4, a4 → r5/r6/r7)_
+- [x] `card:answer-fanout` _(#1; a3 → r3 + the drill-down select on c1; #3 — a3 → read + do-ui, a7 → save + list + play; #6 — a3 → r2/r3/r4, a4 → r5/r6/r7; #9 — a1 → r1/r2/r5/r6/r7, a2 → r3/r4)_
 - [x] `card:answer-zero` _(#4; #3 — a1 the timer-premise answer, no requirement edge)_
 - [ ] `card:req-fanout`
-- [x] `card:req-fanin` _(#2; c3 binds r4 + r5 + r6 — items-list/check-off/remove fold onto one checklist component; #3 — c-timer binds 2 do-ui + 1 read; #5 — c-feed-viewer binds r1 do-ui + r2 read, the consumer-cardinality fold, 2026-06-07; #6 — c-place-detail binds r4 see-place + r2 reviews-read)_
-- [ ] `card:component-reuse`
-- [x] `card:multi-datatype` _(#6 — c-place-detail binds `Place` (info) + `Review` (via getReviewsForPlace) in one place-detail component, DQ-22/DQ-24)_
-- [x] `card:zero-datatype` _(#4)_
+- [x] `card:req-fanin` _(#2; c3 binds r4 + r5 + r6 — items-list/check-off/remove fold onto one checklist component; #3 — c-timer binds 2 do-ui + 1 read; #5 — c-feed-viewer binds r1 do-ui + r2 read, the consumer-cardinality fold, 2026-06-07; #6 — c-place-detail binds r4 see-place + r2 reviews-read; #9 — c-rate-media binds r5 do-ui + r1 do-data (kind-picker/catalog folded into the rate form), c-media-detail binds media-info + r2 ratings-read)_
+- [ ] `card:component-reuse` _(#9 considered but does NOT exercise it — its two drill-downs (search results, recommendations) target one `v-media-detail` view via two edges, which is multi-edge-to-one-view, not one component appearing in multiple views; still needs an example)_
+- [x] `card:multi-datatype` _(#6 — c-place-detail binds `Place` (info) + `Review` (via getReviewsForPlace) in one place-detail component, DQ-22/DQ-24; #9 — c-media-detail binds `Media` (info) + `Rating` (via getRatingsForMedia); c-rate-media binds `Media` + `Rating`)_
+- [x] `card:zero-datatype` _(#4; #9 — c-media-search is a no-data do-ui search input, `dataTypeIds: []`)_
 
 **A7 — Data topology**
-- [x] `topology:single-writer` _(#1; #3 — Preset, Sound, Video; #6 — `Review` and `Place` are both single-writer; the aggregation is per-query, not a type topology)_
+- [x] `topology:single-writer` _(#1; #3 — Preset, Sound, Video; #6 — `Review` and `Place` are both single-writer; the aggregation is per-query, not a type topology; #9 — `Rating` and `Media` both single-writer)_
 - [x] `topology:multi-writer-merge` _(#2; both `dt-item` and `dt-list` `mergeIdentity:"system-id"` with framework-supplied `id` field; `dt-item.status` is the first `type:"enum"` field, carrying `tombstoneValue:"removed"`)_
-- [x] `topology:appview` _(#6 — owned aggregation: `getReviewsForPlace` + `getPlaces` both `served:"appview"`; the records are `single-writer`, the marker is per-query, DQ-21)_
-- [x] `topology:read-appview` _(#5 — `dt-post` reads the public Bluesky appview; app owns no data)_
+- [x] `topology:appview` _(#6 — owned aggregation: `getReviewsForPlace` + `getPlaces` both `served:"appview"`; the records are `single-writer`, the marker is per-query, DQ-21; #9 — `getRatingsForMedia` `served:"appview"`. NB: #9's `getRecommendations` is `served:"computed"` — a DERIVATION, which deliberately does NOT tick this axis, DQ-26)_
+- [x] `topology:read-appview` _(#5 — `dt-post` reads the public Bluesky appview; app owns no data; #9 — `dt-follow` reads `app.bsky.graph.follow` LIVE from the public Bluesky appview, DQ-27)_
+
+**`served:"computed"` (derivation marker, not an A7 topology) — first exercise.** Tracked here for
+completeness: #9's `m-get-recommendations` is the slate's first `served:"computed"` method (DQ-26 —
+collaborative filtering, a derivation over the `derivesFrom` corpus `[dt-follow, dt-rating]`). It is
+NOT a topology and does NOT tick `topology:appview` — the line is *aggregation collects/merges,
+computation derives*. The engine is `origin:"community-template"` (see A3).
+
+**`external-id` field kind — first exercise.** #9's `dt-media.externalId` is the slate's first
+`external-id` field (DQ-25), authority-agnostic with `authorities:["tmdb","isbn","musicbrainz"]`.

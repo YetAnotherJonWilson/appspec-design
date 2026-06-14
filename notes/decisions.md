@@ -1448,3 +1448,217 @@ owned-`Place`). A "my reviews" view + review-card reuse (`view:multi`, `card:com
   status updated (cluster ratified; completion run runnable).
 - `notes/decisions-queue.md` — DQ-21..24 marked `promoted → 2026-06-08`.
 - `examples/queue.md` + `README.md` — #6 row + *Next up* (completion run runnable); re-date.
+
+## 2026-06-13 — #9 media identity (DQ-25): hybrid owned `Media` + an `external-id` field kind, authority-agnostic
+
+**Context.** #9 (media ratings + recommendations, the capstone) needs a shared identity for "the same
+movie/album/book" so two users' ratings converge — recommendations are only as good as that
+convergence. The co-spec left media identity parked (DQ-25): owned `Media` records (the #6 `Place`
+cousin) vs. an external-catalog id vs. system-id vs. defer. Owned-only fragments on popular titles
+(degrading the capstone's headline feature); pure-external loses queryable display metadata and forces
+one strained authority across three kinds (movie/music/book); system-id was already rejected for the
+*referenced-not-co-edited* case (DQ-22); defer fails the "user-visible data shape" bar (DQ-10/DQ-22).
+
+**Resolution — RESOLVED, two parts.**
+
+### Part 1 — an agreed co-spec extension grounds the direction (the DQ-24 precedent)
+
+Rather than the run inventing intent, the user + session co-specified the **rate flow** (in
+`examples/apps/09-media-ratings.md`): it opens with a **media-kind picker** (movie / music / book),
+then a **per-kind external-catalog lookup** (movie → **TMDB**, book → **ISBN**, music →
+**MusicBrainz**); the selected work yields `(kind, title, externalId)`. The app **creates-or-finds** an
+owned `Media { kind, title, externalId }` keyed by `externalId`; `Rating.media` references it. Making
+`kind` explicit up front **dissolves the "one authority across three kinds" objection** — the hardest
+part of DQ-25 — and the catalog **lookup is implementation** (meta-pattern); only the id *shape* is
+data. This also **resolves DQ-29** (the media-selection affordance: rate-flow = kind-picker → catalog
+search; read-flow = search over owned `Media` → media-detail **drill-down**, `parameterizes`
+view-target) and **fixes DQ-28's output type** (`getRecommendations` returns `list of Media`, owned).
+
+### Part 2 — the identity model: **hybrid**, with a new `external-id` field kind, authority-agnostic
+
+- **Hybrid (not owned-only, not external-only).** `Media` is **owned** (carries `kind`, `title` for
+  display and is queryable) **and** carries an **`externalId`** that is the convergence key. Records
+  citing the same catalog id reconcile; media without one degrades to owned-record identity. This is
+  the deliberate, conscious crossing of the **canonical-aggregator moat** (moat #4) — identity is
+  **federated to existing authorities**, not minted by a first-party registry.
+- **`externalId` is a new closed-set field kind `external-id`** (not plain `text`). It marks a
+  canonical external reference **structurally** — unlike the DQ-16 text-URL case, which carried no such
+  mark (that tradeoff is resolved the *other* way here, because identity convergence is load-bearing
+  for recommendations, where a URL was merely a display link). The stored value is an
+  `{authority, value}` pair; an appview groups by equal pairs.
+- **Authority-agnostic framework (DQ-25(b)).** The schema names **no** specific catalog. The field
+  carries an optional open-bottom **`authorities?: [string]`** constraint list (like enum `values` /
+  blob `accept`); #9's co-spec supplies `["tmdb","isbn","musicbrainz"]`. Which authority is valid for a
+  given record (movie→tmdb, etc., routed by the sibling `kind` enum) is **app-level validation**
+  (meta-pattern), not a schema constraint.
+
+**Closed out:** the **system-id** option (DQ-22's referenced-vs-co-edited reasoning) and the
+**pure-defer** option (user-visible data shape) are rejected, recorded for completeness.
+
+**What this sets.** The cross-repo entity-identity model for **"rate/annotate a shared external
+cultural entity"** apps: an owned record federating identity to an external catalog via a structural
+`external-id`, the framework staying authority-agnostic. Generalizes beyond #9's three kinds.
+
+### To apply
+
+- `schema/v0.md` — **DONE:** `external-id` added to the `fields[].type` closed set + lexicon mapping
+  (`→ object {authority, value}`); new optional `authorities?: [string]` (open-bottom, framework names
+  none); the structural-mark vs. plain-`text` note (DQ-16 tradeoff resolved the other way).
+- `examples/apps/09-media-ratings.md` — **DONE:** *Agreed co-spec extension* authored; status note +
+  Resume bullets reflect DQ-25 direction, DQ-29 resolved, DQ-28 output fixed.
+- `notes/decisions-queue.md` — DQ-25 marked `promoted → 2026-06-13`; DQ-29 `RESOLVED`; DQ-28 narrowed
+  to multi-input signature; DQ-26/DQ-27 still open.
+- `notes/wizard-flow.md` — **TODO (next):** T9 offers `external-id` (with the `authorities` sub-flow);
+  T9-media/identity routing note. *(Pending — propagate before wrap-up so flow does not lag schema.)*
+- `notes/open-questions.md` — the canonical-aggregator-moat note: media-identity sliver resolved
+  (federated + authority-agnostic); broader moat stance unchanged. *(Update at wrap-up.)*
+- `examples/queue.md` + `README.md` — #9 row reflects DQ-25/29 settled, DQ-26/27/28 open; re-date at
+  wrap-up.
+
+## 2026-06-13 — #9 computed recommendations (DQ-26, OQ5 CLOSED): `served:"computed"` marker + engine location on the method
+
+**Context.** #9's r4 ("see recommendations") is realized by a computed method `getRecommendations` —
+the slate's first **computed derivation** (collaborative filtering over aggregated ratings + the
+follow graph), as opposed to #6's **aggregation** (`getReviewsForPlace`, which only collects existing
+records). Threading was already settled (DQ-23: the component binds the method), but two
+computed-specific questions blocked authoring, and this is **OQ5's named test case** — its
+engine-location answer feeds #7's overload-split (DQ-1).
+
+**Resolution — RESOLVED, two parts. Closes OQ5.**
+
+### (a) A new `served:"computed"` marker — derivation, distinct from aggregation
+
+`served` now admits **`"appview" | "computed"`**. `appview` (DQ-21) marks a server-side cross-repo
+**aggregation** (collect/merge existing records); `computed` (new) marks a server-side **derivation**
+(values present in no source record — recommendations, rankings, digests). The methods construct
+exists to make exactly this distinction visible; `computed` is the **computed parallel to DQ-21's
+aggregation marker**. **Only `served:"appview"` ticks the `topology:appview` coverage axis** — a
+`computed` method does not, so #9's recommendation method does not mis-tick or conflate the two
+server-side kinds. The line is clean: *aggregation collects/merges, computation derives*. Cost: one
+closed-top `served` growth, on first sighting of a computed derivation.
+
+### (b) Engine location modeled on the *method*, not the display component — community-capable
+
+The recommendation engine may be **first-party** (default) or a **community computed component**
+(`origin:"community-template"` + `provenance`). The structural wrinkle — `origin`/`provenance` had
+lived on **components** (UI realizations, DQ-7), but the engine is a **method's logic** — is resolved
+by **lifting `origin`/`provenance` onto computed `methods[]`** (optional; omitted ⇒ first-party; same
+`provenance` shape `{templateNsid, version, params}` as components). The engine **is** the method's
+logic, so provenance's honest home is the method; the display component (`c-recommendations`) stays a
+normal first-party UI read that binds the method. This mirrors how DQ-23 broadened methods to carry an
+input. The **algorithm itself stays implementation** (meta-pattern) — provenance records *where the
+engine came from*, not *what it does*.
+
+#9 is authored with the **community computed component** path (the moat-#4 extensibility story the
+capstone exists to demonstrate; the canonical "match my interests with similar users" engine is a
+naturally shareable artifact), exercising `origin:"community-template"` on the computed method. This is
+the engine-location data point #7's DQ-1 was waiting on.
+
+**Tensions noted at ratification (accepted):** (1) introducing community-template machinery in the
+capstone slightly softens #7's isolation of it — accepted because the queue explicitly sequences #9's
+engine-location resolution to *feed* DQ-1, so deciding it here is intended; (2) lifting
+`origin`/`provenance` to methods is a real (small) schema move on first sighting — accepted as the
+honest structural home.
+
+**What this sets.** The model for every **computed-derivation** app (recommendations, rankings,
+digests): a `served:"computed"` method whose engine is first-party or a sourced community computed
+component, provenance on the method. Closes OQ5 (where computed logic lives + how the spec marks it).
+
+### To apply
+
+- `schema/v0.md` — **DONE:** `served?: "appview" | "computed"` (+ the aggregation-vs-derivation line and
+  the axis-tick rule); `methods[].origin?` + `methods[].provenance?` added (engine location; provenance
+  on the method); KEY/OQ5 note marked CLOSED.
+- `notes/decisions-queue.md` — DQ-26 marked `promoted → 2026-06-13`.
+- `notes/wizard-flow.md` — **TODO (next):** T16 authors `served:"computed"` for a derivation and the
+  `origin`/`provenance` engine-location sub-flow (first-party vs. community computed component).
+  *(Pending — propagate before wrap-up so flow does not lag schema.)*
+- `notes/open-questions.md` — **TODO (wrap-up):** **OQ5 CLOSED** (engine location resolved: first-party
+  default | community computed component, provenance on the method); keep the line for history.
+- `examples/apps/09-media-ratings.md` — **TODO (wrap-up):** Resume bullets — DQ-26 resolved; the
+  recommendation method authored as `served:"computed"`, community engine.
+- `examples/queue.md` + `README.md` — #9 row reflects DQ-26 settled (DQ-27 + DQ-28 multi-input still
+  open); re-date at wrap-up.
+
+## 2026-06-13 — #9 follow list (DQ-27): LIVE read-appview; OQ6 seed-into-owned deferred to #8
+
+**Context.** #9's r3 reads "the list of people I follow," and a2 says it is "pre-seeded from my Bluesky
+follows" — ambiguous between a **live read** of `app.bsky.graph.follow` (#5's model, owns nothing) and
+a **seed-into-owned editable collection** (a new ingestion/data-origin disposition #5 never covered,
+OQ6's `external-sync` family). The disposition changes `dt-follow`'s `source`/`topology` and whether a
+second owned type exists.
+
+**Resolution — LIVE read.** The user re-specified the intent as **live use of the current follows**
+(setting aside the "editable copy" reading). `dt-follow` is therefore `source: existing-lexicon`
+(`app.bsky.graph.follow`), `topology: read-appview`, projection `subject` (DID, `text`, required) — the
+exact #5/DQ-19 model, **now fully Green**, no new machinery. "Pre-seeded" is read as "the app uses your
+follows as the recommendation cohort," a live default.
+
+**OQ6 stays deferred to #8.** The seed-into-owned / data-origin (A8) facet — and its OQ7 re-sync-timing
+tail — is **not** modeled here; #8 (IRL-interests calendar) is the purpose-built isolated test case for
+it (slate isolation-ladder discipline; the opposite sequencing from DQ-26, where the queue explicitly
+routed #9's answer to feed #7). #9 thus reaches a self-contained true-document without waiting on #8.
+Should a future example need a curatable cohort, the seed-into-owned construct lands in #8 and #9 could
+be revisited to compose it (as #5 was re-authored after #6 generalized `parameterizes`) — so the
+live-read call forfeits nothing permanently.
+
+**What this sets.** Confirms `read-appview` (live, owns-nothing) composes unchanged into the capstone's
+mixed-topology setting; keeps the data-origin facet a single isolated question for #8.
+
+### To apply
+
+- `schema/v0.md` — **no change** (reuses #5's ratified `read-appview` + existing-lexicon projection).
+- `notes/decisions-queue.md` — DQ-27 marked `promoted → 2026-06-13` (resolved LIVE; OQ6 → #8).
+- `notes/open-questions.md` — **TODO (wrap-up):** OQ6 stays OPEN, narrowed to #8; note #9 took the
+  live-read branch (did not exercise seeding).
+- `examples/apps/09-media-ratings.md` — **TODO (wrap-up):** Resume — `dt-follow` Green (live read);
+  DQ-27 resolved; no owned `Person` type.
+- `examples/queue.md` + `README.md` — #9 row: DQ-25/26/27/29 settled; **only DQ-28 (multi-input
+  signature) remains**; re-date at wrap-up.
+
+## 2026-06-13 — #9 multi-input computed method (DQ-28): a `derivesFrom?: [dataTypeId]` corpus slot, distinct from `input`
+
+**Context.** `getRecommendations` is computed from **two** data dependencies — the follow list
+(`dt-follow`) and the followed users' aggregated ratings (`dt-rating`). But `methods[].input?` is a
+**single** `{dataTypeId}` (DQ-23 added exactly one, for #6's single-place query). The first computed
+method with more than one data dependency had no signature shape; it sets the model for every
+join/cross-reference/digest endpoint.
+
+**Resolution — a new `derivesFrom?: [dataTypeId]` slot on computed methods.** The reframing that
+settles it: DQ-23 gave `input` a precise meaning — the **per-call parameter the caller supplies**
+(runtime value rides a `parameterizes` edge). `getRecommendations` is "for me": the follow list and
+ratings are **not user-selected per-call parameters** — they are the **data corpus the engine derives
+over**, both derived from the ambient current user. So `getRecommendations` has **no `input`** and a
+multi-type corpus. Cramming the corpus into a broadened `inputs?: []` would mislabel it as caller
+parameters and overload DQ-23's distinction. Instead, computed methods gain a sibling:
+
+- **`derivesFrom?: [dataTypeId]`** — the dataType ids a `served:"computed"` derivation reads over.
+  `getRecommendations.derivesFrom = ["dt-follow","dt-rating"]`; its `input` is absent.
+
+Properties: **(1)** `input?` keeps DQ-23's parameter meaning intact (absent here, correctly). **(2)**
+The dependency is **visible** — the spec shows #9's read-appview + appview → computed architecture (the
+capstone's headline structure), defeating the "hide it as ambient engine context" option's invisibility
+cost. **(3)** It is a **pure static declaration** — the corpus is read server-side by the engine (access
+is implementation, meta-pattern), so it needs **no `parameterizes` edge**, which stays the
+one-producer→one-consumer UI case (avoiding the edge option's multiplicity overload). **(4)** Pairs
+semantically with `served:"computed"` (a derivation *derives from* its sources).
+
+**Rejected:** broadening `input` to a list (conflates parameter and corpus — the lighter option,
+declined in favor of the honest factoring, since `getRecommendations` exposes that they are different
+things); the implicit-engine-context option (loses dependency visibility); the per-input
+`parameterizes` edges option (overloads the edge with a multiplicity it was not designed for, and
+pushes static signature onto edges — against DQ-23).
+
+**What this sets.** The model for multi-dependency computed/derived endpoints: a static
+`derivesFrom` corpus declaration, orthogonal to the `input` parameter, server-side access as
+implementation. With DQ-28 settled, #9's computation layer is fully authorable.
+
+### To apply
+
+- `schema/v0.md` — **DONE:** `methods[].derivesFrom?: [string]` added (corpus, distinct from `input`;
+  static declaration, no edge; pairs with `served:"computed"`).
+- `notes/decisions-queue.md` — DQ-28 marked `promoted → 2026-06-13` (DQ-25..29 all now resolved).
+- `notes/wizard-flow.md` — **DONE (this session):** T16 authors `derivesFrom` for a multi-corpus
+  computed method (alongside `served:"computed"` + `origin`/`provenance`); T9 offers `external-id`.
+- `examples/apps/09-media-ratings.md` + `examples/queue.md` + `README.md` — updated by the completion
+  run + wrap-up.

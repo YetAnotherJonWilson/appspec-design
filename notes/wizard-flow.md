@@ -317,7 +317,8 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Response mode:**
   - Field name: `select-from-prior-text` or `free-text`.
   - Field type: `closed-choice` over `text` / `number` / `yes-no` / `date` / `enum` /
-    **`file / media`** (a *router*, DQ-16) / **`a list of …`** (the `object-list` router, DQ-15),
+    **`file / media`** (a *router*, DQ-16) / **`a list of …`** (the `object-list` router, DQ-15) /
+    **`a reference to an external catalog`** (the `external-id` router, DQ-25),
     plus `reference to <existing type>` for **each existing DataType in the spec** —
     these reference options only appear when ≥1 other type exists. (See OQ-flow-2
     for the field-type list.) The decisions.md prompt "does it relate to something
@@ -325,9 +326,10 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
     reference options, not as a separate question.
 - **Mutation:** adds a field to the type. If a reference option is chosen, adds a
   typed edge to that DataType. If `enum` is chosen, sub-flows into T9-enum; if
-  `file / media`, into **T9-media**; if `a list of …`, into **T9-object**.
-- **Queues:** T9 again (offer another field), T9-enum / T9-media / T9-object (per the
-  chosen branch), or exit sub-flow.
+  `file / media`, into **T9-media**; if `a list of …`, into **T9-object**; if
+  `a reference to an external catalog`, into **T9-external-id**.
+- **Queues:** T9 again (offer another field), T9-enum / T9-media / T9-object / T9-external-id
+  (per the chosen branch), or exit sub-flow.
 - **Existing-lexicon (DQ-19, 2026-06-04):** T9 is **skipped/deferred** when the data type's
   `source: "existing-lexicon"` — the user authors no fields, because the shape is owned by the
   published lexicon. The field set is instead **accreted at T12**: each component that binds this
@@ -385,6 +387,28 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Mutation:** sets `type: "object-list"` with a nested `fields[]`. Ordering is **positional**
   (array order) — no `order` field is added.
 - **Queues:** back to T9 (offer another field on the parent) or exit sub-flow.
+
+#### T9-external-id — Author a canonical external-catalog reference (`external-id`)  *(grounded — decisions.md 2026-06-13 / DQ-25)*
+
+- **Trigger:** the user picked `a reference to an external catalog` (the external-id router) as the
+  field type in T9.
+- **Framing:** use this when records must agree on the identity of a **shared external entity** so two
+  users referring to "the same thing" converge — a movie, a book, an album — by citing a canonical id
+  from an existing catalog. This is the **convergence key** an appview groups by (the
+  canonical-aggregator-moat key); unlike a plain `text` id it is *structurally* marked as a canonical
+  external reference. (For an internal entity you own, use a `reference to <type>` instead; for a bare
+  link with no identity role, a plain `text`/URL field.)
+- **Prompt:** "Which external catalogs can identify this? Name each authority (e.g. `tmdb`, `isbn`,
+  `musicbrainz`)." → optional authority list.
+- **Response mode:** `free-text`, repeated (one authority namespace at a time); may be left empty
+  ("any authority").
+- **Mutation:** sets `type: "external-id"`; if any authorities were named, sets
+  `fields[].authorities: [string]` (open-bottom, domain-supplied — the framework names none,
+  authority-agnostic, DQ-25(b)). The stored value is an `{authority, value}` pair; convergence is by
+  equal pairs. Which authority is valid for a given record (e.g. movie→tmdb, routed by a sibling enum)
+  is **app-level validation** (meta-pattern), not authored here; the catalog **lookup mechanism** is
+  implementation.
+- **Queues:** back to T9 (offer another field) or exit sub-flow.
 
 ### T13 — Set the data type's topology  *(grounded — decisions.md 2026-05-28 / DQ-8 + DQ-12)*
 
@@ -571,36 +595,52 @@ It runs after a view's requirements are defined and before T12 realizes each com
   edge** (T11 species B) — superseding the former "app-level wiring, no schema edge" (DQ-20b), now
   revised (`decisions.md` 2026-06-07).
 
-### T16 — Author an appview query method and bind it to its read  *(grounded — decisions.md 2026-06-08 / DQ-21 + DQ-23; the first `methods[]` template)*
+### T16 — Author an appview-aggregation or computed-derivation query method and bind it to its read  *(grounded — decisions.md 2026-06-08 / DQ-21 + DQ-23; extended 2026-06-13 / DQ-26 + DQ-28 for the computed case)*
 
-Fires when a `read` is served by a **server-side aggregation** rather than a direct read of an
-owned/external type — the appview case (#6: "all reviews of a given place, aggregated across
-everyone"). The first template to author a `methods[]` node.
+Fires when a `read` is served by a **server-side method** rather than a direct read of an
+owned/external type — two species: an **appview aggregation** (#6: "all reviews of a given place,
+aggregated across everyone" — collect/merge existing records) and a **computed derivation** (#9: "match
+my interests with similar users" — derive values present in no source record). The first template to
+author a `methods[]` node.
 
-- **Trigger:** a `read` requirement whose data arrives via an appview aggregation (the co-spec names a
-  query, e.g. `getReviewsForPlace`), reached from T6 when the read's source is an owned type aggregated
-  across many writers. A direct read of a single-writer / external type does **not** fire T16 — it
-  binds the data type as usual.
+- **Trigger:** a `read` requirement whose data arrives via a server-side method (the co-spec names a
+  query, e.g. `getReviewsForPlace`, `getRecommendations`), reached from T6 when the read's source is an
+  aggregation across many writers **or** a derivation over one-or-more data corpora. A direct read of a
+  single-writer / external type does **not** fire T16 — it binds the data type as usual.
 - **Step 1 — declare the method:**
-  - **name** (`free-text`, re-supplied — `getReviewsForPlace`) + **kind** (`closed-choice`
-    `query`/`procedure`; an aggregation read is `query`).
-  - **served** (`closed-choice`): mark `served: "appview"` when the query is answered by a server-side
-    cross-repo aggregation — the marker that this is owned-appview infra (DQ-21). A purely local
-    computed method leaves it unset.
+  - **name** (`free-text`, re-supplied — `getReviewsForPlace` / `getRecommendations`) + **kind**
+    (`closed-choice` `query`/`procedure`; both species here are `query`).
+  - **served** (`closed-choice` — `appview` / `computed` / unset): `served:"appview"` when answered by
+    a server-side cross-repo **aggregation** (owned-appview infra, DQ-21); `served:"computed"` when the
+    query **derives** values present in no source record (DQ-26 — recommendations, rankings, digests).
+    The line: *aggregation collects/merges, computation derives.* **Only `appview` ticks the
+    `topology:appview` axis** — `computed` does not. A purely local computed field leaves it unset.
   - **returns** (`select-from-prior` over data types + a list yes/no): e.g.
-    `{ dataTypeId: dt-review, list: true }`.
-  - **input** (`select-from-prior`, optional — DQ-23): the query's parameter, e.g.
-    `{ dataTypeId: dt-place }`. This is the *static signature*; the runtime value is wired by
-    `parameterizes` (T11).
-- **Step 2 — bind it to the read component:** the read component surfacing the aggregation sets
+    `{ dataTypeId: dt-review, list: true }` / `{ dataTypeId: dt-media, list: true }`.
+  - **input** (`select-from-prior`, optional — DQ-23): the per-call **caller parameter**, e.g.
+    `getReviewsForPlace` → `{ dataTypeId: dt-place }`. The *static signature*; runtime value wired by
+    `parameterizes` (T11). May be **absent** (e.g. `getRecommendations` — subject is the ambient
+    current user, not a selected parameter).
+  - **derivesFrom** (`select-from-prior`, multi, **only when `served:"computed"`** — DQ-28): the
+    dataType ids the derivation reads **over** (its corpus) — distinct from `input`. E.g.
+    `getRecommendations.derivesFrom = [dt-follow, dt-rating]`. A **pure static declaration** — the
+    corpus is read server-side by the engine (access is implementation), so it needs **no**
+    `parameterizes` edge. Keeps the read-appview + appview → computed data-flow visible.
+  - **engine location** (`closed-choice`, **only when `served:"computed"`** — DQ-26): `origin`
+    `first-party` (default — framework/app-supplied engine; leave unset) or `community-template` (a
+    shareable community computed component, moat-#4). If `community-template`, author `provenance`
+    `{ templateNsid, version, params }` (same shape as `components[].provenance`). The engine **is** the
+    method's logic, so provenance lives on the **method**, not the display component (which stays a
+    normal first-party read binding this method). The **algorithm itself is implementation**.
+- **Step 2 — bind it to the read component:** the read component surfacing the method sets
   `bindings.methodIds: [<method>]` (DQ-23 / P7 — the component binds the **method**, render derived
   from `returns`), rather than binding the raw output data type (reachable via `returns.dataTypeId`).
 - **Mutation:** creates the `methods[]` node; sets `bindings.methodIds` on the consuming read component.
 - **Queues:** T11 (parameter edge) when the query's `input` value comes from a selection affordance
-  (a drill-down place-detail, or a search input — DQ-24).
-- **Engine is implementation:** T16 declares the I/O **shape** only; the cross-repo merge logic is out
-  of declarative scope (meta-pattern). Whether a *computed* engine (e.g. #9 recommendations) is
-  first-party or community is OQ5's remaining open sliver.
+  (a drill-down detail, or a search input — DQ-24). **Not** queued for `derivesFrom` corpora (no edge).
+- **Engine is implementation (OQ5 CLOSED 2026-06-13):** T16 declares the I/O **shape**, the **corpus**
+  (`derivesFrom`), and the **engine location** (`origin`/`provenance`) — but the aggregation-merge or
+  derivation **algorithm** stays out of declarative scope (meta-pattern).
 
 ## Onboarding sub-flow (sequential — Mermaid)
 

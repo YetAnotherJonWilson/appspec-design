@@ -1572,3 +1572,365 @@ linked OQ/P, without replaying the run.
 - **Blocks:** the reviews-read component's view placement and the v1↔(place-detail) transition (or
   the in-place input→read wiring); #6's read-side UI; #6 reaching `complete`. Does **not** block
   a1/a2/r1/r2 as Green nodes. The `parameterizes` edge remains coverage debt until this resolves.
+
+### DQ-25 — Media identity across repos: owned `Media` records (cross-repo ref, the #6 `Place` cousin), an external-catalog id, or system-id — so two users rate "the same movie"?
+
+- **Raised by:** example #9 (`examples/apps/09-media-ratings.md`) — 2026-06-13. The capstone's
+  core modeling problem; pre-identified in the brief ("Media identity — canonical/external
+  reference. BLOCK").
+- **Status:** **`promoted → 2026-06-13`** (decisions.md 2026-06-13). RESOLVED in full: the **hybrid,
+  kind-discriminated** option below, grounded by a co-spec extension (the DQ-24 precedent) — owned
+  `Media {kind, title, externalId}` + `externalId` convergence key, catalog per kind (movie → TMDB,
+  book → ISBN, music → MusicBrainz). Both residual sub-questions ratified: **(a)** `externalId` is a
+  **new `external-id` closed-set field kind** (`{authority, value}`, structural mark — not plain
+  `text`); **(b)** the framework stays **authority-agnostic** (open-bottom `authorities?: [string]`;
+  the app supplies `["tmdb","isbn","musicbrainz"]`). Schema updated; `external-id` added to
+  `fields[].type`. **system-id** and **pure-defer** closed out. Knock-on: **DQ-29 resolved**, **DQ-28**
+  output type fixed. See the *Update (2026-06-13)* note at the end of this entry.
+- **Maps to:** a new modeling-fork question for cross-repo **entity identity in an aggregated
+  (appview) setting** — the **direct cousin of DQ-22** (#6's place identity), which itself noted
+  "the capstone's media-identity question is the same family one size up." Touches `dataTypes[]`
+  shape (whether a `Media` type exists; whether a new external-/canonical-id field kind is needed)
+  in `schema/v0.md`. The schema's `mergeIdentity` is **scoped to multi-writer-merge only**;
+  `reference.refTarget` (DQ-22) now admits cross-repo AT-URIs. Grounded against `wizard.ts`: still
+  **no** canonical-entity / external-catalog identity primitive (`RecordType.source` is only
+  `new|adopted`). Matches the example's pre-identified **Media identity** wall.
+- **What the run hit:** classifying r1 (`do-data`, "record a rating of media") and attaching its
+  data type (`Rating`) reaches the **`Rating.media` reference** in T9. The co-spec requires that two
+  users rating the same movie produce ratings the appview can **group under one media identity**
+  ("check if they have ratings of media … compile those records"). For that, "this movie" needs a
+  shared identity every rater agrees on — but the co-spec does not say what a piece of media *is* in
+  the data model (the sketch parks it: "a community lexicon for 'a movie' or an external-catalog
+  reference (IMDb/ISBN/MusicBrainz)"). `Rating.media` and the `getRatingsForMedia` input cannot be
+  authored without the identity model. **This differs from DQ-22** in two ways the brief flags: (i)
+  media has a *natural external canonical authority* (IMDb / ISBN / MusicBrainz) that places largely
+  lacked, and (ii) it spans **three kinds** (movie / music / book), each with a different catalog —
+  so a single owned `Media` type and a single external authority are both strained.
+- **Options:** (laid out; no recommendation.)
+  - **Owned `Media` records, cross-repo reference (the ratified DQ-22 `Place` shape).** A `Media`
+    data type (`single-writer`, `source: new`), `Media.kind: enum["movie","music","book"]`,
+    `Media.title: text` (+ identity fields); `Rating.media` is a cross-repo `reference → Media`
+    (an AT-URI strong ref, possibly into another user's repo — the DQ-22 mechanism). Duplicates
+    (two users add "Inception" → two `Media` records) handled by **search-before-create** app-UX
+    (the DQ-24 / DQ-29 component-target `parameterizes`). Pro: directly reuses the ratified #6
+    machinery (no new primitive); hits `card:multi-datatype`; `Media` is queryable owned data;
+    consistent identity direction. Con: the duplicate-media problem is *worse* than duplicate-place
+    (a hugely popular title gets many owned-`Media` records before reconciliation; recommendations
+    over fragmented media ids are degraded — and recommendations are #9's whole point); ignores the
+    real external canonical authorities that exist for media.
+  - **External-catalog canonical id (no owned `Media` type, or `Media` keyed by it).** Media is
+    identified by an external id (IMDb tt-id / ISBN / MusicBrainz MBID), carried on `Rating`
+    (`Rating.mediaId: text` or a new `external-id` field kind, perhaps `+ mediaKind: enum`). Two
+    ratings group iff `mediaId` matches. Pro: globally agreed *by construction* — every rater of the
+    same movie uses the same IMDb id, so the appview groups cleanly with **no duplicate problem**
+    (exactly what recommendations need); lightest model. Con: introduces dependence on an external
+    identity authority the framework does not model (which catalog per kind? what id format? this is
+    a real **canonical-aggregator-moat** question — see *At stake*); a plain `text` id carries no
+    structural "this is a canonical external id" mark (the DQ-16 text-URL tradeoff, one level up); a
+    new `external-id` field kind would be a closed-top field-set extension; loses owned media
+    metadata unless separately modeled; needs **three** catalogs (movies/music/books) — does one
+    `external-id` field span them, or one per kind?
+  - **Hybrid: owned `Media` *with* an optional external-catalog id field.** `Media` is owned
+    (queryable, has a title/kind), AND carries an optional `externalId` so records that cite the same
+    catalog id reconcile. Pro: queryable owned data + a convergence key; degrades gracefully (media
+    with no external id falls back to owned-record identity). Con: most schema surface; the
+    convergence rule (group by externalId when present, else by owned id) is a new merge-ish
+    semantic; "which catalog" question persists; partial adoption fragments anyway.
+  - **system-id (the subtractive-identity merge primitive).** Reuse `mergeIdentity:"system-id"` so a
+    `Media` first created by A and referenced by B groups under one framework id. Pro: reuses a
+    ratified primitive. Con: **DQ-22 explicitly rejected system-id for the reference case** — system-id
+    is for *co-edited merge* records, and media (like a place) is *referenced, never co-edited*; this
+    option is recorded for completeness but cuts against the just-ratified #6 reasoning.
+  - **Defer (out-of-scope, meta-pattern).** Declare `Rating` references "a media"; the identity
+    scheme is implementation. Con: media identity is **user-visible data shape** that determines what
+    `Rating.media` *is* and what the appview groups by — the same objection that defeated out-of-scope
+    for DQ-10 / DQ-22.
+- **At stake:** the **cross-repo entity-identity primitive for media in the aggregated/computed
+  setting**, and with it whether the framework takes a position on **external canonical catalogs** —
+  which is the **canonical-aggregator moat** (moat #4) surfacing in the data model: recommendations
+  are only as good as media identity converges, so a wrong call here degrades the capstone's headline
+  feature. Sets the model for every "rate/annotate a shared external cultural entity" app. Coupled to
+  DQ-26 (recommendations consume media identity), DQ-28 (the method's output is `list of Media`), and
+  DQ-29 (selecting which media to view).
+- **What would resolve it:** a ruling on (a) owned `Media` vs. external-catalog id vs. hybrid vs.
+  system-id vs. defer; (b) if external, **which authority per kind** and whether a new `external-id`
+  field kind enters the closed field-type set; (c) whether/how this extends the identity slot to the
+  appview/computed setting. A `schema/v0.md` shape decision (the subagent does not edit the shape).
+- **Blocks:** `Rating.media` (the reference can't be authored); the `dt-media` type's very existence;
+  `getRatingsForMedia`'s input; `getRecommendations`'s output (`list of Media`); the rate-media form,
+  the ratings-read component, the recommendations component; #9's entire data + aggregation +
+  computation layer. Does **not** block a1/a2/a3, r1..r4 as Green nodes, or `Rating`'s scalar fields
+  (`score`, `note`) and `single-writer` topology.
+- **Update (2026-06-13) — co-spec extension narrows this to its residual.** The user + session agreed
+  the **hybrid, kind-discriminated** option (owned `Media {kind, title, externalId}` + `externalId`
+  convergence key; movie → TMDB / book → ISBN / music → MusicBrainz) as the DQ-25 *direction*, recorded
+  as an *Agreed co-spec extension* in `examples/apps/09-media-ratings.md`. Rationale: recommendations
+  (the capstone's headline feature) are only as good as media identity *converges*, which kills
+  owned-only (fragments on popular titles); pure-external loses queryable display metadata and forces a
+  single strained authority across three kinds; the hybrid keeps owned title/kind for display while the
+  external id converges, and **making `kind` explicit up front dissolves the "one authority across three
+  kinds" objection**. The catalog **lookup is implementation** (meta-pattern); only the id shape is data.
+  This consciously crosses the **canonical-aggregator moat** (federate to existing authorities, not a
+  first-party registry). **Still to ratify (the residual):** (a) `text` vs. a new `external-id` field
+  kind for `externalId`; (b) whether `schema/v0.md` names the three authorities or stays
+  authority-agnostic. Once (a)/(b) land, `dt-media`'s field shape and `Rating.media` go Green. The
+  system-id and pure-defer options are **closed out** (rejected, as DQ-22 reasoning predicted). Knock-on:
+  **DQ-29 resolved**, **DQ-28** output type fixed (see those entries).
+
+### DQ-26 — Computed-recommendation method: engine location (first-party vs. community computed component) and the `served` marker for a *computed* (vs. aggregation) query
+
+- **Raised by:** example #9 (`examples/apps/09-media-ratings.md`) — 2026-06-13. **OQ5's named test
+  case** — the remaining open sliver after #6/DQ-23 resolved P7 threading. Pre-identified in the
+  brief ("OQ5 — computed-data threading (P7) and engine location. BLOCK") and in the schema's P7
+  note ("whether a *recommendation* engine is first-party or community is still open — test case #9").
+- **Status:** **`promoted → 2026-06-13`** (decisions.md 2026-06-13; **OQ5 CLOSED**). RESOLVED both
+  parts: **(a)** new **`served:"computed"`** derivation marker (distinct from `appview` aggregation;
+  does NOT tick `topology:appview`); **(b)** engine location modeled on the **method** via
+  `origin?:"first-party"|"community-template"` + `provenance` (lifted from components-only — the engine
+  is the method's logic). #9 authored with the **community computed component** path (moat-#4; feeds
+  #7/DQ-1). Schema updated (`served` value + `methods[].origin`/`provenance`).
+- **Maps to:** **OQ5** (`open-questions.md` — "where does the computed engine live: first-party vs.
+  community component," explicitly left open after the 2026-06-08 threading resolution) and the
+  **P7 remainder** (`schema/v0.md` — "the engine's home … stays open for #9"). Touches `methods[]`
+  (`served`) and `components[].origin`/`provenance` (`origin:community-template`) in `schema/v0.md`.
+  Distinct from DQ-23, which resolved *threading* (component-binds-method) and the *appview
+  aggregation* marker — DQ-26 is the **computed** case, which DQ-23 did not exercise (#6 had no
+  algorithm; it explicitly noted "the engine-location sub-question … stays open for #9").
+- **What the run hit:** r4 (`read`, "see recommendations") is realized by a computed method
+  `getRecommendations`. Threading is settled (the component binds the method, render derives from
+  `returns` — DQ-23). But two computed-specific questions block authoring the method:
+  - **(a) `served` marker.** #6 ratified `served: "appview"` = *server-side cross-repo aggregation*.
+    A recommendation is **not** an aggregation — it is a *computed derivation* (collaborative
+    filtering over the aggregated ratings + the follow graph). Does `getRecommendations` carry
+    `served:"appview"` anyway (it does run server-side, over many repos)? a **new** marker value
+    (e.g. `served:"computed"`)? or **no** marker (a plain computed query)? The A7 `topology:appview`
+    axis ticks on an appview-served method (DQ-21) — mis-marking a computed method as `appview` would
+    falsely tick that axis or conflate two different server-side things.
+  - **(b) Engine location (OQ5's open sliver).** Is the recommendation engine **first-party**
+    (framework/app-supplied) or a **community computed component** (`origin:community-template` with
+    `provenance`, the moat-#4 extensibility path the OQ5 lean floated)? The method declares I/O shape
+    (meta-pattern — the *algorithm* is implementation either way), but **where the implementation is
+    sourced** changes whether `provenance` is recorded and whether the read component's `origin` is
+    `community-template`.
+- **Options:** (laid out; no recommendation. Cite the OQ5 lean as *lean, not decided*.)
+  - **(a) `served` marker — three sub-options:**
+    - **Reuse `served:"appview"`.** Pro: it *is* server-side over many repos; no new value. Con:
+      conflates aggregation with computation; falsely ticks `topology:appview`; loses the
+      aggregation-vs-derivation distinction the methods construct otherwise makes visible.
+    - **New `served:"computed"` (or similar) value.** Pro: names the derivation honestly; keeps the
+      appview axis clean; gives the engine-location question (b) a home. Con: grows the closed-top
+      `served` set on first sighting; needs a clear line between "aggregation" and "computation"
+      (collaborative filtering aggregates *and* computes).
+    - **No `served` marker (plain computed query).** Pro: minimal; the method is just a declared
+      computed endpoint, logic out of scope (meta-pattern). Con: a validator can't tell a
+      heavy server-side recommendation engine from a trivial local computed field; loses the
+      where-does-this-run signal.
+  - **(b) Engine location — two sub-options:**
+    - **First-party / framework-supplied engine.** Pro: simplest; the method names the shape, the
+      app/framework supplies the algorithm; no provenance machinery. Con: forfeits the moat-#4
+      community-extensibility story for the canonical computed-app case; every app re-implements.
+    - **Community computed component (`origin:community-template` + `provenance`).** *Lean, not
+      decided* (OQ5, 2026-05-24: "engine likely an open-bottom component"). Pro: the recommendation
+      engine becomes a shareable, canonical, parameterized community artifact — extensibility at the
+      bottom layer where the moats live; reuses the ratified `origin:community-template` +
+      `provenance` slots (#7's committed-combo territory). Con: ties #9 to the community-template
+      machinery #7 isolates (which is itself gated on DQ-1, partly on #9's coverage); raises how a
+      *computed-method* engine (not a render component) carries provenance — the `origin`/`provenance`
+      slots live on **components**, but the engine is a **method**'s logic, so the home is ambiguous.
+- **At stake:** **OQ5's final resolution** — where computed logic lives and how the spec marks it.
+  Sets the model for every computed-derivation app (recommendations, rankings, digests). It is the
+  computed parallel to DQ-21's aggregation marker. A wrong call either conflates computation with
+  aggregation (mis-ticks the appview axis), forfeits the community-extensibility moat, or grows the
+  `served` set / provenance machinery prematurely. Coupled to DQ-28 (the same method's input shape)
+  and DQ-25 (its output type).
+- **What would resolve it:** a ruling on (a) the `served` marker for a computed (vs. aggregation)
+  query and (b) the engine's home (first-party vs. community computed component), with how
+  `origin`/`provenance` attach when the engine is a *method*'s logic rather than a component's render.
+  A `schema/v0.md` + `wizard-flow.md` decision (the subagent does not edit the shape).
+- **Blocks:** `m-get-recommendations` authoring and the `c-recommendations` component's realization;
+  #9's computation layer; OQ5's closure. Does **not** block r4 as a Green node. Note: this is the
+  decision #7's overload-split (DQ-1) was waiting on ("confirm #9's actual cardinality coverage
+  first") for the community-template question — its engine-location resolution feeds DQ-1.
+
+### DQ-27 — Follow list: seed-from-external into an editable owned list, or live read of the Bluesky appview?
+
+- **Raised by:** example #9 (`examples/apps/09-media-ratings.md`) — 2026-06-13. Pre-identified in
+  the brief ("Seed-from-external vs. live-read (the follow list) — OQ6. BLOCK") and the sketch
+  ("read from the appview, then seeded into an editable own list vs. read live — PARKED (OQ6)").
+- **Status:** **`promoted → 2026-06-13`** (decisions.md 2026-06-13). RESOLVED **LIVE read** — the user
+  re-specified intent as live use of current follows; `dt-follow` = `existing-lexicon` /
+  `read-appview` / projection `subject` (the exact #5 model, now Green, no new machinery). **OQ6
+  (seed-into-owned / A8 data-origin facet) stays OPEN, deferred to #8** (its isolated test case); #9
+  did not exercise seeding. No schema change.
+- **Maps to:** **OQ6** (`open-questions.md` — data origin: "external seeding is the same family";
+  the media-ratings "seed from Bluesky follows" thread is named there). Touches `dataTypes[]`
+  topology/source and the standing question of whether `read-appview` is a topology value or an
+  **A8 data-origin facet** (OQ6, still standing after #5). #5 set `read-appview` for a **pure live
+  read** (owns nothing); #9's a2 says the follow list is **"pre-seeded from my Bluesky follows"** —
+  *seeding* implies a one-time copy into owned, editable data, which is a **different** disposition
+  than #5's live read.
+- **What the run hit:** classifying r3 (`read`, "read the list of people I follow") and attaching its
+  data type at T6/T13. Two readings of "pre-seeded from my Bluesky follows" give two different graphs:
+  - **Live read (#5's model).** `dt-follow` is `source: existing-lexicon`
+    (`app.bsky.graph.follow`), `topology: read-appview`; the app reads the current follows live, owns
+    nothing. "Pre-seeded" is then just a UX phrasing for "defaults to your follows."
+  - **Seed-into-owned (a new disposition #5 did not cover).** The Bluesky follows are read **once**
+    and **copied** into an **owned, editable** data type (`source: new`, `topology: single-writer`)
+    the user then curates (add/remove people independent of their live Bluesky follows). This is an
+    **ingestion / data-origin** act (OQ6's `external-sync`/seeding family) that the framework does
+    **not** currently model — #5 only did pure live read.
+  The co-spec word "**pre-seeded**" leans toward seed-into-owned, but a2 also says "**use a list of
+  people I follow**" which reads as live use. The disposition is genuinely ambiguous and **changes
+  the data type's source + topology + whether a second owned type exists** — not a Green pick.
+- **Options:** (laid out; no recommendation.)
+  - **Live read (reuse #5 read-appview).** Pro: zero new machinery — exactly #5's ratified model;
+    follows stay current automatically. Con: the user can't curate the recommendation cohort
+    (remove a followed account from *just this app* without unfollowing on Bluesky); doesn't honor
+    "pre-seeded … editable" if that is the intent; recommendations are hostage to the live graph.
+  - **Seed-into-owned editable list (a new data-origin disposition).** A one-time ingestion copies
+    follows into an owned `single-writer` `Person`/`follow` collection the user curates. Pro: honors
+    "pre-seeded" + editability; the recommendation cohort is user-controlled and stable. Con:
+    introduces an **ingestion/seeding mechanism the framework does not model** (the OQ6 `external-sync`
+    family — *when* does the seed run? once? re-syncable? this is exactly OQ6/OQ7 territory); a new
+    data-origin facet or construct; more schema surface; the seed *logic* is implementation
+    (meta-pattern) but its *declared shape* (source = "seeded from app.bsky.graph.follow") has no slot.
+  - **Both, user-chosen (a `read-appview` source with an optional owned overlay).** Pro: maximal
+    flexibility. Con: most surface; defers the model; needs both mechanisms.
+  - **Defer the origin facet; record r3 as a read-appview read for now (the #5 default).** Pro:
+    unblocks the *read* descriptively. Con: if the intent is seed-into-owned, this mis-models it and
+    the OQ6 question (raised by this very thread) goes unanswered — the capstone was meant to force it.
+- **At stake:** whether the framework gains a **data-origin / ingestion (seeding) disposition** beyond
+  #5's pure live read — i.e. whether **OQ6 (data origin / A8 axis) resolves here or stays deferred to
+  #8**. Sets the model for every "seed an owned, editable working set from an external source" app
+  (a recurring social pattern). A wrong call either denies the user a curatable cohort (live-only) or
+  invents an ingestion construct the co-spec doesn't fully specify. Coupled to OQ7 (subscription/sync
+  over time) if the seed is re-syncable, and to #8 (the named OQ6 test case).
+- **What would resolve it:** a ruling on whether the follow list is a **live read-appview read** or a
+  **seeded owned collection** (and if seeded, whether the framework models the ingestion as an
+  A8 data-origin facet / a new construct, or treats only the declared origin while the sync logic is
+  meta-pattern implementation). Likely best decided **with #8** (the OQ6/A8 test case) since they are
+  the same family. A `schema/v0.md` + possibly `coverage-matrix.md` (A8) decision.
+- **Blocks:** `dt-follow`'s final `source`/`topology` and whether a second owned `Person` type
+  exists; the `c-follows` component; the recommendation method's follow-list input (DQ-28). Does
+  **not** block r3 as a Green node. Note: the existing-lexicon **projection** (`subject` field) is
+  authorable as Green *only* under the live-read reading; under seed-into-owned the owned type's
+  fields would be authored fresh (T9), so the projection is provisional on this.
+
+### DQ-28 — Multi-input computed method: `getRecommendations` consumes the follow list AND aggregated ratings, but `methods[].input?` is single-valued
+
+- **Raised by:** example #9 (`examples/apps/09-media-ratings.md`) — 2026-06-13. Surfaced beyond the
+  brief's four pre-identified walls (a genuinely new gap the capstone's *combination* forces).
+- **Status:** **`promoted → 2026-06-13`** (decisions.md 2026-06-13). RESOLVED via a new
+  **`derivesFrom?: [dataTypeId]`** corpus slot on computed methods — distinct from `input` (the
+  per-call caller parameter, DQ-23). `getRecommendations.derivesFrom = ["dt-follow","dt-rating"]`, no
+  `input` (subject = ambient current user). Visible dependency, pure static declaration (no
+  `parameterizes` edge — corpus read server-side, meta-pattern). The output-type half was already fixed
+  by the DQ-25 co-spec extension (`returns: {dataTypeId: dt-media, list: true}`). Schema updated.
+  **DQ-25..29 now all resolved.**
+- **Maps to:** the **`methods[]` construct** in `schema/v0.md` — specifically `input?: { dataTypeId }`
+  (DQ-23, 2026-06-08, broadened the inherited output-only `QueryMethod` to carry a **single** input
+  on queries). Grounded against `wizard.ts`: `QueryMethod` has **no input field at all** (verified),
+  and the v0 broadening added exactly one. A recommendation's **two-input** signature has no shape.
+  Adjacent to DQ-23 (which added the single input) and DQ-26 (the same method's engine/marker).
+- **What the run hit:** authoring `m-get-recommendations` at T16. The recommendation is computed from
+  **two** distinct data inputs: (i) **the follow list** (which people — `dt-follow`, DQ-27) and
+  (ii) **the aggregated ratings of those followed users** (`dt-rating` via the appview, DQ-25's media
+  grouping). v0's `input?: { dataTypeId }` expresses **one** input data type. The query's signature
+  cannot be declared without either picking *one* input (lossy — the method then doesn't self-describe
+  what it consumes) or extending the shape. #6's `getReviewsForPlace` had exactly one input
+  (`dt-place`), so the single-input shape sufficed there and the gap never surfaced.
+- **Options:** (laid out; no recommendation.)
+  - **Broaden `input?` to a list — `inputs?: [{ dataTypeId }]`.** Pro: directly expresses the
+    multi-input signature; small additive change; symmetric with how `returns` already exists; keeps
+    the method self-describing. Con: a schema-shape change to the methods construct on first sighting;
+    raises whether order/role of inputs matters (is one the "subject" and others "context"?); the
+    runtime values still need wiring (the follow list and ratings are themselves reads — do they ride
+    `parameterizes` edges, or are they implicit appview context?).
+  - **Single `input` = the primary subject; other inputs are implicit appview/engine context.**
+    Treat `getRecommendations`'s declared input as just the *user* (or nothing), and let the engine
+    pull the follow list + ratings as ambient server-side context (not declared inputs). Pro: no
+    schema change; matches the meta-pattern (the engine's data access is implementation). Con: the
+    method no longer self-describes what it depends on — the follow-list and ratings dependencies are
+    invisible to a validator/trace UI, exactly the visibility cost DQ-23(a) chose *against* when it
+    made the component bind the method.
+  - **Model each input as a `parameterizes` edge from its source read, no `input` list.** The
+    follows-read and ratings-read components `parameterize` the recommendations read. Pro: reuses the
+    generalized `parameterizes` edge; no methods-construct growth; the data flow is visible at the
+    component layer. Con: `parameterizes` was generalized for *one* producer→one consumer
+    (DQ-24/2026-06-07); multiple producers into one read is a new multiplicity; blurs the method's
+    *static signature* (DQ-23 deliberately kept signature on the method, runtime value on the edge —
+    this option pushes signature onto edges too).
+  - **Defer (resolve with DQ-26).** The multi-input shape only matters once the recommendation method
+    exists, which DQ-26 (engine/marker) and DQ-25 (output type) gate. Pro: avoids growing the
+    construct before its siblings settle. Con: leaves the method un-authorable.
+- **At stake:** whether the **methods construct expresses multi-input computed signatures** — the
+  first computed method with more than one data dependency. Sets the model for every multi-input
+  computed/derived endpoint (recommendations, joins, cross-references). A wrong call either grows the
+  construct prematurely, hides the method's dependencies (invisibility cost), or overloads
+  `parameterizes` with multiplicity it wasn't designed for. Coupled to DQ-26 (same method) and DQ-25
+  (output type) — likely decided together.
+- **What would resolve it:** a ruling on how a computed method declares **more than one input** —
+  broaden `input` to a list, treat extra inputs as implicit engine context, model them as
+  `parameterizes` edges, or defer. A `schema/v0.md` + `wizard-flow.md` (T16) decision.
+- **Blocks:** `m-get-recommendations`'s signature; the `c-recommendations` component; #9's
+  computation layer. Does **not** block r4 as a Green node.
+
+### DQ-29 — Media-selection affordance for the ratings read: the co-spec under-specifies *how* a user picks the media to view ratings for (the #6 DQ-24 cousin)
+
+- **Raised by:** example #9 (`examples/apps/09-media-ratings.md`) — 2026-06-13. Surfaced beyond the
+  brief's four pre-identified walls; the **direct analogue of #6's DQ-24** (place-selection
+  affordance), which needed a co-spec extension.
+- **Status:** **RESOLVED (2026-06-13) by an agreed co-spec extension** — exactly the DQ-24 unblock
+  shape (the Source intent under-specified the affordance; the user supplied it rather than the agent
+  inventing it). The extension (in `examples/apps/09-media-ratings.md`) names **both** affordances:
+  the **rate flow** opens with a **kind-picker → per-kind catalog search** (movie → TMDB / book → ISBN
+  / music → MusicBrainz); the **read flow** selects which media to view via a **search over owned
+  `Media` → media-detail drill-down**. With DQ-25's direction now **hybrid (owned `Media`)**, the
+  species is fixed: **view-target (drill-down)** for the read — the first option below. Only the
+  residual DQ-25 field-type call (`text` vs. `external-id`) gates Green authoring of the edge.
+- **Maps to:** the **`parameterizes`** edge + **T15** (component grouping) — both ratified
+  (`decisions.md` 2026-06-07) and exercised by #6 (DQ-24). Touches `components[].parameterizes` and
+  `bindings.requirementIds` (`schema/v0.md`). The **same shape** as DQ-24: a "select/identify an
+  entity, then read aggregated data about it" UI whose affordance the Definition does not name.
+- **What the run hit:** r2 reads "ratings of media … aggregated across everyone" — so the app must
+  let the user identify *which* media, and that selection must reach the ratings read (and the
+  `getRatingsForMedia` query input, DQ-25). This is exactly the `parameterizes` situation, and the
+  **species is ambiguous from the co-spec alone** (mirroring DQ-24):
+  - **View-target (drill-down):** if media is owned/listable (DQ-25 option 1, owned `Media`), a media
+    list → media-detail view where selecting a media drill-down-parameterizes the detail holding the
+    ratings read. But the co-spec **describes no media-browsing list** (it is sketch/coverage
+    material, not the agreed Source intent) — asserting one **invents intent**.
+  - **Component-target (do-ui input → read):** if media is an external id (DQ-25 option 2), a
+    media-search input that `parameterizes` an in-place ratings-read. The co-spec **describes no
+    search input either**.
+  In short: the Source intent establishes the ratings read **is parameterized by a media**, but does
+  **not** specify the **selection affordance** — so the species can't be chosen without inventing
+  intent, and (as in DQ-24) the choice is **entangled with DQ-25** (owned `Media` ⇒ drill-down
+  natural; external id ⇒ input natural).
+- **Options:** (laid out; no recommendation. The first two require a co-spec extension to choose
+  honestly — exactly the DQ-24 resolution shape.)
+  - **Drill-down (view-target) over an owned `Media` collection — needs a co-spec extension.** A
+    media list whose item-selection `parameterizes` a media-detail view holding the ratings read.
+    Pro: exercises the drill-down species; `card:req-fanin` (media-detail serves "see media" + "see
+    its ratings"); natural if DQ-25 picks owned `Media`. Con: invents a media-browsing UI the
+    co-spec doesn't name; presumes DQ-25's owned-`Media` answer.
+  - **Do-ui input → read (component-target) — needs a co-spec extension.** A media search/filter
+    input `parameterizing` an in-place ratings-read. Pro: re-exercises the component-target species;
+    natural if DQ-25 picks external id; supports the search-before-create dedup an owned-`Media`
+    model would also need. Con: invents a search input the co-spec doesn't name; presumes the
+    external-id (or owned-with-search) answer.
+  - **Defer; record the parameterization abstractly until DQ-25 and a co-spec selection-affordance
+    extension.** Note the ratings read is media-parameterized (Green descriptively) but **do not draw
+    the edge** until DQ-25 fixes identity and the co-spec is extended to name the affordance. Pro: no
+    invented intent. Con: #9's read-side UI is unbuildable until resolved.
+- **At stake:** whether #9 **exercises the media-selection `parameterizes` edge** (and which species),
+  and whether doing so needs a **co-spec extension** (the Source intent under-specifies it — exactly
+  the DQ-24 precedent, where the honest unblock was a user-authored extension, not invention). Sets
+  how the social half of the slate handles "identify an entity, then read aggregated/computed data
+  about it." The species is **not free** — DQ-25 determines it.
+- **What would resolve it:** (a) DQ-25 (owned `Media` ⇒ drill-down; external id ⇒ input) and (b) a
+  **co-spec extension** naming the media-selection affordance (a browsable media list, or a
+  search/filter input) — product intent the agent may not invent (per the DQ-24 precedent). With
+  both, the species follows and the edge is Green.
+- **Blocks:** the ratings-read component (`c-ratings-for-media`) view placement and its
+  `parameterizes` species; #9's read-side UI. Does **not** block a1/a2/r1/r2 as Green nodes.
