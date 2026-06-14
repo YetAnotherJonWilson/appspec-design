@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-06-08._
+_Updated 2026-06-13._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -18,18 +18,42 @@ them. A first schema cut exists at **`schema/v0.md`** — grounded in the canoni
 existing wizard's types, with OQ-governed slots left as explicit holes.
 
 The example slate is **finalized at nine apps**, sequenced by an isolation ladder
-(`notes/decisions.md`, 2026-05-24). **#4** (static info page), **#1** (single-user grocery),
-**#2** (shared grocery), **#3** (meditation timer), **#5** (Bluesky feed viewer), and **#6**
-(public reviews board) are `complete`. #3 closed on 2026-06-01 across its remaining Reds (DQ-15 embedded `object-list`;
-DQ-16 `blob`-or-URL media; DQ-17 `external-media` content-node, scoped to static embeds; open
-`componentType` accepted as terminal; DQ-18 — a7 resolved to a saved video library, data-bound
+(`notes/decisions.md`, 2026-05-24). **Seven of nine are now `complete`:** **#4** (static info page),
+**#1** (single-user grocery), **#2** (shared grocery), **#3** (meditation timer), **#5** (Bluesky feed
+viewer), **#6** (public reviews board), and — as of 2026-06-13 — **#9** (media ratings +
+recommendations, the **capstone**). #3 closed on 2026-06-01 across its remaining Reds (DQ-15 embedded
+`object-list`; DQ-16 `blob`-or-URL media; DQ-17 `external-media` content-node, scoped to static embeds;
+open `componentType` accepted as terminal; DQ-18 — a7 resolved to a saved video library, data-bound
 `componentType:"open"` player) over two completion runs. **#5** closed on 2026-06-04 — its first
 run isolated **read-appview** and blocked on DQ-19/DQ-20; both ratified (DQ-19: an
 `existing-lexicon` type's `fields[]` is a **declared projection accreted by component binding**,
 keeping the doc self-contained; DQ-20: no-data `do-ui` = `open`-terminal). **#6** (public reviews
 board) closed on 2026-06-08 — its first run blocked on the appview cluster (DQ-21..24); all four were
-ratified and the completion run authored the graph (see below). **#7–#9** have pre-specs in
-`examples/apps/`.
+ratified and the completion run authored the graph (see below). **#9** (the capstone) closed on
+2026-06-13 — composing #5's read-appview + #6's owned appview aggregation and adding the genuinely-new
+computed/identity layer (DQ-25..29 ratified; OQ5 closed; see below). **Only #7 and #8 remain** —
+both `pre-spec` in `examples/apps/`.
+
+**2026-06-13 — #9 capstone complete; DQ-25..29 ratified, OQ5 closed** (`decisions.md` 2026-06-13).
+The capstone's first run composed #5 (live read-appview Bluesky follows) + #6 (owned appview ratings
+aggregation) cleanly at the seam, then surfaced five entangled Reds in the genuinely-new computed/
+identity layer. All five ratified this session: **DQ-25** — media identity is a **hybrid,
+kind-discriminated** model: an owned `Media {kind, title, externalId}` plus a new **`external-id`**
+field kind (`{authority, value}`, authority-agnostic — the framework names no catalog; #9 supplies
+TMDB/ISBN/MusicBrainz), federating identity to external catalogs (a conscious canonical-aggregator-moat
+crossing). **DQ-26** — a computed derivation is marked **`served:"computed"`** (distinct from `appview`
+aggregation; does not tick `topology:appview`), and its **engine location** lives on the *method*
+(`origin`/`provenance` lifted onto computed methods); #9's recommender is a **community computed
+component** — **closing OQ5** and feeding #7's DQ-1. **DQ-27** — the follow list is a **live**
+read-appview read (the seed-into-owned/OQ6 facet **deferred to #8**). **DQ-28** — a multi-corpus
+computed method declares **`derivesFrom:[dataTypeId]`** (a static corpus declaration, distinct from the
+`input` parameter, no edge). **DQ-29** — the media-selection affordances (rate-flow kind-picker→catalog;
+read-flow search→drill-down) resolved by an **agreed co-spec extension** (the DQ-24 precedent). The
+**completion run (2026-06-13)** authored the full graph (3 answers · 7 reqs · 3 data types · 2 methods ·
+6 components · 2 views), emitted `09-media-ratings.appspec.json`, and entered coverage (**`served:
+"computed"`**, **`origin:community-template`**, the **`external-id`** field kind — all firsts; read-
+appview + appview + single-writer together) — **#9 is `complete`**, no new Red. `card:component-reuse`
++ `view:multi-nav` chrome left as debt.
 
 **2026-06-08 — #6 appview cluster ratified (DQ-21..24)** (`decisions.md` 2026-06-08). #6's first run
 blocked on four entangled Reds; all four ratified together. **Owned appview aggregation is read-side

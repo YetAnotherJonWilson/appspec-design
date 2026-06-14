@@ -236,6 +236,20 @@ topology. **Still open:** where the *computed* engine lives (first-party vs. com
 the engine-location sliver, test case #9 (recommendations). #6 exercised only an aggregation query
 (no recommendation algorithm), so it did not force the engine-location call.
 
+Update 2026-06-13 (#9 / DQ-26 — engine-location sliver RESOLVED → **OQ5 CLOSED**): the capstone forced
+the call. A computed derivation is marked **`served:"computed"`** — distinct from `served:"appview"`
+aggregation, and it does NOT tick `topology:appview` (aggregation collects/merges; computation derives
+values present in no source record). The **engine location** lives on the *method* (not the display
+component): `methods[].origin?:"first-party"|"community-template"` + `provenance` — the
+origin/provenance vocabulary lifted from components-only (DQ-7) onto computed methods, because the
+engine **is** the method's logic. #9's recommendation engine is authored as a **community computed
+component** (`origin:"community-template"`), exercising the moat-#4 extensibility path; the display
+component (`c-recommendations`) stays a normal first-party read binding the method. The **multi-corpus**
+shape (a derivation reading over several data types) is a separate slot, `derivesFrom?:[dataTypeId]`
+(DQ-28), distinct from the `input` parameter. The **algorithm itself stays implementation**
+(meta-pattern) throughout. With shape + threading (DQ-23) + engine-location + marker all settled, OQ5
+is fully closed; this engine-location ruling **feeds #7's overload-split (DQ-1)**.
+
 ## OQ6 — Data origin: where do a data type's records come from?
 
 Raised 2026-05-24, from the IRL-interests calendar (events populated manually, by external
@@ -258,6 +272,17 @@ constraint (decisions 2026-05-18). Test case: the calendar (#8).
 Update 2026-06-04: #5 (feed viewer) set `topology:read-appview` (Green ratified value) without
 reopening this question; whether read-appview is better modeled as an A8 data-origin facet than a
 topology value **remains standing**. Test case stays #8 (calendar).
+
+Update 2026-06-13 (#9 / DQ-27 — the seeding fork surfaced, then deferred): #9's follow list ("pre-seeded
+from my Bluesky follows") forced the choice between a **live** `read-appview` read and a
+**seed-into-owned editable collection** (the `external-sync`/seeding family). The user re-specified #9's
+intent as **live use** — so #9 took the live `read-appview` branch (no owned `Person`, no seeding) and
+**did not exercise** the seed-into-owned disposition. **OQ6 stays OPEN, unchanged in substance**: the
+data-origin/A8 axis and the seed-into-owned construct (plus its OQ7 re-sync tail) are **deferred to #8**,
+its purpose-built isolated test case — the slate keeps the data-origin facet a single isolated question
+there rather than entangling it in the capstone. Should a later example need a curatable cohort, the
+construct lands in #8 and #9 could be revisited to compose it (as #5 was after #6 generalized
+`parameterizes`).
 
 ## OQ7 — Background behavior: subscriptions and notifications
 
