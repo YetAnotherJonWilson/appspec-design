@@ -1934,3 +1934,191 @@ linked OQ/P, without replaying the run.
   both, the species follows and the edge is Green.
 - **Blocks:** the ratings-read component (`c-ratings-for-media`) view placement and its
   `parameterizes` species; #9's read-side UI. Does **not** block a1/a2/r1/r2 as Green nodes.
+
+### DQ-30 — Data origin / ingestion (OQ6 / A8): per-data-type `source` facet vs. per-ingestion mechanism, and how "manual" (and the external-sync/seed/community spectrum) is declared
+
+- **Raised by:** example #8 (`examples/apps/08-interests-calendar.md`) — 2026-06-13. The named OQ6/A8
+  test case (pre-identified: "**OQ6 / A8 — data-origin facet.** Per data type or per ingestion mechanism.
+  BLOCK"). **Absorbs DQ-27's deferral** — #9's seed-into-owned follow-list facet was explicitly deferred
+  to #8 (decisions.md / open-questions.md 2026-06-13).
+- **Status:** **promoted → `decisions.md` 2026-06-14.** RESOLVED via an **agreed co-spec extension**
+  (one external source seeds editable `Event`s alongside manual entry) + a per-type **`origin` sub-object**:
+  `dataTypes[].origin?: { kind:"seeded", source:{ name, ref? } }`, **absent ⇒ manual** (the unmarked
+  default). Placement = the per-type option upgraded to a structured sub-object (so it can name the
+  source) and kept off the top level (DQ-31 discipline). Per-type bare enum rejected (breaks on mixed
+  origin; can't name source); per-record field deferred (its need — re-sync dedup — is OQ7); top-level
+  ingestion construct deferred until reuse. **A8 becomes a real axis** (`manual`/`seeded`); **OQ6
+  advanced** (`generated`/`community` future; re-sync → OQ7); **DQ-27 discharged** (#9 stays complete on
+  its live branch). #8 now gated **only on DQ-32**.
+- **Maps to:** **OQ6** (`open-questions.md` — "Data origin: where do a data type's records come from?";
+  candidate axis **A8**). Touches `dataTypes[]` in `schema/v0.md` — specifically whether a new
+  **origin/source-of-records** facet is added. NB: v0's existing `dataTypes[].source` is *lexicon
+  provenance* (`new` | `existing-lexicon`), a different thing — it says which lexicon shape the type uses,
+  not where its *records* come from. Also touches **OQ7** (subscription/sync over time) if the external
+  origin is re-syncable, and **`coverage-matrix.md`** (whether A8 becomes a real axis).
+- **What the run hit:** classifying `r3` (`do-data`, "updates the upcoming events manually") at T6 and
+  authoring the dated-item data type's facets at T13. The co-spec word "**manually**" is the headline
+  data-origin facet: the source intent contrasts "updates… manually" against "or uses ai or subscribes
+  to updates… or maybe community" — i.e. *manual* is one value of an origin spectrum
+  (manual / external-sync / generated / community, per OQ6). v0 has **no slot** to record an item's
+  origin: every dated item would be authored with no mark distinguishing "the user typed this" from "a
+  feed populated this." The in-scope value here is purely **manual**, but recording even that requires
+  deciding the facet exists and its shape. (The non-manual values are co-spec-parked as OQ6/OQ7, but the
+  facet's *shape* must accommodate them, or a later seed/sync example re-opens it.)
+- **Options:** (laid out; no recommendation. The 2026-05-24 lean is *declare the origin, logic is
+  implementation* — **lean, not decided**.)
+  - **Per-data-type `source`/`origin` facet** (a closed-set value on each `dataTypes[]` entry, e.g.
+    `origin: "manual" | "external-sync" | "generated" | "community"`). Pro: A′-symmetric with how
+    `topology` became a per-data-type closed structural attribute (DQ-8/DQ-12); one origin per type is the
+    common case (a calendar's Events are all manual); small additive slot; the in-scope `manual` value is
+    immediately authorable. Con: a type whose records come from *mixed* origins (some manual, some seeded)
+    can't be expressed at the type level — pushes mixed-origin to a per-record field; collides with the
+    existing `source` name (lexicon provenance) so needs a distinct key (`origin`).
+  - **Per-record origin field** (a framework-supplied field on records, like the `id` system field).
+    Pro: handles mixed-origin collections (manual + seeded records in one type); honest about
+    record-level provenance. Con: more surface on every record; the wizard auto-adds yet another system
+    field; over-modeled for the common single-origin case.
+  - **Per-ingestion-mechanism construct** (origin is a property of an *ingestion* node — a declared
+    sync/seed mechanism that targets a data type — not of the type itself). Pro: cleanly models
+    external-sync/seed/community as first-class mechanisms with their own declared shape (source URL/feed,
+    one-time vs. recurring — the **seed-into-owned** disposition DQ-27 deferred here); separates "where
+    records come from" from "what shape they are." Con: a whole new construct (ingestion nodes) the schema
+    doesn't have; heavier; the manual case maps to "no ingestion mechanism," so `manual` is the *absence*
+    of a node rather than a value — asymmetric.
+  - **Out of declarative scope (meta-pattern).** Origin/ingestion is implementation behind the topology,
+    like merge logic — the spec declares the data type, and *how* records arrive is app-level. Pro:
+    smallest surface; consistent with the meta-pattern line. Con: OQ6 was raised precisely because origin
+    is *user-visible app intent* ("populated manually" vs. "subscribed from a source" is a product
+    difference, not hidden logic); leaves the named A8 axis unrepresentable; #9's deferred seed-into-owned
+    cohort question (DQ-27) then has no home either.
+- **Seed-into-owned sub-case (from DQ-27):** if the facet admits an `external-sync`/seed origin, a paired
+  question is whether seeded records are copied into an **owned, editable** collection (`source: new`,
+  curatable) vs. read **live** (`existing-lexicon` / `read-appview`, #5's model). #8's dated items are
+  manual (owned, editable) so this sub-case is **not** forced by #8's in-scope data — but the facet's
+  shape should decide whether "seed-into-owned" is an origin value, an ingestion-construct property, or
+  out of scope, since #9 punted it here.
+- **At stake:** whether the framework gains a **data-origin / ingestion declaration** (and where it
+  lives — per-type facet, per-record field, per-ingestion construct, or nowhere). Sets the model for
+  every app whose records come from somewhere other than direct user entry (feeds, AI, community,
+  seeded working sets) — a recurring pattern (#8's non-manual variations, #9's follow seeding). A wrong
+  call either invents an ingestion construct the in-scope co-spec doesn't need, or leaves the A8 axis (and
+  DQ-27's seeding) permanently unmodeled.
+- **What would resolve it:** a ruling on (a) whether data-origin is declared in the spec at all (vs.
+  meta-pattern implementation), (b) if so, its placement (per-type facet / per-record field / ingestion
+  construct), and (c) whether A8 becomes a coverage axis. A `schema/v0.md` (+ possibly
+  `coverage-matrix.md` and `wizard-flow.md` T13/new-template) decision. The in-scope #8 data needs only
+  the `manual` value; the spectrum's other values are co-spec-parked but shape the facet.
+- **Blocks:** `r3`'s data attachment with an origin mark; the dated-item types' origin facet; whether A8
+  is entered on the matrix. Does **not** block `r3` as a Green `do-data` classification node, nor the
+  Interest branch. Entangled with **DQ-31** (the dated-item type shape) — both gate the same dated-item
+  authoring.
+
+### DQ-31 — Heterogeneous / union calendar display: four dated-item types + a union-display component, or one `DatedItem` type with a `kind` discriminator?
+
+- **Raised by:** example #8 (`examples/apps/08-interests-calendar.md`) — 2026-06-13. Pre-identified:
+  "**Union display** — can a component bind a heterogeneous set and render by a shared field. BLOCK."
+- **Status:** **promoted → `decisions.md` 2026-06-14.** RESOLVED — option **(a)** heterogeneous union,
+  scoped to a **component-level render**: `components[].bindings.union?: { memberTypeIds, renderBy }` (a
+  closed member set + a shared facet; a **display-time** merge of the user's own collections — not an
+  appview/computed method). Open-endedness lives in the interest tags + a **generic catch-all member**
+  (closure is the price of typed per-kind fields). **(b)** rejected (lossy flatten of divergent kinds);
+  **(c)** rejected (no ATProto counterpart, and sits atop (a) anyway). The field-level `union` type stays
+  parked; a top-level `unions[]` is deferred. #8 stays **`blocked`** on **DQ-30** + **DQ-32**.
+- **Maps to:** a new modeling-fork question. Touches `dataTypes[]` (whether the dated items are four
+  types or one discriminated type) and `components[].bindings.dataTypeIds` (whether a component renders a
+  **heterogeneous union** by a shared facet) in `schema/v0.md`. Touches the inherited `wizard.ts` `union`
+  Field type (verified: line 8-10 — `union` is a *field* type there, deliberately **not** in v0's closed
+  field-type set; there is no inherited component-level union-render). Adjacent to the `card:multi-datatype`
+  axis (`coverage-matrix.md`) — but distinct: #6/#9 had multiple types where each component bound *one*;
+  this is one component over *several at once*.
+- **What the run hit:** authoring `a4`'s dated items and the calendar. The co-spec calendar must show
+  "not just event dates, but deadlines, ticket releases, early bird deadlines, research todos" — i.e. one
+  calendar surface over a **heterogeneous** set, unified by each item's shared `date`. Two models give two
+  different graphs and the choice has downstream consequences, so it is not a Green pick:
+  - **(a) Four data types + union-display component.** `Event` / `Deadline` / `TicketRelease` / `Todo`
+    (early-bird = a Deadline; research todos = `Todo`), each `{ date, → Interest, … }`, and a calendar
+    component that binds **all four** (`bindings.dataTypeIds: [dt-event, dt-deadline, …]`) and renders them
+    as one date-sorted surface. This is the **heterogeneous-union render** v0 has no semantics for —
+    `bindings.dataTypeIds` is plural, but no v0 component renders a heterogeneous list unified by a shared
+    field; the existing plural binding is for a component that needs several types as inputs, not for
+    "merge these into one homogeneous-by-date list."
+  - **(b) One `DatedItem` type with a `kind` enum.** A single `DatedItem { date, kind: enum[event,
+    deadline, ticket-release, early-bird, todo], → Interest, … }`; the calendar is then a **plain
+    single-type list/calendar** over `DatedItem`, sorted by `date`, with `kind` as a per-item facet. No
+    union-render needed (reuses ordinary single-type binding); but it flattens four distinct things into
+    one shape — fields specific to one kind (e.g. a ticket-release URL, a todo's done-state) either become
+    optional-on-all or don't exist.
+  - **(c) A shared base + per-kind extension** (a `dated`/`calendar-item` interface the four types
+    satisfy). Pro: keeps distinct shapes AND a unifying facet. Con: v0 has no type-inheritance/interface
+    construct; this is the heaviest, inventing a new modeling primitive.
+- **At stake:** whether v0 gains a **heterogeneous-union display** semantic (a component rendering several
+  data types as one shared-facet list) — touching the closed-top component model and the chain's Component
+  node — **or** whether such cases are always remodeled as one discriminated type (no new render semantic,
+  at the cost of flattening distinct shapes). Sets the model for every "one surface over several kinds of
+  thing, unified by a common field" app (calendars, activity feeds, mixed timelines) — a common pattern.
+  A wrong call either adds union-render surface that may not generalize, or forces unnatural flattening of
+  genuinely-distinct record shapes. Also gates DQ-30 (origin) for the same data — neither the dated types
+  nor their origin facet can be authored until the type shape is fixed.
+- **What would resolve it:** a ruling on (a) whether a component may bind a **heterogeneous** set of data
+  types and render them unified by a shared field (a new component-render semantic), or (b) the framework
+  prefers a single discriminated type for such cases (and if so, whether a `kind`-enum-discriminated type
+  is the sanctioned pattern), or (c) a shared-base/interface construct. A `schema/v0.md` (component
+  realization / bindings) + `wizard-flow.md` (T6/T12) decision.
+- **Blocks:** the dated-item data types (`Event`/`Deadline`/`TicketRelease`/`Todo` **or** `DatedItem`),
+  the calendar component, `r3`'s data attachment, and consequently DQ-30's origin facet on those types.
+  Does **not** block the Interest branch (`a1`/`a2`/`r1`/`r2`/`dt-interest`), which is Green and built.
+
+### DQ-32 — Customizable calendar UI: does per-user view customization force a model construct, or is it out of declarative scope?
+
+- **Raised by:** example #8 (`examples/apps/08-interests-calendar.md`) — 2026-06-13. Pre-identified as a
+  NOTE: "**Customizable UI** — per-user view customization: spec-level or out of scope? NOTE."
+- **Status:** **promoted → `decisions.md` 2026-06-14.** RESOLVED — **no settings/customization construct.**
+  Re-posed (original intent unrecalled) as the framework question: settings are **ordinary single-writer
+  SINGLETON data**, fully expressible today (`cardinality:"singleton"` + `single-writer` + scalar/enum
+  fields + a `form`) via the existing flow — adding a bespoke "Settings" primitive would over-model
+  (don't-add-until-forced, per DQ-31/DQ-30). *Ephemeral* customization = out of declarative scope
+  (meta-pattern, app UI); *persisted* customization = a singleton `Settings` type. Config-consumption (a
+  setting configuring a component) is meta-pattern / the existing `parameterizes` edge — no new edge. **#8
+  takes the persisted reading** and authors a small singleton `Settings` — the slate's **first
+  `cardinality:"singleton"` exercise** (13/13 emitted types are `collection`). **With DQ-30/31/32 all
+  ratified, #8 has no open Red — ready to resume the run.**
+- **Maps to:** a (likely new) question about the boundary of declarative scope for **per-user UI
+  customization**. Touches the meta-pattern (`decisions.md` 2026-05-24 — behavior/logic is implementation)
+  and potentially `dataTypes[]` (if customization persists as owned per-user preference data) and `views`/
+  `components` (if a view variant is modeled). Closest cousins: DQ-32 has no prior DQ; the meta-pattern is
+  the nearest ratified principle.
+- **What the run hit:** `a4` says "a calendar that **can be customized**." Customization could mean
+  (i) ephemeral UI state (which interests/kinds are filtered in, calendar month/week view) — pure app-level
+  affordance, or (ii) **persisted, per-user** customization (saved layouts, saved filters, pinned
+  interests) — which is *owned data* and would need a data type. The co-spec does not say which, and the
+  two readings produce different graphs.
+- **Options:** (laid out; no recommendation.)
+  - **Out of declarative scope (meta-pattern).** "Customizable" is an app-level UI affordance (filters,
+    view toggles) the rendered component provides; the spec declares the calendar component, and *how* it
+    is customized is implementation — like a Timer's countdown. Pro: smallest surface; consistent with the
+    meta-pattern; no new construct. Con: if customization is *persisted per user* (saved filters/layout),
+    that is owned data the spec would otherwise model — pushing it out of scope leaves real user data
+    undescribed; "customizable" then carries no spec consequence at all.
+  - **Persisted-preference data type (owned, single-writer).** A `CalendarPreference` /
+    `ViewSettings` singleton (cardinality `singleton`, `single-writer`) holding saved filters/layout,
+    bound by the calendar component. Pro: customization that survives reload is honest owned data; reuses
+    existing constructs (a singleton type + a binding). Con: the co-spec doesn't name such a type
+    (authoring it risks **inventing intent** — what exactly is saved?); over-models if the user only meant
+    ephemeral toggles.
+  - **A view-variant / configuration construct.** Customization as a first-class per-user *view*
+    configuration (saved view variants). Pro: models "the user shapes their own view" directly. Con: v0
+    has no view-variant/per-user-view construct; heaviest; almost certainly beyond what the co-spec asks.
+- **At stake:** the **boundary of declarative scope for per-user UI customization** — whether "the user
+  can customize their view" is always app-level (meta-pattern) or sometimes owned preference data the spec
+  must model. Sets the pattern for every customizable/personalizable surface (dashboards, filtered feeds,
+  saved views). A wrong call either pushes real persisted user data out of the spec, or invents a
+  preference/view-variant construct the co-spec doesn't authorize.
+- **What would resolve it:** (a) a ruling on whether persisted per-user customization is in declarative
+  scope, and if so its shape (a preference data type vs. a view-variant construct vs. nothing); and
+  (b) — to choose honestly — a **co-spec clarification** of what "customized" means here (ephemeral
+  toggles vs. saved per-user settings), since modeling saved preferences the co-spec doesn't name would
+  invent intent (the DQ-24/DQ-29 precedent: under-specified affordances get a user-supplied co-spec
+  extension, not agent invention).
+- **Blocks:** any "customized" facet of the calendar component; whether a preference data type exists.
+  Does **not** block the calendar component's core display (which is itself blocked on DQ-31), nor the
+  Interest branch.

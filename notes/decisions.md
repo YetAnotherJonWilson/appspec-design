@@ -1662,3 +1662,202 @@ implementation. With DQ-28 settled, #9's computation layer is fully authorable.
   computed method (alongside `served:"computed"` + `origin`/`provenance`); T9 offers `external-id`.
 - `examples/apps/09-media-ratings.md` + `examples/queue.md` + `README.md` — updated by the completion
   run + wrap-up.
+
+## 2026-06-14 — #8 heterogeneous calendar display (DQ-31): a component-level union render over a closed member set, not a flattened discriminator (B) or a type interface (C)
+
+**Context.** #8's calendar must show several *different kinds* of dated item — Event, Deadline,
+TicketRelease, Todo, … — as **one date-sorted surface**. The kinds genuinely **diverge** (a Todo has a
+done-state, a TicketRelease a purchase link, an Event a venue), so a single flattened type loses
+per-kind structure; but the developer **cannot enumerate every kind upfront** ("any other thing you'd
+put on a calendar… etc."), so the set is **open-ended in spirit**. This is the divergent-shapes-and-
+open-ended quadrant. It also reframes the example: #8 is not "a calendar for interest X" but **a general
+calendar, organized by user-defined interests** — the dated items are generic calendar primitives.
+
+**The forcing principle.** In a declarative, lexicon-grounded framework you **cannot have both**
+richly-typed per-kind fields **and** an unbounded set of kinds the developer never declared — not
+without runtime user-authored schemas (end-users minting lexicons), which is off-philosophy and far out
+of v0 scope. ATProto itself is built the other way: a lexicon enumerates its fields, a union enumerates
+its members — **closed and developer-defined**. So **closure is the deliberate price of typed fields.**
+Open-endedness is real but belongs to a *different layer*: it is satisfied by the **interest taxonomy**
+(an open-ended, untyped tag set — already an enum-with-`other`) plus a **generic catch-all member**, not
+by unbounded typed kinds.
+
+**Resolution — option (a), a display-time heterogeneous union, scoped to a component-level render.** The
+dated-item kinds are modeled as **distinct data types** (each richly typed), and the calendar is a
+component that renders a **closed union of those member types as one list, keyed on a shared facet**
+(`date`). An optional union binding on the component:
+
+- **`components[].bindings.union?: { memberTypeIds: [string], renderBy: string }`** — `memberTypeIds`
+  is the **closed member set** (the data types merged into the surface; enumerated, includes the
+  catch-all); `renderBy` is the **shared facet** every member exposes (e.g. `date`) that the merged list
+  is ordered/keyed on (validation: `renderBy` must name a compatibly-typed field present on *every*
+  member).
+
+Properties: **(1)** Distinct from `bindings.dataTypeIds` ("several types as separate inputs") — the
+`union` sub-object unmistakably means "merge these into one shared-facet list." **(2)** The closed member
+set is `memberTypeIds`; each kind keeps its own typed fields. **(3)** Open-endedness has two homes,
+neither needing unbounded typed kinds: the **open interest tags**, and a **generic catch-all member** (a
+`Note`/`CustomItem` carrying only the shared fields) that absorbs the unforeseen — the same `other`
+relief valve the interest enum already has, lifted to the kind level. **(4)** This is a **display-time**
+union over several of the user's *own* single-writer collections — **neither `served:"appview"`
+aggregation (no cross-repo) nor `served:"computed"` derivation (no new values)**; it is the third,
+distinct heterogeneous-display capability. The closest ATProto analog is a *list whose element type is a
+union* (a heterogeneous feed), composed client-side since every member collection is the same repo's.
+
+**Rejected.** **(b) one `DatedItem` + `kind` enum** — declined because the kinds genuinely diverge in
+fields; collapsing them forces every per-kind field to be optional-on-all or to not exist (lossy
+flattening). Stays the fallback only if a future calendar's kinds prove structurally uniform. **(c) a
+shared base / type interface** — declined on two grounds: it has **no ATProto counterpart** (lexicons
+have no inheritance/interfaces — it would be the model's first construct with nothing to compile down
+to), and it is **strictly heavier than (a)** since the calendar still binds several types and merges
+them — (c) sits *on top of* the same union render it claims to replace, adding an *intensional* contract
+where ATProto is *extensional* and closed.
+
+**What this sets.** The model for every "one surface over several kinds of thing, unified by a common
+field" app (calendars, activity feeds, mixed timelines): a closed, developer-declared union of
+richly-typed members rendered by a shared facet, with open-endedness pushed to the tag layer + a
+catch-all member. This lands the long-parked `union` concept — but as a **component-level render**, not
+by promoting the inherited field-level `union` type into the field-type set (the field-level union stays
+parked; #8 does not force it). A **named, reusable top-level `unions[]` construct is deferred** until a
+reuse example forces it (block-on-Red): #8 needs only one calendar's union, so it lives on the component.
+
+### To apply
+
+- `schema/v0.md` — **DONE:** `components[].bindings.union?: { memberTypeIds: [string], renderBy: string }`
+  added (heterogeneous-union render; `renderBy`-on-every-member validation; explicitly *not* an
+  appview/computed method, and *not* the field-level `union` type; catch-all-member pattern + deferred
+  top-level `unions[]` noted).
+- `notes/wizard-flow.md` — **DONE:** T12 gains the **heterogeneous-union render** path (T6 attaches the
+  member types; T12 sets `bindings.union {memberTypeIds, renderBy}` and offers the catch-all member).
+- `notes/decisions-queue.md` — DQ-31 marked `promoted → 2026-06-14`.
+- `notes/coverage-matrix.md` — a new `display:union` (heterogeneous render) axis-value, **entered when
+  #8 reaches `complete`** (not yet — see below).
+- `examples/apps/08-interests-calendar.md` + `examples/queue.md` + `README.md` — updated by #8's resumed
+  run + wrap-up. **#8 stays `blocked`:** DQ-31 fixed the dated-item type shape (unblocking the member
+  types + the calendar component), but **DQ-30** (data-origin facet on those types — the headline driver,
+  absorbing #9's DQ-27) and **DQ-32** (customizable UI) still need rulings before `complete`. DQ-30 next.
+
+## 2026-06-14 — #8 data origin / seed-into-owned (DQ-30, OQ6 / A8): a per-type `origin` sub-object naming an external seed source; manual is the unmarked default
+
+**Co-spec extension (agreed, the DQ-24/DQ-29 precedent).** #8 was manual-only as first co-specified —
+and manual data forces no new construct. To let #8 actually exercise its headline axis, the co-spec is
+extended with **one non-manual origin**: a user can **subscribe an interest to an external source** that
+**seeds upcoming events into their owned `Event` collection as editable items**, sitting **alongside
+manually-added events** (mixed origin, one collection) and editable/deletable like any owned record. In
+scope: the **origin declaration** only. Out of scope (guardrail): the fetch/parse/match logic
+(implementation, meta-pattern); refresh / re-sync / dedup-on-edit / notifications (**OQ7** — modeled as a
+one-time seed); the **AI-generated** and **community** origins (still parked — one new origin, not all).
+
+**The reframe.** OQ6's spectrum is manual / external-sync / generated / community — but its two *endpoints
+are already modeled*: **manual-owned** = `source:"new"` + hand-authored records (every prior data app —
+no origin mark; the **unmarked default**), and **live-external** = `source:"existing-lexicon"` +
+`topology:"read-appview"` (#5/#9, read-only, not owned). What OQ6 actually left open is the **middle** —
+origins materialized into an *owned, editable* collection from a non-manual source: **seeded** (this
+ruling), and future **generated** / **community**.
+
+**Resolution — a per-type structured `origin` sub-object.** A new optional facet on the data type:
+
+- **`dataTypes[].origin?: { kind: "seeded", source: { name: string, ref?: string } }`** — **absent ⇒
+  manual/authored** (the unmarked default). Present ⇒ a non-manual origin materialized into this owned,
+  editable collection. `kind:"seeded"` is the one non-manual value v0 models; `source.name` is the
+  declared external source, `source.ref` an opaque pointer (URI/feed/NSID — ATProto or not). Meaningful
+  **only on owned types** (`source:"new"`); the type keeps its T13 topology (single-writer for #8).
+
+**Placement — why a structured per-type sub-object, not the raw options.** Decided against the concrete
+mixed-origin `Event` case: **(per-type bare enum)** breaks twice — it can't be true of a *mixed* (seeded
++ manual) collection without absurdly splitting into two identical types, and a bare enum **can't name
+the source** a seed fundamentally needs. **(per-record field)** handles mixed origin but is incomplete
+alone (a record mark doesn't declare *which source* the type subscribes to) and pays per-record surface
+for a need — re-sync dedup — we've scoped to **OQ7**; deferred. **(top-level ingestion construct)** had
+the right instinct (only it can carry the source *reference*), but a whole new top-level construct is
+heavier than #8 forces. The **synthesis**: take the per-type option's placement but upgrade it from a
+bare enum to a **structured sub-object** so it carries the source reference — and keep it **off the top
+level**, exactly the DQ-31 discipline (we scoped the union to a component sub-object and deferred the
+top-level `unions[]` until reuse forces it; #8 has one source seeding one type, no reuse).
+
+Properties: **(1)** Mixed origin works with **no per-record mark** — the sub-object declares "this owned
+editable type is *also* seeded from S"; manual adds are always allowed on an owned type; per-record
+provenance is deferred to OQ7 (only re-sync dedup would need it). **(2)** **Manual = absent** matches the
+unmarked-default reframe — the "manual is the absence of a construct, asymmetric" objection *dissolves*
+because manual genuinely *is* the default. **(3)** Clean **symmetry with `read-appview`**: same external
+source, differing only in *materialized-and-editable* (`origin:seeded`) vs *live-and-read-only*
+(`read-appview`). **(4)** Future origins (`"generated"`, `"community"`) are **open-bottom** — each awaits
+its own forcing example, not added speculatively.
+
+**Rejected.** Per-type bare enum (breaks on mixed origin; can't name the source); a per-record origin
+field *now* (incomplete alone; its only real need — re-sync dedup — is OQ7-deferred); a top-level
+source/ingestion construct *now* (heavier than #8 forces; deferred until a reuse example, per DQ-31).
+
+**What this sets.** The model for any app whose owned records come from a non-manual source materialized
+into an editable collection: a declared per-type `origin` naming the source, sync logic as implementation,
+re-sync as OQ7. **A8 (data origin) becomes a real coverage axis** (values: `manual` default, `seeded`).
+**OQ6 advanced** — the facet now exists with `manual` + `seeded`; `generated`/`community` remain future
+open-bottom values, the re-sync tail stays OQ7. **DQ-27 discharged** — the seed-into-owned construct #9
+deferred here now exists; #9 stays `complete` on its live-read branch and may optionally adopt it later.
+
+### To apply
+
+- `schema/v0.md` — **DONE:** `dataTypes[].origin?: { kind:"seeded", source:{ name, ref? } }` added
+  (absent ⇒ manual default; owned-types only; distinct from `source`/`topology`; mixed-origin needs no
+  per-record mark; future values + top-level construct + per-record provenance all deferred/noted).
+- `notes/wizard-flow.md` — **DONE:** new step **T17** declares an owned type's record origin (manual
+  default vs. seeded-from-source); T13 queues it when the co-spec names a non-manual source.
+- `notes/decisions-queue.md` — DQ-30 marked `promoted → 2026-06-14`.
+- `notes/open-questions.md` — **DONE:** OQ6 advanced (facet established; `manual`+`seeded`;
+  `generated`/`community` future; re-sync → OQ7; DQ-27 discharged).
+- `notes/coverage-matrix.md` — **A8 (data origin)** becomes a real axis (`manual` / `seeded`),
+  **entered when #8 reaches `complete`** (not yet — DQ-32 remains).
+- `examples/apps/08-interests-calendar.md` — **DONE:** the agreed co-spec extension recorded.
+- `examples/queue.md` + `README.md` — #8 now gated **only on DQ-32**; updated by #8's resumed run +
+  wrap-up.
+
+## 2026-06-14 — #8 customizable UI / settings (DQ-32): settings are ordinary single-writer singleton data — no construct; #8 authors a small `Settings` singleton
+
+**Context.** #8's co-spec says "a calendar that can be **customized**." DQ-32 asked whether that forces a
+model construct. The word is ambiguous — ephemeral view state (collapse a section, week-vs-month, gone on
+reload) vs. persisted preferences (a remembered default view) — and the user could not recall the
+original intent. So the question was re-posed as the framework question: *should* the framework have a
+settings/preferences construct, or does the existing workflow already cover it?
+
+**Resolution — no settings construct; settings = ordinary single-writer SINGLETON owned data.** A
+preferences record is fully expressible today, with no new primitive: `cardinality:"singleton"` (already
+in the schema), `topology:"single-writer"` (per-user, own repo), scalar/enum/boolean fields, edited by a
+`form` and read by other components. The existing flow authors it end-to-end: requirement → data type →
+component. Adding a bespoke "Settings" primitive would over-model — the same don't-add-until-forced
+discipline applied to DQ-31's top-level union and DQ-30's ingestion construct; here *nothing* forces a
+construct because settings are already expressible.
+
+**The config-consumption boundary.** The one thing that *feels* special about settings — they configure
+OTHER components rather than being displayed — sits on the **meta-pattern boundary** the framework
+already holds: a component reading a value and adjusting its own behavior is *implementation*
+(behavior-by-reference, out of declarative scope), and where a setting actually *drives* a read (e.g.
+"show only events for these interests"), the existing **`parameterizes`** edge covers it. No new edge.
+
+**#8 takes the persisted reading.** Two readings of "customizable," neither needing a construct: ephemeral
+(out of declarative scope, app-level UI) vs. persisted (a singleton `Settings` type). #8 authors a small
+single-writer singleton `Settings` type (e.g. `{ defaultView: enum, visibleInterests: … }`) through the
+ordinary flow — giving "customizable" a concrete, honest home and **landing the first
+`cardinality:"singleton"` exercise in the slate** (all 13 emitted data types to date are `collection`;
+singleton was in the schema but unexercised). Coverage value, not scope creep — and it *confirms* the
+ruling by showing settings need no special handling.
+
+**What this sets.** Settings/preferences are ordinary singleton single-writer data everywhere — themes,
+default views, notification prefs — never a bespoke construct. Confirms the meta-pattern boundary for
+config-consumption (a setting configuring a component = implementation / existing `parameterizes`).
+Exercises `cardinality:"singleton"` for the first time. **With DQ-30, DQ-31, DQ-32 all ratified, #8 has no
+open Red** — ready to resume the interview to `complete`.
+
+### To apply
+
+- `schema/v0.md` — **no structural change** (settings already expressible); **DONE:** light annotation on
+  `cardinality:"singleton"` noting the canonical settings/preferences case (DQ-32).
+- `notes/wizard-flow.md` — **DONE:** NB at T12 — a persisted-customization requirement routes through the
+  ordinary do-data flow (singleton + single-writer + form); config-consumption is meta-pattern /
+  `parameterizes`, not a new construct.
+- `notes/decisions-queue.md` — DQ-32 marked `promoted → 2026-06-14`.
+- `notes/coverage-matrix.md` — **`cardinality:"singleton"`** entered (first exercise) **when #8 reaches
+  `complete`**; add a data-cardinality value if the matrix does not yet track it.
+- `examples/apps/08-interests-calendar.md` — **DONE:** DQ-32 resolution + the `Settings` singleton
+  recorded; Resume — **no Reds remain**, #8 ready to resume the run.
+- `examples/queue.md` + `README.md` — #8 unblocked (all three Reds ratified); resume the interview;
+  updated by the run + wrap-up.

@@ -284,6 +284,26 @@ there rather than entangling it in the capstone. Should a later example need a c
 construct lands in #8 and #9 could be revisited to compose it (as #5 was after #6 generalized
 `parameterizes`).
 
+Update 2026-06-14 (#8 / DQ-30 — facet ESTABLISHED, OQ6 ADVANCED): #8's co-spec was **extended** (agreed,
+the DQ-24/DQ-29 precedent) to add **one** non-manual origin — an external source that **seeds editable
+`Event`s** into the owned calendar alongside manual entry — so the example finally forces the question.
+The reframe that settled it: the spectrum's two **endpoints were already modeled** — **manual-owned** =
+`source:"new"` + hand-authored (the **unmarked default**; no prior data app carries an origin mark) and
+**live-external** = `source:"existing-lexicon"` + `topology:"read-appview"` (#5/#9, read-only). The open
+**middle** (records materialized into an *owned editable* collection from a non-manual source) is now
+modeled by a per-type **`origin` sub-object**: `dataTypes[].origin?: { kind:"seeded", source:{ name,
+ref? } }` — **absent ⇒ manual**, `kind:"seeded"` = the seed-into-owned case (the materialized sibling of
+`read-appview`). Placement chosen against the concrete **mixed-origin** `Event` (seeded + manual in one
+collection): a structured per-type sub-object (it can name the source; mixed origin needs no per-record
+mark), kept **off the top level** (DQ-31 discipline). **A8 (data origin) is now a real coverage axis**
+(`manual` / `seeded`). **DQ-27 discharged** — the seed-into-owned construct #9 deferred here exists; #9
+stays `complete` on its live branch and may optionally adopt it. **Residual (OQ6 not fully closed):** the
+`generated` (AI) and `community` origin values stay **future open-bottom** (each awaits its own forcing
+example), and the **refresh / re-sync / dedup-on-edit** tail is **OQ7-deferred** (v0 models a one-time
+seed). The 2026-06-04 sub-question — whether `read-appview` should have been an origin facet rather than a
+topology value — resolves **no**: live-external is read-only and not materialized, structurally distinct
+from a seeded owned collection; the two are siblings, not the same slot.
+
 ## OQ7 — Background behavior: subscriptions and notifications
 
 Raised 2026-05-24, from the IRL-interests calendar ("subscribes to updates… via notifications

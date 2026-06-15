@@ -426,7 +426,8 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   (`methods[].served:"appview"`). `read-appview` (reading someone *else's* appview, #5) stays — it is
   external-read provenance, a different thing.
 - **Mutation:** sets `dataTypes[].topology` on the type.
-- **Queues:** T9 (add fields) if not yet entered. Mixed-topology apps (e.g. shared lists +
+- **Queues:** T9 (add fields) if not yet entered; **T17 (record origin)** when the co-spec says this
+  owned type's records come from a non-manual source. Mixed-topology apps (e.g. shared lists +
   per-user settings) are the normal case — each type's topology is set independently.
 
 ### T14 — Set the data type's merge identity (only for multi-writer-merge)  *(grounded — decisions.md 2026-05-28 / DQ-9; collapsed to one step per the subtractive identity ratification, 2026-05-30, which supersedes DQ-13)*
@@ -465,6 +466,30 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   merge mechanism — an aggregated entity is owned data (a `Place` type, `single-writer`) referenced
   **cross-repo** by AT-URI; the appview groups reviews by that reference. No `mergeIdentity` on
   appview types. If #9 surfaces a genuinely new identity need, extend additively as before.
+
+### T17 — Declare a data type's record origin (seed-into-owned)  *(grounded — decisions.md 2026-06-14 / DQ-30; advances OQ6's seed branch, discharges DQ-27)*
+
+- **Trigger:** an **owned** DataType node (`source:"new"`) whose co-spec says its records come from a
+  **non-manual** source — i.e. are **seeded from an external source** into this editable collection (#8's
+  `Event`s seeded from a subscribed events feed). Queued by T13; a peer of T13/T14 in the data-modeling
+  sub-flow. **Not fired for manually-authored types** — manual is the unmarked default (no `origin`), so
+  the common case (groceries, reviews, ratings) never reaches T17. **Not fired for live-external reads** —
+  those are `topology:"read-appview"` (T13), read-only and not materialized, a different thing.
+- **Prompt:** "Where do this type's records come from?" → default **"I add them myself"** (manual; leave
+  `origin` absent) vs **"seeded from an external source"** (→ author `origin`).
+- **Response mode:** `closed-choice` (manual / seeded), then `free-text` for the source label + optional
+  reference.
+- **Mutation (seeded case):** sets `dataTypes[].origin = { kind:"seeded", source:{ name, ref? } }`. `name`
+  = the declared source; `ref` = an opaque pointer (URI/feed/NSID, ATProto or not). The type stays
+  `source:"new"` + its T13 topology (single-writer for #8) — records are **owned and editable**; seeding
+  only populates them, and manual additions remain allowed (mixed origin needs no per-record mark).
+- **Scope (guardrail):** T17 declares the **origin only**. The fetch/parse/match logic is **implementation**
+  (meta-pattern); **refresh / re-sync / dedup-on-edit / notifications** are **OQ7-deferred** (v0 models a
+  one-time seed). Future origins (`"generated"` = AI, `"community"`) are open-bottom — each awaits its own
+  forcing example, not added speculatively.
+- **Relationship:** the seed/owned **sibling of `read-appview`** — same external source, but materialized
+  into an editable owned collection rather than read live. Discharges **DQ-27** (#9's deferred
+  seed-into-owned); #9 stays `complete` on its live branch and may optionally adopt this later.
 
 ### T10 — Navigation sub-flow: chrome navigation over the views  *(grounded — decisions.md 2026-05-27 / DQ-6; inherited navigation-subtypes)*
 
@@ -541,7 +566,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
   (species B). Either way, queues T12 to realize each component.
 - **Revisable:** re-enterable to split an integrated component or merge two (an evolution event).
 
-### T12 — Choose a component's realization  *(grounded — decisions.md 2026-05-27 / DQ-7; fills the #4 component-content gap; open option added 2026-05-31)*
+### T12 — Choose a component's realization  *(grounded — decisions.md 2026-05-27 / DQ-7; fills the #4 component-content gap; open option added 2026-05-31; union render added 2026-06-14 / DQ-31)*
 
 - **Trigger:** a component exists with bindings but no realization.
 - **Elicitation:** the realization is **chosen**, not authored as raw markup — exactly one of:
@@ -594,6 +619,25 @@ It runs after a view's requirements are defined and before T12 realizes each com
   Only when T15 keeps them **separate** does the input's value reach the read via the **`parameterizes`
   edge** (T11 species B) — superseding the former "app-level wiring, no schema edge" (DQ-20b), now
   revised (`decisions.md` 2026-06-07).
+- **Heterogeneous-union render (DQ-31, 2026-06-14):** when a single `read` component surfaces SEVERAL
+  owned data types as one shared-facet surface (a calendar over Event / Deadline / TicketRelease / Todo /
+  …), T6 attaches the member types and T12 realizes it as a **union render** — setting
+  `bindings.union: { memberTypeIds, renderBy }`: the **closed member set** (the enumerated types merged)
+  and the **shared facet** every member exposes (e.g. `date`) that the merged list is ordered/keyed on
+  (validation: `renderBy` must be present on every member). T12 also offers a **generic catch-all member**
+  (a `Note`/`CustomItem` with only the shared fields) as the open-ended relief valve — closure is the
+  price of typed per-kind fields, so open-endedness lives in the tag taxonomy + the catch-all, not in
+  unbounded typed kinds. The render is a **display-time** merge of the user's own collections — distinct
+  from T16's `served:"appview"` aggregation and `served:"computed"` derivation. The field-level `union`
+  type (wizard.ts) stays parked; a reusable top-level `unions[]` is deferred (block-on-Red).
+- **Settings / customizable UI (DQ-32, 2026-06-14):** a "customizable" or preferences requirement needs
+  **no special construct.** Two readings: *ephemeral* view state (collapse/expand, week-vs-month that
+  resets) is **out of declarative scope** — app-level UI behavior (meta-pattern), nothing authored;
+  *persisted* preferences (a remembered default view, which interests to show) are **ordinary
+  single-writer SINGLETON data** authored through the normal flow (T7 `cardinality:"singleton"` + T13
+  `single-writer` + a `form` realization here). A setting that *configures* another component is
+  meta-pattern (behavior-by-reference); where it *drives* a read, the existing **`parameterizes`** edge
+  (T11) carries it. #8's `Settings` is the slate's first `singleton`.
 
 ### T16 — Author an appview-aggregation or computed-derivation query method and bind it to its read  *(grounded — decisions.md 2026-06-08 / DQ-21 + DQ-23; extended 2026-06-13 / DQ-26 + DQ-28 for the computed case)*
 
