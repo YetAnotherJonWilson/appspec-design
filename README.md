@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-06-13._
+_Updated 2026-06-15._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -18,10 +18,10 @@ them. A first schema cut exists at **`schema/v0.md`** — grounded in the canoni
 existing wizard's types, with OQ-governed slots left as explicit holes.
 
 The example slate is **finalized at nine apps**, sequenced by an isolation ladder
-(`notes/decisions.md`, 2026-05-24). **Seven of nine are now `complete`:** **#4** (static info page),
+(`notes/decisions.md`, 2026-05-24). **Eight of nine are now `complete`:** **#4** (static info page),
 **#1** (single-user grocery), **#2** (shared grocery), **#3** (meditation timer), **#5** (Bluesky feed
-viewer), **#6** (public reviews board), and — as of 2026-06-13 — **#9** (media ratings +
-recommendations, the **capstone**). #3 closed on 2026-06-01 across its remaining Reds (DQ-15 embedded
+viewer), **#6** (public reviews board), **#9** (media ratings + recommendations, the **capstone**), and —
+as of 2026-06-15 — **#8** (IRL-interests calendar). #3 closed on 2026-06-01 across its remaining Reds (DQ-15 embedded
 `object-list`; DQ-16 `blob`-or-URL media; DQ-17 `external-media` content-node, scoped to static embeds;
 open `componentType` accepted as terminal; DQ-18 — a7 resolved to a saved video library, data-bound
 `componentType:"open"` player) over two completion runs. **#5** closed on 2026-06-04 — its first
@@ -31,8 +31,30 @@ keeping the doc self-contained; DQ-20: no-data `do-ui` = `open`-terminal). **#6*
 board) closed on 2026-06-08 — its first run blocked on the appview cluster (DQ-21..24); all four were
 ratified and the completion run authored the graph (see below). **#9** (the capstone) closed on
 2026-06-13 — composing #5's read-appview + #6's owned appview aggregation and adding the genuinely-new
-computed/identity layer (DQ-25..29 ratified; OQ5 closed; see below). **Only #7 and #8 remain** —
-both `pre-spec` in `examples/apps/`.
+computed/identity layer (DQ-25..29 ratified; OQ5 closed; see below). **#8** (IRL-interests calendar)
+closed on 2026-06-15 — its three Reds (DQ-30/31/32) ratified 2026-06-14, opening the **A8 data-origin
+axis** and the **union render** (see below). **Only #7 remains** — `pre-spec` in `examples/apps/`, gated
+on the overload split (**DQ-1**).
+
+**2026-06-14/15 — #8 complete; DQ-30/31/32 ratified, A8 data-origin axis opened** (`decisions.md`
+2026-06-14). #8 (IRL-interests calendar) — the data-origin / heterogeneous-display example — blocked on
+three Reds on its first run (2026-06-13); all three ratified 2026-06-14, and the completion run
+(2026-06-15) authored the full graph with **no new Red**. **DQ-31** — heterogeneous display is a
+**component-level union render**: a component binds a **closed member set** of distinct data types and
+renders them by a **declared shared facet** (`bindings.union {memberTypeIds, renderBy:"date"}`), with a
+generic **catch-all member** as the open-ended relief valve — not B (flatten to one discriminated type)
+nor C (a type interface, which has no ATProto counterpart). A display-time merge, distinct from
+appview/computed. **DQ-30** — data origin is a per-type **`origin` sub-object** (`{kind:"seeded",
+source:{name, ref?}}`, **absent ⇒ manual**, the unmarked default), modeled via an **agreed co-spec
+extension** (one external source seeds editable `Event`s alongside manual entry). Opens the **A8
+data-origin axis** (`manual`/`seeded`), advances OQ6 (ai/community future; re-sync → OQ7), and
+**discharges #9's deferred DQ-27**; new flow step **T17**. **DQ-32** — "customizable" needs **no settings
+construct**: persisted preferences are ordinary single-writer **singleton** data (the slate's first
+`singleton`), and ephemeral customization is out of declarative scope. The **completion run (2026-06-15)**
+authored the full graph (4 answers · 5 reqs · 7 data types · 0 methods · 8 components · 1 view), emitted
+`08-interests-calendar.appspec.json`, and entered coverage — four firsts (**`display:union`**,
+**`origin:seeded`/A8**, **`cardinality:"singleton"`**, **`card:req-fanout`**) — **#8 is `complete`**, no
+new Red. `view:multi-nav` chrome left as debt (`view:single`).
 
 **2026-06-13 — #9 capstone complete; DQ-25..29 ratified, OQ5 closed** (`decisions.md` 2026-06-13).
 The capstone's first run composed #5 (live read-appview Bluesky follows) + #6 (owned appview ratings
@@ -96,9 +118,9 @@ user promotes surfaced decisions into.
 
 **To resume:** read `examples/queue.md` (run-state + what's next), `notes/decisions-queue.md`
 (decisions awaiting you), then `notes/decisions.md` (ratified decisions; the 2026-05-31
-four-category refactor is the latest load-bearing *conceptual* entry, with the 2026-06-08 entry —
-the #6 appview cluster (per-query appview marker, owned cross-repo `Place`, P7 resolved, both
-`parameterizes` species) — the most recent) and the matched `schema/v0.md` +
+four-category refactor is the latest load-bearing *conceptual* entry, with the 2026-06-14 #8 entries —
+DQ-31 (component-level union render), DQ-30 (per-type `origin` sub-object / the A8 data-origin axis),
+DQ-32 (settings = ordinary singleton) — the most recent) and the matched `schema/v0.md` +
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces*
 one. Before delegating a run, confirm the flow reflects the latest ratified decisions (it lags
 them until propagated).

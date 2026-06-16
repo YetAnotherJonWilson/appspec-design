@@ -39,7 +39,7 @@ section — known stop points; a run may surface others.
 | 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `complete` | — | — | (all ratified) First run 2026-06-03 blocked on DQ-19/DQ-20; **both ratified 2026-06-04** — DQ-19 (existing-lexicon `fields[]` = declared projection accreted by component binding) + DQ-20 (no-data `do-ui` = `open`-terminal). Self-contained true-document emitted, coverage entered. Ticks **`data:existing-lexicon`** + **`topology:read-appview`** (both first exercise). OQ2 confirmed closed (external read → `read`). **Re-authored 2026-06-07** (decisions.md 2026-06-07): the r1/r2 relationship revisited — under the new **consumer-cardinality criterion** (flow T15) the picker+feed collapse to **one integrated component**; DQ-20(b)'s "app-level wiring" superseded by the generalized **`parameterizes`** edge (`opensView` renamed/generalized), which #5 no longer exercises (debt → #6). |
 | 6 | Public reviews board | `apps/06-reviews-board.md` | `complete` | — | — | (all ratified) First run 2026-06-07 blocked on DQ-21..24; **all four ratified 2026-06-08** — **DQ-21** per-query appview marker (`methods[].served:"appview"`, `Review` single-writer), **DQ-22** owned `Place` referenced cross-repo (first cross-repo reference; no system-id), **DQ-23** read-binds-method + query `input` slot + `parameterizes` (**P7 resolved**), **DQ-24** co-spec extension (place-list drill-down + search-before-create; **both** `parameterizes` species). **Completion run 2026-06-08** authored the full graph (4 answers · 7 reqs · 2 data types · 2 appview methods · 5 components · 2 views), emitted `06-reviews-board.appspec.json`, entered coverage. Ticks **`topology:appview`** (first), `arch:mixed`, `card:multi-datatype`, `card:req-fanin`, both `parameterizes` species. No new Red. `view:multi`/`card:component-reuse` left as debt. |
 | 7 | Habit tracker (community-template) | `apps/07-habit-tracker.md` | `pre-spec` | — | **overload split** (DQ-1) | A3 template-def vs. resolved-instance+provenance; computed streak (OQ5, note) |
-| 8 | IRL-interests calendar | `apps/08-interests-calendar.md` | `in-progress` (resume) | — | — (DQ-30/31/32 all ratified 2026-06-14) | First run 2026-06-13 blocked on three Reds; **all ratified 2026-06-14**, **#8 unblocked**. **Interest branch built Green** (a1/a2 · r1/r2 · `dt-interest` single-writer + `category` enum · `c-interest-form`). **DQ-31:** component-level **union render** (`bindings.union: {memberTypeIds, renderBy}`) — closed member set + shared facet + catch-all member. **DQ-30:** per-type **`origin` sub-object** (`{kind:"seeded", source:{name,ref?}}`, absent ⇒ manual) + agreed **co-spec extension** (one source seeds editable `Event`s alongside manual); A8 axis real, OQ6 advanced, **DQ-27 discharged**, flow step **T17**. **DQ-32:** **no settings construct** — persisted "customizable" = an ordinary single-writer **singleton** `Settings` type (slate's **first `singleton`**); ephemeral = out of scope. **Resume the run** to author the dated-item types + union calendar + `Settings`, then `complete`. OQ7 (re-sync) parked. |
+| 8 | IRL-interests calendar | `apps/08-interests-calendar.md` | `complete` | — | — | (all ratified) First run 2026-06-13 blocked on three Reds; **all ratified 2026-06-14** — **DQ-31** component-level **union render** (`bindings.union: {memberTypeIds, renderBy}` — closed member set + shared facet + catch-all member), **DQ-30** per-type **`origin` sub-object** (`{kind:"seeded", source:{name,ref?}}`, absent ⇒ manual) + agreed **co-spec extension** (one source seeds editable `Event`s alongside manual; A8 axis, OQ6 advanced, **DQ-27 discharged**, flow step **T17**), **DQ-32** **no settings construct** — persisted "customizable" = an ordinary single-writer **singleton** `Settings`. **Completion run 2026-06-15** authored the full graph (4 answers · 5 reqs · 7 data types · 0 methods · 8 components · 1 view), emitted `08-interests-calendar.appspec.json`, entered coverage. **No new Red.** Ticks **`display:union`** (first heterogeneous render), **`origin:seeded`/A8** (first data-origin mark), **`cardinality:"singleton"`** (first singleton), **`card:req-fanout`** (first — r3 → five per-kind add-forms), plus `arch:do-led`, `single-writer`, `new-lexicon`, `req-fanin`, `answer-fanout`. OQ7 (re-sync) parked; chrome `view:multi-nav` not exercised (`view:single`). |
 | 9 | Media ratings + recommendations | `apps/09-media-ratings.md` | `complete` | #5, #6 | — | (all ratified) First run 2026-06-13 blocked on DQ-25..29; **all five ratified 2026-06-13** — **DQ-25** hybrid kind-discriminated media identity (owned `Media {kind,title,externalId}` + the new `external-id` field kind, authority-agnostic), **DQ-26** `served:"computed"` marker + engine `origin`/`provenance` on the method (OQ5 CLOSED), **DQ-27** LIVE read-appview follow list (OQ6 → #8), **DQ-28** `derivesFrom` multi-corpus slot (no edge), **DQ-29** media-selection affordances (rate-flow kind-picker→catalog; read-flow search→drill-down). **Completion run 2026-06-13** authored the full graph (3 answers · 7 reqs · 3 data types · 2 methods · 6 components · 2 views), emitted `09-media-ratings.appspec.json`, entered coverage. Ticks **`served:"computed"`** (first), **`origin:community-template`** (first; on the method-engine), **`external-id`** field (first), `topology:appview`+`read-appview`+`single-writer` together, `data:existing-lexicon`+`new-lexicon`, `card:req-fanin`/`multi-datatype`/`zero-datatype`, both `parameterizes` species. Committed-combo `origin:community-template`+`card:req-fanin` covered. No new Red. `card:component-reuse` + `view:multi-nav` chrome left as debt. **The capstone is complete.** |
 
 ## Next up
@@ -136,16 +136,26 @@ blocks is still useful.
   component) and `view:multi-nav` chrome remain uncovered. See
   `examples/apps/09-media-ratings.md` *Completion run*.
 
-**Immediate next action: RESUME the #8 run.** **DQ-30, DQ-31, DQ-32 all ratified 2026-06-14**
-(`decisions.md`) — #8 has **no open Red**. Hand #8 back to the `wizard-interviewer` to author the
-remaining graph: **(1)** the dated-item types `Event`/`Deadline`/`TicketRelease`/`Todo` + a catch-all
-`Note` (each `{date, → Interest}`, single-writer), with `Event` taking `origin:{kind:"seeded", source:…}`
-via **T17** (the rest manual); **(2)** the calendar as a **union render** (T12 `bindings.union:
-{memberTypeIds, renderBy:"date"}`); **(3)** a single-writer **singleton `Settings`** for persisted
-customization (the slate's first `singleton`); **(4)** T15/T12 grouping + realization, T10/T11 if ≥2
-views. The Interest branch is already Green. A clean run reaches `complete` + coverage (firsts:
-`display:union`, `origin:seeded`/A8, `cardinality:singleton`). #7 remains gated on DQ-1 (which #9's DQ-26
-now feeds).
+- **#8 — DONE (2026-06-15).** Completion run over the three ratified rulings DQ-30/31/32 (+ the agreed
+  co-spec extension) authored the full graph with **no new Red**; self-contained true-document emitted at
+  `examples/apps/08-interests-calendar.appspec.json`, coverage entered. The data-origin /
+  heterogeneous-display example. Final graph: 4 answers · 5 requirements · 7 data types · 0 methods ·
+  8 components · 1 view. Lands four firsts: **`display:union`** (`c-calendar` merges the five dated-item
+  types into one date-keyed surface via `bindings.union {memberTypeIds, renderBy:"date"}`, DQ-31 — a
+  display-time merge, not appview/computed); **`origin:seeded`/A8** (`dt-event.origin {kind:"seeded",
+  source:{name}}` via T17, DQ-30 — seeded alongside manual, the other four dated types manual/no-origin);
+  **`cardinality:"singleton"`** (`dt-settings`, DQ-32 — persisted "customizable" as ordinary single-writer
+  singleton data, no construct); **`card:req-fanout`** (r3 fans out to five per-kind add-forms — the
+  divergent-kinds consequence of DQ-31). Plus `arch:do-led`, `single-writer`, `new-lexicon`, `req-fanin`
+  (`c-interest-form` binds r1+r2), `answer-fanout` (a4 → r4+r5). Parked: OQ7 re-sync (one-time seed
+  modeled); chrome `view:multi-nav` (this is `view:single`). DQ-27 discharged by DQ-30.
+
+**Immediate next action: #7 (habit tracker) — the only remaining slate example.** #7 stays
+`pre-spec`, gated on the **overload split (DQ-1)** — A3 template-definition vs. resolved-instance +
+provenance, and the computed-streak (OQ5) note, **which #9's DQ-26 now feeds** (engine-location resolved:
+`origin`/`provenance` on the method). The remaining **coverage debt** is chrome `view:multi-nav` (menu /
+forward-back across fixed views), `view:multi`, `card:component-reuse`, `card:req-fanout` now covered by
+#8, and `origin:inlay` — any of which may need a fresh app if #7 does not exercise it.
 
 ## Run protocol (block-on-Red)
 

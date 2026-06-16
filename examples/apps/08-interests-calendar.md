@@ -1,8 +1,10 @@
 # Example #8 — IRL-interests calendar
 
-**Status: pre-spec** — 2026-05-24. From the user's example (their "3)"). Headline: the **data
-origin / ingestion** dimension (candidate axis A8, OQ6). Scoped so ingestion is the focus; the
-notification / AI / community / background-behavior variations are parked.
+**Status: complete** — completion run 2026-06-15 (first pass 2026-05-24; blocked 2026-06-13; three Reds
+ratified 2026-06-14). From the user's example (their "3)"). Headline: the **data origin / ingestion**
+dimension (axis A8, OQ6). Scoped so ingestion is the focus; the notification / AI / community /
+background-behavior variations are parked. Self-contained true-document emitted at
+`examples/apps/08-interests-calendar.appspec.json`; coverage entered.
 
 ## Source intent (user-supplied)
 
@@ -68,11 +70,14 @@ know/dataless, the appview topologies (its community/source variations are parke
 - Keep the run scoped to manual ingestion + the calendar; do not chase the notification / AI /
   community variations (parked as OQ6 / OQ7).
 
-## Established (run output) — 2026-06-13, status: blocked
+## Established (run output) — COMPLETE, completion run 2026-06-15
 
-First interview pass under block-on-Red. The **interest** branch is built Green; the **dated-item /
-calendar** branch is blocked at the union-display fork (DQ-31), the data-origin facet (DQ-30), and
-the customizable-UI question (DQ-32).
+First interview pass (2026-06-13) built the **interest** branch Green and blocked on three Reds
+(DQ-30/31/32); all three were **ratified 2026-06-14**. The **completion run (2026-06-15)** authored the
+remaining graph over those rulings + the agreed co-spec extension — **no new Red surfaced** — and emitted
+the self-contained true-document at `examples/apps/08-interests-calendar.appspec.json`. #8 is `complete`.
+
+**Final graph:** 4 answers · 5 requirements · 7 data types · 0 methods · 8 components · 1 view.
 
 **T1 — archetype:** `do-led` (co-spec: "single-writer, do-led", "mostly redundant with #1"). GREEN.
 
@@ -85,70 +90,68 @@ the customizable-UI question (DQ-32).
 - `a4` — "The UI displays a calendar that can be customized and updated not just with event dates,
   but deadlines, ticket releases, early bird deadlines, research todos etc."
 
-**Interest branch — GREEN (built):**
+**Requirements:**
 
-- `r1` — type `do-data`, answerIds `[a1]`, description "put in their interests" (T3: data=yes,
-  actor=user → do-data; T3.5 keep-as-one).
-- `r2` — type `do-data`, answerIds `[a2]`, description "organize interests" (organizing = the
-  `category` taxonomy on Interest; co-spec models taxonomy as an enum `category`, parks user-tags).
-- `dt-interest` — `Interest`, cardinality `collection` (T7: several interests), source `new`,
-  topology `single-writer` (T13; co-spec single-writer). Fields:
-  - `name` — `text`, required (T9). GREEN.
-  - `category` — `enum`, required, values `["ballet","opera","concerts","plays-and-musicals",
-    "conferences","other"]` (T9-enum; enum is a ratified field type, DQ-10/11; values co-spec-named).
-    Single-writer + per-record ⇒ no `tombstoneValue` (T9-enum step 2 skipped). GREEN.
-- `c-interest-form` — binds `[r1]` + `dt-interest`; realization `componentType: "form"` (T15
-  one-per-requirement default; T12). GREEN.
-- `c-interest-organize` — folds `r2` (the `category` enum is authored on dt-interest; organizing is
-  realized as the same form's category field). Provisionally folded into `c-interest-form` — no
-  separate read answer in the co-spec. GREEN (descriptive).
+- `r1` — `do-data`, `[a1]`, "put in their interests". GREEN.
+- `r2` — `do-data`, `[a2]`, "organize interests by category" (taxonomy = the `category` enum on
+  Interest; folded onto the interest form). GREEN.
+- `r3` — `do-data`, `[a3]`, "add and update upcoming dated items manually" (T3: data=yes, actor=user →
+  do-data). Fans out to one add-form per divergent dated kind — `card:req-fanout` (first exercise). GREEN.
+- `r4` — `read`, `[a4]`, "display a calendar merging all dated items, ordered by date" (T3.5 fan-out of
+  a4, display half). The heterogeneous-union display. GREEN.
+- `r5` — `do-data`, `[a4]`, "customize the calendar — default view + visible interests" (T3.5 fan-out of
+  a4, "customized" half; DQ-32 persisted reading → singleton `Settings`). GREEN.
 
-**Dated-item / calendar branch — BLOCKED (not built):**
+**Data types** (all `source:new`, `single-writer`):
 
-- `r3` — type `do-data`, answerIds `[a3]`, description "update upcoming events manually". Classification
-  is GREEN (data=yes, actor=user → do-data). **BLOCKED** on **DQ-30** — the word "manually" is the
-  data-origin facet (OQ6/A8); v0 has no `origin`/source-of-records slot (its `dataTypes[].source` is
-  *lexicon* provenance — new/existing-lexicon — not data origin). Cannot mark the item's origin without
-  resolving OQ6. (DQ-27's deferred seed-into-owned facet lands here: in-scope origin is *manual*, but the
-  facet must also accommodate the external-sync/seed/community spectrum the co-spec parks.)
-- `a4` dated-item data types — `Event` / `Deadline` / `TicketRelease` / `Todo` (early-bird = a Deadline
-  variant; research todos = `Todo`), each `{ date, → Interest }`. **BLOCKED** on **DQ-31** — the calendar
-  must render these as ONE heterogeneous list unified by a shared `date`. Whether the right model is
-  (a) four separate data types + a union-display calendar component, or (b) one `DatedItem` type with a
-  `kind` enum discriminator (calendar = plain single-type list) is the union-display modeling fork. v0
-  has no heterogeneous-union render semantics (`bindings.dataTypeIds` is plural but carries no shared-facet
-  render). Authoring the four types presumes horn (a). Cannot author the dated types or the calendar
-  component without resolving DQ-31. The `date` field (not `datetime`) is the co-spec-grounded choice and
-  would be GREEN once the type-shape fork resolves; the `→ Interest` reference is GREEN likewise.
-- `a4` "a calendar that can be **customized**" — **BLOCKED/NOTE** on **DQ-32** — per-user view
-  customization. Whether this forces a model construct (a saved per-user layout/preference type, a view
-  variant) or is out of declarative scope (app-level UI affordance, meta-pattern) is unresolved.
+- `dt-interest` — `Interest {name:text, category:enum[ballet/opera/concerts/plays-and-musicals/
+  conferences/other]}`, `collection`. GREEN (carried from first pass).
+- `dt-event` — `Event {title, date, venue?, → interest}`, `collection`. **`origin:{kind:"seeded",
+  source:{name:"subscribed events source"}}`** via **T17** (DQ-30) — the slate's first origin mark
+  (A8 = seeded); seeded alongside manual, mixed origin, no per-record mark; `ref` absent (co-spec names
+  no concrete service). GREEN.
+- `dt-deadline` — `Deadline {title, date, earlyBird?:yes-no, → interest}`. Manual (no `origin`).
+  "early bird deadlines" = a Deadline. GREEN.
+- `dt-ticket-release` — `TicketRelease {title, date, purchaseUrl?:text, → interest}`. Manual. GREEN.
+- `dt-todo` — `Todo {title, date, done?:yes-no, → interest}`. Manual. "research todos". GREEN.
+- `dt-note` — `Note {title, date, → interest}` — the **generic catch-all** union member (shared fields
+  only; DQ-31 relief valve for "any other thing… etc."). Manual. GREEN.
+- `dt-settings` — `Settings {defaultView?:enum[calendar/list], visibleInterests?:object-list of
+  {interest: → dt-interest}}`, **`cardinality:"singleton"`** (DQ-32; slate's **first singleton**).
+  `visibleInterests` = an `object-list` of single references (DQ-15 embed: interior, co-edited, no
+  independent lifecycle → embed, not a reference collection). GREEN.
 
-**Parked (co-spec scope, not run):** OQ7 notification/subscription update mechanisms; AI-populated and
-community-contributed origins (the non-manual ends of the OQ6 spectrum). Not specced here by co-spec.
+All dated-item `date` fields are `date` (co-spec-grounded), **not** `datetime` (OQ-flow-2 still defers
+`datetime`; the closed set's `date` suffices for a calendar — no escalation).
+
+**Methods:** none. The calendar is a **display-time** union of the user's own single-writer collections
+(DQ-31) — neither `served:"appview"` (no cross-repo) nor `served:"computed"` (no new values). The seed
+origin is a per-type facet, not a method.
+
+**Components** (all `first-party`):
+
+- `c-interest-form` — `form`, binds `[r1, r2]` + `dt-interest` (`card:req-fanin`). GREEN.
+- `c-event-form` / `c-deadline-form` / `c-ticket-release-form` / `c-todo-form` / `c-note-form` —
+  `form`, each binds `[r3]` + its type (`r3` → `card:req-fanout`, the divergent-kinds consequence of
+  DQ-31). Seeded Events are editable via `c-event-form` (owned, editable records). GREEN.
+- `c-calendar` — `list` with **`bindings.union: { memberTypeIds:[dt-event, dt-deadline,
+  dt-ticket-release, dt-todo, dt-note], renderBy:"date" }`** (T12 union render, DQ-31). Binds `[r4]`.
+  The slate's **first `display:union`**; validation holds (every member carries a required `date`). GREEN.
+- `c-settings` — `form`, binds `[r5]` + `dt-settings` (the singleton edited by a form, DQ-32). GREEN.
+
+**View:** `v-home` (`view:single`) holds all eight components. No view-to-view navigation is co-spec-
+required and no union-detail drill-down is modeled (a heterogeneous union-detail view would be a separate
+fork, out of co-spec scope) → no chrome (T10 not triggered), no `parameterizes` edge.
+
+**Parked (co-spec scope, not run):** OQ7 notification/subscription update mechanisms + re-sync/refresh of
+the seed (one-time seed modeled); AI-generated and community origins (the non-manual ends of OQ6 still
+parked — one new origin only); ephemeral view-state customization (out of declarative scope, DQ-32).
 
 ## Resume here
 
-**DQ-31 ratified 2026-06-14** (`decisions.md`): the dated-item types are modeled distinctly and the
-calendar is a **component-level union render** (`bindings.union: { memberTypeIds, renderBy:"date" }` —
-closed member set + shared facet + a generic catch-all `Note` member). **DQ-30 ratified 2026-06-14**:
-data origin is a per-type **`origin` sub-object** (`{ kind:"seeded", source:{ name, ref? } }`, absent ⇒
-manual default); the co-spec is extended so `Event` is seeded from one external source alongside manual
-entry (see *Agreed co-spec extension*); declared via new flow step **T17**.
-
-**DQ-32 ratified 2026-06-14** (`decisions.md`): **no settings/customization construct** — "customizable"
-(persisted reading) = an ordinary single-writer **singleton** `Settings` type via the normal flow;
-ephemeral view-state is out of declarative scope (meta-pattern). #8 takes the persisted reading and
-authors a small `Settings` singleton (e.g. `{ defaultView: enum, visibleInterests: … }`) — the slate's
-**first `cardinality:"singleton"` exercise**.
-
-**All three Reds (DQ-30/31/32) are ratified — #8 has no open Red and is ready to resume.** The Interest
-branch is complete and Green. Resume the interview to `complete`:
-1. `r3` + dated-item sub-flow — author `Event` / `Deadline` / `TicketRelease` / `Todo` (each `{ date, →
-   Interest }`) + a generic catch-all `Note`; `Event` gets `origin:{kind:"seeded", source:…}` via **T17**
-   (the rest manual, no `origin`); all single-writer (T13).
-2. Calendar component — a **union render** (T12): `bindings.union: { memberTypeIds:[…all dated types…],
-   renderBy:"date" }`.
-3. `Settings` singleton (T7 `singleton` + T13 `single-writer` + a `form`) for the persisted "customizable"
-   reading.
-4. T15/T12 component grouping + realization; T10/T11 if ≥2 views.
+**DONE — #8 is `complete`.** All three blocking Reds (DQ-30/31/32) ratified 2026-06-14; the completion run
+(2026-06-15) authored the full graph over them with **no new Red**, emitted the self-contained true-
+document `examples/apps/08-interests-calendar.appspec.json`, and entered coverage in
+`notes/coverage-matrix.md`. Firsts landed: **`display:union`** (heterogeneous render), **`origin:seeded`/
+A8** (data-origin axis), **`cardinality:"singleton"`** (first singleton), and **`card:req-fanout`**
+(r3 → five per-kind add-forms). Nothing remains to run on #8.
