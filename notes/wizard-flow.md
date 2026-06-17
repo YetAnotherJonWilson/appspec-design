@@ -600,6 +600,18 @@ It runs after a view's requirements are defined and before T12 realizes each com
   (componentType ⇒ first-party; inlayComponentRef ⇒ inlay / community-template). The render is
   not stored. An open realization records the user's description and (if accepted as terminal) sets
   `componentType: "open"`; it does not set `origin`.
+- **Community-template DISPLAY component (DQ-33, 2026-06-16):** when the realization is an
+  `inlayComponentRef` to a **community template** (derived `origin: "community-template"`), T12 records the
+  **ref + `provenance: {templateNsid, version, params}`** and **nothing more** — the template's *definition*
+  is **not** inlined; it resolves from the NSID at authoring/build (the **DQ-19 parallel** — NSID-thin,
+  drift bounded by the NSID contract). Inlining the definition and pinning a param-snapshot were both
+  rejected (`decisions.md` 2026-06-16). NB — **a local display derivation needs no method:** a `read`
+  component that derives a value over its **own bound data** (e.g. a streak-calendar deriving a streak count
+  over the user's `CheckIn`s) computes it **internally for display** — no data type, no `methods[]` node,
+  **`served` unset** (component-internal rendering = implementation, meta-pattern 2026-05-24). This is the
+  display-side complement of T16's `served:"computed"` (DQ-26), which is reserved for **server-side /
+  cross-repo** derivations: *aggregation collects across repos, computation derives server-side and is
+  declared; a local read deriving from its own bound data is just rendering.*
 - **Existing-lexicon field projection (DQ-19, 2026-06-04):** when the component binds a data type
   whose `source: "existing-lexicon"`, T12 **also populates that type's `fields[]`**. The wizard
   consults the published lexicon (`lexicon.nsid`) live and offers its fields as

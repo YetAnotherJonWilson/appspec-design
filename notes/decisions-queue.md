@@ -63,7 +63,12 @@ linked OQ/P, without replaying the run.
 
 - **Raised by:** slate co-spec (`examples/apps/07-habit-tracker.md`) — 2026-05-24. Logged
   here as the one decision known to be pending before any run; not yet run-surfaced.
-- **Status:** queued.
+- **Status:** promoted → `decisions.md` 2026-06-16. **Resolution: NARROW #7.** #9 covers
+  `card:req-fanin` + the committed combo `origin:community-template + card:req-fanin`; #8 covers
+  `card:req-fanout` — so #7 sheds the cramming and narrows to the genuinely-uncovered axes
+  (`card:component-reuse` + `view:multi`) plus its core community-template **display-component**
+  provenance job + the A3 question. Split rejected (overkill); keep-as-one rejected (cramming). The A3
+  modeling question stays an open BLOCK for the run to surface.
 - **Maps to:** the overload flag in #7; the matrix's "axes, not the cartesian product"
   discipline (`coverage-matrix.md`); the committed combo `origin:community-template +
   card:req-fanin`.
@@ -2122,3 +2127,102 @@ linked OQ/P, without replaying the run.
 - **Blocks:** any "customized" facet of the calendar component; whether a preference data type exists.
   Does **not** block the calendar component's core display (which is itself blocked on DQ-31), nor the
   Interest branch.
+
+### DQ-33 — Community-template on a *display* component: does the spec capture the template's *definition*, or only the resolved instance + provenance? (and where does the streak derivation live?)
+
+- **Raised by:** example #7 (`examples/apps/07-habit-tracker.md`) — 2026-06-16. The narrowed #7's
+  primary, pre-identified BLOCK (DQ-1 → NARROW, `decisions.md` 2026-06-16).
+- **Status:** promoted → `decisions.md` 2026-06-16. **Resolution (both halves, one move):** community-template
+  **display** component = **NSID-thin resolved-instance + provenance** (`templateNsid`/`version`/`params`);
+  the template *definition* is **not inlined** — resolved from the NSID at authoring (the DQ-19 parallel;
+  inline + hybrid-snapshot rejected). The entangled **streak derivation** is **component-internal** — the
+  streak-calendar is a `read` component binding `dt-checkin`/`dt-habit` and deriving the streak for display;
+  **no method, `served` unset** (a local single-user derivation is implementation per the meta-pattern; DQ-26
+  reserves `served:"computed"` for cross-repo/server-side). One decision, not two. **Closes the A3 open
+  question** (engine half #9/DQ-26 + display half here).
+- **Maps to:** the **A3 axis open question** (`coverage-matrix.md` A3, verbatim: "does the schema
+  describe the *template definition* itself, or only the resolved instance plus provenance — template
+  NSID + version + params? Deferred to the example work.") — the **display-component half**. The
+  *engine-location* half of A3 was settled by **#9/DQ-26** (OQ5 CLOSED): for a *computed method* the
+  engine/provenance lives on the method. This is the still-open **display-component** half, which #9
+  explicitly did NOT exercise (its `c-recommendations` is a plain first-party read binding a
+  community-template *method*; the provenance is on the method, not a display component). Touches the
+  `components[].origin: "community-template"` + `components[].provenance: {templateNsid, version,
+  params}` slots in `schema/v0.md` (lines ~444-447) — present in v0 but un-exercised on a display
+  component. **NB:** `provenance`/`origin` on a component are v0 redesign additions — NOT inherited;
+  `wizard.ts` `Component` has only `componentType`/`inlayComponentRef`/`contentNodes`, no template
+  provenance (verified). So this is a genuine schema-shape question, not a re-statement of inherited
+  behavior. **Entangled secondary:** the streak-derivation shape (the "Computed streak?" NOTE in #7).
+- **What the run hit:** #7's a3 ("the user sees streaks") classifies to r3 (`read`), fulfilled by the
+  **streak-calendar** — a community-contributed template the app instantiates with params. T12
+  (component-realization) must encode how this component renders + where it came from, to a leaf, for a
+  self-contained true-document. v0 offers `inlayComponentRef` (open-bottom AT-URI) with derived
+  `origin: "community-template"` + a `provenance` object — but it is **undecided whether that resolved-
+  instance-plus-provenance shape is sufficient**, or whether the document must also capture the
+  streak-calendar **template's definition** (its parameter schema / structure) so the spec stays self-
+  contained without resolving the template NSID downstream. The two readings cannot both be the leaf;
+  picking one is the A3 call. Until then `c-streak-calendar` cannot be laid down — and with it the
+  substantive content of `v-per-habit` (whose natural occupant is a per-habit streak instance).
+- **Entangled streak-derivation sub-question (the "Computed streak?" NOTE):** a streak is a derived
+  count over the user's own single-writer `CheckIn`s — a value present in no source record. #9/DQ-26's
+  `served:"computed"` + engine-on-method path *exists*, but **that path put the derivation on a declared
+  server-side `methods[]` node**, whereas here the derivation appears to live **inside the community
+  display-component template itself** (the streak-calendar both computes AND renders). The non-obvious
+  fork: (a) the streak is a `served:"computed"` method the display component binds (mirrors #9 exactly —
+  but invents a method the co-spec doesn't name, and a *local single-user* derivation is not the cross-
+  repo/aggregation case #9's `computed` marker was forged for — DQ-26 notes "a purely local computed
+  field leaves [served] unset"); or (b) the derivation is internal to the community template (no
+  `methods[]` node; the provenance + params on the component carry it) — which folds the computed
+  question *into* the A3 display-component question rather than answering it separately. Whether these
+  are one decision or two is itself part of what needs ruling.
+- **Options (display-component shape):**
+  - **Resolved instance + provenance only (no template definition stored).** The component stores
+    `inlayComponentRef` (or a template ref) + `origin: "community-template"` + `provenance:
+    {templateNsid, version, params}`; the template's *definition* is NOT inlined — it is resolved from
+    the NSID at authoring/build, like an existing-lexicon binding (DQ-19's "declared projection, NSID-
+    only, drift bounded by the NSID contract"). Pro: thin, consistent with DQ-19's NSID-only stance and
+    DQ-7's "render not derived for `inlayComponentRef`"; the moat-#4 aggregator can group instances by
+    `templateNsid`. Con: the true-document is NOT fully self-contained for rendering — a consumer must
+    resolve the template NSID to know what the streak-calendar shows/expects (the same self-contained
+    tension DQ-5/DQ-7 weighed for render); `params` validity can't be checked without the definition.
+  - **Capture the template definition (inline or pinned).** The document carries enough of the
+    streak-calendar template's *definition* (its parameter schema, maybe its structure) that the spec is
+    self-contained without NSID resolution. Pro: fully self-contained true-document; `params` are
+    checkable against the inlined schema; trace UI can show the template's shape. Con: heavy — inlines a
+    foreign artifact the app doesn't own; duplication/drift vs. the published template (the exact problem
+    DQ-19 avoided for lexicons by going NSID-only); blurs "the app's spec" vs. "the template's spec";
+    needs a template-definition sub-schema v0 doesn't have.
+  - **Hybrid — provenance + a pinned content snapshot (the DQ-19 parallel).** Store provenance
+    (`templateNsid`+`version`+`params`) AND a snapshot of just the *bound surface* (e.g. the params the
+    instance actually sets + their resolved types), not the whole definition — mirroring DQ-19's
+    "snapshot only the projected fields." Pro: self-contained for the bound surface without inlining the
+    whole template; consistent precedent (DQ-19). Con: defines a new snapshot shape for templates;
+    partial self-containment (structure beyond the bound params still needs resolution).
+- **Options (the entangled streak derivation) — surface, do not pick:**
+  - **`served:"computed"` method bound by the display component** (the #9/DQ-26 path applied locally).
+    Pro: uniform with #9; the derivation is a visible declared node. Con: invents an unnamed method;
+    stretches the `computed` marker (forged for cross-repo/aggregation derivations) onto a purely-local
+    single-user count, which DQ-26 itself suggests "leaves served unset."
+  - **Derivation internal to the community template** (no `methods[]` node; carried by the component's
+    provenance/params). Pro: no invented method; matches "the streak-calendar template computes its own
+    streak." Con: the derivation is then invisible at the spec level — folded inside the opaque template,
+    resolvable only via the A3 ruling above; the spec doesn't *say* a streak is computed.
+- **At stake:** the **template-vs-instance line for a community DISPLAY component** — the last open half
+  of A3, and the model for **every** community-template UI component (the moat-#4 commons of shareable
+  app components). It sets whether a true-document inlines foreign template definitions or stays NSID-
+  thin (rippling to the self-contained property the framework rests on), and — via the entangled sub-
+  question — whether a *local* derivation must be a declared method or may live inside a template. A
+  wrong call either bloats every template instance with an inlined definition, or leaves the most
+  consequential reuse mechanism unresolvable from the document alone.
+- **What would resolve it:** a ruling on the `components[]` community-template shape — resolved-instance+
+  provenance (NSID-thin, DQ-19 parallel) vs. inlined template definition vs. a pinned hybrid snapshot —
+  ideally consistent with the DQ-19 (existing-lexicon NSID-only) and DQ-7 (`inlayComponentRef` opaque,
+  render-not-derived) precedents; AND a paired ruling on whether the streak derivation is a declared
+  `served:"computed"` method, template-internal, or `served`-unset (local), and whether that is one
+  decision with the display-component shape or a separable second one.
+- **Blocks:** `c-streak-calendar` (r3's realization leaf) and the substantive content of `v-per-habit`
+  (its natural per-habit streak occupant); #7's `origin:community-template` (display-component) +
+  provenance coverage and reaching `complete`. Does **NOT** block #7's Green portion — r1/r2/r4/r5,
+  `dt-habit`/`dt-checkin`, `c-habit-list`/`c-header`/`c-checkin-form`, the two views' Green parts
+  (incl. `card:component-reuse` via the reused `c-header` and `view:multi`), which are built and
+  self-contained. Generalizes to every community-template **display** component across the commons.

@@ -38,7 +38,7 @@ section — known stop points; a run may surface others.
 | 4 | Static info page | `apps/04-static-info-page.md` | `complete` | — | — | (all ratified) DQ-2/DQ-3/DQ-4/DQ-5 cleared; self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1 → `show`. |
 | 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `complete` | — | — | (all ratified) First run 2026-06-03 blocked on DQ-19/DQ-20; **both ratified 2026-06-04** — DQ-19 (existing-lexicon `fields[]` = declared projection accreted by component binding) + DQ-20 (no-data `do-ui` = `open`-terminal). Self-contained true-document emitted, coverage entered. Ticks **`data:existing-lexicon`** + **`topology:read-appview`** (both first exercise). OQ2 confirmed closed (external read → `read`). **Re-authored 2026-06-07** (decisions.md 2026-06-07): the r1/r2 relationship revisited — under the new **consumer-cardinality criterion** (flow T15) the picker+feed collapse to **one integrated component**; DQ-20(b)'s "app-level wiring" superseded by the generalized **`parameterizes`** edge (`opensView` renamed/generalized), which #5 no longer exercises (debt → #6). |
 | 6 | Public reviews board | `apps/06-reviews-board.md` | `complete` | — | — | (all ratified) First run 2026-06-07 blocked on DQ-21..24; **all four ratified 2026-06-08** — **DQ-21** per-query appview marker (`methods[].served:"appview"`, `Review` single-writer), **DQ-22** owned `Place` referenced cross-repo (first cross-repo reference; no system-id), **DQ-23** read-binds-method + query `input` slot + `parameterizes` (**P7 resolved**), **DQ-24** co-spec extension (place-list drill-down + search-before-create; **both** `parameterizes` species). **Completion run 2026-06-08** authored the full graph (4 answers · 7 reqs · 2 data types · 2 appview methods · 5 components · 2 views), emitted `06-reviews-board.appspec.json`, entered coverage. Ticks **`topology:appview`** (first), `arch:mixed`, `card:multi-datatype`, `card:req-fanin`, both `parameterizes` species. No new Red. `view:multi`/`card:component-reuse` left as debt. |
-| 7 | Habit tracker (community-template) | `apps/07-habit-tracker.md` | `pre-spec` | — | **overload split** (DQ-1) | A3 template-def vs. resolved-instance+provenance; computed streak (OQ5, note) |
+| 7 | Habit tracker (community-template) | `apps/07-habit-tracker.md` | `complete` | — | — | (all ratified) **DQ-1 → NARROW** + **DQ-33 ratified 2026-06-16**: #7 isolates community-template **display-component** provenance + the **A3** template-def-vs-resolved-instance question, plus `card:component-reuse` (and `view:multi` intended — but see below). **Completion run 2026-06-16** (DQ-33 ratified): laid down the blocked branch — `c-streak-calendar` + `c-streak-calendar-one` are `community-template` display components (`inlayComponentRef` + `origin:community-template` + `provenance` NSID-thin, definition NOT inlined; streak derived **component-internal**, no method, `served` unset). Full graph: 4 answers (a1 fans to r1+r5) · 5 reqs (`do-data`×2, `read`×2, `show`) · 2 data types (both single-writer/new) · 5 components (`c-header` reused; two `community-template` streak instances) · 2 views. No new Red. Ticks **`origin:community-template` on a DISPLAY component** (distinct from #9's method-engine) + **`card:component-reuse`** (c-header) — both first exercises. **`view:multi` re-modeled to a drill-down 2026-06-16** (user ratification): a per-habit view must identify *which* habit, so `c-habit-list` → `v-per-habit` is a `parameterizes` view-target = **`view:multi-nav`** (already covered), NOT `view:multi` — which returns to debt. Coverage entered. |
 | 8 | IRL-interests calendar | `apps/08-interests-calendar.md` | `complete` | — | — | (all ratified) First run 2026-06-13 blocked on three Reds; **all ratified 2026-06-14** — **DQ-31** component-level **union render** (`bindings.union: {memberTypeIds, renderBy}` — closed member set + shared facet + catch-all member), **DQ-30** per-type **`origin` sub-object** (`{kind:"seeded", source:{name,ref?}}`, absent ⇒ manual) + agreed **co-spec extension** (one source seeds editable `Event`s alongside manual; A8 axis, OQ6 advanced, **DQ-27 discharged**, flow step **T17**), **DQ-32** **no settings construct** — persisted "customizable" = an ordinary single-writer **singleton** `Settings`. **Completion run 2026-06-15** authored the full graph (4 answers · 5 reqs · 7 data types · 0 methods · 8 components · 1 view), emitted `08-interests-calendar.appspec.json`, entered coverage. **No new Red.** Ticks **`display:union`** (first heterogeneous render), **`origin:seeded`/A8** (first data-origin mark), **`cardinality:"singleton"`** (first singleton), **`card:req-fanout`** (first — r3 → five per-kind add-forms), plus `arch:do-led`, `single-writer`, `new-lexicon`, `req-fanin`, `answer-fanout`. OQ7 (re-sync) parked; chrome `view:multi-nav` not exercised (`view:single`). |
 | 9 | Media ratings + recommendations | `apps/09-media-ratings.md` | `complete` | #5, #6 | — | (all ratified) First run 2026-06-13 blocked on DQ-25..29; **all five ratified 2026-06-13** — **DQ-25** hybrid kind-discriminated media identity (owned `Media {kind,title,externalId}` + the new `external-id` field kind, authority-agnostic), **DQ-26** `served:"computed"` marker + engine `origin`/`provenance` on the method (OQ5 CLOSED), **DQ-27** LIVE read-appview follow list (OQ6 → #8), **DQ-28** `derivesFrom` multi-corpus slot (no edge), **DQ-29** media-selection affordances (rate-flow kind-picker→catalog; read-flow search→drill-down). **Completion run 2026-06-13** authored the full graph (3 answers · 7 reqs · 3 data types · 2 methods · 6 components · 2 views), emitted `09-media-ratings.appspec.json`, entered coverage. Ticks **`served:"computed"`** (first), **`origin:community-template`** (first; on the method-engine), **`external-id`** field (first), `topology:appview`+`read-appview`+`single-writer` together, `data:existing-lexicon`+`new-lexicon`, `card:req-fanin`/`multi-datatype`/`zero-datatype`, both `parameterizes` species. Committed-combo `origin:community-template`+`card:req-fanin` covered. No new Red. `card:component-reuse` + `view:multi-nav` chrome left as debt. **The capstone is complete.** |
 
@@ -150,12 +150,35 @@ blocks is still useful.
   (`c-interest-form` binds r1+r2), `answer-fanout` (a4 → r4+r5). Parked: OQ7 re-sync (one-time seed
   modeled); chrome `view:multi-nav` (this is `view:single`). DQ-27 discharged by DQ-30.
 
-**Immediate next action: #7 (habit tracker) — the only remaining slate example.** #7 stays
-`pre-spec`, gated on the **overload split (DQ-1)** — A3 template-definition vs. resolved-instance +
-provenance, and the computed-streak (OQ5) note, **which #9's DQ-26 now feeds** (engine-location resolved:
-`origin`/`provenance` on the method). The remaining **coverage debt** is chrome `view:multi-nav` (menu /
-forward-back across fixed views), `view:multi`, `card:component-reuse`, `card:req-fanout` now covered by
-#8, and `origin:inlay` — any of which may need a fresh app if #7 does not exercise it.
+**Immediate next action: USER chooses the next runnable example** — the whole slate (#1–#9) is now
+`complete`. The remaining **coverage debt** points at fresh apps for three uncovered values: **chrome
+`view:multi-nav`** (menu / forward-back across fixed views), **`view:multi`** (genuinely-unconnected
+multiple views with no modeled nav — returned to debt 2026-06-16 when #7's per-habit view re-modeled
+to a drill-down), and **`origin:inlay`** (a chosen/authored Inlay display component, distinct from the
+community-template path). A single small app could plausibly carry `view:multi` + `origin:inlay`
+together; chrome `view:multi-nav` likely wants its own.
+
+**#7 run 2026-06-16 — `complete`** (DQ-1 NARROW + DQ-33 both ratified, `decisions.md` 2026-06-16).
+First pass built the Green portion and blocked on the anticipated A3 BLOCK (DQ-33); the completion
+pass laid down the one blocked branch. Final graph: archetype `do-led`; answers a1–a4 (a1 fans out
+to r1+r5); requirements r1/r2 (`do-data`), r3 (`read`, streak), r4 (`show`, reused header), r5
+(`read`, habit list); data types `dt-habit`/`dt-checkin` (both `single-writer`, `new-lexicon`);
+components `c-habit-list`/`c-header` (reused)/`c-checkin-form` (`first-party`) +
+`c-streak-calendar`/`c-streak-calendar-one` (**`origin:community-template`** DISPLAY components —
+`inlayComponentRef` + `provenance` NSID-thin, definition not inlined; streak derived
+**component-internal**, no method, `served` unset); views `v-habits-overview` + `v-per-habit` with
+the reused `c-header` in both (**`card:component-reuse`**) and a **drill-down** from `c-habit-list` to
+`v-per-habit` (`parameterizes` view-target, parameterized by the selected habit). No surprise Reds.
+**`view:multi-nav` (drill-down) re-modeled in 2026-06-16** (user ratification) — the per-habit view
+must identify *which* habit, which only a selection edge supplies; the first pass's no-nav
+`view:multi` framing left the view unparameterized, so it was corrected to a drill-down. #7 therefore
+ticks `card:component-reuse` + `origin:community-template` (display) as its genuine new axes;
+`view:multi` is **not** covered by #7. Coverage entered. See
+`examples/apps/07-habit-tracker.md` *Established (run output)*.
+
+Remaining **coverage debt**: **`view:multi`** (no-nav multiple views), **chrome `view:multi-nav`**
+(menu / forward-back across fixed views), and **`origin:inlay`** remain uncovered — each may need a
+fresh app (`view:multi` + `origin:inlay` could share one).
 
 ## Run protocol (block-on-Red)
 

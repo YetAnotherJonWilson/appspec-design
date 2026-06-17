@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-06-15._
+_Updated 2026-06-16._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -18,10 +18,11 @@ them. A first schema cut exists at **`schema/v0.md`** — grounded in the canoni
 existing wizard's types, with OQ-governed slots left as explicit holes.
 
 The example slate is **finalized at nine apps**, sequenced by an isolation ladder
-(`notes/decisions.md`, 2026-05-24). **Eight of nine are now `complete`:** **#4** (static info page),
+(`notes/decisions.md`, 2026-05-24). **All nine are now `complete`** (as of 2026-06-16, when **#7** —
+the habit tracker — closed): **#4** (static info page),
 **#1** (single-user grocery), **#2** (shared grocery), **#3** (meditation timer), **#5** (Bluesky feed
-viewer), **#6** (public reviews board), **#9** (media ratings + recommendations, the **capstone**), and —
-as of 2026-06-15 — **#8** (IRL-interests calendar). #3 closed on 2026-06-01 across its remaining Reds (DQ-15 embedded
+viewer), **#6** (public reviews board), **#9** (media ratings + recommendations, the **capstone**), **#8**
+(IRL-interests calendar), and **#7** (habit tracker). #3 closed on 2026-06-01 across its remaining Reds (DQ-15 embedded
 `object-list`; DQ-16 `blob`-or-URL media; DQ-17 `external-media` content-node, scoped to static embeds;
 open `componentType` accepted as terminal; DQ-18 — a7 resolved to a saved video library, data-bound
 `componentType:"open"` player) over two completion runs. **#5** closed on 2026-06-04 — its first
@@ -33,8 +34,33 @@ ratified and the completion run authored the graph (see below). **#9** (the caps
 2026-06-13 — composing #5's read-appview + #6's owned appview aggregation and adding the genuinely-new
 computed/identity layer (DQ-25..29 ratified; OQ5 closed; see below). **#8** (IRL-interests calendar)
 closed on 2026-06-15 — its three Reds (DQ-30/31/32) ratified 2026-06-14, opening the **A8 data-origin
-axis** and the **union render** (see below). **Only #7 remains** — `pre-spec` in `examples/apps/`, gated
-on the overload split (**DQ-1**).
+axis** and the **union render** (see below). **#7** (habit tracker) closed on 2026-06-16 — DQ-1
+ratified to **narrow** it and DQ-33 ratified to **close the A3 open question** (see below). **The slate
+is complete.** Remaining work is **coverage debt** — three uncovered axis-values (`view:multi`, chrome
+`view:multi-nav`, `origin:inlay`) that may want one or two small fresh apps, tracked in
+`examples/queue.md` *Next up* and the coverage matrix.
+
+**2026-06-16 — #7 complete; DQ-1 (narrow) + DQ-33 ratified, A3 open question closed** (`decisions.md`
+2026-06-16). #7 (habit tracker) was the last `pre-spec` app, gated on the **overload split (DQ-1)**.
+With #8/#9 complete, the split resolved to **NARROW**: #9 already covers `card:req-fanin` + the
+committed combo `origin:community-template + card:req-fanin`, and #8 covers `card:req-fanout`, so #7
+sheds the cramming and isolates its genuine job — **community-template provenance on a *display*
+component** + the **A3** template-definition question. The run then blocked on that A3 wall (**DQ-33**),
+which ratified as: a community-template **display** component stores **NSID-thin resolved-instance +
+`provenance` `{templateNsid, version, params}`** — the template *definition* is **not** inlined; it
+resolves from the NSID at authoring (the **DQ-19 parallel**; inline + pinned-snapshot rejected). The
+entangled streak derivation is **component-internal** — a `read` component deriving a local single-user
+count over its own bound `CheckIn`s needs **no method, `served` unset** (the meta-pattern; DQ-26's
+`served:"computed"` is server-side/cross-repo only). This **closes the A3 open question** in full
+(engine half = #9/DQ-26, display half = #7/DQ-33). The completion run authored the full graph (4 answers
+· 5 reqs · 2 data types · 5 components — two `community-template` streak instances + the reused
+`c-header` · 2 views), emitted no new Red, and entered coverage: **`origin:community-template` on a
+display component** (first) + **`card:component-reuse`** (first). **Coverage correction (same session,
+user-ratified):** #7's per-habit view was first modeled "no-nav" to claim **`view:multi`**, but a
+per-habit view must identify *which* habit — the only coherent mechanism is the `parameterizes`
+view-target selection, which is **`view:multi-nav` (drill-down)**, already covered. So `view:multi` is
+**not** exercised by #7 and returns to debt; the lesson (a "two views, no nav" claim is honest only when
+the second view is genuinely self-identifying) is logged in `decisions.md`.
 
 **2026-06-14/15 — #8 complete; DQ-30/31/32 ratified, A8 data-origin axis opened** (`decisions.md`
 2026-06-14). #8 (IRL-interests calendar) — the data-origin / heterogeneous-display example — blocked on
@@ -116,14 +142,15 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 `examples/queue.md` holds the live run-state; `notes/decisions.md` stays the ratified log the
 user promotes surfaced decisions into.
 
-**To resume:** read `examples/queue.md` (run-state + what's next), `notes/decisions-queue.md`
-(decisions awaiting you), then `notes/decisions.md` (ratified decisions; the 2026-05-31
-four-category refactor is the latest load-bearing *conceptual* entry, with the 2026-06-14 #8 entries —
-DQ-31 (component-level union render), DQ-30 (per-type `origin` sub-object / the A8 data-origin axis),
-DQ-32 (settings = ordinary singleton) — the most recent) and the matched `schema/v0.md` +
-`notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces*
-one. Before delegating a run, confirm the flow reflects the latest ratified decisions (it lags
-them until propagated).
+**To resume:** read `examples/queue.md` (run-state + what's next — **the slate #1–#9 is now
+`complete`; what remains is coverage debt**), `notes/decisions-queue.md` (no open Reds — every entry is
+`promoted`/`dropped`), then `notes/decisions.md` (ratified decisions; the 2026-05-31 four-category
+refactor is the latest load-bearing *conceptual* entry, and the **2026-06-16 entries — DQ-1 (narrow #7)
+and DQ-33 (community-template display component = NSID-thin provenance; local derivation
+component-internal; closes the A3 open question) — are the most recent**) and the matched `schema/v0.md`
++ `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one.
+Before delegating any future run, confirm the flow reflects the latest ratified decisions (it lags them
+until propagated — schema/flow are in sync as of 2026-06-16).
 
 ## Why a separate repo
 

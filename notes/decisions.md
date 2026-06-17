@@ -1861,3 +1861,135 @@ open Red** — ready to resume the interview to `complete`.
   recorded; Resume — **no Reds remain**, #8 ready to resume the run.
 - `examples/queue.md` + `README.md` — #8 unblocked (all three Reds ratified); resume the interview;
   updated by the run + wrap-up.
+
+## 2026-06-16 — #7 overload split (DQ-1): NARROW #7 — drop the now-covered cardinality cramming; keep only the genuinely-uncovered axes plus its community-template provenance job
+
+**Context.** DQ-1 (the one decision known-pending before any run) asked whether #7 (habit tracker) should
+stay one rich app, split in two, or narrow — the question deliberately parked until #9 ran, to settle it
+against *real* coverage rather than a guess. #7 as drafted stacked four cardinality values
+(`card:req-fanin`, `card:req-fanout`, `card:component-reuse`) **plus** community-template provenance on one
+app — the contrived-cramming the isolation ladder exists to prevent. Its own resolution criterion: confirm
+#9's actual cardinality coverage first; if #9 (and the slate) already cover req-fanin/req-fanout/
+component-reuse, #7 narrows to its committed-combo job; if not, it keeps them.
+
+**The coverage now in hand (the criterion, evaluated).**
+- `origin:community-template + card:req-fanin` — the **committed combo** #7 was meant to drive — is
+  **already covered by #9** (`m-get-recommendations` carries `origin:"community-template"` + `provenance`;
+  `c-media-detail` fans in). The coverage matrix marks the combo `[x]` against #9.
+- `card:req-fanout` — **covered by #8** (r3 → five per-kind add-forms).
+- `card:component-reuse` — **still uncovered.** The matrix is explicit: #9 *considered but does not*
+  exercise it (its two drill-downs are multi-edge-to-one-view, not one component in multiple views).
+- `view:multi` — **still uncovered** (distinct from the drill-down `view:multi-nav` #1/#3/#6 cover).
+
+**Resolution — NARROW #7 (the user's call, 2026-06-16).** Because #8/#9 already cover req-fanin,
+req-fanout, *and* the committed combo, the cramming worry dissolves: #7 no longer needs to manufacture
+those cardinalities. It is re-scoped to **only what is genuinely uncovered and which nobody else hits** —
+`card:component-reuse` + `view:multi` (a header/nav component reused across a habits-overview view and a
+per-habit view) — **plus its core job**: community-template **provenance on a *display component*** (the
+streak-calendar template, distinct from #9's provenance on a *method/engine*) and the **A3 question**
+(does the schema capture the template *definition*, or only the resolved instance + provenance — NSID +
+version + params?). Split was rejected as overkill (it would add a tenth app for cardinalities now
+covered); keep-as-one was rejected as the cramming the ladder warns against.
+
+**Scope of this ruling.** DQ-1 settles only #7's **scope** — *which* axes it carries. It does **not**
+resolve the **A3 modeling question** (template-definition vs. resolved-instance + provenance), which stays
+an open BLOCK the narrowed run is expected to surface as a Red and queue. Block-on-Red on A3 is the
+anticipated, valid outcome of the #7 run; the engine-location half of A3 was already resolved by #9/DQ-26
+(origin/provenance on the method), but the *display-component template* half — captured definition vs.
+instance — is still open.
+
+### To apply
+
+- `notes/decisions-queue.md` — DQ-1 marked `promoted → 2026-06-16`.
+- `examples/apps/07-habit-tracker.md` — **DONE here:** target coverage narrowed (drop req-fanin/
+  req-fanout cramming; keep `card:component-reuse` + `view:multi` + community-template provenance + the A3
+  question); overload flag resolved to *narrowed* with the rationale; the agreed (narrowed) co-spec is now
+  the brief for the run.
+- `examples/queue.md` + `README.md` — #7 **ungated** (DQ-1 ratified); *Next up* set to "run #7 (narrowed),
+  expect a Red on A3"; updated by the run + wrap-up.
+- `notes/coverage-matrix.md` — no change now; #7's narrowed axes (`card:component-reuse`, `view:multi`,
+  component provenance) enter the ledger when #7 reaches `complete`.
+- Schema/flow — **no change**: DQ-1 is a coverage-discipline/scope decision, not a schema or flow change.
+
+## 2026-06-16 — Community-template DISPLAY component (DQ-33): NSID-thin resolved-instance + provenance (no inlined definition); a local display derivation (streak) is component-internal, no method — closes the A3 open question
+
+**Context.** #7's `c-streak-calendar` is a community-contributed display template the app instantiates with
+params (the moat-#4 commons of shareable app components). DQ-33 — the last open half of the **A3 axis open
+question** (`coverage-matrix.md`: "does the schema describe the *template definition* itself, or only the
+resolved instance plus provenance?") — asked what the true-document stores about such a component. The
+*engine-location* half (for a computed **method**) was already settled by #9/DQ-26 (origin/provenance on
+the method); this is the **display-component** half #9 never exercised. An entangled sub-question rode
+along: a "streak" is a derived count over the user's own `CheckIn`s — where does that computation live?
+
+**Resolution (1/2) — component provenance is NSID-thin resolved-instance + provenance; the template
+definition is NOT inlined.** A `community-template` display component stores its **template ref +
+`origin:"community-template"` + `provenance:{templateNsid, version, params}`** (the slots already in v0,
+lines ~444-447) and **nothing more** — the template's *definition* (its parameter schema / structure) is
+resolved from the NSID at authoring/build, never embedded in the document. This is the **DQ-19 parallel**
+made general: existing-lexicon bindings are NSID-only (store the NSID, snapshot only the bound projection,
+resolve live at authoring; drift bounded by the NSID's compatible-only-evolution contract), and DQ-7 holds
+an `inlayComponentRef` opaque with render-not-derived. A community display template gets the same stance.
+Rejected: **inlining the template definition** (bloats every instance with a foreign artifact the app
+doesn't own, duplicates/drifts from the published original — the exact problem DQ-19 avoided, and needs a
+template-definition sub-schema v0 lacks) and the **pinned-snapshot hybrid** (a new snapshot shape, only
+partial self-containment — not worth the construct when the NSID contract already bounds drift). **Honest
+cost accepted:** the document is not *render*-self-contained — a consumer resolves the NSID to know what
+the streak-calendar shows — exactly the bounded tension DQ-5/DQ-7/DQ-19 already accepted; "self-contained"
+means the app's own meaning is complete, not that every referenced commons artifact is inlined.
+
+**Resolution (2/2) — a local display derivation is component-internal; no method, `served` unset.** A
+streak is a value derived over the user's **own single-writer `CheckIn`s**, present in no source record.
+It is **not** modeled as stored data, **not** a declared `methods[]` node, and gets **no `served`
+marker**. The streak-calendar is an ordinary `read` component that **binds `dt-checkin`** (+ `dt-habit`)
+and derives the streak **internally for display** — and that derivation is **implementation, declared by
+reference** (the meta-pattern, `decisions.md` 2026-05-24: a component's internal behavior — a timer's
+countdown, a calculator's math — is out of declarative scope). This is consistent with **DQ-26**, which
+reserved `served:"computed"` for *server-side, cross-repo* derivations with a declared engine and noted "a
+purely local computed field leaves `served` unset"; a single-user count over one's own repo is exactly
+that local case. Rejected: a `served:"computed"` method bound by the component (invents a method the
+co-spec never names and stretches the `computed` marker — forged for cross-repo/aggregation — onto a local
+count). **This decouples the two halves:** the derivation is *not* special-because-it's-a-template — **any**
+read component may derive a display value from its bound data; the streak-calendar merely also happens to
+be a community template. So DQ-33's two questions resolve as **one move**, not a method node plus a
+provenance shape.
+
+**What this sets.** The model for **every community-template DISPLAY component** across the commons:
+NSID-thin (ref + provenance), definition resolved not inlined — the same NSID-only stance as lexicons
+(DQ-19) and Inlay components (DQ-7). And the general rule that a **local, single-user display derivation
+over bound data is component-internal implementation** (no data type, no method, `served` unset) — the
+display-side complement to DQ-26's server-side `served:"computed"`. The line: *aggregation collects across
+repos, computation derives server-side and is declared; a local read deriving from its own bound data is
+just rendering.* Closes the **A3 open question** in full (engine half #9/DQ-26 + display half here).
+
+### To apply
+
+- `schema/v0.md` — **DONE:** annotate the `components[].provenance`/`origin` slots (lines ~444-447) that
+  the community-template **display** shape is **resolved-instance + provenance, NSID-thin (definition
+  resolved not inlined; DQ-33)** — the DQ-19 parallel; no new structure (slots already present). Add an NB
+  that a local display derivation over bound data carries **no method / `served` unset** (component-internal,
+  meta-pattern) — distinct from the method-side `served:"computed"` (DQ-26).
+- `notes/wizard-flow.md` — **DONE:** at **T12**, a `community-template` realization (an `inlayComponentRef`
+  to a community template) records ref + `provenance` only (NSID-thin, DQ-19 parallel — definition resolved
+  at authoring, not stored); and an NB that a `read` component deriving a local display value over its bound
+  data (a streak) needs no method node (component-internal, `served` unset; meta-pattern), distinct from
+  T16's `served:"computed"`.
+- `notes/coverage-matrix.md` — **DONE:** the **A3 open question** note marked **RESOLVED 2026-06-16
+  (DQ-33)** — schema stores resolved instance + provenance, not the template definition (both halves now
+  closed). `origin:community-template` on a **display** component enters #7's row when it reaches `complete`.
+- `notes/decisions-queue.md` — DQ-33 marked `promoted → 2026-06-16`.
+- `examples/apps/07-habit-tracker.md` + `examples/queue.md` — #7 unblocked; resume the run to lay
+  `c-streak-calendar` (ref + provenance, binds `dt-checkin`/`dt-habit`, streak derived internally), fill
+  `v-per-habit`, drive to `complete`, enter coverage.
+
+**Completion outcome (2026-06-16).** #7 reached `complete` with the blocked branch laid down as ruled —
+two `community-template` display instances (`c-streak-calendar` all-habits + `c-streak-calendar-one`
+per-habit), NSID-thin provenance, streak component-internal. **Coverage correction (user-ratified
+same day):** the per-habit view was first modeled with *no navigation* (to claim `view:multi`) and a
+static `scope:"single-habit"` param — but a per-habit view must identify *which* habit, and the only
+coherent mechanism is the **`parameterizes` view-target** selection (`c-habit-list` → `v-per-habit`),
+which is **`view:multi-nav` (drill-down)**, already covered. So #7's genuine new coverage is
+**`card:component-reuse`** (the reused `c-header`) + **`origin:community-template` on a display
+component** (this DQ-33 ruling); **`view:multi` was NOT exercised** and returns to debt (alongside
+chrome `view:multi-nav` and `origin:inlay`). The lesson: a "two views, no nav" claim is only honest
+when the second view is genuinely self-identifying — a parameterized detail view is a drill-down, not
+`view:multi`.
