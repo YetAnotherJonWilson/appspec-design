@@ -1,6 +1,6 @@
 # Example #6 — Public reviews board
 
-**Status: complete — completion run 2026-06-08; self-contained true-document emitted, coverage entered.**
+**Status: complete — completion run 2026-06-08; self-contained AppSpec emitted, coverage entered.**
 First run (2026-06-07) laid down the Green answer/requirement core and stopped at four entangled Reds; **all four
 ratified 2026-06-08** (`decisions.md`): **DQ-21** — appview marker is **per-query**
 (`methods[].served:"appview"`; `Review.topology = single-writer`; appview is read-side infra,
@@ -70,7 +70,7 @@ added: a "my reviews" view / review-card reuse (left as separate coverage debt, 
 
 **Completion run — 2026-06-08.** Built the full graph from the ratified appview cluster
 (`decisions.md` 2026-06-08, DQ-21..24) + the agreed co-spec extension. No new Red surfaced. The
-self-contained true-document is emitted at `examples/apps/06-reviews-board.appspec.json`.
+self-contained AppSpec is emitted at `examples/apps/06-reviews-board.appspec.json`.
 
 **Node counts:** 1 archetype (`mixed`) · 4 answers · 7 requirements · 2 data types
 (`Review`, `Place`) · 2 methods (both `served:"appview"`) · 5 components · 2 views.
@@ -164,7 +164,7 @@ deliberately left as separate coverage debt (not ratified), per the extension's 
 
 ## Resume here
 
-**Done.** #6 is `complete` — self-contained true-document at `examples/apps/06-reviews-board.appspec.json`,
+**Done.** #6 is `complete` — self-contained AppSpec at `examples/apps/06-reviews-board.appspec.json`,
 coverage entered (`topology:appview` first exercise; `arch:mixed`; `card:multi-datatype`;
 `card:req-fanin`; both `parameterizes` species). No new Red surfaced. **Coverage debt carried
 forward:** `view:multi` and `card:component-reuse` (the "my reviews" view / review-card reuse) — a

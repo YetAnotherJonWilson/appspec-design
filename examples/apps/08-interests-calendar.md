@@ -3,7 +3,7 @@
 **Status: complete** — completion run 2026-06-15 (first pass 2026-05-24; blocked 2026-06-13; three Reds
 ratified 2026-06-14). From the user's example (their "3)"). Headline: the **data origin / ingestion**
 dimension (axis A8, OQ6). Scoped so ingestion is the focus; the notification / AI / community /
-background-behavior variations are parked. Self-contained true-document emitted at
+background-behavior variations are parked. Self-contained AppSpec emitted at
 `examples/apps/08-interests-calendar.appspec.json`; coverage entered.
 
 ## Source intent (user-supplied)
@@ -75,7 +75,7 @@ know/dataless, the appview topologies (its community/source variations are parke
 First interview pass (2026-06-13) built the **interest** branch Green and blocked on three Reds
 (DQ-30/31/32); all three were **ratified 2026-06-14**. The **completion run (2026-06-15)** authored the
 remaining graph over those rulings + the agreed co-spec extension — **no new Red surfaced** — and emitted
-the self-contained true-document at `examples/apps/08-interests-calendar.appspec.json`. #8 is `complete`.
+the self-contained AppSpec at `examples/apps/08-interests-calendar.appspec.json`. #8 is `complete`.
 
 **Final graph:** 4 answers · 5 requirements · 7 data types · 0 methods · 8 components · 1 view.
 

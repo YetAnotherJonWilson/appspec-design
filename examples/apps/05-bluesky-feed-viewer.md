@@ -36,7 +36,7 @@ records land on `do`?).
 ## Where a run will block
 
 - **Existing-lexicon binding shape** — how the spec references an external published lexicon
-  (NSID + version?) and whether it carries enough to stay a true-document. BLOCK.
+  (NSID + version?) and whether it carries enough to stay a valid AppSpec. BLOCK.
 - **Read-vs-write (OQ2)** — a pure external read on `do`: confirm it loses no information.
   Evidence point; may not block.
 - **read-appview placement** — a topology vs. an A8 data-origin facet (OQ6). NOTE.

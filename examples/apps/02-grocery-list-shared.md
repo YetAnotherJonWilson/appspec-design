@@ -4,7 +4,7 @@
 (decisions 2026-05-31). r1/r2/r5/r6 (user-driven writes — add, keep, check-off, remove) are now
 `do-data`; r3/r4 (app reads-and-displays) are now `read`. The `.appspec.json` is re-classified
 in lockstep. All five Reds from the 2026-05-27 first interview pass are ratified; completion
-run done, self-contained true-document emitted at
+run done, self-contained AppSpec emitted at
 `examples/apps/02-grocery-list-shared.appspec.json`, coverage entered.
 **2026-05-28:** **DQ-8 + DQ-12** (topology per data type) and **DQ-9** (cross-repo identity as a
 per-data-type `mergeIdentity` slot). **2026-05-30:** **DQ-10 + DQ-11 + OQ-flow-2** (status enum
@@ -109,7 +109,7 @@ First interview pass 2026-05-27 surfaced five Reds; DQ-8/DQ-12/DQ-9 ratified 202
 unblocked topology + identity; DQ-10/DQ-11 (plus the OQ-flow-2 enum extension) and the
 subtractive identity ratification (supersedes DQ-13) — all ratified 2026-05-30 — unblocked the
 lifecycle layer and finalized the identity shape. **Completion run done 2026-05-30**: no new
-Reds surfaced; the self-contained true-document is at
+Reds surfaced; the self-contained AppSpec is at
 `examples/apps/02-grocery-list-shared.appspec.json`.
 
 **Inherited baseline (from #1, complete 2026-05-27).** Re-used in full; not re-derived. The
@@ -169,7 +169,7 @@ views.
 
 ## Resume here
 
-Done. Self-contained true-document emitted at
+Done. Self-contained AppSpec emitted at
 `examples/apps/02-grocery-list-shared.appspec.json`. Coverage entered in
 `notes/coverage-matrix.md` (drives `topology:multi-writer-merge`; first exercises of
 `type: enum` with `tombstoneValue` and `mergeIdentity: "system-id"` with the framework

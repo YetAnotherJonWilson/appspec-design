@@ -3,7 +3,7 @@
 **Status: complete** — 2026-05-25; re-classified 2026-05-31 under the four-category refactor
 (decisions 2026-05-31): the single content requirement r1 is now `type: "show"` (app displays
 non-data UI), superseding the old `know` value. The full A′ chain is built and the
-self-contained `.appspec.json` true-document is emitted. DQ-5 is ratified (`decisions.md`
+self-contained `.appspec.json` is emitted. DQ-5 is ratified (`decisions.md`
 2026-05-25, option 1): content lives in an explicit framework `contentNodes[]` on the component
 (closed kind set `heading`/`paragraph`/`caption`/`infoBox`/`banner`/`image`); the Inlay
 `render` is **derived, not stored**. With DQ-2/DQ-3/DQ-4 also ratified, no Red branch remains.
@@ -41,7 +41,7 @@ The first run (2026-05-25) surfaced **DQ-2** (answer-zero), **DQ-3** (content gr
   the Inlay `render` is **derived, not stored**.
 
 With all four ratified there is no open Red. The chain is encoded to its last leaf and the
-self-contained `.appspec.json` true-document is emitted below.
+self-contained `.appspec.json` is emitted below.
 
 ## Established (run output)
 
@@ -49,7 +49,7 @@ Completion run of the block-on-Red harness — 2026-05-25, applying the ratified
 / DQ-5 decisions. The **Answer layer was re-modeled** (the first run's content-block answers
 predate A′). The full `Answer → Requirement → Component → View` chain is built and **Green**, the
 last leaf (c1's content as `contentNodes[]`) is encoded, and the self-contained `.appspec.json`
-true-document is emitted. **No open Red branch.**
+is emitted. **No open Red branch.**
 
 **Node counts:** 2 answers (1 intent + 1 recorded zero-node) · 1 requirement · 1 component ·
 1 view.
@@ -136,7 +136,7 @@ as ordered, typed content nodes, **not** as requirements:
 `data:dataless`, `card:zero-datatype`: the co-spec names no records, no widgets, no computed
 methods. Nothing to model.
 
-### Self-contained true-document — emitted
+### Self-contained AppSpec — emitted
 
 The complete, hand-authorable `.appspec.json` instance (`decisions.md` 2026-05-16). It is
 **self-contained**: no `topology` (DQ-4, dataless), no `dataTypes`/`widgets`/`methods`, the
@@ -213,7 +213,7 @@ Notes on self-containedness:
 
 The full A′ chain is built and Green and the last leaf is encoded: `a1 (intent) → r1 (show,
 plan) → c1 (content component, contentNodes[]) → v1 (single view)`, with `a2` a recorded
-zero-node and `topology` omitted. The self-contained `.appspec.json` true-document is emitted
+zero-node and `topology` omitted. The self-contained `.appspec.json` is emitted
 above. **No open Red branch** — DQ-2/DQ-3/DQ-4/DQ-5 are all ratified.
 
 Axis tags entered in `notes/coverage-matrix.md` on completion: `req:show`, `arch:know-led`,

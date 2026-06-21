@@ -485,7 +485,7 @@ chrome `view:multi-nav` variant remains uncovered by the slate, as scoped.
 
 ## Resume here
 
-`complete` — both completion runs are done and the self-contained true-document is emitted at
+`complete` — both completion runs are done and the self-contained AppSpec is emitted at
 `examples/apps/03-meditation-timer-single-user.appspec.json` (3 data types, 9 requirements, 6
 components, 2 views; two open-realization terminal components, `c-timer` and `c-video-player`).
 No open Red. Coverage entered in `notes/coverage-matrix.md`.

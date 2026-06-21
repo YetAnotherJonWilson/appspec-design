@@ -12,7 +12,7 @@ docs, risks leaking into the public repo) and gitignored in-repo files (forget-r
 can't push to a private remote). Local-only for now; a private remote stays an open
 option.
 
-## 2026-05-16 — AppSpec is a true document
+## 2026-05-16 — AppSpec is a first-class, self-contained, hand-authorable document
 
 An AppSpec is a first-class, hand-authorable, self-contained JSON document — a language
 artifact like a lexicon or an HTML file — not a one-way export of wizard state. The
@@ -24,7 +24,7 @@ meaning is in the JSON; defaults are schema-defined, not buried in wizard code),
 **tool-agnostic** (a validator or aggregator can consume it without the wizard).
 
 Implied by moat #4 — a canonical aggregator over a public commons of app specs only
-works if specs are true documents. Method consequence: every worked example is
+works if specs are valid AppSpecs. Method consequence: every worked example is
 hand-written, and no example may rely on implicit wizard behavior.
 
 ## 2026-05-17 — Free-text answers are their own node
@@ -285,10 +285,10 @@ Inlay `render` — is a separate open question, untouched.
 break-down, revisable) between T3 and T4/T5, and T5's "know queues nothing / is its own content"
 note is superseded (content composes on the component). #4 resumes once DQ-2/DQ-4 are ratified.
 
-## 2026-05-25 — Two true-document shape calls from #4: zero-yield answers are kept; topology is data-gated
+## 2026-05-25 — Two AppSpec shape calls from #4: zero-yield answers are kept; topology is data-gated
 
 Two smaller decisions surfaced by the #4 run (DQ-2, DQ-4), both about what a *complete*
-self-contained true-document (decisions 2026-05-16) may contain.
+self-contained AppSpec (decisions 2026-05-16) may contain.
 
 **DQ-2 — a zero-yield answer is kept as a recorded node.** An answer that produces no
 requirement (#4's "make it look nice" — neither know/do/navigate) stays in `answers[]` with no
@@ -340,7 +340,7 @@ represented in the stored doc (an Inlay component reference / `componentType` + 
 vs. an authored Inlay element) is a separate open question — v0's earlier `render: "<InlayElement>"`
 placeholder is parked for it. The content-composition flow templates (how `contentNodes[]` are
 authored onto a component) remain the next `wizard-flow.md` gap. **Unblocks #4** to its first
-self-contained true-document and `complete` status.
+self-contained AppSpec and `complete` status.
 
 ## 2026-05-27 — Navigation is view-level structure; `navigate` is not a requirement type (DQ-6)
 
@@ -943,7 +943,7 @@ The four items that kept #3 (meditation timer) `blocked` after the four-category
 ruled, together, in one ratification session. Each is a schema-shape call the
 `wizard-interviewer` surfaced and queued; the user (ratifier) decided. Net effect: #3 has **no
 open Red** — a completion run can author the remaining graph (Preset intervals, Sound audio,
-the video bonus, the timer realization) and emit a self-contained true-document.
+the video bonus, the timer realization) and emit a self-contained AppSpec.
 
 ### DQ-15 — Ordered sub-records are an embedded `object-list` field (RESOLVED, closes P6)
 
@@ -1022,7 +1022,7 @@ kind) — *not only* held as a blocking hole. The user makes the call per compon
 This **refines** the 2026-05-31 stance that an open realization "blocks `complete` the same way an
 open Red does": an open realization is a blocking hole *until resolved or explicitly accepted*. On
 acceptance it is terminal, and the **completion predicate permits open-realization components** —
-the realization-layer parallel to DQ-2's orphan answers (a `complete` true-document may contain a
+the realization-layer parallel to DQ-2's orphan answers (a `complete` AppSpec may contain a
 recorded node with no derivable downstream artifact).
 
 **Accepted tradeoff:** such a document's render is **not fully derivable** (a generator hitting
@@ -1139,13 +1139,13 @@ status → a7 authorable, round-2 completion run next. `examples/queue.md` — #
 ## 2026-06-04 — #5's existing-lexicon binding (DQ-19) and the no-data `do-ui` input (DQ-20) resolved
 
 Example #5 (Bluesky feed viewer) blocked its first run on two Reds — how a `source:
-"existing-lexicon"` data type carries its fields and stays a self-contained true-document
+"existing-lexicon"` data type carries its fields and stays a self-contained AppSpec
 (**DQ-19**, load-bearing), and how the no-data handle-picker `do-ui` is realized plus how its
 value reaches the read it drives (**DQ-20**). Both ratified here; #5 is unblocked.
 
 ### DQ-19 — RESOLVED: existing-lexicon fields are a **declared projection, accreted by component binding**
 
-An existing-lexicon data type stays a self-contained true-document by **separating what is
+An existing-lexicon data type stays a self-contained AppSpec by **separating what is
 consulted from what is persisted**:
 
 - **At adopt time** (the data-modeling sub-flow for an existing-lexicon `read`): the type carries
@@ -1158,7 +1158,7 @@ consulted from what is persisted**:
   field is **snapshotted into the data type's `fields[]`** at that moment, as a v0 closed-set
   field type. `fields[]` is therefore the **union of fields the app's components actually bind** —
   assembled as a byproduct of authoring, requiring no foreknowledge of "the subset the app uses."
-- **The emitted true-document persists only the projected snapshot** (the bound subset; the
+- **The emitted AppSpec persists only the projected snapshot** (the bound subset; the
   binding is NSID-only — see the drift note), never the whole external schema and never a live NSID reference. Consumers /
   validators / the trace UI need no network — **self-containedness holds for everyone
   downstream**. The registry lookup is an authoring-time dependency only (unavoidable, and fine,
@@ -1597,7 +1597,7 @@ follows as the recommendation cohort," a live default.
 **OQ6 stays deferred to #8.** The seed-into-owned / data-origin (A8) facet — and its OQ7 re-sync-timing
 tail — is **not** modeled here; #8 (IRL-interests calendar) is the purpose-built isolated test case for
 it (slate isolation-ladder discipline; the opposite sequencing from DQ-26, where the queue explicitly
-routed #9's answer to feed #7). #9 thus reaches a self-contained true-document without waiting on #8.
+routed #9's answer to feed #7). #9 thus reaches a self-contained AppSpec without waiting on #8.
 Should a future example need a curatable cohort, the seed-into-owned construct lands in #8 and #9 could
 be revisited to compose it (as #5 was re-authored after #6 generalized `parameterizes`) — so the
 live-read call forfeits nothing permanently.
@@ -1916,7 +1916,7 @@ instance — is still open.
 **Context.** #7's `c-streak-calendar` is a community-contributed display template the app instantiates with
 params (the moat-#4 commons of shareable app components). DQ-33 — the last open half of the **A3 axis open
 question** (`coverage-matrix.md`: "does the schema describe the *template definition* itself, or only the
-resolved instance plus provenance?") — asked what the true-document stores about such a component. The
+resolved instance plus provenance?") — asked what the AppSpec stores about such a component. The
 *engine-location* half (for a computed **method**) was already settled by #9/DQ-26 (origin/provenance on
 the method); this is the **display-component** half #9 never exercised. An entangled sub-question rode
 along: a "streak" is a derived count over the user's own `CheckIn`s — where does that computation live?

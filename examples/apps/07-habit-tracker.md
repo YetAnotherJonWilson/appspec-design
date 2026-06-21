@@ -79,7 +79,7 @@ the run is expected to surface.
 (A3 — the streak-calendar display-component template question, with the streak-derivation shape
 entangled). **DQ-33 ratified** (`decisions.md` 2026-06-16): the one blocked branch (a3 → r3 →
 `c-streak-calendar`, and `v-per-habit`'s substantive content) is now laid to a leaf. The graph
-below is the full self-contained true-document. No open Red.
+below is the full self-contained AppSpec. No open Red.
 
 ### Answers (T1/T2) — verbatim intent from the narrowed co-spec
 
@@ -163,7 +163,7 @@ below is the full self-contained true-document. No open Red.
 
 **Re-modeled 2026-06-16 (user ratification).** The first completion run modeled `v-per-habit` with
 *no navigation* and a static `scope:"single-habit"` template param — but that param never says *which*
-habit, so the view was not a self-contained true-document. The coherent model: the per-habit view is a
+habit, so the view was not a self-contained AppSpec. The coherent model: the per-habit view is a
 **drill-down** — selecting a habit in `c-habit-list` opens `v-per-habit` parameterized by that habit.
 This is **`view:multi-nav` (drill-down)**, not `view:multi`; `view:multi` is therefore **not** covered
 by #7 (it returns to debt).
@@ -218,7 +218,7 @@ it stays debt. Entered in `coverage-matrix.md` (#7 ledger row + checklist boxes)
   `dt-habit`, derives the streak internally for display, `served` unset (DQ-26's `served:"computed"`
   is server-side/cross-repo only).
 
-**Full graph (self-contained true-document, no open Red):** 4 answers (a1–a4; a1 fans out to r1+r5)
+**Full graph (self-contained AppSpec, no open Red):** 4 answers (a1–a4; a1 fans out to r1+r5)
 · 5 requirements (r1/r2 `do-data`, r3/r5 `read`, r4 `show`) · 2 data types (`dt-habit`,
 `dt-checkin`, both `collection`/`new`/`single-writer`) · 5 components (`c-habit-list`, `c-header`
 reused, `c-checkin-form`, `c-streak-calendar`, `c-streak-calendar-one` — the last two

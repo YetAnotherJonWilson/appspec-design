@@ -22,7 +22,7 @@ A choice is **Red** — stop and queue it — if any of these holds:
   `open-questions.md`, or a genuinely new one.
 - It **fills a parked schema slot** — P1–P7 in `schema/v0.md`.
 - It **touches framework philosophy or the closed-top vocabulary** — the requirement-type
-  set, the linkage chain's shape, the closed-top/open-bottom line, the no-AI/true-document
+  set, the linkage chain's shape, the closed-top/open-bottom line, the no-AI / first-class-AppSpec
   commitments.
 - It is a **modeling fork with downstream consequences** — e.g. embedded vs. referenced
   sub-records, app-level vs. per-type topology, a new field type.
@@ -96,7 +96,7 @@ linked OQ/P, without replaying the run.
 - **Resolution:** **kept as a recorded zero-node** in `answers[]` (no requirement edge); the
   completion predicate permits orphan answers. (Option "keep" above.)
 - **Maps to:** a new question (closest framing: the `card:answer-zero` axis value in
-  `coverage-matrix.md`, and the true-document/self-contained stance in `decisions.md`
+  `coverage-matrix.md`, and the first-class-AppSpec stance in `decisions.md`
   2026-05-16). Matches the example's pre-identified `answer-zero` NOTE.
 - **What the run hit:** T2 captured the co-spec's "make it look nice" as an Answer node;
   T3 classifies it to **zero** requirements (it is an aesthetic wish, not a `know`/`do`/
@@ -108,7 +108,7 @@ linked OQ/P, without replaying the run.
     edge pointing at it. Pro: honest provenance — "you said this; it produced nothing" is
     traceable and re-openable on evolution (`decisions.md` 2026-05-18); fits the answer-as-its-
     own-node decision (2026-05-17, one answer → *zero* requirements is explicitly legal). Con:
-    the true-document then contains dangling answers a validator must tolerate; "complete" must
+    the AppSpec then contains dangling answers a validator must tolerate; "complete" must
     be defined to permit orphan answers.
   - **Drop it.** An Answer that yields nothing is discarded; only requirement-bearing answers
     persist. Pro: no dangling nodes; simpler completion predicate. Con: loses provenance and the
@@ -120,7 +120,7 @@ linked OQ/P, without replaying the run.
     not have, and re-introduces a parse ("is this sentence aesthetic?") the no-AI wizard cannot
     make — the user would have to self-route it.
 - **At stake:** whether the document's `answers[]` may legally contain nodes with no
-  downstream edge, which sets the **completion predicate** (does a `complete` true-document
+  downstream edge, which sets the **completion predicate** (does a `complete` AppSpec
   permit orphan answers?) and whether `card:answer-zero` is a stored shape or a transient
   dialog event. Choosing "drop" forecloses cheap evolution re-entry; choosing "keep" pushes
   complexity onto every consumer/validator.
@@ -213,11 +213,11 @@ linked OQ/P, without replaying the run.
   an always-present app facet (needing a "none"). Sets how every dataless/know-led spec is
   shaped and whether the A7 axis needs a fourth-wall "no data" value. A wrong call either
   invents distribution semantics or leaves the most-baseline app type unrepresentable as a
-  clean true-document.
+  clean AppSpec.
 - **What would resolve it:** a ruling on `topology`'s optionality vs. a `none` value — a
   `schema/v0.md` shape decision (the subagent does not edit the shape; this is surfaced for the
   user to rule on).
-- **Blocks:** #4 reaching a clean self-contained true-document (the top-level shape is
+- **Blocks:** #4 reaching a clean self-contained AppSpec (the top-level shape is
   ambiguous for it); generalizes to every dataless app (any future about/link-in-bio page).
 
 ### DQ-5 — Where does a component's content structure live: explicit framework `contentNodes[]`, or only inside the Inlay `render`?
@@ -236,17 +236,17 @@ linked OQ/P, without replaying the run.
 - **What the run hit:** under A′, #4's component c1 ("workshop info") carries the page's content
   as an ordered manifest — heading "Intro to React Workshop" / description paragraph / schedule
   / location / info box "bring a laptop". This is Green at the *descriptive* level. But emitting
-  the self-contained `.appspec.json` true-document (`decisions.md` 2026-05-16) forces c1's
+  the self-contained `.appspec.json` (`decisions.md` 2026-05-16) forces c1's
   content into a concrete schema encoding, and v0's `render` field is `"<InlayElement>"` with the
-  encoding fork flagged but unresolved. No true-document can be written without picking one — so
-  the example is structurally complete but its true-document leaf is blocked here.
+  encoding fork flagged but unresolved. No AppSpec can be written without picking one — so
+  the example is structurally complete but its AppSpec leaf is blocked here.
 - **Options:**
   - **Explicit `contentNodes[]` on the component.** The component carries a first-class,
     framework-owned ordered array of typed content nodes (`heading` / `paragraph` / `infoBox` /
     …), as the existing wizard's `Component.contentNodes` already models. The `render` is then
     derived from / composed over this list. Pro: content structure is on the spec graph —
     inspectable, re-orderable, validatable, traceable in the trace UI the framework teaches;
-    matches the inherited content-node shape; keeps the true-document self-describing without
+    matches the inherited content-node shape; keeps the AppSpec self-describing without
     parsing opaque Inlay JSON. Con: adds a framework vocabulary (the content-node type set) that
     must stay closed-top — every content kind a know-led page needs becomes framework surface;
     risks re-litigating which node kinds exist (a closed-top vocabulary question).
@@ -256,7 +256,7 @@ linked OQ/P, without replaying the run.
     wrapper stays thin (binds requirement + treats render as opaque). Con: content structure is
     off the trace graph — a validator/aggregator/trace UI must parse opaque Inlay JSON to see
     the page's blocks; ordering and "what content fulfills this requirement" are no longer
-    first-class; weakens the self-describing/true-document property for the most content-heavy
+    first-class; weakens the self-describing / first-class property for the most content-heavy
     app class.
   - **Both — `contentNodes[]` is the authored model, `render` is the compiled artifact.** The
     component carries `contentNodes[]` (authoritative) and a derived `render`. Pro: trace-graph
@@ -273,7 +273,7 @@ linked OQ/P, without replaying the run.
   `render`, or carries both with a canonical-source rule. A `schema/v0.md` shape decision (the
   subagent does not edit the shape; surfaced for the user). The A′ decision deferred exactly
   this.
-- **Blocks:** #4 reaching a clean self-contained `.appspec.json` true-document (the chain's
+- **Blocks:** #4 reaching a clean self-contained `.appspec.json` (the chain's
   structure is built and Green; only the content encoding is open). Generalizes to every
   know-led / content-heavy example (#6 mixed, and any future info/about/link-in-bio page). Does
   **not** block #4's descriptive chain, which is complete.
@@ -342,7 +342,7 @@ linked OQ/P, without replaying the run.
   `req:navigate` / `view:multi-nav` coverage; #1 reaching `complete`. Generalizes to #2 and every
   multi-view example.
 
-### DQ-7 — How is a data-bound component's render encoded in the true-document?
+### DQ-7 — How is a data-bound component's render encoded in the AppSpec?
 
 - **Raised by:** example #1 (`examples/apps/01-grocery-list-single-user.md`) — 2026-05-25. First
   data-bound component to be emitted.
@@ -364,7 +364,7 @@ linked OQ/P, without replaying the run.
 - **What the run hit:** #1's c1 ("list picker", binds r3 + the `List` collection) and c2
   ("add-item form", binds r1 + `grocery-item`) are **data-bound** components. The binding edges
   (requirement ↔ component ↔ data type) and c1's static `heading` content node are Green. But a
-  self-contained true-document (`decisions.md` 2026-05-16) must encode *how each component renders*
+  self-contained AppSpec (`decisions.md` 2026-05-16) must encode *how each component renders*
   — and unlike #4's static content (DQ-5 option 1: `contentNodes[]`, render derived), a data-bound
   list/form has no `contentNodes[]` to derive from. v0's `render` field is the parked
   `"<InlayElement>"` placeholder. The component's `origin` (`inlay` / `first-party` /
@@ -401,7 +401,7 @@ linked OQ/P, without replaying the run.
   (Inlay ref vs. `componentType` + derived render vs. authored Inlay), ideally consistent with the
   DQ-5 option-1 precedent for static content — a `schema/v0.md` shape decision (the subagent does
   not edit the shape; surfaced for the user). DQ-5 deferred exactly this.
-- **Blocks:** #1 emitting its self-contained `.appspec.json` true-document (the chain is built and
+- **Blocks:** #1 emitting its self-contained `.appspec.json` (the chain is built and
   Green; only c1/c2's render encoding is open) and reaching `complete`. Generalizes to every
   data-bound example (#1, #2, #5, #6, #9). Does **not** block #1's descriptive chain.
 
@@ -597,7 +597,7 @@ linked OQ/P, without replaying the run.
     countdown logic (`decisions.md` 2026-05-24 meta-pattern). Pro: keeps the spec declarative;
     matches the established "declare presence + I/O shape, logic is implementation" line. Con:
     "what record gets written on remove" is *user-visible data shape*, not behavior — pushing
-    it out of scope leaves the data model under-described; a hand-authored true-document for #2
+    it out of scope leaves the data model under-described; a hand-authored AppSpec for #2
     would then lack a tombstone schema and break the self-contained property.
 - **At stake:** the **data-shape primitive for state-vs-event** in shared topologies. Sets
   whether the schema needs a tombstone-record concept, a soft-delete field convention, an enum
@@ -666,7 +666,7 @@ linked OQ/P, without replaying the run.
 - **At stake:** how much of the **distributed-app behavior contract** lives in the spec vs.
   implementation. This is the social-app version of the OQ5 question for computed methods —
   what shape of behavior gets a declarative slot? Affects every `multi-writer-merge` / `appview`
-  app's coherence as a self-contained true-document. Wrong call either bloats the schema with
+  app's coherence as a self-contained AppSpec. Wrong call either bloats the schema with
   rule slots that don't generalize, or pushes the most consequential per-app guarantee
   (correctness of merge) outside the spec where a hand-author can't see it.
 - **What would resolve it:** a ruling on (a) whether merge rules are declared in the schema
@@ -966,7 +966,7 @@ linked OQ/P, without replaying the run.
     framework or app-level?
   - **Reference an external URL via `text` field.** Audio lives off-spec (e.g. a CDN); the
     `audio` field is a `text` URL. Pro: no schema extension; matches the OQ4 spirit
-    (external-media-as-reference). Con: violates the self-contained / true-document stance
+    (external-media-as-reference). Con: violates the first-class-AppSpec stance
     (`decisions.md` 2026-05-16) — the audio is part of the app's payload, not metadata about
     something elsewhere; user-uploaded sounds need *somewhere to live*, and the spec
     doesn't say where; conflates two semantics (a `text` field that happens to be a URL vs.
@@ -1084,7 +1084,7 @@ linked OQ/P, without replaying the run.
 - **What the run hit:** DQ-17 (ratified 2026-06-01) settled that a7 ("Bonus: play external
   videos in-app") is classified `show` + `do-ui` and realized by a component carrying an
   **`external-media`** content-node (`{ src: <URL>, mediaKind: "video", title? }`). To emit that
-  node in the self-contained true-document, the run must supply a concrete `src`. The co-spec
+  node in the self-contained AppSpec, the run must supply a concrete `src`. The co-spec
   provides **no URL**, and phrases the intent as a *capability* — "play external **videos**
   in-app" (plural). A content-node `src` is an inert literal (like an `image` node's `src` or a
   heading's `text`), which models **one fixed, baked-in** video — not a capability to play
@@ -1130,7 +1130,7 @@ linked OQ/P, without replaying the run.
   all Green and emitted. #3 reaches `blocked` (not `complete`) solely on this branch; coverage is
   **not** entered until it resolves.
 
-### DQ-19 — Existing-lexicon binding shape: how does a `source: "existing-lexicon"` data type carry its field set (and version) and stay a self-contained true-document?
+### DQ-19 — Existing-lexicon binding shape: how does a `source: "existing-lexicon"` data type carry its field set (and version) and stay a self-contained AppSpec?
 
 - **Raised by:** example #5 (`examples/apps/05-bluesky-feed-viewer.md`) — 2026-06-03. First
   `existing-lexicon` / `read-appview` run. The example's pre-identified **existing-lexicon
@@ -1145,7 +1145,7 @@ linked OQ/P, without replaying the run.
 - **Maps to:** a new schema-shape question on `dataTypes[]` for `source: "existing-lexicon"`
   (`schema/v0.md` — `source`, `lexicon: { nsid }`, and the `fields[]` array, which v0 specifies
   for the *new*-lexicon case but never resolved for the existing-lexicon case). Touches the
-  **self-contained / true-document** stance (`decisions.md` 2026-05-16: "everything needed to
+  **first-class-AppSpec** stance (`decisions.md` 2026-05-16: "everything needed to
   reconstruct the app's meaning is in the JSON") and the closed-top/open-bottom line (a lexicon is
   the canonical open-bottom data dialect). Grounded against the inherited wizard's `RecordType`
   (`wizard.ts`: `source: 'new' | 'adopted'`, with `adoptedNsid` + `adoptedSchema` — *the full
@@ -1168,12 +1168,12 @@ linked OQ/P, without replaying the run.
     the closed-top/open-bottom "lexicons are an existing community JSON dialect we compose, not
     re-author" framing (canonical doc). Con: **breaks self-containedness** — a validator/aggregator/
     trace UI cannot know the post's shape (or render a derived `componentType` whose render depends on
-    the bound type's fields) without resolving the NSID against a live registry; a true-document is no
+    the bound type's fields) without resolving the NSID against a live registry; a AppSpec is no
     longer self-describing; pins the spec's meaning to an external, possibly-mutable lexicon.
   - **Inline a frozen snapshot of the external lexicon's fields (the inherited `adoptedSchema`
     shape).** `dt-post` carries `source: "existing-lexicon"`, `lexicon: { nsid, version }`, **and** a
     `fields[]` (or a full embedded `lexicon.schema`) that copies the external lexicon's shape at adopt
-    time. Pro: fully self-contained — the true-document carries everything needed to render/validate;
+    time. Pro: fully self-contained — the AppSpec carries everything needed to render/validate;
     matches `wizard.ts` `RecordType.adoptedSchema` ("full schema JSON for reference"); a derived
     `componentType` render has fields to derive from. Con: the inlined copy can **drift** from the
     canonical lexicon as the latter evolves; raises "which version, and what happens on upstream
@@ -1197,7 +1197,7 @@ linked OQ/P, without replaying the run.
     example chosen to *force* this decision (per the isolation-ladder rationale, `decisions.md`
     2026-05-24).
 - **At stake:** whether an AppSpec that consumes an **external published lexicon** remains a
-  **self-contained true-document** — the load-bearing property the framework bets the aggregator moat
+  **self-contained AppSpec** — the central property the framework bets the aggregator moat
   on (`decisions.md` 2026-05-16) — or whether existing-lexicon types are an explicit exception that
   pin meaning to an external registry. Sets the model for **every** `data:existing-lexicon` /
   `read-appview` / `appview` consumer (#5, #6, #9 — the whole social half of the slate) and any app
@@ -2156,7 +2156,7 @@ linked OQ/P, without replaying the run.
 - **What the run hit:** #7's a3 ("the user sees streaks") classifies to r3 (`read`), fulfilled by the
   **streak-calendar** — a community-contributed template the app instantiates with params. T12
   (component-realization) must encode how this component renders + where it came from, to a leaf, for a
-  self-contained true-document. v0 offers `inlayComponentRef` (open-bottom AT-URI) with derived
+  self-contained AppSpec. v0 offers `inlayComponentRef` (open-bottom AT-URI) with derived
   `origin: "community-template"` + a `provenance` object — but it is **undecided whether that resolved-
   instance-plus-provenance shape is sufficient**, or whether the document must also capture the
   streak-calendar **template's definition** (its parameter schema / structure) so the spec stays self-
@@ -2182,12 +2182,12 @@ linked OQ/P, without replaying the run.
     the NSID at authoring/build, like an existing-lexicon binding (DQ-19's "declared projection, NSID-
     only, drift bounded by the NSID contract"). Pro: thin, consistent with DQ-19's NSID-only stance and
     DQ-7's "render not derived for `inlayComponentRef`"; the moat-#4 aggregator can group instances by
-    `templateNsid`. Con: the true-document is NOT fully self-contained for rendering — a consumer must
+    `templateNsid`. Con: the AppSpec is NOT fully self-contained for rendering — a consumer must
     resolve the template NSID to know what the streak-calendar shows/expects (the same self-contained
     tension DQ-5/DQ-7 weighed for render); `params` validity can't be checked without the definition.
   - **Capture the template definition (inline or pinned).** The document carries enough of the
     streak-calendar template's *definition* (its parameter schema, maybe its structure) that the spec is
-    self-contained without NSID resolution. Pro: fully self-contained true-document; `params` are
+    self-contained without NSID resolution. Pro: fully self-contained AppSpec; `params` are
     checkable against the inlined schema; trace UI can show the template's shape. Con: heavy — inlines a
     foreign artifact the app doesn't own; duplication/drift vs. the published template (the exact problem
     DQ-19 avoided for lexicons by going NSID-only); blurs "the app's spec" vs. "the template's spec";
@@ -2209,7 +2209,7 @@ linked OQ/P, without replaying the run.
     resolvable only via the A3 ruling above; the spec doesn't *say* a streak is computed.
 - **At stake:** the **template-vs-instance line for a community DISPLAY component** — the last open half
   of A3, and the model for **every** community-template UI component (the moat-#4 commons of shareable
-  app components). It sets whether a true-document inlines foreign template definitions or stays NSID-
+  app components). It sets whether a AppSpec inlines foreign template definitions or stays NSID-
   thin (rippling to the self-contained property the framework rests on), and — via the entangled sub-
   question — whether a *local* derivation must be a declared method or may live inside a template. A
   wrong call either bloats every template instance with an inlined definition, or leaves the most

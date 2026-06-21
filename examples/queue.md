@@ -18,10 +18,10 @@ rather than guessing. _Updated 2026-06-08._
 | `pre-spec` | Definition co-specified; interview not yet run. |
 | `in-progress` | Interview underway; a partial graph exists. |
 | `blocked` | A run hit a Red wall; waiting on a `decisions-queue` item to be ratified. |
-| `complete` | Self-contained true-document AppSpec exists **and** matrix coverage is entered. |
+| `complete` | Self-contained AppSpec exists **and** matrix coverage is entered. |
 
 A run only reaches `complete` when no Red branch is open and the graph is a self-contained
-true-document (`decisions.md` 2026-05-16). Otherwise a run that surfaced Reds ends `blocked`
+AppSpec (`decisions.md` 2026-05-16). Otherwise a run that surfaced Reds ends `blocked`
 — a valid, valuable outcome, not a failure.
 
 ## Slate
@@ -32,11 +32,11 @@ section — known stop points; a run may surface others.
 
 | # | App | File | Status | Prereq | Gated by | Expected Red walls |
 |---|---|---|---|---|---|---|
-| 1 | Grocery list (single user) | `apps/01-grocery-list-single-user.md` | `complete` | — | — | (all ratified) DQ-6/DQ-7 cleared and A4 green-lit; self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1/r2 → `do-data`, r3/r4 → `read`. |
-| 2 | Grocery list (shared) | `apps/02-grocery-list-shared.md` | `complete` | #1 | — | (all ratified) DQ-8/DQ-12/DQ-9 (2026-05-28); DQ-10/DQ-11 + OQ-flow-2 enum extension + subtractive identity (2026-05-30); self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1/r2/r5/r6 → `do-data`, r3/r4 → `read`. |
-| 3 | Meditation timer | `apps/03-meditation-timer-single-user.md` | `complete` | — | — | (all ratified) First-pass 2026-05-30 (4 Reds); **DQ-14 promoted 2026-05-31**; **DQ-15/DQ-16/DQ-17 + open-componentType ratified 2026-06-01**; **DQ-18 resolved 2026-06-01 (later)** — a7 is a saved video library (`Video {title, url}`, `do-data`+`read`, data-bound `componentType:"open"` player; not DQ-17's static `external-media` node). The **round-2 completion run 2026-06-01 (later)** authored the a7 Video branch, re-emitted the self-contained true-document at `03-*.appspec.json`, and entered coverage. No new Red. |
-| 4 | Static info page | `apps/04-static-info-page.md` | `complete` | — | — | (all ratified) DQ-2/DQ-3/DQ-4/DQ-5 cleared; self-contained true-document emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1 → `show`. |
-| 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `complete` | — | — | (all ratified) First run 2026-06-03 blocked on DQ-19/DQ-20; **both ratified 2026-06-04** — DQ-19 (existing-lexicon `fields[]` = declared projection accreted by component binding) + DQ-20 (no-data `do-ui` = `open`-terminal). Self-contained true-document emitted, coverage entered. Ticks **`data:existing-lexicon`** + **`topology:read-appview`** (both first exercise). OQ2 confirmed closed (external read → `read`). **Re-authored 2026-06-07** (decisions.md 2026-06-07): the r1/r2 relationship revisited — under the new **consumer-cardinality criterion** (flow T15) the picker+feed collapse to **one integrated component**; DQ-20(b)'s "app-level wiring" superseded by the generalized **`parameterizes`** edge (`opensView` renamed/generalized), which #5 no longer exercises (debt → #6). |
+| 1 | Grocery list (single user) | `apps/01-grocery-list-single-user.md` | `complete` | — | — | (all ratified) DQ-6/DQ-7 cleared and A4 green-lit; self-contained AppSpec emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1/r2 → `do-data`, r3/r4 → `read`. |
+| 2 | Grocery list (shared) | `apps/02-grocery-list-shared.md` | `complete` | #1 | — | (all ratified) DQ-8/DQ-12/DQ-9 (2026-05-28); DQ-10/DQ-11 + OQ-flow-2 enum extension + subtractive identity (2026-05-30); self-contained AppSpec emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1/r2/r5/r6 → `do-data`, r3/r4 → `read`. |
+| 3 | Meditation timer | `apps/03-meditation-timer-single-user.md` | `complete` | — | — | (all ratified) First-pass 2026-05-30 (4 Reds); **DQ-14 promoted 2026-05-31**; **DQ-15/DQ-16/DQ-17 + open-componentType ratified 2026-06-01**; **DQ-18 resolved 2026-06-01 (later)** — a7 is a saved video library (`Video {title, url}`, `do-data`+`read`, data-bound `componentType:"open"` player; not DQ-17's static `external-media` node). The **round-2 completion run 2026-06-01 (later)** authored the a7 Video branch, re-emitted the self-contained AppSpec at `03-*.appspec.json`, and entered coverage. No new Red. |
+| 4 | Static info page | `apps/04-static-info-page.md` | `complete` | — | — | (all ratified) DQ-2/DQ-3/DQ-4/DQ-5 cleared; self-contained AppSpec emitted, coverage entered. **Re-classified 2026-05-31** under the four-category refactor — r1 → `show`. |
+| 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `complete` | — | — | (all ratified) First run 2026-06-03 blocked on DQ-19/DQ-20; **both ratified 2026-06-04** — DQ-19 (existing-lexicon `fields[]` = declared projection accreted by component binding) + DQ-20 (no-data `do-ui` = `open`-terminal). Self-contained AppSpec emitted, coverage entered. Ticks **`data:existing-lexicon`** + **`topology:read-appview`** (both first exercise). OQ2 confirmed closed (external read → `read`). **Re-authored 2026-06-07** (decisions.md 2026-06-07): the r1/r2 relationship revisited — under the new **consumer-cardinality criterion** (flow T15) the picker+feed collapse to **one integrated component**; DQ-20(b)'s "app-level wiring" superseded by the generalized **`parameterizes`** edge (`opensView` renamed/generalized), which #5 no longer exercises (debt → #6). |
 | 6 | Public reviews board | `apps/06-reviews-board.md` | `complete` | — | — | (all ratified) First run 2026-06-07 blocked on DQ-21..24; **all four ratified 2026-06-08** — **DQ-21** per-query appview marker (`methods[].served:"appview"`, `Review` single-writer), **DQ-22** owned `Place` referenced cross-repo (first cross-repo reference; no system-id), **DQ-23** read-binds-method + query `input` slot + `parameterizes` (**P7 resolved**), **DQ-24** co-spec extension (place-list drill-down + search-before-create; **both** `parameterizes` species). **Completion run 2026-06-08** authored the full graph (4 answers · 7 reqs · 2 data types · 2 appview methods · 5 components · 2 views), emitted `06-reviews-board.appspec.json`, entered coverage. Ticks **`topology:appview`** (first), `arch:mixed`, `card:multi-datatype`, `card:req-fanin`, both `parameterizes` species. No new Red. `view:multi`/`card:component-reuse` left as debt. |
 | 7 | Habit tracker (community-template) | `apps/07-habit-tracker.md` | `complete` | — | — | (all ratified) **DQ-1 → NARROW** + **DQ-33 ratified 2026-06-16**: #7 isolates community-template **display-component** provenance + the **A3** template-def-vs-resolved-instance question, plus `card:component-reuse` (and `view:multi` intended — but see below). **Completion run 2026-06-16** (DQ-33 ratified): laid down the blocked branch — `c-streak-calendar` + `c-streak-calendar-one` are `community-template` display components (`inlayComponentRef` + `origin:community-template` + `provenance` NSID-thin, definition NOT inlined; streak derived **component-internal**, no method, `served` unset). Full graph: 4 answers (a1 fans to r1+r5) · 5 reqs (`do-data`×2, `read`×2, `show`) · 2 data types (both single-writer/new) · 5 components (`c-header` reused; two `community-template` streak instances) · 2 views. No new Red. Ticks **`origin:community-template` on a DISPLAY component** (distinct from #9's method-engine) + **`card:component-reuse`** (c-header) — both first exercises. **`view:multi` re-modeled to a drill-down 2026-06-16** (user ratification): a per-habit view must identify *which* habit, so `c-habit-list` → `v-per-habit` is a `parameterizes` view-target = **`view:multi-nav`** (already covered), NOT `view:multi` — which returns to debt. Coverage entered. |
 | 8 | IRL-interests calendar | `apps/08-interests-calendar.md` | `complete` | — | — | (all ratified) First run 2026-06-13 blocked on three Reds; **all ratified 2026-06-14** — **DQ-31** component-level **union render** (`bindings.union: {memberTypeIds, renderBy}` — closed member set + shared facet + catch-all member), **DQ-30** per-type **`origin` sub-object** (`{kind:"seeded", source:{name,ref?}}`, absent ⇒ manual) + agreed **co-spec extension** (one source seeds editable `Event`s alongside manual; A8 axis, OQ6 advanced, **DQ-27 discharged**, flow step **T17**), **DQ-32** **no settings construct** — persisted "customizable" = an ordinary single-writer **singleton** `Settings`. **Completion run 2026-06-15** authored the full graph (4 answers · 5 reqs · 7 data types · 0 methods · 8 components · 1 view), emitted `08-interests-calendar.appspec.json`, entered coverage. **No new Red.** Ticks **`display:union`** (first heterogeneous render), **`origin:seeded`/A8** (first data-origin mark), **`cardinality:"singleton"`** (first singleton), **`card:req-fanout`** (first — r3 → five per-kind add-forms), plus `arch:do-led`, `single-writer`, `new-lexicon`, `req-fanin`, `answer-fanout`. OQ7 (re-sync) parked; chrome `view:multi-nav` not exercised (`view:single`). |
@@ -50,12 +50,12 @@ blocks is still useful.
 - **#4 — DONE (2026-05-25).** First `complete` example; coverage entered. Validated the full loop
   including the complete + coverage path.
 - **#1 — DONE (2026-05-27).** Second `complete` example; coverage entered. Self-contained
-  `.appspec.json` true-document emitted at `examples/apps/01-grocery-list-single-user.appspec.json`.
+  `.appspec.json` emitted at `examples/apps/01-grocery-list-single-user.appspec.json`.
   Confirms DQ-6 (drill-down as view-level structure) and DQ-7 (`componentType` realization with
   render derived) on a data app, and ticks the committed combo **`data:new-lexicon`, hand-authored**
-  — the true-document test on a data app. Unblocks #2 (its prereq).
+  — the valid-AppSpec test on a data app. Unblocks #2 (its prereq).
 - **#2 — DONE (2026-05-30).** Third `complete` example; coverage entered. Self-contained
-  `.appspec.json` true-document emitted at `examples/apps/02-grocery-list-shared.appspec.json`.
+  `.appspec.json` emitted at `examples/apps/02-grocery-list-shared.appspec.json`.
   Confirms the full multi-writer-merge stack on a shared data app: `topology:multi-writer-merge`
   per-data-type (DQ-8/DQ-12), `mergeIdentity:"system-id"` with explicit framework `id` field
   (subtractive identity ratification, supersedes DQ-13), status `enum` with `tombstoneValue`
@@ -69,7 +69,7 @@ blocks is still useful.
   unblocked on DQ-14's branch — its DQ-14-cleared work (timer-side requirements + open-
   componentType realization) is the next subagent run's job; three Reds remain on it.
 - **#3 — DONE (2026-06-01 later).** Fourth `complete` example; coverage entered. Self-contained
-  `.appspec.json` true-document emitted at `examples/apps/03-meditation-timer-single-user.appspec.json`.
+  `.appspec.json` emitted at `examples/apps/03-meditation-timer-single-user.appspec.json`.
   The 2026-06-01 completion run cleared DQ-15/16/17 + open-componentType (timer side); the **round-2
   completion run (2026-06-01 later)** authored the a7 **saved video library** on the resolved DQ-18
   ruling: a `Video {title, url}` data type (url = embed link via the DQ-16 external-URL `text` path),
@@ -81,7 +81,7 @@ blocks is still useful.
   carrier) stays un-exercised — a7 uses the data-bound `open` path; chrome `view:multi-nav` also
   stays uncovered (drill-down only). Both await future examples.
 - **#5 — DONE (2026-06-04).** Fifth `complete` example; coverage entered. Self-contained
-  `.appspec.json` true-document emitted at `examples/apps/05-bluesky-feed-viewer.appspec.json`.
+  `.appspec.json` emitted at `examples/apps/05-bluesky-feed-viewer.appspec.json`.
   First run (2026-06-03) blocked on DQ-19/DQ-20; **both ratified 2026-06-04** and the completion
   authored in-session. **DQ-19** (load-bearing) — an `existing-lexicon` data type's `fields[]` is a
   **declared projection accreted by component binding**: the published lexicon is consulted live
@@ -103,7 +103,7 @@ blocks is still useful.
   type, **1 component**, 1 view. The `parameterizes` component-target species is **unexercised** — debt
   for #6. Coverage axes unchanged (the lost `componentType:"list"` exercise stays covered by #1).
 - **#6 — DONE (2026-06-08).** Sixth `complete` example; coverage entered. Self-contained
-  `.appspec.json` true-document emitted at `examples/apps/06-reviews-board.appspec.json`. The first
+  `.appspec.json` emitted at `examples/apps/06-reviews-board.appspec.json`. The first
   run (2026-06-07) blocked on the four-Red appview cluster (DQ-21..24); **all four ratified 2026-06-08**
   and the **completion run (2026-06-08)** authored the full graph over them + the agreed co-spec
   extension. Confirms owned appview aggregation: `Review` is `single-writer`, the aggregation is
@@ -137,7 +137,7 @@ blocks is still useful.
   `examples/apps/09-media-ratings.md` *Completion run*.
 
 - **#8 — DONE (2026-06-15).** Completion run over the three ratified rulings DQ-30/31/32 (+ the agreed
-  co-spec extension) authored the full graph with **no new Red**; self-contained true-document emitted at
+  co-spec extension) authored the full graph with **no new Red**; self-contained AppSpec emitted at
   `examples/apps/08-interests-calendar.appspec.json`, coverage entered. The data-origin /
   heterogeneous-display example. Final graph: 4 answers · 5 requirements · 7 data types · 0 methods ·
   8 components · 1 view. Lands four firsts: **`display:union`** (`c-calendar` merges the five dated-item
@@ -196,7 +196,7 @@ fresh app (`view:multi` + `origin:inlay` could share one).
    reviews `notes/decisions-queue.md`, decides, and promotes the conclusion into
    `notes/decisions.md` + updates `notes/open-questions.md`. Ratifying one P/OQ can unblock
    branches across several examples at once.
-5. **If no Red remains** and the graph is a self-contained true-document → status `complete`;
+5. **If no Red remains** and the graph is a self-contained AppSpec → status `complete`;
    the subagent enters the example's axis tags in `notes/coverage-matrix.md` (ledger + boxes).
 6. **Repeat.** The slate may grow if a run leaves a matrix axis uncovered (`coverage-matrix.md`:
    "find an uncovered value").

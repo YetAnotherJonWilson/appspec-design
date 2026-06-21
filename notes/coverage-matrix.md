@@ -207,7 +207,7 @@ Cells where two axes interact in a way that stresses the schema. Each needs an e
       know-led app; tests the "first question commits to a paradigm" tension and the zero case.
       _(#4 Static info page.)_
 - [x] `data:new-lexicon`, hand-authored — confirm a spec defining a new lexicon is
-      self-contained (the true-document test). _(#1 Grocery list — single-user.)_
+      self-contained (the valid-AppSpec test). _(#1 Grocery list — single-user.)_
 
 ---
 

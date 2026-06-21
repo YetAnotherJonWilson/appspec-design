@@ -9,7 +9,7 @@ end-to-end: the picker→list movement is a **drill-down** edge on the picker co
 (view-level structure, not a navigate requirement; DQ-6); each component's render is **derived**
 from its realization (`componentType` for c1/c2/c3, `origin: first-party`; DQ-7); v2 ("single
 list") exists as a real view with the item-list (c3, fulfilling r4) and the add-form (c2). The
-self-contained `.appspec.json` true-document is emitted (`01-grocery-list-single-user.appspec.json`,
+self-contained `.appspec.json` is emitted (`01-grocery-list-single-user.appspec.json`,
 also re-classified). **No open Red branch.** Axis tags entered in `notes/coverage-matrix.md`:
 `arch:do-led`, `req:do-data`, `req:read`, `data:new-lexicon`, `topology:single-writer`,
 `card:answer-fanout` (a3 → see + select-via-drill-down), plus `view:multi-nav` (drill-down) and
@@ -46,7 +46,7 @@ the first test of A′ on a **do-led** app. Example #2 will be the same app shar
 
 ## Target coverage
 
-**Drives the committed combo** `data:new-lexicon`, hand-authored (the true-document test on a
+**Drives the committed combo** `data:new-lexicon`, hand-authored (the valid-AppSpec test on a
 data app). Also `arch:do-led`, `req:do-data` (writes — r1, r2), `req:read` (data-backed reads —
 r3, r4; their own first-class cell after the 2026-05-31 four-category refactor),
 `data:new-lexicon`, `topology:single-writer`, `card:answer-fanout` (a3 → r3 see + the drill-down
@@ -173,7 +173,7 @@ view-level structure; here it is the **drill-down** subkind, encoded on c1, not 
 
 The co-spec names no widgets and no computed methods. Nothing to model.
 
-### Self-contained true-document — emitted
+### Self-contained AppSpec — emitted
 
 The full hand-authorable `.appspec.json` is emitted as a peer artifact:
 **`examples/apps/01-grocery-list-single-user.appspec.json`** (`decisions.md` 2026-05-16). It is
@@ -188,7 +188,7 @@ the drill-down edge resolves the v1↔v2 transition. No open Red branch. Axis ta
 `notes/coverage-matrix.md` on completion: `req:do-data`, `req:read`, `arch:do-led`,
 `origin:first-party`, `data:new-lexicon`, `view:multi-nav` (drill-down), `card:answer-fanout`
 (a3 → r3 + the drill-down select), `topology:single-writer`. Also ticks the committed combo
-**`data:new-lexicon`, hand-authored** — the true-document test on a data app.
+**`data:new-lexicon`, hand-authored** — the valid-AppSpec test on a data app.
 
 ## Notes for running the interview
 

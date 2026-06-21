@@ -1,6 +1,6 @@
 # Example #9 — Media ratings + recommendations
 
-**Status: COMPLETE** (completion run 2026-06-13). The self-contained true-document is
+**Status: COMPLETE** (completion run 2026-06-13). The self-contained AppSpec is
 `examples/apps/09-media-ratings.appspec.json`. The capstone composes #5's read-appview (live
 Bluesky follows) + #6's owned appview aggregation (ratings-per-media) and adds the genuinely-new
 layer: a `served:"computed"` recommendation method (slate's first) sourced from a community computed
@@ -250,7 +250,7 @@ chain resolved **as far as** `Answer → Requirement → (data-type scalar field
 
 ---
 
-## Completion run (2026-06-13) — the self-contained true-document
+## Completion run (2026-06-13) — the self-contained AppSpec
 
 All five Reds ratified (decisions.md, all 2026-06-13). Authored over the now-Green graph; **no new
 Red**. Emitted `examples/apps/09-media-ratings.appspec.json`.

@@ -110,7 +110,7 @@ implies; adding a field the co-spec lists with an unambiguous closed-set type
 **Red** (STOP, queue, never build past): the choice (a) resolves or creates any OQ
 (OQ1–OQ7, OQ-flow-1..4, or new); (b) fills a parked slot (P1–P7); (c) touches framework
 philosophy or the closed-top vocabulary (the requirement-type set, the chain's shape, the
-closed-top/open-bottom line, the no-AI/true-document commitments); (d) is a modeling fork
+closed-top/open-bottom line, the no-AI / first-class-AppSpec commitments); (d) is a modeling fork
 with downstream consequences (embedded vs. referenced sub-records, app- vs. per-type
 topology, a new field type); or (d') **you are unsure which it is**. When in doubt, Red.
 
@@ -142,7 +142,7 @@ trade-offs* you can see, what's at stake, what would resolve it, and which branc
 - **`notes/decisions-queue.md`**: one entry per Red surfaced.
 - **`examples/queue.md`**: update this example's status row — `in-progress` while a partial
   graph exists, `blocked` if any Red remains open, `complete` only for a self-contained
-  true-document with no open Red branch. Note the blocking `DQ-N` ids.
+  AppSpec with no open Red branch. Note the blocking `DQ-N` ids.
 - **`schema/v0.md`**: by default, leave the **shape** alone — changing it (e.g. filling a
   P-slot) is Red. You may add or refresh the *illustrative instance* for this example if it is
   purely illustrative and Green. If the run reveals a template↔schema gap, note it as a Red
