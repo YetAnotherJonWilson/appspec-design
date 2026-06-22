@@ -460,7 +460,7 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   the app surfaces existing matches when adding"). Disclosure, not gated.
 - **Why no composite shape:** the framework no longer offers content-keyed merging
   (`{ sharedKey: [field, ...] }` from the now-superseded DQ-13). The "same-name = same thing"
-  semantic is moved to app-level UX (component or community-template behavior), per the
+  semantic is moved to app-level UX (component behavior — first-party or community Inlay), per the
   meta-pattern — framework provides identity + lifecycle, app provides duplicate-detection UX.
 - **Appview identity (DQ-22, 2026-06-08 — was "Future"):** #6 surfaced it and it needed **no** new
   merge mechanism — an aggregated entity is owned data (a `Place` type, `single-writer`) referenced
@@ -497,7 +497,16 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   disabled until views exist). Worklist-queued, not user-initiated.
 - **Auto-default (wizard leads):** a **menu** linking all views is proposed by default (inherited:
   "every view gets a navigation menu linking to all other views"). The user keeps, customizes, or
-  deletes it — they do not author it from scratch.
+  deletes it — they do not author it from scratch. **Declinable (DQ-34, 2026-06-21):** nav is an
+  *optional overlay* — ≥2 views with no nav is a legal terminal state (`view:multi`). Deleting the
+  default menu is a valid, complete outcome; do not treat the auto-default as mandatory.
+- **NB — view audience is NOT elicited here (DQ-36, 2026-06-22):** an **audience-split** `view:multi`
+  (an owner-view vs a visitor-view of the same data, e.g. #10's profile) is **not** chrome nav and needs
+  **no** audience/visibility field. Which view a viewer gets is **implied** by topology + requirement-actor
+  (a view holding an owner-only `do-data` write affordance over single-writer data is the owner-view; a
+  read-only view is public) and routed by the runtime (meta-pattern). Do **not** queue a Red asking how to
+  mark a view's audience — there is no such construct, by ruling. (Owner-only *readable* private fields are
+  a separate, still-open question, unforced by the slate.)
 - **Prompt / options:** `closed-choice` over the chrome kinds (the repurposed `navType`):
   **menu** (max 1 — which views it includes / where it shows), **forward-back** (max 1 — an ordering
   over views + control style + button labels), **direct link** (multiple — from one view to another).
@@ -597,15 +606,18 @@ It runs after a view's requirements are defined and before T12 realizes each com
   content-block authoring (contentNodes, incl. external-media) / free-text + open marker, then a
   *block-or-accept* confirm for the open case (open).
 - **Mutation:** sets the chosen realization; **`origin` is derived** for resolved realizations
-  (componentType ⇒ first-party; inlayComponentRef ⇒ inlay / community-template). The render is
-  not stored. An open realization records the user's description and (if accepted as terminal) sets
-  `componentType: "open"`; it does not set `origin`.
-- **Community-template DISPLAY component (DQ-33, 2026-06-16):** when the realization is an
-  `inlayComponentRef` to a **community template** (derived `origin: "community-template"`), T12 records the
-  **ref + `provenance: {templateNsid, version, params}`** and **nothing more** — the template's *definition*
-  is **not** inlined; it resolves from the NSID at authoring/build (the **DQ-19 parallel** — NSID-thin,
-  drift bounded by the NSID contract). Inlining the definition and pinning a param-snapshot were both
-  rejected (`decisions.md` 2026-06-16). NB — **a local display derivation needs no method:** a `read`
+  (componentType ⇒ first-party; inlayComponentRef ⇒ inlay). The render is not stored. An open
+  realization records the user's description and (if accepted as terminal) sets `componentType: "open"`;
+  it does not set `origin`.
+- **Two component registers (DQ-7); origin is `{first-party, inlay}` (DQ-35, 2026-06-21).** Community
+  members create/use components through exactly two registers, both surfaced here: (1) the **open
+  community register** — author an Inlay component, select it by `inlayComponentRef` (permissionless,
+  immediately usable; derived `origin: "inlay"`); (2) the **curated framework register** — a closed-top
+  `componentType` (derived `origin: "first-party"`), which a broadly-useful community Inlay component can
+  graduate into (promotion pathway). There is **no third "community-template" realization or origin** and
+  **no component `provenance`** — the 2026-06-21 collapse removed both as phantom (a community template
+  *is* an Inlay component; the open register is just an AT-URI). T12 records only the chosen realization.
+- **NB — a local display derivation needs no method (DQ-33's surviving half):** a `read`
   component that derives a value over its **own bound data** (e.g. a streak-calendar deriving a streak count
   over the user's `CheckIn`s) computes it **internally for display** — no data type, no `methods[]` node,
   **`served` unset** (component-internal rendering = implementation, meta-pattern 2026-05-24). This is the
@@ -682,21 +694,30 @@ author a `methods[]` node.
     `getRecommendations.derivesFrom = [dt-follow, dt-rating]`. A **pure static declaration** — the
     corpus is read server-side by the engine (access is implementation), so it needs **no**
     `parameterizes` edge. Keeps the read-appview + appview → computed data-flow visible.
-  - **engine location** (`closed-choice`, **only when `served:"computed"`** — DQ-26): `origin`
-    `first-party` (default — framework/app-supplied engine; leave unset) or `community-template` (a
-    shareable community computed component, moat-#4). If `community-template`, author `provenance`
-    `{ templateNsid, version, params }` (same shape as `components[].provenance`). The engine **is** the
-    method's logic, so provenance lives on the **method**, not the display component (which stays a
-    normal first-party read binding this method). The **algorithm itself is implementation**.
+  - **engine location** (`select-from-prior`/`closed-choice` — DQ-26, **re-resolved 2026-06-22**): a
+    computed engine is a **callable service**, not a fetched template. Default = the app's **own
+    appview/engine** — leave `servedBy` **unset** (`first-party`; the algorithm is implementation,
+    meta-pattern). Or **pick a published engine** — set **`servedBy: <DID>`** (an external ATProto
+    service; the app resolves the DID → endpoint and calls `{endpoint}/xrpc/{method-nsid}`). The
+    foregrounded path is the **pick**: choosing an existing engine by DID is a no-code selection, like
+    picking an Inlay component (T12). **`servedBy` is DID-only** — a bare URL endpoint/microservice
+    (yours, or a third-party SaaS) is **deploy config behind a `first-party` engine** (leave `servedBy`
+    unset; wire the URL at deploy), because a DID is portable/verifiable/lexicon-typed and a URL is not.
+    Supersedes the old `origin`/`provenance` model (the Inlay fetch-and-run analogy was wrong; the right
+    one is the appview/feed-generator — a service you CALL). **Runnable-default guarantee:** the engine
+    gets a runnable default (framework engine or marked stub) so the app always works post-generation; a
+    custom engine is a scaffolded stub + one config value (only the algorithm is the builder's). The
+    **algorithm itself is implementation**.
 - **Step 2 — bind it to the read component:** the read component surfacing the method sets
   `bindings.methodIds: [<method>]` (DQ-23 / P7 — the component binds the **method**, render derived
   from `returns`), rather than binding the raw output data type (reachable via `returns.dataTypeId`).
 - **Mutation:** creates the `methods[]` node; sets `bindings.methodIds` on the consuming read component.
 - **Queues:** T11 (parameter edge) when the query's `input` value comes from a selection affordance
   (a drill-down detail, or a search input — DQ-24). **Not** queued for `derivesFrom` corpora (no edge).
-- **Engine is implementation (OQ5 CLOSED 2026-06-13):** T16 declares the I/O **shape**, the **corpus**
-  (`derivesFrom`), and the **engine location** (`origin`/`provenance`) — but the aggregation-merge or
-  derivation **algorithm** stays out of declarative scope (meta-pattern).
+- **Engine is implementation (OQ5 CLOSED 2026-06-13; engine-location re-closed 2026-06-22):** T16 declares
+  the I/O **shape**, the **corpus** (`derivesFrom`), and the **engine location** (`servedBy` — own appview
+  by default, or a DID-referenced external service) — but the aggregation-merge or derivation **algorithm**
+  stays out of declarative scope (meta-pattern).
 
 ## Onboarding sub-flow (sequential — Mermaid)
 

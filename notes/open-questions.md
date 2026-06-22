@@ -250,6 +250,33 @@ shape (a derivation reading over several data types) is a separate slot, `derive
 (meta-pattern) throughout. With shape + threading (DQ-23) + engine-location + marker all settled, OQ5
 is fully closed; this engine-location ruling **feeds #7's overload-split (DQ-1)**.
 
+Update 2026-06-21 (DQ-35 collapse — engine-location ⚠ REOPENED FOR SEPARATE REVIEW as DQ-26): the
+**component** origin axis collapsed to `{first-party, inlay}` and dropped `community-template` + component
+`provenance` (a phantom split — a "community template" *is* an Inlay component). DQ-26 had *lifted that
+vocabulary onto the computed method*, so the collapse leaves the method's `origin:"community-template"` +
+`provenance` **orphaned**: it now names a value the component axis no longer has. Methods are a genuinely
+different resolution problem — there is **no Inlay open-register for server-side logic**, so "how does the
+generator run a community-submitted *engine*?" is not answered by the component collapse. The method
+slots are **left untouched but flagged DEFERRED**; reconciling/renaming them is the scope of a separate
+DQ-26 review. So OQ5's engine-location half is **no longer settled** — it is the open item carried into
+that review.
+
+Update 2026-06-22 (DQ-26 re-resolved — engine-location RE-CLOSED, OQ5 fully closed again): the deferred
+review reframed the engine from first principles. The old `origin:"community-template"` + `provenance`
+model used the **wrong analogy** — Inlay (fetch an artifact and run it locally), which works for a
+component (data the renderer executes) but not for an engine (running code; you can't fetch-and-run code,
+and an NSID names only a contract). The right analogy is the **appview**: a `served` method is already
+*called*, not executed in the document. So a computed engine is a **callable service**, and ATProto's
+native pattern for third-party server-side logic is a **service addressed by DID** (feed generators,
+labelers, appviews). Resolution: **drop `methods[].origin`/`provenance`; add `methods[].servedBy?:<DID>`**
+(absent ⇒ the app's own appview/engine = first-party; present ⇒ a referenced external service — resolve
+DID → endpoint → call `xrpc/{method-nsid}`). The **DID is the provenance**; `servedBy` is **DID-only** (a
+bare URL is deploy config behind a first-party engine — portability/verifiability/lexicon-reuse are why a
+DID earns in-spec status and a URL does not). Plus two generator stances: **every computed method ships a
+runnable default** (generation always yields a working app) and **picking a published engine is the
+foregrounded no-code path** (custom = a scaffolded stub + one config value). See `decisions.md`
+2026-06-22.
+
 ## OQ6 — Data origin: where do a data type's records come from?
 
 Raised 2026-05-24, from the IRL-interests calendar (events populated manually, by external

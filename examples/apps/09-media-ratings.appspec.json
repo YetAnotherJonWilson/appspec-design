@@ -1,5 +1,5 @@
 {
-  "//": "COMPLETE self-contained true-document. Completion run 2026-06-13 over the five ratified rulings DQ-25..29 (decisions.md, all 2026-06-13) + the agreed co-spec extension (09-media-ratings.md). #9 is the slate's CAPSTONE — it composes #5's read-appview (live Bluesky follows) + #6's owned appview aggregation (ratings-per-media) and adds the genuinely-new layer: a computed-derivation recommendation method (served:\"computed\", the slate's first) sourced from a community computed component, and a hybrid kind-discriminated external-catalog media identity (the external-id field kind, the slate's first). Hand-authorable, self-contained: dt-follow is the only existing-lexicon type (NSID-only projection, no live resolution downstream); all other shapes are source:new. Both parameterizes species are exercised (component-target: c-media-search->c-media-results; view-target: c-media-results->v-media-detail drill-down). The recommendation method's served:\"computed\" does NOT tick topology:appview; only m-get-ratings-for-media (served:\"appview\") does.",
+  "//": "COMPLETE self-contained true-document. Completion run 2026-06-13 over the five ratified rulings DQ-25..29 (decisions.md, all 2026-06-13) + the agreed co-spec extension (09-media-ratings.md). #9 is the slate's CAPSTONE — it composes #5's read-appview (live Bluesky follows) + #6's owned appview aggregation (ratings-per-media) and adds the genuinely-new layer: a computed-derivation recommendation method (served:\"computed\", the slate's first) served by a referenced external engine service (servedBy:<DID>, DQ-26 re-resolved 2026-06-22), and a hybrid kind-discriminated external-catalog media identity (the external-id field kind, the slate's first). Hand-authorable, self-contained: dt-follow is the only existing-lexicon type (NSID-only projection, no live resolution downstream); all other shapes are source:new. Both parameterizes species are exercised (component-target: c-media-search->c-media-results; view-target: c-media-results->v-media-detail drill-down). The recommendation method's served:\"computed\" does NOT tick topology:appview; only m-get-ratings-for-media (served:\"appview\") does.",
   "appspec": "0",
   "app": {
     "name": "Media Ratings & Recommendations",
@@ -167,13 +167,8 @@
       "returns": { "dataTypeId": "dt-media", "list": true },
       "//returns": "DQ-28 (co-spec extension fixed the output): a list of owned Media — the recommendations resolve to Media records the user can then drill into.",
       "//input-absent": "No input (DQ-28): the subject is the ambient current user, not a selected per-call parameter, so there is no parameterizes edge feeding this method.",
-      "origin": "community-template",
-      "//origin": "DQ-26 (OQ5 CLOSED): the recommendation ENGINE is sourced from a shareable COMMUNITY COMPUTED COMPONENT (moat #4 extensibility — the canonical 'match my interests with similar users' engine is a naturally shareable artifact; #9 exercises this path to feed #7's DQ-1 engine-location question). origin/provenance live on the METHOD (the engine IS the method's logic), not on the display component c-recommendations (which stays a normal first-party UI read binding this method). The algorithm itself is implementation — provenance records WHERE the engine came from, not what it does.",
-      "provenance": {
-        "templateNsid": "community.recommend.collaborativeFilter",
-        "version": "1.0.0",
-        "params": { "cohort": "follows", "signal": "ratings" }
-      }
+      "servedBy": "did:plc:recommendengine0000000000000",
+      "//servedBy": "DQ-26 (re-resolved 2026-06-22, superseding the 2026-06-13 origin/provenance model): the recommendation ENGINE is a CALLABLE SERVICE referenced by DID — a third-party ATProto service that serves this XRPC method (the appview / feed-generator pattern: the generated app resolves the DID -> service endpoint and calls {endpoint}/xrpc/getRecommendations with the corpus, getting a list of Media). NOT a fetched template (the old Inlay analogy was wrong — you can't fetch-and-run code). The DID is the provenance: portable, verifiable, lexicon-typed/reusable (moat #4). Absent servedBy would mean the app's own appview/engine (first-party). servedBy is DID-only — a bare URL would be deploy config behind a first-party engine. The algorithm itself stays implementation (meta-pattern); the method declares only I/O shape + corpus + this engine location. No methods[].origin field (dropped — derivable from servedBy presence). Generation ships a runnable default so the app works out of the box; this DID is the chosen published engine."
     }
   ],
   "components": [
@@ -224,7 +219,7 @@
     {
       "id": "c-recommendations",
       "name": "recommendations — the media matched from followed users' ratings; a normal first-party UI read binding the computed recommendation method",
-      "//bindings": "read (r4) over Media, served by the COMPUTED getRecommendations method (DQ-23/P7: the read BINDS the method; render derives from returns = list of Media). The community-engine provenance lives on the METHOD, not here — c-recommendations is a normal first-party read (DQ-26). Selecting a recommended Media drills into its detail (the same v-media-detail aggregated-ratings view).",
+      "//bindings": "read (r4) over Media, served by the COMPUTED getRecommendations method (DQ-23/P7: the read BINDS the method; render derives from returns = list of Media). The engine location (servedBy:<DID>) lives on the METHOD, not here — c-recommendations is a normal first-party read (DQ-26, re-resolved 2026-06-22). Selecting a recommended Media drills into its detail (the same v-media-detail aggregated-ratings view).",
       "bindings": { "requirementIds": ["r4"], "dataTypeIds": ["dt-media"], "methodIds": ["m-get-recommendations"] },
       "componentType": "list",
       "origin": "first-party",

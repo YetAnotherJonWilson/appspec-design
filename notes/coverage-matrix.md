@@ -62,23 +62,23 @@ Where a component comes from. The open/extensible vocabulary layer.
 
 | Value | Meaning |
 |---|---|
-| `origin:inlay` | A component from the Inlay system (existing community JSON). |
-| `origin:first-party` | A component we author. |
-| `origin:community-template` | A component instantiated from a community-contributed template. |
+| `origin:inlay` | A component referenced by `inlayComponentRef` (the open community register — an Inlay component authored by anyone, selected by AT-URI). Includes what was formerly called a "community template" (collapsed in, DQ-35). |
+| `origin:first-party` | A framework primitive (`componentType`, closed-top). A broadly-useful Inlay component can graduate into this set (promotion pathway). |
+
+**Two values only (collapsed 2026-06-21, DQ-35).** The former third value `origin:community-template`
+was a phantom — a "community template" *is* an Inlay component referenced by `inlayComponentRef`, so it
+collapses into `inlay`, and the component `provenance` slot (DQ-33) is removed with it. This maps the two
+component registers (DQ-7): the **open community register** (`inlayComponentRef` ⇒ `inlay`) and the
+**curated framework register** (`componentType` ⇒ `first-party`), with the promotion pathway between them.
 
 **Derived from the realization (DQ-7, 2026-05-27):** a framework `componentType` ⇒ `first-party`;
-an `inlayComponentRef` ⇒ `inlay` / `community-template`. `origin` is stored for this axis but
-*determined* by the component's realization slot, not authored independently.
+an `inlayComponentRef` ⇒ `inlay`. `origin` is stored for this axis but *determined* by the component's
+realization slot, not authored independently.
 
-**Open question — RESOLVED 2026-06-16 (DQ-33), both halves closed.** Does the schema describe the
-*template definition* itself, or only the resolved instance plus provenance (template NSID + version
-+ params)? **Only the resolved instance + provenance — NSID-thin; the definition is NOT inlined** (it
-resolves from the NSID at authoring, the DQ-19 parallel; inline-definition + pinned-snapshot rejected).
-The *engine-location* half (for a computed **method**) was settled earlier by **#9/DQ-26**
-(`origin`/`provenance` on the method); the **display-component** half by **#7/DQ-33**. NB a *local*
-display derivation over a component's own bound data (a streak count) is component-internal —
-no method, `served` unset (meta-pattern), distinct from `served:"computed"`. First display-component
-exercise: **#7's `c-streak-calendar`**.
+**NB (DQ-33's surviving half):** a *local* display derivation over a component's own bound data (a streak
+count over the user's `CheckIn`s) is component-internal — no method, `served` unset (meta-pattern),
+distinct from `served:"computed"`. First `origin:inlay` display-component exercise: **#7's
+`c-streak-calendar`** (reframed from community-template by the DQ-35 collapse).
 
 ### A4 — Data binding (`data:*`)
 
@@ -186,10 +186,9 @@ ordinary single-writer singleton data, **no bespoke construct**. First exercise:
 
 ## Cross-cutting concern — provenance
 
-Not an axis, but the schema must carry it and some examples should exercise it:
-
-- **Component provenance** — which template/version/params a `community-template`
-  component was instantiated from.
+Not an axis. **Component provenance was removed (2026-06-21, DQ-35)** — the open register is just an
+AT-URI, nothing to track. The only `provenance` slot left in the schema is on a *computed method* (DQ-26),
+which is itself **DEFERRED for separate review** (see A3 / the #9 ledger row).
 
 ---
 
@@ -197,9 +196,11 @@ Not an axis, but the schema must carry it and some examples should exercise it:
 
 Cells where two axes interact in a way that stresses the schema. Each needs an example.
 
-- [x] `origin:community-template` + `card:req-fanin` — provenance and multiplicity together.
-      _(#9 — the computed recommendation engine is `origin:"community-template"` with `provenance` on
-      the method, and `c-media-detail` fans in the media-info display + r2 aggregated-ratings read.)_
+- [x] **referenced computed engine (`methods[].servedBy`) + `card:req-fanin`** — engine provenance and
+      multiplicity together. _(#9 — the recommendation engine is `served:"computed"` + `servedBy:<DID>` (a
+      referenced external ATProto service, DQ-26 re-resolved 2026-06-22), and `c-media-detail` fans in the
+      media-info display + r2 aggregated-ratings read. Was the `origin:community-template + req-fanin`
+      combo; reframed by the DQ-26 callable-service model.)_
 - [ ] `view:multi-nav` (chrome) — a real chrome-navigation app (menu / forward-back across fixed
       views): the case that exercises nav-as-view-structure + the chrome realization (DQ-6/DQ-7).
       Drill-down `view:multi-nav` is covered by #1 (grocery list).
@@ -224,9 +225,9 @@ example lands in `examples/`.
 | #3 Meditation timer (single user) | `do-ui`, `do-data`, `read` | `do-led` | `first-party` | `new-lexicon` | `multi-nav` (drill-down) | `answer-fanout`, `answer-zero`, `req-fanin` | `single-writer` |
 | #5 Bluesky feed viewer | `do-ui`, `read` | `know-led` | — (single `open` component, no origin) | `existing-lexicon` | `single` | `req-fanin` | `read-appview` |
 | #6 Public reviews board | `do-data`, `do-ui`, `read` | `mixed` | `first-party` (list/form; `c-place-detail` + `c-place-search` are `open`, no origin) | `new-lexicon` | `multi-nav` (drill-down) | `multi-datatype`, `req-fanin`, `answer-fanout` | `appview`, `single-writer` |
-| #9 Media ratings + recommendations | `do-data`, `do-ui`, `read` | `mixed` | `first-party` (list components; `community-template` on the computed recommendation **method** — engine, not display component; `c-rate-media`/`c-media-search`/`c-media-detail` are `open`, no origin) | `existing-lexicon` (follows), `new-lexicon` (Rating, Media) | `multi-nav` (drill-down) | `req-fanin`, `multi-datatype`, `answer-fanout`, `zero-datatype` | `single-writer`, `read-appview`, `appview` |
+| #9 Media ratings + recommendations | `do-data`, `do-ui`, `read` | `mixed` | `first-party` (list components; the computed recommendation **method** is `served:"computed"` + **`servedBy:<DID>`** — a referenced external engine service, not a display component, DQ-26 re-resolved 2026-06-22; `c-rate-media`/`c-media-search`/`c-media-detail` are `open`, no origin) | `existing-lexicon` (follows), `new-lexicon` (Rating, Media) | `multi-nav` (drill-down) | `req-fanin`, `multi-datatype`, `answer-fanout`, `zero-datatype` | `single-writer`, `read-appview`, `appview` |
 | #8 IRL-interests calendar | `do-data`, `read` | `do-led` | `first-party` (all eight components: seven forms + the `c-calendar` `list` union render) | `new-lexicon` (all seven types `source:new`) | `single` | `req-fanout` (r3 → five per-kind add-forms), `req-fanin` (`c-interest-form` binds r1+r2), `answer-fanout` (a4 → r4+r5) | `single-writer` (all seven types) · A8 `origin:seeded` (`dt-event`) · `display:union` (`c-calendar`) · `cardinality:singleton` (`dt-settings`) |
-| #7 Habit tracker (community-template) | `do-data`, `read`, `show` | `do-led` | `first-party` (`c-habit-list` list, `c-header` text/reused, `c-checkin-form` form); **`community-template`** on the two **DISPLAY** components `c-streak-calendar` + `c-streak-calendar-one` (`inlayComponentRef` + `provenance` NSID-thin, definition not inlined; streak derived component-internal, no method, `served` unset — DQ-33) | `new-lexicon` (`dt-habit`, `dt-checkin` both `source:new`) | `multi-nav` (drill-down: `c-habit-list` → `v-per-habit` via `parameterizes` view-target, parameterized by selected habit) | `answer-fanout` (a1 → r1+r5), **`component-reuse`** (`c-header` in both views) | `single-writer` (both types) |
+| #7 Habit tracker (Inlay streak-calendar) | `do-data`, `read`, `show` | `do-led` | `first-party` (`c-habit-list` list, `c-header` text/reused, `c-checkin-form` form); **`inlay`** on the two **DISPLAY** components `c-streak-calendar` + `c-streak-calendar-one` (`inlayComponentRef`; streak derived component-internal, no method, `served` unset — DQ-33's surviving half; reframed from community-template by the DQ-35 collapse, no provenance) | `new-lexicon` (`dt-habit`, `dt-checkin` both `source:new`) | `multi-nav` (drill-down: `c-habit-list` → `v-per-habit` via `parameterizes` view-target, parameterized by selected habit) | `answer-fanout` (a1 → r1+r5), **`component-reuse`** (`c-header` in both views) | `single-writer` (both types) |
 
 ---
 
@@ -248,10 +249,10 @@ Check a value when ≥1 example in the ledger exercises it.
 - [x] `arch:know-led` _(#4; #5 — pure display of posts with one small selection)_
 - [x] `arch:mixed` _(#6 — write a review = do-data; browse aggregated reviews = read; #9 — record a rating = do-data; consume others' ratings + recommendations = read)_
 
-**A3 — Component origin**
-- [ ] `origin:inlay`
+**A3 — Component origin** _(two values only — collapsed 2026-06-21, DQ-35)_
+- [x] `origin:inlay` _(#7 — the two **DISPLAY** components `c-streak-calendar` + `c-streak-calendar-one`: an `inlayComponentRef` to a community streak-calendar Inlay component (the open community register), `origin:"inlay"` (derived) and nothing more — no provenance (removed by DQ-35). The streak count is derived **component-internal**, no method, `served` unset (DQ-33's surviving half). First `origin:inlay` exercise — reframed from the retracted `community-template` value.)_
 - [x] `origin:first-party` _(#4, #1, #3 — forms + list; #6 — c-place-list/c-place-results (`list`), c-write-review (`form`); open-realization components carry no origin — #5's single integrated component is `open`; #6's c-place-detail + c-place-search are `open`)_
-- [x] `origin:community-template` _(#9 — the computed recommendation **method** `m-get-recommendations` carries `origin:"community-template"` + `provenance` (a sourced community computed component, DQ-26). NB: provenance lives on the METHOD (the engine is the method's logic), not on a display component; `c-recommendations` is a normal first-party read binding it. The slate's first community-template exercise — feeds #7's DQ-1 engine-location question. **#7 — the first community-template on a DISPLAY component** (`c-streak-calendar` + `c-streak-calendar-one`): an `inlayComponentRef` to a community streak-calendar template, `origin:"community-template"` + `provenance:{templateNsid, version, params}` and nothing more — NSID-thin resolved-instance, definition NOT inlined (DQ-33, the DQ-19 parallel). Distinct location from #9: #9's provenance is on a method/engine, #7's is on a read display component. The streak count is derived **component-internal** (no method, `served` unset — DQ-33).)_
+- `origin:community-template` — **REMOVED entirely.** Retracted on components (a phantom, DQ-35, 2026-06-21) and, on methods, replaced by the **`servedBy` callable-service model** (DQ-26 re-resolved 2026-06-22) — a referenced computed engine is `served:"computed"` + `servedBy:<DID>`, tracked under *Methods — engine location* below, not on this component-origin axis. _(#9's `m-get-recommendations` is the first referenced engine.)_
 
 **A4 — Data binding**
 - [x] `data:existing-lexicon` _(#5 — `app.bsky.feed.post` as a declared projection accreted by component binding, DQ-19; only the bound `text`/`createdAt` subset persists, NSID-only — no version carried; #9 — `app.bsky.graph.follow` LIVE read-appview, projection `subject` only, DQ-27)_
@@ -260,7 +261,7 @@ Check a value when ≥1 example in the ledger exercises it.
 
 **A5 — View structure**
 - [x] `view:single` _(#4; #5 — the integrated feed-viewer in one view; #8 — v-home holds the calendar, the five add-forms, the interest form, and settings on one surface; no view-to-view nav co-spec-required)_
-- [ ] `view:multi` _(needs an example — genuinely-unconnected multiple views, no modeled nav. #7 was initially modeled this way but **re-modeled as a drill-down 2026-06-16**: a per-habit view must identify *which* habit, and the only coherent mechanism is the `parameterizes` view-target selection — which is `view:multi-nav`, not `view:multi`. Forcing "no nav" produced an unparameterized, non-self-contained view. So `view:multi` stays uncovered debt.)_
+- [ ] `view:multi` _(uncovered debt — forcing example is **#10 (audience-split profile)**, queued. **DQ-34 (2026-06-21) ratified `view:multi` as a legal terminal state** — multiple views with no modeled nav is a complete spec; nav is an optional overlay, not a completeness requirement. Honesty catch (the #7 lesson): a view that must identify *which* entity it is about is a drill-down (`view:multi-nav`), not no-nav. #7 was initially modeled as `view:multi` but **re-modeled as a drill-down 2026-06-16** for exactly that reason — its per-habit view needs the selected habit via a `parameterizes` view-target. #10 avoids the trap: owner-view vs visitor-view of one profile, selected by *viewer identity*, not an in-app edge.)_
 - [x] `view:multi-nav` — drill-down _(#1; #3 — video list → player detail; #6 — place list → place-detail (view-target `parameterizes`); #9 — media results → media-detail, and recommendations → media-detail (two view-target drill-downs into one detail view); #7 — `c-habit-list` → `v-per-habit`, the per-habit streak-calendar parameterized by the selected habit (view-target `parameterizes`, DQ-24))_
 - [ ] `view:multi-nav` — chrome _(needs an example)_
 
@@ -270,7 +271,7 @@ Check a value when ≥1 example in the ledger exercises it.
 - [x] `card:answer-zero` _(#4; #3 — a1 the timer-premise answer, no requirement edge)_
 - [x] `card:req-fanout` _(#8 — r3 "add/update dated items manually" fans out to five per-kind add-forms (c-event-form / c-deadline-form / c-ticket-release-form / c-todo-form / c-note-form); one requirement served by multiple components — the divergent-kinds consequence of the DQ-31 union model)_
 - [x] `card:req-fanin` _(#2; c3 binds r4 + r5 + r6 — items-list/check-off/remove fold onto one checklist component; #3 — c-timer binds 2 do-ui + 1 read; #5 — c-feed-viewer binds r1 do-ui + r2 read, the consumer-cardinality fold, 2026-06-07; #6 — c-place-detail binds r4 see-place + r2 reviews-read; #9 — c-rate-media binds r5 do-ui + r1 do-data (kind-picker/catalog folded into the rate form), c-media-detail binds media-info + r2 ratings-read; #8 — c-interest-form binds r1 put-in-interests + r2 organize-by-category onto one form)_
-- [x] `card:component-reuse` _(#7 — `c-header` appears in BOTH `v-habits-overview` and `v-per-habit` (one component in multiple views' `componentIds`); the first true component-reuse exercise. NB: #9 was considered but does NOT exercise it — its two drill-downs (search results, recommendations) target one `v-media-detail` via two edges, which is multi-edge-to-one-view, not one component in multiple views. NB on #7: its two streak-calendar nodes are distinct template **instances** (different `provenance.params`), not one component reused — the reuse is carried by `c-header`.)_
+- [x] `card:component-reuse` _(#7 — `c-header` appears in BOTH `v-habits-overview` and `v-per-habit` (one component in multiple views' `componentIds`); the first true component-reuse exercise. NB: #9 was considered but does NOT exercise it — its two drill-downs (search results, recommendations) target one `v-media-detail` via two edges, which is multi-edge-to-one-view, not one component in multiple views. NB on #7: its two streak-calendar nodes are distinct **instances** of the same Inlay component (one all-habits, one per-habit via the drill-down edge), not one component reused — the reuse is carried by `c-header`.)_
 - [x] `card:multi-datatype` _(#6 — c-place-detail binds `Place` (info) + `Review` (via getReviewsForPlace) in one place-detail component, DQ-22/DQ-24; #9 — c-media-detail binds `Media` (info) + `Rating` (via getRatingsForMedia); c-rate-media binds `Media` + `Rating`)_
 - [x] `card:zero-datatype` _(#4; #9 — c-media-search is a no-data do-ui search input, `dataTypeIds: []`)_
 
@@ -284,7 +285,15 @@ Check a value when ≥1 example in the ledger exercises it.
 completeness: #9's `m-get-recommendations` is the slate's first `served:"computed"` method (DQ-26 —
 collaborative filtering, a derivation over the `derivesFrom` corpus `[dt-follow, dt-rating]`). It is
 NOT a topology and does NOT tick `topology:appview` — the line is *aggregation collects/merges,
-computation derives*. The engine is `origin:"community-template"` (see A3).
+computation derives*.
+
+**Methods — engine location (`servedBy`) — first exercise.** A computed (or aggregation) method is served
+by a service (DQ-26 re-resolved 2026-06-22). Absent `servedBy` ⇒ the app's own appview/engine
+(`first-party`); present ⇒ a **referenced** external ATProto service by **DID**. #9's
+`m-get-recommendations` is the slate's first **referenced engine** (`served:"computed"` + `servedBy:<DID>`)
+— the callable-service / feed-generator pattern (resolve DID → endpoint → `xrpc/{nsid}`), not a fetched
+template. A bare URL is NOT `servedBy` (it is deploy config behind a `first-party` engine). Every computed
+method ships a runnable default so generation always yields a working app.
 
 **`external-id` field kind — first exercise.** #9's `dt-media.externalId` is the slate's first
 `external-id` field (DQ-25), authority-agnostic with `authorities:["tmdb","isbn","musicbrainz"]`.

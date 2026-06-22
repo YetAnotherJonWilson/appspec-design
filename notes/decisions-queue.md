@@ -1688,12 +1688,25 @@ linked OQ/P, without replaying the run.
   case** — the remaining open sliver after #6/DQ-23 resolved P7 threading. Pre-identified in the
   brief ("OQ5 — computed-data threading (P7) and engine location. BLOCK") and in the schema's P7
   note ("whether a *recommendation* engine is first-party or community is still open — test case #9").
-- **Status:** **`promoted → 2026-06-13`** (decisions.md 2026-06-13; **OQ5 CLOSED**). RESOLVED both
-  parts: **(a)** new **`served:"computed"`** derivation marker (distinct from `appview` aggregation;
-  does NOT tick `topology:appview`); **(b)** engine location modeled on the **method** via
+- **Status:** **`promoted → 2026-06-13`** (decisions.md 2026-06-13; **OQ5 CLOSED**) — but **part (b)
+  REOPENED / DEFERRED FOR SEPARATE REVIEW → 2026-06-21** (DQ-35 collapse). RESOLVED both parts:
+  **(a)** new **`served:"computed"`** derivation marker (distinct from `appview` aggregation; does NOT
+  tick `topology:appview`) — **stands**; **(b)** engine location modeled on the **method** via
   `origin?:"first-party"|"community-template"` + `provenance` (lifted from components-only — the engine
-  is the method's logic). #9 authored with the **community computed component** path (moat-#4; feeds
-  #7/DQ-1). Schema updated (`served` value + `methods[].origin`/`provenance`).
+  is the method's logic). #9 authored with the **community computed component** path (moat-#4). **⚠ The
+  2026-06-21 DQ-35 collapse retracted `community-template` + `provenance` on the *component* axis** (a
+  phantom — a community template is an Inlay component). That orphans part (b)'s method vocabulary: the
+  method now names a `community-template` origin the component axis no longer has. Methods are a different
+  resolution problem (no Inlay open-register for server-side logic), so the collapse **left the method
+  slots untouched but flagged DEFERRED** — part (b) is the open item for a dedicated DQ-26 review (keep,
+  rename, or remodel the method engine-location). Schema `methods[].origin`/`provenance` carry a DEFERRED
+  note; `served:"computed"` is unaffected. **➤ RE-RESOLVED → 2026-06-22** (decisions.md 2026-06-22): part
+  (b) remodeled — a computed engine is a **callable service**, not a fetched template (the old model used
+  the wrong Inlay analogy). **Dropped `methods[].origin` + `provenance`; added `methods[].servedBy?:<DID>`**
+  (absent ⇒ own appview/engine = first-party; present ⇒ referenced external ATProto service, resolve DID →
+  endpoint → call `xrpc/{nsid}` — the appview/feed-generator pattern). DID-only (a URL is deploy config
+  behind a first-party engine). Plus generator stances: runnable default always; foregrounded engine-pick;
+  custom = scaffolded stub + one config value. OQ5 engine-location half re-closed. Part (a) unchanged.
 - **Maps to:** **OQ5** (`open-questions.md` — "where does the computed engine live: first-party vs.
   community component," explicitly left open after the 2026-06-08 threading resolution) and the
   **P7 remainder** (`schema/v0.md` — "the engine's home … stays open for #9"). Touches `methods[]`
@@ -2132,14 +2145,17 @@ linked OQ/P, without replaying the run.
 
 - **Raised by:** example #7 (`examples/apps/07-habit-tracker.md`) — 2026-06-16. The narrowed #7's
   primary, pre-identified BLOCK (DQ-1 → NARROW, `decisions.md` 2026-06-16).
-- **Status:** promoted → `decisions.md` 2026-06-16. **Resolution (both halves, one move):** community-template
-  **display** component = **NSID-thin resolved-instance + provenance** (`templateNsid`/`version`/`params`);
-  the template *definition* is **not inlined** — resolved from the NSID at authoring (the DQ-19 parallel;
-  inline + hybrid-snapshot rejected). The entangled **streak derivation** is **component-internal** — the
-  streak-calendar is a `read` component binding `dt-checkin`/`dt-habit` and deriving the streak for display;
-  **no method, `served` unset** (a local single-user derivation is implementation per the meta-pattern; DQ-26
-  reserves `served:"computed"` for cross-repo/server-side). One decision, not two. **Closes the A3 open
-  question** (engine half #9/DQ-26 + display half here).
+- **Status:** promoted → `decisions.md` 2026-06-16; **PROVENANCE HALF SUPERSEDED → 2026-06-21 (DQ-35
+  collapse).** The original resolution's first half (NSID-thin resolved-instance + `provenance`) is
+  **retracted**: `origin:community-template` was a phantom — a community template *is* an Inlay component
+  (`inlayComponentRef` ⇒ `origin:inlay`), so it collapsed into `inlay` and the component `provenance` slot
+  was removed (DQ-35, `decisions.md` 2026-06-21). #7's streak-calendars are now plain `origin:inlay`, no
+  provenance. The **streak-derivation half survives unchanged**: the streak-calendar is a `read` component
+  binding `dt-checkin`/`dt-habit`, deriving the streak **component-internal** — **no method, `served`
+  unset** (a local single-user derivation is implementation per the meta-pattern; DQ-26 reserves
+  `served:"computed"` for cross-repo/server-side). The A3 display-half "definition vs instance" question is
+  **dissolved** (no provenance to store; the `inlayComponentRef` is opaque, render not derived per DQ-7).
+  _(Original 2026-06-16 resolution retained below for history.)_
 - **Maps to:** the **A3 axis open question** (`coverage-matrix.md` A3, verbatim: "does the schema
   describe the *template definition* itself, or only the resolved instance plus provenance — template
   NSID + version + params? Deferred to the example work.") — the **display-component half**. The
@@ -2226,3 +2242,57 @@ linked OQ/P, without replaying the run.
   `dt-habit`/`dt-checkin`, `c-habit-list`/`c-header`/`c-checkin-form`, the two views' Green parts
   (incl. `card:component-reuse` via the reused `c-header` and `view:multi`), which are built and
   self-contained. Generalizes to every community-template **display** component across the commons.
+
+### DQ-34 — Is `view:multi` (multiple views, no navigation modeled between them) a legal *terminal* spec state?
+
+- **Raised by:** example #10 (`examples/apps/10-audience-split-profile.md`) — 2026-06-21, pre-run (settled
+  up-front so #10 runs Green rather than blocking).
+- **Status:** **ratified → `decisions.md` 2026-06-21.** **Resolution:** YES — `view:multi` is a legal,
+  self-contained terminal state. An app may declare ≥2 views with no edge between them and be complete;
+  navigation is an **optional overlay** (drill-down via `parameterizes`, or chrome — DQ-24/DQ-6/DQ-7), not
+  a completeness requirement. No new construct. **Honesty catch (the #7 lesson):** a second view that must
+  identify *which* entity it is about is a parameterized **drill-down** (`view:multi-nav`), not no-nav; so
+  `view:multi` is honest only when each view is self-standing (e.g. an audience split — owner-view vs
+  visitor-view of one profile — selected by *viewer identity*, not an in-app selection edge).
+- **At stake:** whether the last no-nav display axis can ever be ticked, or whether every multi-view app is
+  forced into a nav species (which would make `view:multi` permanently uncoverable).
+
+### DQ-35 — What distinguishes `origin:inlay` from `origin:community-template`? (collapse the component origin axis)
+
+- **Raised by:** the #10 co-spec investigation — 2026-06-21. Surfaced while scoping `origin:inlay`: both
+  values are realized by the **same** `inlayComponentRef` slot (DQ-7), with no real discriminator.
+- **Status:** **ratified → `decisions.md` 2026-06-21.** **Resolution:** COLLAPSE. `components[].origin ∈
+  {first-party, inlay}` (+ static `contentNodes`); `community-template` and the component `provenance` slot
+  (DQ-33) are **removed**. The split was a phantom — a "community template" *is* an Inlay component
+  referenced by AT-URI; DQ-7 had hung two origin values on one realization, and DQ-33 invented `provenance`
+  to prop up the second. The real answer to "how do community members create/use components" is DQ-7's
+  already-ratified **two-register model** (open `inlayComponentRef` register + curated `componentType`
+  register + promotion pathway); no third "component template" shape (keeps the generator tractable —
+  resolves only `componentType` + `inlayComponentRef`). **Ripples:** DQ-33's provenance half retracted (its
+  streak-internal half stands); #7 re-ticks `origin:inlay`. **DQ-26 DEFERRED** — the method-side
+  `origin:"community-template"`/`provenance` (#9's engine) is a different resolution problem (no Inlay
+  open-register for server-side logic); left untouched but flagged for separate review (naming tension: the
+  method names a value the component axis no longer has).
+- **At stake:** the component-origin vocabulary and the self-contained-document property; getting it wrong
+  carried a phantom category + an unused `provenance` shape through the whole schema. Grounded against the
+  existing wizard (no `origin` enum, no template-params), but decided on the redesign's own merits per
+  [[ground-concepts-in-existing-wizard]] — the wizard's scoping is not a ceiling.
+
+### DQ-36 — How does the spec express a view's *audience* (owner-view vs visitor-view)?
+
+- **Raised by:** the #10 co-spec draft — 2026-06-22. Surfaced while modeling the audience-split profile
+  (`view:multi`): two views of one profile selected by viewer identity. Pre-cleared so #10 runs Green.
+- **Status:** **ratified → `decisions.md` 2026-06-22.** **Resolution:** NO new construct — view audience
+  is **derived, not declared**. `dt-profile` is **single-writer**, so a `do-data` write component is
+  inherently owner-only (a visitor can't write another's repo); a view holding an owner-only write
+  affordance *is* the owner-view, a read-only view is public. The runtime routing the right view to the
+  right viewer is render/UX (meta-pattern). So a `view:multi` audience-split needs zero new schema: two
+  views, no nav (DQ-34), audience implied by topology + requirement-actor. Rejected: a per-view
+  `audience`/`visibility` marker (redundant with topology; a top-level field the model doesn't need,
+  DQ-31 discipline).
+- **Scope boundary:** holds when views differ only by **write affordances** over shared publicly-readable
+  data (= #10). Owner-only *readable* private fields (field-level read visibility) is a **separate,
+  still-open** question no current app forces; #10 avoids it.
+- **At stake:** whether `view:multi` audience-split apps are runnable without a new construct (yes) — and
+  keeping read/write capability where it already lives (topology + requirement classification) rather than
+  duplicating it into a view-level visibility field.

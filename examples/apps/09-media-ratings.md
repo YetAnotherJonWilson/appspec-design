@@ -3,8 +3,9 @@
 **Status: COMPLETE** (completion run 2026-06-13). The self-contained AppSpec is
 `examples/apps/09-media-ratings.appspec.json`. The capstone composes #5's read-appview (live
 Bluesky follows) + #6's owned appview aggregation (ratings-per-media) and adds the genuinely-new
-layer: a `served:"computed"` recommendation method (slate's first) sourced from a community computed
-component, and a hybrid kind-discriminated `external-id` media identity (slate's first). All five
+layer: a `served:"computed"` recommendation method (slate's first) served by a referenced external
+engine service (`servedBy:<DID>` — DQ-26 re-resolved 2026-06-22; was "community computed component"),
+and a hybrid kind-discriminated `external-id` media identity (slate's first). All five
 Reds (DQ-25..29) were ratified 2026-06-13 and authored over; **no new Red surfaced**.
 
 ---
@@ -14,7 +15,8 @@ read-appview + #6 owned appview aggregation) and stopped at **five entangled Red
 **All five ratified 2026-06-13** (decisions.md): **DQ-25** hybrid kind-discriminated media identity
 (owned `Media {kind, title, externalId}` + a new `external-id` field kind, authority-agnostic;
 movie→TMDB / book→ISBN / music→MusicBrainz); **DQ-26** `served:"computed"` derivation marker +
-engine location on the method (community computed component for #9; OQ5 CLOSED); **DQ-27** follow list
+engine location on the method (originally a "community computed component"; **re-resolved 2026-06-22** to
+a referenced callable service via `servedBy:<DID>`; OQ5 CLOSED); **DQ-27** follow list
 is a **live** `read-appview` read (OQ6 seed-into-owned deferred to #8); **DQ-28** new
 `derivesFrom?:[dataTypeId]` corpus slot; **DQ-29** media-selection affordance resolved by the co-spec
 extension. Schema ⇄ flow in sync. **No open Red — completion run is runnable.** From the user's
@@ -271,7 +273,8 @@ Red**. Emitted `examples/apps/09-media-ratings.appspec.json`.
 - **Methods (2).** `m-get-ratings-for-media` (`served:"appview"`, `input:{dt-media}`,
   `returns:{dt-rating,list}` — DQ-21/#6 aggregation precedent). `m-get-recommendations`
   (`served:"computed"` — DQ-26; `derivesFrom:["dt-follow","dt-rating"]`, no `input` — DQ-28;
-  `returns:{dt-media,list}`; `origin:"community-template"` + `provenance` — engine on the method).
+  `returns:{dt-media,list}`; **`servedBy:<DID>`** — a referenced external engine service, DQ-26
+  re-resolved 2026-06-22; was `origin:"community-template"` + `provenance`).
 - **Components (6).** `c-rate-media` (r5+r1 folded, `open` — kind-picker→catalog→form, internal
   parameter, no edge); `c-media-search` (r6, `open`, **component-target** `parameterizes`
   → `c-media-results`); `c-media-results` (r7, `list`, **view-target** `parameterizes` →
@@ -282,13 +285,14 @@ Red**. Emitted `examples/apps/09-media-ratings.appspec.json`.
   (info + aggregated ratings, reached by drill-down from both results and recommendations).
 
 **Coverage entered (matrix #9 row):** `req:do-data/do-ui/read`; `arch:mixed`;
-`origin:first-party` + `origin:community-template` (the computed method's engine, slate's first);
+`origin:first-party` (components) + the slate's first **referenced computed engine** (`served:"computed"`
++ `servedBy:<DID>` — DQ-26 re-resolved 2026-06-22; was `origin:community-template`);
 `data:existing-lexicon` + `data:new-lexicon`; `view:multi-nav` (drill-down); `card:req-fanin`,
 `card:multi-datatype`, `card:answer-fanout`, `card:zero-datatype` (c-media-search);
 `topology:single-writer` + `topology:read-appview` + `topology:appview` (the ratings aggregation;
 the recommendation's `served:"computed"` deliberately does NOT tick it). Plus the
 `external-id` field kind (first) and both `parameterizes` species. **Committed-combo:**
-`origin:community-template` + `card:req-fanin` (the computed engine is community-sourced and the
+**referenced computed engine (`servedBy`) + `card:req-fanin`** (the engine is externally-served and the
 detail component fans in two requirements).
 
 **Debt deliberately left:** `card:component-reuse` — the graph drills into one `v-media-detail`
@@ -299,6 +303,7 @@ Target-coverage "likely" did not materialize; stays open for a future example). 
 The `view:multi-nav` chrome variant remains uncovered (this is pure drill-down).
 
 **The DQ rulings authored over:** DQ-25 (hybrid `external-id` media identity, authority-agnostic);
-DQ-26 (`served:"computed"` + community engine `origin`/`provenance` on the method, OQ5 CLOSED);
+DQ-26 (`served:"computed"` + engine location on the method — **re-resolved 2026-06-22** to `servedBy:<DID>`,
+a referenced callable service; OQ5 CLOSED);
 DQ-27 (LIVE read-appview follow list); DQ-28 (`derivesFrom` multi-corpus, no edge); DQ-29 (rate-flow
 kind-picker→catalog, read-flow search→drill-down). All five `promoted → 2026-06-13`.

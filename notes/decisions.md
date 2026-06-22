@@ -1993,3 +1993,208 @@ component** (this DQ-33 ruling); **`view:multi` was NOT exercised** and returns 
 chrome `view:multi-nav` and `origin:inlay`). The lesson: a "two views, no nav" claim is only honest
 when the second view is genuinely self-identifying — a parameterized detail view is a drill-down, not
 `view:multi`.
+
+## 2026-06-21 — `view:multi` is a legal terminal state (DQ-34); origin collapses to `{first-party, inlay}` (DQ-35) — `community-template` + component `provenance` dropped; DQ-33 superseded; DQ-26 deferred
+
+**Context.** Co-speccing a coverage-debt app (#10, an audience-split profile) to cover the two still-open
+display axes `view:multi` (multiple views, no nav) and `origin:inlay` surfaced two framework questions
+the run would block on. They were settled up-front (rather than mid-run) so #10 runs Green:
+- **DQ-34** — is `view:multi` (≥2 views with no navigation modeled between them) a legal *terminal* spec
+  state, or must every multi-view app carry a nav species?
+- **DQ-35** — what actually distinguishes `origin:inlay` from `origin:community-template`? Both are
+  realized by the **same** `inlayComponentRef` slot (DQ-7), and the investigation found no real
+  discriminator between them.
+
+**Resolution — DQ-34: `view:multi` is a legal terminal state; no new construct.** An app may declare
+two-or-more views with no edge between them and be a complete, self-contained AppSpec. Navigation is an
+*optional* overlay (drill-down via `parameterizes`, or chrome — DQ-24/DQ-6/DQ-7), not a completeness
+requirement. The honesty guardrail from #7 stands and is the only catch: a second view that must
+identify *which* entity it is about is **not** no-nav — it is a parameterized drill-down (`view:multi-nav`).
+So `view:multi` is honest only when each view is self-standing (e.g. an audience split — owner-view vs.
+visitor-view of the same profile — selected by *viewer identity*, not by an in-app selection edge).
+
+**Resolution — DQ-35: collapse origin to `{first-party, inlay}` (+ static `contentNodes`); drop
+`community-template` and component `provenance` entirely.** The `inlay` vs `community-template` split was
+a phantom: DQ-7 hung **two** origin values on the **one** open-register realization (`inlayComponentRef`)
+with no basis for splitting them, and DQ-33 (2026-06-16) then invented `provenance{templateNsid, version,
+params}` to prop up the second value. A "community template" *is* an Inlay component referenced by AT-URI;
+there was never a third category. Grounding the check in the existing wizard confirmed there is no
+`origin` enum and no template-params concept to inherit — and even if there were, the wizard's scoping is
+not a constraint on this redesign (see [[ground-concepts-in-existing-wizard]]). So:
+- `components[].origin ∈ { "first-party", "inlay" }`, **derived** from the realization
+  (`componentType ⇒ first-party`; `inlayComponentRef ⇒ inlay`). Still stored for the A3 axis.
+- `components[].provenance` is **removed**. The open register is just an AT-URI; nothing to track.
+
+**The real answer to "how do community members create and use components" (DQ-7 already settled it).**
+There are exactly **two registers**, which is option (c) — both — from the question that prompted this:
+(1) an **open community register** — author an Inlay component, reference it by `inlayComponentRef`
+(permissionless, immediately usable; the generator fetches + deserializes + binds); and (2) a **curated
+framework register** — `componentType`, closed-top, render derived — with a **promotion pathway** (a
+broadly-useful community Inlay component graduates into a closed-top primitive). No third "component
+template" shape is needed (option (d) rejected) — keeping the generator tractable: it resolves exactly
+`componentType` and `inlayComponentRef`. The two-register model and promotion pathway stand unchanged;
+only the spurious second *origin value* and the *provenance* slot are removed.
+
+**DQ-33 superseded.** Its provenance half (NSID-thin resolved-instance + `provenance`) is **retracted** —
+#7's streak-calendars become plain `origin:inlay`, no provenance. Its **other half stands**, orthogonal
+to the collapse: a **local, single-user display derivation over a component's own bound data** (a streak
+count over the user's `CheckIn`s) is **component-internal** — not stored data, not a `methods[]` node,
+`served` unset (implementation, meta-pattern; the display-side complement to DQ-26's server-side
+`served:"computed"`). #7 re-ticks `origin:inlay` (on a display component) instead of
+`origin:community-template`; `card:component-reuse` and the streak-internal rule are unaffected.
+
+**DQ-26 deferred for separate review (NOT folded into this collapse).** DQ-26 (2026-06-13) lifted the
+`origin`/`provenance` vocabulary onto a *computed method* (#9's recommendation engine,
+`origin:"community-template"` + `provenance` on the method). Methods are a **different resolution
+problem**: there is no Inlay open-register for server-side logic, so "how does the generator run a
+community-submitted engine?" is genuinely open and cannot be answered by the component collapse. The
+method's `origin`/`provenance` are **left untouched but flagged DEFERRED** pending that review — note the
+naming tension this collapse creates (the method still references a `community-template` origin value the
+*component* axis no longer has; DQ-26's review must reconcile or rename it).
+
+### To apply
+
+- `schema/v0.md` — component `origin` enum → `"inlay" | "first-party"`; **remove** `components[].provenance`
+  (keep the NB that a local display derivation is component-internal, `served` unset). Add a
+  DEFERRED-FOR-REVIEW note on the *method* `origin`/`provenance` (DQ-26).
+- `notes/wizard-flow.md` — T12 records only the two registers (drop the community-template/provenance
+  recording branch; keep the local-derivation NB). Flag T16's method engine-location as DEFERRED (DQ-26).
+- `notes/coverage-matrix.md` — A3 drops `origin:community-template`; #7 re-ticks `origin:inlay`; the #9
+  method-origin tick + the `community-template + req-fanin` committed combo are flagged PENDING DQ-26;
+  cross-cutting "component provenance" removed.
+- `notes/open-questions.md` — A3/OQ5 references updated: display half resolved by the collapse
+  (`origin:inlay`, no provenance); the method-engine half is DQ-26, deferred.
+- `examples/apps/07-habit-tracker.md` — reframe `c-streak-calendar`/`c-streak-calendar-one` to plain
+  `origin:inlay` (no provenance); coverage re-recorded as `origin:inlay`; streak stays component-internal.
+- `examples/queue.md` — #7 row updated (covers `origin:inlay`); coverage debt now `view:multi` + chrome
+  `view:multi-nav`; add #10 (`view:multi`).
+- `notes/decisions-queue.md` — DQ-33 marked `superseded → 2026-06-21`; DQ-34 + DQ-35 recorded as ratified.
+
+## 2026-06-22 — DQ-26 re-resolved: a computed engine is a **callable service**, referenced by DID (`servedBy`), not a fetched "community template"; method `origin`/`provenance` dropped; generation always yields a runnable app
+
+**Context.** The DQ-35 collapse (2026-06-21) deferred DQ-26's part (b) — the method engine-location. The
+re-review reframed it from first principles. The original `origin:"community-template"` + `provenance`
+model was a **wrong analogy**: it copied the **Inlay model** (fetch an artifact and run it locally), which
+works for a component (a component record is just data the renderer executes) but **cannot** work for an
+engine (an engine is running code; you can't fetch-and-run arbitrary code, and an NSID identifies only a
+*contract*, not a runnable artifact). The right analogy is the **appview**: a `served` method is already
+not executed in the document — the app *calls out to a service* to satisfy it. So a community engine is the
+same situation, and ATProto already has the native pattern for third-party server-side logic — **a service
+addressed by DID** (feed generators, labelers, appviews): resolve the DID → service endpoint, call a
+declared XRPC method against it.
+
+**Resolution — a computed (or aggregation) method is *served by a service*; the reference is a DID.**
+- **Drop `methods[].origin` and `methods[].provenance` entirely.** `origin` on a method was pure
+  redundancy (a boolean restatement of "is the engine external?"), and `provenance{templateNsid, version,
+  params}` was the same phantom machinery DQ-35 deleted on components (`params` = the rejected template-
+  params idea; `version` = redundant given NSID compatible-only evolution, DQ-19).
+- **Add `methods[].servedBy?: <DID>`** — the DID of an external ATProto service that serves this method.
+  Absent ⇒ the app's **own appview/engine** (first-party; the algorithm is implementation, meta-pattern).
+  Present ⇒ a **referenced** external service: the generated app resolves the DID to its service endpoint
+  and calls `{endpoint}/xrpc/{method-nsid}` with the declared `input`, getting the declared `returns`. The
+  **DID is the provenance** — it resolves live (drift bounded by DID resolution + the NSID contract, the
+  DQ-19 stance). No separate provenance object; no stored `origin` field (its old value is derivable from
+  `servedBy` presence and isn't worth a denormalized slot — unlike components, kept for the A3 axis).
+- **`served` stays the orthogonal kind-marker** (`appview` aggregation vs `computed` derivation).
+  `servedBy` is *where* it runs; `served` is *what kind* it is. The location axis applies to any served
+  method (third-party appviews exist); the slate exercises only the computed case (#9).
+
+**`servedBy` is DID-only — a plain URL is NOT a `servedBy` value.** A bare URL endpoint/microservice is
+**deployment config behind a `first-party` engine**, not declarative content:
+- If it's **your own** endpoint/microservice → the app *supplies* the engine; that it runs as a separate
+  service at some URL is implementation/deploy (meta-pattern). Declare `served` + the I/O shape, set no
+  `servedBy`, wire the URL at deploy. A URL in the document would hard-code an environment-specific host
+  (dev/prod), unverifiable and non-portable — the opposite of declared meaning.
+- If it's a **third party's non-ATProto SaaS API** → from the spec's view it's still your integration
+  (you chose it, hold the key, wrote the glue; the user sees first-party behavior) = `first-party`.
+- A **DID** earns first-class in-spec status precisely because it is **portable** (survives host moves),
+  **verifiable** (cryptographically anchored identity, not "whoever answers at this hostname"), and backed
+  by a **published lexicon contract** others can discover and reuse (the moat-#4 sharing story). A URL has
+  none of these. (Deferred, separate axis if ever needed: declaring third-party *data egress* for a
+  privacy/trace UI — that would be its own facet, NOT a loosening of `servedBy` into `DID | URL`, which
+  would void the DID guarantees.)
+
+**Builder-experience stances (ratified, to bind the generator + flow).** A declarative, no-AI framework
+cannot invent a novel algorithm — but everything *around* it must be free, and the builder must never be
+handed a non-working app:
+1. **Generation always yields a runnable app.** Every computed method gets a **runnable default** — a
+   framework-supplied engine, or a clearly-marked stub returning empty/sample data — so the generated app
+   runs immediately. A custom engine is an *enhancement swapped in later*, **never a prerequisite** to a
+   working app.
+2. **The referenced-engine pick is the foregrounded path.** Choosing an existing published engine
+   (`servedBy:<DID>`) is a no-code selection, exactly like picking an Inlay component — this and the
+   framework-supplied engines cover the common cases with **zero post-generation steps**.
+3. **Custom = one value + only-the-algorithm.** When a builder wants their own logic (the only path with an
+   inherent step), the framework **scaffolds the service stub** with the declared `input`/`returns`
+   contract pre-wired (server + routing + deploy target generated), leaving a single TODO for the algorithm
+   body; the app exposes **one** endpoint config value to point at it. Deployed as a **DID** service it
+   becomes `servedBy:<DID>` — portable and even publishable for others (the promotion pathway, now for
+   engines); deployed as a plain URL it stays first-party deploy config.
+
+**What this sets.** The model for **every** server-side engine across the framework: a *callable service*
+(the appview/feed-generator pattern), referenced by **DID** when external, first-party (own appview/engine,
+location = deploy) otherwise — never a fetched template. OQ5's engine-location half is **re-closed** on this
+basis. Supersedes DQ-26's 2026-06-13 part (b) (`origin`/`provenance` on the method); part (a)
+(`served:"computed"` as the derivation marker, distinct from `appview`, does not tick `topology:appview`)
+**stands unchanged**.
+
+### To apply
+
+- `schema/v0.md` — method block: **remove** `origin` + `provenance`; **add** `servedBy?:<DID>`; keep
+  `served`; NB that `servedBy` is DID-only (URLs are first-party deploy config) and that every computed
+  method must have a runnable default.
+- `notes/wizard-flow.md` — **T16** engine-location step: replace the community-template/provenance branch
+  with the `servedBy`/referenced model + the foregrounded-pick + runnable-default stances.
+- `notes/coverage-matrix.md` — resolve the PENDING-DQ-26 flags: A3 drops the method `community-template`
+  line (methods aren't components); #9 ledger row + the committed combo reframed to **referenced engine
+  (`servedBy`)**; the `served:"computed"` note updated.
+- `notes/open-questions.md` — OQ5: 2026-06-22 RESOLVED update (callable-service/`servedBy` model; OQ5
+  re-closed).
+- `notes/decisions-queue.md` — DQ-26 part (b) status → **re-resolved 2026-06-22** (the `servedBy` model).
+- `examples/apps/09-media-ratings.md` + `examples/queue.md` — reframe #9's `m-get-recommendations` to
+  `served:"computed"` + `servedBy:<engine service DID>`; clear the PENDING-DQ-26 flags.
+- `README.md` — resume surface: DQ-26 no longer deferred (re-resolved 2026-06-22); add changelog entry.
+
+## 2026-06-22 — DQ-36: view *audience* (owner vs visitor) is implied by topology + the meta-pattern, not a declared construct
+
+**Context.** #10 (audience-split profile) renders an owner-view (editable) and a visitor-view (read-only)
+of one profile, selected by *viewer identity* — the case that forces `view:multi` (DQ-34). Drafting its
+co-spec surfaced a question that would otherwise block its run: **how does the spec express that `v-owner`
+is for the owner and `v-public` is for everyone else?** Settled up-front (the #10 pre-clear) so the run is
+fully Green.
+
+**Resolution — no new construct; audience is derived.** A view's audience is **not** a declared field. It
+falls out of what the model already carries:
+- `dt-profile` is **single-writer** — by definition only the owner can write to their own repo, so a
+  `do-data` write component (`c-profile-edit`) is **inherently owner-only**; a visitor cannot write to
+  someone else's profile. The framework already knows this from topology.
+- Therefore a view that contains an owner-only **write affordance** *is* the owner's view; a **read-only**
+  view is the public one. The split is implied by the components a view holds + their requirement actor /
+  the data's topology — not authored.
+- The runtime actually routing the right view to the right viewer (showing the edit view to the
+  authenticated owner) is render/UX — the **meta-pattern** ("behavior is declared by reference; the
+  runtime supplies it"), exactly like a widget's internal behavior.
+
+So `view:multi` audience-split apps need **zero** new schema: two views, no nav edge (DQ-34), the owner-vs-
+public distinction implied by topology. Rejected: a per-view `audience`/`visibility` marker — redundant
+with what single-writer topology + requirement-actor already imply, and a top-level field the model
+doesn't need (DQ-31 discipline).
+
+**Scope boundary (honest).** This holds when the views differ only by **write affordances** over shared,
+publicly-readable data — exactly #10. It does **not** cover owner-only *readable* private fields
+(field-level read visibility); that is a separate, still-open question no current app forces. #10
+deliberately avoids it (both views show the same public profile data).
+
+**What this sets.** The general rule: **view audience is emergent, not declared** — read/write capability
+already lives in topology + requirement classification, and which audience sees which view is runtime UX.
+A declared visibility construct is reserved for the unforced private-read case, if an app ever needs it.
+
+### To apply
+
+- `schema/v0.md` — NB on `views[]`: audience (owner vs visitor) is implied by topology + meta-pattern, not
+  a field; ≥2 views may carry no nav (`view:multi`, DQ-34).
+- `notes/wizard-flow.md` — T10 NB: the ≥2-views nav auto-default (menu) is **declinable** (nav is optional,
+  DQ-34); an audience-split `view:multi` app draws no chrome and declares no audience marker (DQ-36).
+- `examples/apps/10-audience-split-profile.md` — drop the anticipated-Red flag; record DQ-36 as resolved;
+  #10 now runs fully Green.
+- `examples/queue.md` + `README.md` — #10 row + *Next up*: no anticipated Red; #10 runs Green.

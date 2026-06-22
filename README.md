@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-06-16._
+_Updated 2026-06-22._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -36,12 +36,67 @@ computed/identity layer (DQ-25..29 ratified; OQ5 closed; see below). **#8** (IRL
 closed on 2026-06-15 — its three Reds (DQ-30/31/32) ratified 2026-06-14, opening the **A8 data-origin
 axis** and the **union render** (see below). **#7** (habit tracker) closed on 2026-06-16 — DQ-1
 ratified to **narrow** it and DQ-33 ratified to **close the A3 open question** (see below). **The slate
-is complete.** Remaining work is **coverage debt** — three uncovered axis-values (`view:multi`, chrome
-`view:multi-nav`, `origin:inlay`) that may want one or two small fresh apps, tracked in
-`examples/queue.md` *Next up* and the coverage matrix.
+is complete.** Remaining work is **coverage debt** — after the **2026-06-21 origin collapse (DQ-35)**
+folded `origin:inlay` onto #7, two uncovered display axis-values remain: **`view:multi`** (forced by the
+queued **#10**, audience-split profile) and **chrome `view:multi-nav`** (its own future app). Tracked in
+`examples/queue.md` *Next up* and the coverage matrix. The method-side engine-location (DQ-26), reopened
+by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
+by DID (`servedBy`); no decisions are now outstanding (see below).
+
+**2026-06-22 — DQ-36: a view's audience (owner-view vs visitor-view) is implied, not declared**
+(`decisions.md` 2026-06-22). Pre-clearing #10 (audience-split profile) raised: how does the spec say one
+view is for the owner and another for visitors? Resolution — **no new construct**. `dt-profile` is
+`single-writer`, so a `do-data` write component is inherently owner-only; a view holding it *is* the
+owner-view, a read-only view is public, and the runtime routes the right view to the right viewer
+(meta-pattern). So an audience-split `view:multi` needs zero new schema (a per-view `audience`/`visibility`
+field was rejected as redundant with topology). Boundary: holds when views differ only by write
+affordances over shared publicly-readable data (= #10); owner-only *readable* private fields stay a
+separate, unforced question. **#10 now runs fully Green** — both its framework questions (DQ-34, DQ-36)
+are pre-cleared.
+
+**2026-06-22 — DQ-26 re-resolved: a computed engine is a callable service referenced by DID (`servedBy`),
+not a fetched "community template"** (`decisions.md` 2026-06-22). The engine-location DQ-35 deferred the
+day before, re-reviewed from first principles. The old `origin:"community-template"` + `provenance` model
+used the **wrong analogy** — Inlay (fetch an artifact and run it), which works for a component (data the
+renderer executes) but not for an engine (running code; can't fetch-and-run, and an NSID names only a
+contract). The right analogy is the **appview**: a `served` method is *called*, not executed in the
+document. So a computed engine is a **callable service**, and ATProto's native pattern for third-party
+server-side logic is a **service addressed by DID** (feed generators, labelers, appviews). Resolution:
+**drop `methods[].origin`/`provenance`; add `methods[].servedBy?:<DID>`** (absent ⇒ the app's own
+appview/engine = first-party; present ⇒ a referenced external service — resolve DID → endpoint → call
+`xrpc/{nsid}`). The **DID is the provenance**; `servedBy` is **DID-only** (a bare URL is deploy config
+behind a first-party engine — portability/verifiability/lexicon-reuse are why a DID earns in-spec status).
+Two builder-experience stances bound the generator: **every computed method ships a runnable default** (so
+generation always yields a working app — a custom engine is swapped in later, never a prerequisite) and
+**picking a published engine is the foregrounded no-code path** (custom = a scaffolded stub + one config
+value; only the algorithm is the builder's to write). #9's `m-get-recommendations` reframed to
+`served:"computed"` + `servedBy:<DID>`; OQ5's engine-location half re-closed. Supersedes DQ-26's
+2026-06-13 part (b); part (a) (`served:"computed"` marker) stands.
+
+**2026-06-21 — origin collapsed to `{first-party, inlay}` (DQ-35); `view:multi` ratified legal (DQ-34);
+#7 reframed; #10 queued; DQ-26 deferred** (`decisions.md` 2026-06-21). Co-speccing a coverage-debt app
+for the last display axes surfaced two framework questions, settled up-front. **DQ-34** — `view:multi`
+(≥2 views, no nav modeled between them) is a **legal terminal spec state**; nav is an optional overlay,
+not a completeness requirement (honesty catch: a view that must identify *which* entity is a drill-down,
+not no-nav). **DQ-35** — the `origin:inlay` vs `origin:community-template` split was a **phantom**: both
+are realized by the one `inlayComponentRef` slot, so origin **collapses to `{first-party, inlay}`** and
+the component `provenance` slot (DQ-33) is **removed**. A "community template" *is* an Inlay component;
+the real answer to community-authored components is DQ-7's already-ratified **two-register model** (open
+`inlayComponentRef` register + curated `componentType` register + promotion pathway) — no third shape.
+**Ripples:** **DQ-33's provenance half retracted** (its streak-internal half stands); **#7 re-ticks
+`origin:inlay`** on its streak-calendars (no provenance) — closing the `origin:inlay` debt. **DQ-26
+deferred** — its method-side `origin:"community-template"`/`provenance` (#9's engine) is a different
+problem (no Inlay open-register for server-side logic), left untouched but flagged for separate review.
+**#10 (audience-split profile)** is queued to force the remaining **`view:multi`** (owner-view vs
+visitor-view of one profile, split by viewer identity, no nav edge); it runs on DQ-34, with its one
+audience-gating question resolved the next day by **DQ-36** (see above) — so #10 runs fully Green.
+Grounded against the existing wizard but decided on the redesign's own merits (the wizard's scoping is not
+a ceiling).
 
 **2026-06-16 — #7 complete; DQ-1 (narrow) + DQ-33 ratified, A3 open question closed** (`decisions.md`
-2026-06-16). #7 (habit tracker) was the last `pre-spec` app, gated on the **overload split (DQ-1)**.
+2026-06-16). _(NB: DQ-33's provenance half was later superseded by the 2026-06-21 DQ-35 collapse — see
+above; #7's components are now `origin:inlay`, no provenance.)_ #7 (habit tracker) was the last `pre-spec`
+app, gated on the **overload split (DQ-1)**.
 With #8/#9 complete, the split resolved to **NARROW**: #9 already covers `card:req-fanin` + the
 committed combo `origin:community-template + card:req-fanin`, and #8 covers `card:req-fanout`, so #7
 sheds the cramming and isolates its genuine job — **community-template provenance on a *display*
@@ -142,15 +197,17 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 `examples/queue.md` holds the live run-state; `notes/decisions.md` stays the ratified log the
 user promotes surfaced decisions into.
 
-**To resume:** read `examples/queue.md` (run-state + what's next — **the slate #1–#9 is now
-`complete`; what remains is coverage debt**), `notes/decisions-queue.md` (no open Reds — every entry is
-`promoted`/`dropped`), then `notes/decisions.md` (ratified decisions; the 2026-05-31 four-category
-refactor is the latest load-bearing *conceptual* entry, and the **2026-06-16 entries — DQ-1 (narrow #7)
-and DQ-33 (community-template display component = NSID-thin provenance; local derivation
-component-internal; closes the A3 open question) — are the most recent**) and the matched `schema/v0.md`
-+ `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one.
-Before delegating any future run, confirm the flow reflects the latest ratified decisions (it lags them
-until propagated — schema/flow are in sync as of 2026-06-16).
+**To resume:** read `examples/queue.md` (run-state + what's next — **the slate #1–#9 is `complete`;
+what remains is coverage debt, with #10 queued to run for `view:multi`**), `notes/decisions-queue.md`
+(every Red is `promoted`/`dropped`/`superseded`/`re-resolved`/`ratified` — no open Reds), then
+`notes/decisions.md` (ratified decisions; the **most recent are the two 2026-06-22 entries — DQ-36 (view
+audience is implied by topology, not declared) and DQ-26 re-resolved (computed engine = a callable service
+via `methods[].servedBy:<DID>`; method `origin`/`provenance` dropped)** — atop the 2026-06-21 DQ-34/DQ-35
+pair (`view:multi` legal; origin collapsed to `{first-party, inlay}`); the 2026-05-31 four-category
+refactor is still the foundational *conceptual* entry) and the matched
+`schema/v0.md` + `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that
+*produces* one. Before delegating any future run, confirm the flow reflects the latest ratified decisions
+(it lags them until propagated — schema/flow are in sync as of 2026-06-22).
 
 ## Why a separate repo
 
