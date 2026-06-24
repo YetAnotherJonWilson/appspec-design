@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-06-22._
+_Updated 2026-06-23._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -37,11 +37,20 @@ closed on 2026-06-15 — its three Reds (DQ-30/31/32) ratified 2026-06-14, openi
 axis** and the **union render** (see below). **#7** (habit tracker) closed on 2026-06-16 — DQ-1
 ratified to **narrow** it and DQ-33 ratified to **close the A3 open question** (see below). **The slate
 is complete.** Remaining work is **coverage debt** — after the **2026-06-21 origin collapse (DQ-35)**
-folded `origin:inlay` onto #7, two uncovered display axis-values remain: **`view:multi`** (forced by the
-queued **#10**, audience-split profile) and **chrome `view:multi-nav`** (its own future app). Tracked in
-`examples/queue.md` *Next up* and the coverage matrix. The method-side engine-location (DQ-26), reopened
+folded `origin:inlay` onto #7 and **#10** (audience-split profile) closed **`view:multi`** on 2026-06-23,
+one uncovered display axis-value remains: **chrome `view:multi-nav`** (its own future app, not yet
+co-specified). Tracked in `examples/queue.md` *Next up* and the coverage matrix. The method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
+
+**2026-06-23 — #10 complete; `view:multi` covered, no new Red.** The audience-split profile ran fully
+Green over its pre-cleared framework questions (DQ-34, DQ-36). Final graph: 2 answers · 2 requirements
+(r1 `do-data` edit, r2 `read` display) · 1 data type (`dt-profile`, `single-writer` singleton) · 0
+methods · 2 components (`c-profile-display` reused across both views, `c-profile-edit`) · 2 views
+(`v-owner` = display+edit, `v-public` = display), **no nav edge between them**. Ticks **`view:multi`**
+(first exercise — the honest no-nav multi-view case, split by viewer identity per DQ-36, no
+`parameterizes` edge). AppSpec at `examples/apps/10-audience-split-profile.appspec.json`. Only
+**chrome `view:multi-nav`** debt now remains (wants its own, not-yet-co-specified app).
 
 **2026-06-22 — DQ-36: a view's audience (owner-view vs visitor-view) is implied, not declared**
 (`decisions.md` 2026-06-22). Pre-clearing #10 (audience-split profile) raised: how does the spec say one

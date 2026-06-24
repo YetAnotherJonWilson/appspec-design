@@ -1,8 +1,10 @@
 # Example #10 — Audience-split profile (owner-view vs visitor-view)
 
-**Status: `pre-spec`** — co-spec drafted 2026-06-21. A targeted **coverage-debt app** whose single job
-is to force **`view:multi`** (multiple views, no navigation modeled between them) — the one display axis
-left uncovered after #7 closed `origin:inlay` (the chrome `view:multi-nav` debt is a separate app).
+**Status: `complete`** — interview run 2026-06-23, fully Green (no Red). Self-contained AppSpec emitted at
+`10-audience-split-profile.appspec.json`; coverage entered. Ticks **`view:multi`** (first exercise — the
+one display axis left after #7 closed `origin:inlay`). A targeted **coverage-debt app** whose single job
+is to force **`view:multi`** (multiple views, no navigation modeled between them); the chrome
+`view:multi-nav` debt remains a separate future app.
 
 **Runs fully Green — both framework questions pre-cleared.** **DQ-34 (2026-06-21):** `view:multi` is a
 **legal terminal spec state** — two-or-more views with no edge between them is a complete, self-contained
@@ -82,3 +84,51 @@ signal the framing has drifted into drill-down — stop and reconsider, do not f
   this by splitting on *viewer identity*, not an in-app selection edge.
 - Expect a **clean Green run**. If anything unexpected surfaces, queue it per block-on-Red — but none is
   anticipated.
+
+## Established (run output) — interview run 2026-06-23, all Green
+
+Final graph: **2 answers · 2 requirements · 1 data type · 0 methods · 3 components · 2 views.**
+The `view:multi` pair (`v-owner`, `v-public`) carries **no nav edge** between the views (DQ-34 terminal
+state) and **no audience marker** (DQ-36 — audience implied by topology + requirement-actor). No Red.
+
+**Archetype (T1):** `mixed` — a write affordance (edit profile = `do-data`) and a read display (show
+profile = `read`) both carry real weight.
+
+**Answers (T2):**
+- `a1` — "Set up and edit my profile" (the owner authoring intent).
+- `a2` — "Display the profile" (the read/display surface, shown to owner and visitor alike).
+
+**Requirements (T3 substrate→actor · T3.5 keep-as-one · T4/T5):**
+- `r1` — type `do-data`, from `a1` — "edit my profile". (data: yes; actor: user → `do-data`.) Queues T6.
+- `r2` — type `read`, from `a2` — "display the profile". (data: yes; actor: app → `read`.) Queues T6.
+
+**Data type (T6 → data-modeling sub-flow):**
+- `dt-profile` "Profile" — **T7** cardinality `singleton` ("a thing you keep several of?" → no; the
+  owner's own single profile); **T13** topology `single-writer` ("Who writes this?" → just me, own repo);
+  **T17** record origin = manual (co-spec: the user authors their own profile) → `origin` absent;
+  **T9** fields (source `new`, authored): `displayName` text (required), `bio` text (required),
+  `location` text (optional). Bound by both r1 (write) and r2 (read).
+
+**Components (T15 group · T12 realize):**
+- `c-profile-display` — `componentType: "detail"` (origin derived `first-party`) — binds `r2` + `dt-profile`.
+  The shared read surface; appears in both views (incidental `card:component-reuse`, #7's axis — not #10's
+  point).
+- `c-profile-edit` — `componentType: "form"` (origin derived `first-party`) — binds `r1` + `dt-profile`.
+  The owner-only edit affordance (a `do-data` write over `single-writer` data is inherently owner-only).
+
+**Views (the `view:multi` pair — no nav edge; T10 nav declined per DQ-34):**
+- `v-owner` — `componentIds: [c-profile-display, c-profile-edit]` — holds the owner-only write affordance
+  ⇒ **implied** owner-view (DQ-36; no declared audience marker).
+- `v-public` — `componentIds: [c-profile-display]` — read-only ⇒ **implied** public/visitor view.
+
+**Honesty guardrail (the #7 lesson) — passed.** Both views are about the **same one profile** (the
+owner's own singleton); neither view identifies *which* entity, so there is **no `parameterizes`
+selection edge** between them. The split is by *viewer identity*, routed by the runtime (meta-pattern) —
+genuinely no-nav `view:multi`, not a drill-down. No framing drift.
+
+**Coverage ticked:** `view:multi` (first), `arch:mixed`, `req:do-data`, `req:read`,
+`topology:single-writer`, `data:new-lexicon`, `cardinality:singleton`, `card:component-reuse`
+(`c-profile-display` in both views), `card:one-to-one`. `origin:manual` (unmarked default).
+
+**Resume here:** none — #10 is `complete`. The only remaining display-axis debt is chrome
+`view:multi-nav` (menu / forward-back across fixed views), which wants its own app.

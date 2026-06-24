@@ -40,7 +40,7 @@ section — known stop points; a run may surface others.
 | 6 | Public reviews board | `apps/06-reviews-board.md` | `complete` | — | — | (all ratified) First run 2026-06-07 blocked on DQ-21..24; **all four ratified 2026-06-08** — **DQ-21** per-query appview marker (`methods[].served:"appview"`, `Review` single-writer), **DQ-22** owned `Place` referenced cross-repo (first cross-repo reference; no system-id), **DQ-23** read-binds-method + query `input` slot + `parameterizes` (**P7 resolved**), **DQ-24** co-spec extension (place-list drill-down + search-before-create; **both** `parameterizes` species). **Completion run 2026-06-08** authored the full graph (4 answers · 7 reqs · 2 data types · 2 appview methods · 5 components · 2 views), emitted `06-reviews-board.appspec.json`, entered coverage. Ticks **`topology:appview`** (first), `arch:mixed`, `card:multi-datatype`, `card:req-fanin`, both `parameterizes` species. No new Red. `view:multi`/`card:component-reuse` left as debt. |
 | 7 | Habit tracker (Inlay streak-calendar) | `apps/07-habit-tracker.md` | `complete` | — | — | (all ratified) Ran + completed 2026-06-16; **reframed 2026-06-21 by the DQ-35 origin collapse**. The two streak-calendar DISPLAY components (`c-streak-calendar` + `c-streak-calendar-one`) are **`origin:inlay`** (`inlayComponentRef` to a community streak-calendar Inlay component; **no provenance** — removed by DQ-35; the streak count is derived **component-internal**, no method, `served` unset — DQ-33's surviving half). Full graph: 4 answers (a1 fans to r1+r5) · 5 reqs (`do-data`×2, `read`×2, `show`) · 2 data types (both single-writer/new) · 5 components (`c-header` reused; two `origin:inlay` streak instances) · 2 views. No new Red. Ticks **`origin:inlay` on a DISPLAY component** (first exercise) + **`card:component-reuse`** (c-header). **`view:multi` re-modeled to a drill-down 2026-06-16**: a per-habit view must identify *which* habit, so `c-habit-list` → `v-per-habit` is a `parameterizes` view-target = **`view:multi-nav`** (already covered), NOT `view:multi` — which stays debt (forced by #10). Coverage entered. |
 | 8 | IRL-interests calendar | `apps/08-interests-calendar.md` | `complete` | — | — | (all ratified) First run 2026-06-13 blocked on three Reds; **all ratified 2026-06-14** — **DQ-31** component-level **union render** (`bindings.union: {memberTypeIds, renderBy}` — closed member set + shared facet + catch-all member), **DQ-30** per-type **`origin` sub-object** (`{kind:"seeded", source:{name,ref?}}`, absent ⇒ manual) + agreed **co-spec extension** (one source seeds editable `Event`s alongside manual; A8 axis, OQ6 advanced, **DQ-27 discharged**, flow step **T17**), **DQ-32** **no settings construct** — persisted "customizable" = an ordinary single-writer **singleton** `Settings`. **Completion run 2026-06-15** authored the full graph (4 answers · 5 reqs · 7 data types · 0 methods · 8 components · 1 view), emitted `08-interests-calendar.appspec.json`, entered coverage. **No new Red.** Ticks **`display:union`** (first heterogeneous render), **`origin:seeded`/A8** (first data-origin mark), **`cardinality:"singleton"`** (first singleton), **`card:req-fanout`** (first — r3 → five per-kind add-forms), plus `arch:do-led`, `single-writer`, `new-lexicon`, `req-fanin`, `answer-fanout`. OQ7 (re-sync) parked; chrome `view:multi-nav` not exercised (`view:single`). |
-| 10 | Audience-split profile | `apps/10-audience-split-profile.md` | `pre-spec` | — | — | (DQ-34 + DQ-36 ratified) Coverage-debt app forcing **`view:multi`** (multiple views, no modeled nav): owner-view vs visitor-view of one profile, split by **viewer identity** (not an in-app edge → genuinely no-nav, not a drill-down). **Runs fully Green** — DQ-34 (view:multi legal) + DQ-36 (view audience is implied by topology, not a declared construct) both pre-clear it; no Red anticipated. |
+| 10 | Audience-split profile | `apps/10-audience-split-profile.md` | `complete` | — | — | (all ratified) Run 2026-06-23, **fully Green — no Red**. Coverage-debt app forcing **`view:multi`** (multiple views, no modeled nav): owner-view vs visitor-view of one profile, split by **viewer identity** (not an in-app edge → genuinely no-nav, not a drill-down). DQ-34 (`view:multi` legal terminal state) + DQ-36 (view audience implied by topology + requirement-actor, no declared construct) pre-cleared it. Final graph: 2 answers · 2 reqs (`do-data`+`read`) · 1 data type (`dt-profile` `singleton`/`single-writer`/`new`) · 0 methods · 3 components · 2 views (`v-owner` [display+edit], `v-public` [display], no nav edge). Self-contained AppSpec emitted, coverage entered. Ticks **`view:multi`** (first), `arch:mixed`, `card:component-reuse` (`c-profile-display` in both views). Honesty guardrail passed (split by viewer identity, no `parameterizes`). |
 | 9 | Media ratings + recommendations | `apps/09-media-ratings.md` | `complete` | #5, #6 | — | (all ratified) First run 2026-06-13 blocked on DQ-25..29; **all five ratified 2026-06-13** — **DQ-25** hybrid kind-discriminated media identity (owned `Media {kind,title,externalId}` + the new `external-id` field kind, authority-agnostic), **DQ-26** `served:"computed"` marker + engine location on the method (OQ5 CLOSED; **re-resolved 2026-06-22** → `servedBy:<DID>`, a referenced callable service — see below), **DQ-27** LIVE read-appview follow list (OQ6 → #8), **DQ-28** `derivesFrom` multi-corpus slot (no edge), **DQ-29** media-selection affordances (rate-flow kind-picker→catalog; read-flow search→drill-down). **Completion run 2026-06-13** authored the full graph (3 answers · 7 reqs · 3 data types · 2 methods · 6 components · 2 views), emitted `09-media-ratings.appspec.json`, entered coverage. Ticks **`served:"computed"`** (first), the first **referenced computed engine** (`servedBy:<DID>` — DQ-26 re-resolved 2026-06-22; was `origin:community-template`), **`external-id`** field (first), `topology:appview`+`read-appview`+`single-writer` together, `data:existing-lexicon`+`new-lexicon`, `card:req-fanin`/`multi-datatype`/`zero-datatype`, both `parameterizes` species. Committed-combo **referenced engine (`servedBy`)+`card:req-fanin`** covered. No new Red. `card:component-reuse` + `view:multi-nav` chrome left as debt. **The capstone is complete.** |
 
 ## Next up
@@ -138,13 +138,17 @@ blocks is still useful.
   not a reused component) and `view:multi-nav` chrome remain uncovered. See
   `examples/apps/09-media-ratings.md` *Completion run*.
 
-- **#10 — PRE-SPEC (coverage-debt app for `view:multi`).** Audience-split profile (owner-view vs
-  visitor-view of one profile, selected by viewer identity — no in-app nav edge). Forces **`view:multi`**
-  (the one display axis left after #7 covered `origin:inlay`). **Runs Green: DQ-34 ratified 2026-06-21**
-  (`view:multi` is a legal terminal state — multiple views, no modeled nav, is a complete spec). Honesty
-  catch already cleared in the co-spec: the two views are split by *viewer identity*, not an in-app
-  selection edge, so it is genuinely no-nav (not a drill-down). Co-spec at
-  `examples/apps/10-audience-split-profile.md`; delegate to `wizard-interviewer` when run.
+- **#10 — DONE (2026-06-23).** Coverage-debt app for `view:multi`; ran **fully Green, no Red**.
+  Audience-split profile (owner-view vs visitor-view of one profile, selected by viewer identity — no
+  in-app nav edge). Self-contained `.appspec.json` emitted at
+  `examples/apps/10-audience-split-profile.appspec.json`; coverage entered. Final graph: 2 answers · 2
+  requirements (`do-data` + `read`) · 1 data type (`dt-profile`, `singleton`/`single-writer`/`new`) · 0
+  methods · 3 components (`c-profile-display` `detail` reused in both views, `c-profile-edit` `form`) · 2
+  views (`v-owner` = display + edit; `v-public` = display; **no nav edge**). Ticks **`view:multi`**
+  (first exercise — DQ-34 legal terminal state; DQ-36 audience implied by topology + requirement-actor,
+  no declared marker), `arch:mixed`, `card:component-reuse`, `cardinality:singleton` (second).
+  Honesty guardrail (the #7 lesson) passed: both views about the same one profile, split by *viewer
+  identity*, no `parameterizes` edge.
 
 - **#8 — DONE (2026-06-15).** Completion run over the three ratified rulings DQ-30/31/32 (+ the agreed
   co-spec extension) authored the full graph with **no new Red**; self-contained AppSpec emitted at
@@ -160,12 +164,13 @@ blocks is still useful.
   (`c-interest-form` binds r1+r2), `answer-fanout` (a4 → r4+r5). Parked: OQ7 re-sync (one-time seed
   modeled); chrome `view:multi-nav` (this is `view:single`). DQ-27 discharged by DQ-30.
 
-**Immediate next action: run #10** (`pre-spec`, co-spec ready) — the audience-split profile, forcing
-**`view:multi`**. **Runs fully Green** — both framework questions pre-cleared: DQ-34 (2026-06-21,
-`view:multi` is a legal terminal state) + DQ-36 (2026-06-22, view audience is implied by topology, not a
-declared construct). No Red anticipated; delegate to `wizard-interviewer`. After #10, the only remaining
-**coverage debt** is **chrome `view:multi-nav`** (menu / forward-back across fixed views), which wants its
-own app.
+**Immediate next action: co-spec a chrome `view:multi-nav` app.** With #10 `complete`, the **only**
+remaining coverage debt is **chrome `view:multi-nav`** — a real chrome-navigation app (menu /
+forward-back across fixed views) exercising nav-as-view-structure + the chrome realization (DQ-6/DQ-7,
+the deferred chrome-config fields T10). No such app is yet co-specified on the slate; it wants its own
+app. Every other axis-value now has ≥1 `complete` example behind it. There is no `pre-spec` app left to
+delegate; the next move is the user authoring that chrome-nav co-spec (then delegate to
+`wizard-interviewer`).
 
 > **2026-06-21 — origin debt closed by the DQ-35 collapse.** `origin:inlay` was reframed onto **#7**
 > (its streak-calendars; see the #7 note below). The former `origin:community-template` value was
@@ -190,9 +195,8 @@ unparameterized, so it was corrected to a drill-down. #7 therefore ticks `card:c
 **`origin:inlay`** (display) as its genuine new axes; `view:multi` is **not** covered by #7. Coverage
 entered. See `examples/apps/07-habit-tracker.md` *Established (run output)*.
 
-Remaining **coverage debt** (after the DQ-35 collapse closed `origin:inlay` onto #7): **`view:multi`**
-(no-nav multiple views → **#10**, runs Green per DQ-34) and **chrome `view:multi-nav`** (menu /
-forward-back across fixed views → wants its own app).
+Remaining **coverage debt** (after #10 closed `view:multi` on 2026-06-23): **chrome `view:multi-nav`**
+only (menu / forward-back across fixed views → wants its own app).
 
 ## Run protocol (block-on-Red)
 
@@ -247,5 +251,5 @@ is the ratifier.
 Tracked in full in `notes/coverage-matrix.md`; mirrored here as the queue's finish line. The
 slate completes when every axis-value has ≥1 `complete` example behind it and each committed
 combo (referenced computed engine `servedBy`+req-fanin — #9, DQ-26; navigate+multi-nav; know-led+dataless+zero-datatype;
-hand-authored new-lexicon) has one. After #10 (`view:multi`) the only open display axis is chrome
-`view:multi-nav`.
+hand-authored new-lexicon) has one. With #10 `complete` (`view:multi` ticked 2026-06-23), the only open
+display axis is chrome `view:multi-nav`.
