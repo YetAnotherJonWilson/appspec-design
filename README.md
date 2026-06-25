@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-06-23._
+_Updated 2026-06-24._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -38,13 +38,28 @@ axis** and the **union render** (see below). **#7** (habit tracker) closed on 20
 ratified to **narrow** it and DQ-33 ratified to **close the A3 open question** (see below). **The slate
 is complete.** After the **2026-06-21 origin collapse (DQ-35)** folded `origin:inlay` onto #7, **#10**
 (audience-split profile) closed **`view:multi`** and **#11** (multi-page personal site) closed **chrome
-`view:multi-nav`** — both on 2026-06-23 — **every display axis box is now covered.** The only residual is
-*sub-axis* depth: DQ-37 (2026-06-23) ratified a three-subtype chrome vocabulary (`menu` / `forward-back` /
-`direct`); #11 exercises only `menu`, so the **forward-back** and **direct** chrome subtypes are
-authored-ahead (schema + flow) but each still wants its own forcing example — optional depth, not an open box.
-Tracked in `examples/queue.md` *Next up* and the coverage matrix. The method-side engine-location (DQ-26), reopened
+`view:multi-nav`** — both on 2026-06-23 — **every display axis box is now covered.** DQ-37 (2026-06-23) ratified a three-subtype
+chrome vocabulary (`menu` / `forward-back` / `direct`); #11 exercised `menu`, and the two post-slate forcing
+examples **#12** (guided walkthrough — `forward-back`) and **#13** (product landing microsite — `direct`),
+both `complete` 2026-06-24, exercise the remaining two subtypes. **The nav family is now complete down to
+every sub-axis; there is no residual coverage debt.** Tracked in `examples/queue.md` *Next up* and the
+coverage matrix. The method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
+
+**2026-06-24 — #12 + #13 complete; the chrome nav family is fully exercised; no new Red.** Two post-slate
+forcing examples closed the two chrome nav subtypes DQ-37 left authored-ahead. **#12** (guided walkthrough /
+slideshow) exercises **`forward-back`** — a dataless four-step `show` sequence (`navControlType:"forward-back"`,
+`pageOrder:[v-step1..v-step4]`, `landingViewId:"v-step1"`). **#13** (product landing microsite) exercises
+**`direct`** — a dataless three-page site joined by an **asymmetric** authored link set
+(`navControlType:"direct"`, `links`: Home→{Features,Pricing}, Features→{Pricing,Home}, Pricing→{Home}). Both
+ran **fully Green** (the #10 posture over an authored-ahead vocabulary — no decision was forced, none queued),
+each isolating exactly one nav subtype over #4's dataless `show` base. Both honesty lines held (chrome vs.
+drill-down: no data ⇒ fixed authored edges, no `parameterizes`; and for #13, direct vs. menu: the link graph
+is asymmetric/contextual, not a uniform bar). With **menu (#11) / forward-back (#12) / direct (#13)** all
+exercised, the nav family is complete down to every sub-axis and the coverage matrix carries no residual debt.
+Self-contained `12-guided-walkthrough.appspec.json` + `13-landing-cross-links.appspec.json` emitted. No
+schema/flow shape change (the vocabulary was already authored-ahead).
 
 **2026-06-23 — #11 complete; chrome `view:multi-nav` covered; DQ-37 ratified (chrome nav config).** The
 multi-page personal site (Home/About/Links + a fixed menu) — deliberately #4 + exactly one factor (chrome
@@ -225,17 +240,19 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 `examples/queue.md` holds the live run-state; `notes/decisions.md` stays the ratified log the
 user promotes surfaced decisions into.
 
-**To resume:** read `examples/queue.md` (run-state + what's next — **the slate #1–#9 is `complete`;
-what remains is coverage debt, with #10 queued to run for `view:multi`**), `notes/decisions-queue.md`
-(every Red is `promoted`/`dropped`/`superseded`/`re-resolved`/`ratified` — no open Reds), then
-`notes/decisions.md` (ratified decisions; the **most recent are the two 2026-06-22 entries — DQ-36 (view
-audience is implied by topology, not declared) and DQ-26 re-resolved (computed engine = a callable service
-via `methods[].servedBy:<DID>`; method `origin`/`provenance` dropped)** — atop the 2026-06-21 DQ-34/DQ-35
-pair (`view:multi` legal; origin collapsed to `{first-party, inlay}`); the 2026-05-31 four-category
-refactor is still the foundational *conceptual* entry) and the matched
-`schema/v0.md` + `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that
-*produces* one. Before delegating any future run, confirm the flow reflects the latest ratified decisions
-(it lags them until propagated — schema/flow are in sync as of 2026-06-22).
+**To resume:** read `examples/queue.md` (run-state + what's next — **the original nine-app slate plus the
+post-slate forcing examples #10–#13 are all `complete`; the coverage matrix carries no residual debt**, so
+there is no queued example to run; the next move is a *new* forcing example for a future uncovered axis — the
+nearest candidates being the data-origin values `generated` / `community`, which need a data app with a real
+provenance story), `notes/decisions-queue.md` (every Red is `promoted`/`dropped`/`superseded`/`re-resolved`/
+`ratified` — no open Reds), then `notes/decisions.md` (ratified decisions; the **most recent is DQ-37
+(2026-06-23 — chrome nav config: a per-subtype `bindings.nav` object discriminated by `navControlType` ∈
+`menu | forward-back | direct`, now all three exercised by #11/#12/#13)**, atop the 2026-06-22 pair — DQ-36
+(view audience is implied by topology, not declared) and DQ-26 re-resolved (computed engine = a callable
+service via `methods[].servedBy:<DID>`); the 2026-05-31 four-category refactor is still the foundational
+*conceptual* entry) and the matched `schema/v0.md` + `notes/wizard-flow.md` pair — what a document *can be*,
+and the dialog flow that *produces* one. Before delegating any future run, confirm the flow reflects the
+latest ratified decisions (it lags them until propagated — schema/flow are in sync as of 2026-06-24).
 
 ## Why a separate repo
 
