@@ -36,12 +36,31 @@ computed/identity layer (DQ-25..29 ratified; OQ5 closed; see below). **#8** (IRL
 closed on 2026-06-15 — its three Reds (DQ-30/31/32) ratified 2026-06-14, opening the **A8 data-origin
 axis** and the **union render** (see below). **#7** (habit tracker) closed on 2026-06-16 — DQ-1
 ratified to **narrow** it and DQ-33 ratified to **close the A3 open question** (see below). **The slate
-is complete.** Remaining work is **coverage debt** — after the **2026-06-21 origin collapse (DQ-35)**
-folded `origin:inlay` onto #7 and **#10** (audience-split profile) closed **`view:multi`** on 2026-06-23,
-one uncovered display axis-value remains: **chrome `view:multi-nav`** (its own future app, not yet
-co-specified). Tracked in `examples/queue.md` *Next up* and the coverage matrix. The method-side engine-location (DQ-26), reopened
+is complete.** After the **2026-06-21 origin collapse (DQ-35)** folded `origin:inlay` onto #7, **#10**
+(audience-split profile) closed **`view:multi`** and **#11** (multi-page personal site) closed **chrome
+`view:multi-nav`** — both on 2026-06-23 — **every display axis box is now covered.** The only residual is
+*sub-axis* depth: DQ-37 (2026-06-23) ratified a three-subtype chrome vocabulary (`menu` / `forward-back` /
+`direct`); #11 exercises only `menu`, so the **forward-back** and **direct** chrome subtypes are
+authored-ahead (schema + flow) but each still wants its own forcing example — optional depth, not an open box.
+Tracked in `examples/queue.md` *Next up* and the coverage matrix. The method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
+
+**2026-06-23 — #11 complete; chrome `view:multi-nav` covered; DQ-37 ratified (chrome nav config).** The
+multi-page personal site (Home/About/Links + a fixed menu) — deliberately #4 + exactly one factor (chrome
+nav over multiple views) — ran its Green dataless prefix and blocked, as designed, on the chrome nav config
+shape (the slot `schema/v0.md` had deferred "until a chrome-nav example runs"). **DQ-37** ratified that shape:
+a per-subtype `bindings.nav` object on the nav component, discriminated by `navControlType` ∈ closed
+`menu | forward-back | direct` (Option D) — the `menu` branch carries `items:[{viewId,label?}]` +
+`landingViewId` + `menuVisibleOn?`. Two sub-rulings: a chrome **`direct`** link is its own `nav.links[]`
+construct, kept **distinct from `parameterizes`** (chrome = fixed/no-parameter; drill-down = data-determined);
+and the **whole three-branch vocabulary was ratified now** even though #11 exercises only `menu` (so the
+builder walk-through is designable), leaving forward-back/direct **authored-ahead**. App-shell-singleton
+encoding (Option C) was rejected to keep nav on the component layer (DQ-6/DQ-7). The completion run realized
+`c-nav` (`navControlType:"menu"`, three items, landing `v-home`), emitted
+`examples/apps/11-personal-site.appspec.json` (1 answer · 3 `show` reqs · 0 data types · 4 components · 3
+views), and ticked **chrome `view:multi-nav`** — the slate's last open display axis. P4 now carries no
+deferred sub-slot.
 
 **2026-06-23 — #10 complete; `view:multi` covered, no new Red.** The audience-split profile ran fully
 Green over its pre-cleared framework questions (DQ-34, DQ-36). Final graph: 2 answers · 2 requirements
@@ -49,8 +68,8 @@ Green over its pre-cleared framework questions (DQ-34, DQ-36). Final graph: 2 an
 methods · 2 components (`c-profile-display` reused across both views, `c-profile-edit`) · 2 views
 (`v-owner` = display+edit, `v-public` = display), **no nav edge between them**. Ticks **`view:multi`**
 (first exercise — the honest no-nav multi-view case, split by viewer identity per DQ-36, no
-`parameterizes` edge). AppSpec at `examples/apps/10-audience-split-profile.appspec.json`. Only
-**chrome `view:multi-nav`** debt now remains (wants its own, not-yet-co-specified app).
+`parameterizes` edge). AppSpec at `examples/apps/10-audience-split-profile.appspec.json`. At the time this
+left **chrome `view:multi-nav`** as the last debt — closed later the same day by #11 (above).
 
 **2026-06-22 — DQ-36: a view's audience (owner-view vs visitor-view) is implied, not declared**
 (`decisions.md` 2026-06-22). Pre-clearing #10 (audience-split profile) raised: how does the spec say one

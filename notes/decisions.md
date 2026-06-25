@@ -2197,4 +2197,83 @@ A declared visibility construct is reserved for the unforced private-read case, 
   DQ-34); an audience-split `view:multi` app draws no chrome and declares no audience marker (DQ-36).
 - `examples/apps/10-audience-split-profile.md` — drop the anticipated-Red flag; record DQ-36 as resolved;
   #10 now runs fully Green.
+
+## 2026-06-23 — Chrome nav config is a per-subtype discriminated shape on the nav component (DQ-37)
+
+Fills the **deferred chrome-config slot under P4** — the one hole DQ-6 (2026-05-27) left open when it
+settled *where* chrome nav lives ("a nav component binding the view graph via `bindings.viewIds`,
+realized by `componentType "menu"`/… via T12") but punted the *internal config* "until a chrome-nav
+example runs." Example **#11** (multi-page personal site) is that example: its Green prefix built (three
+`show` pages → three `contentNodes[]` components → three views + a `c-nav` with Green `bindings.viewIds`),
+then blocked at `c-nav`'s realization because the menu's labels / order / landing view / `navControlType`
+vocabulary had no settled shape. DQ-37 ratifies that shape. It does **not** reopen DQ-6/P4 — it completes it.
+
+**The shape: per-subtype, discriminated by `navControlType`, on the nav component (Option D).** A single
+*uniform* record (the rejected Option B) fits a **menu** but forces forward-back and direct through the
+menu's shape — and they don't fit: forward-back is a *sequence* (needs page order + next/prev button text,
+not a labeled destination list), and direct links are *edges* (from→to, plural — a flat destination list
+has no source). So `navControlType` is the **discriminator** and the remaining fields **branch** on it.
+This maps one-to-one onto T10's walk-through (ask the kind first, then that kind's sub-choices), and the
+`menu` branch *is* Option B — so D loses nothing B offered for menus.
+
+- **`navControlType`** — closed set **`menu | forward-back | direct`** (the inherited `navType`, carried
+  over **unchanged**; stays closed-top per DQ-6 — look-and-feel is realization, not new nav *kinds*).
+- **menu** — `items: [{ viewId, label? }]` (array order = render order; `label` optional → **derived from
+  the view's `name`** when omitted) · `landingViewId?` (default: first item) · `menuVisibleOn?` (which views
+  show the menu; default: all).
+- **forward-back** — `pageOrder: [viewId, …]` (the sequence; landing = `pageOrder[0]` unless `landingViewId`
+  overrides) · `prevLabel?` / `nextLabel?` (button text).
+- **direct** — `links: [{ fromViewId, toViewId, label? }]` (a set of *fixed* view→view links; plural) ·
+  `landingViewId?`.
+
+**Where it lives — on the nav component (Option C rejected).** The config is a `bindings.nav` sub-object on
+the nav component, consistent with DQ-6/DQ-7's "nav is a component" and DQ-7's realization-slot model. An
+**app-shell singleton** (C) was rejected: it would walk back the nav-is-a-component symmetry and move chrome
+off the component realization layer DQ-7 unified everything onto. (DQ-6's "app-shell singleton — max one
+menu" aside survives only as a *cardinality* note — max one menu / one forward-back per app — not as a
+separate top-level construct.) `bindings.viewIds` stays the canonical **view-graph edge** (what the nav
+connects, the Green part #11 laid down); the `nav` config adds *how* it presents (order / labels / landing /
+subtype specifics). Validation: the views referenced by `items`/`pageOrder`/`links` must be drawn from
+`viewIds`.
+
+**Issue 1 — `direct` is its own construct, distinct from `parameterizes` (option ii, ratified).** A chrome
+`direct` link (fixed from→to between views) is structurally close to a drill-down `parameterizes`
+view-target edge — the only difference is the `parameterizes` edge carries a **selected data item**
+(data-determined) and a `direct` link carries **none** (fixed). They are **deliberately kept separate**:
+`direct` lives in `bindings.nav.links` (chrome, no parameter); `parameterizes` stays the drill-down edge
+(data-determined). Folding `direct` into a no-parameter `parameterizes` (option i) was rejected to keep the
+**chrome ↔ drill-down boundary crisp** — the same honesty line #7/#10/#11 turn on (chrome = fixed
+destinations; drill-down = data selection). The mild duplication ("a view→view edge in two places") is the
+accepted price of that clarity.
+
+**Issue 2 — the whole three-branch vocabulary is ratified now (option a).** Though #11 exercises only the
+**menu** branch, all three subtypes (menu / forward-back / direct) are authored into the schema + T10 now —
+because the builder walk-through is a single closed-choice over the three kinds, so the vocabulary must be
+settled as a whole for T10 to be designable. forward-back and direct are **authored-ahead**: they get
+worked AppSpecs + coverage ticks when a future example forces them; #11 only ticks chrome `view:multi-nav`
+via the menu branch. (The strict block-on-Red read — settle only what #11 forces — was set aside
+deliberately by the ratifier, since the complete walk-through is the product intent.)
+
+**Secondary, NOT decided here.** A dedicated `link` / `linkList` **contentNode kind** (flagged inside DQ-37
+because #11's Links page renders link entries with existing `caption`/`paragraph` kinds) stays a **separate,
+unforced** closed-set-extension question — not opened, not decided. #11 needs no such kind.
+
+**What this closes.** P4 is now **fully** resolved (no deferred sub-slot remains). #11's `c-nav` can be
+realized (menu branch), its landing view declared, its AppSpec emitted, and chrome `view:multi-nav` entered
+— the **last open display axis** on the slate.
+
+### To apply
+
+- `schema/v0.md` — `components[].bindings`: replace the "detailed chrome config … deferred" note on
+  `viewIds` with the ratified `bindings.nav` sub-object (the per-subtype shape above); update the `views[]`
+  block NB and **P4** to mark the config ratified (DQ-37), no longer deferred.
+- `notes/wizard-flow.md` — T10: replace the *Status* "not yet pinned / accrete later" bullet with the
+  ratified field set; align the prompt/options + mutation bullets with the `bindings.nav` shape.
+- `notes/decisions-queue.md` — mark DQ-37 `promoted → decisions.md 2026-06-23`.
+- `examples/apps/11-personal-site.md` — completion run: realize `c-nav` (`navControlType:"menu"`, `nav.items`
+  for the three pages, `landingViewId:"v-home"`), emit `11-personal-site.appspec.json`, status → `complete`.
+- `notes/coverage-matrix.md` — tick chrome `view:multi-nav` (#11, menu branch); note forward-back / direct
+  authored-ahead, awaiting a forcing example.
+- `examples/queue.md` + `README.md` — #11 row → `complete`; *Next up* + Current-status: the slate's last
+  display axis is closed (only forward-back/direct chrome subtypes remain as authored-ahead, example-gated).
 - `examples/queue.md` + `README.md` — #10 row + *Next up*: no anticipated Red; #10 runs Green.

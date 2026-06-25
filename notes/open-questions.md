@@ -22,6 +22,13 @@ data-shape answer implies its data type — so there is **no** direct `Answer �
 structure is reached *through* requirements. This makes the whole chain symmetric and closes OQ1
 fully. Original framing kept below for history.
 
+Update 2026-06-23 (DQ-37, `decisions.md`): the chrome side of that nav structure got its **internal
+config** filled — the one sub-slot under P4 DQ-6 had deferred "until a chrome-nav example runs." #11 (the
+personal site) ran it: chrome config is a per-subtype `bindings.nav` object (`navControlType` ∈
+`menu | forward-back | direct`) on the nav component, with `direct` links kept distinct from `parameterizes`.
+This does not touch the Answer-edge model (still no `Answer → View` edge); it only completes the realization
+layer of the already-resolved nav structure. P4 now carries no deferred slot.
+
 Raised 2026-05-18, from the "multiple lists" scenario.
 
 The linkage chain is Answer → Requirement → (Data type | dataless) → Component → View.

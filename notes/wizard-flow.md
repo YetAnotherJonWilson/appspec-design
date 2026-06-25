@@ -507,17 +507,27 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   read-only view is public) and routed by the runtime (meta-pattern). Do **not** queue a Red asking how to
   mark a view's audience — there is no such construct, by ruling. (Owner-only *readable* private fields are
   a separate, still-open question, unforced by the slate.)
-- **Prompt / options:** `closed-choice` over the chrome kinds (the repurposed `navType`):
-  **menu** (max 1 — which views it includes / where it shows), **forward-back** (max 1 — an ordering
-  over views + control style + button labels), **direct link** (multiple — from one view to another).
+- **Prompt / options:** `closed-choice` over the chrome kinds — the `navControlType` set (the repurposed
+  `navType`, closed-top): pick **menu**, **forward-back**, or **direct**, then that kind's sub-choices
+  (DQ-37, 2026-06-23 — the config is *discriminated by navControlType*, so the walk-through branches):
+  - **menu** (max 1) — ordered `nav.items: [{viewId, label?}]` (label optional → derived from the view's
+    `name`) · `landingViewId?` (default first item) · `menuVisibleOn?` (which views show it; default all).
+  - **forward-back** (max 1) — `nav.pageOrder: [viewId, …]` (the sequence) · `prevLabel?`/`nextLabel?` ·
+    landing = `pageOrder[0]` unless `landingViewId`.
+  - **direct** (multiple) — `nav.links: [{fromViewId, toViewId, label?}]` — fixed view→view links. NB
+    distinct from the T11 `parameterizes` edge: a direct link carries **no** parameter (chrome / fixed); a
+    `parameterizes` view-target edge carries a selected item (drill-down / data-determined). Do **not** model
+    a direct link as a no-parameter `parameterizes` edge (DQ-37 issue 1, option ii — boundary kept crisp).
 - **Response mode:** `closed-choice` (kind) + view references (`select-from-prior` over existing
   views). Every domain value is a *view reference*, never free text.
 - **Mutation:** creates/updates a **nav component** whose bindings target the **view graph**
-  (`bindings.viewIds`), realized by a framework `componentType` (`menu`/…) via T12. Navigation is
-  **view-level structure**, not a requirement.
-- **Status:** the detailed chrome-config fields (menuItems / menuVisibleOn / pageOrder /
-  navControlType / button text) are **not yet pinned** — no current example exercises chrome nav
-  (#1 is pure drill-down), so they accrete when a chrome-nav example runs.
+  (`bindings.viewIds`, the canonical edge) plus the per-subtype **`bindings.nav`** config (DQ-37); realized
+  by a framework `componentType` (`menu`/…) via T12. Validation: views in items/pageOrder/links ⊆ `viewIds`.
+  Navigation is **view-level structure**, not a requirement.
+- **Status (DQ-37 ratified 2026-06-23):** the chrome-config shape is **settled** — the per-subtype
+  `bindings.nav` object above (`navControlType` discriminator + menu/forward-back/direct field sets), on the
+  nav component. **#11** (personal site) exercises the **menu** branch; forward-back / direct are
+  **authored-ahead** (in schema + this step) and tick coverage when a future example forces them.
 - **Future (caveat, DQ-6):** "control the look and feel of a nav component" = pointing its T12
   realization at an authored component — a future UI feature, **no schema change**.
 

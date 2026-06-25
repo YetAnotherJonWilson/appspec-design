@@ -201,9 +201,13 @@ Cells where two axes interact in a way that stresses the schema. Each needs an e
       referenced external ATProto service, DQ-26 re-resolved 2026-06-22), and `c-media-detail` fans in the
       media-info display + r2 aggregated-ratings read. Was the `origin:community-template + req-fanin`
       combo; reframed by the DQ-26 callable-service model.)_
-- [ ] `view:multi-nav` (chrome) — a real chrome-navigation app (menu / forward-back across fixed
+- [x] `view:multi-nav` (chrome) — a real chrome-navigation app (menu / forward-back across fixed
       views): the case that exercises nav-as-view-structure + the chrome realization (DQ-6/DQ-7).
-      Drill-down `view:multi-nav` is covered by #1 (grocery list).
+      Drill-down `view:multi-nav` is covered by #1 (grocery list). _(#11 Multi-page personal site — three
+      fixed views joined by a `c-nav` **menu** (`componentType:"menu"`, `bindings.nav.navControlType:"menu"`,
+      `items:[Home/About/Links]`, `landingViewId:"v-home"`), dataless, destinations fixed and authored (no
+      data type / no `parameterizes`). Exercises the **menu** branch of the DQ-37 chrome config. forward-back
+      / direct subtypes are authored-ahead (schema + T10) but NOT exercised — await a future forcing example.)_
 - [x] `arch:know-led` + `data:dataless` + `card:zero-datatype` — the static-content
       know-led app; tests the "first question commits to a paradigm" tension and the zero case.
       _(#4 Static info page.)_
@@ -229,6 +233,7 @@ example lands in `examples/`.
 | #8 IRL-interests calendar | `do-data`, `read` | `do-led` | `first-party` (all eight components: seven forms + the `c-calendar` `list` union render) | `new-lexicon` (all seven types `source:new`) | `single` | `req-fanout` (r3 → five per-kind add-forms), `req-fanin` (`c-interest-form` binds r1+r2), `answer-fanout` (a4 → r4+r5) | `single-writer` (all seven types) · A8 `origin:seeded` (`dt-event`) · `display:union` (`c-calendar`) · `cardinality:singleton` (`dt-settings`) |
 | #7 Habit tracker (Inlay streak-calendar) | `do-data`, `read`, `show` | `do-led` | `first-party` (`c-habit-list` list, `c-header` text/reused, `c-checkin-form` form); **`inlay`** on the two **DISPLAY** components `c-streak-calendar` + `c-streak-calendar-one` (`inlayComponentRef`; streak derived component-internal, no method, `served` unset — DQ-33's surviving half; reframed from community-template by the DQ-35 collapse, no provenance) | `new-lexicon` (`dt-habit`, `dt-checkin` both `source:new`) | `multi-nav` (drill-down: `c-habit-list` → `v-per-habit` via `parameterizes` view-target, parameterized by selected habit) | `answer-fanout` (a1 → r1+r5), **`component-reuse`** (`c-header` in both views) | `single-writer` (both types) |
 | #10 Audience-split profile | `do-data`, `read` | `mixed` | `first-party` (`c-profile-display` detail/reused, `c-profile-edit` form) | `new-lexicon` (`dt-profile` `source:new`, `cardinality:singleton`) | **`multi`** (`v-owner` + `v-public` of one profile, **no nav edge** — audience implied by topology + requirement-actor, DQ-34/DQ-36) | **`component-reuse`** (`c-profile-display` in both views), `one-to-one` | `single-writer` (`dt-profile`) |
+| #11 Multi-page personal site | `show` | `know-led` | `first-party` (`c-home`/`c-about`/`c-links` content via `contentNodes[]`; `c-nav` `componentType:"menu"`) | `dataless` (no data types, no topology) | **`multi-nav` (chrome)** — three fixed views (`v-home`/`v-about`/`v-links`) joined by the `c-nav` **menu** (`navControlType:"menu"`, `items:[Home/About/Links]`, `landingViewId:"v-home"`, `menuVisibleOn` omitted ⇒ all views; DQ-37). Destinations **fixed and authored**, not data-selected — no `parameterizes`. **menu** branch only; forward-back/direct authored-ahead, not exercised. | `component-reuse` (`c-nav` in all three views), `zero-datatype`, `one-to-one` | — |
 
 ---
 
@@ -237,7 +242,7 @@ example lands in `examples/`.
 Check a value when ≥1 example in the ledger exercises it.
 
 **A1 — Requirement type**
-- [x] `req:show` _(#4 — all five content blocks)_
+- [x] `req:show` _(#4 — all five content blocks; #11 — three `show` reqs (`r1`/`r2`/`r3`), one per fixed page)_
 - [x] `req:do-ui` _(#3 — `r-start-preset-control`, `r-from-scratch`: timer interactions on non-data UI state; #5 r1 — pick a handle, a no-data input; #6 r5 — search existing places by name, a no-data input; #9 r5/r6 — kind-picker + catalog lookup, search owned media)_
 - [x] `req:do-data` _(#1 r1/r2 — add an item, keep multiple named lists; #2 same plus check-off/remove; #3 — set preset, configure intervals, add sound, save video; #6 r1/r7 — write a review, add a new place; #9 r1 — record a rating; #8 r1/r2 — put in/organize interests, r3 — add/update dated items manually, r5 — edit settings; #10 r1 — edit my profile)_
 - [x] `req:read` _(#1 r3/r4 — see my lists, see items on the opened list; #2 same; #3 — start-preset read, list videos, play video; #5 r2 — read the chosen account's posts; #6 r2/r3/r4/r6 — reviews-of-a-place, place list, place info, search results; #9 r2/r3/r4/r7 — ratings-of-a-media, follows, recommendations, media search results; #8 r4 — display the union calendar; #10 r2 — display the profile)_
@@ -247,18 +252,18 @@ Check a value when ≥1 example in the ledger exercises it.
 
 **A2 — App archetype**
 - [x] `arch:do-led` _(#1, #3; #8 — single-writer interest calendar, primary value is the action of putting in interests + adding dated items)_
-- [x] `arch:know-led` _(#4; #5 — pure display of posts with one small selection)_
+- [x] `arch:know-led` _(#4; #5 — pure display of posts with one small selection; #11 — dataless multi-page content site, the reader reads and clicks the menu)_
 - [x] `arch:mixed` _(#6 — write a review = do-data; browse aggregated reviews = read; #9 — record a rating = do-data; consume others' ratings + recommendations = read; #10 — edit my profile = do-data; display the profile = read, both carry real weight)_
 
 **A3 — Component origin** _(two values only — collapsed 2026-06-21, DQ-35)_
 - [x] `origin:inlay` _(#7 — the two **DISPLAY** components `c-streak-calendar` + `c-streak-calendar-one`: an `inlayComponentRef` to a community streak-calendar Inlay component (the open community register), `origin:"inlay"` (derived) and nothing more — no provenance (removed by DQ-35). The streak count is derived **component-internal**, no method, `served` unset (DQ-33's surviving half). First `origin:inlay` exercise — reframed from the retracted `community-template` value.)_
-- [x] `origin:first-party` _(#4, #1, #3 — forms + list; #6 — c-place-list/c-place-results (`list`), c-write-review (`form`); #10 — c-profile-display (`detail`), c-profile-edit (`form`); open-realization components carry no origin — #5's single integrated component is `open`; #6's c-place-detail + c-place-search are `open`)_
+- [x] `origin:first-party` _(#4, #1, #3 — forms + list; #6 — c-place-list/c-place-results (`list`), c-write-review (`form`); #10 — c-profile-display (`detail`), c-profile-edit (`form`); #11 — three content components (`c-home`/`c-about`/`c-links` via `contentNodes[]`) + the `c-nav` `menu` chrome component, all `first-party`; open-realization components carry no origin — #5's single integrated component is `open`; #6's c-place-detail + c-place-search are `open`)_
 - `origin:community-template` — **REMOVED entirely.** Retracted on components (a phantom, DQ-35, 2026-06-21) and, on methods, replaced by the **`servedBy` callable-service model** (DQ-26 re-resolved 2026-06-22) — a referenced computed engine is `served:"computed"` + `servedBy:<DID>`, tracked under *Methods — engine location* below, not on this component-origin axis. _(#9's `m-get-recommendations` is the first referenced engine.)_
 
 **A4 — Data binding**
 - [x] `data:existing-lexicon` _(#5 — `app.bsky.feed.post` as a declared projection accreted by component binding, DQ-19; only the bound `text`/`createdAt` subset persists, NSID-only — no version carried; #9 — `app.bsky.graph.follow` LIVE read-appview, projection `subject` only, DQ-27)_
 - [x] `data:new-lexicon` _(#1, #3 — Preset, Sound, Video all `source:new`; #6 — Review, Place both `source:new`; #9 — Rating, Media both `source:new`, Media carrying the first `external-id` field; #8 — all seven types `source:new`: Interest, Event, Deadline, TicketRelease, Todo, Note, Settings; #10 — `Profile` `source:new`, a singleton)_
-- [x] `data:dataless` _(#4)_
+- [x] `data:dataless` _(#4; #11 — no data types, no topology; the menu's destinations are fixed and authored, not data-bound)_
 
 **A5 — View structure**
 - [x] `view:single` _(#4; #5 — the integrated feed-viewer in one view; #8 — v-home holds the calendar, the five add-forms, the interest form, and settings on one surface; no view-to-view nav co-spec-required)_
@@ -274,7 +279,14 @@ Check a value when ≥1 example in the ledger exercises it.
       by contrast, was re-modeled as a drill-down 2026-06-16 because its per-habit view must identify
       *which* habit.)_
 - [x] `view:multi-nav` — drill-down _(#1; #3 — video list → player detail; #6 — place list → place-detail (view-target `parameterizes`); #9 — media results → media-detail, and recommendations → media-detail (two view-target drill-downs into one detail view); #7 — `c-habit-list` → `v-per-habit`, the per-habit streak-calendar parameterized by the selected habit (view-target `parameterizes`, DQ-24))_
-- [ ] `view:multi-nav` — chrome _(needs an example)_
+- [x] `view:multi-nav` — chrome _(#11 — three fixed views (`v-home`/`v-about`/`v-links`) joined by the
+      `c-nav` **menu** component: `componentType:"menu"`, `bindings.viewIds:[v-home,v-about,v-links]` (the
+      view-graph edge) + `bindings.nav:{navControlType:"menu", landingViewId:"v-home", items:[{v-home,Home},
+      {v-about,About},{v-links,Links}]}`, `menuVisibleOn` omitted ⇒ all views (DQ-37, 2026-06-23). Dataless;
+      the three destinations are **fixed and authored**, not data-selected — no data type, no collection, no
+      `parameterizes` edge (the chrome ↔ drill-down honesty line, DQ-37 issue 1). The **menu** branch only;
+      **forward-back** and **direct** subtypes are authored-ahead (ratified in `schema/v0.md` + T10) but NOT
+      yet exercised — they await a future forcing example. Closes the last open display axis.)_
 
 **A6 — Linkage cardinality**
 - [x] `card:one-to-one` _(#4 — each answer/requirement to its own component; #10 — a1→r1→c-profile-edit, a2→r2→c-profile-display, each requirement to its own component)_
@@ -282,9 +294,9 @@ Check a value when ≥1 example in the ledger exercises it.
 - [x] `card:answer-zero` _(#4; #3 — a1 the timer-premise answer, no requirement edge)_
 - [x] `card:req-fanout` _(#8 — r3 "add/update dated items manually" fans out to five per-kind add-forms (c-event-form / c-deadline-form / c-ticket-release-form / c-todo-form / c-note-form); one requirement served by multiple components — the divergent-kinds consequence of the DQ-31 union model)_
 - [x] `card:req-fanin` _(#2; c3 binds r4 + r5 + r6 — items-list/check-off/remove fold onto one checklist component; #3 — c-timer binds 2 do-ui + 1 read; #5 — c-feed-viewer binds r1 do-ui + r2 read, the consumer-cardinality fold, 2026-06-07; #6 — c-place-detail binds r4 see-place + r2 reviews-read; #9 — c-rate-media binds r5 do-ui + r1 do-data (kind-picker/catalog folded into the rate form), c-media-detail binds media-info + r2 ratings-read; #8 — c-interest-form binds r1 put-in-interests + r2 organize-by-category onto one form)_
-- [x] `card:component-reuse` _(#7 — `c-header` appears in BOTH `v-habits-overview` and `v-per-habit` (one component in multiple views' `componentIds`); the first true component-reuse exercise. #10 — `c-profile-display` appears in BOTH `v-owner` and `v-public` (the shared read surface across the audience split); incidental to #10's `view:multi` point. NB: #9 was considered but does NOT exercise it — its two drill-downs (search results, recommendations) target one `v-media-detail` via two edges, which is multi-edge-to-one-view, not one component in multiple views. NB on #7: its two streak-calendar nodes are distinct **instances** of the same Inlay component (one all-habits, one per-habit via the drill-down edge), not one component reused — the reuse is carried by `c-header`.)_
+- [x] `card:component-reuse` _(#7 — `c-header` appears in BOTH `v-habits-overview` and `v-per-habit` (one component in multiple views' `componentIds`); the first true component-reuse exercise. #10 — `c-profile-display` appears in BOTH `v-owner` and `v-public` (the shared read surface across the audience split); incidental to #10's `view:multi` point. #11 — `c-nav` (the menu) appears in ALL THREE views (`v-home`/`v-about`/`v-links`); the chrome menu is one component reused across every page, incidental to #11's chrome `view:multi-nav` point. NB: #9 was considered but does NOT exercise it — its two drill-downs (search results, recommendations) target one `v-media-detail` via two edges, which is multi-edge-to-one-view, not one component in multiple views. NB on #7: its two streak-calendar nodes are distinct **instances** of the same Inlay component (one all-habits, one per-habit via the drill-down edge), not one component reused — the reuse is carried by `c-header`.)_
 - [x] `card:multi-datatype` _(#6 — c-place-detail binds `Place` (info) + `Review` (via getReviewsForPlace) in one place-detail component, DQ-22/DQ-24; #9 — c-media-detail binds `Media` (info) + `Rating` (via getRatingsForMedia); c-rate-media binds `Media` + `Rating`)_
-- [x] `card:zero-datatype` _(#4; #9 — c-media-search is a no-data do-ui search input, `dataTypeIds: []`)_
+- [x] `card:zero-datatype` _(#4; #9 — c-media-search is a no-data do-ui search input, `dataTypeIds: []`; #11 — all four components carry `dataTypeIds: []` (three content components + the `c-nav` menu), the dataless personal site)_
 
 **A7 — Data topology**
 - [x] `topology:single-writer` _(#1; #3 — Preset, Sound, Video; #6 — `Review` and `Place` are both single-writer; the aggregation is per-query, not a type topology; #9 — `Rating` and `Media` both single-writer; #8 — all seven types single-writer; #10 — `dt-profile` single-writer, the basis for the implied audience split, DQ-36)_

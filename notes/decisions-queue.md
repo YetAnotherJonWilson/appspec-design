@@ -2296,3 +2296,103 @@ linked OQ/P, without replaying the run.
 - **At stake:** whether `view:multi` audience-split apps are runnable without a new construct (yes) — and
   keeping read/write capability where it already lives (topology + requirement classification) rather than
   duplicating it into a view-level visibility field.
+
+### DQ-37 — Chrome nav config shape: how does a nav component declare its menu (navControlType / labels / pageOrder / landing view / config location)?
+
+- **Raised by:** example #11 (`examples/apps/11-personal-site.md`) — 2026-06-23. The slate's last
+  coverage-debt app; the **expected, intended** block (this is the chrome-nav example the deferral waited
+  for).
+- **Status:** promoted → decisions.md 2026-06-23. **Ruled:** Option **D** (per-subtype config discriminated
+  by `navControlType`, on the nav component); **issue 1 → (ii)** `direct` is its own `nav.links[]` construct,
+  distinct from `parameterizes`; **issue 2 → (a)** the whole three-branch vocabulary ratified now (#11
+  exercises the menu branch; forward-back/direct authored-ahead). Options A (too implicit), B (uniform shape
+  misfits forward-back/direct), C (app-shell singleton — breaks nav-is-a-component) rejected. Propagated to
+  `schema/v0.md` (`bindings.nav` + P4) and `wizard-flow.md` T10. Secondary `link` contentNode kind left
+  unopened (unforced).
+- **Maps to:** **P4** — the *deferred chrome-config slot*. DQ-6 (promoted → `decisions.md` 2026-05-27)
+  resolved *where* chrome nav lives (a nav component binding the view graph via `bindings.viewIds`,
+  realized by `componentType "menu"`/… via T12). It **explicitly deferred** the detailed config fields
+  "until a chrome-nav example runs" — recorded in `schema/v0.md` at `:370-371` (the `viewIds` binding
+  comment), `:486-487` (the views-block nav note), and P4 at `:521-525`, and in `wizard-flow.md` T10's
+  *Status* note (`:518-520`). This is the example's pre-identified Red wall. Closing it ticks the last
+  open display axis (chrome `view:multi-nav`). No prior DQ covers the config detail (DQ-6/DQ-7 settled
+  only the *that*, not the *how*).
+- **What the run hit:** the Green prefix built cleanly — archetype `know-led`; `a1`; three `show`
+  requirements (`r1`/`r2`/`r3`); three `contentNodes[]` content components (`c-home`/`c-about`/`c-links`);
+  three views (`v-home`/`v-about`/`v-links`); and the nav component `c-nav` with its **Green**
+  `bindings.viewIds: [v-home, v-about, v-links]` (the DQ-6/P4-settled part). T10 fired (≥2 views), proposed
+  a menu, and the run reached **T12 to realize `c-nav`** — at which point the nav component must declare its
+  config, and there is no settled schema for it. Nothing past `c-nav`'s realization can be authored without
+  picking that shape, so the self-contained AppSpec is blocked here.
+- **The sub-decisions bundled in this one slot** (each could be ruled together or separately):
+  1. **`navControlType` (the chrome subtype).** The inherited `navType` set is
+     `direct` / `menu` / `forward-back` (`wizard.ts`; DQ-6 repurposed it as the chrome subtype,
+     closed-top). #11 wants **menu** (all destinations always visible). Question: does the inherited
+     three-value set carry over unchanged as the closed `navControlType` vocabulary, and is `menu` the
+     value #11 sets? (T10's *Status* note already lists `menuItems`/`menuVisibleOn`/`pageOrder`/
+     `navControlType`/button-text as unpinned.)
+  2. **Labels / `menuItems` — where the destination labels live.** Does each destination carry an
+     **explicit label** distinct from the view (`"Home"` vs the id `v-home` / the view `name`), or is the
+     label **derived from the view's `name`**? If explicit, a `menuItems: [{viewId, label}]`-style array on
+     the nav component; if derived, no per-item config (just `bindings.viewIds`, label = the view name).
+  3. **`pageOrder` — ordering.** Is an explicit order over views **always present** (so a menu renders in a
+     declared order, not array-incidental), or **only for `forward-back`** (where sequence is intrinsic)?
+     For a menu, is `bindings.viewIds` order the menu order, or is a separate `pageOrder` needed?
+  4. **Landing / default view — how the first-shown view is declared.** One of the three views is the
+     landing view (#11: presumably Home). How is that said? A `landingViewId` field on the nav component,
+     a `default: true` flag on the view, or an app-shell-level field? (Co-spec: "which one, and how that is
+     declared, is part of the deferred chrome config.")
+  5. **Config location — where these fields live.** All on `c-nav` (a config sub-object / extended
+     `bindings` on the nav component), or partly **app-shell-level** (DQ-6 called nav an "app-shell
+     singleton — max one menu", so landing-view + global menu could be an app-level singleton rather than a
+     component field)?
+- **Options** (the shape space; lay out, do not recommend — no existing lean is decided):
+  - **A — Everything on the nav component, minimal.** `c-nav` carries `componentType: "menu"` +
+    `bindings.viewIds`; labels **derived from each view's `name`**; menu order = `viewIds` array order;
+    landing = first in `viewIds` (or a `landingViewId` on `c-nav`). *Trade-off:* smallest surface, fully
+    component-local, self-contained; but couples menu label to view name (renaming the view renames the
+    menu item), and array-position-as-order is implicit/fragile.
+  - **B — Explicit `menuItems` config on the nav component.** `c-nav` carries an ordered
+    `menuItems: [{ viewId, label }]` (labels explicit, order explicit) + a `navControlType` enum
+    (`menu`/`forward-back`/`direct`) + a `landingViewId`. *Trade-off:* most explicit/traceable, decouples
+    label from view name, one place to read the whole menu; but more closed-top surface and partial
+    redundancy with `bindings.viewIds` (two lists of views to keep consistent — validation needed).
+  - **C — App-shell singleton for chrome.** The menu + landing view live at **app level** (an `appShell` /
+    `navigation` singleton: `{ navControlType, items:[{viewId,label}], landingViewId }`), not on a
+    component; `c-nav` collapses or becomes a thin per-view marker. *Trade-off:* matches DQ-6's "app-shell
+    singleton — max one menu" framing and naturally expresses "present on every page" + the single landing
+    view; but moves chrome **off** the component realization layer DQ-7 unified everything onto (a new
+    top-level construct), and breaks the "nav is a component" symmetry DQ-6/DQ-7 chose.
+  - **D — Per-subtype field set.** `navControlType` is closed (`menu`/`forward-back`/`direct`) and the
+    *other* fields are conditioned on it: `forward-back` requires `pageOrder` + button labels; `menu`
+    needs only item labels (or none if derived); `direct` is a from-view→to-view edge (already akin to a
+    `parameterizes` view edge). *Trade-off:* models each chrome kind faithfully (no `pageOrder` on a menu
+    that doesn't need it); but a conditional/variant config shape is more complex to validate and to
+    surface in T10, and `direct` overlaps the existing `parameterizes` view-target edge (need to delineate
+    chrome-`direct` from drill-down).
+- **Secondary, lower-priority (noted, NOT opened as its own DQ this run):** a dedicated **`link` /
+  `linkList` contentNode kind**. The closed contentNode set is
+  `heading`/`paragraph`/`caption`/`infoBox`/`banner`/`image`/`external-media` — no `link`. #11's Links page
+  renders link entries with **existing** kinds (`caption`/`paragraph` carrying label + URL), per the
+  co-spec's deliberate avoidance, so chrome nav stays the sole factor under test. If a future example wants
+  first-class link blocks, adding a `link` contentNode kind is a *separate* closed-set extension (a new
+  member of the closed contentNode vocabulary) — flagged here for visibility; **not** decided or opened as
+  a blocking DQ in this run.
+- **At stake:** the **closed-top chrome-nav vocabulary** (`navControlType` set + the config field shape)
+  and **where chrome lives** (component-local vs. app-shell singleton). This sets the model for **every**
+  chrome-nav app (menu / forward-back / direct across fixed views), and whether chrome stays on the
+  component realization layer (DQ-7's unification) or becomes an app-level construct. It also fixes how a
+  landing/default view is declared — a question every multi-view app eventually hits. A wrong call either
+  bloats the closed-top surface, splits chrome off the component graph, or leaves the menu under-described
+  (label/order/landing implicit) so the AppSpec isn't self-contained for the most basic multi-page app.
+- **What would resolve it:** a ruling on (1) the `navControlType` closed set (confirm the inherited
+  `direct`/`menu`/`forward-back` carries over), (2) whether labels are explicit (`menuItems`) or
+  view-name-derived, (3) whether/where `pageOrder` lives, (4) how the landing view is declared, and
+  (5) whether the config sits on the nav component or an app-shell singleton — i.e. the deferred
+  chrome-config slot under **P4**, as a `schema/v0.md` shape decision (the subagent does not edit the
+  shape; surfaced for the user). T10's *Status* note in `wizard-flow.md` lists exactly these fields as
+  pending; ratifying DQ-37 fills them in both schema and flow.
+- **Blocks:** #11's `c-nav` realization, its self-contained `.appspec.json`, and its `complete` status;
+  the chrome `view:multi-nav` coverage tag (the **last** open display axis on the slate — see
+  `coverage-matrix.md` / `examples/queue.md` *Coverage debt*). Generalizes to every future chrome-nav app
+  (forward-back wizards, tabbed apps). Does **not** block the Green prefix, which is fully built.
