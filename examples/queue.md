@@ -43,12 +43,32 @@ section — known stop points; a run may surface others.
 | 10 | Audience-split profile | `apps/10-audience-split-profile.md` | `complete` | — | — | (all ratified) Run 2026-06-23, **fully Green — no Red**. Coverage-debt app forcing **`view:multi`** (multiple views, no modeled nav): owner-view vs visitor-view of one profile, split by **viewer identity** (not an in-app edge → genuinely no-nav, not a drill-down). DQ-34 (`view:multi` legal terminal state) + DQ-36 (view audience implied by topology + requirement-actor, no declared construct) pre-cleared it. Final graph: 2 answers · 2 reqs (`do-data`+`read`) · 1 data type (`dt-profile` `singleton`/`single-writer`/`new`) · 0 methods · 3 components · 2 views (`v-owner` [display+edit], `v-public` [display], no nav edge). Self-contained AppSpec emitted, coverage entered. Ticks **`view:multi`** (first), `arch:mixed`, `card:component-reuse` (`c-profile-display` in both views). Honesty guardrail passed (split by viewer identity, no `parameterizes`). |
 | 9 | Media ratings + recommendations | `apps/09-media-ratings.md` | `complete` | #5, #6 | — | (all ratified) First run 2026-06-13 blocked on DQ-25..29; **all five ratified 2026-06-13** — **DQ-25** hybrid kind-discriminated media identity (owned `Media {kind,title,externalId}` + the new `external-id` field kind, authority-agnostic), **DQ-26** `served:"computed"` marker + engine location on the method (OQ5 CLOSED; **re-resolved 2026-06-22** → `servedBy:<DID>`, a referenced callable service — see below), **DQ-27** LIVE read-appview follow list (OQ6 → #8), **DQ-28** `derivesFrom` multi-corpus slot (no edge), **DQ-29** media-selection affordances (rate-flow kind-picker→catalog; read-flow search→drill-down). **Completion run 2026-06-13** authored the full graph (3 answers · 7 reqs · 3 data types · 2 methods · 6 components · 2 views), emitted `09-media-ratings.appspec.json`, entered coverage. Ticks **`served:"computed"`** (first), the first **referenced computed engine** (`servedBy:<DID>` — DQ-26 re-resolved 2026-06-22; was `origin:community-template`), **`external-id`** field (first), `topology:appview`+`read-appview`+`single-writer` together, `data:existing-lexicon`+`new-lexicon`, `card:req-fanin`/`multi-datatype`/`zero-datatype`, both `parameterizes` species. Committed-combo **referenced engine (`servedBy`)+`card:req-fanin`** covered. No new Red. `card:component-reuse` + `view:multi-nav` chrome left as debt. **The capstone is complete.** |
 | 11 | Multi-page personal site | `apps/11-personal-site.md` | `complete` | — | — | **Completion run 2026-06-23, after DQ-37 ratified.** Full Green chain, self-contained `11-personal-site.appspec.json` emitted. Dataless (`know-led`, no topology/dataTypes): `a1` → 3 `show` reqs (`r1`/`r2`/`r3`) → 3 `contentNodes[]` content components (`c-home`/`c-about`/`c-links`, `origin:first-party`) → 3 views (`v-home`/`v-about`/`v-links`). `c-nav` realized on the **menu** branch (DQ-37): `componentType:"menu"`, `bindings.viewIds:[v-home,v-about,v-links]` + `bindings.nav:{navControlType:"menu", landingViewId:"v-home", items:[Home/About/Links]}`, `menuVisibleOn` omitted (all views). Honesty guardrail held — fixed authored destinations, no data type / no `parameterizes`; Links page authored static content (existing kinds). **Ticks chrome `view:multi-nav`** (the menu branch — the slate's last open display axis), plus re-exercises `card:component-reuse` (`c-nav` in all three views), `req:show`/`arch:know-led`/`data:dataless`/`card:zero-datatype`/`origin:first-party` (already covered by #4). forward-back/direct subtypes are authored-ahead (schema + T10) but NOT exercised — await a future forcing example. |
+| 12 | Guided walkthrough / slideshow | `apps/12-guided-walkthrough.md` | `complete` | — | — | **Completion run 2026-06-24, fully Green — no Red** (the #10 / #11 posture over the authored-ahead DQ-37 forward-back vocabulary). Self-contained `12-guided-walkthrough.appspec.json` emitted. Dataless (`know-led`, no topology/dataTypes): `a1` → 4 `show` reqs (`r1`..`r4`) → 4 `contentNodes[]` content components (`c-step1`..`c-step4`, `origin:first-party`) → 4 views (`v-step1`..`v-step4`); `c-nav` realized on the **forward-back** branch — `componentType:"forward-back"`, `bindings.viewIds:[v-step1..v-step4]` + `bindings.nav:{navControlType:"forward-back", pageOrder:[v-step1..v-step4], landingViewId:"v-step1"}`, `prevLabel`/`nextLabel` omitted ⇒ Back/Next defaults. Honesty guardrail held — fixed authored sequence, no data / no `parameterizes`; a how-to *describes* actions but the app *presents* them ⇒ `show` (held against the imperative step phrasing). Three latent micro-Reds (end wrap-around, progress indicator, jump-to) did **not** block — none forced, none invented. **Ticks chrome `view:multi-nav` — `forward-back`** (the sibling of #11's menu), plus re-exercises `card:component-reuse` (`c-nav` in all four views), `card:answer-fanout` (a1 → r1..r4), `req:show`/`arch:know-led`/`data:dataless`/`card:zero-datatype`/`origin:first-party` (already covered). Leaves **`direct`** the last authored-ahead nav subtype un-exercised. |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
+- **Immediate next action: none forced — every display axis box is covered, and both the menu and
+  forward-back chrome sub-axes are now exercised (#11, #12).** The sole residual is the **`direct`** chrome
+  nav subtype — authored-ahead by DQ-37 (in `schema/v0.md` `bindings.nav.links` + `wizard-flow.md` T10) but
+  un-exercised. It is the last authored-ahead nav subtype; it wants its own forcing example (a dataless app
+  with a few fixed view→view links carrying no parameter — distinct from a drill-down `parameterizes` edge).
+  There is no `pre-spec` app left to delegate; the next move, if pursued, is the user co-speccing a `direct`
+  chrome app (then delegate to `wizard-interviewer`). Optional depth, not an open box.
+- **#12 — DONE (completion run 2026-06-24, fully Green — no Red).** Post-slate forcing example for the
+  **`forward-back`** chrome nav subtype (a fixed view *sequence* with Next/Back), the sibling of #11's menu.
+  Dataless guided walkthrough: `a1` → 4 `show` reqs → 4 `contentNodes[]` components (`c-step1`..`c-step4`) →
+  4 views (`v-step1`..`v-step4`); `c-nav` realized on the forward-back branch (`componentType:"forward-back"`,
+  `navControlType:"forward-back"`, `pageOrder:[v-step1..v-step4]`, `landingViewId:"v-step1"`,
+  `prevLabel`/`nextLabel` omitted ⇒ Back/Next). Self-contained `12-guided-walkthrough.appspec.json` emitted;
+  coverage entered (chrome `view:multi-nav` — forward-back branch). The forward-back vocabulary was
+  authored-ahead by DQ-37 (2026-06-23), so the run *exercised* the branch without blocking — the #10 / #11
+  posture. Three latent micro-Reds (end wrap-around, progress indicator, jump-to) did NOT force a stop — none
+  queued, none invented. Honesty guardrail held (fixed authored sequence, no data / no `parameterizes`;
+  `show` held against imperative step phrasing). Leaves **`direct`** the last authored-ahead nav subtype
+  un-exercised. See `examples/apps/12-guided-walkthrough.md` *Established (run output)* + *Resume here*.
 - **#11 — DONE (completion run 2026-06-23, after DQ-37 ratified).** The slate's last coverage-debt app
   (chrome `view:multi-nav`), now `complete`. The Green dataless prefix (#4's machinery × three pages —
   archetype `know-led`; `a1`; 3 `show` reqs; 3 `contentNodes[]` components; 3 views; `c-nav` with Green
@@ -176,14 +196,15 @@ blocks is still useful.
   (`c-interest-form` binds r1+r2), `answer-fanout` (a4 → r4+r5). Parked: OQ7 re-sync (one-time seed
   modeled); chrome `view:multi-nav` (this is `view:single`). DQ-27 discharged by DQ-30.
 
-**Immediate next action: none forced — every display axis box is covered.** #11 (`complete` 2026-06-23,
-after DQ-37) ticked chrome `view:multi-nav` via the **menu** branch, closing the last open axis. The sole
-residual is *sub-axis* depth: DQ-37 ratified a three-subtype chrome vocabulary (`menu` / `forward-back` /
-`direct`) and #11 exercises only `menu` — the **forward-back** and **direct** subtypes are **authored-ahead**
-(in `schema/v0.md` `bindings.nav` + `wizard-flow.md` T10) but each still wants its own forcing example
-(e.g. a forward-back wizard / onboarding flow; a direct-link app). That is optional depth, not an open box.
-There is no `pre-spec` app left to delegate; the next move, if pursued, is the user co-speccing a
-forward-back or direct chrome app (then delegate to `wizard-interviewer`).
+**Immediate next action: none forced — every display axis box is covered, and the menu + forward-back chrome
+sub-axes are both exercised (#11, #12).** #11 (`complete` 2026-06-23, after DQ-37) ticked chrome
+`view:multi-nav` via the **menu** branch, closing the last open axis; #12 (`complete` 2026-06-24) exercised
+its **forward-back** sub-axis. The sole residual is *sub-axis* depth: DQ-37 ratified a three-subtype chrome
+vocabulary (`menu` / `forward-back` / `direct`); `menu` (#11) and `forward-back` (#12) are now exercised —
+only **`direct`** remains **authored-ahead** (in `schema/v0.md` `bindings.nav.links` + `wizard-flow.md` T10)
+but un-exercised, wanting its own forcing example (a direct-link app — a few fixed view→view links carrying
+no parameter). That is optional depth, not an open box. There is no `pre-spec` app left to delegate; the next
+move, if pursued, is the user co-speccing a `direct` chrome app (then delegate to `wizard-interviewer`).
 
 > **2026-06-21 — origin debt closed by the DQ-35 collapse.** `origin:inlay` was reframed onto **#7**
 > (its streak-calendars; see the #7 note below). The former `origin:community-template` value was
@@ -208,9 +229,10 @@ unparameterized, so it was corrected to a drill-down. #7 therefore ticks `card:c
 **`origin:inlay`** (display) as its genuine new axes; `view:multi` is **not** covered by #7. Coverage
 entered. See `examples/apps/07-habit-tracker.md` *Established (run output)*.
 
-Remaining **coverage debt** (after #11 closed chrome `view:multi-nav` on 2026-06-23, menu branch): **none at
-the axis-box level** — every display axis is covered. Only *sub-axis* depth remains: the **forward-back** and
-**direct** chrome subtypes (DQ-37) are authored-ahead but unexercised, each wanting its own forcing example.
+Remaining **coverage debt** (after #11 closed chrome `view:multi-nav` on 2026-06-23, menu branch, and #12
+exercised the forward-back sub-axis on 2026-06-24): **none at the axis-box level** — every display axis is
+covered. Only *sub-axis* depth remains: the **`direct`** chrome subtype (DQ-37) is authored-ahead but
+unexercised, the last nav subtype wanting its own forcing example (menu = #11, forward-back = #12).
 
 ## Run protocol (block-on-Red)
 
