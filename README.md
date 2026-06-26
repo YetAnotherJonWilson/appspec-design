@@ -42,15 +42,33 @@ is complete.** After the **2026-06-21 origin collapse (DQ-35)** folded `origin:i
 chrome vocabulary (`menu` / `forward-back` / `direct`); #11 exercised `menu`, and the two post-slate forcing
 examples **#12** (guided walkthrough — `forward-back`) and **#13** (product landing microsite — `direct`),
 both `complete` 2026-06-24, exercise the remaining two subtypes. **The nav family is complete down to every
-sub-axis.** The one remaining residual is the **A8 data-origin open bottom**: the **2026-06-26 DQ-38** opened
-`origin.kind` to `seeded | generated | community` (the schema bottom is now closed), and two run-ready forcing
-examples — **#14 (`origin:generated`)** and **#15 (`origin:community`)** — are drafted to exercise the new
-values (coverage-pending their runs). Tracked in `examples/queue.md` *Next up* and the coverage matrix. The
+sub-axis.** The last residual — the **A8 data-origin open bottom** — is now closed too: the **2026-06-26
+DQ-38** opened `origin.kind` to `seeded | generated | community`, and the two post-slate forcing examples
+**#14 (`origin:generated`)** and **#15 (`origin:community`)** both **ran fully Green on 2026-06-26**, ticking
+the two new values. **Every axis value, committed combo, and chrome sub-axis now has a `complete` example, and
+the coverage matrix carries no residual debt — nothing in `examples/queue.md` is runnable.** A future example
+would run only if a decision (re)opens an axis (e.g. lifting OQ7 per-record provenance, or a new
+field-type/construct). The
 method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-06-26 — A8 open bottom opened (DQ-38) + T0 fit framing (DQ-39); #14/#15 drafted run-ready.** Co-speccing
+**2026-06-26 (later) — #14 + #15 complete; A8's open bottom is closed; no new Red.** The two post-slate
+forcing examples ran fully Green over the already-propagated DQ-38 vocabulary (the #13 posture — no decision
+forced, none queued), each the #8 single-writer owned-editable base plus exactly one new origin factor. **#14**
+(AI flashcard deck) ticks **`origin:generated`** — `dt-card.origin = {kind:"generated", source:{name:"AI
+flashcard generator"}}` (`ref` absent ⇒ first-party built-in generator), `c-generate` realized
+`componentType:"open"` (the #3 generate-trigger pattern), prompt-only so `derivesFrom`-on-origin stays
+deferred. **#15** (community cookbook) ticks **`origin:community`** — `dt-recipe.origin = {kind:"community",
+source:{name:"community recipes"}}` (`ref` absent — the `kind` carries the distinctness), `c-community-import`
+realized `componentType:"open"` (the fork-picker). Both authored 1 answer · 3 reqs · 1 data type · **0
+methods** · 3 components · 1 view, emitted self-contained AppSpecs, entered coverage. All honesty lines held:
+generated/community are owned/editable (empty `methods[]`, no `served:"computed"`/`served:"appview"`), distinct
+from each other and from `seeded`, and browse = a fork picker, not a standing `read-appview`. **With both,
+every A8 origin value (`manual`/`seeded`/`generated`/`community`) is exercised and the matrix carries no
+residual debt.** No schema/flow shape change (the vocabulary was authored-ahead in DQ-38).
+
+**2026-06-26 — A8 open bottom opened (DQ-38) + T0 fit framing (DQ-39); #14/#15 co-specced run-ready.** Co-speccing
 two new forcing examples for A8's last residual closed both open-bottom data-origin values. **DQ-38** opens
 `origin.kind` from the fixed `"seeded"` to **`seeded | generated | community`**, reusing the `source:{name, ref?}`
 sub-object unchanged — the materialized-into-owned siblings of `served:"computed"` / `served:"appview"` (as
@@ -62,10 +80,10 @@ T17). **DQ-39** adds **T0 — Fit framing**: a non-blocking front-of-flow preamb
 the Wizard builds the **PDS-data layer** (*what* data + *how* it's viewed/interacted) — the app-level statement
 of the meta-pattern — and handing the creator a **spine vs. side-organ** fit test (the graphics-heavy-game-
 with-high-scores being the canonical poor fit). **#14 (AI flashcard deck → `generated`, prompt-only)** and
-**#15 (community cookbook → `community`)** are drafted `pre-spec`/run-ready, each isolating one new factor over
-the #8 base; expect Green (the #13 posture). A8 is now schema-closed; the two coverage ticks are example-gated
-on those runs. The `derivesFrom`-on-origin question (generation reading PDS data as input) is deliberately
-deferred — #14 stays prompt-only — awaiting a future forcing example.
+**#15 (community cookbook → `community`)** were co-specced `pre-spec`/run-ready, each isolating one new factor
+over the #8 base; both then ran fully Green (see the completion entry above). The `derivesFrom`-on-origin
+question (generation reading PDS data as input) is deliberately deferred — #14 stays prompt-only — awaiting a
+future forcing example.
 
 **2026-06-24 — #12 + #13 complete; the chrome nav family is fully exercised; no new Red.** Two post-slate
 forcing examples closed the two chrome nav subtypes DQ-37 left authored-ahead. **#12** (guided walkthrough /
@@ -260,12 +278,14 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 `examples/queue.md` holds the live run-state; `notes/decisions.md` stays the ratified log the
 user promotes surfaced decisions into.
 
-**To resume:** read `examples/queue.md` (run-state + what's next — the original nine-app slate plus post-slate
-forcing examples #10–#13 are all `complete`; **the immediate next action is to run `#14` (`origin:generated`)
-and `#15` (`origin:community`), both `pre-spec`/run-ready**, which close A8's last residual — the data-origin
-open bottom — expecting Green over the propagated DQ-38, the #13 posture; either order, no prereqs), then
+**To resume:** read `examples/queue.md` (run-state + what's next — the original nine-app slate plus all
+post-slate forcing examples #10–#15 are now `complete`; **nothing in the queue is runnable** — every axis
+value, committed combo, and chrome sub-axis has a `complete` example, and **A8's data-origin open bottom is
+closed** (`manual`/`seeded`/`generated`/`community` all exercised, #14/#15 ran fully Green 2026-06-26), so the
+coverage matrix carries no residual debt; the next run happens only if a decision (re)opens an axis — e.g.
+lifting OQ7 per-record provenance, or a new field-type/construct), then
 `notes/decisions-queue.md` (every Red is `promoted`/`dropped`/`superseded`/`re-resolved`/`ratified` — **no
-open Reds**, so nothing blocks #14/#15). Then `notes/decisions.md` (ratified decisions; the **most recent are
+open Reds**). Then `notes/decisions.md` (ratified decisions; the **most recent are
 the 2026-06-26 pair — DQ-38 (A8 `origin.kind` opened to `seeded | generated | community`) and DQ-39 (T0 fit
 framing — the Wizard builds the PDS-data layer; spine-vs-side-organ)**, atop DQ-37 (2026-06-23, chrome nav
 config) and the 2026-06-22 pair DQ-36 / DQ-26-re-resolved; the 2026-05-31 four-category refactor is still the

@@ -1,9 +1,14 @@
 # Example #15 — Community cookbook (community origin)
 
-**Status: `pre-spec`** — co-specified 2026-06-25; interview not yet run. Post-slate forcing example for the
-second of A8's two open-bottom data-origin values: **`origin:community`**. Isolation-clean — a single-writer
-owned editable collection (the #8 / #1 base) whose **only** new factor is that its records are **forked from
-the open peer network** rather than hand-authored, seeded from one feed, or generated.
+**Status: `complete`** — run 2026-06-26, **fully Green, no Reds** (the #13 / #14 posture — Green over the
+authored-ahead, propagated DQ-38 `community` origin). Self-contained `15-community-cookbook.appspec.json`
+emitted; A8 `origin:community` coverage entered. With #14 (`generated`), **A8's open bottom is now fully
+closed** — all four origin values (`manual` / `seeded` / `generated` / `community`) are exercised.
+
+Post-slate forcing example for the second of A8's two open-bottom data-origin values: **`origin:community`**.
+Isolation-clean — a single-writer owned editable collection (the #8 / #1 base) whose **only** new factor is
+that its records are **forked from the open peer network** rather than hand-authored, seeded from one feed, or
+generated.
 
 **Rests on two ratified, PROPAGATED rulings (DQ-38, 2026-06-26) — run-ready.** Both settled in discussion,
 ratified, and propagated:
@@ -160,12 +165,55 @@ never invent the shape:
   value — `seeded` = #8, `generated` = #14, this = `community`), and note that with #14 + #15 **A8's open
   bottom is closed** — all four origin values (`manual` / `seeded` / `generated` / `community`) are exercised.
 
+## Established (run output)
+
+**Run 2026-06-26 — fully Green, no Reds.** Self-contained AppSpec at
+`examples/apps/15-community-cookbook.appspec.json`. The #8 single-writer owned-editable base + exactly one
+new factor (`origin:community`), the #14 shape with the sibling origin value swapped. Chain resolved
+end-to-end: **1 answer → 3 requirements → 1 data type → 0 methods → 3 components → 1 view.**
+
+- **T0 (no mutation):** PDS data is the spine — own/edit/cook a Recipe collection; the community fork is one
+  ingestion path into it (good fit, not a side-organ). Advisory only.
+- **T1 — archetype `do-led`** (building/owning the cookbook is the value; browse-and-fork is ingestion, not
+  a standing read).
+- **T2 — `a1`** (verbatim co-spec intent).
+- **T3 / T3.5 — `a1` broken down (`card:answer-fanout`):**
+  - **`r1` `do-data`** — "fork community recipes into my cookbook" (community-ingestion affordance; data
+    substrate, user actor; backed by the `origin:community` type, **not** a method).
+  - **`r2` `do-data`** — "write, edit, and delete my own recipes" (owned-editable; the materialization proof
+    + mixed origin — a from-scratch recipe carries no origin mark).
+  - **`r3` `read`** — "browse my cookbook" (direct read of the owned collection).
+- **Data-modeling sub-flow → `dt-recipe`** (`Recipe`): T7 `cardinality:"collection"`; T8 name `Recipe`; T13
+  `topology:"single-writer"` (no T14 — single-writer doesn't merge); **T17 `origin:{ kind:"community",
+  source:{ name:"community recipes" } }`** — `ref` absent (co-spec names no concrete recipe-lexicon NSID;
+  the kind value carries the distinctness, as #8/#14 left `ref` absent). Fields (all co-spec-named):
+  `title:text!`, `ingredients:text!`, `steps:text!`, `servings:number?`.
+- **T15 — one component per requirement** (no do-ui input folding). **T12 realizations:**
+  - **`c-community-import`** — binds `r1`+`dt-recipe`; `componentType:"open"`, **accepted as terminal** (the
+    #14 `c-generate` / #3 `c-timer` pattern — no closed `componentType` covers a fork picker / community
+    browse-and-adopt). The browse is the fork picker, not a standing read-appview. Open ⇒ no `origin`.
+  - **`c-recipe-form`** — binds `r2`+`dt-recipe`; `componentType:"form"`, `origin:"first-party"`. The
+    materialization proof (editing a forked recipe sticks; a from-scratch recipe is unmarked).
+  - **`c-recipe-list`** — binds `r3`+`dt-recipe`; `componentType:"list"`, `origin:"first-party"`. Direct read.
+- **View — `v-cookbook` (`view:single`)** holds all three components. No nav (T10 not triggered — single
+  view), no `parameterizes`.
+
+**All THREE honesty lines held.** (1) community ≠ `appview` — forked recipes are owned/editable copies on
+`dt-recipe.origin`, single-writer; `methods[]` is empty, no `served:"appview"`. (2) community ≠ `seeded` —
+the source is the open peer network browsed-and-forked (selective per-record fork from many peers), so a
+**distinct** `kind:"community"`, not a `seeded` flavor. (3) the browse is the **fork picker** (selection-time
+ingestion affordance, the `open`-terminal `c-community-import`), **not** a standing `read-appview`
+requirement/component. The four latent micro-Reds (community↔appview collapse, community↔seeded collapse,
+browse-as-standing-read-appview, per-record provenance/attribution) were **held, not forced or queued** —
+none invented, none triggered.
+
+**Coverage:** ticks **A8 `origin:community`** (the second open-bottom value — `seeded` = #8, `generated` =
+#14, this = `community`). Re-exercises `arch:do-led`, `req:do-data`, `req:read`, `data:new-lexicon`,
+`topology:single-writer`, `origin:first-party`, `card:answer-fanout`, `origin:manual` (the from-scratch
+recipes, unmarked). With #14, **A8's open bottom is closed** — all four origin values exercised.
+
 ## Resume here
 
-**`pre-spec` — not yet run; run-ready.** Co-spec drafted 2026-06-25 on the **community = others' public
-records forked into an owned editable collection** + **distinct `kind:"community"`** rulings, now ratified +
-propagated (DQ-38, 2026-06-26: decisions.md + schema/v0.md + wizard-flow.md — shared with #14's generated
-resolution, since both open the same `origin.kind` enum). **Next action:** (1) delegate this file to the
-`wizard-interviewer` under block-on-Red (expect fully Green — the #13 posture); (2) on a Green run, emit
-`15-community-cookbook.appspec.json` and enter coverage (`origin:community`). Sibling example **#14 (AI
-flashcard deck)** closes the other half of A8's open bottom; together they close it.
+**`complete`** — nothing left to run. A8's open bottom is fully closed (`manual` / `seeded` / `generated` /
+`community` all exercised); the matrix carries no residual coverage debt. The self-contained AppSpec is at
+`examples/apps/15-community-cookbook.appspec.json`.
