@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-06-24._
+_Updated 2026-06-26._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -41,11 +41,31 @@ is complete.** After the **2026-06-21 origin collapse (DQ-35)** folded `origin:i
 `view:multi-nav`** — both on 2026-06-23 — **every display axis box is now covered.** DQ-37 (2026-06-23) ratified a three-subtype
 chrome vocabulary (`menu` / `forward-back` / `direct`); #11 exercised `menu`, and the two post-slate forcing
 examples **#12** (guided walkthrough — `forward-back`) and **#13** (product landing microsite — `direct`),
-both `complete` 2026-06-24, exercise the remaining two subtypes. **The nav family is now complete down to
-every sub-axis; there is no residual coverage debt.** Tracked in `examples/queue.md` *Next up* and the
-coverage matrix. The method-side engine-location (DQ-26), reopened
+both `complete` 2026-06-24, exercise the remaining two subtypes. **The nav family is complete down to every
+sub-axis.** The one remaining residual is the **A8 data-origin open bottom**: the **2026-06-26 DQ-38** opened
+`origin.kind` to `seeded | generated | community` (the schema bottom is now closed), and two run-ready forcing
+examples — **#14 (`origin:generated`)** and **#15 (`origin:community`)** — are drafted to exercise the new
+values (coverage-pending their runs). Tracked in `examples/queue.md` *Next up* and the coverage matrix. The
+method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
+
+**2026-06-26 — A8 open bottom opened (DQ-38) + T0 fit framing (DQ-39); #14/#15 drafted run-ready.** Co-speccing
+two new forcing examples for A8's last residual closed both open-bottom data-origin values. **DQ-38** opens
+`origin.kind` from the fixed `"seeded"` to **`seeded | generated | community`**, reusing the `source:{name, ref?}`
+sub-object unchanged — the materialized-into-owned siblings of `served:"computed"` / `served:"appview"` (as
+`seeded` is of `read-appview`): **`generated`** = engine-as-source (`source.ref` = engine DID; absent ⇒
+first-party generator), **`community`** = others' public records forked into an owned editable collection
+(distinct `kind`; the data analog of the `inlay` register), kept distinct from `appview` (owned/editable, not
+live-aggregated). Per-record provenance/attribution stays OQ7. Fully propagated (schema/v0.md + wizard-flow.md
+T17). **DQ-39** adds **T0 — Fit framing**: a non-blocking front-of-flow preamble (no schema, no node) stating
+the Wizard builds the **PDS-data layer** (*what* data + *how* it's viewed/interacted) — the app-level statement
+of the meta-pattern — and handing the creator a **spine vs. side-organ** fit test (the graphics-heavy-game-
+with-high-scores being the canonical poor fit). **#14 (AI flashcard deck → `generated`, prompt-only)** and
+**#15 (community cookbook → `community`)** are drafted `pre-spec`/run-ready, each isolating one new factor over
+the #8 base; expect Green (the #13 posture). A8 is now schema-closed; the two coverage ticks are example-gated
+on those runs. The `derivesFrom`-on-origin question (generation reading PDS data as input) is deliberately
+deferred — #14 stays prompt-only — awaiting a future forcing example.
 
 **2026-06-24 — #12 + #13 complete; the chrome nav family is fully exercised; no new Red.** Two post-slate
 forcing examples closed the two chrome nav subtypes DQ-37 left authored-ahead. **#12** (guided walkthrough /
@@ -240,19 +260,19 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 `examples/queue.md` holds the live run-state; `notes/decisions.md` stays the ratified log the
 user promotes surfaced decisions into.
 
-**To resume:** read `examples/queue.md` (run-state + what's next — **the original nine-app slate plus the
-post-slate forcing examples #10–#13 are all `complete`; the coverage matrix carries no residual debt**, so
-there is no queued example to run; the next move is a *new* forcing example for a future uncovered axis — the
-nearest candidates being the data-origin values `generated` / `community`, which need a data app with a real
-provenance story), `notes/decisions-queue.md` (every Red is `promoted`/`dropped`/`superseded`/`re-resolved`/
-`ratified` — no open Reds), then `notes/decisions.md` (ratified decisions; the **most recent is DQ-37
-(2026-06-23 — chrome nav config: a per-subtype `bindings.nav` object discriminated by `navControlType` ∈
-`menu | forward-back | direct`, now all three exercised by #11/#12/#13)**, atop the 2026-06-22 pair — DQ-36
-(view audience is implied by topology, not declared) and DQ-26 re-resolved (computed engine = a callable
-service via `methods[].servedBy:<DID>`); the 2026-05-31 four-category refactor is still the foundational
-*conceptual* entry) and the matched `schema/v0.md` + `notes/wizard-flow.md` pair — what a document *can be*,
-and the dialog flow that *produces* one. Before delegating any future run, confirm the flow reflects the
-latest ratified decisions (it lags them until propagated — schema/flow are in sync as of 2026-06-24).
+**To resume:** read `examples/queue.md` (run-state + what's next — the original nine-app slate plus post-slate
+forcing examples #10–#13 are all `complete`; **the immediate next action is to run `#14` (`origin:generated`)
+and `#15` (`origin:community`), both `pre-spec`/run-ready**, which close A8's last residual — the data-origin
+open bottom — expecting Green over the propagated DQ-38, the #13 posture; either order, no prereqs), then
+`notes/decisions-queue.md` (every Red is `promoted`/`dropped`/`superseded`/`re-resolved`/`ratified` — **no
+open Reds**, so nothing blocks #14/#15). Then `notes/decisions.md` (ratified decisions; the **most recent are
+the 2026-06-26 pair — DQ-38 (A8 `origin.kind` opened to `seeded | generated | community`) and DQ-39 (T0 fit
+framing — the Wizard builds the PDS-data layer; spine-vs-side-organ)**, atop DQ-37 (2026-06-23, chrome nav
+config) and the 2026-06-22 pair DQ-36 / DQ-26-re-resolved; the 2026-05-31 four-category refactor is still the
+foundational *conceptual* entry) and the matched `schema/v0.md` + `notes/wizard-flow.md` pair — what a document
+*can be*, and the dialog flow that *produces* one. Before delegating any future run, confirm the flow reflects
+the latest ratified decisions (it lags them until propagated — **schema/flow are in sync as of 2026-06-26**,
+DQ-38 in T17 + DQ-39 as T0).
 
 ## Why a separate repo
 

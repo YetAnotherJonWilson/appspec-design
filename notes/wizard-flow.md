@@ -108,6 +108,17 @@ read path is a place-list→place-detail **drill-down** (view-target), the write
 naming the place-selection affordance. (4) T14's "appview identity deferred" note is retired —
 appview identity is owned `Place` data referenced cross-repo (DQ-22), no merge identity.
 
+**Update 2026-06-26 (DQ-38 / DQ-39):** incorporated. (1) **T17 generalized** from the seed-only origin to
+the full non-manual origin choice — `manual` (default) / `seeded` / `generated` / `community` — with the
+`generated` (engine-as-source, `source.ref` = engine DID; absent ⇒ first-party generator) and `community`
+(forked-into-owned from the open peer network, `source.ref` = the lexicon NSID peers publish) mutation
+branches + three honesty lines keeping each origin distinct from its read-side sibling (DQ-38; closes A8's
+open bottom at the schema level). (2) New front-of-flow framing step **T0 — Fit framing & scope-setting**
+(DQ-39): a non-blocking, no-mutation preamble before T1 that states what the Wizard builds (the PDS-data
+layer — *what* data + *how* it's viewed/interacted), names the honesty boundary (apps whose core is far from
+PDS data, or where PDS is a small slice, are poorly served — the rest is the developer's), and frames the
+interview around the data. The app-level statement of the meta-pattern.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -166,9 +177,42 @@ Each template specifies:
 
 Numbered for reference, not for order. Order is determined by the worklist at runtime.
 
+### T0 — Fit framing & scope-setting  *(grounded — decisions.md 2026-06-26 / DQ-39; the app-level statement of the meta-pattern)*
+
+- **Trigger:** new empty spec — fires **before T1**, the first thing a session shows. Queued once, at intake.
+- **Purpose:** set expectations and let a creator self-select *before* the interview invests in modeling.
+  Frames the whole session: the Wizard builds the **PDS-data layer** of an app — *what* data the app needs,
+  and *how* that data is viewed and interacted with (including appview / other public PDS data). It does
+  **not** build the non-data bulk of an app (rendering engines, game loops, real-time, client business
+  logic) — that is the developer's, the same boundary the **meta-pattern** draws per-feature ("the
+  sync/generate logic is implementation"), stated here once for the whole app.
+- **Prompt (framing, then a soft self-check):** "This builder helps you design the part of your app that
+  works with data in AT Protocol repos — what data it needs, and how people view and act on it. The closer
+  that is to the heart of your app, the more this builder does for you. **Is working with PDS data the core
+  of your app, or a smaller side feature?**" *(phrasing TBD)*
+- **Response mode:** `free-text` (or a light `closed-choice`: *core* / *one of several parts* / *a small
+  feature*) — **advisory only**. Not recorded in the spec.
+- **Mutation:** **none.** T0 produces no node and sets no field — it is pure framing/onboarding, never a
+  schema construct (so it imposes nothing on `schema/v0.md`). This is deliberate: the fit judgment is the
+  user's, the Wizard only informs it.
+- **Soft gate, not a hard one.** The Wizard cannot measure "what fraction of the app is PDS interaction," and
+  a hard reject would be brittle and presumptuous. T0 **informs and lets the user decide** — it never blocks
+  entry. Two failure modes it guards against, both by framing: (i) **wrong tool** — the app's value is not
+  PDS data at all (e.g. a graphics-heavy game that uses a PDS only to store high scores: the Wizard would
+  build the leaderboard lexicon and *nothing of the game*); (ii) **right tool, manage expectations** — the
+  app *is* PDS-data-centric but has substantial non-data parts; the Wizard builds the data spine, the
+  developer builds the rest.
+- **The discriminator it hands the creator — spine vs. side-organ.** A good fit is one where the PDS data is
+  the app's **spine** (the do-led / know-led / mixed archetypes all assume this); a poor fit is one where
+  data is a **side-organ** bolted onto a non-PDS product. *Origin does not change which side you are on* — an
+  AI-`generated` or `community`-forked collection is a good fit exactly when that collection is the spine
+  (e.g. #14's flashcard deck — own / edit / study a card collection, generation merely one ingestion path
+  into it), and a poor fit when the generation/ingestion *is* the product and the PDS write is incidental.
+- **Queues:** T1 (pick an archetype) — unconditionally; T0 only frames, it never diverts the flow.
+
 ### T1 — Onboarding: pick an archetype  *(directly grounded — `arch:*` axis)*
 
-- **Trigger:** new empty spec.
+- **Trigger:** new empty spec, **after T0's framing.**
 - **Prompt:** "What kind of app is this — one where users mainly *do something*, one
   where users mainly *learn or look something up*, or one where both matter?"
   *(phrasing TBD)*
@@ -467,29 +511,51 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   **cross-repo** by AT-URI; the appview groups reviews by that reference. No `mergeIdentity` on
   appview types. If #9 surfaces a genuinely new identity need, extend additively as before.
 
-### T17 — Declare a data type's record origin (seed-into-owned)  *(grounded — decisions.md 2026-06-14 / DQ-30; advances OQ6's seed branch, discharges DQ-27)*
+### T17 — Declare a data type's record origin (non-manual: seeded / generated / community)  *(grounded — decisions.md 2026-06-14 / DQ-30 + 2026-06-26 / DQ-38; resolves OQ6, discharges DQ-27)*
 
 - **Trigger:** an **owned** DataType node (`source:"new"`) whose co-spec says its records come from a
-  **non-manual** source — i.e. are **seeded from an external source** into this editable collection (#8's
-  `Event`s seeded from a subscribed events feed). Queued by T13; a peer of T13/T14 in the data-modeling
-  sub-flow. **Not fired for manually-authored types** — manual is the unmarked default (no `origin`), so
-  the common case (groceries, reviews, ratings) never reaches T17. **Not fired for live-external reads** —
-  those are `topology:"read-appview"` (T13), read-only and not materialized, a different thing.
+  **non-manual** source — they are **materialized into this editable collection** from somewhere. Queued by
+  T13; a peer of T13/T14 in the data-modeling sub-flow. **Not fired for manually-authored types** — manual is
+  the unmarked default (no `origin`), so the common case (groceries, reviews, ratings) never reaches T17.
+  **Not fired for live-external reads** — those are `topology:"read-appview"` (T13), read-only and not
+  materialized, a different thing.
 - **Prompt:** "Where do this type's records come from?" → default **"I add them myself"** (manual; leave
-  `origin` absent) vs **"seeded from an external source"** (→ author `origin`).
-- **Response mode:** `closed-choice` (manual / seeded), then `free-text` for the source label + optional
-  reference.
-- **Mutation (seeded case):** sets `dataTypes[].origin = { kind:"seeded", source:{ name, ref? } }`. `name`
-  = the declared source; `ref` = an opaque pointer (URI/feed/NSID, ATProto or not). The type stays
-  `source:"new"` + its T13 topology (single-writer for #8) — records are **owned and editable**; seeding
-  only populates them, and manual additions remain allowed (mixed origin needs no per-record mark).
-- **Scope (guardrail):** T17 declares the **origin only**. The fetch/parse/match logic is **implementation**
-  (meta-pattern); **refresh / re-sync / dedup-on-edit / notifications** are **OQ7-deferred** (v0 models a
-  one-time seed). Future origins (`"generated"` = AI, `"community"`) are open-bottom — each awaits its own
-  forcing example, not added speculatively.
-- **Relationship:** the seed/owned **sibling of `read-appview`** — same external source, but materialized
-  into an editable owned collection rather than read live. Discharges **DQ-27** (#9's deferred
-  seed-into-owned); #9 stays `complete` on its live branch and may optionally adopt this later.
+  `origin` absent) vs three non-manual origins (DQ-38):
+  - **"seeded from an external source"** — one external feed/source streams records in (#8). (DQ-30)
+  - **"generated by an engine"** — an AI/generating engine produces records into the collection (#14). (DQ-38a)
+  - **"forked from the community"** — the user browses peers' public records and forks chosen ones in (#15).
+    (DQ-38b)
+- **Response mode:** `closed-choice` (manual / seeded / generated / community), then `free-text` for the
+  source label + (kind-dependent) reference.
+- **Mutation (non-manual cases):** sets `dataTypes[].origin = { kind, source:{ name, ref? } }`. The type
+  stays `source:"new"` + its T13 topology (single-writer) — records are **owned and editable**; the origin
+  only *populates* them, and manual additions remain allowed (mixed origin needs no per-record mark). `name` =
+  the human label; **`ref` is read per kind** (DQ-38):
+  - `seeded` → `ref` = a feed/URI/NSID (opaque pointer; may be absent if the co-spec names no concrete
+    service, as #8).
+  - `generated` → `ref` = the generating engine's **DID** (the `servedBy` callable-service addressing of
+    DQ-26); **absent ⇒ a first-party built-in generator** (DQ-26's runnable default — the foregrounded no-code
+    path). The engine **is** the source.
+  - `community` → `ref` = the **lexicon NSID** peers publish (browsed and forked).
+- **Scope (guardrail):** T17 declares the **origin only**. The fetch/parse/match/**generate** logic is
+  **implementation** (meta-pattern); the generation **input** (a topic/prompt) and the community **browse**
+  surface are runtime (a prompt is a runtime parameter; the browse is the fork picker, consulted at adoption
+  time — *not* a standing `read-appview` requirement). **Refresh / re-sync / dedup-on-edit / per-record
+  provenance / attribution / notifications** are **OQ7-deferred** (v0 models a one-time seed/generate/fork).
+  Do **not** add a schema field for the prompt, the model, the engine params, or fork attribution.
+- **Honesty lines (keep each origin distinct from its read-side sibling — DQ-38):**
+  - `generated` ≠ `served:"computed"` — generated records are **owned/editable, materialized**; a computed
+    method **derives on read** and stores nothing the user edits. Test: *after it lands, is the record
+    owned-and-editable or recomputed-on-read?* No `methods[]` node for a generated origin.
+  - `community` ≠ `served:"appview"` — forked records are **owned editable copies in the user's repo**; an
+    appview **live-aggregates** peers' records, owning nothing. No `served:"appview"` for a community origin.
+  - `community` ≠ `seeded` — `community` is **selective per-record fork from many peers**; `seeded` is a
+    **stream from one source**. Distinct `kind`, not a `seeded` flavor.
+- **Relationship:** each non-manual origin is the **materialized-into-owned sibling** of a read-side
+  construct — `seeded`:`read-appview`, `generated`:`served:"computed"`, `community`:`served:"appview"` (the
+  last being the data analog of the `inlay` open-community component register, DQ-7). Discharges **DQ-27**
+  (#9's deferred seed-into-owned); #9 stays `complete` on its live branch and may optionally adopt `seeded`.
+  With #14/#15 run, A8's open bottom is **closed** (DQ-38 closed it at the schema level).
 
 ### T10 — Navigation sub-flow: chrome navigation over the views  *(grounded — decisions.md 2026-05-27 / DQ-6; inherited navigation-subtypes)*
 
@@ -736,7 +802,8 @@ diagram. Everything after T3 returns to worklist-driven dispatch.
 
 ```mermaid
 flowchart TD
-  Start([new spec]) --> T1[T1: pick archetype]
+  Start([new spec]) --> T0["T0: fit framing (no node, advisory)"]
+  T0 --> T1[T1: pick archetype]
   T1 -->|do-led| T2d[T2: ask for a do-intent]
   T1 -->|know-led| T2k[T2: ask for a know-intent]
   T1 -->|mixed| T2m[T2: ask for either]

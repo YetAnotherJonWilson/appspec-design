@@ -2396,3 +2396,42 @@ linked OQ/P, without replaying the run.
   the chrome `view:multi-nav` coverage tag (the **last** open display axis on the slate — see
   `coverage-matrix.md` / `examples/queue.md` *Coverage debt*). Generalizes to every future chrome-nav app
   (forward-back wizards, tabbed apps). Does **not** block the Green prefix, which is fully built.
+
+### DQ-38 — A8 open bottom: how are `origin:generated` and `origin:community` modeled?
+
+- **Raised by:** slate co-spec (`examples/apps/14-ai-flashcard-deck.md` + `15-community-cookbook.md`) —
+  2026-06-26. **Design-discussion-surfaced, not a block-on-Red run** (co-speccing the two A8 forcing
+  examples; the user ratified the resolution in discussion). Logged here for ledger completeness.
+- **Status:** promoted → `decisions.md` 2026-06-26.
+- **Resolution:** both are new values of the existing `origin.kind` enum (opened from fixed `"seeded"` to
+  `"seeded" | "generated" | "community"`), reusing the `source:{name, ref?}` sub-object unchanged — the
+  materialized-into-owned siblings of `served:"computed"` / `served:"appview"` (as `seeded` is of
+  `read-appview`). **`generated`** = engine-as-source (`source.ref` = engine DID; absent ⇒ first-party
+  generator). **`community`** = others' public records forked into an owned editable collection (`source.ref`
+  = the lexicon NSID peers publish); a **distinct kind** (selective per-record fork ≠ a one-feed stream),
+  kept distinct from `appview` (forked copies are owned/editable, not live-aggregated). Per-record
+  provenance/attribution stays OQ7. Closes A8's open bottom at the schema level (coverage ticks gated on the
+  #14/#15 runs).
+- **Maps to:** OQ6 (closed at the schema level) / A8 (`coverage-matrix.md`); the `dataTypes[].origin`
+  sub-object (`schema/v0.md`) and T17 (`wizard-flow.md`).
+- **Propagated:** `decisions.md` (DQ-38), `schema/v0.md` (`origin.kind` opened), `wizard-flow.md` (T17 four-way
+  origin choice), `coverage-matrix.md` + `open-questions.md` (schema-resolved, coverage-pending).
+- **Blocks:** nothing — #14/#15 are now run-ready (expect Green, the #13 posture).
+
+### DQ-39 — Front-of-flow fit framing: should the Wizard set scope expectations before T1?
+
+- **Raised by:** slate co-spec (`examples/apps/14-ai-flashcard-deck.md`) — 2026-06-26. **Design-discussion-
+  surfaced, not a block-on-Red run** (the AI example raised *which apps are good Wizard candidates*; the user
+  ratified in discussion). Logged here for ledger completeness.
+- **Status:** promoted → `decisions.md` 2026-06-26.
+- **Resolution:** add a new front-of-flow step **T0 — Fit framing & scope-setting** before T1: a non-blocking,
+  **no-mutation** preamble stating the Wizard builds the **PDS-data layer** (*what* data + *how* it's
+  viewed/interacted) — the app-level statement of the meta-pattern. Soft gate, not hard (it informs, never
+  blocks entry); hands the creator the **spine vs. side-organ** discriminator (good fit = PDS data is the
+  app's spine; poor fit = a graphics-heavy game using a PDS only for high scores). Flow-only — **no schema
+  change** by construction.
+- **Maps to:** A2 archetype framing (`coverage-matrix.md`); the meta-pattern (`decisions.md` 2026-05-24);
+  `wizard-flow.md` only (T0 + onboarding Mermaid).
+- **Propagated:** `decisions.md` (DQ-39), `wizard-flow.md` (T0 template + `Start → T0 → T1` + Update note);
+  `schema/v0.md` untouched (intended).
+- **Blocks:** nothing.

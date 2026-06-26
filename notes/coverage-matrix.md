@@ -161,9 +161,14 @@ on `dataTypes[].origin` (absent ⇒ the unmarked manual default). Meaningful onl
 | `origin:manual` | Records are hand-authored by the user. The **unmarked default** — `origin` absent (every prior data app: groceries, reviews, ratings). |
 | `origin:seeded` | Records are **seeded from one external source** into this owned, editable collection (`origin:{kind:"seeded", source:{name, ref?}}`), alongside manual entry. The seed/owned sibling of `read-appview`. Set by T17. |
 
-**Open-bottom.** `kind:"generated"` (AI) and `kind:"community"` are future origin values, each awaiting
-its own forcing example (parked — not added speculatively). Re-sync / refresh of a seed is OQ7 (a
-one-time seed is modeled). First exercise: **#8's `dt-event`** (`origin:seeded`).
+**Closed-bottom as of DQ-38 (2026-06-26).** `kind:"generated"` (engine-as-source — `source.ref` = engine
+DID, absent ⇒ first-party generator) and `kind:"community"` (forked-into-owned from the open peer network —
+`source.ref` = the lexicon NSID peers publish) are now **resolved at the schema level**: each is a distinct
+`origin.kind` reusing the same `source:{name, ref?}` sub-object — the materialized-into-owned siblings of
+`served:"computed"` and `served:"appview"` respectively (as `seeded` is the sibling of `read-appview`).
+**Coverage ticks pending the runs:** #14 (AI flashcard deck → `generated`) and #15 (community cookbook →
+`community`), both `pre-spec`, run-ready. Re-sync / refresh / per-record provenance / attribution stay OQ7 (a
+one-time seed/generate/fork is modeled). First exercise: **#8's `dt-event`** (`origin:seeded`).
 
 ### Display — heterogeneous union (`display:union`)
 
@@ -346,7 +351,8 @@ method ships a runnable default so generation always yields a working app.
 **A8 — Data origin**
 - [x] `origin:manual` _(the unmarked default — every prior data app: #1/#2 grocery, #3 Preset/Sound/Video, #6 Review/Place, #9 Rating/Media; #8 — Deadline/TicketRelease/Todo/Note + Settings carry no `origin`; #10 — `Profile` carries no `origin`, the user authors their own profile)_
 - [x] `origin:seeded` _(#8 — `dt-event.origin = {kind:"seeded", source:{name:"subscribed events source"}}` via T17, DQ-30; seeded alongside manual entry in the same owned editable collection; the slate's first origin mark and the A8 data-origin axis exercise)_
-- [ ] `origin:generated` / `origin:community` — future open-bottom origin values, each awaiting a forcing example (parked by #8's co-spec; #8 adds one new origin only).
+- [ ] `origin:generated` _(schema-resolved by DQ-38, 2026-06-26 — engine-as-source; `dt-card.origin = {kind:"generated", source:{name}}`. Coverage tick **pending #14 (AI flashcard deck)**, `pre-spec`/run-ready.)_
+- [ ] `origin:community` _(schema-resolved by DQ-38, 2026-06-26 — forked-into-owned from the open peer network, distinct `kind`; `dt-recipe.origin = {kind:"community", source:{name, ref:<NSID>}}`. Coverage tick **pending #15 (community cookbook)**, `pre-spec`/run-ready.)_
 
 **Display — heterogeneous union (`display:union`) — first exercise.** #8's `c-calendar` merges
 `Event | Deadline | TicketRelease | Todo | Note` into one date-keyed surface via

@@ -338,6 +338,19 @@ seed). The 2026-06-04 sub-question — whether `read-appview` should have been a
 topology value — resolves **no**: live-external is read-only and not materialized, structurally distinct
 from a seeded owned collection; the two are siblings, not the same slot.
 
+Update 2026-06-26 (DQ-38 — OQ6 CLOSED at the schema level): the two residual open-bottom values are settled,
+each a distinct `origin.kind` reusing the same `source:{name, ref?}` sub-object (no new structure). **`generated`**
+= engine-as-source (`source.ref` = the engine's DID, the `servedBy`/DQ-26 addressing; absent ⇒ a first-party
+built-in generator) — the materialized-into-owned sibling of `served:"computed"`. **`community`** = others'
+public records forked into an owned editable collection (`source.ref` = the lexicon NSID peers publish), a
+**distinct kind** (selective per-record fork from many peers ≠ a one-feed stream) and the data analog of the
+`inlay` open-community component register — the materialized-into-owned sibling of `served:"appview"`, kept
+distinct from it (forked copies are owned/editable; appview is live/unowned). **A8 is now closed-bottom**
+(`manual` / `seeded` / `generated` / `community`). Coverage ticks are **example-gated**: #14 (AI flashcard
+deck → `generated`) and #15 (community cookbook → `community`), both `pre-spec`/run-ready. **Still OQ7:**
+refresh / re-sync / dedup-on-edit / **per-record provenance + fork attribution** (the `community`/`inlay`
+parallel makes attribution a natural future question) — v0 models a one-time seed/generate/fork.
+
 ## OQ7 — Background behavior: subscriptions and notifications
 
 Raised 2026-05-24, from the IRL-interests calendar ("subscribes to updates… via notifications

@@ -2276,4 +2276,139 @@ realized (menu branch), its landing view declared, its AppSpec emitted, and chro
   authored-ahead, awaiting a forcing example.
 - `examples/queue.md` + `README.md` — #11 row → `complete`; *Next up* + Current-status: the slate's last
   display axis is closed (only forward-back/direct chrome subtypes remain as authored-ahead, example-gated).
+
+## 2026-06-26 — A8 open bottom opened: `origin.kind` gains `generated` (engine-as-source) + `community` (forked-into-owned); distinct kinds, one shared sub-object (DQ-38)
+
+Closes the **A8 data-origin open bottom** that DQ-30 (2026-06-14) left parked. DQ-30 shipped the `origin`
+sub-object with one non-manual value (`seeded`) and named **`generated` (AI) / `community`** as future
+open-bottom `kind`s, each "awaiting its own forcing example." Co-speccing the two forcing examples — **#14
+(AI flashcard deck)** and **#15 (community cookbook)** — settled both values. They do **not** add new
+structure: each is a new value of the existing `origin.kind` enum, reusing the existing
+`source:{ name, ref? }` sub-object unchanged. The enum opens from the fixed `"seeded"` to
+**`"seeded" | "generated" | "community"`** (exactly the values the schema comment already anticipated).
+
+**The unifying frame — A8 marks *materialization into an owned, editable collection*.** Every A8 origin
+describes records that are **owned, single-writer, and editable** once they land — the user can edit and
+delete them, and manual additions are always allowed alongside (mixed origin, no per-record mark, DQ-30).
+What varies is **where the records came from before they were materialized**. This gives a clean parallel
+across the read-side / write-side line:
+
+| Records come from… | LIVE, unowned (read-side) | MATERIALIZED, owned & editable (A8 origin) |
+|---|---|---|
+| one external feed/source | — | **`seeded`** (#8) |
+| an external public appview | `read-appview` (#5/#9) | — *(materialized sibling = `seeded`)* |
+| an **engine / generator** | `served:"computed"` (#9 recommender) | **`generated`** (#14) |
+| the **open peer network** | `served:"appview"` aggregation (#6) | **`community`** (#15) |
+
+So `generated : served:"computed"` and `community : served:"appview"` are each a **materialized-into-owned
+sibling** of an existing read-side construct, exactly as `seeded` is the materialized sibling of
+`read-appview`. The discriminating test is the same in all three rows: **after it lands, is the record
+owned-and-editable (A8 origin) or recomputed/aggregated-on-read (a method)?**
+
+**Part (a) — `generated` = engine-as-source.** Records are produced by a generating **engine** into the
+owned collection. The engine **is** the source: `origin:{ kind:"generated", source:{ name, ref? } }` where
+`source.ref` = the engine's **DID** (the `servedBy` callable-service addressing of DQ-26 re-resolved
+2026-06-22), and **`ref` absent ⇒ a first-party built-in generator** (DQ-26's "every computed method ships a
+runnable default" — the foregrounded no-code path). The earlier "AI has no external source, the sub-object
+misfits" worry is dissolved: the engine is the source, addressed by DID like every other ATProto third-party
+service. **Boundary vs. `served:"computed"`:** a computed method *derives values on read* and stores nothing
+the user edits (recompute → different output); `generated` *materializes records once* into an editable
+collection the user then curates. The generation **input** (topic/prompt) is a **runtime parameter** and the
+generate logic is **implementation** (the meta-pattern) — the spec declares the origin only, never a
+prompt/model/params field.
+
+**Part (b) — `community` = others' public records forked into an owned editable collection.** The user
+**browses the open peer network, selects records, and forks them into their own collection**, where each is
+an ordinary owned editable copy (adjust it, delete it, write your own alongside). The **data analog of the
+`inlay` open-community *component* register** (DQ-7's two-register model) — the same open-bottom philosophy
+applied to records. `origin:{ kind:"community", source:{ name, ref } }` where `source.ref` = the **lexicon
+NSID peers publish**. **Two boundaries make `community` honest and distinct:**
+
+- **vs. `topology:appview` (#6) — closes the topology-collapse worry.** An appview *live-aggregates*
+  everyone's records server-side; the user **owns nothing** and the merge recomputes as repos change.
+  `community` **materializes a copy into the user's repo** — owned, editable, surviving the source. So
+  community origin is **not** a topology value and draws **no `served:"appview"` method**.
+- **vs. `seeded` (#8) — why a distinct `kind`, not a `seeded` flavor.** `seeded` subscribes to **one**
+  external source as a **stream**; `community` is **selective per-record fork from many peers** (curation is
+  the point). A distinct enum value is how the model signals "different ingestion *operation* → handle its
+  own way" (different T17 branch, different runtime). Routing the distinction through a new `source` sub-field
+  instead was **rejected**: it would split origin-discrimination across two places (`kind` *and* a source
+  flag), break the `seeded`/`generated`/`community` symmetry, and invite illegal combos to forbid. One
+  discriminator (`kind`), one uniform `source` shape.
+
+**Per-record provenance stays OQ7-parked for both.** "Which cards are AI vs hand-added" (#14) and "who did I
+fork this recipe from" (#15) are real future questions — the `community`/`inlay` parallel makes **attribution**
+especially natural — but neither is forced to tick its A8 value (mixed origin needs no per-record mark,
+DQ-30). v0 models a one-time generation/fork; refresh / re-sync / dedup / attribution remain **OQ7**.
+
+**What this closes.** A8 is now a **closed-bottom** axis at the schema level (`manual` default + `seeded` +
+`generated` + `community`); **OQ6 fully closes** once #14 + #15 run and enter coverage (the schema question is
+settled here; the coverage ticks are example-gated). No new construct, no top-level field — one enum opened,
+one sub-object reused. The finer **engine-interface mechanics** for `generated` (how a developer wires an
+external model component, how inputs/outputs thread the existing bindings) sit in the **implementation /
+meta-pattern** layer T17 already scopes out — being worked through alongside #14, but **not** schema the spec
+captures beyond the origin declaration + existing data-type/component binding edges.
+
+### To apply
+
+- `schema/v0.md` — `dataTypes[].origin`: open `kind` from the fixed `"seeded"` to
+  `"seeded" | "generated" | "community"`; document `source.ref` per kind (feed / engine DID / lexicon NSID),
+  `ref` absent on `generated` ⇒ first-party engine; keep the one-time-seed + OQ7 notes.
+- `notes/wizard-flow.md` — T17: generalize the prompt to the full origin choice (manual / seeded / generated /
+  community), add the `generated` and `community` mutation branches, keep the implementation + OQ7 guardrails.
+- `notes/coverage-matrix.md` — A8: note `generated` (#14) + `community` (#15) as the open-bottom values now
+  *resolved at the schema level*, coverage ticks **pending the #14/#15 runs**.
+- `notes/decisions-queue.md` — record DQ-38 as ratified/promoted (2026-06-26).
+- `notes/open-questions.md` — OQ6: schema question closed by DQ-38; mark coverage-pending on #14/#15.
+- `examples/apps/14-ai-flashcard-deck.md` + `examples/apps/15-community-cookbook.md` — drop the
+  "ratified-but-not-yet-propagated" prerequisite note; both are now run-ready (expect Green, the #13 posture).
+- `README.md` + `examples/queue.md` — *Next up*: #14/#15 `pre-spec`, run-ready; A8 schema bottom closed.
+
+## 2026-06-26 — T0 fit framing: a front-of-flow scope-setting preamble; the app-level statement of the meta-pattern (DQ-39)
+
+Adds the first **cross-cutting, non-example-specific** flow element — a framing step that sits above the
+whole interview rather than serving any one axis. Surfaced while co-speccing #14 (the AI app), which raised
+*which apps are legitimately good candidates for the Wizard*. The flow today dives straight into T1
+(archetype), silently assuming the app is data/content-centric; nothing states **what the Wizard is for** or
+lets a creator self-select out before modeling is invested.
+
+**The ruling.** The Wizard builds the **PDS-data layer** of an app — *what* data the app needs, and *how*
+that data is viewed and interacted with (including appview / other public PDS data). It does **not** build the
+non-data bulk of an app (rendering engines, game loops, real-time, client business logic). That is the
+**app-level statement of the meta-pattern**: we already say, per feature, "the sync/generate logic is
+implementation, out of scope"; T0 says the same once, up front, for the whole app — the Wizard models the
+PDS-data contract, everything else is the developer's.
+
+**Shape — a new front-of-flow step `T0`, before T1.**
+- **No schema.** T0 produces no node and sets no field — pure framing/onboarding, never a spec construct. It
+  imposes nothing on `schema/v0.md`; it lives only in `wizard-flow.md`.
+- **Soft gate, not hard.** The Wizard cannot measure "what fraction of the app is PDS interaction," and a hard
+  reject would be brittle/presumptuous. T0 **informs and lets the user decide** — it never blocks entry. It
+  guards two failure modes by framing: **(i) wrong tool** — the app's value is not PDS data at all (the
+  canonical case: a graphics-heavy game using a PDS only for high scores — the Wizard would build the
+  leaderboard lexicon and *nothing of the game*); **(ii) right tool, manage expectations** — the app *is*
+  PDS-data-centric but has substantial non-data parts; the Wizard builds the data spine, the developer builds
+  the rest.
+- **The discriminator it hands the creator — spine vs. side-organ.** A good fit is one where PDS data is the
+  app's **spine** (the A2 archetypes do-led / know-led / mixed all assume this); a poor fit is one where data
+  is a **side-organ** on a non-PDS product. This is the principled "what belongs here" answer A2 only implied.
+  **Origin does not change which side you are on** — an AI-`generated` or `community`-forked collection is a
+  good fit exactly when that collection is the spine (#14's flashcard deck: own / edit / study the cards,
+  generation merely one ingestion path into them), and a poor fit when the generation/ingestion *is* the
+  product and the PDS write is incidental. So T0 and DQ-38's origins reinforce each other: the new origins
+  widen *how* a collection gets populated without changing *whether* the app is a good Wizard fit.
+
+**Boundary / what T0 is not.** Not a hard qualifier, not a scoring rubric, not recorded in the spec, not a
+branch (it always queues T1). It is advisory framing only. A creator who self-assesses "small side feature"
+may still proceed — they have simply been told, honestly, how much of their app the Wizard will and won't
+build.
+
+### To apply
+
+- `notes/wizard-flow.md` — new **T0** template before T1 (done); onboarding Mermaid starts `Start → T0 → T1`;
+  Update note added.
+- `schema/v0.md` — **no change** (T0 is flow-only, by construction).
+- `notes/decisions-queue.md` — record DQ-39 as ratified/promoted (2026-06-26).
+- (Optional, future) `~/.claude/plans/wizard-strategy/declarative-framework.md` / `README.md` — the
+  PDS-data-layer framing is a candidate mission-statement line for the canonical strategy doc, not just T0.
 - `examples/queue.md` + `README.md` — #10 row + *Next up*: no anticipated Red; #10 runs Green.

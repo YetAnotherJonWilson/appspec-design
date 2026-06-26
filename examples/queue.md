@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-06-08._
+rather than guessing. _Updated 2026-06-26._
 
 ## Status legend
 
@@ -46,11 +46,25 @@ section — known stop points; a run may surface others.
 | 12 | Guided walkthrough / slideshow | `apps/12-guided-walkthrough.md` | `complete` | — | — | **Completion run 2026-06-24, fully Green — no Red** (the #10 / #11 posture over the authored-ahead DQ-37 forward-back vocabulary). Self-contained `12-guided-walkthrough.appspec.json` emitted. Dataless (`know-led`, no topology/dataTypes): `a1` → 4 `show` reqs (`r1`..`r4`) → 4 `contentNodes[]` content components (`c-step1`..`c-step4`, `origin:first-party`) → 4 views (`v-step1`..`v-step4`); `c-nav` realized on the **forward-back** branch — `componentType:"forward-back"`, `bindings.viewIds:[v-step1..v-step4]` + `bindings.nav:{navControlType:"forward-back", pageOrder:[v-step1..v-step4], landingViewId:"v-step1"}`, `prevLabel`/`nextLabel` omitted ⇒ Back/Next defaults. Honesty guardrail held — fixed authored sequence, no data / no `parameterizes`; a how-to *describes* actions but the app *presents* them ⇒ `show` (held against the imperative step phrasing). Three latent micro-Reds (end wrap-around, progress indicator, jump-to) did **not** block — none forced, none invented. **Ticks chrome `view:multi-nav` — `forward-back`** (the sibling of #11's menu), plus re-exercises `card:component-reuse` (`c-nav` in all four views), `card:answer-fanout` (a1 → r1..r4), `req:show`/`arch:know-led`/`data:dataless`/`card:zero-datatype`/`origin:first-party` (already covered). Leaves **`direct`** the last authored-ahead nav subtype un-exercised. |
 | 13 | Product landing microsite (direct cross-links) | `apps/13-landing-cross-links.md` | `complete` | — | — | **Completion run 2026-06-24, fully Green — no Red** (the #10 / #11 / #12 posture over the authored-ahead DQ-37 direct vocabulary). Self-contained `13-landing-cross-links.appspec.json` emitted. Dataless (`know-led`, no topology/dataTypes): `a1` → 3 `show` reqs (`r1`..`r3`) → 3 `contentNodes[]` content components (`c-home`/`c-features`/`c-pricing`, `origin:first-party`) → 3 views (`v-home`/`v-features`/`v-pricing`); `c-nav` realized on the **direct** branch — `componentType:"direct"`, `bindings.viewIds:[v-home,v-features,v-pricing]` + `bindings.nav:{navControlType:"direct", landingViewId:"v-home", links:[{home→features},{home→pricing},{features→pricing},{features→home},{pricing→home}]}` (labels supplied: "See features"/"View pricing"/"See pricing"/"Back to home"×2). Per view, `c-nav` renders only its outgoing `fromViewId` links (no new field). Both honesty guardrails held — (1) fixed authored view→view edges, no data / no `parameterizes`; (2) the link graph stays **asymmetric / contextual** (Home→{Features,Pricing}, Features→{Pricing,Home}, Pricing→{Home}), NOT a uniform menu bar (else it collapses to #11's menu). Three latent micro-Reds (direct-vs-menu collapse, link render placement, `link` contentNode kind) did **not** block — none forced, none invented. **Ticks chrome `view:multi-nav` — `direct`** (the third sibling of #11's menu and #12's forward-back), plus re-exercises `card:component-reuse` (`c-nav` in all three views), `card:answer-fanout` (a1 → r1/r2/r3), `req:show`/`arch:know-led`/`data:dataless`/`card:zero-datatype`/`origin:first-party` (already covered). **Completes the nav family** — all three authored-ahead nav subtypes (menu / forward-back / direct) are now exercised; no nav subtype remains un-exercised. |
 
+| 14 | AI flashcard deck (generated origin) | `apps/14-ai-flashcard-deck.md` | `pre-spec` | — | — | **Run-ready (DQ-38 propagated).** Post-slate forcing example for A8 **`origin:generated`** (engine-as-source — `dt-card.origin = {kind:"generated", source:{name}}`, `ref` absent ⇒ first-party generator). #8-like single-writer owned-editable base + exactly one new factor. Expect **fully Green** (the #13 posture — Green over the authored-ahead DQ-38 origin). Deliberately **prompt-only** (the topic is a runtime parameter), sidestepping the `derivesFrom`-on-origin question (left for a future example). Honesty line: generated ≠ `served:"computed"` (owned/editable, no `methods[]`). |
+| 15 | Community cookbook (community origin) | `apps/15-community-cookbook.md` | `pre-spec` | — | — | **Run-ready (DQ-38 propagated).** Post-slate forcing example for A8 **`origin:community`** (forked-into-owned from the open peer network — `dt-recipe.origin = {kind:"community", source:{name, ref:<NSID>}}`, a distinct `kind`). #8-like single-writer owned-editable base + exactly one new factor. Expect **fully Green** (the #13 posture). Honesty lines: community ≠ `appview` (owned editable copies, no `served:"appview"`); ≠ `seeded` (selective per-record fork, not a one-feed stream); browse = fork picker, not a standing `read-appview`. |
+
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
+- **#14 + #15 — RUN-READY (`pre-spec`), the immediate next action.** The two post-slate forcing examples that
+  close **A8's open bottom** (the matrix's last residual). DQ-38 (2026-06-26) opened `origin.kind` to
+  `seeded | generated | community` and is **fully propagated** (decisions.md + schema/v0.md + wizard-flow.md
+  T17), so each runs **Green over a pre-cleared, authored-ahead decision — the #13 posture** (no Red expected;
+  a run that surfaces a genuinely new question still stops and queues it). Each isolates exactly one new factor
+  over the #8 single-writer owned-editable base: **#14 → `origin:generated`** (engine-as-source, prompt-only),
+  **#15 → `origin:community`** (forked-into-owned, distinct kind). **Run protocol:** read the example's
+  `apps/NN-*.md` (co-spec + honesty lines), then delegate to `wizard-interviewer` under block-on-Red; on a
+  Green run, emit `NN-*.appspec.json` and tick the A8 value in `coverage-matrix.md`. Either order; no prereqs.
+  After both, A8 is closed-bottom and the matrix again carries no residual debt. _(New framework step this
+  session: **T0 fit framing**, DQ-39 — a non-blocking front-of-flow preamble; no per-example action.)_
 - **#13 — DONE (completion run 2026-06-24, fully Green — no Red).** Post-slate forcing example for the
   **last** parked nav subtype — chrome `view:multi-nav` on the **`direct`** branch (a set of fixed view→view
   links carrying no parameter), the third sibling of #11's menu and #12's forward-back. Dataless product
@@ -205,14 +219,15 @@ blocks is still useful.
   (`c-interest-form` binds r1+r2), `answer-fanout` (a4 → r4+r5). Parked: OQ7 re-sync (one-time seed
   modeled); chrome `view:multi-nav` (this is `view:single`). DQ-27 discharged by DQ-30.
 
-**Immediate next action: none forced — every display axis box is covered, and all three chrome nav sub-axes
-(menu / forward-back / direct) are now exercised (#11, #12, #13).** #11 (`complete` 2026-06-23, after DQ-37)
-ticked chrome `view:multi-nav` via the **menu** branch, closing the last open axis; #12 (`complete`
-2026-06-24) exercised its **forward-back** sub-axis; #13 (`complete` 2026-06-24) exercised its **direct**
-sub-axis. DQ-37 ratified a three-subtype chrome vocabulary (`menu` / `forward-back` / `direct`) — **all three
-are now exercised; no nav subtype remains authored-ahead-but-unexercised. The nav family is complete and the
-display axis is exhaustively covered down to every sub-axis.** There is no `pre-spec` app left to delegate and
-no residual sub-axis depth to chase; the slate's coverage is closed.
+**Immediate next action: run #14 + #15 (`pre-spec`, run-ready) to close A8's open bottom.** The *display*
+axis is exhaustively covered — #11/#12/#13 exercised all three chrome nav sub-axes (menu / forward-back /
+direct), so the nav family is complete. The remaining residual is the **A8 data-origin** open bottom:
+DQ-38 (2026-06-26) opened `origin.kind` to `seeded | generated | community` and propagated it, and the two
+forcing examples that exercise the new values — **#14 (`origin:generated`)** and **#15 (`origin:community`)**
+— are drafted and run-ready (expect Green, the #13 posture). Until they run, `generated`/`community` are
+*schema-resolved but coverage-pending*. After both, A8 is closed-bottom and the matrix carries no residual
+debt. _(DQ-39 this session added **T0 fit framing** — a non-blocking front-of-flow step, no per-example
+action.)_
 
 > **2026-06-21 — origin debt closed by the DQ-35 collapse.** `origin:inlay` was reframed onto **#7**
 > (its streak-calendars; see the #7 note below). The former `origin:community-template` value was
@@ -237,11 +252,11 @@ unparameterized, so it was corrected to a drill-down. #7 therefore ticks `card:c
 **`origin:inlay`** (display) as its genuine new axes; `view:multi` is **not** covered by #7. Coverage
 entered. See `examples/apps/07-habit-tracker.md` *Established (run output)*.
 
-Remaining **coverage debt** (after #11 closed chrome `view:multi-nav` on 2026-06-23, menu branch, #12
-exercised the forward-back sub-axis on 2026-06-24, and #13 exercised the direct sub-axis on 2026-06-24):
-**none.** Every display axis box is covered, and all three DQ-37 chrome nav subtypes (menu = #11,
-forward-back = #12, direct = #13) are now exercised — the nav family is complete down to every sub-axis. No
-authored-ahead nav subtype remains unexercised.
+Remaining **coverage debt**: **A8 data-origin — `origin:generated` + `origin:community`** (schema-resolved by
+DQ-38 2026-06-26, coverage-pending the **#14 + #15** runs, both `pre-spec`/run-ready). The display axis is
+fully covered — all three DQ-37 chrome nav subtypes (menu = #11, forward-back = #12, direct = #13) are
+exercised; the nav family is complete down to every sub-axis. Once #14/#15 run, A8 is closed-bottom and the
+matrix carries no residual debt.
 
 ## Run protocol (block-on-Red)
 
@@ -300,4 +315,7 @@ hand-authored new-lexicon) has one. With #10 `complete` (`view:multi` ticked 202
 (chrome `view:multi-nav` ticked 2026-06-23, menu branch), **every display axis box is covered.** DQ-37
 ratified a three-subtype chrome vocabulary (`menu` / `forward-back` / `direct`); all three sub-axes are now
 exercised — **menu (#11), forward-back (#12), direct (#13)** — so no authored-ahead nav subtype remains
-unexercised. The nav family is complete down to every sub-axis; there is no residual coverage debt.
+unexercised; the nav family is complete down to every sub-axis. **One residual remains: A8 data-origin.**
+DQ-38 (2026-06-26) opened `origin.kind` to `seeded | generated | community` (schema-resolved); the two values
+**`origin:generated`** (#14) and **`origin:community`** (#15) are coverage-pending their runs — both
+`pre-spec`/run-ready. Once #14/#15 run Green, A8 is closed-bottom and there is no residual coverage debt.
