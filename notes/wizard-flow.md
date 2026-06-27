@@ -119,6 +119,13 @@ layer — *what* data + *how* it's viewed/interacted), names the honesty boundar
 PDS data, or where PDS is a small slice, are poorly served — the rest is the developer's), and frames the
 interview around the data. The app-level statement of the meta-pattern.
 
+**Update 2026-06-26 (DQ-40):** incorporated. **T17 gains a corpus follow-up** — after the origin
+`kind`/`source` choice, any non-manual origin may declare **`origin.derivesFrom = [dataTypeId, …]`**, the owned
+data types its ingestion reads to produce records (the write-side analog of `methods[].derivesFrom`, DQ-28). A
+static, type-level corpus declaration with no `parameterizes` edge — distinct from the runtime prompt/`input`
+(out of scope) and from per-record provenance (OQ7). Surfaced by #16 (notes-to-flashcards: `dt-card` generated
+**from** `dt-note`).
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -511,7 +518,7 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   **cross-repo** by AT-URI; the appview groups reviews by that reference. No `mergeIdentity` on
   appview types. If #9 surfaces a genuinely new identity need, extend additively as before.
 
-### T17 — Declare a data type's record origin (non-manual: seeded / generated / community)  *(grounded — decisions.md 2026-06-14 / DQ-30 + 2026-06-26 / DQ-38; resolves OQ6, discharges DQ-27)*
+### T17 — Declare a data type's record origin (non-manual: seeded / generated / community) + its corpus  *(grounded — decisions.md 2026-06-14 / DQ-30 + 2026-06-26 / DQ-38 + 2026-06-26 / DQ-40; resolves OQ6, discharges DQ-27)*
 
 - **Trigger:** an **owned** DataType node (`source:"new"`) whose co-spec says its records come from a
   **non-manual** source — they are **materialized into this editable collection** from somewhere. Queued by
@@ -537,12 +544,24 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
     DQ-26); **absent ⇒ a first-party built-in generator** (DQ-26's runnable default — the foregrounded no-code
     path). The engine **is** the source.
   - `community` → `ref` = the **lexicon NSID** peers publish (browsed and forked).
-- **Scope (guardrail):** T17 declares the **origin only**. The fetch/parse/match/**generate** logic is
-  **implementation** (meta-pattern); the generation **input** (a topic/prompt) and the community **browse**
-  surface are runtime (a prompt is a runtime parameter; the browse is the fork picker, consulted at adoption
-  time — *not* a standing `read-appview` requirement). **Refresh / re-sync / dedup-on-edit / per-record
-  provenance / attribution / notifications** are **OQ7-deferred** (v0 models a one-time seed/generate/fork).
-  Do **not** add a schema field for the prompt, the model, the engine params, or fork attribution.
+- **Corpus follow-up (any non-manual kind — DQ-40, 2026-06-26):** then ask **"does this ingestion read any of
+  the app's own data types to produce its records?"** If yes, set **`origin.derivesFrom = [dataTypeId, …]`**
+  (the owned dataType ids the ingestion reads). #16's `dt-card.origin.derivesFrom = ["dt-note"]` — flashcards
+  generated **from** the user's own notes. This is the **write-side analog of `methods[].derivesFrom`** (DQ-28):
+  a **static corpus** declaration, **not** a per-call `input`, with **no `parameterizes` edge** (the engine
+  reads the corpus server-side; access is implementation). It is **type-level** (the collection derives from
+  the collection), **not** a per-record back-link. Default **absent** (most origins read no app data — #14's
+  generator took only a runtime topic, #8's feed seeds from outside). General to all non-manual kinds, though
+  only `generated` has exercised it (#16).
+- **Scope (guardrail):** T17 declares the **origin** (kind, source, and — DQ-40 — the static `derivesFrom`
+  corpus) **only**. The fetch/parse/match/**generate** logic is **implementation** (meta-pattern); the
+  generation **input** (a topic/prompt) and the community **browse** surface are runtime (a prompt is a runtime
+  parameter, **distinct from the `derivesFrom` corpus** — the prompt is a runtime string, the corpus is a
+  structural edge between declared nodes; the browse is the fork picker, consulted at adoption time — *not* a
+  standing `read-appview` requirement). **Refresh / re-sync / dedup-on-edit / per-record provenance /
+  attribution / notifications** are **OQ7-deferred** (v0 models a one-time seed/generate/fork). Do **not** add a
+  schema field for the prompt, the model, the engine params, fork attribution, or a per-record corpus
+  back-link (the corpus is type-level `derivesFrom`, not a per-record `reference`).
 - **Honesty lines (keep each origin distinct from its read-side sibling — DQ-38):**
   - `generated` ≠ `served:"computed"` — generated records are **owned/editable, materialized**; a computed
     method **derives on read** and stores nothing the user edits. Test: *after it lands, is the record

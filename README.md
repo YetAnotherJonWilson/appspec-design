@@ -45,13 +45,40 @@ both `complete` 2026-06-24, exercise the remaining two subtypes. **The nav famil
 sub-axis.** The last residual — the **A8 data-origin open bottom** — is now closed too: the **2026-06-26
 DQ-38** opened `origin.kind` to `seeded | generated | community`, and the two post-slate forcing examples
 **#14 (`origin:generated`)** and **#15 (`origin:community`)** both **ran fully Green on 2026-06-26**, ticking
-the two new values. **Every axis value, committed combo, and chrome sub-axis now has a `complete` example, and
-the coverage matrix carries no residual debt — nothing in `examples/queue.md` is runnable.** A future example
-would run only if a decision (re)opens an axis (e.g. lifting OQ7 per-record provenance, or a new
-field-type/construct). The
+the two new values. Then **#16 (notes-to-flashcards)** ran 2026-06-26 as a deliberate axis-reopener (the
+first run-surfaced Red since DQ-29): it blocked at T17 on **DQ-40**, ratified the **write-side `derivesFrom`**
+(`origin.derivesFrom?: [dataTypeId]` — a generated origin reading the user's own data as its corpus), and the
+completion run opened **and** filled the new **origin-corpus** axis in one cycle. **Every axis value, committed
+combo, and chrome sub-axis now has a `complete` example, and the coverage matrix carries no residual debt —
+nothing in `examples/queue.md` is runnable.** A future example
+would run only if a decision (re)opens an axis (e.g. lifting the rest of OQ7 — per-record provenance / re-sync
+— or a new field-type/construct). The
 method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
+
+**2026-06-26 (latest) — #16 complete; DQ-40 ratified; write-side `derivesFrom` (origin-corpus) added.** The
+first **run-surfaced** decision since DQ-29 (DQ-38/39 were design-discussion-surfaced). Post-slate forcing
+example **#16 (notes-to-flashcards)** isolated the `derivesFrom`-on-origin sliver #14's prompt-only run had
+left open: a `generated` origin whose records are produced **from the user's own `Note` collection** (`dt-card`
+generated **from** `dt-note`) rather than a runtime topic. It ran the **#6/#8/#9 first-run posture** — full
+Green prefix, then **blocked at T17 on one Red (DQ-40)**: the `origin` sub-object had no slot to record that the
+generation reads an owned data type (and #16 has *no* runtime prompt, so the corpus was the *only* generation
+input — without a slot it would be nowhere in the spec). **DQ-40 ratified (Option A):** a non-manual origin
+declares its corpus with **`origin.derivesFrom?: [dataTypeId]`** — the **write-side analog of
+`methods[].derivesFrom`** (DQ-28, #9): a static, type-level corpus declaration, no `parameterizes` edge,
+distinct from the runtime prompt/`input` (out of scope) and from per-record provenance (OQ7, still deferred);
+placed **on `origin`** (the corpus is intrinsic to that origin — DQ-31) and authored **general** to all
+non-manual kinds (#16 exercises `generated`). Options B (type-level slot), C (per-record `reference` — wrong
+semantics), D (omit — loses the structural edge) rejected. Fully propagated (`schema/v0.md`
+`origin.derivesFrom?`, `wizard-flow.md` T17 corpus follow-up, `decisions.md`, `open-questions.md` OQ7 sliver).
+The completion run authored `dt-card.origin.derivesFrom = ["dt-note"]`, emitted
+`16-notes-to-flashcards.appspec.json` (1 answer · 4 reqs · 2 data types · 0 methods · 4 components · 1 view),
+and opened + ticked a new **origin-corpus / write-side `derivesFrom`** coverage value (A8-adjacent). All three
+honesty lines held (corpus on the origin not a `served:"computed"` method; corpus-node ≠ runtime prompt;
+type-level not per-record). With the axis opened **and** filled in one cycle, the matrix again carries **no
+residual debt** — nothing in the queue is runnable. _(OQ7's remaining slivers — per-record provenance /
+attribution / refresh / re-sync — stay deferred.)_
 
 **2026-06-26 (later) — #14 + #15 complete; A8's open bottom is closed; no new Red.** The two post-slate
 forcing examples ran fully Green over the already-propagated DQ-38 vocabulary (the #13 posture — no decision
@@ -279,20 +306,22 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 user promotes surfaced decisions into.
 
 **To resume:** read `examples/queue.md` (run-state + what's next — the original nine-app slate plus all
-post-slate forcing examples #10–#15 are now `complete`; **nothing in the queue is runnable** — every axis
-value, committed combo, and chrome sub-axis has a `complete` example, and **A8's data-origin open bottom is
-closed** (`manual`/`seeded`/`generated`/`community` all exercised, #14/#15 ran fully Green 2026-06-26), so the
-coverage matrix carries no residual debt; the next run happens only if a decision (re)opens an axis — e.g.
-lifting OQ7 per-record provenance, or a new field-type/construct), then
+post-slate forcing examples #10–#16 are now `complete`; **nothing in the queue is runnable** — every axis
+value, committed combo, and chrome sub-axis has a `complete` example, **A8's data-origin open bottom is
+closed** (`manual`/`seeded`/`generated`/`community` all exercised, #14/#15 ran fully Green 2026-06-26), and the
+newest **origin-corpus axis** (write-side `derivesFrom`, DQ-40) was opened **and** filled by #16 in one cycle,
+so the coverage matrix carries no residual debt; the next run happens only if a decision (re)opens an axis —
+e.g. lifting the rest of OQ7 per-record provenance / re-sync, or a new field-type/construct), then
 `notes/decisions-queue.md` (every Red is `promoted`/`dropped`/`superseded`/`re-resolved`/`ratified` — **no
-open Reds**). Then `notes/decisions.md` (ratified decisions; the **most recent are
-the 2026-06-26 pair — DQ-38 (A8 `origin.kind` opened to `seeded | generated | community`) and DQ-39 (T0 fit
-framing — the Wizard builds the PDS-data layer; spine-vs-side-organ)**, atop DQ-37 (2026-06-23, chrome nav
-config) and the 2026-06-22 pair DQ-36 / DQ-26-re-resolved; the 2026-05-31 four-category refactor is still the
-foundational *conceptual* entry) and the matched `schema/v0.md` + `notes/wizard-flow.md` pair — what a document
-*can be*, and the dialog flow that *produces* one. Before delegating any future run, confirm the flow reflects
-the latest ratified decisions (it lags them until propagated — **schema/flow are in sync as of 2026-06-26**,
-DQ-38 in T17 + DQ-39 as T0).
+open Reds**; DQ-40 is the newest, `promoted`). Then `notes/decisions.md` (ratified decisions; the **most recent
+is DQ-40 (2026-06-26, run-surfaced — `origin.derivesFrom?: [dataTypeId]`, the write-side analog of
+`methods[].derivesFrom`)**, atop the 2026-06-26 pair DQ-38 (A8 `origin.kind` opened to `seeded | generated |
+community`) / DQ-39 (T0 fit framing), DQ-37 (2026-06-23, chrome nav config), and the 2026-06-22 pair DQ-36 /
+DQ-26-re-resolved; the 2026-05-31 four-category refactor is still the foundational *conceptual* entry) and the
+matched `schema/v0.md` + `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that
+*produces* one. Before delegating any future run, confirm the flow reflects the latest ratified decisions (it
+lags them until propagated — **schema/flow are in sync as of 2026-06-26**, DQ-38 in T17 + DQ-39 as T0 + DQ-40
+corpus follow-up in T17).
 
 ## Why a separate repo
 

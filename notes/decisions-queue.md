@@ -2435,3 +2435,92 @@ linked OQ/P, without replaying the run.
 - **Propagated:** `decisions.md` (DQ-39), `wizard-flow.md` (T0 template + `Start → T0 → T1` + Update note);
   `schema/v0.md` untouched (intended).
 - **Blocks:** nothing.
+
+### DQ-40 — Corpus-on-origin: how does a non-manual (generated/seeded/community) origin declare that its records are produced from one or more owned data types?
+
+- **Raised by:** example #16 (`examples/apps/16-notes-to-flashcards.md`) — 2026-06-26. **First
+  run-surfaced item since DQ-29** (DQ-38/39 were design-discussion-surfaced). The #6/#8/#9 first-run
+  posture, exactly as the co-spec anticipated.
+- **Status:** **promoted → `decisions.md` 2026-06-26.** RESOLVED — **Option A**: add
+  **`origin.derivesFrom?: [dataTypeId]`** (the write-side analog of `methods[].derivesFrom`, DQ-28), placed on
+  `origin` beside `source`, authored **general** to all non-manual kinds (#16 exercises `generated`). Static
+  type-level corpus, no `parameterizes` edge; distinct from the runtime prompt/`input` (out of scope) and from
+  per-record provenance (OQ7, deferred). Options B (type-level), C (per-record `reference`), D (omit) rejected.
+  Propagated to `schema/v0.md` (`origin.derivesFrom?`) + `notes/wizard-flow.md` (T17 corpus follow-up). **#16
+  unblocked — ready for the completion run.**
+- **Maps to:** **OQ7** — specifically the **`derivesFrom`-on-origin sliver** the README flagged for #14
+  (the write-side analog of the read-side `methods[].derivesFrom`, DQ-28). Touches the
+  `dataTypes[].origin` sub-object in `schema/v0.md` (currently `origin = { kind, source:{ name, ref? } }`,
+  with **no corpus slot**). Distinct from per-record provenance (which card came from which note), which is
+  the *separate* OQ7 sliver and stays deferred. **No P-slot** — P1–P7 are all resolved; this would extend
+  the `origin` sub-object's shape. Matches #16's pre-identified single block at T17.
+- **What the run hit:** the full Green prefix built unproblematically (1 answer · 4 reqs · `dt-note` complete
+  as the manual owned corpus · `dt-card` with `cardinality`/`source`/`topology`/`fields` · 4 components · 1
+  view). At **T17** on `dt-card`'s origin, the run set `kind:"generated"` + `source:{ name:"AI flashcard
+  generator" }` Green (authored-ahead by DQ-38). But the co-spec says the generation **reads `dt-note`** as
+  its corpus — a structural dependency between two declared nodes (delete `dt-note` and generation breaks).
+  The `origin` sub-object has **no slot to record that corpus dependency**, so the run **stops and queues
+  this Red rather than inventing the slot**. #16 has **no runtime prompt at all** (the notes *are* the
+  generation input), so if the corpus is not declared in the spec it is **nowhere** — the dependency would be
+  silently lost.
+- **What the run did NOT do (honesty line, for the record — not an option here):** it did **not** model the
+  notes→cards generation as a `served:"computed"` method with a read-side `derivesFrom`. That would re-frame
+  #16 as a read-side derivation and lose the owned/editable disposition (generated cards are materialized,
+  editable, and survive without the engine; the materialization test holds). The corpus dependency belongs on
+  the **origin** (a write-side, materialize-once construct), not on a method — which is precisely why the
+  legitimate gap is *a corpus slot on the origin*, not a missing method. This is held, not queued.
+- **Options (laid out; not recommended):**
+  - **(A) Add `origin.derivesFrom?: [dataTypeId]` — the write-side analog of `methods[].derivesFrom`,
+    beside `source` on the `origin` sub-object.** `dt-card.origin = { kind:"generated", source:{ name:"AI
+    flashcard generator" }, derivesFrom:["dt-note"] }`.
+    - *Pro:* clean symmetry with the read-side `derivesFrom` (DQ-28, 2026-06-13 — "a static corpus
+      declaration, distinct from the `input` parameter, no edge"); same corpus-declaration *shape* on a
+      *different construct* (origin = materialize-once / owned / editable vs. method = recompute-on-read /
+      unowned). The corpus is intrinsic to *that* non-manual origin, so it sits where origin sits (DQ-31
+      placement discipline). Pure static declaration: read server-side by the engine (access is
+      implementation), so it needs **no** `parameterizes` edge. No new top-level construct.
+    - *Con:* adds a slot to `origin` that is meaningful only for *some* kinds (an `origin` with no corpus
+      still omits it); raises the generality sub-question (B′ below) about which kinds may carry it. The
+      symmetry with the read side is the *argument* this example makes — but it is an argument, not a ruling.
+  - **(B) Place the corpus slot type-level (e.g. `dataTypes[].derivesFrom`), not on `origin`.**
+    - *Pro:* keeps the `origin` sub-object minimal (just `kind` + `source`); the corpus could read as a
+      property of the type itself.
+    - *Con:* detaches the corpus from the origin that actually consumes it; weakens the DQ-31 "the corpus is
+      intrinsic to *that* non-manual origin" placement reading; a manual type would carry a meaningless slot.
+  - **(C) Model the corpus as a `reference` field on `dt-card` pointing at `dt-note`.**
+    - *Pro:* reuses the existing `reference`/`refTarget` field type — no new construct.
+    - *Con:* a `reference` is **per-record** (each card → a note), i.e. exactly the **per-record provenance**
+      that is OQ7-deferred and that the co-spec rules out for v0 (guardrail 3). The dependency here is
+      **type-level** (the *collection* `dt-card` derives from the *collection* `dt-note`), not per-card.
+      Wrong semantics — surfaced for completeness, not as a fit.
+  - **(D) Leave it out of the spec (corpus is implementation behind the engine).**
+    - *Pro:* smallest surface — matches the meta-pattern's "the generate logic is implementation."
+    - *Con:* the corpus is **not** logic — it is a structural edge between two *declared* nodes (delete
+      `dt-note` and generation breaks). With #16 having no runtime prompt, omitting it leaves the *only*
+      generation input nowhere; the spec could not show the `dt-card` ← `dt-note` architecture the read-side
+      already shows for computed methods. Breaks the self-contained property for generation-reads-owned-data.
+- **Sub-questions the chosen shape must also settle (context, not pre-decided):**
+  - **Placement** — on `origin` (option A) vs. type-level (option B). *Provisional lean (not decided):* on
+    `origin`, beside `source`, per DQ-31 placement discipline.
+  - **Generality** — does the slot belong to `generated` only, or to **all** non-manual `origin.kind`s
+    (a `seeded` pipeline or a `community` fork could also read owned data)? #16 isolates `generated`; the
+    slot may be authored general. *Not decided.*
+  - **`input` vs. corpus** — mirroring the read side: a runtime prompt (if any) is the per-run `input`; the
+    owned corpus is the static `derivesFrom`. #16 has **no** runtime prompt (the notes *are* the input),
+    which sharpens the case but does not by itself decide whether both concepts need slots on `origin`.
+- **At stake:** whether the spec can declare a **write-side corpus dependency** at all — the structural edge
+  from a materialized, owned, generated collection to the owned data its generation reads. Sets the model for
+  every generation-reads-owned-data app (and, by generality, seeded/community pipelines that read owned data).
+  A wrong call either loses the dependency (D), mis-types it as per-record provenance (C), or commits to a
+  placement (A vs. B) before the generality question is weighed. The README flagged this exact `derivesFrom`-
+  on-origin sliver as left open by #14's prompt-only deferral.
+- **What would resolve it:** a ruling on (1) whether a write-side corpus declaration is added at all, (2) its
+  shape and placement (`origin.derivesFrom?: [dataTypeId]` vs. type-level vs. none), and (3) its generality
+  (`generated`-only vs. all non-manual kinds) and relation to a runtime `input`. A `schema/v0.md` shape
+  decision on the `origin` sub-object (the agent does not edit the shape; surfaced for the user).
+- **Blocks:** #16 reaching `complete` — specifically the corpus dependency `dt-card` ← `dt-note` on
+  `dt-card.origin`, and `c-generate`'s functional completeness (its invocation has nowhere to point its
+  corpus). The full Green prefix (everything except that one edge) is built and unaffected. Generalizes to
+  any future generation/seed/fork-reads-owned-data example. On ratification, a completion run emits
+  `examples/apps/16-notes-to-flashcards.appspec.json` and opens + ticks a new **origin-corpus / write-side
+  `derivesFrom`** coverage axis.

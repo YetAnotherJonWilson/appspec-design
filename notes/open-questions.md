@@ -363,3 +363,13 @@ question is the **declared shape** — how the spec expresses "subscribe to sour
 change": a dedicated construct, a flavor of the external-source origin (OQ6), or a
 widget/method variant? An instance of the meta-pattern; may earn its own minimal isolating
 example later. Test case: the calendar (#8).
+
+Update 2026-06-26 (DQ-40 — the `derivesFrom`-on-origin sliver RESOLVED, the rest still deferred): #16
+(notes-to-flashcards) forced one sliver that had been parked under OQ7 — a `generated` origin reading the
+app's **own** data as its generation corpus (the write-side `derivesFrom` the README flagged at #14's
+prompt-only deferral). **Resolved (DQ-40):** a non-manual origin declares its corpus with
+**`origin.derivesFrom?: [dataTypeId]`** — the static, type-level write-side analog of `methods[].derivesFrom`
+(DQ-28); see `decisions.md` 2026-06-26. The **remaining OQ7 slivers stay OPEN/deferred**: per-record
+provenance + fork attribution (which record came from where — distinct from the type-level corpus), refresh /
+re-sync / dedup-on-edit (v0 models a one-time seed/generate/fork), and the original subscriptions/notifications
+question. Each still awaits its own forcing example.

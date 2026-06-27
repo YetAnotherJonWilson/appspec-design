@@ -2412,3 +2412,74 @@ build.
 - (Optional, future) `~/.claude/plans/wizard-strategy/declarative-framework.md` / `README.md` — the
   PDS-data-layer framing is a candidate mission-statement line for the canonical strategy doc, not just T0.
 - `examples/queue.md` + `README.md` — #10 row + *Next up*: no anticipated Red; #10 runs Green.
+
+## 2026-06-26 — Corpus-on-origin: a non-manual origin declares its source data with `origin.derivesFrom?: [dataTypeId]` — the write-side analog of `methods[].derivesFrom` (DQ-40)
+
+The first **run-surfaced** decision since DQ-29 (DQ-38/39 were design-discussion-surfaced). Example **#16
+(notes-to-flashcards)** — a `generated` origin whose records are produced **from the user's own `Note`
+collection** rather than from a runtime topic — ran the #6/#8/#9 first-run posture and blocked at T17 on a
+single Red: the `origin` sub-object (`{ kind, source:{ name, ref? } }`) had **no slot to record that the
+generation reads an owned data type**. #16 has **no runtime prompt at all** (the notes *are* the generation
+input), so without such a slot the only generation input would be **nowhere** in the spec.
+
+**The frame — a write-side corpus is the mirror of the read-side corpus.** DQ-28 (2026-06-13) already gave a
+`served:"computed"` method a **`derivesFrom?: [dataTypeId]`** corpus declaration — the data types a *read-side*
+derivation reads over (#9's `getRecommendations.derivesFrom = ["dt-follow","dt-rating"]`), a **static corpus
+declaration distinct from the per-call `input` parameter, with no drawn edge**. A `generated` origin poses the
+**same question on the write side**: which owned data types does the materialization read? Under the DQ-38
+read-side/write-side parallel (`generated : served:"computed"`), the answer is the **same shape on a different
+construct**.
+
+**Resolution — add `origin.derivesFrom?: [dataTypeId]`, beside `source`.** A non-manual origin may declare a
+**corpus**: the owned data-type ids its records are produced from. `#16`'s `dt-card.origin =
+{ kind:"generated", source:{ name:"AI flashcard generator" }, derivesFrom:["dt-note"] }`.
+
+- **Placement — on `origin`, not type-level (Option A over B).** The corpus is **intrinsic to *that*
+  non-manual origin** (it is *that origin's* input), so it sits where the origin sits (the DQ-31 placement
+  discipline). A type-level `dataTypes[].derivesFrom` (Option B) would detach the corpus from the origin that
+  consumes it and leave a meaningless slot on manual types. Rejected.
+- **Generality — all non-manual `origin.kind`s, not `generated`-only.** The slot is authored **general**: a
+  `seeded` pipeline or a `community` fork could equally read owned data to drive ingestion. #16 exercises only
+  `generated`; the slot is shaped once for all non-manual kinds rather than re-opened per kind later. (A manual
+  type — no `origin` — cannot carry it: the slot lives *on* `origin`.)
+- **`input` vs. corpus (mirrors the read side).** `derivesFrom` is the **static** corpus (which owned types
+  the generation reads — a structural declaration). A runtime prompt/topic, **if any**, stays the **runtime
+  `input`** and is **not** modeled (the meta-pattern; DQ-38 part (a)). #16 has no runtime prompt, which is why
+  the corpus is its *only* input and must be declared.
+
+**Why it earns a spec slot when the runtime prompt does not (the honesty line #16 forced).** A prompt is a
+**runtime string** — correctly out of scope (meta-pattern). The corpus is an **edge between two declared
+nodes**: delete `dt-note` and the generation breaks. That structural dependency is exactly what a
+self-contained spec records — the read-side already records it for computed methods — so omitting the
+write-side analog (Option D) would be an inconsistency, not a simplification. Rejected.
+
+**Boundaries.** (1) **Not per-record provenance.** `derivesFrom` is **type-level** (the *collection* `dt-card`
+derives from the *collection* `dt-note`) — **not** a per-record back-link from a card to the note it came
+from. Modeling the corpus as a per-record `reference` field (Option C) was rejected as wrong semantics; which
+record produced which stays **OQ7-deferred**. (2) **Pure static declaration, no edge.** Like the read-side
+`derivesFrom`, it draws **no `parameterizes` edge** — the engine reads the corpus server-side (access is
+implementation). (3) **The generate logic stays implementation** — the spec declares only *that* the origin
+reads the corpus, never *how* (chunking, model, params). (4) **Still `generated`, not `served:"computed"`** —
+the cards are materialized/owned/editable and survive without the engine (the materialization test holds); the
+corpus dependency lives on the **origin**, never as a method.
+
+**What this opens.** A new coverage value — **origin-corpus / write-side `derivesFrom`** (A8-adjacent) —
+ticked by #16's completion run. Closes the **`derivesFrom`-on-origin sliver of OQ7** the README flagged at
+#14's prompt-only deferral; the *other* OQ7 slivers (per-record provenance / attribution / refresh / re-sync)
+stay deferred.
+
+### To apply
+
+- `schema/v0.md` — `dataTypes[].origin`: add `derivesFrom?: [string]` (owned dataType ids the origin's records
+  are produced from; static corpus, no edge; type-level not per-record; all non-manual kinds), cross-referencing
+  the read-side `methods[].derivesFrom` (DQ-28) as the mirror.
+- `notes/wizard-flow.md` — T17: after the origin `kind`/`source` choice, ask whether the ingestion reads any
+  **owned data types** and, if so, set `origin.derivesFrom`; keep the implementation + `input`-is-runtime +
+  per-record-provenance-is-OQ7 guardrails.
+- `notes/coverage-matrix.md` — open the **origin-corpus / write-side `derivesFrom`** value; coverage tick
+  **pending the #16 completion run**.
+- `notes/decisions-queue.md` — mark DQ-40 promoted (2026-06-26).
+- `notes/open-questions.md` — OQ7: the `derivesFrom`-on-origin sliver is resolved by DQ-40; the remaining
+  slivers (per-record provenance / attribution / refresh / re-sync) stay deferred.
+- `examples/apps/16-notes-to-flashcards.md` + `examples/queue.md` + `README.md` — #16 unblocked; completion run
+  authors the corpus edge, emits the AppSpec, enters coverage.

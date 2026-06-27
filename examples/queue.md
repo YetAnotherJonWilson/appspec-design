@@ -48,18 +48,28 @@ section — known stop points; a run may surface others.
 
 | 14 | AI flashcard deck (generated origin) | `apps/14-ai-flashcard-deck.md` | `complete` | — | — | (all ratified — DQ-38) Run 2026-06-26 **fully Green, no Reds** (the #13 posture — Green over the authored-ahead DQ-38 origin). Authored the full graph (1 answer · 3 reqs · 1 data type · **0 methods** · 3 components · 1 view), emitted `14-ai-flashcard-deck.appspec.json`, entered coverage. Ticks A8 **`origin:generated`** — `dt-card.origin = {kind:"generated", source:{name:"AI flashcard generator"}}` via T17, `ref` absent ⇒ first-party built-in generator (engine-as-source). `c-generate` realized `componentType:"open"` (terminal — the #3 `c-timer` generate-trigger pattern, topic is runtime). **Both honesty lines held:** engine on `dt-card.origin.source` not a `methods[]` node (no `served:"computed"`/`derivesFrom`); topic/prompt is runtime + generate logic is implementation (no prompt/model/params field). A8 open bottom now **half-closed** (`community` = #15). |
 | 15 | Community cookbook (community origin) | `apps/15-community-cookbook.md` | `complete` | — | — | (all ratified — DQ-38) Run 2026-06-26 **fully Green, no Reds** (the #13 / #14 posture — Green over the authored-ahead DQ-38 origin). Authored the full graph (1 answer · 3 reqs · 1 data type · **0 methods** · 3 components · 1 view), emitted `15-community-cookbook.appspec.json`, entered coverage. Ticks A8 **`origin:community`** — `dt-recipe.origin = {kind:"community", source:{name:"community recipes"}}` via T17, `ref` absent (co-spec names no concrete recipe-lexicon NSID; the kind value carries the distinctness, as #8/#14 left `ref` absent). `c-community-import` realized `componentType:"open"` (terminal — the #14 `c-generate` / #3 `c-timer` fork-picker pattern). **All THREE honesty lines held:** (1) community ≠ `appview` — forked recipes on `dt-recipe.origin`, single-writer, **no `methods[]`** / no `served:"appview"`; (2) community ≠ `seeded` — open peer network browsed-and-forked, distinct `kind:"community"`; (3) browse = fork picker, not a standing `read-appview`. With #14, **A8's open bottom is CLOSED** (`manual`/`seeded`/`generated`/`community` all exercised). |
+| 16 | Notes-to-flashcards (generation reads owned data) | `apps/16-notes-to-flashcards.md` | `complete` | #14 | — | First run 2026-06-26 **blocked on DQ-40** at T17 (the #6/#8/#9 first-run posture, exactly as anticipated): the `origin` sub-object had no slot for a generation corpus. **DQ-40 ratified + propagated 2026-06-26** (Option A — `origin.derivesFrom?:[dataTypeId]`, the write-side analog of `methods[].derivesFrom` (DQ-28), general to all non-manual kinds, no `parameterizes` edge), and the **completion run** authored the corpus edge `dt-card.origin.derivesFrom = ["dt-note"]` and emitted `16-notes-to-flashcards.appspec.json`. Final graph: 1 answer · 4 reqs · 2 data types · 0 methods · 4 components · 1 view. **Ticks the new A8-corpus `origin-corpus:derivesFrom`** (first exercise — flashcards generated *from* the user's own notes), plus incidental `origin:generated` (the value, #14), `arch:do-led`, `req:do-data`/`read`, `data:new-lexicon`, `topology:single-writer`, `card:answer-fanout`, open-`componentType` terminal. All THREE honesty lines held: still a materialized/owned/editable generated origin (corpus on `origin`, no `served:"computed"` method); the owned `dt-note` corpus ≠ #14's runtime prompt; no per-record back-link (OQ7-deferred). Begins to close the `derivesFrom`-on-origin OQ7 sliver. |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-- **Nothing runnable remains — the slate (and the post-slate forcing run) is fully complete.** Every axis
-  value has ≥1 `complete` example behind it, every committed combo is covered, and **A8's open bottom is now
-  closed** (`manual`/`seeded`/`generated`/`community` all exercised). The matrix carries **no residual coverage
-  debt**. The next example would only be run if a future decision (re)opens an axis — e.g. lifting an OQ7
-  per-record-provenance / re-sync question on the A8 origins, or a new field-type / construct that forces a
-  fresh forcing example.
+- **#16 — DONE (run 2026-06-26; `complete`).** First run **blocked on DQ-40** at T17 exactly as the co-spec
+  anticipated (the #6/#8/#9 first-run posture): the `origin` sub-object had no slot for a generation corpus.
+  **DQ-40 ratified + propagated 2026-06-26** (Option A — `origin.derivesFrom?:[dataTypeId]`, the write-side
+  analog of `methods[].derivesFrom`, general to all non-manual kinds, no `parameterizes` edge); the **completion
+  run** authored the corpus edge `dt-card.origin.derivesFrom = ["dt-note"]` and emitted
+  `apps/16-notes-to-flashcards.appspec.json`. Final graph: 1 answer · 4 reqs · 2 data types · 0 methods · 4
+  components · 1 view. Ticks the new **A8-corpus `origin-corpus:derivesFrom`** axis (first exercise). All three
+  honesty lines held (corpus on `origin`, not a `served:"computed"` method; the owned `dt-note` corpus ≠ #14's
+  runtime prompt; no per-record back-link — OQ7). Begins to close the `derivesFrom`-on-origin OQ7 sliver. See
+  `apps/16-notes-to-flashcards.md` *Established (run output)* + *Resume here*.
+- **The original slate + #10–#16 are all `complete`** — every axis value has ≥1 `complete` example, every
+  committed combo is covered, **A8's open bottom is closed** (`manual`/`seeded`/`generated`/`community`), and the
+  new **A8-corpus** axis (origin-corpus / write-side `derivesFrom`) is now exercised by #16. Beyond #16, the
+  next example would run only if a further decision (re)opens an axis — e.g. lifting the rest of OQ7
+  (per-record provenance / re-sync), or a new field-type / construct.
 - **#15 — DONE (run 2026-06-26, fully Green — no Red).** Second (closing) half of A8's open bottom:
   **`origin:community`** (forked-into-owned from the open peer network, distinct `kind`). Authored 1 answer · 3
   reqs · 1 data type · **0 methods** · 3 components · 1 view; emitted
@@ -228,14 +238,17 @@ blocks is still useful.
   (`c-interest-form` binds r1+r2), `answer-fanout` (a4 → r4+r5). Parked: OQ7 re-sync (one-time seed
   modeled); chrome `view:multi-nav` (this is `view:single`). DQ-27 discharged by DQ-30.
 
-**Immediate next action: none — the matrix carries no residual coverage debt.** The *display* axis is
-exhaustively covered — #11/#12/#13 exercised all three chrome nav sub-axes (menu / forward-back / direct), so
-the nav family is complete. The last residual, the **A8 data-origin** open bottom, is now **closed**: DQ-38
-(2026-06-26) opened `origin.kind` to `seeded | generated | community` and propagated it; **#14
-(`origin:generated`)** and **#15 (`origin:community`)** both ran 2026-06-26 — **fully Green, `complete`** — so
-all four A8 values (`manual`/`seeded`/`generated`/`community`) are exercised. A8 is closed-bottom and the
-matrix carries no residual debt. _(DQ-39 this cycle added **T0 fit framing** — a non-blocking front-of-flow
-step, no per-example action.)_
+**Immediate next action: none queued — the slate has no runnable or blocked example.** #16 is now `complete`
+(first run blocked on DQ-40; DQ-40 ratified + propagated 2026-06-26; completion run authored
+`dt-card.origin.derivesFrom = ["dt-note"]` and emitted the AppSpec). The new **A8-corpus** axis (origin-corpus /
+write-side `derivesFrom`) is exercised. The *display* axis is exhaustively covered — #11/#12/#13 exercised all
+three chrome nav sub-axes (menu / forward-back / direct), so the nav family is complete. The **A8 data-origin**
+open bottom is **closed**: DQ-38 (2026-06-26) opened `origin.kind` to `seeded | generated | community`; **#14
+(`origin:generated`)**, **#15 (`origin:community`)** ran fully Green, and **#16** added the corpus declaration
+on top of `generated` — so all four A8 values plus the corpus sub-axis are exercised. The matrix carries no
+residual debt. A further example would run only if a new decision (re)opens an axis — e.g. lifting the rest of
+OQ7 (per-record provenance / re-sync), or a new field-type / construct. _(DQ-39 this cycle added **T0 fit
+framing** — a non-blocking front-of-flow step, no per-example action.)_
 
 > **2026-06-21 — origin debt closed by the DQ-35 collapse.** `origin:inlay` was reframed onto **#7**
 > (its streak-calendars; see the #7 note below). The former `origin:community-template` value was
