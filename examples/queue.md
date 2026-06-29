@@ -49,12 +49,38 @@ section — known stop points; a run may surface others.
 | 14 | AI flashcard deck (generated origin) | `apps/14-ai-flashcard-deck.md` | `complete` | — | — | (all ratified — DQ-38) Run 2026-06-26 **fully Green, no Reds** (the #13 posture — Green over the authored-ahead DQ-38 origin). Authored the full graph (1 answer · 3 reqs · 1 data type · **0 methods** · 3 components · 1 view), emitted `14-ai-flashcard-deck.appspec.json`, entered coverage. Ticks A8 **`origin:generated`** — `dt-card.origin = {kind:"generated", source:{name:"AI flashcard generator"}}` via T17, `ref` absent ⇒ first-party built-in generator (engine-as-source). `c-generate` realized `componentType:"open"` (terminal — the #3 `c-timer` generate-trigger pattern, topic is runtime). **Both honesty lines held:** engine on `dt-card.origin.source` not a `methods[]` node (no `served:"computed"`/`derivesFrom`); topic/prompt is runtime + generate logic is implementation (no prompt/model/params field). A8 open bottom now **half-closed** (`community` = #15). |
 | 15 | Community cookbook (community origin) | `apps/15-community-cookbook.md` | `complete` | — | — | (all ratified — DQ-38) Run 2026-06-26 **fully Green, no Reds** (the #13 / #14 posture — Green over the authored-ahead DQ-38 origin). Authored the full graph (1 answer · 3 reqs · 1 data type · **0 methods** · 3 components · 1 view), emitted `15-community-cookbook.appspec.json`, entered coverage. Ticks A8 **`origin:community`** — `dt-recipe.origin = {kind:"community", source:{name:"community recipes"}}` via T17, `ref` absent (co-spec names no concrete recipe-lexicon NSID; the kind value carries the distinctness, as #8/#14 left `ref` absent). `c-community-import` realized `componentType:"open"` (terminal — the #14 `c-generate` / #3 `c-timer` fork-picker pattern). **All THREE honesty lines held:** (1) community ≠ `appview` — forked recipes on `dt-recipe.origin`, single-writer, **no `methods[]`** / no `served:"appview"`; (2) community ≠ `seeded` — open peer network browsed-and-forked, distinct `kind:"community"`; (3) browse = fork picker, not a standing `read-appview`. With #14, **A8's open bottom is CLOSED** (`manual`/`seeded`/`generated`/`community` all exercised). |
 | 16 | Notes-to-flashcards (generation reads owned data) | `apps/16-notes-to-flashcards.md` | `complete` | #14 | — | First run 2026-06-26 **blocked on DQ-40** at T17 (the #6/#8/#9 first-run posture, exactly as anticipated): the `origin` sub-object had no slot for a generation corpus. **DQ-40 ratified + propagated 2026-06-26** (Option A — `origin.derivesFrom?:[dataTypeId]`, the write-side analog of `methods[].derivesFrom` (DQ-28), general to all non-manual kinds, no `parameterizes` edge), and the **completion run** authored the corpus edge `dt-card.origin.derivesFrom = ["dt-note"]` and emitted `16-notes-to-flashcards.appspec.json`. Final graph: 1 answer · 4 reqs · 2 data types · 0 methods · 4 components · 1 view. **Ticks the new A8-corpus `origin-corpus:derivesFrom`** (first exercise — flashcards generated *from* the user's own notes), plus incidental `origin:generated` (the value, #14), `arch:do-led`, `req:do-data`/`read`, `data:new-lexicon`, `topology:single-writer`, `card:answer-fanout`, open-`componentType` terminal. All THREE honesty lines held: still a materialized/owned/editable generated origin (corpus on `origin`, no `served:"computed"` method); the owned `dt-note` corpus ≠ #14's runtime prompt; no per-record back-link (OQ7-deferred). Begins to close the `derivesFrom`-on-origin OQ7 sliver. |
+| 17 | Forked recipe with attribution (per-record provenance) | `apps/17-recipe-fork-attribution.md` | `complete` | #15 | — | **OQ7 reopener (2026-06-27), 1 of 3 — DONE.** First run 2026-06-27 **blocked on DQ-41** at T9 (confirmed at T17), the #16 first-run posture exactly as anticipated; **DQ-41 ratified + propagated 2026-06-27** (Option A — per-record provenance facet `origin.provenance:"per-record"` auto-adds a reserved `provenance`-kind field `{sourceUri:<at-uri>, author:<did>}`, the system-id parallel, general to all non-manual kinds). **Completion run 2026-06-27** authored the unblocked slot over the #15 Green prefix and emitted `17-recipe-fork-attribution.appspec.json`. Final graph: 1 answer · 3 reqs · 1 data type (+1 reserved `_source` field) · 0 methods · 3 components · 1 view. `dt-recipe.origin = {kind:"community", source:{name:"community recipes"}, provenance:"per-record"}`; the reserved `{name:"_source", type:"provenance", required:false}` field is auto-added; `c-community-import` captures it at fork, `c-recipe-list` renders "forked from @author", a from-scratch recipe carries none (mixed origin). **Ticks the new `provenance:per-record` (per-record provenance / fork attribution) axis** (first exercise), plus incidental `arch:do-led`, `req:do-data`/`read`, `data:new-lexicon`, `topology:single-writer`, `origin:community` (the value, #15), `card:answer-fanout`, open-`componentType` terminal. All THREE honesty lines held — now satisfied, not deferred: per-record ≠ type-level `origin` (instance vs. class); `_source` is a stored snapshot, not a live read; attributional ≠ DQ-22's functional reference. **#18 is now unblocked** (its dedup key reuses this provenance identity). |
+| 18 | Re-syncing seeded calendar + conflict review | `apps/18-calendar-resync.md` | `complete` | #8, **#17** | — | **OQ7 reopener (2026-06-27), 2 of 3 — DONE (`complete`, 2026-06-28).** First minimal run blocked on re-sync-core **DQ-42** at T17; a clarification (local edit + remote change to the same event ⇒ whole-record `keep-user-edit` silently drops the remote change) led the user to **enrich the requirement** with a field-level **review** flow and fold it into #18 — **two layers**: (1) re-sync core — recurrence + dedup-via-#17-provenance + a **three-valued** precedence (`keep-user-edit`/`prefer-source`/**`ask-user`**) = **DQ-42**; (2) **conflict-review** — a persisted *proposed-update* record + a per-field **resolver** screen — **ratified in co-spec review (DQ-43)**: a `record-snapshot` field type + a reconcile-`form` resolver. The enriched re-run (2026-06-28) built the full Green prefix incl. the authored-ahead Layer-2 constructs and **blocked once** at T17 on **DQ-42**. **DQ-42 ratified + propagated 2026-06-28** (Option: `origin.refresh:"recurring"`; dedup IMPLICIT on `_source` — no `syncKey`; `origin.onConflict:"keep-user-edit"|"prefer-source"|"ask-user"` enforced per-record, auto-adding the reserved `_userEdited` `yes-no` field). **Completion run 2026-06-28** authored the re-sync slots over the Green prefix and emitted `18-calendar-resync.appspec.json` — **no new Red**. Final graph: 1 answer · 5 reqs · 2 data types · 0 methods · 5 components · 2 views. `dt-event.origin = {kind:"seeded", source:{name:"external event source"}, provenance:"per-record", refresh:"recurring", onConflict:"ask-user"}` with two reserved auto-added fields (`_source` provenance, `_userEdited` yes-no). **Ticks the new `origin-resync:recurring` + `conflict-review` axes** (both first exercise), plus incidental `card:answer-fanout`, `card:multi-datatype`, `view:multi-nav` (drill-down), `origin:seeded` (value), `provenance:per-record` (reuse), `arch:do-led`, `req:do-data`/`read`, `data:new-lexicon`, `topology:single-writer`, open-`componentType` terminal. All FOUR honesty lines held. **Closes the refresh/re-sync sliver of OQ7**; only #19 (subscriptions/notifications) remains. |
+| 19 | Event watch with notifications (subscriptions / notifications) | `apps/19-event-watch-notify.md` | `pre-spec` | — | — | **OQ7 reopener (2026-06-27), 3 of 3 — the remaining OQ7 sliver; OQ7's ORIGINAL question** (raised 2026-05-24 from #8). The biggest move: a **standing subscription** (fires over time, no user action) + a **notification** (output beyond the UI) — neither fits the closed-top `show`/`do-ui`/`do-data`/`read` set. **WILL block by design**, the deepest of the three (may reach the requirement set itself). Watch criteria + alert log are ordinary owned data (Green); the subscription + notification pairing is the sole novelty. Prospective **DQ-44** (one or two Reds). THREE honesty lines: declare shape not delivery logic; a notification ≠ a view (out-of-UI novelty); a subscription ≠ a user-initiated `read`. |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
+- **OQ7 REOPENED 2026-06-27 — three forcing examples co-specified (#17 → #18 → #19).** With the matrix
+  otherwise at zero debt, the user chose to reopen **OQ7** (the data-origin / over-time tail), whose three
+  deferred slivers each await a forcing example. All three are co-specified `pre-spec` and **will block on Red
+  by design** (the #16 first-run posture — none of the constructs is authored-ahead; each is explicitly
+  OQ7-deferred in `schema/v0.md`). **Sequence:**
+  1. **#17 — per-record provenance / fork attribution** (prereq #15) — **DONE (`complete`, 2026-06-27).** First
+     run blocked on **DQ-41**; DQ-41 ratified + propagated (Option A — `origin.provenance:"per-record"`
+     auto-adds a reserved `provenance`-kind field, the system-id parallel); completion run authored the slot and
+     emitted `17-recipe-fork-attribution.appspec.json`. Opened + ticked the **per-record provenance / fork
+     attribution** axis. Unblocks #18.
+  2. **#18 — refresh / re-sync + conflict review** (prereq #8 **and #17**) — **DONE (`complete`, 2026-06-28).**
+     Re-scoped 2026-06-28 into two layers — re-sync core (recurrence + dedup-via-#17-provenance + a three-valued
+     `keep-user-edit`/`prefer-source`/`ask-user` precedence = **DQ-42**) and a **conflict-review** flow
+     **ratified in co-spec review (DQ-43)** (a `record-snapshot` field type + a reconcile-`form` resolver). The
+     enriched re-run (2026-06-28) built the full Green prefix incl. the authored-ahead Layer-2 constructs and
+     blocked once at T17 on DQ-42. **DQ-42 ratified + propagated 2026-06-28**; the **completion run** authored
+     `origin.refresh:"recurring"` + `origin.onConflict:"ask-user"` (implicit `_source` dedup; auto-added reserved
+     `_userEdited` `yes-no` field) over the Green prefix and emitted `18-calendar-resync.appspec.json` — no new
+     Red. Opened + ticked **`origin-resync:recurring`** + **`conflict-review`**. Closes the refresh/re-sync sliver
+     of OQ7.
+  3. **#19 — subscriptions / notifications** (OQ7's original question; no example prereq) — **the remaining OQ7
+     sliver; the immediate next run.** Standing background trigger + out-of-UI output — the biggest move, may
+     reach the closed-top requirement set. Prospective **DQ-44**. `pre-spec`; will block on Red by design.
 - **#16 — DONE (run 2026-06-26; `complete`).** First run **blocked on DQ-40** at T17 exactly as the co-spec
   anticipated (the #6/#8/#9 first-run posture): the `origin` sub-object had no slot for a generation corpus.
   **DQ-40 ratified + propagated 2026-06-26** (Option A — `origin.derivesFrom?:[dataTypeId]`, the write-side
@@ -238,7 +264,20 @@ blocks is still useful.
   (`c-interest-form` binds r1+r2), `answer-fanout` (a4 → r4+r5). Parked: OQ7 re-sync (one-time seed
   modeled); chrome `view:multi-nav` (this is `view:single`). DQ-27 discharged by DQ-30.
 
-**Immediate next action: none queued — the slate has no runnable or blocked example.** #16 is now `complete`
+**Immediate next action (2026-06-28): run #19 — event watch with notifications** (`apps/19-event-watch-notify.md`,
+`pre-spec`), OQ7's third and last sliver. #18 is now **`complete`**: DQ-42 ratified + propagated 2026-06-28
+(`origin.refresh:"recurring"`; dedup implicit on `_source` — no `syncKey`; three-valued per-record
+`origin.onConflict` auto-adding the reserved `_userEdited` `yes-no` field), and the completion run (2026-06-28)
+authored the re-sync slots over the Green prefix and emitted `18-calendar-resync.appspec.json` — no new Red.
+Final graph: 1 answer · 5 reqs · 2 data types · 0 methods · 5 components · 2 views;
+`dt-event.origin = {kind:"seeded", source:{name:"external event source"}, provenance:"per-record",
+refresh:"recurring", onConflict:"ask-user"}` (+ reserved `_source` and `_userEdited` fields). Opened + ticked the
+**`origin-resync:recurring`** and **`conflict-review`** axes. This **closes the refresh/re-sync sliver of OQ7**;
+only #19 (subscriptions/notifications, prospective DQ-44, will block on Red by design) remains. The matrix
+carried no residual debt after #16, so the
+user deliberately **reopened OQ7** — three forcing examples (#17 → #18 → #19). #17 `complete`; #18 `complete`;
+#19 (subscriptions/notifications) runs last and is the immediate next action. See *Next up* for the sequence.
+_(Historical note below: prior to the OQ7 reopen, the slate had no runnable or blocked example.)_ #16 is now `complete`
 (first run blocked on DQ-40; DQ-40 ratified + propagated 2026-06-26; completion run authored
 `dt-card.origin.derivesFrom = ["dt-note"]` and emitted the AppSpec). The new **A8-corpus** axis (origin-corpus /
 write-side `derivesFrom`) is exercised. The *display* axis is exhaustively covered — #11/#12/#13 exercised all
@@ -273,11 +312,20 @@ unparameterized, so it was corrected to a drill-down. #7 therefore ticks `card:c
 **`origin:inlay`** (display) as its genuine new axes; `view:multi` is **not** covered by #7. Coverage
 entered. See `examples/apps/07-habit-tracker.md` *Established (run output)*.
 
-Remaining **coverage debt: none.** A8 data-origin is now fully covered — `origin:manual` (default),
-`origin:seeded` (#8), `origin:generated` (#14), `origin:community` (#15) all exercised, so A8 is closed-bottom.
-The display axis is fully covered — all three DQ-37 chrome nav subtypes (menu = #11, forward-back = #12,
-direct = #13) are exercised; the nav family is complete down to every sub-axis. The matrix carries no residual
-debt.
+Remaining **matrix coverage debt: none** (every closed axis value + committed combo has a `complete` example).
+A8 data-origin is fully covered — `origin:manual` (default), `origin:seeded` (#8), `origin:generated` (#14),
+`origin:community` (#15) all exercised, so A8 is closed-bottom. The display axis is fully covered — all three
+DQ-37 chrome nav subtypes (menu = #11, forward-back = #12, direct = #13) are exercised; the nav family is
+complete down to every sub-axis.
+
+**OQ7 is the live frontier (reopened 2026-06-27).** It is **not matrix debt** — it is a deliberate
+axis-reopen for the three deferred OQ7 slivers, each driven by a forcing example that **blocks on Red by
+design** then completes on ratification. **Sliver 1 (per-record provenance) is closed:** #17 ran, blocked
+on **DQ-41**, was ratified + propagated, and completed 2026-06-27 — opening + ticking the **per-record
+provenance / fork attribution** axis. **Sliver 2 (refresh/re-sync + conflict review) is now closed:** #18 ran,
+blocked on **DQ-42**, was ratified + propagated, and completed 2026-06-28 — opening + ticking the
+**`origin-resync:recurring`** + **`conflict-review`** axes. Only **sliver 3 (subscriptions/notifications → #19)**
+stays open, prospective (DQ-44), `pre-spec`/runnable. These open *new* axes rather than filling existing holes.
 
 ## Run protocol (block-on-Red)
 

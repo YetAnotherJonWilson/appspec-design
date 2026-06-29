@@ -2483,3 +2483,270 @@ stay deferred.
   slivers (per-record provenance / attribution / refresh / re-sync) stay deferred.
 - `examples/apps/16-notes-to-flashcards.md` + `examples/queue.md` + `README.md` — #16 unblocked; completion run
   authors the corpus edge, emits the AppSpec, enters coverage.
+
+## 2026-06-27 — Per-record provenance: a non-manual origin marks `provenance:"per-record"` to auto-add a reserved source field (AT-URI + author DID) — the write-side identity analog of system-id (DQ-41)
+
+The first of the three **OQ7-reopener** forcing examples (#17 provenance → #18 re-sync → #19 subscriptions),
+run with the matrix otherwise at zero debt. Example **#17 (forked recipe with attribution)** — #15's community
+cookbook plus a **visible credit** on each forked recipe ("forked from @alice's *Lemon Risotto*") — ran the #16
+first-run posture and blocked at **T9** (confirmed at **T17**) on a single Red: a forked record must carry, and
+the app **displays**, *which individual upstream record* it came from, and there was **no slot** for it. The
+**display** is what makes the per-record source load-bearing — you cannot render a credit that is not in the
+spec.
+
+**The gap the type-level `origin` cannot fill.** `dt-recipe.origin = { kind:"community", source:{ name } }`
+already says *this collection forks from the community* (#15) — that is the source **class**, not the
+**instance**. Per-record provenance is *which specific upstream recipe, by which author* each copy came from.
+This is the **separate OQ7 sliver DQ-40 explicitly left deferred** (DQ-40's `derivesFrom` is *type-level*: the
+collection derives from the collection; "which record produced which" is per-record provenance — parked then,
+forced now by attribution display).
+
+**The frame — provenance is a runtime-meaningful identity, like system-id.** The run surfaced one fact that
+decides the shape: the **author DID/handle has no existing field kind**, and `reference.refTarget` points at an
+*app* dataType, not a peer's same-lexicon record. So an ordinary user field (Option B) forces a new kind
+*anyway* (to carry the DID) **and** gives the runtime no hook to use the provenance for attribution rendering or
+as #18's dedup key. The deciding insight: provenance is **not arbitrary user data** — it is a reconciliation
+identity, exactly like #2's system-id. system-id is **reserved** because the runtime needs it for *cross-user*
+reconciliation (merge); provenance is the *source-temporal* reconciliation identity (attribution now, #18 dedup
+later). Same justification → **same shape: a reserved field, triggered by a marker.**
+
+**Resolution — add `origin.provenance?: "per-record"`; presence auto-adds a reserved per-record source field.**
+A non-manual origin may mark `provenance:"per-record"`, which — like `mergeIdentity:"system-id"` auto-adding the
+reserved `{ name:"id", type:"id" }` field (#2 subtractive identity) — **auto-adds a reserved per-record source
+field** the user does **not** author at T9. #17's `dt-recipe.origin = { kind:"community", source:{ name:
+"community recipes" }, provenance:"per-record" }`.
+
+- **Shape of the reserved field — a dedicated composite (resolves the author-DID gap).** The reserved field
+  carries the upstream **AT-URI + author DID** as a framework-owned composite (the `external-id`/DQ-25
+  `{ authority, value }` precedent for a dedicated composite kind), e.g. `{ name:"_source", type:"provenance",
+  required:false }` where the `provenance` kind = `{ sourceUri: <at-uri>, author: <did> }`. A bare `reference`
+  (Option B) does not fit (`refTarget` is an app dataType id; the author DID is uncarried), so a dedicated
+  composite — not a stretched `reference` — is the kind.
+- **Reserved, not T9-selectable (the #2 system-id parallel).** The field is auto-injected by the facet, exactly
+  as the system-id `id` field is — it is framework vocabulary the runtime reads (render attribution; serve as
+  the #18 dedup key), not a field the user picks. A hand-author may write its value on the originating
+  fork/seed/generate, as with `id`.
+- **Per-record optional / mixed-origin.** The reserved field is `required:false`: a forked record carries it, a
+  from-scratch record in the same collection carries none (the #8/DQ-30 mixed-origin shape — except here the
+  per-record mark is exactly what is added; DQ-30 said the origin *kind* needs no per-record mark, and that
+  still holds — attribution is the different thing that does).
+- **Generality — all non-manual `origin.kind`s, not `community`-only.** Authored **general** (the DQ-40
+  pattern): `seeded` (#8 — which upstream record), `generated` (#16 — which engine run), `community` (#17 — which
+  peer record), and `inlay` attribution could each carry per-record provenance. #17 exercises `community`; the
+  facet is shaped once for all non-manual kinds. (A manual type — no `origin` — cannot carry it: the facet lives
+  *on* `origin`.)
+
+**Two honesty lines held (boundaries, not options).** (1) **A stored snapshot, not a live link.** The reserved
+field is captured at fork/seed/generate time; the copy stays **owned/editable** (the #15 ownership line) and the
+provenance may **dangle** if the source is later edited/deleted while the fork stands — it is **not** a live
+`read-appview` re-fetch of the source. The *content* shown is the owned copy; only the *attribution* names the
+origin. (2) **Attributional, not functional.** Provenance (where my copy came from; may dangle, app still works)
+is categorically distinct from **DQ-22's functional `reference`** (the `Place` pointer the review *is about*,
+which the app resolves to *show* place data). Distinct construct, distinct semantics — not a relabelled DQ-22
+reference.
+
+**Rejected.** **(B) ordinary user field** — `reference.refTarget` mis-fits a peer record, the author DID has no
+kind (forces a new kind anyway), and no runtime marking ⇒ #18 cannot reuse it; a half-measure. **(C) marked
+hybrid** — its only advantage (user-owned field shape) is moot, since the provenance shape (source URI + author)
+is universal, not domain-specific; needless surface (a field shape *plus* a mark). **Omitting it** — loses the
+displayed credit and #18's dedup identity.
+
+**What this opens.** A new coverage axis — **per-record provenance / fork attribution** — ticked by #17's
+completion run. Closes the **per-record-provenance sliver of OQ7**; supplies the per-record identity **#18's
+re-sync dedup key reuses** (so #18 is unblocked). The remaining OQ7 slivers (refresh / re-sync → #18;
+subscriptions / notifications → #19) stay deferred to their examples.
+
+### To apply
+
+- `schema/v0.md` — `dataTypes[].origin`: add `provenance?: "per-record"` (presence auto-adds a reserved
+  per-record source field; all non-manual kinds; the system-id parallel). Add the **`provenance` field kind** to
+  the `fields[].type` set as a **framework-owned composite** `{ sourceUri: <at-uri>, author: <did> }` (the
+  `external-id`/DQ-25 dedicated-composite precedent; reserved/auto-added, not T9-selectable — the system-id `id`
+  parallel). Cross-reference `mergeIdentity:"system-id"` (#2) as the identity mirror and note the distinction
+  from DQ-22's functional `reference`.
+- `notes/wizard-flow.md` — T17: after the origin `kind`/`source`/`derivesFrom` choices, ask whether each record
+  should record its **individual upstream source** (attribution) and, if so, set `origin.provenance:"per-record"`
+  (auto-adds the reserved field); keep the snapshot-not-live + attributional-not-functional + dedup-key-feeds-#18
+  guardrails. T9: the reserved provenance field is auto-added, not user-authored.
+- `notes/coverage-matrix.md` — open the **per-record provenance / fork attribution** value; coverage tick
+  **pending the #17 completion run**.
+- `notes/decisions-queue.md` — mark DQ-41 promoted (2026-06-27).
+- `notes/open-questions.md` — OQ7: the per-record-provenance sliver is resolved by DQ-41; the remaining slivers
+  (refresh / re-sync; subscriptions / notifications) stay deferred.
+- `examples/apps/17-recipe-fork-attribution.md` + `examples/queue.md` + `README.md` — #17 unblocked; completion
+  run authors the provenance facet + reserved field, emits the AppSpec, enters coverage; #18 ungated.
+
+## 2026-06-28 — Conflict-review construct: a `record-snapshot` field type + a reconcile-`form` realization, for a machine-proposes / user-reviews loop over owned data (DQ-43)
+
+The second of the three **OQ7-reopener** forcing examples (#17 → #18 → #19). Example **#18 (re-syncing seeded
+calendar)** was **re-scoped 2026-06-28** (user decision): its first minimal run blocked on the re-sync-core
+**DQ-42**, and a clarification — a locally-edited event also changed at the source, where whole-record
+`keep-user-edit` silently drops the remote change — led the user to **enrich the requirement with a field-level
+conflict-review flow**. Unlike #16/#17, this construct was **resolved in co-spec review** rather than surfaced by
+a run: the option space was laid out and ratified up front (extend-`form` + typed partial snapshot), so #18's
+re-run blocks on **one** Red (Layer-1 DQ-42), not two. **Authored-ahead** — the constructs are general framework
+vocabulary now; #18 exercises them once its trigger (`origin.onConflict:"ask-user"`, part of DQ-42) is also
+ratified.
+
+**The conflict becomes data.** A recurring re-pull that finds the source changed a user-edited record sets the
+change aside as a persisted **proposed-update** record — *which record, and what the source now says* — that a
+review screen reads and the user resolves per field. A single refresh can surface many conflicts, resolved one at
+a time, so they must persist; persisted app state is ordinary owned data (the #8 settings precedent), an ordinary
+**single-writer collection** type. What is modeled is the **record (data) + screen (component) + choice
+(interaction)** — never the field-diff computation (implementation, meta-pattern, like the merge engine and the
+sync cadence).
+
+The construct has two parts.
+
+**Part A — a `record-snapshot` field type (the typed partial snapshot).** The proposed-update must hold "the
+incoming version of another record" — a subset of the target's fields, with their values. No existing kind
+carries this: `reference` is a *pointer* (resolved to show target data), not an inline value copy. **Add
+`record-snapshot` to the closed field-type set** — a framework-owned **embedded** object carrying any subset of
+another owned type's *editable* fields, each **optional**, same types; a `snapshotOf:<dataTypeId>` slot (parallel
+to `reference`'s `refTarget`) names the mirrored type. **Derived** — the shape follows `snapshotOf`'s editable
+fields and tracks its evolution (rejecting a hand-mirrored copy that would drift). **Embedded, not referenced** —
+the snapshot is interior to and co-edited with the proposed-update, the right side of the existing **DQ-15
+embed-vs-reference rule** (embed interior co-edited; reference independent-lifecycle). It stores the **result** of
+the diff (which fields, what values), never the diff algorithm. General: usable wherever a record holds a
+proposed/alternate version of another.
+
+**Part B — a reconcile-`form` realization (the resolver).** The per-field "your value / source value / pick one"
+screen has no closed `componentType` as-is. Three candidates were weighed; **extend `form`** wins: a form already
+realizes an edit over a record with render derived from fields, so the resolver reuses that skeleton and adds only
+the deltas — which a new `review` componentType would need *too*, plus a new vocabulary word, making it the
+heavier hook. Settled shape:
+- **Binds the proposed-update only (B1).** `bindings.dataTypeIds:["<proposed-update>"]`; it reaches the target
+  record through the proposal's existing `reference`, and reads the incoming candidates from its `record-snapshot`
+  field — the "two sources" both hang off the one bound record (no invented two-source binding).
+- **Declares the reconcile render mode (B2).** `componentConfig:{ mode:"reconcile", snapshotField:"<the
+  record-snapshot field>" }` — putting the **per-field two-candidate choice on the graph** (the point of the
+  requirement; stronger than an `open` component, which would hide it).
+- **New capability:** a `form` that edits the record its bound type **references**, rather than its bound type
+  directly. (Intrinsic to conflict-resolution — the same under any realization.)
+- **Implementation (meta-pattern):** *how* the chosen values are applied to the target and the proposal cleared
+  on submit, and *how* which-fields-differ was computed.
+
+**Honesty lines (boundaries).** (1) **A real per-field affordance, on the graph** — the reconcile mode surfaces an
+actual choice the user makes; resolution never silently auto-merges. (2) **Record + screen + choice, not a merge
+engine** — the diff computation stays implementation. (3) **A stored snapshot, not a live re-fetch** — the
+incoming values are captured at re-pull time and persisted (the #17 line: source data is a stored snapshot, not a
+live read), so the resolver reads owned data and never re-pulls. (4) **Not multi-writer-merge (#2)** —
+single-writer; the "other writer" is the source over time (temporal), not a concurrent peer (cross-user), and
+resolution is **manual per-field**, not an automatic tombstone rule. The dedup *shape* rhymes (a key field —
+#17's provenance) but does not reuse `topology:multi-writer-merge`.
+
+**Rejected.** **`open`-terminal resolver** — meets the requirement in the running app but hides the per-field
+structure off-graph; acceptable for the timer/generate/import (internals genuinely implementation) but not here,
+where the per-field structure *is* the user-facing requirement. **A new `review` componentType** — needs all of
+extend-`form`'s deltas plus a new closed-top word; DQ-7's promote-on-evidence says don't mint a primitive on one
+example (the pathway stays open if a second reconciliation example justifies it later). **A generic change-set for
+the incoming values** — stringly-typed, the field↔type tie off-graph, no typed candidates for the form to render.
+**Live re-fetch of the incoming values** — contradicts persistence + the #17 stored-snapshot line.
+
+**What this opens.** A new coverage axis — **`conflict-review`** (a machine-proposes / user-reviews loop over
+owned data) — ticked **pending #18's completion run**. #18's re-run now blocks only on **Layer-1 DQ-42** (re-sync
+core: recurrence + dedup-via-provenance + the three-valued `onConflict`); on its ratification the completion run
+uses these (pre-ratified) constructs to finish Green. **#19's prospective DQ renumbers to DQ-44.**
+
+### To apply
+
+- `schema/v0.md` — (A) add **`record-snapshot`** to `fields[].type` as a framework-owned **embedded derived
+  partial** with a `snapshotOf:<dataTypeId>` slot (a subset of the target's editable fields, each optional; the
+  DQ-15 embed rule; distinct from `reference`/`provenance`/`object-list`) + its lexicon mapping (object of
+  optional mirrored fields). (B) document the **reconcile `form`** realization — `componentConfig:{
+  mode:"reconcile", snapshotField }`, binds the proposed-update, edits the referenced record, declares the
+  per-field two-candidate render; submit-apply/clear + diff are implementation. Leave Layer-1
+  `origin.refresh`/`onConflict` **un-authored** (DQ-42, still the Red).
+- `notes/wizard-flow.md` — new **T18** (conflict-review flow, authored-ahead, triggered by `onConflict:"ask-user"`
+  — gated on DQ-42): derives the proposed-update type (with the `record-snapshot` incoming field), an inbox read,
+  and the resolver. Extend **T12** with the reconcile-`form` realization. OQ-flow-2: add `record-snapshot`.
+- `notes/coverage-matrix.md` — open the **`conflict-review`** axis; tick **pending the #18 completion run**.
+- `notes/decisions-queue.md` — record **DQ-43** as ratified **in co-spec review** (2026-06-28); **DQ-42 stays
+  `queued`** (the re-run's one Red); renumber #19's prospective DQ to **DQ-44**.
+- `notes/open-questions.md` — OQ7: #18's conflict-review layer is resolved by DQ-43 (the re-sync core / DQ-42
+  stays the open Red); renumber #19 → DQ-44.
+- `examples/apps/18-calendar-resync.md` + `examples/queue.md` + `README.md` — Layer 2 reads as settled design (not
+  a Red); #18's re-run blocks only on DQ-42.
+
+## 2026-06-28 — Re-syncing origin: `origin.refresh` (recurrence) + `origin.onConflict` (three-valued, per-record edit-precedence); dedup is implicit on the `_source` provenance field (DQ-42)
+
+The re-sync **core** of example **#18** — the Layer-1 Red its enriched re-run blocked on (T17), confirmed by the
+run 2026-06-28 exactly as the co-spec anticipated (the #16 first-run posture). The second of the three
+**OQ7-reopener** forcing examples (#17 provenance → **#18 re-sync** → #19 subscriptions). Builds directly on
+**DQ-41** (per-record provenance, #17) — the dedup key **reuses** #17's reserved `_source` identity rather than
+opening a parallel one — and bridges into the **DQ-43** conflict-review constructs (its `onConflict:"ask-user"`
+value fires T18). With DQ-42 ratified, the whole #18 graph is Green: a completion run emits the AppSpec.
+
+**The question.** When a non-manual `origin` (here `seeded`) **re-pulls over time**, how does the spec declare
+(a) that it is **recurring** (vs. the one-time default), (b) the **dedup identity** that reconciles a re-pull
+against already-imported records, and (c) the **edit-precedence policy** — now **three-valued** (keep the user's
+edit / prefer the source / ask the user) — **without** specifying the sync logic (cadence/fetch/diff, which is
+implementation)? The `origin` sub-object modeled only a one-time seed/generate/fork.
+
+**The resolution — three slots, all on `origin`** (the DQ-31/DQ-40/DQ-41 placement discipline: a re-pull behavior
+is intrinsic to *that* non-manual origin, not a separate top-level node; whether #19's subscriptions later
+graduate to their own node is left open):
+
+- **(a) Recurrence — `origin.refresh?: "once" | "recurring"`.** Default/absent ⇒ `"once"` (the one-time import —
+  #8/#14/#15/#16/#17 unaffected, so opt-in only). `"recurring"` ⇒ the origin re-pulls: each pull adds
+  newly-published upstream records and reconciles against already-imported ones. The **cadence**
+  (interval/schedule/fetch) is never declared — implementation (honesty line 1); `refresh` declares only *that* it
+  recurs.
+- **(b) Dedup — IMPLICIT on `_source`, no new slot** (the ruling: dedup *implicit* over an explicit `syncKey`).
+  When `refresh:"recurring"` **and** `provenance:"per-record"` (DQ-41), a re-pull dedups on the reserved `_source`
+  field — match ⇒ update/skip, no match ⇒ insert. **No separate `syncKey` slot**: the key referent already exists,
+  so "recurring + provenance ⇒ dedup on it" follows. This is **source-temporal** dedup (one writer, the source
+  over time) — **not** #2's multi-writer-merge (concurrent cross-user peers); the type stays `single-writer`
+  (honesty line 2). The dedup *shape* rhymes with merge (a key field) but does not reuse
+  `topology:multi-writer-merge`.
+- **(c) Edit-precedence — `origin.onConflict?: "keep-user-edit" | "prefer-source" | "ask-user"`, ENFORCED
+  PER-RECORD** (the ruling: per-record dirty-tracking over a per-origin policy). Default/absent ⇒
+  `"keep-user-edit"`. When a re-pull finds the source changed a record the user **edited by hand**:
+  `keep-user-edit` (the user's version wins, the source change is dropped), `prefer-source` (the source
+  overwrites), or `ask-user` (set the change aside as a persisted **proposed-update** the user reviews per field —
+  the bridge into DQ-43's Layer-2 flow at T18). **Per-record** granularity ⇒ the policy applies **only** to
+  records the user has edited; untouched records take source updates **silently**. This **auto-adds a reserved
+  `_userEdited` field** (a reserved `yes-no`, framework-owned, not T9-selectable, `required:false` — the
+  id/`_source` reserved-field pattern; a boolean does not force a dedicated kind): false ⇒ a re-pull updates
+  silently, true ⇒ the policy applies. The runtime sets it on a user edit (implementation, like `_source` captured
+  at import); the spec declares only *that* per-record edit-state is tracked. The **which-fields-differ** diff is
+  implementation (honesty line 3).
+
+**Generality.** All three slots are general to any non-manual kind that re-pulls (a `seeded` feed re-pulls #18; a
+`generated` engine could re-run; a `community` source could re-fork) — the DQ-40/DQ-41 generality pattern; #18
+exercises `seeded`.
+
+**Honesty lines (boundaries, not options).** (1) **Declare the shape, never the sync logic** — no
+`pollEvery`/cron/fetch-config field; `c-event-sync` is an `open` trigger that *invokes* the recurring origin. (2)
+**Re-sync dedup ≠ multi-writer-merge** — single-writer; the "other writer" is the source over time (temporal),
+not a concurrent peer (spatial/cross-user). (3) **User edits survive a re-pull** — a seeded record the user edited
+is not silently overwritten (the #15 ownership line under refresh); the per-record `_userEdited` mark is what makes
+this declarable, and the field-diff that detects an edit stays implementation.
+
+**Rejected.** **An explicit `syncKey` slot** — redundant with the reserved `_source` the provenance facet already
+adds; recurring + provenance implies the key (the minimal shape). **A per-origin (whole-collection) precedence
+policy** — simpler, but the re-scope's whole point is that an *untouched* seeded record should take source updates
+while an *edited* one is protected/reviewed; per-origin cannot distinguish them, so it would either freeze the
+whole collection or trample edits. **A separate top-level sync/subscription node** — heavier; the DQ-40 precedent
+keeps origin-intrinsic facets on `origin` (re-sync graduating to its own node is left open for #19, not pre-built).
+**A full field-level three-way merge engine / a declared cadence** — implementation, the honesty lines.
+
+**What this opens.** A new coverage axis — **`origin-resync:recurring`** (recurring origin + dedup + three-valued
+precedence) — ticked **pending #18's completion run** (alongside DQ-43's `conflict-review`). Closes the
+**refresh/re-sync sliver** of OQ7; only the subscriptions/notifications sliver (#19, prospective DQ-44) remains.
+
+### To apply
+
+- `schema/v0.md` — add **`refresh`** + **`onConflict`** to the `origin` sub-object (placement beside
+  `source`/`derivesFrom`/`provenance`); document dedup as **implicit** on `_source` (no `syncKey`); add the
+  reserved **`_userEdited`** (`yes-no`) field note (auto-added when `onConflict` is set; the id/`_source` pattern);
+  update the `origin.source` comment that called refresh/re-sync OQ7-deferred. **[done 2026-06-28]**
+- `notes/wizard-flow.md` — extend **T17** with the re-sync follow-up (recurrence question → `refresh`; dedup
+  implicit; the three-way edit-precedence question → `onConflict`; per-record `_userEdited`); update the T17 scope
+  guardrail + the T18 trigger note (DQ-42 now live, not the open Red). **[done 2026-06-28]**
+- `notes/coverage-matrix.md` — open the **`origin-resync:recurring`** axis; tick **at the #18 completion run**.
+- `notes/decisions-queue.md` — mark **DQ-42** `promoted` (2026-06-28).
+- `notes/open-questions.md` — OQ7: the refresh/re-sync sliver is now resolved by DQ-42 (with DQ-41 + DQ-43); only
+  subscriptions/notifications (#19, DQ-44) remain open.
+- `examples/apps/18-calendar-resync.md` + `examples/queue.md` + `README.md` — #18 → completion run → `complete`;
+  emit `18-calendar-resync.appspec.json`; enter coverage.

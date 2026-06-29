@@ -126,6 +126,27 @@ static, type-level corpus declaration with no `parameterizes` edge — distinct 
 (out of scope) and from per-record provenance (OQ7). Surfaced by #16 (notes-to-flashcards: `dt-card` generated
 **from** `dt-note`).
 
+**Update 2026-06-27 (DQ-41):** incorporated. **T17 gains a provenance follow-up** — after the origin
+`kind`/`source`/`derivesFrom` choices, any non-manual origin may set **`origin.provenance = "per-record"`**,
+which auto-adds a **reserved `provenance`-kind field** (a framework composite `{ sourceUri: <at-uri>, author:
+<did> }`; not T9-selectable, the `id`/system-id parallel) recording *which individual upstream record* each copy
+came from — the **write-side identity analog of mergeIdentity:"system-id"** (#2): a reserved reconciliation
+identity (attribution now, the #18 re-sync dedup key later). `required:false` (mixed origin), a stored snapshot
+(not a live read), attributional (distinct from DQ-22's functional `reference`). Surfaced by #17 (forked recipe
+with attribution: `dt-recipe.origin.provenance = "per-record"`). Resolves the per-record-provenance sliver of
+OQ7; refresh/re-sync (#18) and subscriptions/notifications (#19) stay deferred.
+
+**Update 2026-06-28 (DQ-43 — conflict-review construct, authored-ahead):** incorporated. #18's re-scope folded in
+a field-level **conflict-review** flow, ratified in **co-spec review** (not run-surfaced). Two general constructs:
+(a) a **`record-snapshot`** field type — an embedded derived partial of another owned type (a subset of its
+editable fields, each optional), holding *"the incoming version of another record"*; (b) a **reconcile-`form`**
+realization — a `form` with `componentConfig:{ mode:"reconcile", snapshotField }` that binds a proposed-update
+record, edits the record it *references*, and renders each field as a two-candidate (yours/theirs) choice. New
+step **T18** (conflict-review flow) sets up the proposed-update type + an inbox read + the resolver; **T12** gains
+the reconcile-`form` realization. T18's trigger is `origin.onConflict:"ask-user"`, the re-sync core **DQ-42**,
+**ratified 2026-06-28** — so the trigger is now live and #18's completion run reaches these constructs. #19's
+prospective DQ renumbers to DQ-44.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -518,7 +539,7 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   **cross-repo** by AT-URI; the appview groups reviews by that reference. No `mergeIdentity` on
   appview types. If #9 surfaces a genuinely new identity need, extend additively as before.
 
-### T17 — Declare a data type's record origin (non-manual: seeded / generated / community) + its corpus  *(grounded — decisions.md 2026-06-14 / DQ-30 + 2026-06-26 / DQ-38 + 2026-06-26 / DQ-40; resolves OQ6, discharges DQ-27)*
+### T17 — Declare a data type's record origin (non-manual: seeded / generated / community) + its corpus + per-record provenance  *(grounded — decisions.md 2026-06-14 / DQ-30 + 2026-06-26 / DQ-38 + 2026-06-26 / DQ-40 + 2026-06-27 / DQ-41; resolves OQ6, discharges DQ-27)*
 
 - **Trigger:** an **owned** DataType node (`source:"new"`) whose co-spec says its records come from a
   **non-manual** source — they are **materialized into this editable collection** from somewhere. Queued by
@@ -553,15 +574,49 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   the collection), **not** a per-record back-link. Default **absent** (most origins read no app data — #14's
   generator took only a runtime topic, #8's feed seeds from outside). General to all non-manual kinds, though
   only `generated` has exercised it (#16).
-- **Scope (guardrail):** T17 declares the **origin** (kind, source, and — DQ-40 — the static `derivesFrom`
-  corpus) **only**. The fetch/parse/match/**generate** logic is **implementation** (meta-pattern); the
-  generation **input** (a topic/prompt) and the community **browse** surface are runtime (a prompt is a runtime
-  parameter, **distinct from the `derivesFrom` corpus** — the prompt is a runtime string, the corpus is a
-  structural edge between declared nodes; the browse is the fork picker, consulted at adoption time — *not* a
-  standing `read-appview` requirement). **Refresh / re-sync / dedup-on-edit / per-record provenance /
-  attribution / notifications** are **OQ7-deferred** (v0 models a one-time seed/generate/fork). Do **not** add a
-  schema field for the prompt, the model, the engine params, fork attribution, or a per-record corpus
-  back-link (the corpus is type-level `derivesFrom`, not a per-record `reference`).
+- **Provenance follow-up (any non-manual kind — DQ-41, 2026-06-27):** then ask **"should each record record
+  *which individual upstream record* it came from (an author credit / attribution)?"** If yes, set
+  **`origin.provenance = "per-record"`** — which **auto-adds a reserved `provenance`-kind field** to the type's
+  `fields[]` (a framework composite `{ sourceUri: <at-uri>, author: <did> }`; **not** authored at T9, the
+  `id`/system-id parallel). #17's `dt-recipe.origin.provenance = "per-record"` — each forked recipe credits the
+  peer recipe + author it was forked from. This is the **write-side identity analog of mergeIdentity:"system-id"**
+  (#2): a reserved reconciliation identity the runtime reads (render **attribution** now; the **#18 re-sync dedup
+  key** later — DQ-42 reuses it). The reserved field is **`required:false`** (MIXED ORIGIN — present on
+  forked/seeded/generated records, absent on manually-added ones in the same collection; DQ-30's "no per-record
+  mark for the origin *kind*" still holds — attribution is the different thing that needs the mark). It is a
+  **stored snapshot** (captured at fork/seed/generate; may dangle if the source changes while the owned copy
+  stands — #15 ownership), **attributional** (where the copy came from), **distinct from DQ-22's functional
+  `reference`** (the pointer a record *is about*). Type-level facet, per-record field. General to all non-manual
+  kinds (seeded = which upstream record, generated = which engine run, community = which peer record); #17
+  exercises `community`. Default **absent** (#8/#14/#15/#16 carried no per-record attribution).
+- **Re-sync follow-up (any non-manual kind — DQ-42, 2026-06-28, #18):** then ask **"does this source re-check
+  over time — re-pulling to add new records and refresh existing ones — or is it a one-time import?"** If
+  recurring, set **`origin.refresh = "recurring"`** (default/absent ⇒ `"once"`, the one-time import — #8/#14/#15/
+  #16/#17 unaffected). A recurring origin **dedups implicitly** on the reserved `_source` provenance field (set
+  `provenance:"per-record"` alongside — DQ-41): match ⇒ update/skip, no match ⇒ insert. **No separate `syncKey`
+  slot** (DQ-42 ruling — recurring + provenance ⇒ dedup on it). Then ask the **three-way edit-precedence
+  question**: **"when the source changes a record you've edited by hand, what should happen — keep yours, take
+  the source's, or ask you each time?"** → set **`origin.onConflict`** to `"keep-user-edit"` (default),
+  `"prefer-source"`, or **`"ask-user"`** (which **fires T18**, the conflict-review flow). Precedence is
+  **enforced per-record** (DQ-42 ruling — per-record over per-origin): it **auto-adds a reserved `_userEdited`
+  `yes-no` field** (framework-owned, not T9-selectable, `required:false` — the id/_source pattern) so only
+  records the user has edited are protected; untouched records take source updates silently. **Honesty lines
+  hold:** the **cadence** (interval/schedule/fetch) is never asked (implementation, line 1); the type stays
+  **single-writer** — the "other writer" is the source over time, not a concurrent peer, so **not**
+  multi-writer-merge (line 2); the **which-fields-differ** diff is implementation (line 3). General to all
+  non-manual kinds; #18 exercises `seeded`. Default **absent/`once`** (every prior origin was one-time).
+- **Scope (guardrail):** T17 declares the **origin** (kind, source, the static `derivesFrom` corpus — DQ-40,
+  and the `provenance` facet — DQ-41) **only**. The fetch/parse/match/**generate** logic is **implementation**
+  (meta-pattern); the generation **input** (a topic/prompt) and the community **browse** surface are runtime (a
+  prompt is a runtime parameter, **distinct from the `derivesFrom` corpus** — the prompt is a runtime string,
+  the corpus is a structural edge between declared nodes; the browse is the fork picker, consulted at adoption
+  time — *not* a standing `read-appview` requirement). **Refresh / re-sync / dedup-on-edit is now resolved
+  (DQ-42, #18)** — set `origin.refresh`/`onConflict` per the re-sync follow-up above; **per-record provenance /
+  attribution is resolved (DQ-41)** — set `origin.provenance` when attribution is wanted. **Subscriptions /
+  notifications** stay **OQ7-deferred** (#19 will force them). Do **not** add a schema field for the prompt, the
+  model, the engine params, a per-record corpus back-link (the corpus is type-level `derivesFrom`, not a
+  per-record `reference`), the **sync cadence** (interval/schedule/fetch — implementation), or the **field-diff**
+  computation (implementation).
 - **Honesty lines (keep each origin distinct from its read-side sibling — DQ-38):**
   - `generated` ≠ `served:"computed"` — generated records are **owned/editable, materialized**; a computed
     method **derives on read** and stores nothing the user edits. Test: *after it lands, is the record
@@ -575,6 +630,39 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   last being the data analog of the `inlay` open-community component register, DQ-7). Discharges **DQ-27**
   (#9's deferred seed-into-owned); #9 stays `complete` on its live branch and may optionally adopt `seeded`.
   With #14/#15 run, A8's open bottom is **closed** (DQ-38 closed it at the schema level).
+
+### T18 — Conflict-review flow: set up the proposed-update inbox + per-field resolver  *(authored-ahead — decisions.md 2026-06-28 / DQ-43; trigger `origin.onConflict:"ask-user"` is gated on the re-sync core DQ-42)*
+
+- **Trigger:** an owned data type's `origin.onConflict` is set to **`"ask-user"`** — the three-valued
+  edit-precedence value where, on a recurring re-pull, a source change to a *user-edited* record is **set aside
+  for review** rather than silently kept (`keep-user-edit`) or overwritten (`prefer-source`). **Now live:**
+  `origin.refresh`/`onConflict` (the re-sync core, **DQ-42**) were ratified 2026-06-28, so this trigger fires
+  when T17 sets `onConflict:"ask-user"`. The constructs were authored-ahead (the #11/#12/#13 pattern); #18's
+  completion run is the first to reach them.
+- **Purpose:** model the **machine-proposes / user-reviews** loop as **data + UI + action** — never the field-diff
+  computation (implementation, meta-pattern, like the merge engine and the sync cadence).
+- **Derives three things:**
+  1. **A proposed-update data type** — ordinary owned **single-writer collection** (the #8 settings precedent:
+     persisted app state is ordinary data). Fields: a **`reference`** to the edited target record + a
+     **`record-snapshot`** field (`snapshotOf` = the target type) holding the source's incoming differing values.
+     The user confirms/names it (or it is framework-derived, like #2's auto-added `id`). A single re-pull can
+     surface many conflicts, resolved one at a time, so they persist as records between the re-pull and resolution.
+  2. **An inbox read component** — a `list` over the pending proposed-updates (binds a `read` requirement). An
+     inbox→resolver drill-down re-uses the **`parameterizes`** edge (view-target species, T11) — already covered;
+     folding the resolver inline is an acceptable alternative.
+  3. **The resolver component** — realized at **T12** as a **reconcile-`form`** (see T12): binds the
+     proposed-update only, edits the referenced target via the proposal's `reference`, renders each field as a
+     two-candidate (current vs. incoming) choice.
+- **Response mode:** `closed-choice`/`free-text` to confirm/name the proposed-update type; the inbox and resolver
+  are realized by T12.
+- **Mutation:** adds the proposed-update `dataTypes[]` entry (with its `reference` + `record-snapshot` fields), the
+  inbox `read` component, and the resolver component (realized by T12).
+- **Scope (guardrail):** T18 declares the **record + screen + choice** only. It does **not** model *how* the app
+  detected which fields differ, *how* the chosen values are applied to the target, or *how* the proposal is cleared
+  on submit (all implementation, meta-pattern). The incoming values are a **stored snapshot** captured at re-pull
+  time — **never a live re-fetch** (the #17 line). Resolution is **manual per-field**, distinct from
+  multi-writer-merge's automatic tombstone rule (#2 — single-writer here; the "other writer" is the *source over
+  time*, temporal, not a concurrent peer).
 
 ### T10 — Navigation sub-flow: chrome navigation over the views  *(grounded — decisions.md 2026-05-27 / DQ-6; inherited navigation-subtypes)*
 
@@ -697,6 +785,15 @@ It runs after a view's requirements are defined and before T12 realizes each com
     component (the realization-layer parallel to DQ-2 orphan answers), at the cost of a
     not-fully-derivable render. Common case: a `do-ui` requirement whose realization is a widget kind
     (timer, calculator, video-player) not yet in the closed set — e.g. #3's `c-timer`, accepted open.
+  - a **reconcile-`form`** (DQ-43, 2026-06-28 — the #18 conflict resolver) — `componentType:"form"` with
+    `componentConfig:{ mode:"reconcile", snapshotField:"<the record-snapshot field>" }`. Binds the
+    **proposed-update record only**; reaches the **edit target** through that record's `reference`; renders **each
+    field as a two-candidate choice** (the target's current value vs. the `record-snapshot`'s incoming value), the
+    user picking per field. The one new capability over a plain `form` is editing the record the bound type
+    **references** (not the bound type directly) — the same under any realization, so extending `form` is chosen
+    over a new `review` componentType (DQ-7 promote-on-evidence; the pathway stays open if a second reconciliation
+    example justifies a primitive later). Submit-apply/clear + the field-diff are implementation (meta-pattern).
+    **Authored-ahead; DQ-42 ratified 2026-06-28** — exercised by #18 via its `onConflict:"ask-user"` trigger (T18).
 - **Response mode:** `closed-choice` (componentType) / `select-from-prior` (Inlay component) /
   content-block authoring (contentNodes, incl. external-media) / free-text + open marker, then a
   *block-or-accept* confirm for the open case (open).
@@ -905,6 +1002,14 @@ component binds (T12), each mapped to a v0 closed-set type — so lexicon constr
 (unions, facets, blob embeds) are never projected unless a component actually binds one. The
 field-type set therefore stays as-is; a real binding of an un-expressible construct, in a future
 example, is what would force a deliberate extension. The accrete-from-examples rule holds.
+
+**Update 2026-06-28 (DQ-43):** `record-snapshot` added — the closed field-type set is now `text` / `number` /
+`yes-no` / `date` / `reference` / `enum` / `id` / `blob` / `object-list` / `external-id` / `provenance` /
+`record-snapshot`. It is a framework-owned **embedded derived partial** of another owned type (a subset of
+`snapshotOf`'s editable fields, each optional), holding *"the incoming version of another record"* for the #18
+conflict-review resolver. Introduced by **T18** (the proposed-update's incoming field), **not** a general T9
+user-pick — a hand-author may use it directly. `datetime` stays the remaining deferred candidate; the
+accrete-from-examples rule holds.
 
 ### OQ-flow-3 — Phrasing.
 

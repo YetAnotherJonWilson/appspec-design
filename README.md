@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-06-26._
+_Updated 2026-06-28._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -49,15 +49,46 @@ the two new values. Then **#16 (notes-to-flashcards)** ran 2026-06-26 as a delib
 first run-surfaced Red since DQ-29): it blocked at T17 on **DQ-40**, ratified the **write-side `derivesFrom`**
 (`origin.derivesFrom?: [dataTypeId]` — a generated origin reading the user's own data as its corpus), and the
 completion run opened **and** filled the new **origin-corpus** axis in one cycle. **Every axis value, committed
-combo, and chrome sub-axis now has a `complete` example, and the coverage matrix carries no residual debt —
-nothing in `examples/queue.md` is runnable.** A future example
-would run only if a decision (re)opens an axis (e.g. lifting the rest of OQ7 — per-record provenance / re-sync
-— or a new field-type/construct). The
+combo, and chrome sub-axis has a `complete` example, and the coverage matrix carried no residual debt** after
+#16. With the matrix at zero debt, the user then **deliberately reopened OQ7** (2026-06-27) — its three
+remaining slivers (per-record provenance, refresh/re-sync, subscriptions/notifications), each driven by a
+forcing example (#17 → #18 → #19) expected to block on Red by design. **This is the live frontier** (see the
+two latest entries below). The
 method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-06-26 (latest) — #16 complete; DQ-40 ratified; write-side `derivesFrom` (origin-corpus) added.** The
+**2026-06-28 (latest) — OQ7 reopened; #17 complete (DQ-41); #18 re-scoped to fold in conflict review.** With the
+matrix at zero debt after #16, the user **reopened OQ7** and co-specified three forcing examples for its
+remaining slivers (#17 per-record provenance → #18 refresh/re-sync → #19 subscriptions/notifications), each a
+clean one-factor delta over an existing example and each expected to **block on Red by design** (the #16
+first-run posture — none authored-ahead). **#17 (forked recipe with attribution)** ran 2026-06-27, blocked on
+**DQ-41**, which ratified (Option A) **per-record provenance**: a non-manual origin marks
+`origin.provenance:"per-record"`, auto-adding a **reserved `provenance`-kind field** (composite
+`{sourceUri:<at-uri>, author:<did>}`) — the write-side identity analog of `mergeIdentity:"system-id"` (#2),
+per-record optional, general to all non-manual kinds. Fully propagated (schema `origin.provenance` facet + the
+`provenance` field kind; flow T17 provenance follow-up); completion run emitted
+`17-recipe-fork-attribution.appspec.json` and opened the **per-record provenance / fork attribution** axis.
+**#18 (re-syncing seeded calendar with conflict review)** first ran 2026-06-28 (minimal scope) and blocked on the
+re-sync-core **DQ-42**; a clarification — a locally-edited event also changed at the source ⇒ whole-record
+`keep-user-edit` silently drops the remote change — led the user to **enrich the requirement with a field-level
+conflict-review flow and fold it into #18**. The enriched re-run built the full Green prefix (including the
+authored-ahead **DQ-43** conflict-review constructs — a **`record-snapshot`** field type + a **reconcile-`form`**
+resolver) and blocked **once**, on the re-sync core **DQ-42**, exactly as designed. **DQ-42 ratified 2026-06-28**
+with three rulings: recurrence = `origin.refresh?: "once" | "recurring"` (default `once`); **dedup implicit** on
+the reserved `_source` provenance field (no `syncKey` slot); edit-precedence = three-valued `origin.onConflict?`
+(`keep-user-edit`/`prefer-source`/`ask-user`) enforced **per-record** (auto-adds a reserved `_userEdited` field so
+only user-edited records are protected; untouched ones update silently) — all on `origin`, general across
+non-manual kinds. Fully propagated (schema + flow T17/T18/T12); the **completion run emitted
+`18-calendar-resync.appspec.json`** and opened the **`origin-resync:recurring`** + **`conflict-review`** axes.
+**#18 is `complete`.** Two of OQ7's three reopener slivers are now closed (per-record provenance #17; refresh/
+re-sync + conflict review #18). **The immediate next action is to run #19 — event watch with notifications**
+(`examples/apps/19-event-watch-notify.md`, `pre-spec`), OQ7's third and last sliver and its original question —
+a standing background subscription + an out-of-UI notification, the deepest move (may reach the closed-top
+requirement set); prospective **DQ-44**, expected to block on Red by design. _(A `feedback` memory was also saved
+this session: ask the user questions in plain English — no jargon/arrows, gloss any referenced item.)_
+
+**2026-06-26 — #16 complete; DQ-40 ratified; write-side `derivesFrom` (origin-corpus) added.** The
 first **run-surfaced** decision since DQ-29 (DQ-38/39 were design-discussion-surfaced). Post-slate forcing
 example **#16 (notes-to-flashcards)** isolated the `derivesFrom`-on-origin sliver #14's prompt-only run had
 left open: a `generated` origin whose records are produced **from the user's own `Note` collection** (`dt-card`
@@ -305,23 +336,28 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 `examples/queue.md` holds the live run-state; `notes/decisions.md` stays the ratified log the
 user promotes surfaced decisions into.
 
-**To resume:** read `examples/queue.md` (run-state + what's next — the original nine-app slate plus all
-post-slate forcing examples #10–#16 are now `complete`; **nothing in the queue is runnable** — every axis
-value, committed combo, and chrome sub-axis has a `complete` example, **A8's data-origin open bottom is
-closed** (`manual`/`seeded`/`generated`/`community` all exercised, #14/#15 ran fully Green 2026-06-26), and the
-newest **origin-corpus axis** (write-side `derivesFrom`, DQ-40) was opened **and** filled by #16 in one cycle,
-so the coverage matrix carries no residual debt; the next run happens only if a decision (re)opens an axis —
-e.g. lifting the rest of OQ7 per-record provenance / re-sync, or a new field-type/construct), then
-`notes/decisions-queue.md` (every Red is `promoted`/`dropped`/`superseded`/`re-resolved`/`ratified` — **no
-open Reds**; DQ-40 is the newest, `promoted`). Then `notes/decisions.md` (ratified decisions; the **most recent
-is DQ-40 (2026-06-26, run-surfaced — `origin.derivesFrom?: [dataTypeId]`, the write-side analog of
-`methods[].derivesFrom`)**, atop the 2026-06-26 pair DQ-38 (A8 `origin.kind` opened to `seeded | generated |
-community`) / DQ-39 (T0 fit framing), DQ-37 (2026-06-23, chrome nav config), and the 2026-06-22 pair DQ-36 /
-DQ-26-re-resolved; the 2026-05-31 four-category refactor is still the foundational *conceptual* entry) and the
-matched `schema/v0.md` + `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that
-*produces* one. Before delegating any future run, confirm the flow reflects the latest ratified decisions (it
-lags them until propagated — **schema/flow are in sync as of 2026-06-26**, DQ-38 in T17 + DQ-39 as T0 + DQ-40
-corpus follow-up in T17).
+**To resume:** read `examples/queue.md` (run-state + what's next — **the immediate next action is to re-run #18
+(re-scoped) under block-on-Red**). The original nine-app slate + post-slate forcing examples #10–#17 are
+`complete`; the matrix had **no residual debt** after #16, so the user deliberately **reopened OQ7** (2026-06-27)
+— its three remaining slivers each driven by a forcing example (#17 provenance → #18 re-sync → #19
+subscriptions), all expected to **block on Red by design** (the #16 first-run posture). **#17 is `complete`**
+(DQ-41 ratified — per-record provenance). **#18 is `pre-spec` (re-scoped 2026-06-28)** — see the dated entry
+above; its re-run is the next action. **#19 is `pre-spec`**, run last. Then `notes/decisions-queue.md` (DQ-41
+`promoted`; **DQ-42 is `queued`, RE-SCOPED** — not yet ratified, the #18 re-run's one Red; **DQ-43 `promoted`**
+— #18's conflict-review construct, ratified in co-spec review; DQ-44 reserved for #19). Then `notes/decisions.md` (ratified decisions; the **most recent is DQ-43 (2026-06-28 — the conflict-review
+construct: a `record-snapshot` field type + a reconcile-`form` resolver, ratified in co-spec review)**, atop
+DQ-41 (2026-06-27, `origin.provenance:"per-record"`, the write-side identity analog of system-id), DQ-40
+(2026-06-26, `origin.derivesFrom`), the 2026-06-26 pair DQ-38 / DQ-39, DQ-37
+(2026-06-23), and the 2026-06-22 pair DQ-36 / DQ-26-re-resolved; the 2026-05-31 four-category refactor is still
+the foundational *conceptual* entry) and the matched `schema/v0.md` + `notes/wizard-flow.md` pair — what a
+document *can be*, and the dialog flow that *produces* one. Before delegating any future run, confirm the flow
+reflects the latest ratified decisions (it lags them until propagated — **schema/flow are in sync as of
+2026-06-28**: DQ-42 = the re-sync construct (`origin.refresh` + the three-valued per-record `origin.onConflict` +
+the reserved `_userEdited` field; dedup implicit on `_source`), in schema's `origin` sub-object + flow's T17
+re-sync follow-up; DQ-43 = the `record-snapshot` field type + the reconcile-`form` realization in schema, T18 +
+the T12 reconcile realization in flow; DQ-41 = `origin.provenance` facet + the `provenance` field kind, T17
+provenance follow-up). **No unratified decision remains:** OQ7's last sliver (#19 subscriptions/notifications,
+prospective DQ-44) is *not* authored-ahead by design — #19 is expected to surface its Red at run time.
 
 ## Why a separate repo
 

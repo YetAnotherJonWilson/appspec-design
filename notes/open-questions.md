@@ -373,3 +373,53 @@ prompt-only deferral). **Resolved (DQ-40):** a non-manual origin declares its co
 provenance + fork attribution (which record came from where — distinct from the type-level corpus), refresh /
 re-sync / dedup-on-edit (v0 models a one-time seed/generate/fork), and the original subscriptions/notifications
 question. Each still awaits its own forcing example.
+
+Update 2026-06-27 (OQ7 REOPENED — three forcing examples co-specified, sliver-by-sliver): with the coverage
+matrix otherwise at zero debt, the three remaining OQ7 slivers are now each driven by a `pre-spec` forcing
+example, sequenced and run-ready (all expected to **block on Red by design** — the #16 first-run posture; none
+of these constructs is authored-ahead). **(1) Per-record provenance / fork attribution → #17**
+(`examples/apps/17-recipe-fork-attribution.md`): #15's community cookbook + each forked record carrying +
+*displaying* its individual upstream source (AT-URI + author), distinct from the type-level `origin`;
+prospective **DQ-41**. **(2) Refresh / re-sync / dedup-on-edit → #18** (`examples/apps/18-calendar-resync.md`):
+#8's seeded calendar made *recurring* (recurrence marker + dedup key + edit-precedence), prereq #17 (the dedup
+key reuses #17's per-record identity); prospective **DQ-42**. **(3) Subscriptions / notifications → #19**
+(`examples/apps/19-event-watch-notify.md`): OQ7's original question — a standing background subscription + an
+out-of-UI notification, the biggest move (may reach the closed-top requirement set); prospective **DQ-43**. #17
+is the immediate next run. Resolving all three closes OQ7 in full.
+
+Update 2026-06-27 (DQ-41 — the per-record-provenance / fork-attribution sliver RESOLVED, the rest still
+deferred): #17 (forked recipe with attribution) forced it — a forked record that **displays** its individual
+upstream source — and blocked at T9/T17 (the type-level `origin` names the source *class*, not the *instance*;
+the author DID/handle has no field kind). **Resolved (DQ-41, Option A):** a non-manual origin marks
+**`origin.provenance?: "per-record"`**, which auto-adds a **reserved** per-record source field (a dedicated
+**`provenance` composite** `{ sourceUri: <at-uri>, author: <did> }`) — the **write-side identity analog of
+`mergeIdentity:"system-id"`** (#2): a runtime-meaningful reconciliation identity (attribution now, #18 dedup
+key later), reserved/auto-added (not T9-selectable), `required:false` (mixed-origin), general to all non-manual
+kinds; see `decisions.md` 2026-06-27. It is a **stored snapshot** (not a live read — the #15 ownership line) and
+**attributional** (distinct from DQ-22's functional `reference`). This supplies the per-record identity **#18's
+re-sync dedup key reuses** (#18 unblocked). The **remaining OQ7 slivers stay OPEN/deferred**: refresh / re-sync
+/ dedup-on-edit (→ #18, DQ-42) and the original subscriptions/notifications question (→ #19, DQ-43).
+
+Update 2026-06-28 (DQ-43 — #18's conflict-review layer RESOLVED in co-spec review; the re-sync core +
+subscriptions stay open): #18 was **re-scoped** (user decision) to fold in a field-level **conflict-review** flow,
+after a clarification showed whole-record `keep-user-edit` silently drops a remote change to a locally-edited
+record. Its two constructs — a **`record-snapshot`** field type (an embedded derived partial of another owned
+type) and a **reconcile-`form`** resolver — were **ratified in co-spec review** (not run-surfaced), so #18's
+re-run blocks on **one** Red, the re-sync core. See `decisions.md` 2026-06-28. **Still OQ7-open:** the **re-sync
+core** (recurrence + dedup-via-provenance + the three-valued `onConflict` — **DQ-42**, #18's remaining Red) and
+the original **subscriptions / notifications** question (→ #19). **Renumber:** #19's prospective DQ moves
+**DQ-43 → DQ-44**, since DQ-43 is now the conflict-review construct (the 2026-06-27 line above predates it).
+
+Update 2026-06-28 (DQ-42 — the re-sync-core sliver RESOLVED; only subscriptions/notifications remain): #18's
+enriched re-run blocked at T17 on the re-sync core exactly as anticipated, and the user ratified **DQ-42**
+(`decisions.md` 2026-06-28): recurrence = `origin.refresh?: "once" | "recurring"` (default `once`, so #8 and the
+other one-time origins are unaffected); dedup **implicit** on the reserved `_source` provenance field DQ-41 added
+(no `syncKey` slot — recurring + `provenance:"per-record"` ⇒ dedup on it); edit-precedence = three-valued
+`origin.onConflict?: "keep-user-edit" | "prefer-source" | "ask-user"`, enforced **per-record** (auto-adds a
+reserved `_userEdited` `yes-no` field so only user-edited records are protected; untouched ones update silently);
+all three slots on `origin`, general across non-manual kinds (#18 exercises `seeded`). The `"ask-user"` value
+bridges into DQ-43's conflict-review flow (T18). Schema + flow propagated. **Two of OQ7's three reopener slivers
+are now closed** — per-record provenance / fork attribution (DQ-41, #17) and refresh / re-sync / dedup-on-edit
+(DQ-42 + the DQ-43 conflict-review layer, #18). **Still OQ7-open:** only the original **subscriptions /
+notifications** question (→ #19, prospective **DQ-44**). #18's completion run emits its AppSpec and ticks the new
+`origin-resync:recurring` + `conflict-review` axes.
