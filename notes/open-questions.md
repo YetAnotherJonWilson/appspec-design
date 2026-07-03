@@ -423,3 +423,17 @@ are now closed** — per-record provenance / fork attribution (DQ-41, #17) and r
 (DQ-42 + the DQ-43 conflict-review layer, #18). **Still OQ7-open:** only the original **subscriptions /
 notifications** question (→ #19, prospective **DQ-44**). #18's completion run emits its AppSpec and ticks the new
 `origin-resync:recurring` + `conflict-review` axes.
+
+Update 2026-07-03 (DQ-44 — the subscriptions/notifications sliver RESOLVED BY BOUNDARY; **OQ7 FULLY
+RESOLVED**): #19's first run (2026-07-01) built its full Green prefix and blocked at requirement typing (T3) —
+the standing watch and the out-of-UI notification fit no cell of the closed-top four. **Resolved (DQ-44,
+`decisions.md` 2026-07-03) as a boundary ruling, not a construct:** subscriptions/notifications are **out of the
+framework's declarative scope** under the ratified **client-realizable-floor test** — a construct is in scope
+only if some honest realization works with nothing but the generated app open in a browser (the generated
+artifact is a static client-side app). A standing watch is *spontaneous* (nothing calls it; when no tab is open
+nothing can run) and needs a push channel — no floor — unlike appview/computed methods, which are *called* by an
+open client and pass the test. The requirement set stays closed at four, its in-session/on-screen scope now
+stated; open-tab alerting is explicitly parked out; the on-open check is the in-scope maximum (plain `read`
+freshness / `origin.refresh`). #19 retires **`out-of-scope`** and becomes T0's second canonical fit example. The
+recorded door: a future `servedBy`-shaped watcher service by DID. **All three OQ7 slivers are now resolved**
+(provenance DQ-41/#17; re-sync DQ-42+43/#18; subscriptions/notifications DQ-44 by boundary) — **OQ7 is closed.**

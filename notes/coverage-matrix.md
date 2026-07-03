@@ -170,9 +170,10 @@ DID, absent ⇒ first-party generator) and `kind:"community"` (forked-into-owned
 **`generated` exercised by #14** (AI flashcard deck, run 2026-06-26); **`community` exercised by #15**
 (community cookbook, run 2026-06-26) — **A8's open bottom is now CLOSED** (`manual` / `seeded` / `generated` /
 `community` all exercised). **Per-record provenance / attribution is now resolved** (DQ-41, 2026-06-27 — see the
-**A8-provenance** sub-axis below; #17). Re-sync / refresh (→ #18, DQ-42) and subscriptions / notifications (→
-#19, DQ-44) stay OQ7 (a one-time seed/generate/fork is modeled; #18's conflict-review layer is resolved by DQ-43,
-2026-06-28, and #19's prospective DQ renumbered DQ-43→DQ-44). First A8 exercise: **#8's `dt-event`**
+**A8-provenance** sub-axis below; #17). **Re-sync / refresh is resolved** (DQ-42/DQ-43, 2026-06-28 — see the
+**A8-resync** + **conflict-review** axes below; #18). **Subscriptions / notifications are resolved OUT OF
+DECLARATIVE SCOPE** (DQ-44, 2026-07-03 — the client-realizable-floor boundary; #19 retired `out-of-scope`, **no
+axis opened**) — **OQ7 is closed end to end.** First A8 exercise: **#8's `dt-event`**
 (`origin:seeded`).
 
 ### A8-corpus — Origin corpus (write-side `derivesFrom`)

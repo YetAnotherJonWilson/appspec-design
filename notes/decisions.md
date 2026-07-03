@@ -2750,3 +2750,86 @@ precedence) — ticked **pending #18's completion run** (alongside DQ-43's `conf
   subscriptions/notifications (#19, DQ-44) remain open.
 - `examples/apps/18-calendar-resync.md` + `examples/queue.md` + `README.md` — #18 → completion run → `complete`;
   emit `18-calendar-resync.appspec.json`; enter coverage.
+
+## 2026-07-03 — DQ-44: subscriptions / notifications are OUT OF DECLARATIVE SCOPE (the client-realizable-floor boundary); the requirement set stays closed at four; #19 retires as the canonical near-miss fit example; OQ7 fully resolved
+
+The last of the three **OQ7-reopener** Reds (#17 provenance → #18 re-sync → **#19 subscriptions/notifications**)
+— OQ7's **original** question, raised 2026-05-24 from #8's calendar. #19's first run (2026-07-01) built its full
+Green prefix and blocked at requirement typing (T3): the **standing background watch** (fires on a source change,
+over time, no user action) and the **out-of-UI notification** (output that reaches the user when the app is
+closed) fit no cell of the closed-top `show`/`do-ui`/`do-data`/`read` set, and views are the model's only output
+sink.
+
+**The resolution — a boundary ruling, not a construct.** None of the queued candidate shapes (origin/method
+facet, notification output target, fifth requirement type) is adopted. The subscription/notification pair is
+ruled **outside the framework's declarative scope**, on a newly ratified boundary test:
+
+- **The client-realizable-floor test.** A construct is in scope only if it has at least one honest realization
+  that works with nothing but the generated app open in a browser. The generated artifact is a **static
+  client-side app** (verified against the sibling `atproto-app-builder`: its only server piece is the wizard's
+  own lexicon-publish worker, not part of any generated app). A construct with no client-realizable floor cannot
+  ship the **runnable default** DQ-26 committed to ("generation always yields a working app") — so it may not
+  enter the spec vocabulary.
+- **Why appviews and computed engines pass but watchers fail: request-time vs. spontaneous.** A
+  `served:"appview"` / `served:"computed"` / `servedBy` method is **called** — it runs when an open client makes
+  a request (DQ-26's own framing) — and has degraded-but-honest client-only floors (in-client crawl/aggregation
+  at small scale; a scaffolded default engine). A standing watch is **spontaneous**: nothing calls it, and when
+  no tab is open nothing anywhere can run; its delivery additionally needs a push channel to reach a closed
+  device. A default engine is *code the generator scaffolds*; a default watcher is *infrastructure someone must
+  operate, per app, indefinitely*. No floor exists — categorically different, so the boundary does **not**
+  retroactively condemn #6/#9.
+- **The line falls exactly between #18 and #19.** #18's `refresh:"recurring"` is in scope because the re-pull
+  can honestly run on app-open (cadence is implementation; the user never observes the difference). #19's need
+  is *by definition* the thing that cannot ride on app-opens — its whole point is reaching the user while the
+  app is closed. Crisp form: **work that can happen on-open is in scope; work that must happen while no tab is
+  open has no floor.**
+
+**The rung ladder (dispositions ratified with the boundary):**
+
+1. **On-open check** ("show me what's new since my last visit") — in scope **today**, zero new vocabulary
+   (`read` freshness, or `origin.refresh` where results materialize). The honest client-only maximum of the
+   underlying need.
+2. **Open-tab alerting** (an open background tab polls and fires an OS toast via the browser Notification API) —
+   client-only and technically shippable, but the toast is still an out-of-UI output, so it would reopen a slice
+   of the vocabulary question. **Explicitly parked out with this ruling** — not adopted, no forcing example
+   queued; it may not be used as a back door into the construct.
+3. **Closed-app push** (#19 as co-specced) — out of scope; no floor.
+
+**The door (recorded, not built).** The capability lives where ATProto puts it: in **standing services addressed
+by DID** (feed generators, labelers, appviews — Bluesky's own push notifications come from its hosted appview
+infrastructure). If a watcher-service genre emerges, or the product grows a hosting story, the declaration shape
+is the **`servedBy` pattern extended to watchers** (a watch declared in the spec, realized by a DID-addressed
+service the builder picks). #19's Green prefix shows the data half is already right — `Watch` criteria as owned
+PDS records are exactly what such a service would consume. Revisiting requires reopening this decision; nothing
+is authored-ahead.
+
+**Rejected.** **(a) Origin/method facet** — honest plumbing, dishonest map: the app's core intents ("watch…,"
+"notify me") would map to no requirement, thinning the trace chain at exactly the app's value; an `origin` facet
+also presumes materialization the co-spec disclaims. **(b) Notification output target** — names the new sink but
+not the requirement typing; half a ruling. **(c) Fifth requirement type** — the analytic groundwork is recorded
+for any future revisit: the four types share two hidden constants (in-session trigger; view sink), the pair
+varies exactly those constants, so a fifth type would open a *new region*, not break the 2×2 — but with no
+client floor, an expressible-yet-unrealizable construct breaks the working-app promise, so the set stays closed
+**with its scope now stated**: the four types are complete *for in-session, on-screen needs*. **(d) In-scope via
+a required service** — preserves expressiveness but trades away the runnable default; wrong trade for a no-code
+tool.
+
+**Ripples.** #19 retires as-specced — terminal status **`out-of-scope`** (new queue status), no completion run,
+no AppSpec, no coverage axis; its Green prefix stands in the example file as the boundary's evidence (everything
+about the app fits *except its reason for existing* — which is exactly the discrimination T0 teaches). The **T0
+fit framing (DQ-39) gains the client-floor discriminator and #19 as its second canonical example** (subtler than
+the graphics-heavy game: there the data is a side-organ; here the data fits and the *behavior* has no floor).
+**OQ7 is fully resolved** — provenance (#17/DQ-41), refresh/re-sync (#18/DQ-42+43), subscriptions/notifications
+(resolved by boundary, this ruling). The coverage matrix opens no axis and stays at zero debt.
+
+### To apply
+
+- `notes/decisions-queue.md` — mark **DQ-44** `promoted` (2026-07-03). **[done 2026-07-03]**
+- `notes/open-questions.md` — OQ7: third sliver resolved by boundary; **OQ7 fully resolved**. **[done 2026-07-03]**
+- `schema/v0.md` — **no shape change** (the ruling adds no construct); the requirement-set comment gains the
+  scope qualifier. **[done 2026-07-03]**
+- `notes/wizard-flow.md` — T0 gains the client-floor discriminator + #19 as second canonical example; T17's
+  scope guardrail updated (subscriptions/notifications resolved out-of-scope, not deferred). **[done 2026-07-03]**
+- `examples/apps/19-event-watch-notify.md` + `examples/queue.md` + `README.md` — #19 → `out-of-scope`
+  (terminal); queue legend gains the status; pointers updated. **[done 2026-07-03]**
+- `notes/coverage-matrix.md` — note the boundary at the A8/OQ7 mention; no axis opened. **[done 2026-07-03]**

@@ -1,6 +1,11 @@
 # Example #19 — Event watch with notifications (subscriptions / notifications)
 
-**Status: `pre-spec`** — co-specified 2026-06-27. Post-slate forcing example reopening **OQ7** — this is OQ7's
+**Status: `out-of-scope` (terminal)** — co-specified 2026-06-27; first run 2026-07-01 built the full Green prefix
+and blocked on **DQ-44** at requirement typing (T3), as designed. **DQ-44 ratified 2026-07-03 as a boundary
+ruling** (`decisions.md`): subscriptions/notifications are **out of the framework's declarative scope** under the
+**client-realizable-floor test** — no completion run, no AppSpec, no coverage axis. #19 retires as the T0 fit
+framing's second canonical example; its Green prefix below stands as the boundary's evidence (the data fits; the
+app's reason for existing has no client floor). Post-slate forcing example reopening **OQ7** — this is OQ7's
 **original** question (`notes/open-questions.md` OQ7, raised 2026-05-24 from #8's calendar: "subscribes to
 updates … via notifications from the source"). Third and last of the three sequenced OQ7 forcing examples (#17
 provenance → #18 re-sync → **#19 subscriptions**). It is the **most divergent** from the current model and the
@@ -206,13 +211,66 @@ Latent micro-Reds the co-spec steers clear of — do **not** open these unless g
 
 ## Established (run output)
 
-_(Pending the run.)_
+**First run 2026-07-01 — full Green prefix built; blocked on ONE paired Red (DQ-44) at requirement typing
+(T3), exactly as anticipated.** Graph: 1 answer · 2 requirements (+ 2 unclassifiable sub-intents — the Red) ·
+2 data types · 0 methods · 2 components · 1 view.
+
+- **Archetype:** `do-led` (T1 — the co-spec's provisional read: the user sets up and owns a watch). The
+  archetype-fit micro-question (the value is an *event*, not a screen) is carried as context on DQ-44, not a
+  separate block.
+- **a1** (T2, verbatim from the co-spec): "an app where I set up what kinds of events to watch for, and it
+  notifies me when a new matching event is published — even when the app's closed — and I can review past
+  alerts."
+- **T3 / T3.5 — a1 breaks down into four sub-intents** (`card:answer-fanout`):
+  - **r1 `do-data`** — "set up and edit what I'm watching for" (T3: substrate data — the criteria are stored;
+    actor user). **Green.**
+  - **r2 — BLOCKED at T3.** "watch the source for new matching events." Fits no cell of the actor × substrate
+    table: app-actor, but not display/read-on-view-open — a **standing trigger** that fires on the source
+    producing a match, over time, with **no user action**. No legal `type`, so no requirement node is
+    authored; the id `r2` is reserved. **The Red (DQ-44).**
+  - **r3 — BLOCKED at T3.** "notify me when a match appears." An **output beyond the UI** — every existing
+    requirement type outputs to a view; a notification reaches the user when the app is closed. No legal
+    `type`, so no requirement node is authored; the id `r3` is reserved. **The Red (DQ-44 — the paired half;
+    one-construct-or-two is an undecided sub-question carried on the Red).**
+  - **r4 `read`** — "review past alerts" (T3: substrate data — the alert log; actor app). **Green.**
+- **dt-watch** — `Watch`: `cardinality:"collection"` (T7 — several watches: "live music in Brooklyn," "ATProto
+  meetups"), `source:"new"`, `topology:"single-writer"` (T13), **no `origin`** (manual — the user types the
+  criteria; T17 not fired). Fields (T9): `topic:text` required, `area:text` optional. Ordinary owned data (the
+  #8 `Settings` / #6 selection precedent) — not the Red.
+- **dt-alert** — `Alert`: `cardinality:"collection"`, `source:"new"`, `topology:"single-writer"` (T13),
+  **no `origin`** (per the co-spec: an ordinary owned log, included so r4's read has a target). Fields (T9):
+  `eventTitle:text`, `eventDate:date`, `seenAt:date` (all required). NB *what writes an Alert* (the
+  subscription firing) is deliberately **not** declared here — its populating write, and whether a notification
+  construct subsumes the history entirely (folding dt-alert away), are sub-questions carried on DQ-44.
+- **Components** (T15 default one-per-requirement; realized at T12):
+  - **c-watch-form** — `form`, binds r1 + dt-watch, `origin:"first-party"`. **Green.**
+  - **c-alert-list** — `list`, binds r4 + dt-alert, `origin:"first-party"`. T11 (species A) on the list:
+    selecting an alert opens nothing (single view, no detail — co-spec). **Green.**
+  - **c-subscription / c-notify — NOT authored (blocked).** No requirement to bind (r2/r3 have no type) and no
+    realization covers them: a standing watch is not a UI widget, and an out-of-UI sink is not an in-view
+    component — even `componentType:"open"` presumes an in-view widget. Surfaced on DQ-44.
+- **View:** **v-watch** (`view:single`) — `componentIds: [c-watch-form, c-alert-list]`. The notification output
+  is deliberately **not** in this view (guardrail 2). No nav (T10 not queued — one view), no `parameterizes`,
+  no methods, no widgets.
+
+**All three honesty guardrails held:** (1) no polling/schedule/provider/channel field anywhere — the run
+declared only *what* is watched (criteria = owned data); (2) the notification was **not** landed as a
+view/`show`/`read` — r3 blocked instead; (3) the subscription was **not** collapsed into a `read`-on-a-timer —
+r2 blocked instead. None of the latent micro-Reds was opened: delivery logic (held), notification-as-view
+(held), read-on-timer (held), #18 conflation (noted on DQ-44 as a link, not merged), archetype fit (context on
+DQ-44 only).
 
 ## Resume here
 
-**`pre-spec`** — co-specified 2026-06-27; run-ready (the last of the three OQ7 forcing examples; independent of
-#17/#18 in construct, sequenced last as the biggest move). **Next action:** delegate to `wizard-interviewer`
-over this file under block-on-Red; expect ONE or TWO queued Reds (prospective DQ-44 — the standing subscription
-and the out-of-UI notification, possibly reaching the closed-top requirement set). On block, the user ratifies
-in `notes/decisions.md` + `notes/open-questions.md` (OQ7), it propagates into `schema/v0.md` +
-`notes/wizard-flow.md`, then a completion run emits the AppSpec. Resolving #19 closes OQ7 in full.
+**`out-of-scope` — terminal; nothing to resume.** DQ-44 was **ratified 2026-07-03 as a boundary ruling**
+(`decisions.md` 2026-07-03): subscriptions/notifications fail the **client-realizable-floor test** — the
+generated artifact is a static client-side app, and a standing watch is *spontaneous* (when no tab is open,
+nothing anywhere can run; delivery needs a push channel), unlike appview/computed methods, which are *called* by
+an open client and pass. No construct was adopted; the requirement set stays closed at four; r2/r3 are never
+typed; no completion run, no AppSpec, no coverage axis. Open-tab alerting was explicitly parked out with the
+ruling; the in-scope maximum of the underlying need is the on-open check ("what's new since my last visit" —
+plain `read` freshness / `origin.refresh`, no new vocabulary). The recorded door: a future `servedBy`-shaped
+watcher service by DID (the ATProto standing-service genre), not authored-ahead. #19's role is now
+**pedagogical**: the T0 fit framing's second canonical example — everything fits except the app's reason for
+existing. This ruling **closes OQ7 in full** (provenance #17, re-sync #18, subscriptions/notifications by
+boundary).

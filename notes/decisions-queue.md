@@ -2819,3 +2819,132 @@ linked OQ/P, without replaying the run.
   prospective DQ renumbers DQ-43 → DQ-44.**
 - **Blocks:** nothing — pre-ratified. #18's re-run uses these constructs Green and blocks only on **DQ-42**; the
   completion run (post-DQ-42) emits the AppSpec and ticks `conflict-review`.
+
+### DQ-44 — Subscriptions / notifications: how does the spec declare a **standing background watch** (fires on a source change, over time, with no user action) and an **out-of-UI notification output** — decomposed onto existing constructs, or new construct(s), possibly opening the **closed-top requirement set** itself?
+
+- **Raised by:** example #19 (`examples/apps/19-event-watch-notify.md`) — 2026-07-01. The third and last of the
+  three OQ7-reopener forcing examples (#17 provenance → #18 re-sync → **#19 subscriptions/notifications**) —
+  OQ7's **original** question (raised 2026-05-24 from #8's calendar). The #16 first-run posture, exactly as the
+  co-spec anticipated — and the **deepest** block of the three: unlike DQ-40/41/42 (each a new leaf on `origin`),
+  this one may reach the **requirement-type set**, so the resolution may be **STRUCTURAL**, not a new leaf field.
+- **Status:** promoted → `decisions.md` 2026-07-03. **Resolution: a BOUNDARY RULING, not a construct** — none of
+  the three candidate shapes adopted. Subscriptions/notifications are **out of the framework's declarative
+  scope** under the newly ratified **client-realizable-floor test** (a construct is in scope only if some honest
+  realization works with nothing but the generated app open in a browser; a standing watch is *spontaneous* —
+  nothing calls it, so it has no floor — unlike appview/computed methods, which are *called* by an open client).
+  Open-tab alerting explicitly parked out too; the on-open check ("what's new since my last visit") is the
+  in-scope maximum and needs no new vocabulary. The requirement set stays closed at four, its in-session/
+  on-screen scope now stated. #19 retires `out-of-scope` (no completion run, no AppSpec, no coverage axis) and
+  becomes the T0 fit framing's second canonical example. **OQ7 fully resolved.** The door: a future
+  `servedBy`-shaped watcher service by DID, recorded but not authored-ahead.
+- **Maps to:** **OQ7** — the last open sliver, **the original subscriptions/notifications question**
+  (`notes/open-questions.md` OQ7: "a subscription runs *over time without the user acting*, and a notification
+  is an output channel *beyond the UI*"; both the 2026-06-27 and 2026-06-28 updates name #19 → prospective
+  DQ-44). `schema/v0.md` (`origin.source` comment, ~`:159`) and T17's scope guardrail (`notes/wizard-flow.md`)
+  both record "subscriptions / notifications stay OQ7-deferred (#19 will force them)." **No P-slot** (P1–P7 all
+  resolved). Hits the triage bar's **closed-top-vocabulary clause**: the closed-top requirement set
+  (`requirements[].type = show | do-ui | do-data | read`, the 2026-05-31 four-category refactor) is one of the
+  candidate resolution surfaces. Matches #19's single pre-identified block (its "Where a run will block").
+- **What the run hit:** the full Green prefix built unproblematically — **1 answer · 2 requirements · 2 data
+  types · 0 methods · 2 components · 1 view** (see the example file's *Established*): `dt-watch` (`Watch
+  {topic:text!, area:text?}`, manual owned single-writer collection — the criteria, ordinary data) and
+  `dt-alert` (`Alert {eventTitle:text!, eventDate:date!, seenAt:date!}`, manual owned single-writer collection —
+  the browsable alert log), `r1 do-data` (set up the watch) → `c-watch-form` (`form`), `r4 read` (review past
+  alerts) → `c-alert-list` (`list`), one view `v-watch`, no nav. Then **at T3 (classify the answer's
+  sub-intents)**, two of a1's four break-down pieces fit **no cell** of the actor × substrate table:
+  - **r2 — "watch the source for new matching events."** App-actor, but not `show`/`read` (those output to a
+    view when the user opens it) — a **standing trigger** that fires on the source producing a match,
+    indefinitely, in the background, with **no user action**. Not `do-ui`/`do-data` (no user in the loop). T3's
+    two questions (substrate, actor) have no cell for *app-actor, over-time, not-view-output*.
+  - **r3 — "notify me when a match appears."** Every existing requirement type outputs **to a view**; a
+    notification reaches the user **when the app is closed** — an output channel beyond the UI. No cell has an
+    out-of-UI substrate.
+
+  T3.5's break-down cannot assign either a legal `type`, so **no requirement node is authorable** (ids r2/r3
+  reserved in the example file). Downstream is blocked with them: no `componentType` covers a standing watch or
+  an out-of-UI sink (even `open` presumes an in-view widget — a notification is an *output channel*, not a UI
+  widget), and views are the model's **only** output sink. The run **stops and queues this Red rather than
+  inventing a construct**.
+- **Three honesty lines held (boundaries, not options):**
+  1. **Declare the shape, never the delivery logic (the headline).** The legitimate Red is the **declared
+     shape** of "subscribe to X; notify on match" — *what* is watched (the criteria, ordinary owned data) and
+     *that* it notifies. It is **not** the machinery: no polling interval, no schedule, no push provider, no
+     matching algorithm, no channel mechanics (implementation, meta-pattern). The run reached for no such field.
+  2. **A notification is not a view / `show` / `read`.** Modeling the alert as "just another view" erases the
+     one genuinely-new thing (the out-of-UI output). The run did **not** land r3 as a view; the in-UI
+     `c-alert-list` is r4's ordinary read of the *past-alerts log*, not the notification.
+  3. **A subscription is not a user-initiated `read`.** A `read` fires when the user opens a view; the
+     subscription fires on the **source changing**, background, no user in the loop. The run did **not**
+     collapse r2 into a `read`-on-a-timer.
+- **Options (smallest move to largest — from the co-spec's forcing question; laid out, not recommended):**
+  - **(smallest) An origin/method facet.** A flag on the source — e.g. `origin.notify?: true` ("when this
+    source emits a new matching record, notify") — or a `methods[].kind:"subscription"` (ATProto has a native
+    `subscription` lexicon type — event streams; the inherited wizard's method family is Query/Procedure, and a
+    subscription is the third native shape). *Trade-offs:* keeps the closed-top requirement set intact and
+    follows the DQ-40/41/42 accrete-a-facet precedent; but the user's stated intents ("watch…," "notify me")
+    then map to **no requirement** — the answer → requirement chain thins at exactly the app's core value; an
+    `origin` facet also presumes the subscription **materializes into an owned collection**, which the co-spec
+    says is *not* its purpose (its purpose is **to fire** — the #18 contrast); and the notification's out-of-UI
+    output still has no declared sink.
+  - **(middle) A notification output target.** A first-class out-of-UI output-channel construct — a second sink
+    the way a view is the in-UI sink — bound by a subscription that rides a method/origin. *Trade-offs:* gives
+    the genuine novelty (out-of-UI output) its own construct without opening the requirement set; but it adds a
+    new column-level node kind to the linkage chain (Answer → Requirement → Data → Component → **View** — views
+    are currently the chain's only terminal sink, so this touches the chain's shape, itself closed-top
+    vocabulary), and it splits the intrinsically-paired thing across two homes (trigger on a method/origin,
+    output on the new construct).
+  - **(largest) A fifth requirement type.** Open the closed-top four for a `watch`/`notify` type (app-actor,
+    over-time, out-of-UI substrate). *Trade-offs:* the requirement layer then carries the user's actual intent
+    first-class (the chain stays honest end-to-end); but the 2026-05-31 refactor **deliberately closed** that
+    set as a complete 2×2 actor × substrate factoring — a fifth type breaks the factoring (it adds a
+    time/output dimension the 2×2 doesn't have), and it ripples structurally: T3's two-question elicitation,
+    T4/T5's split, component realization, and the view column would all need re-derivation. A **major** move.
+- **Sub-questions the ruling must also settle (context, not pre-decided):**
+  - **One construct or two?** The subscription (trigger) and the notification (output) are separable — a
+    subscription could feed a view instead of a push; a notification could be fired by a `do-data` write
+    instead of a watch. Here they are intrinsically paired (a subscription's purpose is to notify), which is
+    why this is queued as **one paired Red** — but whether the *ratified shape* is one construct or two is the
+    user's call, and the coverage axis/axes follow it.
+  - **Does the closed-top requirement set open? (the load-bearing sub-question.)** A subscription is
+    app-actor + over-time; a notification is an out-of-UI substrate. Neither fits an existing cell — so either
+    the model **decomposes** them onto methods/origins (set stays closed) or it needs a **new cell** (set
+    opens). This is what makes the resolution potentially structural.
+  - **Where the trigger logic lives** — the declared shape is *what* is watched + *that* it notifies; cadence,
+    matching, and channel mechanics stay implementation regardless of the chosen shape (honesty line 1).
+  - **Relation to #18's recurrence (link, not a merge).** #18's recurring seed also "watches a source over
+    time," but its output is a **materialized owned collection** (still a `read`, user-initiated on open;
+    `origin.refresh:"recurring"`, DQ-42); #19's output is a **push** (out-of-UI, no user action). Shared
+    over-time character, different output — if re-sync's origin-facet precedent is followed here, note that
+    #19's subscription does **not** materialize a collection as its purpose; do not conflate the constructs.
+  - **dt-alert's population and fate.** The Green prefix models `Alert` as ordinary manual-owned data with its
+    populating write **undeclared** (the subscription firing is what writes it). If the notification construct
+    subsumes a history, `dt-alert` may fold away; if it stays, the ruling should say what declares its
+    populating write (an origin? the subscription construct?). *(Not decided.)*
+  - **Component realization for the pair.** No `componentType` covers a standing watch or an out-of-UI sink;
+    the closest prior move (`componentType:"open"`, #3/#14/#15) presumes an in-view widget, so even `open` may
+    not fit an output channel that is not UI. Whether the constructs surface as components at all is part of
+    the shape. *(Not decided.)*
+  - **Archetype fit (context micro-question).** The run set `do-led` per the co-spec's provisional read, but
+    the fit is noted as off-center — the app's value is an *event*, not a screen. Context only, not a separate
+    block.
+- **At stake:** whether the spec can express **background behavior over time** and an **output beyond the UI**
+  at all — the current model is UI + data + user-initiated interaction, with views as the only output sink. A
+  wrong call either **erases the novelty** (notification-as-view / subscription-as-read-on-a-timer — the two
+  headline honesty failures), **drifts into delivery machinery** (pollEvery / provider / channel config —
+  honesty line 1), or **breaks the closed-top requirement set without cause** (the 2026-05-31 factoring was
+  deliberate). This is OQ7's last sliver — the ruling closes OQ7 in full — and it sets the model for every
+  alerting/subscription app (price-drop watch, restock alert, reply notifier).
+- **What would resolve it:** a ruling on (1) **decompose vs. new construct(s)**; (2) if new, **which shape** —
+  origin/method facet, notification output target, or fifth requirement type; (3) **one paired construct or
+  two**; (4) **whether the closed-top requirement set opens** (flagged: this may be a *structural* change, not
+  a new leaf field); and (5) **dt-alert's fate** (fold into a notification history, or keep with a declared
+  populating write) — all with the polling/matching/delivery logic staying implementation. Then the
+  `schema/v0.md` shape + the matching `notes/wizard-flow.md` step(s) (the user propagates; the agent does not
+  edit the shape).
+- **Blocks:** #19 reaching `complete` — specifically typing r2 (the subscription) and r3 (the notification),
+  authoring their construct(s)/component(s), and emitting the AppSpec. The full Green prefix (a1, r1/r4,
+  dt-watch/dt-alert, c-watch-form/c-alert-list, v-watch) is built and unaffected. On ratification, a completion
+  run authors the unblocked branch, emits `examples/apps/19-event-watch-notify.appspec.json`, and opens + ticks
+  the new **subscription / notification** coverage axis or axes (per the ratified one-or-two shape) — closing
+  OQ7's last and original sliver, at which point OQ7 is fully resolved (#17 provenance, #18 re-sync, #19
+  subscriptions/notifications).

@@ -147,6 +147,16 @@ the reconcile-`form` realization. T18's trigger is `origin.onConflict:"ask-user"
 **ratified 2026-06-28** — so the trigger is now live and #18's completion run reaches these constructs. #19's
 prospective DQ renumbers to DQ-44.
 
+**Update 2026-07-03 (DQ-44 — boundary ruling, no flow construct):** incorporated. Subscriptions/notifications
+(#19) resolved **out of declarative scope** under the **client-realizable-floor test** — a construct is in scope
+only if some honest realization works with nothing but the generated (static, client-side) app open in a browser;
+a standing watch is *spontaneous* (nothing calls it — no floor), unlike appview/computed methods (*called* by an
+open client — floor exists). **No new template, no T-step change**: the requirement set stays closed at four
+(T3's actor × substrate table is complete *for in-session, on-screen needs* — the scope now stated), and the only
+flow surface touched is **T0**, whose fit framing gains the client-floor discriminator and #19 as its second
+canonical example. Open-tab alerting explicitly parked out; the in-scope maximum of the underlying need is the
+on-open check (plain `read` freshness / `origin.refresh` — vocabulary that already exists).
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -236,6 +246,15 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   AI-`generated` or `community`-forked collection is a good fit exactly when that collection is the spine
   (e.g. #14's flashcard deck — own / edit / study a card collection, generation merely one ingestion path
   into it), and a poor fit when the generation/ingestion *is* the product and the PDS write is incidental.
+- **The second discriminator — the client-realizable floor (DQ-44, 2026-07-03).** The generated app is a
+  static client-side app: it exists only while open in a browser tab. So a need is buildable only if some
+  honest realization works **with nothing but the open app** — *work that can happen on-open is in scope; work
+  that must happen while no tab is open is not.* Canonical example: **#19's event watcher** — the watch
+  criteria and alert history are ordinary owned data (perfect fit), but "notify me when the app is closed"
+  needs standing compute + a push channel, which no generated artifact has. Subtler than the game example:
+  there the data is a side-organ; here the data fits and the app's *reason for existing* has no floor. The
+  in-scope reframe to offer such a creator: "show me what's new when I open the app" (plain `read` freshness /
+  `origin.refresh`).
 - **Queues:** T1 (pick an archetype) — unconditionally; T0 only frames, it never diverts the flow.
 
 ### T1 — Onboarding: pick an archetype  *(directly grounded — `arch:*` axis)*
@@ -613,7 +632,8 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   time — *not* a standing `read-appview` requirement). **Refresh / re-sync / dedup-on-edit is now resolved
   (DQ-42, #18)** — set `origin.refresh`/`onConflict` per the re-sync follow-up above; **per-record provenance /
   attribution is resolved (DQ-41)** — set `origin.provenance` when attribution is wanted. **Subscriptions /
-  notifications** stay **OQ7-deferred** (#19 will force them). Do **not** add a schema field for the prompt, the
+  notifications are resolved OUT OF DECLARATIVE SCOPE (DQ-44, 2026-07-03** — the client-realizable-floor
+  boundary; no origin facet, no construct; see T0). Do **not** add a schema field for the prompt, the
   model, the engine params, a per-record corpus back-link (the corpus is type-level `derivesFrom`, not a
   per-record `reference`), the **sync cadence** (interval/schedule/fetch — implementation), or the **field-diff**
   computation (implementation).

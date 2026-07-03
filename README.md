@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-06-28._
+_Updated 2026-07-03._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -52,13 +52,30 @@ completion run opened **and** filled the new **origin-corpus** axis in one cycle
 combo, and chrome sub-axis has a `complete` example, and the coverage matrix carried no residual debt** after
 #16. With the matrix at zero debt, the user then **deliberately reopened OQ7** (2026-06-27) — its three
 remaining slivers (per-record provenance, refresh/re-sync, subscriptions/notifications), each driven by a
-forcing example (#17 → #18 → #19) expected to block on Red by design. **This is the live frontier** (see the
-two latest entries below). The
+forcing example (#17 → #18 → #19) expected to block on Red by design. **All three are now resolved — OQ7 closed
+in full 2026-07-03** (#17/#18 `complete`; #19 resolved by the **DQ-44 boundary ruling**, `out-of-scope` — see
+the latest entry below). The
 method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-06-28 (latest) — OQ7 reopened; #17 complete (DQ-41); #18 re-scoped to fold in conflict review.** With the
+**2026-07-03 (latest) — DQ-44 ratified as a BOUNDARY RULING; #19 retired `out-of-scope`; OQ7 fully resolved;
+the frontier is clear.** #19 (event watch with notifications) ran 2026-07-01, built its full Green prefix (1
+answer · 2 reqs · 2 data types · 0 methods · 2 components · 1 view — the watch criteria and alert history are
+ordinary owned data), and blocked at requirement typing (T3) exactly as designed: the standing background watch
+and the out-of-UI notification fit no cell of the closed-top four. **DQ-44 resolved it as a boundary, not a
+construct** (`decisions.md` 2026-07-03): the newly ratified **client-realizable-floor test** — a construct is in
+scope only if some honest realization works with nothing but the generated (static, client-side) app open in a
+browser. A standing watch is *spontaneous* (nothing calls it; when no tab is open nothing can run; delivery
+needs a push channel) — no floor — unlike appview/computed methods, which are *called* by an open client and
+pass (so #6/#9 are untouched). The requirement set **stays closed at four**, its in-session/on-screen scope now
+stated in the schema; open-tab alerting explicitly parked out; the in-scope maximum is the on-open check (plain
+`read` freshness / `origin.refresh`). #19 becomes the **T0 fit framing's second canonical example** (the data
+fits; the app's reason for existing has no floor); the recorded door is a future `servedBy`-shaped watcher
+service by DID. No AppSpec, **no coverage axis — the matrix stays at zero debt. No decision is queued; no
+example is runnable or blocked; next work is user-directed.**
+
+**2026-06-28 — OQ7 reopened; #17 complete (DQ-41); #18 re-scoped to fold in conflict review.** With the
 matrix at zero debt after #16, the user **reopened OQ7** and co-specified three forcing examples for its
 remaining slivers (#17 per-record provenance → #18 refresh/re-sync → #19 subscriptions/notifications), each a
 clean one-factor delta over an existing example and each expected to **block on Red by design** (the #16
@@ -336,28 +353,24 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 `examples/queue.md` holds the live run-state; `notes/decisions.md` stays the ratified log the
 user promotes surfaced decisions into.
 
-**To resume:** read `examples/queue.md` (run-state + what's next — **the immediate next action is to re-run #18
-(re-scoped) under block-on-Red**). The original nine-app slate + post-slate forcing examples #10–#17 are
-`complete`; the matrix had **no residual debt** after #16, so the user deliberately **reopened OQ7** (2026-06-27)
-— its three remaining slivers each driven by a forcing example (#17 provenance → #18 re-sync → #19
-subscriptions), all expected to **block on Red by design** (the #16 first-run posture). **#17 is `complete`**
-(DQ-41 ratified — per-record provenance). **#18 is `pre-spec` (re-scoped 2026-06-28)** — see the dated entry
-above; its re-run is the next action. **#19 is `pre-spec`**, run last. Then `notes/decisions-queue.md` (DQ-41
-`promoted`; **DQ-42 is `queued`, RE-SCOPED** — not yet ratified, the #18 re-run's one Red; **DQ-43 `promoted`**
-— #18's conflict-review construct, ratified in co-spec review; DQ-44 reserved for #19). Then `notes/decisions.md` (ratified decisions; the **most recent is DQ-43 (2026-06-28 — the conflict-review
-construct: a `record-snapshot` field type + a reconcile-`form` resolver, ratified in co-spec review)**, atop
-DQ-41 (2026-06-27, `origin.provenance:"per-record"`, the write-side identity analog of system-id), DQ-40
-(2026-06-26, `origin.derivesFrom`), the 2026-06-26 pair DQ-38 / DQ-39, DQ-37
-(2026-06-23), and the 2026-06-22 pair DQ-36 / DQ-26-re-resolved; the 2026-05-31 four-category refactor is still
-the foundational *conceptual* entry) and the matched `schema/v0.md` + `notes/wizard-flow.md` pair — what a
-document *can be*, and the dialog flow that *produces* one. Before delegating any future run, confirm the flow
-reflects the latest ratified decisions (it lags them until propagated — **schema/flow are in sync as of
-2026-06-28**: DQ-42 = the re-sync construct (`origin.refresh` + the three-valued per-record `origin.onConflict` +
-the reserved `_userEdited` field; dedup implicit on `_source`), in schema's `origin` sub-object + flow's T17
-re-sync follow-up; DQ-43 = the `record-snapshot` field type + the reconcile-`form` realization in schema, T18 +
-the T12 reconcile realization in flow; DQ-41 = `origin.provenance` facet + the `provenance` field kind, T17
-provenance follow-up). **No unratified decision remains:** OQ7's last sliver (#19 subscriptions/notifications,
-prospective DQ-44) is *not* authored-ahead by design — #19 is expected to surface its Red at run time.
+**To resume:** read `examples/queue.md` (run-state + what's next — **nothing is queued: no decision awaits
+ratification, no example is runnable or blocked, and the matrix carries no residual debt; next work is
+user-directed**). The original nine-app slate + post-slate forcing examples #10–#18 are `complete`; **#19 is
+`out-of-scope`** (terminal — the DQ-44 boundary ruling, 2026-07-03), which **closed OQ7 in full** (#17
+provenance / #18 re-sync / #19 subscriptions-by-boundary). Then `notes/decisions-queue.md` (DQ-41 / DQ-42 /
+DQ-43 / DQ-44 all `promoted`; the queue is empty). Then `notes/decisions.md` (ratified decisions; the **most
+recent is DQ-44 (2026-07-03 — the boundary ruling: subscriptions/notifications are out of declarative scope
+under the client-realizable-floor test; the requirement set stays closed at four with its in-session/on-screen
+scope stated; open-tab alerting parked out; the door = a future `servedBy`-shaped watcher service by DID)**,
+atop DQ-42/DQ-43 (2026-06-28, re-sync + conflict review), DQ-41 (2026-06-27, per-record provenance), DQ-40
+(2026-06-26, `origin.derivesFrom`), the 2026-06-26 pair DQ-38 / DQ-39, DQ-37 (2026-06-23), and the 2026-06-22
+pair DQ-36 / DQ-26-re-resolved; the 2026-05-31 four-category refactor is still the foundational *conceptual*
+entry) and the matched `schema/v0.md` + `notes/wizard-flow.md` pair — what a document *can be*, and the dialog
+flow that *produces* one. Before delegating any future run, confirm the flow reflects the latest ratified
+decisions (it lags them until propagated — **schema/flow are in sync as of 2026-07-03**: DQ-44 added no
+construct; it is propagated as the schema's requirement-set scope comment + T0's client-floor discriminator +
+T17's updated scope guardrail). **No unratified decision remains and no example is expected to surface one** —
+a new example runs only if a future decision (re)opens an axis.
 
 ## Why a separate repo
 
