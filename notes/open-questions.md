@@ -437,3 +437,44 @@ stated; open-tab alerting is explicitly parked out; the on-open check is the in-
 freshness / `origin.refresh`). #19 retires **`out-of-scope`** and becomes T0's second canonical fit example. The
 recorded door: a future `servedBy`-shaped watcher service by DID. **All three OQ7 slivers are now resolved**
 (provenance DQ-41/#17; re-sync DQ-42+43/#18; subscriptions/notifications DQ-44 by boundary) — **OQ7 is closed.**
+
+## OQ8 — Composite components: can a component combine other components (and supplied values) into one tree-structured unit?
+
+**OPEN — raised 2026-07-03 (user-proposed, in the DQ-46 label discussion); forcing example #20 to be
+co-specified.** Today's component layer is two-level and flat: a component realizes as ONE primitive
+(`componentType`), one fetched Inlay component (`inlayComponentRef`), or a flat ordered list of
+`contentNodes`; views group components flatly (ordered `componentIds`, T20). Nothing composes components
+*into* components — no authored tree between the component and view layers (the DOM analogy: single
+elements or flat groups exist; a `<div>`-like grouping of siblings into one unit does not).
+
+**The proposal (three properties, user-stated).** A composite component would: (1) be **defined
+elsewhere** — like Inlay components, possibly also surfaced as selectable items in-app; (2) carry a
+**definition/spec declaring exactly what it requires to be bound** — a slot contract ("one list-shaped
+component + one heading text"); (3) be **used by selection and supply** — the builder picks existing
+components/data types for component-shaped slots and supplies plain values (e.g. header text) for
+value-shaped slots. Explicitly NOT proposed: designing new components inside the App Wizard (that stays
+with Inlay tools / outside tools — the wizard only selects and binds).
+
+**What existing rulings already cover:** where composites live = DQ-7's two-register model (open
+`inlayComponentRef` register + curated `componentType` register + promotion path — no third home);
+definition resolution = the DQ-19/DQ-33 pattern (consult the definition live at authoring, store the thin
+reference + the builder's choices). **The genuinely new move:** components (and plain values) as bindable
+INPUTS to another component — a new edge kind in the graph.
+
+**Sub-questions a forcing run should surface (Red by design):**
+- Binding shape — something like `bindings.slots` (fills = component refs or supplied values; the
+  supplied-value case brushes the restored-but-unexercised `widgets[]` hole).
+- Tree bookkeeping — does a slotted child stay in `components[]` (traceability says yes) and leave the
+  view's `componentIds` (the composite represents it there)?
+- Requirement linkage — does the composite bind its own requirement, inherit the union of its children's,
+  or both?
+- **The honesty line (the big one):** a composite that is ONLY layout ("put these two in a div") is
+  design — extruded from the model, the generator's job (and DQ-46 just ruled the label case exactly this
+  way). A composite earns in-spec status only with integrated semantics/behavior of its own (tabbed
+  container, accordion, stat card — the *combination* is the component). #20's co-spec must pick its side
+  deliberately: the minimal header+list probes the line; a tabs/accordion composite is undeniably past it;
+  a behavioral composite with a labeled slot tests both at once.
+
+**Relation to DQ-46/DQ-47:** deliberately separate — DQ-46 resolved the *label* case without composites
+(own `show` component) and stands regardless; DQ-47's un-exercised `realization:"implicit"` mark is a
+candidate fold-in for #20's co-spec (the matrix's one open debt).

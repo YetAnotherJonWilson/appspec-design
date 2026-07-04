@@ -59,7 +59,29 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-03 (latest) — DQ-44 ratified as a BOUNDARY RULING; #19 retired `out-of-scope`; OQ7 fully resolved;
+**2026-07-03 (latest) — the first full consistency audit ran and closed clean: DQ-45–48 + a mechanical batch
+ratified and propagated; OQ8 (composite components) opened; next action = co-spec #20.** With the frontier
+clear after DQ-44 (below), three parallel read-only audit passes checked schema⇄decisions, flow⇄schema, and
+the 16 emitted AppSpecs⇄schema. The verdict: no construct drift anywhere, but real seams — all resolved
+in-session. **DQ-45**: `componentType` gains `forward-back`/`direct` (the audit's sharpest find — #12/#13 had
+emitted values outside the closed set), with a must-match rule against `navControlType`. **DQ-46**: the
+exactly-one realization rule affirmed — a label over a data component is its own small `show` content
+component; #1/#2 and the schema's inline example re-authored (c1's heading → new c4 component). **DQ-47**: the
+generation gate — every requirement must be bound, removed, or explicitly marked
+`requirements[].realization:"implicit"` (new slot + flow step T19) before generating; #1/#2's formerly-unbound
+r2 ("keep multiple named lists" — nothing wrote a `List`) fixed by binding, a new add-list form. **DQ-48**: the
+flow-completion batch — the audit's three "construct with no producing template" gaps closed flow-only: new
+**T20 view formation** (grounded in the inherited ViewsPanel; default one-view-holds-everything), T6's
+already-on-network branch (elicits `existing-lexicon` + NSID), T1 app metadata, and T19 extended to unplaced
+components (one gate, not two). Plus a **mechanical batch**: three stale sentences fixed, the origin-derivation
+wording aligned to uniform practice, and an **absent = empty** emission convention (six documents normalized).
+**The matrix now carries exactly one open debt** — `req:realization-implicit`, authored-ahead and awaiting an
+honest claim. The session also opened **OQ8 — composite components** (a component combining other components
+and supplied values via a declared slot contract; user-proposed) with **#20** as its forcing example, to be
+co-specified next — first question: which composite (header+list probes the layout-vs-semantics line;
+tabs/accordion is past it; a behavioral composite with a labeled slot tests both).
+
+**2026-07-03 — DQ-44 ratified as a BOUNDARY RULING; #19 retired `out-of-scope`; OQ7 fully resolved;
 the frontier is clear.** #19 (event watch with notifications) ran 2026-07-01, built its full Green prefix (1
 answer · 2 reqs · 2 data types · 0 methods · 2 components · 1 view — the watch criteria and alert history are
 ordinary owned data), and blocked at requirement typing (T3) exactly as designed: the standing background watch
@@ -353,24 +375,26 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 `examples/queue.md` holds the live run-state; `notes/decisions.md` stays the ratified log the
 user promotes surfaced decisions into.
 
-**To resume:** read `examples/queue.md` (run-state + what's next — **nothing is queued: no decision awaits
-ratification, no example is runnable or blocked, and the matrix carries no residual debt; next work is
-user-directed**). The original nine-app slate + post-slate forcing examples #10–#18 are `complete`; **#19 is
-`out-of-scope`** (terminal — the DQ-44 boundary ruling, 2026-07-03), which **closed OQ7 in full** (#17
-provenance / #18 re-sync / #19 subscriptions-by-boundary). Then `notes/decisions-queue.md` (DQ-41 / DQ-42 /
-DQ-43 / DQ-44 all `promoted`; the queue is empty). Then `notes/decisions.md` (ratified decisions; the **most
-recent is DQ-44 (2026-07-03 — the boundary ruling: subscriptions/notifications are out of declarative scope
-under the client-realizable-floor test; the requirement set stays closed at four with its in-session/on-screen
-scope stated; open-tab alerting parked out; the door = a future `servedBy`-shaped watcher service by DID)**,
-atop DQ-42/DQ-43 (2026-06-28, re-sync + conflict review), DQ-41 (2026-06-27, per-record provenance), DQ-40
-(2026-06-26, `origin.derivesFrom`), the 2026-06-26 pair DQ-38 / DQ-39, DQ-37 (2026-06-23), and the 2026-06-22
-pair DQ-36 / DQ-26-re-resolved; the 2026-05-31 four-category refactor is still the foundational *conceptual*
-entry) and the matched `schema/v0.md` + `notes/wizard-flow.md` pair — what a document *can be*, and the dialog
-flow that *produces* one. Before delegating any future run, confirm the flow reflects the latest ratified
-decisions (it lags them until propagated — **schema/flow are in sync as of 2026-07-03**: DQ-44 added no
-construct; it is propagated as the schema's requirement-set scope comment + T0's client-floor discriminator +
-T17's updated scope guardrail). **No unratified decision remains and no example is expected to surface one** —
-a new example runs only if a future decision (re)opens an axis.
+**To resume:** read `examples/queue.md` (run-state + what's next — **the next action is to co-specify #20,
+the composite-component forcing example for OQ8**; no decision awaits ratification; the matrix carries exactly
+one authored-ahead debt, `req:realization-implicit` (DQ-47), a candidate #20 fold-in). The original nine-app
+slate + post-slate forcing examples #10–#18 are `complete` (#1/#2 re-authored 2026-07-03 under DQ-46/DQ-47);
+**#19 is `out-of-scope`** (terminal — the DQ-44 boundary ruling, 2026-07-03), which **closed OQ7 in full**.
+Then `notes/open-questions.md` (**OQ8 — composite components — is the one open question**, with the full
+framing: slot contract, tree bookkeeping, requirement linkage, and the layout-vs-semantics honesty line the
+#20 co-spec must pick a side on). Then `notes/decisions-queue.md` (everything `promoted`; the queue is empty —
+DQ-45–48 were audit/discussion-surfaced and ratified live, so they never entered it). Then
+`notes/decisions.md` (ratified decisions; the **most recent are the 2026-07-03 audit cluster — DQ-45
+(componentType nav values), DQ-46 (exactly-one realization affirmed), DQ-47 (generation gate +
+`realization:"implicit"`), DQ-48 (flow-completion batch: T20 view formation / T6 network-lexicon branch / T1
+app metadata / T19 unplaced-components clause), and the mechanical batch (incl. the absent-=-empty emission
+convention)** — atop DQ-44 (the boundary ruling) and the earlier chain; the 2026-05-31 four-category refactor
+is still the foundational *conceptual* entry) and the matched `schema/v0.md` + `notes/wizard-flow.md` pair —
+what a document *can be*, and the dialog flow that *produces* one (now 22 templates, T0–T20 incl. T3.5).
+Before delegating any future run, confirm the flow reflects the latest ratified decisions (it lags them until
+propagated — **schema/flow are in sync as of 2026-07-03, including the audit cluster**). **No unratified
+decision remains; #20, once co-specified, is expected to block on Red by design** (prospective DQ-49 — the
+OQ8 slot-contract construct).
 
 ## Why a separate repo
 

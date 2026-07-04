@@ -268,15 +268,25 @@ blocks is still useful.
   (`c-interest-form` binds r1+r2), `answer-fanout` (a4 → r4+r5). Parked: OQ7 re-sync (one-time seed
   modeled); chrome `view:multi-nav` (this is `view:single`). DQ-27 discharged by DQ-30.
 
-**Immediate next action (2026-07-03): none queued — the frontier is clear.** **DQ-44 was ratified 2026-07-03 as
-a boundary ruling** (`decisions.md`): subscriptions/notifications are out of declarative scope under the
-client-realizable-floor test; #19 is **`out-of-scope`** (terminal — no completion run, no AppSpec, no coverage
-axis) and retires as the T0 fit framing's second canonical example. **OQ7 is fully resolved** (#17 provenance,
-#18 re-sync, #19 by boundary), no decision is queued or unpropagated, the matrix carries no residual debt, and
-no example is runnable or blocked. Next work is user-directed — a new example runs only if a future decision
-(re)opens an axis (a new field type, a new construct, or a deliberate axis reopen). The display axis, the nav
-family, the A8 data-origin bottom, the A8-corpus/provenance/resync sub-axes, and `conflict-review` are all
-covered; per-example history lives in the Slate rows and *Next up* above.
+**Immediate next action (2026-07-03, post-audit): co-spec #20 — composite components (OQ8).** With OQ7 closed
+(DQ-44, earlier today) the user directed the **first full end-to-end consistency audit** (three parallel
+read-only passes: schema⇄decisions, flow⇄schema, emitted AppSpecs⇄schema). Every finding is resolved, all
+ratified in-session (`decisions.md` 2026-07-03): **DQ-45** — `componentType` gains `forward-back`/`direct`
+(must-match `navControlType`; #12/#13 legal as emitted); **DQ-46** — exactly-one realization affirmed, labels
+are their own `show` content components (#1/#2 + the schema's inline example re-authored: c1 drops its heading
+node; new c4 heading component); **DQ-47** — the generation gate (bound / removed / marked
+`realization:"implicit"`; new flow T19; #1/#2's formerly-unbound r2 bound by a new add-list form c5); **DQ-48**
+— the flow-completion batch (new **T20** view formation; T6 already-on-network branch; T1 app metadata; T19
+extended to unplaced components — one gate, not two); plus a **mechanical batch** (three stale sentences;
+origin-derivation wording aligned to practice; **absent = empty** emission convention, six documents
+normalized). Schema ⇄ flow ⇄ decisions are in sync as of 2026-07-03. **The matrix carries exactly ONE open
+debt** — `req:realization-implicit` (authored-ahead by DQ-47, un-exercised), a candidate fold-in for #20.
+**Next: co-specify #20**, the composite-component forcing example (**OQ8**, opened 2026-07-03 — a component
+that combines other components and supplied values through a declared slot contract; see
+`notes/open-questions.md` OQ8 for the full framing). First co-spec question: **which composite** — the minimal
+header+list (deliberately probes the layout-vs-semantics honesty line), a tabs/accordion (undeniably past the
+line), or a behavioral composite with a labeled slot (tests both at once). Once co-specified, #20 runs the #16
+first-run posture — expected to **block on Red by design** (prospective DQ-49).
 
 > **2026-06-21 — origin debt closed by the DQ-35 collapse.** `origin:inlay` was reframed onto **#7**
 > (its streak-calendars; see the #7 note below). The former `origin:community-template` value was

@@ -170,6 +170,18 @@ every requirement **bound / removed / explicitly marked** `realization:"implicit
 authored-ahead, un-exercised). New step **T19**; #1/#2's unbound r2 fixed by binding (a new add-list form), not
 by the mark — nothing wrote a `List`, so the mark would have been false.
 
+**Update 2026-07-03 (DQ-48 — flow-completion batch; audit-surfaced, ratified in-session):** the audit's three
+"schema construct with no producing template" gaps closed in one batch, all **flow-only** (no schema shape
+change). **T20 (new)** — view formation, the view-layer parallel of T15, grounded in the inherited ViewsPanel
+("+ New View" + name input + component chips + the "Unassigned Components — N remaining" tracker); default
+one-view-holding-everything, elective split, cross-view reuse allowed. **T6** gains the **already-on-network**
+branch — elicits `source:"existing-lexicon"` + `lexicon.nsid`, skips the T7–T9 data-modeling sub-flow; the
+field projection still accretes at T12 (DQ-19). **T1** gains **app metadata** — `app.name` (required) +
+`app.description?`; `app.author` derived from the signed-in identity. **T19 extended** (user-ratified — one
+gate, not two): the generation gate also catches **unplaced components** — place it / remove it; deliberately
+no implicit option (an unplaced component never renders). `widgets[]` and procedure `output` stay open,
+awaiting forcing examples.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -279,6 +291,10 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Response mode:** `closed-choice`.
 - **Options:** `do-led` / `know-led` / `mixed`.
 - **Mutation:** sets the spec's top-level `archetype` field.
+- **App metadata (DQ-48, 2026-07-03):** T1 also collects the app's **name** (`free-text`, required —
+  the inherited wizard asks it up front) and an optional one-line description, setting `app.name` /
+  `app.description?`; `app.author` is derived from the signed-in identity, never asked. Closes the
+  audit gap (no step authored the `app{}` object).
 - **Queues:** T2 with archetype-tuned prompt phrasing.
 
 ### T2 — Capture a free-text intent  *(extrapolated; required to produce Answer nodes)*
@@ -389,10 +405,15 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Prompt:** "What thing in the app does this involve? An existing one, or
   something new?"
 - **Response mode:** `closed-choice`.
-- **Options:** *(existing data types in this spec — enumerated)* / `new` / `skip
-  for now`.
-- **Mutation:** if existing, adds a binding edge. If `new`, routes into the
-  data-modeling sub-flow (T7+); the resulting type is bound on return.
+- **Options:** *(existing data types in this spec — enumerated)* / `new` / **`already out on the
+  network`** (DQ-48, 2026-07-03) / `skip for now`.
+- **Mutation:** if existing-in-spec, adds a binding edge. If `new`, routes into the
+  data-modeling sub-flow (T7+); the resulting type is bound on return. If **already-on-network**
+  (the #5 situation — audit gap: T9/T12 *consumed* `source:"existing-lexicon"` but nothing
+  elicited it): capture/pick the published lexicon's **NSID**, create the type node with
+  `source:"existing-lexicon"` + `lexicon.nsid` and **empty `fields[]`**, and bind it — the
+  data-modeling sub-flow (T7/T8/T9) does **not** run; the field projection accretes at T12
+  (DQ-19), and topology follows the read (`read-appview` for the typical live external read, T13).
 
 ### T7 — Is this a thing you keep several of?  *(directly grounded — verbatim in decisions.md)*
 
@@ -697,6 +718,29 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   multi-writer-merge's automatic tombstone rule (#2 — single-writer here; the "other writer" is the *source over
   time*, temporal, not a concurrent peer).
 
+### T20 — Form views: name views and place components on them  *(grounded — decisions.md 2026-07-03 / DQ-48; the inherited ViewsPanel: "+ New View" + name input + component chips + the unassigned tracker)*
+
+The step that **forms view nodes from realized components** — the view-layer parallel of T15 (which
+forms components from requirements). Previously implicit: every example's `views[]` was authored
+silently (the audit gap — T10 *requires* ≥2 views but nothing created them; T11 creates only
+drill-down detail views, as a side effect).
+
+- **Trigger:** realized components exist that are placed on no view. The inherited "Unassigned
+  Components — *N* remaining" tracker is the worklist form of this trigger.
+- **Default (wizard leads):** **one view holding all components**, in authoring order — the
+  `view:single` outcome, the slate's commonest shape. The user keeps it, renames it, or splits.
+- **Elective split:** create a view (`free-text` name — "Home", "Settings", …), place components on
+  it (`select-from-prior` over components; array order = render order), repeat. A component may sit
+  on **several** views (`card:component-reuse` — #7's `c-header`, #10's `c-profile-display`).
+- **Response mode:** `closed-choice` (keep the one-view default / split) → `free-text` (view name) +
+  `select-from-prior` (placement).
+- **Mutation:** creates/updates `views[]` (`id`, `name`, ordered `componentIds`).
+- **Interplay:** T11 (species A) may still create a detail view directly — it lands in `views[]` and
+  is renameable here. T10 (chrome nav) unlocks at ≥2 views. T19's gate (the DQ-48 clause) catches any
+  component left unplaced at generation — place it / remove it.
+- **Revisable:** re-enterable to move components between views, rename, merge, or split (an
+  evolution event).
+
 ### T10 — Navigation sub-flow: chrome navigation over the views  *(grounded — decisions.md 2026-05-27 / DQ-6; inherited navigation-subtypes)*
 
 - **Trigger:** the spec graph has **≥2 views** (matches the inherited gating — nav forms are
@@ -894,7 +938,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
   meta-pattern (behavior-by-reference); where it *drives* a read, the existing **`parameterizes`** edge
   (T11) carries it. #8's `Settings` is the slate's first `singleton`.
 
-### T19 — Generation gate: resolve unbound requirements  *(grounded — decisions.md 2026-07-03 / DQ-47)*
+### T19 — Generation gate: resolve unbound requirements + unplaced components  *(grounded — decisions.md 2026-07-03 / DQ-47; extended same day / DQ-48)*
 
 The completeness check that runs when the user asks to **generate the app** (or marks the spec done).
 Authoring order is free — requirements routinely precede their components — so an unbound requirement
@@ -904,7 +948,8 @@ exactly this — "keep multiple named lists" bound by nothing, no component wrot
 generated picker could never show one).
 
 - **Trigger:** generation requested and ≥1 requirement is named in no component's
-  `bindings.requirementIds`.
+  `bindings.requirementIds`, **or** ≥1 component is named in no view's `componentIds` (the DQ-48
+  clause, below).
 - **Prompt (per unbound requirement):** "Nothing in the app is built yet to *<description>*. What
   should happen?" *(phrasing TBD)*
 - **Response mode:** `closed-choice` —
@@ -916,6 +961,11 @@ generated picker could never show one).
 - **Guardrail:** the mark is a *deliberate claim*, not an escape hatch — if the intent names a
   capability nothing realizes (r2's create-a-list), the honest choice is **build it**. The mark is
   for genuinely emergent coverage (e.g. a "see X" requirement fully subsumed by a broader view).
+- **Unplaced components (DQ-48, 2026-07-03 — the matching clause, one gate not two):** the same gate
+  also checks for a component named in **no view's `componentIds`**. Per unplaced component:
+  **place it** (queues T20) / **remove it**. Deliberately **no implicit option** — an unplaced
+  component simply never renders, so there is no honest "already covered" claim; the asymmetry with
+  requirements is the point.
 - **Status:** authored-ahead 2026-07-03; the `realization:"implicit"` slot is **un-exercised** by any
   example (small coverage debt until a forcing example legitimately claims it).
 

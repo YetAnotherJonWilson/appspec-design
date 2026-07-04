@@ -2950,3 +2950,48 @@ rule as written had covered only the componentType case; all sixteen documents a
 the six 2026-06 documents that spelled out empties (#8, #14–#18) were normalized and re-validated. (The
 audit's remaining cosmetic notes — #3's orphan answer (legal by DQ-2), early-vs-late ID naming styles — are
 accepted as-is, no action.)
+
+## 2026-07-03 — DQ-48: the flow-completion batch — T20 view formation; T6's already-on-network branch; T1 app metadata; T19 extended to unplaced components
+
+**Audit-surfaced, resolved as one batch (user-directed).** The consistency audit's flow⇄schema pass found three
+schema constructs **no template produces** — the flow's mutations all had legal targets, but three targets had
+no producing step. All three are **flow-only** fixes (the constructs already exist; only elicitation was
+missing), so no schema shape changes and no document re-authoring.
+
+**(1) T20 — view formation (the big one).** Nothing created a view, named it, or assigned `componentIds` — T10
+*requires* ≥2 views before chrome nav can run, and T11 creates only drill-down detail views as a side effect;
+every example's `views[]` was authored silently. The T15 story repeated at the view layer (a silent default
+hiding a missing step). **Grounded in the inherited ViewsPanel** (`atproto-app-builder`): "+ New View" button,
+name input, component-chip placement, and an "Unassigned Components — *N* remaining" tracker. New template
+**T20**: trigger = realized components placed on no view; **default = one view holding everything** (the
+`view:single` outcome, the slate's commonest shape), elective split (name a view, place components,
+order = render order), cross-view reuse allowed (`card:component-reuse`); revisable (evolution event).
+
+**(2) T6 — the already-on-network branch.** T9 and T12 *consumed* `source:"existing-lexicon"` (deferred
+field-authoring; the DQ-19 projection picker), but no step elicited the adoption of a published lexicon or its
+NSID — T6's "existing" meant existing-in-spec. T6 gains a third option (**already out on the network**, the #5
+situation): capture/pick the NSID, create the type with `source:"existing-lexicon"` + `lexicon.nsid` + empty
+`fields[]`, skip T7–T9; the projection accretes at T12 (DQ-19), topology follows the read (T13).
+
+**(3) T1 — app metadata.** No step set `app.name`/`description`/`author`. T1 now collects the **name**
+(required; the inherited wizard asks it up front) and an optional description; **`app.author` is derived from
+the signed-in identity, never asked.**
+
+**(4) T19 extended — the matching clause (user-ratified: one gate, not two).** An unplaced component (named in
+no view's `componentIds`) is the same defect class as DQ-47's unbound requirement — expressed intent that
+silently ships missing. The generation gate now also checks placement: per unplaced component, **place it**
+(queues T20) / **remove it**. Deliberately **no implicit option**: an unplaced component never renders, so
+there is no honest "already covered" claim — the asymmetry with requirements is the point.
+
+**Left open deliberately:** `widgets[]` (awaits a NonDataElement-only forcing example — the schema's own note)
+and procedure `output` (awaits block-on-Red). **No coverage change:** flow steps open no axes; T20/T6/T1 are
+exercised implicitly by every existing example's graph.
+
+### To apply
+
+- `notes/wizard-flow.md` — new **T20**; T6 third branch; T1 metadata; T19 heading + trigger + clause; update
+  log. **[done 2026-07-03]**
+- `schema/v0.md` — coverage-vs-templates mappings (T1/T6/T19/T20); pointer notes on `app{}`,
+  `dataTypes[].source`, `views[]`. **[done 2026-07-03]**
+- `notes/coverage-matrix.md` — no change. **[n/a]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up. **[pending — wrap-up]**
