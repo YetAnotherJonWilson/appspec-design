@@ -354,6 +354,11 @@ Check a value when ≥1 example in the ledger exercises it.
 - [x] `req:do-ui` _(#3 — `r-start-preset-control`, `r-from-scratch`: timer interactions on non-data UI state; #5 r1 — pick a handle, a no-data input; #6 r5 — search existing places by name, a no-data input; #9 r5/r6 — kind-picker + catalog lookup, search owned media)_
 - [x] `req:do-data` _(#1 r1/r2 — add an item, keep multiple named lists; #2 same plus check-off/remove; #3 — set preset, configure intervals, add sound, save video; #6 r1/r7 — write a review, add a new place; #9 r1 — record a rating; #8 r1/r2 — put in/organize interests, r3 — add/update dated items manually, r5 — edit settings; #10 r1 — edit my profile)_
 - [x] `req:read` _(#1 r3/r4 — see my lists, see items on the opened list; #2 same; #3 — start-preset read, list videos, play video; #5 r2 — read the chosen account's posts; #6 r2/r3/r4/r6 — reviews-of-a-place, place list, place info, search results; #9 r2/r3/r4/r7 — ratings-of-a-media, follows, recommendations, media search results; #8 r4 — display the union calendar; #10 r2 — display the profile)_
+- [ ] `req:realization-implicit` _(AUTHORED-AHEAD 2026-07-03, DQ-47 — the generation-gate mark
+      `requirements[].realization:"implicit"` for a requirement met by the app as a whole with no dedicated
+      component. The slot exists in schema + flow T19 but NO example legitimately claims it yet: #1/#2's
+      unbound r2 — the motivating defect — was fixed by BINDING (a new add-list form), because there the
+      implicit claim would have been false. Debt until a forcing example exercises an honest claim.)_
 - ~~`req:know`~~ — superseded 2026-05-31 (four-category refactor); dataless content is now `show`.
 - ~~`req:do`~~ — superseded 2026-05-31; user writes are `do-data`, app reads are `read`, UI interactions are `do-ui`.
 - ~~`req:navigate`~~ — retired 2026-05-27 (DQ-6): navigation is view-level structure (see A5).

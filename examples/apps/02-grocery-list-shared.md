@@ -186,3 +186,17 @@ Next runnable: **#3 or #5** per `examples/queue.md`'s Slate — neither prereqs 
 - The co-spec gives "two known users, both write to own repos, client-side merge, tombstone
   for removal" as agreed framework intent — it does **not** give any sharing-UX, identity
   handshake, or conflict-resolution UI. Do not invent those (no-invention rule).
+
+## Re-authored 2026-07-03 (DQ-46 / DQ-47 — audit-surfaced)
+
+Same two audit-surfaced defects as #1 (inherited from its base), same ratified fixes
+(`decisions.md` 2026-07-03):
+
+- **DQ-46:** c1's heading contentNode moved to its own `show` content component — **c4 "picker
+  heading"**, requirement **r7** fanning from a3.
+- **DQ-47:** the unbound r2 is bound by the new **c5 "add-list form"** (`form` over `dt-list` —
+  here `multi-writer-merge`/`system-id`, so a created List carries the framework `id` field as
+  ratified 2026-05-30).
+
+v1 is now `[c4, c1, c5]`. Final graph: 6 answers · 7 requirements · 2 data types · 5 components ·
+2 views. No coverage change.

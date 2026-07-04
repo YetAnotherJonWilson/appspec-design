@@ -2833,3 +2833,104 @@ the graphics-heavy game: there the data is a side-organ; here the data fits and 
 - `examples/apps/19-event-watch-notify.md` + `examples/queue.md` + `README.md` — #19 → `out-of-scope`
   (terminal); queue legend gains the status; pointers updated. **[done 2026-07-03]**
 - `notes/coverage-matrix.md` — note the boundary at the A8/OQ7 mention; no axis opened. **[done 2026-07-03]**
+## 2026-07-03 — DQ-45: `componentType` gains `forward-back` + `direct` — the chrome nav siblings of `menu`; must-match `navControlType`
+
+**Surfaced by the first full end-to-end consistency audit** (2026-07-03; three parallel read-only passes —
+schema⇄decisions, flow⇄schema, emitted AppSpecs⇄schema), not by a run. The audit found #12 and #13 emitting
+`componentType:"forward-back"` / `componentType:"direct"` — values outside the closed-top set. DQ-37 (2026-06-23)
+ratified the three-subtype `navControlType` vocabulary on `bindings.nav` but never extended the `componentType`
+register; #11's `"menu"` validated only because `menu` was already in the inherited `wizard.ts` set. So the three
+sibling chrome-nav examples realized the same construct three ways, two of them illegal.
+
+**Resolution — grow the set additively (its designed growth mode).** `componentType` gains **`forward-back`**
+and **`direct`**. Each is a genuinely distinct render primitive (a pager, a contextual fixed-link set — not menu
+variants), so distinct values fit the "pattern layer above HTML elements" framing, and #12/#13 become legal **as
+emitted** (no document change). One redundancy accepted knowingly: on a chrome nav component `componentType`
+always equals `bindings.nav.navControlType` — stated as a **must-match validation line**. The config object keeps
+its own discriminator so `bindings.nav` stays self-describing and DQ-37's ratified shape is untouched.
+
+**Rejected.** (a) *Drop `navControlType`, let `componentType` alone discriminate* — no redundancy, but reopens
+DQ-37 and makes the nav config's branch depend on a field outside `bindings`; re-authors three documents for no
+expressive gain. (b) *A single generic `nav` componentType* — render would not be derivable without consulting
+the config (breaks the DQ-7 render-derivation rule), and `menu` already sits in the inherited set.
+
+### To apply
+
+- `schema/v0.md` — enum + must-match validation note; stale "#12 … direct authored-ahead" view-note refreshed. **[done 2026-07-03]**
+- `notes/wizard-flow.md` — T10 mutation/status + T12 componentType list; update log. **[done 2026-07-03]**
+- `notes/coverage-matrix.md` — no change (all three branches already ticked). **[n/a]**
+
+## 2026-07-03 — DQ-46: the exactly-one realization rule is AFFIRMED — a label/heading over a data component is its own small `show` content component, never decoration on the data component
+
+**Audit-surfaced.** c1 in #1/#2 (and the schema's own inline Example #1, where they inherited it) carried **both**
+`componentType:"list"` and a heading contentNode ("Select a grocery list"), contradicting DQ-7's exactly-one
+realization rule. Ground truth backs the rule: the existing wizard scopes `contentNodes` to **text components
+only** ("ordered content for text components", `wizard.ts:127`) — a heading garnishing a data component was an
+early authoring improvisation with no inherited precedent.
+
+**Resolution — keep exactly-one; the label is its own component.** A data component carries **no** decorative
+`contentNodes`. A label/heading is authored content, so it takes the same chain as all authored content: its own
+small **`show` requirement + content component**, the requirement fanning from the answer where the intent
+already lives (#1's a3 names the header verbatim — a3 → r3 + r5 is ordinary answer fan-out). Why: (1) render
+derivation stays unambiguous (one realization, one derived render — no placement convention for mixed nodes);
+(2) requirement classification stays crisp (`show` ⇒ content component, data reqs ⇒ data primitives); (3)
+`contentNodes` cannot drift into an in-component layout language — arrangement is the generator's job (design
+stays extruded from the model); (4) one way to say each thing — two legal spellings for a label is drift fuel.
+Substantial authored content near a data component was already legal as its own content component in the view;
+this ruling makes the small-label case take the same honest shape.
+
+**Rejected.** (a) *Allow both* (relax the rule) — needs a placement convention, blurs show-vs-data realization,
+opens the layout-language slope; and a relaxed rule cannot be re-tightened without breaking emitted documents,
+while the strict rule can always be relaxed later by a forcing example (promote-on-evidence). (b) *A
+`componentConfig.title` presentation slot* — considered and declined by the user: a label someone asked for is
+authored content and belongs in the same answer→requirement→component chain as all other authored content, not
+in a config side-channel. **Related, deliberately separate:** the composite/slotted-component idea (a component
+that combines other components — e.g. header + list as one unit) is a **prospective new construct**, discussion
+opened 2026-07-03, to be forced by a future example (#20 candidate); it is NOT resolved by this ruling.
+
+### To apply
+
+- `schema/v0.md` — DQ-46 note on the realization rule; inline Example #1 re-authored (c4 heading component +
+  r5). **[done 2026-07-03]**
+- `notes/wizard-flow.md` — T12 elicitation gains the guardrail; update log. **[done 2026-07-03]**
+- `examples/apps/01-*.appspec.json` + `02-*.appspec.json` + both `.md` files — c1 drops contentNodes; new
+  heading component (c4) + show requirement (r5/#1, r7/#2) fanning from a3; v1 reordered. **[done 2026-07-03]**
+- `notes/coverage-matrix.md` — no new axis (`req:show`, answer-fanout already covered). **[n/a]**
+
+## 2026-07-03 — DQ-47: the generation gate — every requirement must be BOUND, REMOVED, or explicitly MARKED implicitly-realized before generation; new `requirements[].realization?: "implicit"` slot; new flow step T19
+
+**Audit-surfaced.** r2 ("keep multiple named lists") in #1/#2 was bound by **no** component — and materially
+unrealizable: nothing wrote a `List`, so the generated picker could never show one (#1's own run notes had
+recorded the gap honestly: "no create-list UI is described; noted and stopped rather than invented"). The framework
+question: is an unbound requirement a legal terminal state?
+
+**Resolution — legal while authoring; gated at generation.** Authoring order is free (requirements routinely
+precede their components), so an unbound requirement is legal *working* state and the wizard never interrupts
+mid-flow. But **generation requires a clean ledger**: for each unbound requirement the user must choose —
+**build it** (queues T15/T12), **remove it** (its answer stays; answer-zero is legal, DQ-2), or **mark it
+implicitly realized** (the app as a whole meets it without a dedicated component). The mark is recorded
+declaratively as **`requirements[].realization: "implicit"`** — without a slot the gate could not be satisfied
+in the document and the sign-off would live nowhere. The completion predicate gains the clause (the
+requirement-layer parallel to DQ-2 orphan answers and the open-terminal component). New flow step **T19**
+(generation gate). Guardrail: the mark is a deliberate claim, not an escape hatch — where the intent names a
+capability nothing realizes (r2's create-a-list), the honest choice is *build it*.
+
+**Applied to #1/#2 by binding, not marking:** new **c5 "add-list form"** (`form` over `dt-list`) binds r2 in
+both (in #2 over the `multi-writer-merge` type, so a created List carries the framework `id`). The implicit
+mark would have been false there.
+
+**Rejected.** (a) *Unbound-is-fine silently* — users generate apps missing things they asked for; the trace
+chain's whole point is that expressed intent is realized or knowingly disposed. (b) *Require binding always* —
+forces artificial components where a requirement is genuinely met by the combination of others.
+
+**Coverage note:** the `realization:"implicit"` slot is **authored-ahead and un-exercised** — the matrix gains
+a small open debt (`req:realization-implicit`) until a forcing example claims it honestly (possible #20 fold-in).
+This knowingly reopens the zero-debt state.
+
+### To apply
+
+- `schema/v0.md` — `requirements[].realization?: "implicit"` + gate comment; inline Example #1 gains c5. **[done 2026-07-03]**
+- `notes/wizard-flow.md` — new **T19** (generation gate); update log. **[done 2026-07-03]**
+- `examples/apps/01-*.appspec.json` + `02-*.appspec.json` + both `.md` files — c5 add-list form binds r2. **[done 2026-07-03]**
+- `notes/coverage-matrix.md` — `req:realization-implicit` added unchecked (authored-ahead debt). **[done 2026-07-03]**
+- `examples/queue.md` + `README.md` — #1/#2 rows note the re-authoring; pointers refreshed. **[pending — wrap-up]**

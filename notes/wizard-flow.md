@@ -157,6 +157,19 @@ flow surface touched is **T0**, whose fit framing gains the client-floor discrim
 canonical example. Open-tab alerting explicitly parked out; the in-scope maximum of the underlying need is the
 on-open check (plain `read` freshness / `origin.refresh` — vocabulary that already exists).
 
+**Update 2026-07-03 (DQ-45 / DQ-46 / DQ-47 — audit-surfaced, ratified in-session):** three rulings from the
+first full end-to-end consistency audit. **DQ-45** — `componentType` gains **`forward-back`** and **`direct`**
+(the chrome nav siblings of `menu`; #12/#13 emitted them ahead of the enum), with a must-match validation: a
+chrome nav component's `componentType` equals its `bindings.nav.navControlType` (accepted redundancy — the
+config keeps its own discriminator; DQ-37 shape intact). T10/T12 updated. **DQ-46** — the exactly-one
+realization rule is AFFIRMED: a data component carries no decorative `contentNodes`; a label/heading is its own
+small `show` content component whose requirement fans from the same answer (#1/#2's c1 re-authored; the
+`componentConfig.title` alternative and the relax-the-rule alternative both rejected). T12 gains the guardrail.
+**DQ-47** — the generation gate: an unbound requirement is legal *authoring* state, but generation requires
+every requirement **bound / removed / explicitly marked** `realization:"implicit"` (new schema slot,
+authored-ahead, un-exercised). New step **T19**; #1/#2's unbound r2 fixed by binding (a new add-list form), not
+by the mark — nothing wrote a `List`, so the mark would have been false.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -715,12 +728,13 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   views). Every domain value is a *view reference*, never free text.
 - **Mutation:** creates/updates a **nav component** whose bindings target the **view graph**
   (`bindings.viewIds`, the canonical edge) plus the per-subtype **`bindings.nav`** config (DQ-37); realized
-  by a framework `componentType` (`menu`/…) via T12. Validation: views in items/pageOrder/links ⊆ `viewIds`.
-  Navigation is **view-level structure**, not a requirement.
-- **Status (DQ-37 ratified 2026-06-23):** the chrome-config shape is **settled** — the per-subtype
-  `bindings.nav` object above (`navControlType` discriminator + menu/forward-back/direct field sets), on the
-  nav component. **#11** (personal site) exercises the **menu** branch; forward-back / direct are
-  **authored-ahead** (in schema + this step) and tick coverage when a future example forces them.
+  by the **matching** framework `componentType` (`menu`/`forward-back`/`direct`) via T12 — must-match rule
+  (DQ-45, 2026-07-03): the nav component's `componentType` equals its `navControlType`. Validation: views in
+  items/pageOrder/links ⊆ `viewIds`. Navigation is **view-level structure**, not a requirement.
+- **Status (DQ-37 ratified 2026-06-23; enum completed by DQ-45, 2026-07-03):** the chrome-config shape is
+  **settled** — the per-subtype `bindings.nav` object above (`navControlType` discriminator +
+  menu/forward-back/direct field sets), on the nav component. All three branches are exercised: **#11** menu,
+  **#12** forward-back, **#13** direct.
 - **Future (caveat, DQ-6):** "control the look and feel of a nav component" = pointing its T12
   realization at an authored component — a future UI feature, **no schema change**.
 
@@ -781,10 +795,15 @@ It runs after a view's requirements are defined and before T12 realizes each com
 ### T12 — Choose a component's realization  *(grounded — decisions.md 2026-05-27 / DQ-7; fills the #4 component-content gap; open option added 2026-05-31; union render added 2026-06-14 / DQ-31)*
 
 - **Trigger:** a component exists with bindings but no realization.
-- **Elicitation:** the realization is **chosen**, not authored as raw markup — exactly one of:
+- **Elicitation:** the realization is **chosen**, not authored as raw markup — exactly one of
+  (**exactly-one AFFIRMED 2026-07-03, DQ-46:** a data component carries no decorative `contentNodes`;
+  a label/heading over a data component is its own small `show` content component, its requirement
+  fanning from the same answer — do not mix realizations):
   - a framework **`componentType`** (closed-top set `list`/`detail`/`form`/`table`/`card`/`menu`/
-    `text`/`checklist`) — render **derived** from the type + the bound data type's fields; some
-    primitives need a small field→role config (`componentConfig`, e.g. label/checkbox fields);
+    `text`/`checklist`/`forward-back`/`direct` — the last two added by DQ-45, 2026-07-03, the chrome
+    nav siblings of `menu`, must-match `navControlType`) — render **derived** from the type + the
+    bound data type's fields; some primitives need a small field→role config (`componentConfig`,
+    e.g. label/checkbox fields);
   - an **`inlayComponentRef`** (open-bottom AT-URI of a chosen/authored Inlay component);
   - **`contentNodes`** (for a `show` component) — the ordered content blocks (heading / paragraph /
     infoBox / `external-media` / …), composed here, not on the requirement (DQ-5 / A′). The
@@ -874,6 +893,31 @@ It runs after a view's requirements are defined and before T12 realizes each com
   `single-writer` + a `form` realization here). A setting that *configures* another component is
   meta-pattern (behavior-by-reference); where it *drives* a read, the existing **`parameterizes`** edge
   (T11) carries it. #8's `Settings` is the slate's first `singleton`.
+
+### T19 — Generation gate: resolve unbound requirements  *(grounded — decisions.md 2026-07-03 / DQ-47)*
+
+The completeness check that runs when the user asks to **generate the app** (or marks the spec done).
+Authoring order is free — requirements routinely precede their components — so an unbound requirement
+is legal *working* state and this gate never interrupts mid-flow. Only generation demands the ledger
+be clean: otherwise a user ships an app silently missing something they asked for (#1/#2's r2 was
+exactly this — "keep multiple named lists" bound by nothing, no component wrote a `List`, so the
+generated picker could never show one).
+
+- **Trigger:** generation requested and ≥1 requirement is named in no component's
+  `bindings.requirementIds`.
+- **Prompt (per unbound requirement):** "Nothing in the app is built yet to *<description>*. What
+  should happen?" *(phrasing TBD)*
+- **Response mode:** `closed-choice` —
+  - **build it** — queues T15/T12 over the requirement (form a component, realize it);
+  - **remove it** — deletes the requirement (its answer stays; answer-zero is legal, DQ-2);
+  - **it's already covered** — the app as a whole meets it without a dedicated component; sets
+    `realization: "implicit"` (the recorded sign-off).
+- **Mutation:** per choice; only the third writes the `requirements[].realization` slot.
+- **Guardrail:** the mark is a *deliberate claim*, not an escape hatch — if the intent names a
+  capability nothing realizes (r2's create-a-list), the honest choice is **build it**. The mark is
+  for genuinely emergent coverage (e.g. a "see X" requirement fully subsumed by a broader view).
+- **Status:** authored-ahead 2026-07-03; the `realization:"implicit"` slot is **un-exercised** by any
+  example (small coverage debt until a forcing example legitimately claims it).
 
 ### T16 — Author an appview-aggregation or computed-derivation query method and bind it to its read  *(grounded — decisions.md 2026-06-08 / DQ-21 + DQ-23; extended 2026-06-13 / DQ-26 + DQ-28 for the computed case)*
 

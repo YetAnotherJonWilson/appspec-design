@@ -200,3 +200,22 @@ the drill-down edge resolves the v1↔v2 transition. No open Red branch. Axis ta
   **noted and stopped** rather than invented.
 - v2's item-filter-by-opened-List is a property of drill-down context (the selected `List`
   record is the v2 detail's subject), not a separate requirement or a stored predicate.
+
+## Re-authored 2026-07-03 (DQ-46 / DQ-47 — audit-surfaced)
+
+The first full consistency audit surfaced two defects in the emitted AppSpec; both ratified fixes are
+applied (`decisions.md` 2026-07-03):
+
+- **DQ-46 (exactly-one realization affirmed):** c1 carried both `componentType:"list"` and a heading
+  contentNode. The heading is authored content, so it is now its own `show` content component —
+  **c4 "picker heading"**, requirement **r5** fanning from a3 (whose text names the header verbatim;
+  a3 → r3 + r5 is ordinary answer fan-out).
+- **DQ-47 (generation gate):** r2 ("keep multiple named lists") was bound by no component — exactly
+  the gap this file's run notes recorded as "noted and stopped rather than invented" — and nothing
+  wrote a `List`, so the generated picker could never show one. Resolved by **binding**, not by the
+  new `realization:"implicit"` mark (which would have been false here): new **c5 "add-list form"**
+  (`form` over `dt-list`) binds r2 — a user-ratified extension in the DQ-24/DQ-29 co-spec-extension
+  tradition.
+
+v1 is now `[c4, c1, c5]`. Final graph: 4 answers · 5 requirements · 2 data types · 5 components ·
+2 views. No coverage change (`show` + answer-fanout already covered).

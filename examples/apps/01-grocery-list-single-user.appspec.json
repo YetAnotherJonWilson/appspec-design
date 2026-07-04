@@ -47,6 +47,12 @@
       "type": "read",
       "answerIds": ["a4"],
       "description": "see the items on the opened list"
+    },
+    {
+      "id": "r5",
+      "type": "show",
+      "answerIds": ["a3"],
+      "description": "display the picker header"
     }
   ],
   "dataTypes": [
@@ -74,6 +80,17 @@
   ],
   "components": [
     {
+      "id": "c4",
+      "name": "picker heading",
+      "origin": "first-party",
+      "bindings": {
+        "requirementIds": ["r5"]
+      },
+      "contentNodes": [
+        { "type": "heading", "text": "Select a grocery list" }
+      ]
+    },
+    {
       "id": "c1",
       "name": "list picker",
       "componentType": "list",
@@ -82,10 +99,17 @@
         "requirementIds": ["r3"],
         "dataTypeIds": ["dt-list"]
       },
-      "contentNodes": [
-        { "type": "heading", "text": "Select a grocery list" }
-      ],
       "parameterizes": "v2"
+    },
+    {
+      "id": "c5",
+      "name": "add-list form",
+      "componentType": "form",
+      "origin": "first-party",
+      "bindings": {
+        "requirementIds": ["r2"],
+        "dataTypeIds": ["dt-list"]
+      }
     },
     {
       "id": "c3",
@@ -112,7 +136,7 @@
     {
       "id": "v1",
       "name": "list picker",
-      "componentIds": ["c1"]
+      "componentIds": ["c4", "c1", "c5"]
     },
     {
       "id": "v2",
