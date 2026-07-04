@@ -2934,3 +2934,19 @@ This knowingly reopens the zero-debt state.
 - `examples/apps/01-*.appspec.json` + `02-*.appspec.json` + both `.md` files — c5 add-list form binds r2. **[done 2026-07-03]**
 - `notes/coverage-matrix.md` — `req:realization-implicit` added unchecked (authored-ahead debt). **[done 2026-07-03]**
 - `examples/queue.md` + `README.md` — #1/#2 rows note the re-authoring; pointers refreshed. **[pending — wrap-up]**
+
+## 2026-07-03 — Audit mechanical batch: three stale sentences fixed; origin-derivation wording aligned to practice; absent-equals-empty emission convention ratified
+
+The non-decision residue of the 2026-07-03 consistency audit, applied on user say-so in one batch. Three
+**stale sentences** (narrative lagging later rulings, no shape impact): T3.5's queue line still routed by the
+retired `know`/`do` labels (→ four-category); the schema's P7 note still called the engine-location question
+"still open" (closed by DQ-26 re-resolved, 2026-06-22); the schema's coverage paragraph still called the
+chrome-config fields "deferred" (filled by DQ-37; componentType values by DQ-45) — that paragraph also gains
+T19's mapping. Two **mini-ratifications** (user-confirmed, recommendation accepted): (1) the **origin
+derivation rule's wording now matches uniform emitted practice** — a closed `componentType` *or*
+`contentNodes` ⇒ `first-party`; `inlayComponentRef` ⇒ `inlay`; `componentType:"open"` ⇒ origin **unset** (the
+rule as written had covered only the componentType case; all sixteen documents already behaved this way);
+(2) **absent = empty** for optional top-level arrays (`methods`, `widgets`) — a document never emits `[]`;
+the six 2026-06 documents that spelled out empties (#8, #14–#18) were normalized and re-validated. (The
+audit's remaining cosmetic notes — #3's orphan answer (legal by DQ-2), early-vs-late ID naming styles — are
+accepted as-is, no action.)

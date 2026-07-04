@@ -352,7 +352,7 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Revisable:** a requirement can be split into more later — the same template re-entered on an
   existing answer (an evolution event, OQ-flow-4).
 - **Mutation:** creates one or more Requirement nodes (type from T3), each linked to the Answer.
-- **Queues:** per requirement — T4 (if `do`) or T5 (if `know`).
+- **Queues:** per requirement — T4 (if `do-ui`/`do-data`) or T5 (if `show`/`read`).
 
 ### T4 — Define a user-action requirement (verb/object) and attach data if data-bound  *(generalized 2026-05-31; covers `do-ui` and `do-data`)*
 

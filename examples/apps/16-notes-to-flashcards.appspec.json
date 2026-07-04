@@ -83,9 +83,7 @@
       ]
     }
   ],
-  "methods": [],
   "//methods": "EMPTY — by design (honesty line 1). The generation engine is dt-card's ORIGIN (a write-side, materialized-into-owned source on dataTypes[].origin), and the corpus it reads is dt-card.origin.derivesFrom (the write-side analog of methods[].derivesFrom) — NOT a server-side served:computed method (a read-side derivation that recomputes each view). Modeling the notes->cards generation as a served:computed method would re-frame #16 as a derivation and lose the owned/editable disposition — held the line: the corpus belongs on the ORIGIN, not on a method. The generate logic itself is implementation (meta-pattern).",
-  "widgets": [],
   "components": [
     {
       "id": "c-note-form",

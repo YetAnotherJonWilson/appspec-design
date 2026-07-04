@@ -61,9 +61,7 @@
       ]
     }
   ],
-  "methods": [],
   "//methods": "EMPTY — by design (honesty line 1). The generation engine is dt-card's ORIGIN (a write-side, materialized-into-owned source on dataTypes[].origin), NOT a server-side served:computed method (a read-side derivation). Reaching for a methods[] node to 'model the AI' would re-model #14 as a derivation; held the line. The generate logic is implementation (meta-pattern).",
-  "widgets": [],
   "components": [
     {
       "id": "c-generate",

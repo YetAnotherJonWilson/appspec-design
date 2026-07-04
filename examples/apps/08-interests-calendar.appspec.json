@@ -215,9 +215,7 @@
       ]
     }
   ],
-  "methods": [],
   "//methods": "None. The calendar is a DISPLAY-TIME union of the user's OWN single-writer collections (DQ-31) — NOT a served:appview aggregation (no cross-repo) nor a served:computed derivation (no new values). The seed origin (DQ-30) is a declared per-type facet, not a method; its sync logic is implementation. So there is no methods[] node.",
-  "widgets": [],
   "components": [
     {
       "id": "c-interest-form",

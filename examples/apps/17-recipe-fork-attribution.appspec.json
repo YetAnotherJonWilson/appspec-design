@@ -66,9 +66,7 @@
       ]
     }
   ],
-  "methods": [],
   "//methods": "EMPTY — by design (honesty line 2, the #15 line carried forward). The community is dt-recipe's ORIGIN (a write-side, materialized-into-owned source on dataTypes[].origin), NOT a server-side served:appview aggregation, and per-record provenance is a STORED SNAPSHOT on the owned copy, NOT a live read-appview re-fetch of the source recipe. Reaching for a methods[] node / read-appview to 'show the original' would drift the framing (re-model #17 as a live aggregation) — held the line: the content shown is the owned copy, only the attribution (_source) names the origin. The fork/browse/capture logic is implementation (meta-pattern).",
-  "widgets": [],
   "components": [
     {
       "id": "c-community-import",

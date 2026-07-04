@@ -63,9 +63,7 @@
       ]
     }
   ],
-  "methods": [],
   "//methods": "EMPTY — by design (honesty line 1). The community is dt-recipe's ORIGIN (a write-side, materialized-into-owned source on dataTypes[].origin), NOT a server-side served:appview aggregation (a read-side LIVE merge of peers' records). Reaching for a methods[] node / served:appview to 'show the community's recipes' would re-model #15 as a live aggregation (#6 / topology:appview) — held the line: the community is the source the fork COPIES FROM, on the type's origin.source, not a live query. The fork/browse logic is implementation (meta-pattern).",
-  "widgets": [],
   "components": [
     {
       "id": "c-community-import",

@@ -97,9 +97,7 @@
       ]
     }
   ],
-  "methods": [],
   "//methods": "EMPTY — by design (the #15/#17 line carried forward). The source is dt-event's ORIGIN (a write-side, materialized-into-owned source on dataTypes[].origin), NOT a server-side served:appview aggregation or served:computed derivation. The re-sync re-pull, the dedup match, and the field-diff are all implementation (meta-pattern), not declared method endpoints. dt-pending-update is plain owned state, not a query output. Reaching for a methods[] node / read-appview to 'fetch the source' would drift the framing — held the line: the content is the owned copy, the source is named only by origin + _source.",
-  "widgets": [],
   "components": [
     {
       "id": "c-event-sync",
