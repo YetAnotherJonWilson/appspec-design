@@ -258,6 +258,26 @@ field**, distinct from multi-writer-merge's automatic tombstone rule (#2 — sin
 |---|---|
 | `conflict-review` | A proposed-update record (a `record-snapshot` of the target's incoming fields + a `reference` to it) + a reconcile-`form` resolver presenting per-field your/theirs choices. **First exercise: #18's `dt-pending-update` + `c-conflict-resolver`** (DQ-43). |
 
+### Composite — slot-contract binding (`composite:slot-contract`)
+
+A new axis opened by **DQ-49 (2026-07-04, resolves OQ8)**: a component realized by a community **composite**
+definition — an `inlayComponentRef` whose referenced definition declares a **slot contract** (named holes the
+builder must fill) — with the builder's fills recorded in **`components[].bindings.slots`**: **component-shaped**
+fills (`{ componentIds: [...] }` — ordered ids from `components[]`, the same flat ordering views use; the
+**definition decides arity** and may constrain fills, enforced by the three-rung ladder over **declared facts**
+only) and **value-shaped** fills (`{ value: ... }` — supplied plain values; **contract fills**, distinct in kind
+from DQ-46's freestanding content). **Thin-reference resolution confirmed** (DQ-19/DQ-33 — the definition drives
+the T12 slot-filling dialog live at authoring and is never inlined). **Bookkeeping:** slotted children stay
+first-class in `components[]` with all their own bindings and **leave the view's `componentIds`** (now the
+page's *top level* only — the composite represents them; sitting in a slot counts as **placed** at T19's gate).
+**Linkage:** the composite binds **only its own requirement**; children keep theirs. Composite ≠ layout (the
+OQ8 honesty line): the unit earns in-spec status by integrated behavior of its own, never semantics-free
+grouping. In-wizard authoring of composite definitions stays out of scope (the wizard selects and binds).
+
+| Value | Meaning |
+|---|---|
+| `composite:slot-contract` | A composite component: `inlayComponentRef` to a slot-contract definition + `bindings.slots` fills (component-shaped and/or value-shaped). **First exercise: #20's `c-tabs`** — a community tabs definition; two value-shaped label slots (`"Chores"`/`"Groceries"`) + two component-shaped panel slots, each an ordered pair (checklist + add-form); binds only `r7` (the tab-switching `do-ui`); the four slotted children left `v-hub`'s top level. |
+
 ### Display — heterogeneous union (`display:union`)
 
 Tracked here for completeness (a component-render capability, not a data axis). A `read` component that
@@ -342,6 +362,7 @@ example lands in `examples/`.
 | #16 Notes-to-flashcards (generation reads owned data) | `do-data`, `read` | `do-led` | `first-party` (`c-note-form` form, `c-card-form` form, `c-card-list` list); `c-generate` is **`open`** (no origin — the generate-trigger affordance, the #14 `c-generate` / #3 `c-timer` pattern; binds `dt-card`, carries no engine logic) | `new-lexicon` (`dt-note` + `dt-card` both `source:new`) | `single` (two owned types, one view; no nav, no `parameterizes`) | `answer-fanout` (a1 → r1/r2/r3/r4) | `single-writer` (both types) · A8 `origin:generated` (`dt-card`, the *value* — #14) · **A8-corpus `origin-corpus:derivesFrom`** (`dt-card.origin.derivesFrom = ["dt-note"]` — the generation reads the owned `dt-note` corpus; write-side analog of `methods[].derivesFrom`, DQ-40; static, type-level, no `parameterizes`, no per-record back-link). `dt-note` is the manual owned corpus (no `origin`, `origin:manual`). |
 | #17 Forked recipe with attribution (per-record provenance) | `do-data`, `read` | `do-led` | `first-party` (`c-recipe-form` form, `c-recipe-list` list); `c-community-import` is **`open`** (no origin — the fork-picker affordance, the #15 `c-community-import` / #14 `c-generate` / #3 `c-timer` pattern; binds `dt-recipe`, captures `_source` at fork, carries no fork logic) | `new-lexicon` (`dt-recipe` `source:new`) | `single` (one owned type, one view; no nav, no `parameterizes`) | `answer-fanout` (a1 → r1/r2/r3) | `single-writer` (`dt-recipe`) · A8 `origin:community` (`dt-recipe.origin.kind = "community"`, the *value* — #15) · **A8-provenance `provenance:per-record`** (`dt-recipe.origin.provenance = "per-record"` via T17's DQ-41 follow-up — auto-adds the reserved `{name:"_source", type:"provenance", required:false}` field, composite `{sourceUri, author}`; each forked recipe credits its individual upstream source — AT-URI + author DID — `c-community-import` captures it at fork, `c-recipe-list` renders "forked from @author"; a from-scratch recipe carries none (mixed origin, `required:false`). The write-side reconciliation-identity sibling of `mergeIdentity:"system-id"`; a stored snapshot, not a live read; attributional, not DQ-22's functional `reference`; supplies #18's re-sync dedup identity). |
 | #18 Re-syncing seeded calendar + conflict review | `do-data`, `read` | `do-led` | `first-party` (`c-event-form` form, `c-event-list` list, `c-pending-list` list inbox, `c-conflict-resolver` reconcile-`form`); `c-event-sync` is **`open`** (no origin — the re-pull/refresh trigger affordance, the #14 `c-generate` / #3 `c-timer` pattern; binds `dt-event`, invokes the recurring origin, carries no sync logic) | `new-lexicon` (`dt-event` + `dt-pending-update` both `source:new`) | **`multi-nav` (drill-down)** — `c-pending-list` inbox → `v-resolve` resolver via `parameterizes` view-target (already covered) | `answer-fanout` (a1 → r1..r5), `multi-datatype` (`dt-event` + `dt-pending-update`) | `single-writer` (both types) · A8 `origin:seeded` (`dt-event.origin.kind = "seeded"`, the *value* — #8) · A8-provenance `provenance:per-record` (reuse — the re-sync dedup key) · **A8-resync `origin-resync:recurring`** (`dt-event.origin.refresh = "recurring"` + implicit `_source` dedup + three-valued per-record `origin.onConflict = "ask-user"` auto-adding the reserved `_userEdited` `yes-no` field; via T17's DQ-42 re-sync follow-up — source-temporal dedup, single-writer, NOT #2's multi-writer-merge) · **`conflict-review`** (`dt-pending-update` = `record-snapshot` of `dt-event`'s incoming fields + a `reference` to it; `c-conflict-resolver` reconcile-`form` `componentConfig:{mode:"reconcile", snapshotField:"incoming"}` per-field your/theirs choice — via DQ-43, the `ask-user` bridge). FOUR honesty lines held (shape-not-cadence; re-sync ≠ multi-writer-merge; conflict record+screen+choice, not the field-diff; resolver real, not auto-merge). |
+| #20 Tabbed home hub (composite / slot contract) | `do-data`, `read`, `show`, `do-ui`, **`realization-implicit`** (r6 — first honest claim of the DQ-47 gate mark: "chores and groceries stay separate lists" is a structural property of the data model — two distinct collections, each component binding exactly one — not producible data; the matrix's last open debt, cleared) | `do-led` | `first-party` (`c-heading` `contentNodes`, two `checklist`s, two `form`s); **`inlay`** on `c-tabs` (`inlayComponentRef` to a community tabs definition) | `new-lexicon` (`dt-chore` + `dt-grocery` both `source:new`, manual origin) | `single` (`v-hub` — top level = `[c-heading, c-tabs]` after the slot-filling; no nav, no `parameterizes`) | `answer-fanout` (a1 → r1..r7), `req-fanin` (each checklist binds its section's pair) | `single-writer` (both types) · **`composite:slot-contract`** (`c-tabs` — `bindings.slots` with two value-shaped label fills + two component-shaped ordered-list panel fills; binds only `r7`; slotted children first-class + placed-in-slot at T19; via DQ-49, resolves OQ8) |
 
 ---
 
@@ -354,11 +375,14 @@ Check a value when ≥1 example in the ledger exercises it.
 - [x] `req:do-ui` _(#3 — `r-start-preset-control`, `r-from-scratch`: timer interactions on non-data UI state; #5 r1 — pick a handle, a no-data input; #6 r5 — search existing places by name, a no-data input; #9 r5/r6 — kind-picker + catalog lookup, search owned media)_
 - [x] `req:do-data` _(#1 r1/r2 — add an item, keep multiple named lists; #2 same plus check-off/remove; #3 — set preset, configure intervals, add sound, save video; #6 r1/r7 — write a review, add a new place; #9 r1 — record a rating; #8 r1/r2 — put in/organize interests, r3 — add/update dated items manually, r5 — edit settings; #10 r1 — edit my profile)_
 - [x] `req:read` _(#1 r3/r4 — see my lists, see items on the opened list; #2 same; #3 — start-preset read, list videos, play video; #5 r2 — read the chosen account's posts; #6 r2/r3/r4/r6 — reviews-of-a-place, place list, place info, search results; #9 r2/r3/r4/r7 — ratings-of-a-media, follows, recommendations, media search results; #8 r4 — display the union calendar; #10 r2 — display the profile)_
-- [ ] `req:realization-implicit` _(AUTHORED-AHEAD 2026-07-03, DQ-47 — the generation-gate mark
-      `requirements[].realization:"implicit"` for a requirement met by the app as a whole with no dedicated
-      component. The slot exists in schema + flow T19 but NO example legitimately claims it yet: #1/#2's
-      unbound r2 — the motivating defect — was fixed by BINDING (a new add-list form), because there the
-      implicit claim would have been false. Debt until a forcing example exercises an honest claim.)_
+- [x] `req:realization-implicit` _(#20 — `r6.realization:"implicit"` ("chores and groceries stay separate
+      lists"), the DQ-47 generation-gate mark's FIRST HONEST CLAIM, passed at T19 in the 2026-07-03 run and
+      ticked on #20 `complete` (2026-07-04). The separation is a **structural property of the data model** —
+      two distinct collections (`dt-chore`/`dt-grocery`), each component binding exactly one — not producible
+      data: nothing needs writing and no component could bind it. CONTRAST #1/#2's unbound r2 — the motivating
+      defect — which was fixed by BINDING (a new add-list form), because there named `List` records had to
+      exist, so the implicit claim would have been false. The mark stayed on r6 ONLY (r1–r5 bound; r7 bound by
+      the composite). **This was the matrix's last open debt — the matrix is now at ZERO open debt.**)_
 - ~~`req:know`~~ — superseded 2026-05-31 (four-category refactor); dataless content is now `show`.
 - ~~`req:do`~~ — superseded 2026-05-31; user writes are `do-data`, app reads are `read`, UI interactions are `do-ui`.
 - ~~`req:navigate`~~ — retired 2026-05-27 (DQ-6): navigation is view-level structure (see A5).
@@ -466,6 +490,22 @@ method ships a runnable default so generation always yields a working app.
 
 **Conflict-review — machine-proposes / user-reviews over owned data** _(opened by DQ-43, 2026-06-28)_
 - [x] `conflict-review` _(#18 — `dt-pending-update` (a `record-snapshot` `snapshotOf:"dt-event"` of the incoming differing fields + a `reference` to the edited event, single-writer collection) + `c-conflict-resolver` (reconcile-`form`: `componentType:"form"` + `componentConfig:{mode:"reconcile", snapshotField:"incoming"}`, binds the proposed-update only, edits the referenced `dt-event` via the proposal's `reference`, renders each field as a two-candidate your/theirs choice). Plus the `c-pending-list` inbox (`list` over `dt-pending-update`, `parameterizes→v-resolve` drill-down). The `record-snapshot` field type + reconcile-`form` realization were ratified **in co-spec review** (DQ-43); authored-ahead, exercised once DQ-42 ratified #18's `onConflict:"ask-user"` trigger. The conflict is modeled as **data + UI + action** — the field-diff that populates `incoming`, the apply-on-submit, and the proposal-clear are implementation (honesty line 3); the resolver is a real per-field affordance, not a silent auto-merge (honesty line 4). First exercise; ticked on #18 `complete`.)_
+
+**Composite — slot-contract binding** _(opened by DQ-49, 2026-07-04 — resolves OQ8)_
+- [x] `composite:slot-contract` _(#20 — `c-tabs`: `inlayComponentRef:
+      "at://did:plc:templatehub/community.appspec.inlay/tabs"` (a community tabs definition from the open Inlay
+      register, derived `origin:"inlay"`; thin reference — the contract drove T12's slot-filling dialog live at
+      authoring, never inlined, DQ-19/DQ-33 confirmed) + `bindings.slots`: two **value-shaped** label fills
+      (`tab1Label:{value:"Chores"}`, `tab2Label:{value:"Groceries"}` — contract fills, distinct from DQ-46's
+      freestanding content) and two **component-shaped** panel fills, each an **ordered list**
+      (`tab1Panel:{componentIds:[c-chores,c-add-chore]}`, `tab2Panel:{componentIds:[c-groceries,c-add-grocery]}`
+      — the definition's arity; the same flat ordering views use, no wrapper component). Enforcement rung (a)
+      throughout (closed-`componentType` fills, checked in-document; panel slots rightly constraint-free).
+      Linkage: `c-tabs` binds **only r7** (the tab-switching `do-ui` — the unit's integrated behavior; composite
+      ≠ layout held). Bookkeeping: the four slotted children stay first-class in `components[]` and **left
+      `v-hub`'s `componentIds`** (top level = `[c-heading, c-tabs]`); sitting in a slot counted as placed at
+      T19's gate. Tabs ≠ #11's menu chrome (in-page component, one view, no `viewIds`/`navControlType`). First
+      exercise; **resolves OQ8**.)_
 
 **Display — heterogeneous union (`display:union`) — first exercise.** #8's `c-calendar` merges
 `Event | Deadline | TicketRelease | Todo | Note` into one date-keyed surface via

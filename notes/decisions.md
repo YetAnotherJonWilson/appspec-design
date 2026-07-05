@@ -2995,3 +2995,76 @@ exercised implicitly by every existing example's graph.
   `dataTypes[].source`, `views[]`. **[done 2026-07-03]**
 - `notes/coverage-matrix.md` — no change. **[n/a]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up. **[pending — wrap-up]**
+
+## 2026-07-04 — DQ-49: the composite slot contract — a composite realizes via `inlayComponentRef` + a new `bindings.slots` fill surface; slotted children stay first-class and leave the view's top level; the composite binds only its own requirement; a supplied slot value is a contract fill, distinct from DQ-46 content
+
+**Run-surfaced (#20, 2026-07-03 — the OQ8 forcing example, first-run posture).** The tabbed home hub built its
+full Green prefix (1 answer · 7 reqs · 2 data types · 5 components · 1 view, incl. r6's
+`realization:"implicit"` gate pass), then blocked at T15 (confirmed at T12): nothing in the schema could record
+a component that takes **other components (and plain values) as bindable inputs** — the closed `componentType`
+set has no tabs, `inlayComponentRef` was an opaque AT-URI with no parameter surface, `contentNodes` is static,
+`open` would discard the structure the co-spec supplies. Ratified 2026-07-04, the six sub-questions ruled one
+by one in conversation.
+
+**Resolution — six rulings:**
+
+1. **Binding shape.** The builder's fills live in a new **`bindings.slots`** object on the composite's
+   component entry, alongside the existing binding surfaces. Keys are the slot names the definition declares;
+   each value is either a **component reference** (an id from `components[]`; a list where arity allows) or a
+   **supplied plain value** (e.g. tab label text).
+2. **Definition resolution.** The **DQ-19/DQ-33 thin-reference pattern is CONFIRMED** for composites: the
+   wizard consults the published definition live at authoring — the contract drives the slot-filling dialog —
+   but the document stores only the pointer plus the fills, never a copy. The pointer is the **existing
+   `inlayComponentRef`**: this ruling gives that realization a parameter surface rather than inventing a third
+   realization kind. A future *curated* composite would use the same `bindings.slots` under a closed
+   `componentType`; promotion stays DQ-7's pathway (not this ruling's call).
+3. **Slot arity + enforcement.** **The definition decides** each slot's capacity — exactly one component or an
+   ordered list — and may also constrain what fills a slot. Enforcement runs a **three-rung ladder**: (a) a
+   fill declared in our own document (a closed `componentType`) is checked directly against its declared kind
+   and data bindings; (b) an outside (inlay) fill is checked against the fetched definition's **self-declared
+   shape**, when one is present — the author's word, a declaration not a verification; (c) with no declaration
+   anywhere (or an `open` fill), the wizard surfaces the slot's stated requirement and the **builder confirms
+   the fit**. Value-shaped slots are always rung (a). Constraints range over **declared facts** (component
+   kind, data bindings) — never rendered output, which is design, extruded from the model. An ordered-list
+   slot introduces no new layout language: it is the same flat ordering views already use. Constraints are
+   optional and often rightly absent (a tab panel takes *anything* — that is its purpose); they earn their
+   keep where the composite reads from or drives its fill (a stat card's single-number source).
+4. **Tree bookkeeping.** Slotted children **stay first-class in `components[]`** with all their own bindings —
+   every trace line survives — and **leave the view's `componentIds`**: the composite alone sits there and
+   represents them. Sitting in a slot **counts as placed** at T19's gate. The meaning shift is deliberate and
+   explicit: `components[]` = every part that exists; a view's `componentIds` = the *top level* of that page.
+5. **Requirement linkage.** The composite binds **only its own requirement** (#20: r7, the tab-switching
+   `do-ui`); children keep theirs. Every requirement keeps exactly one realizing component (the DQ-46/DQ-47
+   one-realization honesty); "what does the composite contain?" is answered by its slots, not its
+   `requirementIds`.
+6. **Value-shaped slots vs. DQ-46.** A supplied slot value is a **contract fill** — an input the definition
+   demands, meaningless standing alone (a tab label, a button caption) — genuinely different in kind from
+   DQ-46's **freestanding content**, which stands on the page in its own right. Both rulings coexist; the
+   working test: *could this text stand alone on the page and still make sense?* This ruling explicitly does
+   **NOT** open the dormant `widgets[]` question — adjacency noted only.
+
+**Rejected.** *Arity:* exactly-one-per-slot (forces a do-nothing wrapper — exactly the semantics-free grouping
+DQ-46 extruded) and always-a-list (a definition could never say "exactly one goes here"). *Bookkeeping:*
+double-listing in both view and composite (names the child twice; the generator can't tell whether to also
+render it standalone) and nesting children inside the composite's node (buries their bindings; breaks
+first-class traceability). *Linkage:* union-of-children (two components claim one requirement; the gate loses
+its crisp answer) and children-only (r7 is genuinely the composite's behavior — leaving it unbound would force
+a false implicit mark). *Labels:* labels-as-components (a full catalog entry per two-word label; erases
+value-shaped slots, which the OQ8 proposal explicitly included).
+
+**Boundaries.** In-wizard **authoring** of composite definitions stays out of scope (the wizard selects and
+binds; authoring belongs to Inlay tools — the OQ8 proposal's own boundary). The **definition format** itself
+(including its per-slot arity/constraint declarations and self-declared shape) is future, outside-this-repo
+work: the ruling records what the wizard *consumes*, not a format spec. **Resolves OQ8.**
+
+### To apply
+
+- `schema/v0.md` — `bindings.slots` shape + composite notes on `inlayComponentRef`, `views[].componentIds`.
+  **[done 2026-07-04]**
+- `notes/wizard-flow.md` — T12 composite branch (slot-filling sub-flow + enforcement ladder); T15 linkage NB;
+  T19 placed-in-slot clause; T20 top-level note; update log. **[done 2026-07-04]**
+- `notes/open-questions.md` — OQ8 marked resolved. **[done 2026-07-04]**
+- `notes/decisions-queue.md` — DQ-49 marked promoted. **[done 2026-07-04]**
+- Completion run → #20 (form/realize `c-tabs`, emit the AppSpec, coverage: new composite/slot-contract axis +
+  the `req:realization-implicit` tick, clearing the matrix's last debt). **[delegated 2026-07-04]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up. **[pending — wrap-up]**

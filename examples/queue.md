@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-07-03._
+rather than guessing. _Updated 2026-07-04._
 
 ## Status legend
 
@@ -52,12 +52,29 @@ section — known stop points; a run may surface others.
 | 16 | Notes-to-flashcards (generation reads owned data) | `apps/16-notes-to-flashcards.md` | `complete` | #14 | — | First run 2026-06-26 **blocked on DQ-40** at T17 (the #6/#8/#9 first-run posture, exactly as anticipated): the `origin` sub-object had no slot for a generation corpus. **DQ-40 ratified + propagated 2026-06-26** (Option A — `origin.derivesFrom?:[dataTypeId]`, the write-side analog of `methods[].derivesFrom` (DQ-28), general to all non-manual kinds, no `parameterizes` edge), and the **completion run** authored the corpus edge `dt-card.origin.derivesFrom = ["dt-note"]` and emitted `16-notes-to-flashcards.appspec.json`. Final graph: 1 answer · 4 reqs · 2 data types · 0 methods · 4 components · 1 view. **Ticks the new A8-corpus `origin-corpus:derivesFrom`** (first exercise — flashcards generated *from* the user's own notes), plus incidental `origin:generated` (the value, #14), `arch:do-led`, `req:do-data`/`read`, `data:new-lexicon`, `topology:single-writer`, `card:answer-fanout`, open-`componentType` terminal. All THREE honesty lines held: still a materialized/owned/editable generated origin (corpus on `origin`, no `served:"computed"` method); the owned `dt-note` corpus ≠ #14's runtime prompt; no per-record back-link (OQ7-deferred). Begins to close the `derivesFrom`-on-origin OQ7 sliver. |
 | 17 | Forked recipe with attribution (per-record provenance) | `apps/17-recipe-fork-attribution.md` | `complete` | #15 | — | **OQ7 reopener (2026-06-27), 1 of 3 — DONE.** First run 2026-06-27 **blocked on DQ-41** at T9 (confirmed at T17), the #16 first-run posture exactly as anticipated; **DQ-41 ratified + propagated 2026-06-27** (Option A — per-record provenance facet `origin.provenance:"per-record"` auto-adds a reserved `provenance`-kind field `{sourceUri:<at-uri>, author:<did>}`, the system-id parallel, general to all non-manual kinds). **Completion run 2026-06-27** authored the unblocked slot over the #15 Green prefix and emitted `17-recipe-fork-attribution.appspec.json`. Final graph: 1 answer · 3 reqs · 1 data type (+1 reserved `_source` field) · 0 methods · 3 components · 1 view. `dt-recipe.origin = {kind:"community", source:{name:"community recipes"}, provenance:"per-record"}`; the reserved `{name:"_source", type:"provenance", required:false}` field is auto-added; `c-community-import` captures it at fork, `c-recipe-list` renders "forked from @author", a from-scratch recipe carries none (mixed origin). **Ticks the new `provenance:per-record` (per-record provenance / fork attribution) axis** (first exercise), plus incidental `arch:do-led`, `req:do-data`/`read`, `data:new-lexicon`, `topology:single-writer`, `origin:community` (the value, #15), `card:answer-fanout`, open-`componentType` terminal. All THREE honesty lines held — now satisfied, not deferred: per-record ≠ type-level `origin` (instance vs. class); `_source` is a stored snapshot, not a live read; attributional ≠ DQ-22's functional reference. **#18 is now unblocked** (its dedup key reuses this provenance identity). |
 | 18 | Re-syncing seeded calendar + conflict review | `apps/18-calendar-resync.md` | `complete` | #8, **#17** | — | **OQ7 reopener (2026-06-27), 2 of 3 — DONE (`complete`, 2026-06-28).** First minimal run blocked on re-sync-core **DQ-42** at T17; a clarification (local edit + remote change to the same event ⇒ whole-record `keep-user-edit` silently drops the remote change) led the user to **enrich the requirement** with a field-level **review** flow and fold it into #18 — **two layers**: (1) re-sync core — recurrence + dedup-via-#17-provenance + a **three-valued** precedence (`keep-user-edit`/`prefer-source`/**`ask-user`**) = **DQ-42**; (2) **conflict-review** — a persisted *proposed-update* record + a per-field **resolver** screen — **ratified in co-spec review (DQ-43)**: a `record-snapshot` field type + a reconcile-`form` resolver. The enriched re-run (2026-06-28) built the full Green prefix incl. the authored-ahead Layer-2 constructs and **blocked once** at T17 on **DQ-42**. **DQ-42 ratified + propagated 2026-06-28** (Option: `origin.refresh:"recurring"`; dedup IMPLICIT on `_source` — no `syncKey`; `origin.onConflict:"keep-user-edit"|"prefer-source"|"ask-user"` enforced per-record, auto-adding the reserved `_userEdited` `yes-no` field). **Completion run 2026-06-28** authored the re-sync slots over the Green prefix and emitted `18-calendar-resync.appspec.json` — **no new Red**. Final graph: 1 answer · 5 reqs · 2 data types · 0 methods · 5 components · 2 views. `dt-event.origin = {kind:"seeded", source:{name:"external event source"}, provenance:"per-record", refresh:"recurring", onConflict:"ask-user"}` with two reserved auto-added fields (`_source` provenance, `_userEdited` yes-no). **Ticks the new `origin-resync:recurring` + `conflict-review` axes** (both first exercise), plus incidental `card:answer-fanout`, `card:multi-datatype`, `view:multi-nav` (drill-down), `origin:seeded` (value), `provenance:per-record` (reuse), `arch:do-led`, `req:do-data`/`read`, `data:new-lexicon`, `topology:single-writer`, open-`componentType` terminal. All FOUR honesty lines held. **Closes the refresh/re-sync sliver of OQ7**; only #19 (subscriptions/notifications) remains. |
+| 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` | — | — | **OQ8 forcing example — co-specified 2026-07-03; DONE (`complete`, completion run 2026-07-04).** First run 2026-07-03 **blocked on DQ-49 at T15 (confirmed at T12)** — the #16/#17 first-run posture, exactly as anticipated: full Green prefix (1 answer · 7 reqs · 2 data types · 0 methods · 5 components · 1 view) incl. **`r6.realization:"implicit"`** at the T19 gate (the DQ-47 debt, Green); the composite slot contract queued as DQ-49, nothing proposed. **DQ-49 ratified + propagated 2026-07-04** (`decisions.md` — six rulings: `bindings.slots`; thin-reference via `inlayComponentRef`; definition-owned arity + three-rung enforcement ladder; slotted children first-class + out of the view's top level; composite binds only its own requirement; value fills ≠ DQ-46 content — **resolves OQ8**). **Completion run 2026-07-04** authored `c-tabs` (`inlayComponentRef` to a community tabs definition, `origin:inlay`; binds **only r7**; `bindings.slots` = two value-shaped labels "Chores"/"Groceries" + two component-shaped ordered-pair panels [checklist + add-form]; `bindings.dataTypeIds:[]`), moved the four slotted children out of `v-hub`'s `componentIds` (final top level `[c-heading, c-tabs]`; slot placement counts at T19), and emitted `20-tabbed-home-hub.appspec.json` — **no new Red**. Final graph: 1 answer · 7 reqs · 2 data types · 0 methods · **6 components** · 1 view. **Ticks the new `composite:slot-contract` axis** (first exercise) **+ `req:realization-implicit`** (r6 — first honest claim, **clearing the matrix's last open debt**), plus incidental `origin:inlay`, `arch:do-led`, `req:*` all four, `data:new-lexicon`, `topology:single-writer`, `card:answer-fanout`/`req-fanin`, `view:single`. All four honesty guardrails held through completion (composite ≠ layout; tabs ≠ #11 menu chrome; slotted children first-class; implicit mark on r6 only). An accordion sibling would be Green over the same vocabulary (the #12/#13 pattern) — not queued. |
 | 19 | Event watch with notifications (subscriptions / notifications) | `apps/19-event-watch-notify.md` | `out-of-scope` | — | — | **OQ7 reopener (2026-06-27), 3 of 3 — RESOLVED BY BOUNDARY (DQ-44 ratified 2026-07-03).** First run 2026-07-01 built the full Green prefix (1 answer · 2 reqs · 2 data types · 0 methods · 2 components · 1 view) and blocked at requirement typing (T3) on the standing subscription + out-of-UI notification, exactly as designed. **DQ-44 ratified as a boundary ruling, not a construct** (`decisions.md` 2026-07-03): subscriptions/notifications fail the **client-realizable-floor test** (the generated artifact is a static client-side app; a standing watch is *spontaneous* — nothing calls it, no floor exists — unlike appview/computed methods, which are *called* by an open client). The requirement set stays closed at four (its in-session/on-screen scope now stated); open-tab alerting explicitly parked out; the on-open check is the in-scope maximum (no new vocabulary). **No completion run, no AppSpec, no coverage axis** — #19 retires as the T0 fit framing's second canonical example, its Green prefix kept as boundary evidence. The recorded door: a future `servedBy`-shaped watcher service by DID. **Closes OQ7 in full.** |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
+
+**Immediate next action (2026-07-04, post-#20-completion): none queued — the queue is clear; next work is
+user-directed.** Nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
+boundary, #19), no decisions-queue item is open, **OQ8 is resolved** (DQ-49, `decisions.md` 2026-07-04 — the
+composite slot contract: `bindings.slots` on the composite's component entry; thin-reference via the existing
+`inlayComponentRef`; definition-owned arity + the three-rung enforcement ladder; slotted children first-class
+in `components[]` and out of the view's `componentIds`; the composite binds only its own requirement; a
+supplied slot value is a contract fill, distinct from DQ-46 content), and **the matrix is at ZERO open debt**
+— the **#20 completion run (2026-07-04)** authored `c-tabs` over the ratified vocabulary, emitted
+`20-tabbed-home-hub.appspec.json` with no new Red, opened + ticked the **`composite:slot-contract`** axis, and
+ticked **`req:realization-implicit`** (r6 — the DQ-47 mark's first honest claim, the last debt). Schema ⇄ flow
+⇄ decisions are in sync as of 2026-07-04. A further example runs only if the user (re)opens an axis or poses a
+new forcing question — e.g. a second composite (an accordion sibling would run Green over the DQ-49 vocabulary,
+the #12/#13 pattern — only worth running if the tick is wanted), the dormant `widgets[]` question (awaits a
+NonDataElement-only forcing example), procedure `output` (awaits block-on-Red), or the DQ-7 curated-composite
+promotion pathway.
 
 - **OQ7 REOPENED 2026-06-27 — three forcing examples co-specified (#17 → #18 → #19).** With the matrix
   otherwise at zero debt, the user chose to reopen **OQ7** (the data-origin / over-time tail), whose three
@@ -268,26 +285,6 @@ blocks is still useful.
   (`c-interest-form` binds r1+r2), `answer-fanout` (a4 → r4+r5). Parked: OQ7 re-sync (one-time seed
   modeled); chrome `view:multi-nav` (this is `view:single`). DQ-27 discharged by DQ-30.
 
-**Immediate next action (2026-07-03, post-audit): co-spec #20 — composite components (OQ8).** With OQ7 closed
-(DQ-44, earlier today) the user directed the **first full end-to-end consistency audit** (three parallel
-read-only passes: schema⇄decisions, flow⇄schema, emitted AppSpecs⇄schema). Every finding is resolved, all
-ratified in-session (`decisions.md` 2026-07-03): **DQ-45** — `componentType` gains `forward-back`/`direct`
-(must-match `navControlType`; #12/#13 legal as emitted); **DQ-46** — exactly-one realization affirmed, labels
-are their own `show` content components (#1/#2 + the schema's inline example re-authored: c1 drops its heading
-node; new c4 heading component); **DQ-47** — the generation gate (bound / removed / marked
-`realization:"implicit"`; new flow T19; #1/#2's formerly-unbound r2 bound by a new add-list form c5); **DQ-48**
-— the flow-completion batch (new **T20** view formation; T6 already-on-network branch; T1 app metadata; T19
-extended to unplaced components — one gate, not two); plus a **mechanical batch** (three stale sentences;
-origin-derivation wording aligned to practice; **absent = empty** emission convention, six documents
-normalized). Schema ⇄ flow ⇄ decisions are in sync as of 2026-07-03. **The matrix carries exactly ONE open
-debt** — `req:realization-implicit` (authored-ahead by DQ-47, un-exercised), a candidate fold-in for #20.
-**Next: co-specify #20**, the composite-component forcing example (**OQ8**, opened 2026-07-03 — a component
-that combines other components and supplied values through a declared slot contract; see
-`notes/open-questions.md` OQ8 for the full framing). First co-spec question: **which composite** — the minimal
-header+list (deliberately probes the layout-vs-semantics honesty line), a tabs/accordion (undeniably past the
-line), or a behavioral composite with a labeled slot (tests both at once). Once co-specified, #20 runs the #16
-first-run posture — expected to **block on Red by design** (prospective DQ-49).
-
 > **2026-06-21 — origin debt closed by the DQ-35 collapse.** `origin:inlay` was reframed onto **#7**
 > (its streak-calendars; see the #7 note below). The former `origin:community-template` value was
 > retracted on components (a phantom) and, on methods, remodeled by **DQ-26 (re-resolved 2026-06-22)** into
@@ -311,11 +308,13 @@ unparameterized, so it was corrected to a drill-down. #7 therefore ticks `card:c
 **`origin:inlay`** (display) as its genuine new axes; `view:multi` is **not** covered by #7. Coverage
 entered. See `examples/apps/07-habit-tracker.md` *Established (run output)*.
 
-Remaining **matrix coverage debt: none** (every closed axis value + committed combo has a `complete` example).
-A8 data-origin is fully covered — `origin:manual` (default), `origin:seeded` (#8), `origin:generated` (#14),
-`origin:community` (#15) all exercised, so A8 is closed-bottom. The display axis is fully covered — all three
-DQ-37 chrome nav subtypes (menu = #11, forward-back = #12, direct = #13) are exercised; the nav family is
-complete down to every sub-axis.
+Remaining **matrix coverage debt: none — ZERO open debt as of 2026-07-04** (every axis value + committed combo
+has a `complete` example). A8 data-origin is fully covered — `origin:manual` (default), `origin:seeded` (#8),
+`origin:generated` (#14), `origin:community` (#15) all exercised, so A8 is closed-bottom. The display axis is
+fully covered — all three DQ-37 chrome nav subtypes (menu = #11, forward-back = #12, direct = #13) are
+exercised; the nav family is complete down to every sub-axis. The **`composite:slot-contract`** axis (DQ-49)
+and **`req:realization-implicit`** (DQ-47 — the last debt) were both ticked by #20's completion run
+(2026-07-04).
 
 **OQ7 is fully resolved (2026-07-03).** The 2026-06-27 reopen ran all three slivers to ground. **Sliver 1
 (per-record provenance):** #17 blocked on **DQ-41**, ratified + propagated, `complete` 2026-06-27 — opened +
@@ -386,4 +385,7 @@ unexercised; the nav family is complete down to every sub-axis. **No residual re
 closed.** DQ-38 (2026-06-26) opened `origin.kind` to `seeded | generated | community` (schema-resolved); both
 **`origin:generated`** (#14) and **`origin:community`** (#15) ran Green 2026-06-26 and entered coverage. A8 is
 now closed-bottom (`manual`/`seeded`/`generated`/`community` all exercised) and there is **no residual coverage
-debt** — every axis value and every committed combo has a `complete` example behind it.
+debt** — every axis value and every committed combo has a `complete` example behind it. The two 2026-07
+additions closed themselves out: the **`composite:slot-contract`** axis (opened by DQ-49, resolving OQ8) and the
+`req:realization-implicit` gate mark (authored-ahead by DQ-47) were both ticked by **#20**'s completion run
+(2026-07-04) — **the matrix stands at zero open debt.**

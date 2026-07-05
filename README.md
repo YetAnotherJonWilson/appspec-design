@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-07-03._
+_Updated 2026-07-04._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -59,8 +59,32 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-03 (latest) — the first full consistency audit ran and closed clean: DQ-45–48 + a mechanical batch
-ratified and propagated; OQ8 (composite components) opened; next action = co-spec #20.** With the frontier
+**2026-07-04 (latest) — DQ-49 ratified (six rulings); #20 `complete`; OQ8 closed; the coverage matrix is at
+ZERO open debt; the queue is clear — next work is user-directed.** The composite slot contract was ratified
+fork-by-fork in conversation: (1) fills live in a new **`bindings.slots`** object on the composite's component
+entry (keys = the slot names the definition declares; component-shaped fills = ordered component ids,
+value-shaped fills = supplied plain values); (2) the thin-reference pattern (DQ-19/DQ-33) is **confirmed** —
+the composite realizes via the existing **`inlayComponentRef`**, which gains a parameter surface (no third
+realization kind; curated promotion stays DQ-7's pathway); (3) the **definition decides** each slot's arity
+(exactly one vs. an ordered list) and optional fill constraints, enforced by a **three-rung ladder** (direct
+in-document check on declared facts / the fetched definition's self-declared shape / the builder confirms —
+never rendered output; design stays extruded); (4) slotted children stay **first-class in `components[]`** and
+leave the view's `componentIds` (now the page's top level only; sitting in a slot counts as placed at T19's
+gate); (5) the composite binds **only its own requirement**; (6) a supplied slot value is a **contract fill**,
+distinct in kind from DQ-46's freestanding content (the dormant `widgets[]` question stays unopened). Fully
+propagated same day (schema `bindings.slots` + composite notes; flow T12 slot-filling sub-flow + T15/T19/T20
+clauses + update log). The **completion run** then authored `c-tabs` (binds only r7; two value-shaped labels
+"Chores"/"Groceries" + two component-shaped ordered-pair panels; derived `origin:"inlay"`), moved the four
+slotted children out of `v-hub`'s top level (final `[c-heading, c-tabs]`), emitted
+`20-tabbed-home-hub.appspec.json` (1 answer · 7 reqs · 2 data types · 0 methods · 6 components · 1 view) with
+**no new Red**, and entered coverage: the new **`composite:slot-contract`** axis opened + ticked, and
+**`req:realization-implicit`** ticked (r6 — the DQ-47 mark's first honest claim, clearing the matrix's last
+debt). An accordion sibling would run Green over the same vocabulary (the #12/#13 pattern). _(Also this
+session: three feedback memories saved — plain-language questions strengthened, no question dialogs, mark
+design fiction as fiction.)_
+
+**2026-07-03 — the first full consistency audit ran and closed clean: DQ-45–48 + a mechanical batch
+ratified and propagated; OQ8 (composite components) opened; #20 co-specified (tabs) AND run the same day — blocked as designed on **DQ-49** (the composite slot contract), next action = ratify it.** With the frontier
 clear after DQ-44 (below), three parallel read-only audit passes checked schema⇄decisions, flow⇄schema, and
 the 16 emitted AppSpecs⇄schema. The verdict: no construct drift anywhere, but real seams — all resolved
 in-session. **DQ-45**: `componentType` gains `forward-back`/`direct` (the audit's sharpest find — #12/#13 had
@@ -77,9 +101,14 @@ components (one gate, not two). Plus a **mechanical batch**: three stale sentenc
 wording aligned to uniform practice, and an **absent = empty** emission convention (six documents normalized).
 **The matrix now carries exactly one open debt** — `req:realization-implicit`, authored-ahead and awaiting an
 honest claim. The session also opened **OQ8 — composite components** (a component combining other components
-and supplied values via a declared slot contract; user-proposed) with **#20** as its forcing example, to be
-co-specified next — first question: which composite (header+list probes the layout-vs-semantics line;
-tabs/accordion is past it; a behavioral composite with a labeled slot tests both).
+and supplied values via a declared slot contract; user-proposed) with **#20** as its forcing example. Later the
+same session #20 was **co-specified (a TABS composite over the #1/#2 checklist machinery — chosen over
+header+list and a behavioral hybrid; one composite, not tabs+accordion) and run**: full Green prefix (1 answer
+· 7 reqs · 2 data types · 5 components · 1 view), **r6 exercised the DQ-47 `realization:"implicit"` mark Green**
+(the open debt's first honest claim — its tick lands on completion), and the run **blocked at T15/T12 exactly
+as designed, queueing DQ-49** — the composite slot-contract construct (binding shape, definition resolution,
+slot arity, tree bookkeeping, requirement linkage, value-slots vs. DQ-46). **#20 is `blocked`; DQ-49 awaits
+ratification — the next action.**
 
 **2026-07-03 — DQ-44 ratified as a BOUNDARY RULING; #19 retired `out-of-scope`; OQ7 fully resolved;
 the frontier is clear.** #19 (event watch with notifications) ran 2026-07-01, built its full Green prefix (1
@@ -375,26 +404,21 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 `examples/queue.md` holds the live run-state; `notes/decisions.md` stays the ratified log the
 user promotes surfaced decisions into.
 
-**To resume:** read `examples/queue.md` (run-state + what's next — **the next action is to co-specify #20,
-the composite-component forcing example for OQ8**; no decision awaits ratification; the matrix carries exactly
-one authored-ahead debt, `req:realization-implicit` (DQ-47), a candidate #20 fold-in). The original nine-app
-slate + post-slate forcing examples #10–#18 are `complete` (#1/#2 re-authored 2026-07-03 under DQ-46/DQ-47);
-**#19 is `out-of-scope`** (terminal — the DQ-44 boundary ruling, 2026-07-03), which **closed OQ7 in full**.
-Then `notes/open-questions.md` (**OQ8 — composite components — is the one open question**, with the full
-framing: slot contract, tree bookkeeping, requirement linkage, and the layout-vs-semantics honesty line the
-#20 co-spec must pick a side on). Then `notes/decisions-queue.md` (everything `promoted`; the queue is empty —
-DQ-45–48 were audit/discussion-surfaced and ratified live, so they never entered it). Then
-`notes/decisions.md` (ratified decisions; the **most recent are the 2026-07-03 audit cluster — DQ-45
-(componentType nav values), DQ-46 (exactly-one realization affirmed), DQ-47 (generation gate +
-`realization:"implicit"`), DQ-48 (flow-completion batch: T20 view formation / T6 network-lexicon branch / T1
-app metadata / T19 unplaced-components clause), and the mechanical batch (incl. the absent-=-empty emission
-convention)** — atop DQ-44 (the boundary ruling) and the earlier chain; the 2026-05-31 four-category refactor
-is still the foundational *conceptual* entry) and the matched `schema/v0.md` + `notes/wizard-flow.md` pair —
-what a document *can be*, and the dialog flow that *produces* one (now 22 templates, T0–T20 incl. T3.5).
-Before delegating any future run, confirm the flow reflects the latest ratified decisions (it lags them until
-propagated — **schema/flow are in sync as of 2026-07-03, including the audit cluster**). **No unratified
-decision remains; #20, once co-specified, is expected to block on Red by design** (prospective DQ-49 — the
-OQ8 slot-contract construct).
+**To resume:** read `examples/queue.md` (run-state + *Next up* — **nothing is runnable or blocked; the queue
+is clear; next work is user-directed.** Every example is `complete` — the nine-app slate plus the post-slate
+forcing examples #10–#18 and #20 — except **#19, `out-of-scope`** (terminal — the DQ-44 boundary ruling); the
+coverage matrix is at **zero open debt**. The named user-optional doors: a second composite (an accordion
+would run Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant `widgets[]`
+question, procedure `output`, and the DQ-7 curated-promotion pathway). Then `notes/open-questions.md` (**no
+open question remains** — OQ8, composite components, was the last; resolved by DQ-49, 2026-07-04). Then
+`notes/decisions-queue.md` (everything `promoted`; the queue is empty). Then `notes/decisions.md` (ratified
+decisions; the **most recent is DQ-49, 2026-07-04 — the composite slot contract, six rulings** — atop the
+2026-07-03 audit cluster (DQ-45–48 + the mechanical batch) and DQ-44 (the boundary ruling); the 2026-05-31
+four-category refactor is still the foundational *conceptual* entry) and the matched `schema/v0.md` +
+`notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one (22 templates,
+T0–T20 incl. T3.5). Before delegating any future run, confirm the flow reflects the latest ratified decisions
+(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-04, including DQ-49**).
+**No unratified decision remains; no example is queued or expected to block.**
 
 ## Why a separate repo
 

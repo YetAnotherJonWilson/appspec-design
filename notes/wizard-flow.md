@@ -182,6 +182,20 @@ gate, not two): the generation gate also catches **unplaced components** — pla
 no implicit option (an unplaced component never renders). `widgets[]` and procedure `output` stay open,
 awaiting forcing examples.
 
+**Update 2026-07-04 (DQ-49 — composite slot contract; run-surfaced by #20, resolves OQ8):** incorporated. A
+**composite** — a component whose chosen Inlay definition declares a **slot contract** (named holes the builder
+must fill) — realizes via the existing `inlayComponentRef` (which gains a parameter surface; no third
+realization kind) and records the builder's fills in a new **`bindings.slots`** object: component-shaped fills
+are ordered ids from `components[]`, value-shaped fills are supplied plain values (**contract fills**, distinct
+from DQ-46's freestanding content — test: could the text stand alone and still make sense?). The **definition
+decides** each slot's arity (exactly one vs. an ordered list) and optional fill constraints; enforcement runs
+the three-rung ladder (direct in-document check on declared facts / the fetched definition's self-declared
+shape / the builder confirms). Slotted children **stay first-class in `components[]`**, **leave the view's
+`componentIds`** (now the page's top level only), and **count as placed** at T19's gate. The composite binds
+**only its own requirement**. **T12** gains the slot-filling sub-flow; **T15 / T19 / T20** gain the matching
+clauses. Thin-reference resolution (DQ-19/DQ-33) confirmed; in-wizard authoring of composite definitions stays
+out of scope (Inlay tools); the dormant `widgets[]` question stays unopened.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -737,7 +751,10 @@ drill-down detail views, as a side effect).
 - **Mutation:** creates/updates `views[]` (`id`, `name`, ordered `componentIds`).
 - **Interplay:** T11 (species A) may still create a detail view directly — it lands in `views[]` and
   is renameable here. T10 (chrome nav) unlocks at ≥2 views. T19's gate (the DQ-48 clause) catches any
-  component left unplaced at generation — place it / remove it.
+  component left unplaced at generation — place it / remove it. **Composites (DQ-49, 2026-07-04):** a
+  view's `componentIds` is the page's **top level** only — when T12's slot-filling puts a component
+  into a composite's slot, it leaves this list (the composite represents it) while staying first-class
+  in `components[]`; a slotted child needs no placement here.
 - **Revisable:** re-enterable to move components between views, rename, merge, or split (an
   evolution event).
 
@@ -834,6 +851,11 @@ It runs after a view's requirements are defined and before T12 realizes each com
 - **Response mode:** `closed-choice` — **one integrated component** / **two linked components**.
 - **Mutation:** creates the component node(s) and their `bindings.requirementIds`. If two, queues T11
   (species B). Either way, queues T12 to realize each component.
+- **Composite formation (DQ-49, 2026-07-04):** a composite component (#20's tabbed unit) binds **only its own
+  requirement** in `bindings.requirementIds` (r7, the tab-switching `do-ui`); the components that will fill
+  its slots keep their own requirement bindings and are **not** merged into it — containment is recorded by
+  T12's `bindings.slots`, not by requirement grouping. Every requirement keeps exactly one realizing
+  component (the DQ-46/DQ-47 honesty).
 - **Revisable:** re-enterable to split an integrated component or merge two (an evolution event).
 
 ### T12 — Choose a component's realization  *(grounded — decisions.md 2026-05-27 / DQ-7; fills the #4 component-content gap; open option added 2026-05-31; union render added 2026-06-14 / DQ-31)*
@@ -848,7 +870,9 @@ It runs after a view's requirements are defined and before T12 realizes each com
     nav siblings of `menu`, must-match `navControlType`) — render **derived** from the type + the
     bound data type's fields; some primitives need a small field→role config (`componentConfig`,
     e.g. label/checkbox fields);
-  - an **`inlayComponentRef`** (open-bottom AT-URI of a chosen/authored Inlay component);
+  - an **`inlayComponentRef`** (open-bottom AT-URI of a chosen/authored Inlay component) — when the
+    referenced definition declares a **slot contract**, the component is a **composite** and T12 continues
+    into the slot-filling sub-flow (DQ-49, below);
   - **`contentNodes`** (for a `show` component) — the ordered content blocks (heading / paragraph /
     infoBox / `external-media` / …), composed here, not on the requirement (DQ-5 / A′). The
     **`external-media`** block (DQ-17, 2026-06-01) embeds a **static / fixed-literal** third-party
@@ -892,6 +916,24 @@ It runs after a view's requirements are defined and before T12 realizes each com
   graduate into (promotion pathway). There is **no third "community-template" realization or origin** and
   **no component `provenance`** — the 2026-06-21 collapse removed both as phantom (a community template
   *is* an Inlay component; the open register is just an AT-URI). T12 records only the chosen realization.
+- **Composite slot contract (DQ-49, 2026-07-04 — resolves OQ8; surfaced by #20's tabbed unit):** when the
+  chosen Inlay definition declares a **slot contract**, T12 runs the **slot-filling sub-flow**: the wizard
+  consults the definition live (thin-reference, DQ-19/DQ-33 — the contract drives the dialog; the definition
+  is never inlined) and walks the declared slots. For a **component-shaped** slot the builder picks from
+  `components[]` (`select-from-prior`); the **definition decides arity** — exactly one component or an ordered
+  list (the same flat ordering views use; no wrapper components — a do-nothing grouping wrapper is exactly
+  what DQ-46 extruded) — and may **constrain** what fills the slot. For a **value-shaped** slot the builder
+  supplies a typed plain value (`free-text`). Fills land in **`bindings.slots`**. **Enforcement ladder:** a
+  constraint ranges over **declared facts** (component kind, data bindings) — never rendered output (design
+  stays extruded); (a) a closed-`componentType` fill is checked directly in-document; (b) an inlay fill is
+  checked against its fetched definition's **self-declared shape** when present (the author's word); (c) with
+  no declaration (or an `open` fill) the wizard surfaces the slot's stated requirement and the **builder
+  confirms the fit**. Value-shaped fills are always rung (a); constraints are optional and often rightly
+  absent (a tab panel takes anything — that is its purpose). **Bookkeeping:** a newly slotted child leaves its
+  view's `componentIds` (the composite represents it — T20 note) but stays first-class in `components[]`;
+  sitting in a slot counts as placement for T19's gate. **Linkage:** the composite binds only its own
+  requirement (T15 note). A supplied slot value is a **contract fill** — distinct in kind from DQ-46's
+  freestanding content; the dormant `widgets[]` question stays unopened (adjacency noted only).
 - **NB — a local display derivation needs no method (DQ-33's surviving half):** a `read`
   component that derives a value over its **own bound data** (e.g. a streak-calendar deriving a streak count
   over the user's `CheckIn`s) computes it **internally for display** — no data type, no `methods[]` node,
@@ -948,8 +990,9 @@ exactly this — "keep multiple named lists" bound by nothing, no component wrot
 generated picker could never show one).
 
 - **Trigger:** generation requested and ≥1 requirement is named in no component's
-  `bindings.requirementIds`, **or** ≥1 component is named in no view's `componentIds` (the DQ-48
-  clause, below).
+  `bindings.requirementIds`, **or** ≥1 component is named in no view's `componentIds` **and in no
+  composite's `bindings.slots`** (the DQ-48 clause, below; slot placement per DQ-49 — sitting in a
+  slot counts as placed).
 - **Prompt (per unbound requirement):** "Nothing in the app is built yet to *<description>*. What
   should happen?" *(phrasing TBD)*
 - **Response mode:** `closed-choice` —
@@ -962,7 +1005,8 @@ generated picker could never show one).
   capability nothing realizes (r2's create-a-list), the honest choice is **build it**. The mark is
   for genuinely emergent coverage (e.g. a "see X" requirement fully subsumed by a broader view).
 - **Unplaced components (DQ-48, 2026-07-03 — the matching clause, one gate not two):** the same gate
-  also checks for a component named in **no view's `componentIds`**. Per unplaced component:
+  also checks for a component named in **no view's `componentIds` and no composite's `bindings.slots`**
+  (DQ-49 — a slotted child is placed; the composite represents it in the view). Per unplaced component:
   **place it** (queues T20) / **remove it**. Deliberately **no implicit option** — an unplaced
   component simply never renders, so there is no honest "already covered" claim; the asymmetry with
   requirements is the point.

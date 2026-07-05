@@ -2948,3 +2948,95 @@ linked OQ/P, without replaying the run.
   the new **subscription / notification** coverage axis or axes (per the ratified one-or-two shape) — closing
   OQ7's last and original sliver, at which point OQ7 is fully resolved (#17 provenance, #18 re-sync, #19
   subscriptions/notifications).
+
+### DQ-49 — Composite components / slot contract: how does the spec record that a component is a **composite** — a selected definition declaring a **slot contract** — and how does it bind the builder's **fills** (existing components for component-shaped slots, supplied plain values for value-shaped slots)?
+
+- **Raised by:** example #20 (`examples/apps/20-tabbed-home-hub.md`) — 2026-07-03. The OQ8 forcing example
+  (tabbed home hub), the #16/#17 first-run posture — expected to block by design. The construct is explicitly
+  OQ8-open and nowhere authored-ahead: today's component layer is two-level and flat (one closed `componentType`
+  primitive, one opaque `inlayComponentRef`, or a flat `contentNodes` list; views group components flatly by
+  ordered `componentIds`). Nothing lets a component take **other components (and plain values) as bindable
+  inputs** — the new edge kind in the graph.
+- **Status:** **promoted → `decisions.md` 2026-07-04.** Ratified as six rulings, one per sub-question: (1)
+  fills live in a new **`bindings.slots`** (keys = the definition's slot names; component-shaped fills =
+  ordered ids, value-shaped fills = supplied plain values); (2) thin-reference resolution (DQ-19/DQ-33)
+  **confirmed** — the composite realizes via the existing **`inlayComponentRef`**, which gains a parameter
+  surface (no third realization kind; curated promotion stays DQ-7's); (3) the **definition decides** slot
+  arity (one vs. ordered list) + optional fill constraints, enforced by the three-rung ladder (direct
+  in-document check on declared facts / fetched self-declared shape / builder confirms — never rendered
+  output); (4) slotted children stay **first-class in `components[]`** and leave the view's `componentIds`
+  (top level only); a slot counts as **placed** at T19; (5) the composite binds **only its own requirement**
+  (r7); (6) a supplied slot value is a **contract fill**, distinct in kind from DQ-46's freestanding content
+  (`widgets[]` stays unopened). Schema + flow propagated 2026-07-04; OQ8 closed; completion run delegated.
+- **Maps to:** **OQ8** (`notes/open-questions.md` — composite components, raised 2026-07-03, user-proposed in
+  the DQ-46 label discussion; #20 is its named forcing example and this is its named prospective DQ). **No
+  P-slot** (P1–P7 all resolved). Hits the triage bar's **modeling-fork clause** (a new edge kind between the
+  component and view columns of the linkage chain) and matches #20's single pre-identified block ("Where a run
+  will block": T15/T12 on the slot-contract construct).
+- **What the run hit:** the full Green prefix built unproblematically — **1 answer · 7 requirements · 2 data
+  types · 0 methods · 5 components · 1 view** (see the example file's *Established*): `dt-chore`/`dt-grocery`
+  (both owned single-writer collections, manual origin), r1–r7 per the agreed co-spec, the five ordinary
+  components (`c-heading` show-heading; `c-chores`/`c-groceries` checklists, each binding its do-data+read pair;
+  `c-add-chore`/`c-add-grocery` forms), `v-hub` (`view:single`), and the T19 gate passing `r6` ("chores and
+  groceries stay separate lists") as **`realization:"implicit"`** — authored-ahead DQ-47 vocabulary, Green, the
+  matrix's one open debt exercised. Then the run reached the **tabbed unit** (r7 `do-ui`: "switch between the two
+  sections with labeled tabs" — a community tabs composite, contract ≈ N panel slots (component-shaped) + N tab
+  label slots (value-shaped), the builder filling panels with existing components and typing plain text for
+  labels) and **blocked at T15** (component formation): forming the composite's node already presumes answers the
+  schema does not have — what its `bindings` may contain, whether it binds r7 alone or its children's
+  requirements, whether the four slotted children stay in the view. **Confirmed at T12** (realization): no
+  realization can carry a slot contract — the closed `componentType` set has no tabs; **`inlayComponentRef` is an
+  opaque AT-URI with no parameter surface** (nowhere to record the contract or the fills); `contentNodes` is
+  static content; `open` would discard the structure the co-spec supplies. Nowhere to record the composite's
+  contract or the builder's fills — the run stopped and queued this Red rather than inventing the shape.
+- **The forcing question (from the co-spec, verbatim):** *How does the spec record that a component is a
+  composite — a selected definition that declares a slot contract — and how does it bind the builder's fills
+  (existing components for component-shaped slots, supplied plain values for value-shaped slots)?*
+- **Options / sub-questions (the co-spec's six, sharpened by this app — laid out with the poles each brackets;
+  none pre-decided, no lean):**
+  - **Binding shape** — something like `bindings.slots` (fills = component refs or supplied values)? Or another
+    surface entirely? The supplied-value case (a typed tab label riding a slot) brushes the
+    restored-but-unexercised **`widgets[]`** hole — noted as adjacency only; the widgets question is NOT opened
+    here.
+  - **Definition resolution** — the **DQ-19/DQ-33 pattern** is the established precedent (consult the published
+    definition live at authoring as the slot-picker; store the **thin reference** + the builder's choices; never
+    inline the definition). The ruling should **confirm or challenge** that precedent for composite definitions —
+    the run did not silently assume it.
+  - **Slot arity** — does a component-shaped slot take exactly **ONE** component, or an **ordered list**? #20
+    forces this honestly: each tab's natural content is **TWO** components (the section's checklist + its
+    add-form). One-per-slot keeps the contract simple but forces either a wrapper (which would itself be the
+    semantics-free grouping DQ-46 extruded) or a contract redesign; list-per-slot admits ordering questions and
+    puts a flat mini-layout inside the slot.
+  - **Tree bookkeeping** — does a slotted child stay in `components[]` (traceability says yes — the children
+    remain first-class, with their own requirement + data bindings)? Does it **leave the view's
+    `componentIds`** (the composite represents it there)? What does T20/T19's unplaced-component clause then mean
+    for a slotted-but-not-placed child?
+  - **Requirement linkage** — the tabbed unit has its own honest requirement (r7 `do-ui`: switching is non-data
+    UI state). Does the composite bind **that alone**, **inherit the union of its children's** requirements, or
+    **both**? (T15's mutation writes `bindings.requirementIds` — which is why component formation itself blocked.)
+  - **Value-shaped slots vs. DQ-46** — DQ-46 ruled a label over a data component is its own `show` content
+    component; a tab label instead **rides the slot contract** as a supplied value. Is a supplied slot value a
+    genuinely different thing from an authored label (a **contract fill** vs. **freestanding content**), or does
+    DQ-46's ruling reach here too (each label its own `show` component filling a component-shaped slot)?
+- **At stake:** whether the component layer can **compose** at all — an authored tree between the component and
+  view columns (the linkage chain grows a new edge kind: components/values as INPUTS to a component). A wrong
+  call either (a) **degrades composite into layout** — pure grouping is design, extruded from the model, the
+  generator's job (the DQ-46 line; the OQ8 headline honesty risk); (b) **re-models in-page controls as view
+  structure** (tabs collapsing into two views + `menu` chrome — a different app than the one specified); or
+  (c) **swallows the children** — inlining or hiding slotted components would break the first-class traceability
+  every prior ruling preserved (thin references, DQ-19/DQ-33). The ruling sets the model for every composite
+  after it (an accordion sibling would be Green over the same vocabulary, the #12/#13 pattern) and decides how
+  DQ-7's two-register model extends to definitions that take parameters.
+- **What would resolve it:** a ratified slot-contract construct answering the six sub-questions — (1) binding
+  shape, (2) definition resolution (confirm/challenge the thin-reference precedent), (3) slot arity, (4) tree
+  bookkeeping (components[] membership + view componentIds), (5) requirement linkage, (6) value-shaped slots vs.
+  DQ-46's reach — with in-wizard composite **authoring** staying out of scope (the OQ8 proposal's own boundary:
+  the wizard selects and binds; authoring stays with Inlay tools) and curated-register **promotion** left to the
+  DQ-7 pathway (not this ruling's call). Then the `schema/v0.md` shape + the matching `notes/wizard-flow.md`
+  step(s) (the user propagates; the agent does not edit the shape).
+- **Blocks:** #20 reaching `complete` — specifically forming + realizing the tabbed unit (`c-tabs`), binding r7
+  (the T19 gate's honest answer for r7 is "build it," which lands exactly here), settling `v-hub`'s final
+  `componentIds` membership (the bookkeeping sub-question; the five ordinary components sit there under the T20
+  default meanwhile), emitting `examples/apps/20-tabbed-home-hub.appspec.json`, and entering coverage — the new
+  composite / slot-contract axis **and** the `req:realization-implicit` tick (r6), which clears the matrix's last
+  debt only on completion. The full Green prefix is built and unaffected.

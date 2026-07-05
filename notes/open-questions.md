@@ -440,8 +440,16 @@ recorded door: a future `servedBy`-shaped watcher service by DID. **All three OQ
 
 ## OQ8 — Composite components: can a component combine other components (and supplied values) into one tree-structured unit?
 
-**OPEN — raised 2026-07-03 (user-proposed, in the DQ-46 label discussion); forcing example #20 to be
-co-specified.** Today's component layer is two-level and flat: a component realizes as ONE primitive
+**RESOLVED 2026-07-04 → `decisions.md` (DQ-49; see the closing update at the end of this section).
+Raised 2026-07-03 (user-proposed, in the DQ-46 label discussion); forcing example #20 co-specified
+2026-07-03 (`examples/apps/20-tabbed-home-hub.md`, `pre-spec`): a TABS composite — chosen over header+list
+(boundary-risky: could be ruled pure layout and never exercise the contract) and over a behavioral+labeled-slot
+hybrid (two factors, harder-to-attribute wall); one composite only (an accordion forces the identical contract
+and would run Green post-ratification, the #12/#13 pattern). #20 also folds in the DQ-47
+`realization:"implicit"` debt. RUN 2026-07-03: blocked at T15 (confirmed at T12) exactly as designed — **DQ-49
+queued** (`notes/decisions-queue.md`), carrying the six sub-questions below; the Green prefix incl. r6's
+`realization:"implicit"` gate pass is built; awaiting the user's ruling.** Today's component layer is
+two-level and flat: a component realizes as ONE primitive
 (`componentType`), one fetched Inlay component (`inlayComponentRef`), or a flat ordered list of
 `contentNodes`; views group components flatly (ordered `componentIds`, T20). Nothing composes components
 *into* components — no authored tree between the component and view layers (the DOM analogy: single
@@ -478,3 +486,19 @@ INPUTS to another component — a new edge kind in the graph.
 **Relation to DQ-46/DQ-47:** deliberately separate — DQ-46 resolved the *label* case without composites
 (own `show` component) and stands regardless; DQ-47's un-exercised `realization:"implicit"` mark is a
 candidate fold-in for #20's co-spec (the matrix's one open debt).
+
+Update 2026-07-04 (DQ-49 — **OQ8 RESOLVED**): #20's run blocked at T15/T12 exactly as designed and the user
+ratified **DQ-49** (`decisions.md` 2026-07-04), answering all six sub-questions. A composite realizes via the
+existing **`inlayComponentRef`** (given a parameter surface — no third realization kind) and records the
+builder's fills in a new **`bindings.slots`** object; the thin-reference pattern (DQ-19/DQ-33) is confirmed
+(definition consulted live, never inlined). The **definition decides** slot arity (one vs. ordered list) and
+optional fill constraints; enforcement = the three-rung ladder (direct in-document check on declared facts /
+the fetched definition's self-declared shape / builder confirms) — constraints never range over rendered
+output (design stays extruded). Slotted children stay **first-class in `components[]`**, leave the view's
+`componentIds` (top level only), and count as **placed** at T19. The composite binds **only its own
+requirement**. The honesty line held: a supplied slot value is a **contract fill**, distinct in kind from
+DQ-46's freestanding content (test: could it stand alone and still make sense?); `widgets[]` stays unopened;
+in-wizard authoring of definitions stays out of scope (Inlay tools); curated promotion stays DQ-7's pathway.
+Schema + flow propagated 2026-07-04. **OQ8 is closed** — #20's completion run emits its AppSpec and opens +
+ticks the composite / slot-contract axis (plus the `req:realization-implicit` tick, clearing the matrix's
+last debt).
