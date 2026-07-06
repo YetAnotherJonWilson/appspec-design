@@ -74,7 +74,8 @@ ticked **`req:realization-implicit`** (r6 — the DQ-47 mark's first honest clai
 new forcing question — e.g. a second composite (an accordion sibling would run Green over the DQ-49 vocabulary,
 the #12/#13 pattern — only worth running if the tick is wanted), the dormant `widgets[]` question (awaits a
 NonDataElement-only forcing example), procedure `output` (awaits block-on-Red), or the DQ-7 curated-composite
-promotion pathway.
+promotion pathway. Larger unstarted directions (the agent pipeline for runs, the app-list field-testing
+phase, App Wizard product items) are tracked in **`notes/roadmap.md`**.
 
 - **OQ7 REOPENED 2026-06-27 — three forcing examples co-specified (#17 → #18 → #19).** With the matrix
   otherwise at zero debt, the user chose to reopen **OQ7** (the data-origin / over-time tail), whose three

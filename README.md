@@ -418,7 +418,10 @@ four-category refactor is still the foundational *conceptual* entry) and the mat
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one (22 templates,
 T0–T20 incl. T3.5). Before delegating any future run, confirm the flow reflects the latest ratified decisions
 (it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-04, including DQ-49**).
-**No unratified decision remains; no example is queued or expected to block.**
+**No unratified decision remains; no example is queued or expected to block.** For what might come
+next, read **`notes/roadmap.md`** — the standing backlog of unstarted directions (the agent pipeline for
+example runs, the app-list field-testing phase, and the App Wizard product directions: CSS design
+frameworks, architecture separation, the rebuild tool, the implement-and-close-the-loop path).
 
 ## Why a separate repo
 
@@ -434,9 +437,10 @@ private, and leaves open the option of a private remote (`gh repo create --priva
 
 ## Structure
 
-- `notes/` — design decisions and working docs: `decisions.md` (the ratified log), `open-questions.md` (unresolved questions), `decisions-queue.md` (inbox for decisions a run surfaced, awaiting your ratification), `wizard-flow.md` (the dialog-side flow, the matched counterpart to the schema), `coverage-matrix.md` (the example-driven coverage ledger)
+- `notes/` — design decisions and working docs: `decisions.md` (the ratified log), `open-questions.md` (unresolved questions), `decisions-queue.md` (inbox for decisions a run surfaced, awaiting your ratification), `wizard-flow.md` (the dialog-side flow, the matched counterpart to the schema), `coverage-matrix.md` (the example-driven coverage ledger), `roadmap.md` (backlog of unstarted directions — for this process and the App Wizard product)
 - `schema/` — AppSpec schema drafts, versioned
 - `examples/` — worked examples (`apps/` driving the schema) plus `queue.md`, the live run-state for the slate
+- `impl/` — the C4 exploration: implementing the new wizard from the schema + flow docs (`impl/README.md`)
 - `.claude/agents/` — the `wizard-interviewer` subagent that runs an example under block-on-Red
 - `mockups/` — column-view and dialog mockups
 

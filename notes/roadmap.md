@@ -1,0 +1,113 @@
+# Roadmap — backlog & next directions
+
+_Created 2026-07-05._
+
+The standing surface for **work we might do next** — both for this design repo/process and for
+the App Wizard product — so ideas survive between sessions without a handoff note. This file is
+deliberately none of the existing surfaces: not run-state (`examples/queue.md`), not ratified
+design (`decisions.md`), not an open schema question (`open-questions.md`). Everything here is
+**unstarted and uncommitted unless its status says otherwise**; items describe possible futures,
+not existing artifacts.
+
+**How to use it:** add items freely, in plain prose, with enough context that a cold read
+months later still makes sense. When an item becomes active work, it graduates — spin it into
+its own note, co-spec, or open question, and update its status here with a pointer. Statuses:
+`idea` (captured, not examined) · `exploring` (being thought through) · `active` (has its own
+artifact; this entry is just a pointer) · `done` / `dropped`.
+
+---
+
+## A. Process: an agent pipeline for example runs — `idea`
+
+Today an example run is: the user and the session co-specify by hand, the `wizard-interviewer`
+subagent runs the flow under block-on-Red, and the user reads the raw run output plus the
+decisions queue. The idea is to staff more of that pipeline with purpose-built agents, keeping
+the user at the two points that genuinely need them (ratifying intent, ratifying Reds):
+
+1. **Co-spec proposer** — drafts a co-spec proposal for a candidate app (intent, factors
+   isolated, expected posture) for the user to react to, instead of building it up in
+   conversation from scratch.
+2. **Co-spec reviewer** — an independent agent that reviews a proposed co-spec before a run:
+   is the isolation clean, is the expected Red actually forced, does it duplicate coverage.
+3. **Wizard-interviewer** — kept as-is (the block-on-Red runner).
+4. **Red-unblocking assistant** — when a run queues a Red, this agent prepares the decision
+   for the user: gathers the context, lays out the options with honest trade-offs, checks
+   precedents in `decisions.md`. It **prepares** the ratification; it never makes it — the
+   block-on-Red guardrail stands.
+5. **Run summarizer** — digests a completed run (what was authored, what was ticked, what
+   blocked and why) into a short summary so the user can review the summary alone and only
+   drop into the raw artifacts when something looks off.
+
+Why: runs are becoming routine while the user's attention is the bottleneck. Where it lives:
+`.claude/agents/` next to `wizard-interviewer.md`. A natural first slice would be the
+summarizer (lowest risk — purely additive, reads only).
+
+## B. The app-list phase: from gap-filling to field-testing — `idea` (leading candidate for the next major phase)
+
+The example slate so far was **coverage-driven**: each app was designed to force a known gap.
+That method is essentially spent — the axes are covered and even the unexercised-schema tail
+(procedure `output`, `widgets[]`) is small. The next phase inverts the direction: take the
+user's **long-standing list of real app ideas** (accumulated over years, outside this repo) and
+run them through the system as found, to:
+
+1. **Test completeness** of the schema + templates against apps *not* designed to fit them —
+   does the vocabulary hold when the input wasn't chosen to exercise it?
+2. **Accumulate a missing-primitives list** — framework primitive components that real apps
+   need and the framework doesn't have yet; a standing ledger, probably its own note once it
+   starts filling.
+3. **Test real-life fit** beyond completeness — how well the system serves actual user needs:
+   where specs feel forced, where the flow asks the wrong questions, where the honest answer
+   is "this app doesn't fit" (the T0 fit test getting real exercise).
+
+Input needed before this can start: **the list itself** — bring it (or a first tranche of it)
+into the repo. Expect a different rhythm from the slate: many apps, shallower per-app ceremony,
+and the pipeline agents from item A are what would make the volume tractable — A and B fit
+together.
+
+## C. App Wizard product directions
+
+### C1. CSS design frameworks for generated apps — `idea`
+
+Two-part question: **(a)** can the framework's primitive components adopt an existing CSS
+design framework (Bootstrap; Material Design; whatever is currently strong) rather than
+bespoke styling — and **(b)** if so, can the choice of design framework be a **user-facing
+selection, possibly at generation time**, so a builder picks the look of their generated app
+from supported options? Touches the design-is-extruded principle: the AppSpec stays
+design-free; a design-framework choice would live at the generation layer, not in the
+document — worth checking that boundary holds when this is explored.
+
+### C2. Architecture: separation of parts (microservices?) — `idea`
+
+Motivating concern, in the user's words: as the App Wizard grows, it gets harder for a human
+to parse what it's doing. The exploration is whether the answer is **clear internal
+separation** (modules with hard boundaries) or genuinely **distributed pieces**
+(microservices) — with an honest prior that separation may be enough and microservices may be
+overkill. One concrete candidate where a service pattern might earn its keep: **search** —
+looking up existing data types and components (the network-published lexicons and Inlay
+components the schema already references). Status note: largely unexplored; the user flags
+architecture of large projects as outside his expertise, so this item wants a
+first-principles exploration session, not a quick answer.
+
+### C3. A step-by-step App Wizard rebuild tool — `idea`
+
+Can a tool be built **from these appspec-design docs** (schema + wizard-flow + decisions) that
+rebuilds the App Wizard step by step? I.e. the docs stop being only design artifacts and
+become the **source** the new wizard is constructed from — each flow template and schema
+construct mapping to an implementation step. Related to C4 but distinct: C3 is about a
+guided/incremental rebuild process; C4 is about getting a working implementation directly.
+
+### C4. Implement the new wizard from the current schema + templates, and close the loop — `exploring` (see `impl/README.md`, 2026-07-05)
+
+Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
+redesigned App Wizard, then run **new** example apps through the real implementation and feed
+what breaks or chafes back into the schema and templates. This would change the design method
+itself: from hand-simulated runs (the wizard-interviewer acting out the flow) to a live
+implementation generating real evidence. Natural sequencing question to settle when this is
+picked up: does B (app-list field-testing) run before this, through the simulated flow — or
+through this implementation once it exists?
+
+## D. Small known gaps — pointer
+
+The residual one-off items are already tracked in `examples/queue.md` (*Next up*: the optional
+accordion tick, dormant `widgets[]`, procedure `output`, the DQ-7 curated-promotion pathway).
+They stay tracked there; listed here only so this file's picture of "what's left" is complete.
