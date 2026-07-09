@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-07-04._
+_Updated 2026-07-09._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -59,7 +59,27 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-04 (latest) — DQ-49 ratified (six rulings); #20 `complete`; OQ8 closed; the coverage matrix is at
+**2026-07-08 (latest) — `notes/roadmap.md` created (the backlog of unstarted directions); roadmap C4
+(implement the new wizard) went `active`; `impl/` step 1 — schema→types — done; eight transcription
+findings await review.** With the queue clear, the session created the roadmap (the agent pipeline for
+example runs · the app-list field-testing phase · App Wizard product items: CSS design frameworks,
+architecture separation, the rebuild tool, implement-and-close-the-loop) and activated **C4** in `impl/`
+(see `impl/README.md`): a five-step plan — types → template catalog → engine + replay harness → headless
+driver → browser UI — with v1 scoped to the **interview engine emitting the document only** (no
+generator/auth/export; authoring-time network lookups stubbed). The key feasibility finding: the flow was
+designed deterministic (no AI parsing; closed choices; each template already declares trigger / response
+mode / mutation / queues), so implementation is largely transcription. **Step 1 done 2026-07-08**:
+`impl/src/types/appspec.ts` transcribes `schema/v0.md` in full (discriminated unions; constraints the type
+system can't carry are listed as the future validator's checklist), with the schema's inline Example #1 as
+a compile-time smoke check — `npm run typecheck` clean. The pass surfaced **eight findings**
+(`impl/transcription-notes.md`), none construct-level — mostly emission-convention seams (undocumented
+`"//"` annotation keys in emitted docs; `bindings.dataTypeIds` treated three ways across schema block /
+inline example / #11; dataless docs omit top-level `dataTypes` though the absent-=-empty convention names
+only `methods`/`widgets`). **Next: review the findings, then step 2 — the template catalog** (expected to
+queue the worklist-ordering decision — the flow explicitly leaves ordering unspecified). No example ran;
+schema ⇄ flow ⇄ decisions unchanged (in sync as of 2026-07-04); the matrix stays at zero debt.
+
+**2026-07-04 — DQ-49 ratified (six rulings); #20 `complete`; OQ8 closed; the coverage matrix is at
 ZERO open debt; the queue is clear — next work is user-directed.** The composite slot contract was ratified
 fork-by-fork in conversation: (1) fills live in a new **`bindings.slots`** object on the composite's component
 entry (keys = the slot names the definition declares; component-shaped fills = ordered component ids,
@@ -404,8 +424,8 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 `examples/queue.md` holds the live run-state; `notes/decisions.md` stays the ratified log the
 user promotes surfaced decisions into.
 
-**To resume:** read `examples/queue.md` (run-state + *Next up* — **nothing is runnable or blocked; the queue
-is clear; next work is user-directed.** Every example is `complete` — the nine-app slate plus the post-slate
+**To resume:** read `examples/queue.md` (run-state + *Next up* — **no example is runnable or blocked; the
+queue is clear; the active work is roadmap C4 in `impl/` (see below).** Every example is `complete` — the nine-app slate plus the post-slate
 forcing examples #10–#18 and #20 — except **#19, `out-of-scope`** (terminal — the DQ-44 boundary ruling); the
 coverage matrix is at **zero open debt**. The named user-optional doors: a second composite (an accordion
 would run Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant `widgets[]`
@@ -418,10 +438,12 @@ four-category refactor is still the foundational *conceptual* entry) and the mat
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one (22 templates,
 T0–T20 incl. T3.5). Before delegating any future run, confirm the flow reflects the latest ratified decisions
 (it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-04, including DQ-49**).
-**No unratified decision remains; no example is queued or expected to block.** For what might come
-next, read **`notes/roadmap.md`** — the standing backlog of unstarted directions (the agent pipeline for
-example runs, the app-list field-testing phase, and the App Wizard product directions: CSS design
-frameworks, architecture separation, the rebuild tool, the implement-and-close-the-loop path).
+**No unratified decision remains; no example is queued or expected to block.** The active work is
+**`impl/README.md`** (roadmap C4 — the five-step implementation plan; step 1 done): the immediate next
+action is **reviewing `impl/transcription-notes.md`** (eight step-1 findings awaiting the user's triage),
+then step 2, the template catalog. Other unstarted directions live in **`notes/roadmap.md`** — the standing
+backlog (the agent pipeline for example runs, the app-list field-testing phase, and the App Wizard product
+directions: CSS design frameworks, architecture separation, the rebuild tool).
 
 ## Why a separate repo
 

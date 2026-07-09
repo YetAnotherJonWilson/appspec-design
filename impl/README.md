@@ -1,8 +1,9 @@
 # impl — C4 exploration: a working implementation of the new wizard
 
-_Created 2026-07-05. Status: **exploring** (roadmap item C4). Nothing in this folder is built
-yet; this document is the exploration. Everything below describing an engine, a replay
-harness, or a UI is proposed, not existing._
+_Created 2026-07-05. Status: **active** (roadmap item C4) as of 2026-07-08 — step 1 of the
+plan below is done (`src/types/appspec.ts` + smoke check; findings in
+`transcription-notes.md`). Steps 2–5 (template catalog, engine + replay harness, headless
+driver, UI) are still proposed, not existing._
 
 ## The question
 
@@ -111,16 +112,66 @@ else in appspec-design. The public repo's stack (vanilla TS, Vite, Vitest, Playw
 framework) is the natural default for the code so a later promotion is low-friction; the
 engine layer has no dependencies either way.
 
-## Proposed first steps (when this goes active)
+## The plan — five steps, in order
 
-1. **Types first:** transcribe `schema/v0.md` into `impl/src/types/appspec.ts` (or similar).
-   Purely mechanical; surfaces schema ambiguities immediately.
-2. **Catalog second:** transcribe T0–T20 into the template-catalog shape, triggers as
-   predicates. This is the audit-by-implementation pass; expect queued decisions.
-3. **Engine + replay harness third:** the worklist engine, then reconstruct one simple
-   example's session (#1 grocery list) and replay it to its committed AppSpec. Grow to all
-   fixtures.
-4. **Headless driver for new apps fourth** — at which point roadmap B can start running
-   through it.
-5. **Browser UI last** — the column/trace map (the `mockups/` folder is still empty; UI
-   design is its own track and shouldn't gate the engine).
+Each step produces something usable on its own and feeds the next; a session can stop after
+any of them. Findings at every step go to `transcription-notes.md` (mechanical seams) or, when
+construct-level, to `notes/decisions-queue.md` under the standing block-on-Red discipline.
+
+### Step 1 — Types: transcribe `schema/v0.md` into TypeScript — **done 2026-07-08**
+
+*What:* the AppSpec document as types (`src/types/appspec.ts`), one interface per construct,
+discriminated unions where the schema discriminates (field kinds, method kinds, nav branches,
+content nodes, slot fills). Prose constraints the type system can't carry (exactly-one
+realization, mergeIdentity-iff-topology, the DQ-45 must-match rule, …) are enumerated in the
+file header as the future validator's checklist — deferred, not lost.
+*Why first:* purely mechanical, zero design authority, and it surfaces schema ambiguities
+immediately (it surfaced eight — see `transcription-notes.md`).
+*Done when:* `npm run typecheck` passes with the schema's own inline Example #1 declared
+against the types as a compile-time smoke check (`src/types/appspec.smoke.ts`). ✓
+
+### Step 2 — Template catalog: transcribe T0–T20 into code — **next**
+
+*What:* one module per `wizard-flow.md` template, each carrying the doc's six declared parts:
+`trigger` as a computable predicate over the document, `prompt` text, `responseMode` +
+option set, `mutate` (answer in → document change), and `queues`. No engine yet — the catalog
+is data.
+*Why second:* this is the audit-by-implementation pass — every trigger that quietly assumes
+judgment, every mutation without a schema target, becomes a concrete queued question. Expect
+this step to surface the most decisions (the worklist-ordering gap lands here or in step 3).
+*Done when:* all 22 templates compile against the step-1 types and each trigger predicate can
+be evaluated against the emitted example AppSpecs without error.
+
+### Step 3 — Engine + replay harness
+
+*What:* the worklist engine (evaluate triggers after every mutation, queue implied questions,
+one interface: next question out / one answer in) plus a replay harness: an example's session
+reconstructed as a script of answers, run through the engine, output compared to the committed
+`.appspec.json`. Comparison is **structural, not byte-equal** — emitted docs carry
+hand-authored `"//"` annotation keys the engine can't reproduce (transcription note 3), so the
+harness strips annotations and ignores key order. Node ids must be injectable (the committed
+docs use hand-chosen ids like `dt-event`), so the script supplies them.
+*Start with #1* (grocery list — the schema's own worked instance), then grow toward all 17
+fixtures. This step forces the **worklist-ordering decision** (the flow says order is
+"determined at runtime" and states no rule) — expect it queued early.
+*Done when:* #1 replays to its committed AppSpec; stretch: all 17 fixtures replay.
+
+### Step 4 — Headless driver for new apps
+
+*What:* the same engine driven by a *new* app's session rather than a reconstruction — a
+script, or the `wizard-interviewer` agent driving the real engine instead of acting the flow
+out from the doc. Includes the **wall state**: when no template applies or no legal answer
+exists, the driver reports it as a structured outcome (the Red analog), not a crash.
+*Why:* this is the gate to roadmap **B** — the app-list field-testing phase runs through this
+driver, engine-verified.
+*Done when:* one never-before-run app goes intent → emitted AppSpec entirely through the
+engine, with any wall hit reported cleanly.
+
+### Step 5 — Browser UI
+
+*What:* the visible column/trace map + dialog stream over the same engine — the actual
+redesigned wizard. Grounded in the existing wizard's vanilla-TS panel/dialog machinery;
+`mockups/` (still empty) is where its design work lives.
+*Why last:* everything before it is testable without a UI, and UI design shouldn't gate the
+engine or the B phase.
+*Done when:* a user can author #1 end-to-end in a browser against the engine.
