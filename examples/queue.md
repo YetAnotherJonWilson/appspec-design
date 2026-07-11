@@ -60,10 +60,11 @@ section — known stop points; a run may surface others.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Immediate next action (2026-07-08): no example is runnable or blocked — the active work is roadmap C4,
-implementing the new wizard (`impl/`). Next: the user reviews `impl/transcription-notes.md` (the eight
+**Immediate next action (2026-07-11): no example is runnable or blocked — the active work is roadmap C4,
+building the new wizard (plan + findings in `builder/`; the code in the sibling `../appspec-wizard` repo,
+private/local-only, as of 2026-07-11). Next: the user reviews `builder/transcription-notes.md` (the eight
 step-1 findings — mechanical-batch material, several proposing schema/emission-convention fixes), then
-step 2 of `impl/README.md`'s plan — transcribing T0–T20 into the template catalog (expected to queue the
+step 2 of `builder/README.md`'s plan — transcribing T0–T20 into the template catalog (expected to queue the
 worklist-ordering decision).** On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
 boundary, #19), no decisions-queue item is open, **OQ8 is resolved** (DQ-49, `decisions.md` 2026-07-04 — the
 composite slot contract: `bindings.slots` on the composite's component entry; thin-reference via the existing

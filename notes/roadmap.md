@@ -96,7 +96,7 @@ become the **source** the new wizard is constructed from — each flow template 
 construct mapping to an implementation step. Related to C4 but distinct: C3 is about a
 guided/incremental rebuild process; C4 is about getting a working implementation directly.
 
-### C4. Implement the new wizard from the current schema + templates, and close the loop — `active` (see `impl/README.md`; step 1/5 — types — done 2026-07-08)
+### C4. Implement the new wizard from the current schema + templates, and close the loop — `active` (see `builder/README.md`; step 1/5 — types — done 2026-07-08; code in the sibling `../appspec-wizard` repo as of 2026-07-11)
 
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
 redesigned App Wizard, then run **new** example apps through the real implementation and feed

@@ -1,9 +1,14 @@
-# impl — C4 exploration: a working implementation of the new wizard
+# builder — C4: building the new wizard (plan + findings)
 
-_Created 2026-07-05. Status: **active** (roadmap item C4) as of 2026-07-08 — step 1 of the
-plan below is done (`src/types/appspec.ts` + smoke check; findings in
+_Created 2026-07-05 as `impl/`. Status: **active** (roadmap item C4) as of 2026-07-08 —
+step 1 of the plan below is done (`src/types/appspec.ts` + smoke check; findings in
 `transcription-notes.md`). Steps 2–5 (template catalog, engine + replay harness, headless
 driver, UI) are still proposed, not existing._
+
+_**The code lives in the sibling repo `../appspec-wizard`** (moved 2026-07-11 — the product
+repo, private/local-only, working title). This folder holds the build **process**: the plan
+below and the findings log. The design docs here stay canonical; the code transcribes them
+and never forks from them. Source paths below (`src/...`) are paths in `appspec-wizard`._
 
 ## The question
 
@@ -107,10 +112,14 @@ reports a genuine gap).
 
 ## Where it lives
 
-Here, in this private repo (`impl/`), until deliberately promoted — same rule as everything
-else in appspec-design. The public repo's stack (vanilla TS, Vite, Vitest, Playwright, no
-framework) is the natural default for the code so a later promotion is low-friction; the
-engine layer has no dependencies either way.
+The code: the sibling repo **`../appspec-wizard`** — the product repo (the eventual new App
+Wizard), private/local-only until deliberately promoted. The process (this plan, the findings
+log): here, in appspec-design, because findings feed rulings into the schema and flow docs,
+which are ratified here. Fixtures the code needs (the emitted `.appspec.json` documents, for
+the step-3 replay harness) are **copied** into `appspec-wizard` as frozen snapshots when
+needed, not referenced across repos. The public repo's stack (vanilla TS, Vite, Vitest,
+Playwright, no framework) is the natural default for the code so a later promotion is
+low-friction; the engine layer has no dependencies either way.
 
 ## The plan — five steps, in order
 

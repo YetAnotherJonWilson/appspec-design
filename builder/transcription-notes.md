@@ -3,7 +3,8 @@
 _Started 2026-07-08. The running log of seams the audit-by-implementation pass surfaces.
 `schema/v0.md` stays canonical; nothing here changes it — each finding awaits the user's call
 (fix the schema, fix the emitted docs, or rule the transcription wrong). None looks like a
-construct-level Red; most are mechanical-batch material (the 2026-07-03 audit's category)._
+construct-level Red; most are mechanical-batch material (the 2026-07-03 audit's category).
+Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo._
 
 ## From step 1 (types) — 2026-07-08
 

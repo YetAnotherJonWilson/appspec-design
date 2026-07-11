@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-07-09._
+_Updated 2026-07-11._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -59,7 +59,19 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-08 (latest) — `notes/roadmap.md` created (the backlog of unstarted directions); roadmap C4
+**2026-07-11 (latest) — the C4 code moved to the sibling `../appspec-wizard` repo; `impl/` renamed
+`builder/`.** The rule: *the design process stays; the product moves.* `appspec-wizard` (private/local-only,
+working title) is the product repo — the eventual new App Wizard — holding the code from its first commit so
+its history starts clean; this repo stays the design scaffold and is archived once the wizard reaches parity.
+What remains here is the build **process**: `builder/README.md` (the five-step C4 plan) and
+`builder/transcription-notes.md` (the findings log). Canonicality unchanged — `schema/v0.md` +
+`notes/wizard-flow.md` stay canonical here until parity; the code transcribes them, and findings flow back
+here for ratification. Fixtures (the emitted `.appspec.json` documents) will be **copied** into the wizard
+repo as frozen snapshots when step 3 needs them, never referenced across repos. `npm run typecheck` verified
+passing in the new repo. **The immediate next action is unchanged: review the eight step-1 findings in
+`builder/transcription-notes.md`, then step 2 — the template catalog (in `appspec-wizard`).**
+
+**2026-07-08 — `notes/roadmap.md` created (the backlog of unstarted directions); roadmap C4
 (implement the new wizard) went `active`; `impl/` step 1 — schema→types — done; eight transcription
 findings await review.** With the queue clear, the session created the roadmap (the agent pipeline for
 example runs · the app-list field-testing phase · App Wizard product items: CSS design frameworks,
@@ -425,7 +437,7 @@ open question, queuing it to `notes/decisions-queue.md` for the user rather than
 user promotes surfaced decisions into.
 
 **To resume:** read `examples/queue.md` (run-state + *Next up* — **no example is runnable or blocked; the
-queue is clear; the active work is roadmap C4 in `impl/` (see below).** Every example is `complete` — the nine-app slate plus the post-slate
+queue is clear; the active work is roadmap C4 in `builder/` + the sibling `../appspec-wizard` repo (see below).** Every example is `complete` — the nine-app slate plus the post-slate
 forcing examples #10–#18 and #20 — except **#19, `out-of-scope`** (terminal — the DQ-44 boundary ruling); the
 coverage matrix is at **zero open debt**. The named user-optional doors: a second composite (an accordion
 would run Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant `widgets[]`
@@ -439,8 +451,9 @@ four-category refactor is still the foundational *conceptual* entry) and the mat
 T0–T20 incl. T3.5). Before delegating any future run, confirm the flow reflects the latest ratified decisions
 (it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-04, including DQ-49**).
 **No unratified decision remains; no example is queued or expected to block.** The active work is
-**`impl/README.md`** (roadmap C4 — the five-step implementation plan; step 1 done): the immediate next
-action is **reviewing `impl/transcription-notes.md`** (eight step-1 findings awaiting the user's triage),
+**`builder/README.md`** (roadmap C4 — the five-step implementation plan; step 1 done; the code lives in the
+sibling **`../appspec-wizard`** repo as of 2026-07-11): the immediate next
+action is **reviewing `builder/transcription-notes.md`** (eight step-1 findings awaiting the user's triage),
 then step 2, the template catalog. Other unstarted directions live in **`notes/roadmap.md`** — the standing
 backlog (the agent pipeline for example runs, the app-list field-testing phase, and the App Wizard product
 directions: CSS design frameworks, architecture separation, the rebuild tool).
@@ -456,13 +469,14 @@ private, and leaves open the option of a private remote (`gh repo create --priva
 
 - Design notes / strategy: `~/.claude/plans/wizard-strategy/declarative-framework.md` (canonical)
 - Public product repo: `../atproto-app-builder`
+- New-wizard product repo (private/local-only, working title): `../appspec-wizard` — the C4 code; this repo stays the design source until parity
 
 ## Structure
 
 - `notes/` — design decisions and working docs: `decisions.md` (the ratified log), `open-questions.md` (unresolved questions), `decisions-queue.md` (inbox for decisions a run surfaced, awaiting your ratification), `wizard-flow.md` (the dialog-side flow, the matched counterpart to the schema), `coverage-matrix.md` (the example-driven coverage ledger), `roadmap.md` (backlog of unstarted directions — for this process and the App Wizard product)
 - `schema/` — AppSpec schema drafts, versioned
 - `examples/` — worked examples (`apps/` driving the schema) plus `queue.md`, the live run-state for the slate
-- `impl/` — the C4 exploration: implementing the new wizard from the schema + flow docs (`impl/README.md`)
+- `builder/` — the C4 build process: the five-step plan + the findings log (`builder/README.md`); the code itself lives in the sibling `../appspec-wizard` repo
 - `.claude/agents/` — the `wizard-interviewer` subagent that runs an example under block-on-Red
 - `mockups/` — column-view and dialog mockups
 
