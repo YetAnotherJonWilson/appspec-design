@@ -37,8 +37,7 @@
       "name": "home content",
       "origin": "first-party",
       "bindings": {
-        "requirementIds": ["r1"],
-        "dataTypeIds": []
+        "requirementIds": ["r1"]
       },
       "contentNodes": [
         { "type": "heading", "text": "Hi, I'm Alex" },
@@ -50,8 +49,7 @@
       "name": "about content",
       "origin": "first-party",
       "bindings": {
-        "requirementIds": ["r2"],
-        "dataTypeIds": []
+        "requirementIds": ["r2"]
       },
       "contentNodes": [
         { "type": "heading", "text": "About" },
@@ -64,8 +62,7 @@
       "name": "links content",
       "origin": "first-party",
       "bindings": {
-        "requirementIds": ["r3"],
-        "dataTypeIds": []
+        "requirementIds": ["r3"]
       },
       "contentNodes": [
         { "type": "heading", "text": "Links" },
@@ -83,8 +80,6 @@
       "componentType": "menu",
       "origin": "first-party",
       "bindings": {
-        "requirementIds": [],
-        "dataTypeIds": [],
         "viewIds": ["v-home", "v-about", "v-links"],
         "nav": {
           "navControlType": "menu",

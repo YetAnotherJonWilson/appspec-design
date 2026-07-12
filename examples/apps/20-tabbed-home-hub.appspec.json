@@ -109,8 +109,7 @@
       ],
       "origin": "first-party",
       "bindings": {
-        "requirementIds": ["r5"],
-        "dataTypeIds": []
+        "requirementIds": ["r5"]
       }
     },
     {
@@ -167,7 +166,6 @@
       "origin": "inlay",
       "bindings": {
         "requirementIds": ["r7"],
-        "dataTypeIds": [],
         "slots": {
           "tab1Label": { "value": "Chores" },
           "tab1Panel": { "componentIds": ["c-chores", "c-add-chore"] },

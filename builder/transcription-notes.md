@@ -15,16 +15,23 @@ Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo._
    mark it `?` in the schema block, and pick one emission convention for empty binding arrays
    (omit vs. `[]`) — the stated absent-=-empty convention covers only top-level
    `methods`/`widgets`.
+   **RESOLVED 2026-07-11** (`decisions.md`): both binding arrays optional; emitters omit empty
+   arrays, loaders treat `[]` as absent. Six documents normalized (the finding under-counted —
+   #6/#9/#12/#13/#20 also carried empties, not just #11). Types updated (`requirementIds?`).
 2. **Top-level `dataTypes` is omitted by dataless emitted docs** (#11 has no `dataTypes` key),
    but the ratified absent-=-empty convention (2026-07-03) names only `methods` and `widgets`.
    Transcribed as optional. Mechanical fix: have the convention name `dataTypes` too (or emit
    `[]` there — but the docs already chose omission).
+   **RESOLVED 2026-07-11**: `dataTypes` joins the convention; stated document-wide in the new
+   Document-conventions preamble in `schema/v0.md`.
 3. **Emitted docs carry `"//"`-prefixed annotation keys** (`"//topology"`, `"//origin"`, a
    top-level `"//"`, …) — rationale comments. Nothing in `schema/v0.md` mentions the
    convention. Consequences: (a) loaders must strip `//`-keys before validation; (b) the replay
    harness cannot target byte-equality — hand-authored rationale is not reproducible by an
    engine; compare **structurally, after stripping annotations** (and key order must not
    matter). The impl README's plan reflects this.
+   **RESOLVED 2026-07-11**: the convention is now documented in `schema/v0.md` (non-normative
+   annotations; strip before validation; comparison structural, key order insignificant).
 4. **The procedure branch is transcribed on faith** (the known open door — no example has ever
    authored one). Encoded per prose: `input` required ("procedures (always)"), `output`
    optional. Marked in the types; a forcing example will pressure-test it.

@@ -184,7 +184,7 @@
       "id": "c-media-search",
       "name": "media search — a title input for finding an existing owned Media before viewing its ratings",
       "//bindings": "do-ui input (r6), binds no data type (a search box over Media titles). Kept as its OWN component (T15) because its value parameterizes a separate in-place results read (c-media-results) — input and results are separate, so the parameterizes edge is drawn.",
-      "bindings": { "requirementIds": ["r6"], "dataTypeIds": [] },
+      "bindings": { "requirementIds": ["r6"] },
       "componentType": "open",
       "//realization": "open, accepted as terminal: a no-data do-ui input has no bound type to derive a form from (the #5 c-feed-viewer / #6 c-place-search pattern). Desired kind (a title search box) recorded in `name`. No origin.",
       "//parameterizes": "COMPONENT-TARGET species (DQ-24 / #6 precedent): the search input's value parameterizes the in-place results read (c-media-results), which stays on screen — nothing navigates. Target is a COMPONENT, so the edge does not navigate.",

@@ -3068,3 +3068,42 @@ work: the ruling records what the wizard *consumes*, not a format spec. **Resolv
 - Completion run → #20 (form/realize `c-tabs`, emit the AppSpec, coverage: new composite/slot-contract axis +
   the `req:realization-implicit` tick, clearing the matrix's last debt). **[delegated 2026-07-04]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up. **[pending — wrap-up]**
+
+## 2026-07-11 — Step-1 transcription batch: binding arrays optional; absent-=-empty extended (emit-omit / read-lenient); the `//` annotation convention documented
+
+The first three findings of `builder/transcription-notes.md` (the C4 step-1 types pass), ratified in
+conversation and applied as one mechanical batch. No construct changes — emission-convention seams only.
+
+**(1) `bindings.requirementIds` and `bindings.dataTypeIds` are optional** (finding 1). The schema block wrote
+both unmarked (reading as required) while the schema's own inline Example #1 omitted `dataTypeIds` on its
+content component and emitted #11 wrote `[]`. Ruled optional — a component only binds what its job involves:
+content components bind no data, chrome nav binds `viewIds` not data (and realizes no requirement —
+navigation is view structure, DQ-6), and a method-bound read's `methodIds` subsumes its output type.
+
+**(2) Absent = empty, extended and two-sided** (findings 1+2). The 2026-07-03 convention (naming `methods`/
+`widgets`) now covers the top-level collections (**`dataTypes`** joins) **and the binding arrays**, with the
+user's two-sided rule: an **emitter omits** an empty optional array (never writes `[]`), and a **loader is
+lenient** — an explicit `[]` in a hand-written or foreign-tool document is treated as identical to absence.
+One story document-wide: absence and emptiness mean the same thing; emitters prefer absence.
+
+**(3) The `//` annotation convention is now stated in the schema** (finding 3). Emitted documents carry
+`//`-prefixed keys (`"//"`, `"//topology"`, …) as hand-authored rationale; `schema/v0.md` never said so.
+Now documented as non-normative annotations: loaders strip them before validation, and document comparison
+is **structural** (annotations stripped, key order insignificant) — an engine never emits them, so the C4
+replay harness cannot target byte-equality against hand-authored documents.
+
+Sweep finding during application: the step-1 note under-counted — **six** documents carried empty binding
+arrays, not just #11 (#6, #9, #12, #13, #20 too — ten occurrences across one-liner and multi-line shapes).
+All normalized and re-validated; a full-corpus sweep confirms no `[]` remains for any optional array.
+
+### To apply
+
+- `schema/v0.md` — Document-conventions preamble under *Shape* (absent-=-empty extended + `//` annotations);
+  `requirementIds?`/`dataTypeIds?` marked with comments; the pre-`methods` convention comment updated.
+  **[done 2026-07-11]**
+- `examples/apps/` — #6, #9, #11, #12, #13, #20 normalized (empty binding arrays removed); all 18 documents
+  re-validated as JSON. **[done 2026-07-11]**
+- `../appspec-wizard` `src/types/appspec.ts` — `requirementIds` marked optional (matching `dataTypeIds`);
+  transcription-note comment replaced by the ruling; `npm run typecheck` clean. **[done 2026-07-11]**
+- `builder/transcription-notes.md` — findings 1–3 marked resolved. **[done 2026-07-11]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up. **[pending — wrap-up]**
