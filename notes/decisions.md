@@ -3107,3 +3107,43 @@ All normalized and re-validated; a full-corpus sweep confirms no `[]` remains fo
   transcription-note comment replaced by the ruling; `npm run typecheck` clean. **[done 2026-07-11]**
 - `builder/transcription-notes.md` — findings 1–3 marked resolved. **[done 2026-07-11]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up. **[pending — wrap-up]**
+
+## 2026-07-12 — Sub-object field kinds are T9's menu minus `a list of …` (transcription finding 5; supersedes DQ-15's frozen kind list)
+
+**Surfaced by the C4 step-1 types pass** (`builder/transcription-notes.md` finding 5), ratified in
+conversation. DQ-15's scope guard listed a sub-object's legal field kinds as "scalar / reference / enum /
+blob" — a snapshot of the kinds that existed on 2026-06-01, stale once `external-id` (DQ-25), `provenance`
+(DQ-41), and `record-snapshot` (DQ-43) arrived. The transcription had gone maximally permissive (anything
+but a nested object-list) and flagged the gap.
+
+**The ruling — defined by reference to T9, not by a list:** an `object-list` sub-object's fields are
+**whatever T9 offers the user, minus `a list of …`** — today: text / number / yes-no / date / reference /
+enum / blob / **external-id** (which joins; a track in an album's track-list carrying a MusicBrainz id is
+sensible). Excluded, each for its own reason:
+
+- **`object-list`** — the DQ-15 one-level nesting cap, unchanged ("revisit only if an example forces
+  deeper nesting" stands).
+- **`id` / `provenance` / `record-snapshot`** — not by the nesting cap but by their nature: **record-level
+  framework machinery** (merge identity is rkey-based; per-record provenance attaches to whole imported
+  records; a record-snapshot is derived, never authored). A sub-object has *no independent identity* by
+  DQ-15's own embed rule, so identity machinery inside one is incoherent, not merely disallowed. None is
+  T9-selectable anywhere, so the exclusion holds **by construction**.
+
+**Why by-reference:** self-maintaining — a future user-selectable kind joins the recursion automatically;
+reserved kinds never do. DQ-15's staleness (a frozen list drifting behind additive growth) cannot recur.
+Rejected: the fully-permissive transcription reading (would legalize record-level machinery in sub-objects);
+re-freezing an updated list (recreates the staleness). Lexicon note: the Lexicon spec allows deeper nesting
+and any property kind here — the cap and exclusions are wizard-altitude choices, legal for a compiler to
+impose (stricter than target, never looser).
+
+### To apply
+
+- `schema/v0.md` — the `fields?` sub-object comment restated (T9-by-reference + both exclusion reasons).
+  **[done 2026-07-12]**
+- `notes/wizard-flow.md` — T9-object response mode restated over T9's menu minus `a list of …`; update log
+  entry. **[done 2026-07-12]**
+- `../appspec-wizard` `src/types/appspec.ts` — `SubField` narrowed to exclude `IdField` / `ProvenanceField`
+  / `RecordSnapshotField` (was: only `ObjectListField`); typecheck clean; both emitted object-lists (#3
+  intervals, #8 visibleInterests) verified compliant. **[done 2026-07-12]**
+- `builder/transcription-notes.md` — finding 5 marked resolved. **[done 2026-07-12]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up. **[pending — wrap-up]**

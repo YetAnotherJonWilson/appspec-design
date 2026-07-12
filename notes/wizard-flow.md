@@ -196,6 +196,14 @@ shape / the builder confirms). Slotted children **stay first-class in `component
 clauses. Thin-reference resolution (DQ-19/DQ-33) confirmed; in-wizard authoring of composite definitions stays
 out of scope (Inlay tools); the dormant `widgets[]` question stays unopened.
 
+**Update 2026-07-12 (C4 transcription finding 5 — sub-object field kinds; ratified in conversation):**
+incorporated. **T9-object's recursion is now defined by reference to T9's menu** — the sub-object's
+field-set is authored over **whatever T9 offers minus `a list of …`** (one-level nesting cap), superseding
+DQ-15's frozen "scalar / reference / enum / blob" snapshot (written before `external-id` existed, which now
+joins). The reserved/derived kinds (`id` / `provenance` / `record-snapshot`) are excluded by construction —
+never T9-selectable, they are record-level machinery, and a sub-object has no record identity by the embed
+rule itself. Self-maintaining: a future user-selectable field kind joins the recursion automatically.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -521,8 +529,12 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Prompt:** "Each <field name> is a small repeating thing with its own details. What do you
   record about each one?" → then author the sub-object's fields by a **one-level T9 recursion**.
 - **Response mode:** the sub-object's field-set is authored by re-entering T9 (field name → field
-  type) over the closed scalar / `reference` / `enum` / `blob` types. **`a list of …` is NOT
-  offered inside the recursion** — v0 caps nesting at one level.
+  type) over **T9's own menu minus `a list of …`** (2026-07-12 ruling): text / number / yes-no /
+  date / `enum` / `file / media` / `reference to <type>` / `a reference to an external catalog` —
+  the recursion offers whatever T9 offers, so a future user-selectable kind joins automatically.
+  **`a list of …` is NOT offered inside the recursion** — v0 caps nesting at one level. (The
+  reserved/derived kinds — `id` / `provenance` / `record-snapshot` — are not T9-selectable
+  anywhere, so they are excluded here by construction; they are record-level machinery.)
 - **Mutation:** sets `type: "object-list"` with a nested `fields[]`. Ordering is **positional**
   (array order) — no `order` field is added.
 - **Queues:** back to T9 (offer another field on the parent) or exit sub-flow.

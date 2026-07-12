@@ -106,7 +106,26 @@ implementation generating real evidence. Natural sequencing question to settle w
 picked up: does B (app-list field-testing) run before this, through the simulated flow — or
 through this implementation once it exists?
 
-## D. Small known gaps — pointer
+## D. Lexicon-coverage audit — `idea` (agreed 2026-07-12)
+
+Walk the official atproto Lexicon specification's **record-schema constructs** and classify each
+as **covered / not yet forced / deliberately out of scope**, kept as a standing ledger like
+`notes/coverage-matrix.md`. Why: the example-driven method guarantees everything the schema *has*
+is needed and authorable, but says nothing about what's *missing* — today the gap between "what
+Lexicon allows" and "what AppSpec covers" is unknown, and unknown is worse than deliberate. Known
+instances the audit would formalize: a plain list of scalars (a `tags` field — lexicon's array of
+strings; AppSpec's only array is `object-list`), and the deferred `datetime`. Two pressures the
+ledger serves: (a) **authoring** — future field kinds get added by example-need, but against a
+map, so gaps are chosen rather than accidental; (b) **adoption** — for `existing-lexicon` types
+(DQ-19) the vocabulary must describe whatever is already published in the wild, so the ledger
+bounds which existing lexicons the wizard can honestly consume (and may eventually force a
+representable-vs-authorable split in the field-kind set). Grounding rule the audit checks, both
+directions: everything AppSpec expresses must compile to a valid lexicon (soundness); not
+everything lexicon allows belongs at the wizard's altitude (open unions, `unknown`, `bytes`,
+`cid-link` are candidates for *deliberately out of scope* — the DQ-44 boundary posture applied to
+data).
+
+## E. Small known gaps — pointer
 
 The residual one-off items are already tracked in `examples/queue.md` (*Next up*: the optional
 accordion tick, dormant `widgets[]`, procedure `output`, the DQ-7 curated-promotion pathway).

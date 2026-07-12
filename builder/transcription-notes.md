@@ -40,6 +40,10 @@ Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo._
    `record-snapshot` / `id` existed. Transcribed **permissively** (any field kind except a
    nested object-list). Wants a ruling: does the one-level cap exclude just object-list, or
    also the later kinds?
+   **RESOLVED 2026-07-12** (`decisions.md`): defined by reference to T9's menu minus
+   `a list of …` — external-id joins; id/provenance/record-snapshot excluded (record-level
+   machinery, never T9-selectable). The permissive transcription was narrowed (`SubField`
+   now also excludes the three reserved/derived kinds); typecheck clean.
 6. **Per-branch nav requiredness is an interpretation.** The schema block flattens the three
    chrome branches, so `items` / `pageOrder` / `links` are each written `?`; the types make
    each **required within its branch** (a menu without items is nothing). Believed faithful to
