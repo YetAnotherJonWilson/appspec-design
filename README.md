@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-07-11._
+_Updated 2026-07-17._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -59,7 +59,23 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-11 (latest) — the C4 code moved to the sibling `../appspec-wizard` repo; `impl/` renamed
+**2026-07-17 (latest) — the step-1 findings triage is COMPLETE (all eight resolved); next is step 2,
+the template catalog.** The four remaining findings closed (`decisions.md` 2026-07-17): **findings 6+7**
+ratified the branch/kind-scoped reading of the schema's `?` marks — within a chosen chrome-nav branch
+(menu / forward-back / direct) that branch's fields are required, and within a content-node kind
+`text`/`src`/`mediaKind` are required — now stated explicitly in `schema/v0.md` (nav block +
+contentNodes block; the types already encoded this reading, so no code change). **Finding 4** (the
+procedure branch, transcribed on faith) closed as deferred to its future forcing example, already
+tracked in `examples/queue.md` *Next up*. **Finding 8** (the constraints the type system can't carry)
+closed as noted — the checklist stays in the `src/types/appspec.ts` header for the step-3 validator; the
+log entry is kept since the eight-findings count is referenced elsewhere. Earlier in the week the user
+ratified findings 1–3 (2026-07-11, the emission-conventions batch) and finding 5 (2026-07-12, sub-object
+field kinds = T9's menu minus `a list of …`). No example ran; schema ⇄ flow ⇄ decisions in sync as of
+2026-07-17. **The immediate next action is step 2 of `builder/README.md`'s plan — transcribing the 22
+templates (T0–T20) into the catalog in `../appspec-wizard`** (the audit-by-implementation pass; expected
+to surface the worklist-ordering decision).
+
+**2026-07-11 — the C4 code moved to the sibling `../appspec-wizard` repo; `impl/` renamed
 `builder/`.** The rule: *the design process stays; the product moves.* `appspec-wizard` (private/local-only,
 working title) is the product repo — the eventual new App Wizard — holding the code from its first commit so
 its history starts clean; this repo stays the design scaffold and is archived once the wizard reaches parity.
@@ -444,17 +460,19 @@ would run Green over the DQ-49 vocabulary — only worth running if the tick is 
 question, procedure `output`, and the DQ-7 curated-promotion pathway). Then `notes/open-questions.md` (**no
 open question remains** — OQ8, composite components, was the last; resolved by DQ-49, 2026-07-04). Then
 `notes/decisions-queue.md` (everything `promoted`; the queue is empty). Then `notes/decisions.md` (ratified
-decisions; the **most recent is DQ-49, 2026-07-04 — the composite slot contract, six rulings** — atop the
-2026-07-03 audit cluster (DQ-45–48 + the mechanical batch) and DQ-44 (the boundary ruling); the 2026-05-31
+decisions; the **most recent is the 2026-07-17 step-1 findings-triage closure** — atop the 2026-07-12
+sub-object-field-kinds ruling (finding 5), the 2026-07-11 emission-conventions batch (findings 1–3), and
+DQ-49 (2026-07-04, the composite slot contract); the 2026-05-31
 four-category refactor is still the foundational *conceptual* entry) and the matched `schema/v0.md` +
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one (22 templates,
 T0–T20 incl. T3.5). Before delegating any future run, confirm the flow reflects the latest ratified decisions
-(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-04, including DQ-49**).
+(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-17**).
 **No unratified decision remains; no example is queued or expected to block.** The active work is
-**`builder/README.md`** (roadmap C4 — the five-step implementation plan; step 1 done; the code lives in the
+**`builder/README.md`** (roadmap C4 — the five-step implementation plan; step 1 done and all eight of its
+findings resolved; the code lives in the
 sibling **`../appspec-wizard`** repo as of 2026-07-11): the immediate next
-action is **reviewing `builder/transcription-notes.md`** (eight step-1 findings awaiting the user's triage),
-then step 2, the template catalog. Other unstarted directions live in **`notes/roadmap.md`** — the standing
+action is **step 2, the template catalog** — transcribing the 22 templates into `../appspec-wizard`
+(expected to surface the worklist-ordering decision). Other unstarted directions live in **`notes/roadmap.md`** — the standing
 backlog (the agent pipeline for example runs, the app-list field-testing phase, and the App Wizard product
 directions: CSS design frameworks, architecture separation, the rebuild tool).
 

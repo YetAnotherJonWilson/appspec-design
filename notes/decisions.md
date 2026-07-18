@@ -3147,3 +3147,35 @@ impose (stricter than target, never looser).
   intervals, #8 visibleInterests) verified compliant. **[done 2026-07-12]**
 - `builder/transcription-notes.md` — finding 5 marked resolved. **[done 2026-07-12]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up. **[pending — wrap-up]**
+
+## 2026-07-17 — Step-1 findings triage complete: branch/kind-scoped `?` marks are required within their branch or kind (findings 6+7); findings 4 and 8 closed
+
+**Surfaced by the C4 step-1 types pass** (`builder/transcription-notes.md`), ratified in conversation.
+The four remaining findings close without a construct change; the step-1 triage is complete.
+
+**(6) Chrome-nav branch fields are required within their branch.** The DQ-37 nav block flattens its
+three branches (menu / forward-back / direct) into one shape, so `items` / `pageOrder` / `links` each
+read `?`. Ratified: those `?` marks are **branch-scoped, not omittable** — once `navControlType` picks
+a branch, that branch's field is required (a menu without items is nothing). The types already encode
+this; the schema block now states it.
+
+**(7) Content-node fields are required within their kind.** Same shape-flattening: `text` is required
+on the five text kinds (heading/paragraph/caption/infoBox/banner), `src` on image / external-media,
+`mediaKind` on external-media. Ratified identically; stated in the schema's contentNodes block.
+
+**(4) The procedure branch stays on faith** — deferred to the future procedure forcing example,
+already tracked in `examples/queue.md` (*Next up*: procedure `output`). No action now.
+
+**(8) The unexpressible-constraints list** stays where it is — the `src/types/appspec.ts` header, the
+future step-3 validator's checklist. Closed as noted; the log entry is kept (the "eight findings"
+count is referenced elsewhere).
+
+### To apply
+
+- `schema/v0.md` — requiredness comments added to the nav block and the contentNodes block.
+  **[done 2026-07-17]**
+- `builder/transcription-notes.md` — findings 4/6/7/8 marked resolved; header notes the triage
+  complete. **[done 2026-07-17]**
+- No `notes/wizard-flow.md` change (the flow doesn't restate field-level requiredness) and no types
+  change (they already encoded the ratified reading).
+- `README.md` + `examples/queue.md` pointers — at wrap-up. **[pending — wrap-up]**

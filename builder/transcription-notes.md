@@ -4,7 +4,8 @@ _Started 2026-07-08. The running log of seams the audit-by-implementation pass s
 `schema/v0.md` stays canonical; nothing here changes it — each finding awaits the user's call
 (fix the schema, fix the emitted docs, or rule the transcription wrong). None looks like a
 construct-level Red; most are mechanical-batch material (the 2026-07-03 audit's category).
-Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo._
+Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo.
+**All eight step-1 findings are resolved as of 2026-07-17.**_
 
 ## From step 1 (types) — 2026-07-08
 
@@ -35,6 +36,8 @@ Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo._
 4. **The procedure branch is transcribed on faith** (the known open door — no example has ever
    authored one). Encoded per prose: `input` required ("procedures (always)"), `output`
    optional. Marked in the types; a forcing example will pressure-test it.
+   **RESOLVED 2026-07-17**: deferred to that future forcing example — already tracked in
+   `examples/queue.md` (*Next up*: procedure `output`). No action now.
 5. **Sub-object field kinds (object-list) are under-specified.** DQ-15's prose allows "scalar /
    reference / enum / blob" in a sub-object — written before `external-id` / `provenance` /
    `record-snapshot` / `id` existed. Transcribed **permissively** (any field kind except a
@@ -48,11 +51,17 @@ Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo._
    chrome branches, so `items` / `pageOrder` / `links` are each written `?`; the types make
    each **required within its branch** (a menu without items is nothing). Believed faithful to
    DQ-37's intent; noting it since the block doesn't literally say it.
+   **RESOLVED 2026-07-17** (`decisions.md`): interpretation ratified — the `?` marks are
+   branch-scoped, not omittable within the chosen branch; now stated in the schema's nav block.
 7. **Content-node requiredness is an interpretation.** `text` required on the five text kinds,
    `src` required on image / external-media, `mediaKind` required on external-media — the block
    writes these as annotated-optional because the shape is flattened. Same category as (6).
+   **RESOLVED 2026-07-17** (`decisions.md`): same ratification — kind-scoped, required within
+   the kinds that use them; now stated in the schema's contentNodes block.
 8. **Constraints the type system can't carry** are enumerated in the header of
    `src/types/appspec.ts` (exactly-one realization, mergeIdentity-iff-topology, DQ-45
    must-match, DQ-37 view-membership, DQ-31 renderBy, tombstone-in-values, reserved-field
    auto-adds, DQ-47/48/49 gate clauses). They become the **step-3 validator's checklist** —
    none is lost, just deferred to runtime checks.
+   **RESOLVED 2026-07-17**: closed as noted — the checklist lives in the types-file header and
+   feeds the step-3 validator; nothing to change.
