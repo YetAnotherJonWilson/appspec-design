@@ -60,12 +60,13 @@ section — known stop points; a run may surface others.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Immediate next action (2026-07-17): no example is runnable or blocked — the active work is roadmap C4,
+**Immediate next action (2026-07-18): no example is runnable or blocked — the active work is roadmap C4,
 building the new wizard (plan + findings in `builder/`; the code in the sibling `../appspec-wizard` repo,
-private/local-only, as of 2026-07-11). The step-1 findings triage is COMPLETE — all eight
-`builder/transcription-notes.md` findings resolved (1–3 on 2026-07-11, 5 on 2026-07-12, 4/6/7/8 on
-2026-07-17; `decisions.md`). Next: step 2 of `builder/README.md`'s plan — transcribing T0–T20 into the
-template catalog in `../appspec-wizard` (expected to queue the worklist-ordering decision).** On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
+private/local-only, as of 2026-07-11). Step 2 (the template catalog) is DONE — 26 modules in
+`../appspec-wizard/src/templates/`, typecheck clean, every trigger evaluated over the 17 fixture AppSpecs
+(`npm test`). Next: the user triages the ten step-2 findings (9–18, `builder/transcription-notes.md`) and
+ratifies DQ-50 (worklist ordering, `notes/decisions-queue.md` — the one open queue item, queued 2026-07-18
+exactly as step 2 predicted); step 3 (the worklist engine + replay harness) is blocked on DQ-50.** On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
 boundary, #19), no decisions-queue item is open, **OQ8 is resolved** (DQ-49, `decisions.md` 2026-07-04 — the
 composite slot contract: `bindings.slots` on the composite's component entry; thin-reference via the existing
 `inlayComponentRef`; definition-owned arity + the three-rung enforcement ladder; slotted children first-class

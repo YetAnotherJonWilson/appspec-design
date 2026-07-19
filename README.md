@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-07-17._
+_Updated 2026-07-18._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -59,7 +59,29 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-17 (latest) — the step-1 findings triage is COMPLETE (all eight resolved); next is step 2,
+**2026-07-18 (latest) — step 2 (the template catalog) is DONE; findings 9–18 await triage; DQ-50
+(worklist ordering) is queued — the first open queue item since DQ-49.** All 26 templates (T0–T20 incl.
+T3.5 and the four T9 sub-templates) are transcribed into `../appspec-wizard/src/templates/` — one module
+per template carrying the flow doc's six declared parts (trigger as a computable predicate over the
+document, prompt, response mode, option set, mutation, queues) plus shared infrastructure
+(`support.ts`: a `WorkingAppSpec` for the in-progress document and a `SessionState` for interview state
+with no document slot). Step 2's done-when is met: typecheck clean, and `npm test` (vitest) evaluates
+every trigger over the 17 emitted AppSpecs (frozen into the wizard repo's `fixtures/`, pulled forward
+from step 3 since the done-when needs them) with gate-clean invariants asserted — the unfinished-state
+triggers find nothing in any complete document. The audit-by-implementation pass surfaced **ten findings
+(9–18, `builder/transcription-notes.md`)** — the sharpest: the requirement→dataType attachment has no
+document slot before T15 forms components (9); several triggers need an asked/answered ledger the
+document can't carry (10); an open realization's accepted-as-terminal state has no document slot, so
+completion isn't judgeable from a loaded doc (11); T16 is unreachable — T6's option set has no
+aggregation/derivation branch (13); T17's trigger is co-spec-driven, which a product doesn't have (14);
+T9 never elicits a field's `required` flag (17). And **the worklist-ordering decision landed exactly as
+predicted — queued as DQ-50** (`decisions-queue.md`): four candidate dispatch rules (FIFO /
+depth-first-per-answer / layer priority / catalog-declared) plus four hard ordering constraints the
+transcription surfaced. **The immediate next action is the user's: triage findings 9–18 and ratify
+DQ-50; step 3 (the worklist engine + replay harness) is blocked on DQ-50.** No example ran; schema ⇄
+flow ⇄ decisions unchanged (in sync as of 2026-07-17).
+
+**2026-07-17 — the step-1 findings triage is COMPLETE (all eight resolved); next is step 2,
 the template catalog.** The four remaining findings closed (`decisions.md` 2026-07-17): **findings 6+7**
 ratified the branch/kind-scoped reading of the schema's `?` marks — within a chosen chrome-nav branch
 (menu / forward-back / direct) that branch's fields are required, and within a content-node kind
@@ -459,7 +481,8 @@ coverage matrix is at **zero open debt**. The named user-optional doors: a secon
 would run Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant `widgets[]`
 question, procedure `output`, and the DQ-7 curated-promotion pathway). Then `notes/open-questions.md` (**no
 open question remains** — OQ8, composite components, was the last; resolved by DQ-49, 2026-07-04). Then
-`notes/decisions-queue.md` (everything `promoted`; the queue is empty). Then `notes/decisions.md` (ratified
+`notes/decisions-queue.md` (**one item open: DQ-50, worklist ordering** — queued 2026-07-18 by the step-2
+transcription; everything earlier `promoted`). Then `notes/decisions.md` (ratified
 decisions; the **most recent is the 2026-07-17 step-1 findings-triage closure** — atop the 2026-07-12
 sub-object-field-kinds ruling (finding 5), the 2026-07-11 emission-conventions batch (findings 1–3), and
 DQ-49 (2026-07-04, the composite slot contract); the 2026-05-31
@@ -467,12 +490,12 @@ four-category refactor is still the foundational *conceptual* entry) and the mat
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one (22 templates,
 T0–T20 incl. T3.5). Before delegating any future run, confirm the flow reflects the latest ratified decisions
 (it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-17**).
-**No unratified decision remains; no example is queued or expected to block.** The active work is
-**`builder/README.md`** (roadmap C4 — the five-step implementation plan; step 1 done and all eight of its
-findings resolved; the code lives in the
-sibling **`../appspec-wizard`** repo as of 2026-07-11): the immediate next
-action is **step 2, the template catalog** — transcribing the 22 templates into `../appspec-wizard`
-(expected to surface the worklist-ordering decision). Other unstarted directions live in **`notes/roadmap.md`** — the standing
+**One unratified decision is queued (DQ-50); no example is queued or expected to block.** The active work is
+**`builder/README.md`** (roadmap C4 — the five-step implementation plan; steps 1 and 2 done, step-1
+findings all resolved; the code lives in the sibling **`../appspec-wizard`** repo as of 2026-07-11): the
+immediate next action is **the user's triage of step-2 findings 9–18** (`builder/transcription-notes.md`)
+**and the DQ-50 ratification** (worklist ordering) — **step 3 (the worklist engine + replay harness) is
+blocked on DQ-50**. Other unstarted directions live in **`notes/roadmap.md`** — the standing
 backlog (the agent pipeline for example runs, the app-list field-testing phase, and the App Wizard product
 directions: CSS design frameworks, architecture separation, the rebuild tool).
 

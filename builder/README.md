@@ -1,8 +1,10 @@
 # builder — C4: building the new wizard (plan + findings)
 
 _Created 2026-07-05 as `impl/`. Status: **active** (roadmap item C4) as of 2026-07-08 —
-step 1 of the plan below is done (`src/types/appspec.ts` + smoke check; findings in
-`transcription-notes.md`). Steps 2–5 (template catalog, engine + replay harness, headless
+steps 1 and 2 of the plan below are done (step 1: `src/types/appspec.ts` + smoke check,
+its eight findings resolved 2026-07-17; step 2: the template catalog `src/templates/`
+done 2026-07-18, findings 9–18 in `transcription-notes.md` awaiting review, the
+worklist-ordering decision queued as DQ-50). Steps 3–5 (engine + replay harness, headless
 driver, UI) are still proposed, not existing._
 
 _**The code lives in the sibling repo `../appspec-wizard`** (moved 2026-07-11 — the product
@@ -139,7 +141,7 @@ immediately (it surfaced eight — see `transcription-notes.md`).
 *Done when:* `npm run typecheck` passes with the schema's own inline Example #1 declared
 against the types as a compile-time smoke check (`src/types/appspec.smoke.ts`). ✓
 
-### Step 2 — Template catalog: transcribe T0–T20 into code — **next**
+### Step 2 — Template catalog: transcribe T0–T20 into code — **done 2026-07-18**
 
 *What:* one module per `wizard-flow.md` template, each carrying the doc's six declared parts:
 `trigger` as a computable predicate over the document, `prompt` text, `responseMode` +
@@ -149,7 +151,12 @@ is data.
 judgment, every mutation without a schema target, becomes a concrete queued question. Expect
 this step to surface the most decisions (the worklist-ordering gap lands here or in step 3).
 *Done when:* all 22 templates compile against the step-1 types and each trigger predicate can
-be evaluated against the emitted example AppSpecs without error.
+be evaluated against the emitted example AppSpecs without error. ✓ — 26 modules
+(`src/templates/`, T0–T20 incl. T3.5 and the four T9 sub-templates) + shared infrastructure
+(`support.ts`: `WorkingAppSpec`, `SessionState`); `npm test` (vitest) evaluates every trigger
+over the 17 emitted AppSpecs (now frozen in `fixtures/` — pulled forward from step 3) with
+gate-clean invariants asserted. Findings 9–18 logged; **the worklist-ordering decision landed
+as predicted — queued as DQ-50** (blocks step 3, not the catalog).
 
 ### Step 3 — Engine + replay harness
 

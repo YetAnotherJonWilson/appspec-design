@@ -1,11 +1,11 @@
-# Transcription notes — findings from step 1 (types from `schema/v0.md`)
+# Transcription notes — findings from the audit-by-implementation passes
 
 _Started 2026-07-08. The running log of seams the audit-by-implementation pass surfaces.
-`schema/v0.md` stays canonical; nothing here changes it — each finding awaits the user's call
-(fix the schema, fix the emitted docs, or rule the transcription wrong). None looks like a
-construct-level Red; most are mechanical-batch material (the 2026-07-03 audit's category).
-Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo.
-**All eight step-1 findings are resolved as of 2026-07-17.**_
+`schema/v0.md` and `notes/wizard-flow.md` stay canonical; nothing here changes them — each
+finding awaits the user's call (fix the doc, fix the emitted docs, or rule the transcription
+wrong). Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo.
+**All eight step-1 findings are resolved as of 2026-07-17. Step-2 findings 9–18 await
+review; the worklist-ordering decision is queued as DQ-50 in `notes/decisions-queue.md`.**_
 
 ## From step 1 (types) — 2026-07-08
 
@@ -65,3 +65,75 @@ Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo.
    none is lost, just deferred to runtime checks.
    **RESOLVED 2026-07-17**: closed as noted — the checklist lives in the types-file header and
    feeds the step-3 validator; nothing to change.
+
+## From step 2 (template catalog from `notes/wizard-flow.md`) — 2026-07-18
+
+_The catalog: `src/templates/` — one module per template (26: T0–T20 incl. T3.5 and the four
+T9 sub-templates), each carrying the flow doc's six declared parts (trigger as a computable
+predicate, prompt, response mode, option set, mutation, queues), plus shared infrastructure
+in `src/templates/support.ts`. Step 2's done-when is met: `npm run typecheck` clean, and
+`npm test` evaluates every trigger against the 17 emitted AppSpecs (copied to `fixtures/` as
+frozen snapshots — pulled forward from step 3, since the done-when needs them) with the
+gate-clean invariants holding on all of them. The transcription forced two shared notions the
+docs imply but the schema doesn't carry — a `WorkingAppSpec` (the in-progress document, with
+late-filled slots optional) and a `SessionState` (interview state with no document slot) —
+and surfaced findings 9–18 below. The one construct-level item, worklist ordering, is queued
+as **DQ-50**; the rest await triage like the step-1 batch._
+
+9. **The requirement→dataType attachment has no document slot before components exist.**
+   The schema's own template-mutation ledger lands T6's binding on
+   `components[].bindings.dataTypeIds` — but components are only formed later, at T15. The
+   transcription holds the edge in session state (`dataAttachments`; likewise
+   `methodAttachments` for T16's step-2 binding when the consuming read component isn't
+   formed yet) and T15 materializes it into the formed component's bindings. No schema
+   change implied; the flow could state where the attachment lives between T6 and T15.
+10. **Several triggers need an asked/answered ledger the document cannot carry.** Some
+    outcomes leave no document trace, so "not yet asked" vs "asked — declined / took the
+    default" is not computable from the document: T3 (an answer-zero answer vs one merely
+    unclassified), T4/T5 (description confirmed — T3.5 already pre-filled it), T10 (the
+    declined default menu — the legal DQ-34 `view:multi` outcome), T11 species A
+    ("nothing"), T17 (the manual default). T2's "new line of thought" firing is likewise a
+    user event, not graph state. Transcribed as `SessionState.asked`; the step-3 engine owns
+    its lifecycle.
+11. **An open realization's accepted-as-terminal state (and its description) have no
+    document slot.** T12's block-or-accept confirm decides whether `componentType:"open"`
+    blocks completion or is accepted terminal (the #3 `c-timer` case) — but the emitted
+    document looks identical either way, so the completion predicate cannot be evaluated
+    from a loaded doc. The user's description of the uncovered kind also has no slot
+    (emitted docs fold it into the component's `name`). Transcribed as session state
+    (`acceptedOpen`); wants a ruling — record acceptance in the document, or accept that
+    completion is session-relative.
+12. **T4/T5's prose queues bypass T15.** Both say the non-data branch queues "T12
+    (component-realization) directly", but T15 (component formation, added 2026-06-07,
+    postdating that prose) must run first, and the onboarding diagram routes do-ui/show
+    through T15. Transcribed per the diagram; the two queue lines in the flow doc want
+    updating.
+13. **T16 is unreachable — no step elicits its routing.** Its trigger defers to T6
+    ("reached from T6 when the read's source is an aggregation across many writers or a
+    derivation"), but T6's option set (existing / new / already-on-network / skip) has no
+    such branch. Transcribed `queuedOnly` (explicit driver routing); the DQ-48 category — a
+    producing-template gap, likely a T6 option or follow-up.
+14. **T17's trigger is co-spec-driven, which a product doesn't have.** The flow fires T17
+    only "when the co-spec says this owned type's records come from a non-manual source"
+    ("the common case never reaches T17") — yet its own option set carries the manual
+    default "I add them myself". Without a co-spec the engine must either ask every owned
+    type (transcribed — the manual default answers it away, one extra question for the
+    common case) or have no path to non-manual origins. Wants a ruling on which is intended.
+15. **Existing-lexicon types' `cardinality` has no eliciting step.** T6's
+    already-on-network branch skips the whole data-modeling sub-flow (T7–T9), yet emitted #5
+    carries `cardinality:"collection"` — nothing asks it. (Topology is fine: T13 still fires
+    and `read-appview` is the expected answer.) Transcribed with `cardinality` left unset on
+    the working type — visible as a hole rather than silently defaulted.
+16. **T3's two-question elicitation understates two of its own exits.** (a) Answer-zero: an
+    answer may classify to nothing, but neither structural question offers that exit —
+    transcribed as an explicit variant. (b) Fan-out: a read+UI intent classifies into TWO
+    cells, but T3.5's mutation says "type from T3" (singular) — transcribed as per-piece
+    types defaulting to the classification cells in order. Both want doc wording.
+17. **T9 never elicits a field's `required` flag.** The interaction principles name
+    optionality as structural guidance, and every emitted field carries `required` — but
+    T9's steps elicit only name → type. Carried in the answer shape pending a ruling on
+    where it is asked.
+18. **T18's inbox/resolver components bind requirements nobody authors.** Fixture #18 binds
+    them to ordinary requirements (r4/r5), but T18's mutation list creates the type and the
+    two components without saying whether those requirements are auto-derived or authored
+    through T2/T3. Transcribed as driver-supplied requirement ids; wants the flow to say.

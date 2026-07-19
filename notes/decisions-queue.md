@@ -3040,3 +3040,58 @@ linked OQ/P, without replaying the run.
   default meanwhile), emitting `examples/apps/20-tabbed-home-hub.appspec.json`, and entering coverage — the new
   composite / slot-contract axis **and** the `req:realization-implicit` tick (r6), which clears the matrix's last
   debt only on completion. The full Green prefix is built and unaffected.
+
+### DQ-50 — What ordering rule governs the worklist?
+
+- **Raised by:** C4 step 2 (template-catalog transcription, `builder/`) — 2026-07-18
+- **Status:** queued
+- **Maps to:** the known hard spot named in `builder/README.md` ("Worklist ordering is
+  unspecified" — anticipated there as "likely the first queued decision" for the engine); a
+  flow-level question, no OQ number. The flow doc says only "order is determined by the
+  worklist at runtime" and states no rule.
+- **What the transcription hit:** the catalog (`src/templates/` in `../appspec-wizard`) now
+  declares, per template, *what it queues* — but nothing declares *what runs first* when the
+  worklist holds several pending invocations, which is every session's normal state (T3.5
+  queues a T4/T5 per requirement; T8 queues both T9 and T13; several answers can be mid-flight
+  at once). The catalog is complete as data; the step-3 engine cannot dispatch without a rule.
+  The transcription also surfaced **hard ordering constraints** any rule must satisfy, worth
+  ratifying alongside whichever policy is chosen:
+  - **T13 before T9-enum's step 2** — the tombstoneValue question is gated on
+    `topology:"multi-writer-merge"`, so topology must be set before enum values are finished
+    (or the tombstone question must be deferred/re-fired).
+  - **T7 → T8 sequential** (the flow already says so; the draft type's cardinality precedes
+    node creation).
+  - **T15 after its requirements' T6 attachments** — grouping requirements into components
+    materializes the session-held requirement→dataType attachments into `bindings`; running
+    T15 while a sibling requirement's T6 is pending would form a component with incomplete
+    bindings (finding 9's seam).
+  - **T0 before T1** — both trigger on an empty document; the flow says T0 "fires before T1".
+- **Options:**
+  - **A — FIFO.** Dispatch in the order invocations were queued. Simplest possible engine;
+    session shape emerges from queue order, which can interleave unrelated answers'
+    sub-flows (an answer's data-modeling questions may be split by another answer's
+    classification).
+  - **B — Depth-first per answer.** Finish one answer's chain (classify → granularity →
+    define → attach → model data) before starting the next. Matches how the completed
+    examples' sessions read (each app's run narrates answer-by-answer); keeps the user's
+    context coherent; needs the engine to know which answer an invocation descends from
+    (a provenance tag on queued items).
+  - **C — Layer priority.** Dispatch by linkage-chain layer (answers → requirements → data →
+    components → views → nav/edges): all classification before any data modeling, all data
+    before any component formation. Matches the column-map mental model; produces a
+    batch-like session unlike the examples' narrated flow.
+  - **D — Catalog-declared priority.** Each template carries an explicit priority number in
+    the catalog; the engine is mechanical. Maximally tunable, but the numbers themselves
+    encode a policy that A–C would make legible as a principle.
+  (No lean recorded; the completed examples' session shapes are evidence for how sessions
+  *read*, but they were hand-simulated, not engine-dispatched.)
+- **At stake:** the interview's feel (whether a user's train of thought is followed or
+  interleaved); replayability — step 3 reconstructs the 17 committed sessions as answer
+  scripts, and the dispatch rule determines whether a straightforward script reaches the
+  committed document or must be hand-ordered; and whether the catalog's per-template
+  `queues` lists are authoritative structure or advisory hints.
+- **What would resolve it:** a ratified dispatch rule (one of A–D or a hybrid), plus
+  ratification of the four hard constraints above as engine invariants; then
+  `notes/wizard-flow.md`'s "Two layers" section states the rule and step 3 builds to it.
+- **Blocks:** C4 step 3 (the worklist engine + replay harness). No example is blocked; the
+  step-2 catalog is complete as data regardless.
