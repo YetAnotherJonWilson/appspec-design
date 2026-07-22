@@ -133,6 +133,10 @@ as **DQ-50**; the rest await triage like the step-1 batch._
     optionality as structural guidance, and every emitted field carries `required` — but
     T9's steps elicit only name → type. Carried in the answer shape pending a ruling on
     where it is asked.
+    **RESOLVED 2026-07-21** (`decisions.md`): a third elicitation beat in T9 — name → type →
+    required-or-optional (`closed-choice`, per field). Flow T9 + the catalog prompt updated;
+    the answer shape already carried the flag, so no shape change. Applies inside T9-object's
+    recursion by construction (the finding-5 by-reference ruling).
 18. **T18's inbox/resolver components bind requirements nobody authors.** Fixture #18 binds
     them to ordinary requirements (r4/r5), but T18's mutation list creates the type and the
     two components without saying whether those requirements are auto-derived or authored

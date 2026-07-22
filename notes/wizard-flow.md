@@ -204,6 +204,14 @@ joins). The reserved/derived kinds (`id` / `provenance` / `record-snapshot`) are
 never T9-selectable, they are record-level machinery, and a sub-object has no record identity by the embed
 rule itself. Self-maintaining: a future user-selectable field kind joins the recursion automatically.
 
+**Update 2026-07-21 (C4 transcription finding 17 — the required flag; ratified in conversation):**
+incorporated. **T9 gains a third elicitation beat** — field name → field type → **required or
+optional** (`closed-choice`, per field). The flag was on every emitted field and named by the
+interaction principles as structural guidance, but no step asked it. Rejected: folding it into the
+type step; defaulting (the flag would encode no judgment, and replay could not reproduce the
+fixtures); inference (barred by no-AI-parsing). Applies inside T9-object's recursion by construction
+(the finding-5 by-reference ruling).
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -460,9 +468,11 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Trigger:** a DataType node exists but has no fields, or the user opts to add
   another.
 - **Prompt:** "What's something you'd record about a *<type name>*?" → field name →
-  field type.
+  field type → required or optional.
 - **Response mode:**
   - Field name: `select-from-prior-text` or `free-text`.
+  - Required flag: `closed-choice` — "Must every *<type name>* have this, or is it
+    optional?" (the third beat, per field; finding 17, 2026-07-21).
   - Field type: `closed-choice` over `text` / `number` / `yes-no` / `date` / `enum` /
     **`file / media`** (a *router*, DQ-16) / **`a list of …`** (the `object-list` router, DQ-15) /
     **`a reference to an external catalog`** (the `external-id` router, DQ-25),

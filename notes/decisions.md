@@ -3179,3 +3179,39 @@ count is referenced elsewhere).
 - No `notes/wizard-flow.md` change (the flow doesn't restate field-level requiredness) and no types
   change (they already encoded the ratified reading).
 - `README.md` + `examples/queue.md` pointers — at wrap-up. **[pending — wrap-up]**
+
+## 2026-07-21 — T9 gains a third elicitation beat: required or optional, asked per field (transcription finding 17)
+
+**Surfaced by the C4 step-2 catalog pass** (`builder/transcription-notes.md` finding 17), ratified in
+conversation. Every emitted field carries `required` and it does real work (#1's item `name` is
+required, its `list` reference optional), and the interaction principles name optionality alongside
+cardinality and type as structural guidance — but T9's steps elicited only name → type, so the flag's
+value came from nowhere. The hand-simulated runs never noticed (the human playing wizard wrote sensible
+flags into the emitted document); the transcription was the first consumer that couldn't, and carried
+the flag in T9's answer shape pending this ruling.
+
+**The ruling — a third beat in T9:** field name → field type → **required or optional**, a
+`closed-choice` question per field ("Must every *<type name>* have this, or is it optional?"). The
+flag is the user's judgment, elicited where the field is authored.
+
+Rejected: **folding it into the type step** (pairing every type option with a required/optional
+toggle complicates the closed-choice interaction shape for no saved question — the beat is cheap
+because it is binary); **defaulting + revisit-later** (the emitted flag would encode a default, not a
+judgment, and the step-3 replay of the 17 committed sessions could not reproduce the fixtures' genuine
+true/false mix from a straightforward answer script); **inference from the field name** (barred
+outright by the no-AI-parsing principle — there is no inference path, only ask or default).
+
+**Scope:** applies inside **T9-object's nested loop by construction** — the 2026-07-12 finding-5
+ruling defines that recursion as re-entering T9's own menu, so the third beat rides along. Reserved /
+auto-added fields (`id`, `provenance`, `_userEdited`, `record-snapshot`) are never T9-authored, so
+they are untouched. No schema change (`required` is already on every field); no bearing on DQ-50.
+
+### To apply
+
+- `notes/wizard-flow.md` — T9's prompt and response mode gain the third beat; update log entry.
+  **[done 2026-07-21]**
+- `../appspec-wizard` `src/templates/t9-field.ts` — header comment replaced by the ruling; prompt
+  placeholder extended. The answer shape already carried the flag — no shape change; typecheck clean.
+  **[done 2026-07-21]**
+- `builder/transcription-notes.md` — finding 17 marked resolved. **[done 2026-07-21]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up. **[pending — wrap-up]**
