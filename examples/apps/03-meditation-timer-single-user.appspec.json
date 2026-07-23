@@ -40,13 +40,15 @@
       "id": "r-set-preset",
       "type": "do-data",
       "answerIds": ["a2"],
-      "description": "set a preset"
+      "description": "set a preset",
+      "dataTypeIds": ["dt-preset"]
     },
     {
       "id": "r-start-preset-read",
       "type": "read",
       "answerIds": ["a3"],
-      "description": "start a preset (the chosen Preset record)"
+      "description": "start a preset (the chosen Preset record)",
+      "dataTypeIds": ["dt-preset"]
     },
     {
       "id": "r-start-preset-control",
@@ -64,31 +66,36 @@
       "id": "r-configure-intervals",
       "type": "do-data",
       "answerIds": ["a5"],
-      "description": "configure intervals, each with a custom sound, on a preset"
+      "description": "configure intervals, each with a custom sound, on a preset",
+      "dataTypeIds": ["dt-preset"]
     },
     {
       "id": "r-add-sound",
       "type": "do-data",
       "answerIds": ["a6"],
-      "description": "add sounds"
+      "description": "add sounds",
+      "dataTypeIds": ["dt-sound"]
     },
     {
       "id": "r-save-video",
       "type": "do-data",
       "answerIds": ["a7"],
-      "description": "enter and save a video (a title and an embed URL)"
+      "description": "enter and save a video (a title and an embed URL)",
+      "dataTypeIds": ["dt-video"]
     },
     {
       "id": "r-list-videos",
       "type": "read",
       "answerIds": ["a7"],
-      "description": "list and pick from the saved videos"
+      "description": "list and pick from the saved videos",
+      "dataTypeIds": ["dt-video"]
     },
     {
       "id": "r-play-video",
       "type": "read",
       "answerIds": ["a7"],
-      "description": "display the selected video (read its saved URL and render the embed)"
+      "description": "display the selected video (read its saved URL and render the embed)",
+      "dataTypeIds": ["dt-video"]
     }
   ],
   "dataTypes": [

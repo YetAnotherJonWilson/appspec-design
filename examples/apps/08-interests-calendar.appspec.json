@@ -31,35 +31,40 @@
       "id": "r1",
       "type": "do-data",
       "answerIds": ["a1"],
-      "description": "put in their interests"
+      "description": "put in their interests",
+      "dataTypeIds": ["dt-interest"]
     },
     {
       "id": "r2",
       "type": "do-data",
       "answerIds": ["a2"],
       "//desc": "T3: organizing interests = the category taxonomy on Interest (co-spec models taxonomy as the category enum, parks user-tags). Folded onto the same interest form as r1 (the category field is authored on dt-interest) — see c-interest-form.",
-      "description": "organize interests by category"
+      "description": "organize interests by category",
+      "dataTypeIds": ["dt-interest"]
     },
     {
       "id": "r3",
       "type": "do-data",
       "answerIds": ["a3"],
       "//desc": "T3: data=yes (PDS records for the dated items), actor=user → do-data. 'manually' is the data-origin signal (DQ-30): the dated items are manually authored EXCEPT Event, which is also seeded (origin on dt-event). One write requirement spanning the divergent dated kinds → it fans out to one add-form per kind (card:req-fanout) since the kinds diverge (DQ-31).",
-      "description": "add and update upcoming dated items manually"
+      "description": "add and update upcoming dated items manually",
+      "dataTypeIds": ["dt-event", "dt-deadline", "dt-ticket-release", "dt-todo", "dt-note"]
     },
     {
       "id": "r4",
       "type": "read",
       "answerIds": ["a4"],
       "//desc": "T3.5 fan-out of a4 (display half): 'The UI displays a calendar' → read. The calendar is the heterogeneous-UNION display over all dated-item kinds, keyed on the shared date facet (DQ-31). card:answer-fanout — a4 also yields r5 (the 'customized' half).",
-      "description": "display a calendar merging all dated items, ordered by date"
+      "description": "display a calendar merging all dated items, ordered by date",
+      "dataTypeIds": ["dt-event", "dt-deadline", "dt-ticket-release", "dt-todo", "dt-note"]
     },
     {
       "id": "r5",
       "type": "do-data",
       "answerIds": ["a4"],
       "//desc": "T3.5 fan-out of a4 (customized half): 'a calendar that can be customized' → persisted preferences (DQ-32 persisted reading) = ordinary single-writer SINGLETON Settings data, edited via a form. do-data over dt-settings. The ephemeral reading (collapse/expand, week-vs-month that resets) is out of declarative scope (meta-pattern) and not modeled.",
-      "description": "customize the calendar — set the default view and which interests are shown"
+      "description": "customize the calendar — set the default view and which interests are shown",
+      "dataTypeIds": ["dt-settings"]
     }
   ],
   "dataTypes": [

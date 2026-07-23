@@ -20,35 +20,40 @@
       "type": "do-data",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the recurring-sync half) -> card:answer-fanout. T3: substrate=data (it materializes/updates Event records in the PDS), actor=user (the user invokes/keeps the sync) -> do-data. The recurring seed re-pulls events from the source into the owned collection, deduping against already-imported records; backed by the origin:seeded type (dt-event) with origin.refresh:'recurring' + origin.provenance:'per-record', NOT a method. The source is the ORIGIN the seed copies from (dt-event.origin.source), not a live query — no methods[] node (honesty line 1). THIS is where re-sync recurrence + dedup live.",
-      "description": "keep my calendar in sync with the source"
+      "description": "keep my calendar in sync with the source",
+      "dataTypeIds": ["dt-event"]
     },
     {
       "id": "r2",
       "type": "do-data",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the owned-editable half). T3: data=yes, actor=user -> do-data. Add / edit / delete my own events; my edits aren't silently overwritten (edit-survival — the #15 ownership line under refresh). CRUD over the owned dt-event collection. Editing a seeded event here sets the reserved _userEdited mark (runtime, implementation), which is what makes that record subject to origin.onConflict on the next re-pull rather than a silent update.",
-      "description": "add, edit, delete my own events; my edits aren't silently overwritten"
+      "description": "add, edit, delete my own events; my edits aren't silently overwritten",
+      "dataTypeIds": ["dt-event"]
     },
     {
       "id": "r3",
       "type": "read",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the browse half). T3: data=yes, actor=app (display) -> read. Browse / display my calendar (seeded + hand-added events together). A direct read of the owned dt-event collection — no method.",
-      "description": "browse my calendar"
+      "description": "browse my calendar",
+      "dataTypeIds": ["dt-event"]
     },
     {
       "id": "r4",
       "type": "read",
       "answerIds": ["a1"],
       "//desc": "Layer 2 (DQ-43). T3.5 break-down of a1 (the review-inbox half). T3: data=yes, actor=app (display) -> read. See the source changes waiting on events I've edited — the inbox of persisted proposed-update records (dt-pending-update). A direct read of the owned proposed-update collection; the inbox drills down into the resolver (parameterizes -> v-resolve).",
-      "description": "see the source changes waiting on events I've edited"
+      "description": "see the source changes waiting on events I've edited",
+      "dataTypeIds": ["dt-pending-update"]
     },
     {
       "id": "r5",
       "type": "do-data",
       "answerIds": ["a1"],
       "//desc": "Layer 2 (DQ-43). T3.5 break-down of a1 (the resolve half). T3: data=yes (it applies chosen values to the Event and clears the proposal), actor=user (the user picks per field) -> do-data. Resolve a proposed update: per field, keep mine or take theirs. Realized as the reconcile-form resolver (c-conflict-resolver). The per-field choice is declared on the graph (componentConfig.mode:'reconcile'), not a silent auto-merge (honesty line 4); the apply-on-submit + the field-diff are implementation (honesty line 3).",
-      "description": "resolve a proposed update: per field, keep mine or take theirs"
+      "description": "resolve a proposed update: per field, keep mine or take theirs",
+      "dataTypeIds": ["dt-pending-update"]
     }
   ],
   "dataTypes": [

@@ -36,37 +36,43 @@
       "id": "r1",
       "type": "do-data",
       "answerIds": ["a1"],
-      "description": "add an item"
+      "description": "add an item",
+      "dataTypeIds": ["dt-item"]
     },
     {
       "id": "r2",
       "type": "do-data",
       "answerIds": ["a2"],
-      "description": "keep multiple named lists"
+      "description": "keep multiple named lists",
+      "dataTypeIds": ["dt-list"]
     },
     {
       "id": "r3",
       "type": "read",
       "answerIds": ["a3"],
-      "description": "see my lists"
+      "description": "see my lists",
+      "dataTypeIds": ["dt-list"]
     },
     {
       "id": "r4",
       "type": "read",
       "answerIds": ["a4"],
-      "description": "see the items on the opened list"
+      "description": "see the items on the opened list",
+      "dataTypeIds": ["dt-item"]
     },
     {
       "id": "r5",
       "type": "do-data",
       "answerIds": ["a5"],
-      "description": "check off an item"
+      "description": "check off an item",
+      "dataTypeIds": ["dt-item"]
     },
     {
       "id": "r6",
       "type": "do-data",
       "answerIds": ["a6"],
-      "description": "remove an item"
+      "description": "remove an item",
+      "dataTypeIds": ["dt-item"]
     },
     {
       "id": "r7",

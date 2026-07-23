@@ -20,28 +20,32 @@
       "type": "do-data",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the corpus-authoring half) -> card:answer-fanout. T3: substrate=data (it creates/edits/deletes Note records in the PDS), actor=user -> do-data. The user authors the study notes by hand; backed by the MANUAL owned type dt-note (no origin mark — the unmarked default, the #1/#8 base). These notes ARE the corpus the generation reads.",
-      "description": "save, edit, and delete my study notes"
+      "description": "save, edit, and delete my study notes",
+      "dataTypeIds": ["dt-note"]
     },
     {
       "id": "r2",
       "type": "do-data",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the generation half). T3: substrate=data (it creates Flashcard records in the PDS), actor=user (the user triggers the batch) -> do-data. The generation affordance is a user-initiated write that MATERIALIZES engine-produced cards into the owned dt-card collection, READING THE OWNED dt-note CORPUS. Backed by the origin:generated type (dt-card), NOT by a method — the engine is invoked via dt-card.origin.source and reads dt-card.origin.derivesFrom (honesty line 1). This is the requirement whose data-modeling sub-flow reached the DQ-40 Red on the first run (no slot for the corpus); now resolved by origin.derivesFrom.",
-      "description": "generate flashcards from my notes"
+      "description": "generate flashcards from my notes",
+      "dataTypeIds": ["dt-card"]
     },
     {
       "id": "r3",
       "type": "do-data",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the owned-editable half). T3: data=yes, actor=user -> do-data. Edit / delete / hand-add cards — the MATERIALIZATION proof: a generated card is editable (the edit sticks), and a hand-added card carries no origin mark (mixed origin needs no per-record mark, DQ-30). CRUD over the owned dt-card collection.",
-      "description": "edit, delete, and hand-add cards"
+      "description": "edit, delete, and hand-add cards",
+      "dataTypeIds": ["dt-card"]
     },
     {
       "id": "r4",
       "type": "read",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the study half). T3: data=yes, actor=app (display) -> read. Show the deck, front to back. A direct read of the owned dt-card collection — no method.",
-      "description": "study / review the deck"
+      "description": "study / review the deck",
+      "dataTypeIds": ["dt-card"]
     }
   ],
   "dataTypes": [

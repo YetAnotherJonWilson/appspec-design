@@ -17,25 +17,31 @@
       "id": "r1",
       "type": "do-data",
       "answerIds": ["a1"],
-      "description": "write a review (rating + comment) for a place"
+      "description": "write a review (rating + comment) for a place",
+      "dataTypeIds": ["dt-review"]
     },
     {
       "id": "r2",
       "type": "read",
       "answerIds": ["a2", "a3"],
-      "description": "show all reviews of a given place, aggregated across everyone"
+      "description": "show all reviews of a given place, aggregated across everyone",
+      "dataTypeIds": ["dt-review"],
+      "methodIds": ["m-get-reviews-for-place"]
     },
     {
       "id": "r3",
       "type": "read",
       "answerIds": ["a3"],
-      "description": "browse the list of places (aggregated across repos)"
+      "description": "browse the list of places (aggregated across repos)",
+      "dataTypeIds": ["dt-place"],
+      "methodIds": ["m-get-places"]
     },
     {
       "id": "r4",
       "type": "read",
       "answerIds": ["a3"],
-      "description": "see a place's info"
+      "description": "see a place's info",
+      "dataTypeIds": ["dt-place"]
     },
     {
       "id": "r5",
@@ -47,13 +53,16 @@
       "id": "r6",
       "type": "read",
       "answerIds": ["a4"],
-      "description": "see the places matching the search (in-place results)"
+      "description": "see the places matching the search (in-place results)",
+      "dataTypeIds": ["dt-place"],
+      "methodIds": ["m-get-places"]
     },
     {
       "id": "r7",
       "type": "do-data",
       "answerIds": ["a4"],
-      "description": "add a new place"
+      "description": "add a new place",
+      "dataTypeIds": ["dt-place"]
     }
   ],
   "dataTypes": [

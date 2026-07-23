@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-07-18._
+_Updated 2026-07-21._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -59,7 +59,22 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-18 (latest) — step 2 (the template catalog) is DONE; findings 9–18 await triage; DQ-50
+**2026-07-21 (latest) — the step-2 findings triage is underway: finding 17 ratified (T9's third
+beat); findings 9–16 & 18 + DQ-50 remain.** Finding 17 ("T9 never elicits a field's `required` flag")
+resolved in conversation: **T9 gains a third elicitation beat** — field name → field type → **required
+or optional**, a closed choice per field ("Must every *<type name>* have this, or is it optional?").
+Rejected: folding it into the type step (complicates the closed-choice shape for no saved question);
+default-and-revisit (the flag would encode a default, not a judgment, and the step-3 replay could not
+reproduce the fixtures' genuine true/false mix); inference from the field name (barred by
+no-AI-parsing — ask or default are the only paths). Applies inside T9-object's recursion by
+construction (the finding-5 by-reference ruling); reserved/auto-added fields untouched; **no schema
+change** (`required` was already on every field); no bearing on DQ-50. Propagated same day: flow T9
+(prompt + response mode + update log) and `t9-field.ts` (header + prompt placeholder — no shape
+change, the transcription already carried the flag; typecheck + all 55 tests clean); finding 17
+marked resolved. **The next action is unchanged in kind: triage findings 9–16 & 18 and ratify DQ-50 —
+step 3 stays blocked on DQ-50.** No example ran; schema ⇄ flow ⇄ decisions in sync as of 2026-07-21.
+
+**2026-07-18 — step 2 (the template catalog) is DONE; findings 9–18 await triage; DQ-50
 (worklist ordering) is queued — the first open queue item since DQ-49.** All 26 templates (T0–T20 incl.
 T3.5 and the four T9 sub-templates) are transcribed into `../appspec-wizard/src/templates/` — one module
 per template carrying the flow doc's six declared parts (trigger as a computable predicate over the
@@ -483,19 +498,20 @@ question, procedure `output`, and the DQ-7 curated-promotion pathway). Then `not
 open question remains** — OQ8, composite components, was the last; resolved by DQ-49, 2026-07-04). Then
 `notes/decisions-queue.md` (**one item open: DQ-50, worklist ordering** — queued 2026-07-18 by the step-2
 transcription; everything earlier `promoted`). Then `notes/decisions.md` (ratified
-decisions; the **most recent is the 2026-07-17 step-1 findings-triage closure** — atop the 2026-07-12
+decisions; the **most recent is the 2026-07-21 finding-17 ruling** (T9's third beat — required/optional
+asked per field) — atop the 2026-07-17 step-1 findings-triage closure, the 2026-07-12
 sub-object-field-kinds ruling (finding 5), the 2026-07-11 emission-conventions batch (findings 1–3), and
 DQ-49 (2026-07-04, the composite slot contract); the 2026-05-31
 four-category refactor is still the foundational *conceptual* entry) and the matched `schema/v0.md` +
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one (22 templates,
 T0–T20 incl. T3.5). Before delegating any future run, confirm the flow reflects the latest ratified decisions
-(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-17**).
+(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-21**).
 **One unratified decision is queued (DQ-50); no example is queued or expected to block.** The active work is
 **`builder/README.md`** (roadmap C4 — the five-step implementation plan; steps 1 and 2 done, step-1
-findings all resolved; the code lives in the sibling **`../appspec-wizard`** repo as of 2026-07-11): the
-immediate next action is **the user's triage of step-2 findings 9–18** (`builder/transcription-notes.md`)
-**and the DQ-50 ratification** (worklist ordering) — **step 3 (the worklist engine + replay harness) is
-blocked on DQ-50**. Other unstarted directions live in **`notes/roadmap.md`** — the standing
+findings all resolved, step-2 finding 17 resolved 2026-07-21; the code lives in the sibling
+**`../appspec-wizard`** repo as of 2026-07-11): the immediate next action is **the user's triage of the
+remaining step-2 findings 9–16 and 18** (`builder/transcription-notes.md`) **and the DQ-50 ratification**
+(worklist ordering) — **step 3 (the worklist engine + replay harness) is blocked on DQ-50**. Other unstarted directions live in **`notes/roadmap.md`** — the standing
 backlog (the agent pipeline for example runs, the app-list field-testing phase, and the App Wizard product
 directions: CSS design frameworks, architecture separation, the rebuild tool).
 

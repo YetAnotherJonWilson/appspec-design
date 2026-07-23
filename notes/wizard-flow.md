@@ -212,6 +212,20 @@ type step; defaulting (the flag would encode no judgment, and replay could not r
 fixtures); inference (barred by no-AI-parsing). Applies inside T9-object's recursion by construction
 (the finding-5 by-reference ruling).
 
+**Update 2026-07-22 (C4 transcription finding 9 — the requirement's own data/method edge; ratified in
+conversation):** incorporated. A data-bound requirement records **what serves it** on itself —
+`requirements[].dataTypeIds` / `methodIds`, written by **T6/T8/T16** at the moment of attachment and
+**copied by T15** onto the formed component's bindings (the realized landing spot). Restores the
+inherited wizard's primary edge (`Requirement.dataTypeIds` in atproto-app-builder, where components
+carried no data reference at all) and makes the canonical linkage chain (Requirement → Data)
+document-explicit; the mid-interview attachment no longer lives only in session state. Methods ruled
+**symmetrically** (the T16 pre-component tie rides `methodIds`). Rejected: session-state-only (a
+working document alone could not resume — the T6 answer re-asked on reload); a temporary slot consumed
+at T15 (a lifecycle rule on the schema); early stub-component formation (T15 would become a regrouping
+step). A T6 `skip for now` stays in the session ledger (finding 10); an implicit-marked requirement may
+stay bare (#20's r6). Validator: a bound requirement's edges must be carried by ≥1 of its realizing
+components.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -437,13 +451,16 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Response mode:** `closed-choice`.
 - **Options:** *(existing data types in this spec — enumerated)* / `new` / **`already out on the
   network`** (DQ-48, 2026-07-03) / `skip for now`.
-- **Mutation:** if existing-in-spec, adds a binding edge. If `new`, routes into the
-  data-modeling sub-flow (T7+); the resulting type is bound on return. If **already-on-network**
+- **Mutation:** if existing-in-spec, writes the requirement's **own edge** —
+  `requirements[].dataTypeIds` (finding 9, 2026-07-22: the attachment's document home from the
+  moment it is made; T15 later copies it onto the formed component's bindings). If `new`, routes
+  into the data-modeling sub-flow (T7+); T8 writes the edge on return. If **already-on-network**
   (the #5 situation — audit gap: T9/T12 *consumed* `source:"existing-lexicon"` but nothing
   elicited it): capture/pick the published lexicon's **NSID**, create the type node with
-  `source:"existing-lexicon"` + `lexicon.nsid` and **empty `fields[]`**, and bind it — the
-  data-modeling sub-flow (T7/T8/T9) does **not** run; the field projection accretes at T12
-  (DQ-19), and topology follows the read (`read-appview` for the typical live external read, T13).
+  `source:"existing-lexicon"` + `lexicon.nsid` and **empty `fields[]`**, and write the same
+  requirement edge — the data-modeling sub-flow (T7/T8/T9) does **not** run; the field projection
+  accretes at T12 (DQ-19), and topology follows the read (`read-appview` for the typical live
+  external read, T13). A `skip for now` writes nothing (session ledger).
 
 ### T7 — Is this a thing you keep several of?  *(directly grounded — verbatim in decisions.md)*
 
@@ -460,7 +477,8 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Prompt:** "Does it have a name?" (followed, if yes, by "What should we call it?")
 - **Response mode:** `closed-choice` (yes/no) → `select-from-prior-text` or
   `free-text` for the name itself.
-- **Mutation:** sets the type's name. Creates the DataType node.
+- **Mutation:** sets the type's name. Creates the DataType node and writes the routing
+  requirement's `dataTypeIds` edge (finding 9, 2026-07-22).
 - **Queues:** T9.
 
 ### T9 — Add a field  *(extrapolated for the slot; field-type list and the reference framing are grounded — verbatim in decisions.md; enum branch grounded — decisions.md 2026-05-30 / DQ-10)*
@@ -871,8 +889,10 @@ It runs after a view's requirements are defined and before T12 realizes each com
   reusable piece used elsewhere?" *(phrasing TBD)* — pre-answered by the criterion; the user confirms or
   overrides.
 - **Response mode:** `closed-choice` — **one integrated component** / **two linked components**.
-- **Mutation:** creates the component node(s) and their `bindings.requirementIds`. If two, queues T11
-  (species B). Either way, queues T12 to realize each component.
+- **Mutation:** creates the component node(s) and their `bindings.requirementIds`, copying the grouped
+  requirements' own `dataTypeIds`/`methodIds` edges (T6/T8/T16, finding 9) onto the component's
+  `bindings` — the realized landing spot. If two, queues T11 (species B). Either way, queues T12 to
+  realize each component.
 - **Composite formation (DQ-49, 2026-07-04):** a composite component (#20's tabbed unit) binds **only its own
   requirement** in `bindings.requirementIds` (r7, the tab-switching `do-ui`); the components that will fill
   its slots keep their own requirement bindings and are **not** merged into it — containment is recorded by
@@ -1083,7 +1103,10 @@ author a `methods[]` node.
 - **Step 2 — bind it to the read component:** the read component surfacing the method sets
   `bindings.methodIds: [<method>]` (DQ-23 / P7 — the component binds the **method**, render derived
   from `returns`), rather than binding the raw output data type (reachable via `returns.dataTypeId`).
-- **Mutation:** creates the `methods[]` node; sets `bindings.methodIds` on the consuming read component.
+  If the consuming component is not yet formed, the read requirement's **own `methodIds` edge**
+  carries the tie (finding 9, 2026-07-22) and T15 copies it over.
+- **Mutation:** creates the `methods[]` node; sets `bindings.methodIds` on the consuming read
+  component (or the requirement's `methodIds` edge pre-component).
 - **Queues:** T11 (parameter edge) when the query's `input` value comes from a selection affordance
   (a drill-down detail, or a search input — DQ-24). **Not** queued for `derivesFrom` corpora (no edge).
 - **Engine is implementation (OQ5 CLOSED 2026-06-13; engine-location re-closed 2026-06-22):** T16 declares

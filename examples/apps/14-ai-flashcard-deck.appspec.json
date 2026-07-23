@@ -20,21 +20,24 @@
       "type": "do-data",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the generation half) → card:answer-fanout. T3: substrate=data (it creates Flashcard records in the PDS), actor=user (the user triggers the batch) → do-data. The generation affordance is a user-initiated write that MATERIALIZES engine-produced cards into the owned collection; it is backed by the origin:generated type (dt-card), NOT by a method. The engine is invoked via dt-card.origin.source — no methods[] node (honesty line 1).",
-      "description": "generate a batch of flashcards into my deck"
+      "description": "generate a batch of flashcards into my deck",
+      "dataTypeIds": ["dt-card"]
     },
     {
       "id": "r2",
       "type": "do-data",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the owned-editable half). T3: data=yes, actor=user → do-data. Edit / delete / hand-add cards — this is the MATERIALIZATION proof: a generated card is editable (the edit sticks), and a hand-added card carries no origin mark (mixed origin needs no per-record mark, DQ-30). CRUD over the owned dt-card collection.",
-      "description": "edit, delete, and hand-add cards"
+      "description": "edit, delete, and hand-add cards",
+      "dataTypeIds": ["dt-card"]
     },
     {
       "id": "r3",
       "type": "read",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the study half). T3: data=yes, actor=app (display) → read. Show the deck, front to back. A direct read of the owned dt-card collection — no method.",
-      "description": "study / review the deck"
+      "description": "study / review the deck",
+      "dataTypeIds": ["dt-card"]
     }
   ],
   "dataTypes": [

@@ -20,28 +20,32 @@
       "type": "do-data",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (card:answer-fanout). T3: substrate=data (Chore records in the PDS), actor=user -> do-data.",
-      "description": "add, check off, and remove chores"
+      "description": "add, check off, and remove chores",
+      "dataTypeIds": ["dt-chore"]
     },
     {
       "id": "r2",
       "type": "read",
       "answerIds": ["a1"],
       "//desc": "T3: data=yes, actor=app (display) -> read. A direct read of the owned dt-chore collection.",
-      "description": "see my chores list"
+      "description": "see my chores list",
+      "dataTypeIds": ["dt-chore"]
     },
     {
       "id": "r3",
       "type": "do-data",
       "answerIds": ["a1"],
       "//desc": "T3: data=yes, actor=user -> do-data. The grocery twin of r1.",
-      "description": "add, check off, and remove groceries"
+      "description": "add, check off, and remove groceries",
+      "dataTypeIds": ["dt-grocery"]
     },
     {
       "id": "r4",
       "type": "read",
       "answerIds": ["a1"],
       "//desc": "T3: data=yes, actor=app -> read. The grocery twin of r2.",
-      "description": "see my groceries list"
+      "description": "see my groceries list",
+      "dataTypeIds": ["dt-grocery"]
     },
     {
       "id": "r5",

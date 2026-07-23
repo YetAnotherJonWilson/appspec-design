@@ -3214,4 +3214,59 @@ they are untouched. No schema change (`required` is already on every field); no 
   placeholder extended. The answer shape already carried the flag — no shape change; typecheck clean.
   **[done 2026-07-21]**
 - `builder/transcription-notes.md` — finding 17 marked resolved. **[done 2026-07-21]**
-- `README.md` + `examples/queue.md` pointers — at wrap-up. **[pending — wrap-up]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up. **[done 2026-07-21]**
+
+## 2026-07-22 — A data-bound requirement records its own data/method edge: `requirements[].dataTypeIds` / `methodIds` (transcription finding 9; methods ruled symmetrically)
+
+**Surfaced by the C4 step-2 catalog pass** (`builder/transcription-notes.md` finding 9), ratified in
+conversation. The schema landed T6's attachment on `components[].bindings.dataTypeIds` — but
+components are only formed at T15, so between T6 and T15 the requirement→dataType choice had no
+document slot and the transcription held it in session state (`dataAttachments`; likewise
+`methodAttachments` for T16's pre-component tie). A working document saved mid-interview would
+forget its T6 answers and re-ask them on reload.
+
+**The ruling — the requirement carries the edge, permanently:** `requirements[].dataTypeIds?` and
+`methodIds?` (both id-reference arrays, only on the data-bound types `do-data`/`read`), written by
+**T6** (existing / already-on-network routes), **T8** (the `new` route, on naming), and **T16**
+(the pre-component method tie); **T15 copies** the grouped requirements' edges onto the formed
+component's `bindings` — the realized landing spot, unchanged.
+
+**Grounding:** restores the inherited wizard's **primary** edge — in `atproto-app-builder`
+(`src/types/wizard.ts`) `Requirement.dataTypeIds` links to record types and **components carry no
+data reference at all**; the section order is requirements → data → components. The canonical doc's
+linkage chain (Requirement → Data type → Component → View, first-class and visible) becomes
+document-explicit, and its completion-rule example ("every do-requirement has ≥1 data type") becomes
+checkable. Not purely redundant with component bindings: a fan-in component binding several
+requirements and types loses the per-requirement pairing (which of #6's place-detail types belongs
+to "see a place's info" vs "show all reviews"); the requirement edge keeps it. References both ways
+— no data duplication; the validator checks the edges agree where they overlap.
+
+Rejected: **session-state only** (the resumable artifact becomes a document+session bundle; a
+document alone under-states progress); **a temporary slot consumed at T15** (the schema stops
+describing finished documents — a field that exists to be deleted, plus a lifecycle rule and a
+must-be-absent check); **early stub-component formation** (the attachment lands in
+`bindings.dataTypeIds` immediately, but T15 becomes a regrouping step over stubs that may not
+survive — churn bought for no finer-grained fact).
+
+**Scope:** methods symmetric (`methodIds` — else the model is lopsided and the finding recurs the
+day T16 becomes reachable, finding 13). A T6 **skip for now** writes nothing — "asked and declined"
+is the session ledger's fact (finding 10, untouched). An **implicit-marked** requirement may stay
+bare (#20's r6 — its run answered T6 "skip for now"; the DQ-47 mark satisfies the gate). Fixture
+edges derived from each requirement's realizing component, finer-grained where the co-spec
+disambiguates (#6: r2 = dt-review + the query; r4 = dt-place; r7 = dt-place only — the search
+method belongs to r6). New validator line: a bound requirement's `dataTypeIds`/`methodIds` must
+each be carried by ≥1 of its realizing components. No bearing on DQ-50.
+
+### To apply
+
+- `schema/v0.md` — the two slots + commentary in the requirements block; do-data/read type notes;
+  inline Example #1 requirements gain their edges. **[done 2026-07-22]**
+- `notes/wizard-flow.md` — T6/T8/T15/T16 mutation wording; update log entry. **[done 2026-07-22]**
+- `../appspec-wizard` — `Requirement` type + validator checklist line (`types/appspec.ts`);
+  `SessionState.dataAttachments`/`methodAttachments` removed (`support.ts`); T6 trigger reads the
+  document, T6/T8/T16 mutations write it, T15 copies (`t6/t8/t15/t16`). Typecheck + 55 tests clean.
+  **[done 2026-07-22]**
+- Fixtures — all 17 emitted `.appspec.json` documents (14 data-bearing) gain requirement edges, in
+  `examples/apps/` and re-frozen into `../appspec-wizard/fixtures/`. **[done 2026-07-22]**
+- `builder/transcription-notes.md` — finding 9 marked resolved. **[done 2026-07-22]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.

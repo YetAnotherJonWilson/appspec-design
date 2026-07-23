@@ -12,7 +12,7 @@
   ],
   "requirements": [
     { "id": "r1", "type": "do-ui", "answerIds": ["a1"], "description": "pick a handle/feed to view" },
-    { "id": "r2", "type": "read",  "answerIds": ["a2"], "description": "see the posts from the chosen account" }
+    { "id": "r2", "type": "read",  "answerIds": ["a2"], "description": "see the posts from the chosen account", "dataTypeIds": ["dt-post"] }
   ],
   "dataTypes": [
     {

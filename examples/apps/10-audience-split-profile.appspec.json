@@ -10,8 +10,8 @@
     { "id": "a2", "text": "Display the profile" }
   ],
   "requirements": [
-    { "id": "r1", "type": "do-data", "answerIds": ["a1"], "description": "edit my profile" },
-    { "id": "r2", "type": "read", "answerIds": ["a2"], "description": "display the profile" }
+    { "id": "r1", "type": "do-data", "answerIds": ["a1"], "description": "edit my profile", "dataTypeIds": ["dt-profile"] },
+    { "id": "r2", "type": "read", "answerIds": ["a2"], "description": "display the profile", "dataTypeIds": ["dt-profile"] }
   ],
   "dataTypes": [
     {

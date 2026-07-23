@@ -87,6 +87,10 @@ as **DQ-50**; the rest await triage like the step-1 batch._
    `methodAttachments` for T16's step-2 binding when the consuming read component isn't
    formed yet) and T15 materializes it into the formed component's bindings. No schema
    change implied; the flow could state where the attachment lives between T6 and T15.
+   **RESOLVED 2026-07-22** (`decisions.md`): the requirement carries the edge permanently —
+   `requirements[].dataTypeIds?`/`methodIds?` (methods symmetric), written at T6/T8/T16,
+   copied by T15 onto the formed component's bindings; the session maps dissolved. Restores
+   the inherited wizard's primary edge; schema + flow + catalog + all 17 fixtures updated.
 10. **Several triggers need an asked/answered ledger the document cannot carry.** Some
     outcomes leave no document trace, so "not yet asked" vs "asked — declined / took the
     default" is not computable from the document: T3 (an answer-zero answer vs one merely

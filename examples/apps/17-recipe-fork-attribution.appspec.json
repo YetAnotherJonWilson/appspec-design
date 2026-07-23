@@ -20,21 +20,24 @@
       "type": "do-data",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the community-ingestion half) -> card:answer-fanout. T3: substrate=data (it creates Recipe records in the PDS by forking), actor=user (the user browses peers and chooses which to fork) -> do-data. The fork affordance MATERIALIZES selected peer records as owned editable copies into the owned collection, capturing the INDIVIDUAL upstream source (AT-URI + author DID) onto each copy in the reserved _source field; backed by the origin:community type (dt-recipe) with origin.provenance:'per-record', NOT a method. The community is the SOURCE the fork copies from (dt-recipe.origin.source), not a live query — no methods[] node (honesty line 1 / #15). The browse is the fork picker, consulted at adoption time, NOT a standing read-appview (honesty line 3 / #15). THIS is where per-record provenance is WRITTEN (DQ-41).",
-      "description": "fork community recipes into my cookbook, crediting the source"
+      "description": "fork community recipes into my cookbook, crediting the source",
+      "dataTypeIds": ["dt-recipe"]
     },
     {
       "id": "r2",
       "type": "do-data",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the owned-editable half). T3: data=yes, actor=user -> do-data. Write / edit / delete my own recipes — the MATERIALIZATION / mixed-origin PROOF: a forked recipe is editable (the edit sticks and the copy diverges, persisting independent of the original) and KEEPS its _source credit; a from-scratch recipe carries no _source (mixed origin, required:false — the #8/DQ-30 shape). CRUD over the owned dt-recipe collection.",
-      "description": "write, edit, and delete my own recipes"
+      "description": "write, edit, and delete my own recipes",
+      "dataTypeIds": ["dt-recipe"]
     },
     {
       "id": "r3",
       "type": "read",
       "answerIds": ["a1"],
       "//desc": "T3.5 break-down of a1 (the cook-from / display half). T3: data=yes, actor=app (display) -> read. Browse / display my cookbook, SEEING who each forked recipe came from. A direct read of the owned dt-recipe collection (forked + from-scratch recipes together) — no method. The DISPLAY of attribution is what makes per-record provenance load-bearing: you cannot render 'forked from @alice' from a credit not in the spec (DQ-41). Reads the reserved _source field to render the attribution; from-scratch recipes (no _source) show no credit.",
-      "description": "browse my cookbook, seeing who each forked recipe came from"
+      "description": "browse my cookbook, seeing who each forked recipe came from",
+      "dataTypeIds": ["dt-recipe"]
     }
   ],
   "dataTypes": [

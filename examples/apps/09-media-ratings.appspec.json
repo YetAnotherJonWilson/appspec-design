@@ -26,25 +26,31 @@
       "id": "r1",
       "type": "do-data",
       "answerIds": ["a1"],
-      "description": "record a rating of a piece of media (score + note)"
+      "description": "record a rating of a piece of media (score + note)",
+      "dataTypeIds": ["dt-media", "dt-rating"]
     },
     {
       "id": "r2",
       "type": "read",
       "answerIds": ["a1"],
-      "description": "see ratings of a given media, aggregated across everyone"
+      "description": "see ratings of a given media, aggregated across everyone",
+      "dataTypeIds": ["dt-media", "dt-rating"],
+      "methodIds": ["m-get-ratings-for-media"]
     },
     {
       "id": "r3",
       "type": "read",
       "answerIds": ["a2"],
-      "description": "read the list of people I follow (from my Bluesky follows)"
+      "description": "read the list of people I follow (from my Bluesky follows)",
+      "dataTypeIds": ["dt-follow"]
     },
     {
       "id": "r4",
       "type": "read",
       "answerIds": ["a2", "a3"],
-      "description": "see recommendations — media compiled/matched from followed users' ratings"
+      "description": "see recommendations — media compiled/matched from followed users' ratings",
+      "dataTypeIds": ["dt-media"],
+      "methodIds": ["m-get-recommendations"]
     },
     {
       "id": "r5",
@@ -65,7 +71,8 @@
       "type": "read",
       "answerIds": ["a1"],
       "//desc": "DQ-29 read-flow results (co-spec extension). The in-place list of owned Media matching the title search; selecting one drills into its media-detail view (the aggregated-ratings read). The #6 search-results -> drill-down pattern, now over owned Media.",
-      "description": "see the media matching the search, and drill into one to view its ratings"
+      "description": "see the media matching the search, and drill into one to view its ratings",
+      "dataTypeIds": ["dt-media"]
     }
   ],
   "dataTypes": [
