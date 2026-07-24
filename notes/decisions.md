@@ -3269,4 +3269,57 @@ each be carried by ≥1 of its realizing components. No bearing on DQ-50.
 - Fixtures — all 17 emitted `.appspec.json` documents (14 data-bearing) gain requirement edges, in
   `examples/apps/` and re-frozen into `../appspec-wizard/fixtures/`. **[done 2026-07-22]**
 - `builder/transcription-notes.md` — finding 9 marked resolved. **[done 2026-07-22]**
-- `README.md` + `examples/queue.md` pointers — at wrap-up.
+- `README.md` + `examples/queue.md` pointers — at wrap-up. **[done 2026-07-22]**
+
+## 2026-07-23 — The asked/answered ledger is session state, owned and persisted by the engine — never a document slot (transcription finding 10)
+
+**Surfaced by the C4 step-2 catalog pass** (`builder/transcription-notes.md` finding 10), ratified in
+conversation. Several template outcomes legally change nothing in the document, so "not yet asked"
+and "asked — declined / took the default" produce byte-identical documents and a trigger reading
+only the document would re-fire forever: T3's answer-zero classification (an answer that maps to no
+requirement), T4/T5's confirmation of a T3.5-pre-filled description, T10's declined default menu
+(the legal DQ-34 `view:multi` outcome), T11 species A's "nothing", T17's manual default. T2's
+"new line of thought" firing is likewise a user event no document state could encode.
+
+**The ruling — Option A, session-owned:** the ledger lives in **session state** (the transcription's
+`SessionState.asked`, keyed `${templateId}:${target}`), never in the document — neither the working
+document nor the emitted AppSpec. The **step-3 engine owns its lifecycle and persists the session
+state alongside the working document**, so a normal resume restores both files and no question is
+re-asked. The emitted AppSpec stays purely declarative — what the app *is*, never how the interview
+went. The graceful degradation is explicit and accepted: a document loaded **without** its session
+file re-asks the already-declined questions — nothing is lost or corrupted, and each re-answer is a
+one-tap decline.
+
+**Why the finding-9 precedent does not transfer:** finding 9 moved an edge *into* the document
+because it is design content — which data serves a requirement is part of what the app **is**.
+Asked/answered is interview history with no runtime meaning; the generated app does not care. Nor
+does the DQ-47 pattern (the explicit `realization:"implicit"` document mark for one declined state)
+generalize: that mark exists because the **completion gate itself** must distinguish
+deliberately-unbound from not-yet-considered. None of finding 10's cases bears on completion
+judgment — the gate-clean invariant is document-computable without the ledger (the step-2 test
+asserts exactly this: the gate triggers find nothing in complete documents under an *empty*
+session, while the ledger-dependent triggers are exempt — they legitimately re-fire, which *is*
+the accepted degradation).
+
+Rejected: **(B) a working-document ledger stripped at emission** — the working and finished document
+shapes diverge, and the schema would define a section that never appears in any finished spec (the
+same objection that killed finding 9's temporary-slot option); **(C) a per-outcome document mark,
+the DQ-47 pattern applied everywhere** — fights ratified absent-as-default conventions (DQ-30's
+absent-origin-means-manual would become an explicit mark; the absent-=-empty emission convention
+likewise), and the T2/T3 cases have no natural node to hang a mark on at all.
+
+**Scope:** finding 11 (the accepted-as-terminal open realization) is deliberately **not** covered by
+this ruling — there the completion predicate itself depends on the state, a genuinely stronger claim
+to a document slot; it is triaged separately. Finding 9's document-side edge is untouched. No schema
+change; no bearing on DQ-50 beyond the ledger being an input the triggers may consult, which the
+catalog already models.
+
+### To apply
+
+- No `schema/v0.md` change — the ruling is that the document deliberately carries nothing.
+- `notes/wizard-flow.md` — the two-layers section states where no-trace outcomes live; update log
+  entry. **[done 2026-07-23]**
+- `../appspec-wizard` `src/templates/support.ts` — `SessionState`/`asked` comments cite the ruling
+  (session-owned by design; engine persists alongside the working document). **[done 2026-07-23]**
+- `builder/transcription-notes.md` — finding 10 marked resolved. **[done 2026-07-23]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up. **[done 2026-07-23]**

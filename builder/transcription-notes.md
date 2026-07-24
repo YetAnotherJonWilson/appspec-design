@@ -99,6 +99,12 @@ as **DQ-50**; the rest await triage like the step-1 batch._
     ("nothing"), T17 (the manual default). T2's "new line of thought" firing is likewise a
     user event, not graph state. Transcribed as `SessionState.asked`; the step-3 engine owns
     its lifecycle.
+    **RESOLVED 2026-07-23** (`decisions.md`): Option A — the ledger is session state by
+    design, never a document slot (working or emitted); the step-3 engine persists
+    `SessionState` alongside the working document. A document loaded without its session
+    re-asks the declined questions — accepted graceful degradation. The transcription's
+    shape stands unchanged; flow two-layers section + `support.ts` comments state the rule.
+    Finding 11 (accepted-open — completion judgment depends on it) stays a separate triage.
 11. **An open realization's accepted-as-terminal state (and its description) have no
     document slot.** T12's block-or-accept confirm decides whether `componentType:"open"`
     blocks completion or is accepted terminal (the #3 `c-timer` case) — but the emitted

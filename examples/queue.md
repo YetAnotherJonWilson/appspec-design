@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-07-17._
+rather than guessing. _Updated 2026-07-23._
 
 ## Status legend
 
@@ -60,16 +60,24 @@ section — known stop points; a run may surface others.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Immediate next action (2026-07-21): no example is runnable or blocked — the active work is roadmap C4,
+**Immediate next action (2026-07-23): no example is runnable or blocked — the active work is roadmap C4,
 building the new wizard (plan + findings in `builder/`; the code in the sibling `../appspec-wizard` repo,
 private/local-only, as of 2026-07-11). Step 2 (the template catalog) is DONE — 26 modules in
 `../appspec-wizard/src/templates/`, typecheck clean, every trigger evaluated over the 17 fixture AppSpecs
-(`npm test`). The step-2 findings triage is UNDERWAY: finding 17 resolved 2026-07-21 (T9 gains a third
-elicitation beat — field name → field type → required or optional, closed-choice per field; propagated to
-flow T9 + the catalog same day, typecheck + tests clean). Next: the user triages the remaining step-2
-findings (9–16 and 18, `builder/transcription-notes.md`) and ratifies DQ-50 (worklist ordering,
-`notes/decisions-queue.md` — the one open queue item, queued 2026-07-18 exactly as step 2 predicted);
-step 3 (the worklist engine + replay harness) is blocked on DQ-50.** On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
+(`npm test`). The step-2 findings triage is UNDERWAY — three of ten resolved: finding 17 (2026-07-21, T9's
+third elicitation beat — required or optional per field), finding 9 (2026-07-22, Option C — a
+data-bound requirement records its own `dataTypeIds`/`methodIds` edge, methods symmetric; written at
+T6/T8/T16, copied by T15 onto component bindings; the session holding pens dissolved), and finding 10
+(2026-07-23, Option A — the asked/answered ledger is session state by design, never a document slot;
+the step-3 engine persists `SessionState` alongside the working document; a document loaded without its
+session re-asks declined questions, the accepted graceful degradation; no schema change; flow +
+catalog comments updated, typecheck + 55 tests clean). Next: the user triages
+the remaining step-2 findings (11–16 and 18, `builder/transcription-notes.md`) — finding 11 (the
+accepted-open state) is the natural next, its completion-judgment dependence giving it the stronger
+document-slot claim the finding-10 ruling explicitly carved out — and
+ratifies DQ-50 (worklist ordering, `notes/decisions-queue.md` — the one open queue item, queued
+2026-07-18 exactly as step 2 predicted); step 3 (the worklist engine + replay harness) is blocked on
+DQ-50.** On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
 boundary, #19), no decisions-queue item is open, **OQ8 is resolved** (DQ-49, `decisions.md` 2026-07-04 — the
 composite slot contract: `bindings.slots` on the composite's component entry; thin-reference via the existing
 `inlayComponentRef`; definition-owned arity + the three-rung enforcement ladder; slotted children first-class
@@ -78,7 +86,7 @@ supplied slot value is a contract fill, distinct from DQ-46 content), and **the 
 — the **#20 completion run (2026-07-04)** authored `c-tabs` over the ratified vocabulary, emitted
 `20-tabbed-home-hub.appspec.json` with no new Red, opened + ticked the **`composite:slot-contract`** axis, and
 ticked **`req:realization-implicit`** (r6 — the DQ-47 mark's first honest claim, the last debt). Schema ⇄ flow
-⇄ decisions are in sync as of 2026-07-21. A further example runs only if the user (re)opens an axis or poses a
+⇄ decisions are in sync as of 2026-07-23. A further example runs only if the user (re)opens an axis or poses a
 new forcing question — e.g. a second composite (an accordion sibling would run Green over the DQ-49 vocabulary,
 the #12/#13 pattern — only worth running if the tick is wanted), the dormant `widgets[]` question (awaits a
 NonDataElement-only forcing example), procedure `output` (awaits block-on-Red), or the DQ-7 curated-composite

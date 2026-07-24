@@ -226,6 +226,17 @@ step). A T6 `skip for now` stays in the session ledger (finding 10); an implicit
 stay bare (#20's r6). Validator: a bound requirement's edges must be carried by ≥1 of its realizing
 components.
 
+**Update 2026-07-23 (C4 transcription finding 10 — the asked/answered ledger; ratified in
+conversation):** incorporated. Outcomes that legally change nothing in the document (T10's declined
+default, T4/T5's confirmation, T11's "nothing", T17's manual default, T3's answer-zero; T2's
+new-line-of-thought firing) live in a **session-owned asked/answered ledger** — never a document
+slot, working or emitted. The step-3 engine owns the ledger's lifecycle and persists the session
+state alongside the working document; a document loaded without its session re-asks those questions
+(graceful degradation, not loss). Rejected: a working-document ledger stripped at emission (the two
+document shapes diverge); per-outcome document marks (fights the ratified absent-as-default
+conventions). The two-layers section states the rule; finding 11 (accepted-open) stays a separate
+triage — its state bears on completion judgment.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -262,6 +273,18 @@ The worklist makes the iterative core non-linear: there is no global flowchart o
 session, because the path depends on what the spec graph looks like at each step.
 Only certain *sub-flows* (the onboarding fork; the data-modeling sub-flow once
 entered) are sequential enough to draw as flowcharts.
+
+Not all interview state is document state (finding 10, decisions.md 2026-07-23).
+Outcomes that legally change nothing in the document — a declined default (T10), a
+confirmed pre-fill (T4/T5), an "anything else?" answered *nothing* (T11), the manual
+origin default (T17), an answer classified to no requirement (T3) — live in a
+session-owned **asked/answered ledger**, keyed by template invocation, that keeps
+their triggers from re-firing. The engine owns the ledger's lifecycle and **persists
+it alongside the working document**; it is never a slot in the document, working or
+emitted. A document loaded without its session re-asks those questions — a graceful
+degradation, not data loss. (Whether an accepted-as-terminal open realization gets a
+document slot is finding 11's separate question — there the completion judgment
+itself depends on the state.)
 
 ## Template structure
 

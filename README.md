@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-07-21._
+_Updated 2026-07-23._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -59,8 +59,47 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-21 (latest) — the step-2 findings triage is underway: finding 17 ratified (T9's third
-beat); findings 9–16 & 18 + DQ-50 remain.** Finding 17 ("T9 never elicits a field's `required` flag")
+**2026-07-23 (latest) — finding 10 ratified (Option A): the asked/answered ledger is session
+state, persisted by the engine — never a document slot; findings 11–16 & 18 + DQ-50 remain.**
+Ratified in conversation: outcomes that legally change nothing in the document (T3 answer-zero,
+T4/T5 confirmation, T10's declined default — the legal DQ-34 no-nav outcome, T11's "nothing", T17's
+manual default, T2's new-line-of-thought event) live in the session-owned `SessionState.asked`
+ledger; the step-3 engine persists session state alongside the working document, and the emitted
+AppSpec stays purely declarative. The accepted graceful degradation: a document loaded without its
+session re-asks the declined questions — nothing lost, one-tap declines. Rejected: a
+working-document ledger stripped at emission (the document shapes diverge); per-outcome document
+marks (fights the ratified absent-as-default conventions). Distinguished from finding 9 (that edge
+was design content; this is interview history) and from DQ-47's mark (the completion gate needs
+that one — and the gate is document-computable without this ledger, which the step-2 test already
+asserts). Propagated same day: flow (two-layers section + update log) and the catalog's
+`support.ts` comments; **no schema change by design**; typecheck + all 55 tests clean; finding 10
+marked resolved. **Next: triage findings 11–16 & 18 (finding 11 — the accepted-open state, whose
+completion judgment gives it a stronger document-slot claim — is the natural next) and ratify
+DQ-50 — step 3 stays blocked on DQ-50.** No example ran; schema ⇄ flow ⇄ decisions in sync as of
+2026-07-23.
+
+**2026-07-22 — finding 9 ratified (Option C): a data-bound requirement records its own
+data/method edge.** A guided walkthrough of the step-2 catalog
+(support.ts done previously; this session T6 end to end — trigger, four answer routes, tests) first
+surfaced ten stale finding-number citations in the catalog's comments (the notes file's final numbering
+had inserted findings 11 and 17 after the comments were written; all ten corrected against content, one
+off by two). Then **finding 9** ("the requirement→dataType attachment has no document slot before T15")
+was ratified in conversation as **Option C — the requirement carries the edge permanently**:
+`requirements[].dataTypeIds?`/`methodIds?` (methods ruled symmetric), written at T6/T8/T16, **copied by
+T15** onto the formed component's bindings; the session holding pens (`dataAttachments`/
+`methodAttachments`) dissolved. Grounded in the inherited wizard (its `Requirement.dataTypeIds` is the
+primary edge; its components carry no data reference at all) and the canonical doc's linkage chain, now
+document-explicit; a working document alone can resume the attachment state. Rejected: session-bundle,
+a temporary consumed slot, early stub components. Propagated same day: schema (slots + inline example),
+flow (T6/T8/T15/T16 + update log), catalog (trigger reads the document, mutations write it), and **all
+17 fixtures** gain requirement edges in both repos (finer-grained than component bindings where the
+co-spec disambiguates — #6; #20's implicit r6 stays bare, honoring its run's recorded "skip for now").
+Typecheck + all 55 tests clean; finding 9 marked resolved. **Next: triage findings 10–16 & 18 (finding
+10, the asked/answered ledger, is the natural next) and ratify DQ-50 — step 3 stays blocked on DQ-50.**
+No example ran; schema ⇄ flow ⇄ decisions in sync as of 2026-07-22.
+
+**2026-07-21 — the step-2 findings triage began: finding 17 ratified (T9's third
+beat).** Finding 17 ("T9 never elicits a field's `required` flag")
 resolved in conversation: **T9 gains a third elicitation beat** — field name → field type → **required
 or optional**, a closed choice per field ("Must every *<type name>* have this, or is it optional?").
 Rejected: folding it into the type step (complicates the closed-choice shape for no saved question);
@@ -498,20 +537,25 @@ question, procedure `output`, and the DQ-7 curated-promotion pathway). Then `not
 open question remains** — OQ8, composite components, was the last; resolved by DQ-49, 2026-07-04). Then
 `notes/decisions-queue.md` (**one item open: DQ-50, worklist ordering** — queued 2026-07-18 by the step-2
 transcription; everything earlier `promoted`). Then `notes/decisions.md` (ratified
-decisions; the **most recent is the 2026-07-21 finding-17 ruling** (T9's third beat — required/optional
-asked per field) — atop the 2026-07-17 step-1 findings-triage closure, the 2026-07-12
+decisions; the **most recent is the 2026-07-23 finding-10 ruling** (the asked/answered ledger is session
+state, persisted by the engine alongside the working document — never a document slot) — atop the
+2026-07-22 finding-9 ruling (a data-bound requirement records its own `dataTypeIds`/`methodIds` edge;
+T15 copies it onto component bindings), the 2026-07-21 finding-17 ruling (T9's third beat), the
+2026-07-17 step-1 findings-triage closure, the 2026-07-12
 sub-object-field-kinds ruling (finding 5), the 2026-07-11 emission-conventions batch (findings 1–3), and
 DQ-49 (2026-07-04, the composite slot contract); the 2026-05-31
 four-category refactor is still the foundational *conceptual* entry) and the matched `schema/v0.md` +
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one (22 templates,
 T0–T20 incl. T3.5). Before delegating any future run, confirm the flow reflects the latest ratified decisions
-(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-21**).
+(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-23**).
 **One unratified decision is queued (DQ-50); no example is queued or expected to block.** The active work is
 **`builder/README.md`** (roadmap C4 — the five-step implementation plan; steps 1 and 2 done, step-1
-findings all resolved, step-2 finding 17 resolved 2026-07-21; the code lives in the sibling
-**`../appspec-wizard`** repo as of 2026-07-11): the immediate next action is **the user's triage of the
-remaining step-2 findings 9–16 and 18** (`builder/transcription-notes.md`) **and the DQ-50 ratification**
-(worklist ordering) — **step 3 (the worklist engine + replay harness) is blocked on DQ-50**. Other unstarted directions live in **`notes/roadmap.md`** — the standing
+findings all resolved, step-2 findings 9, 10, and 17 resolved (latest 2026-07-23); the code lives in the
+sibling **`../appspec-wizard`** repo as of 2026-07-11): the immediate next action is **the user's triage of
+the remaining step-2 findings 11–16 and 18** (`builder/transcription-notes.md`; finding 11 — the
+accepted-open state, whose completion judgment gives it a stronger document-slot claim — is the natural
+next) **and the DQ-50 ratification** (worklist ordering) — **step 3 (the worklist engine + replay harness)
+is blocked on DQ-50**. Other unstarted directions live in **`notes/roadmap.md`** — the standing
 backlog (the agent pipeline for example runs, the app-list field-testing phase, and the App Wizard product
 directions: CSS design frameworks, architecture separation, the rebuild tool).
 
