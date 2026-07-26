@@ -113,6 +113,14 @@ as **DQ-50**; the rest await triage like the step-1 batch._
     (emitted docs fold it into the component's `name`). Transcribed as session state
     (`acceptedOpen`); wants a ruling — record acceptance in the document, or accept that
     completion is session-relative.
+    **RESOLVED 2026-07-25** (`decisions.md`): both halves are document slots on the
+    component — `acceptedAsTerminal?: true` (absent = blocking hole; completion permits an
+    open component iff marked — the component-layer twin of DQ-47's
+    `realization:"implicit"`) and `openDescription` (required with `componentType:"open"`;
+    `name` returns to a short label). The DQ-47 precedent governs, not finding 10's:
+    blocking-by-default + sign-off-unblocks ⇒ document mark. `SessionState.acceptedOpen`
+    dissolved; schema + flow + catalog + the 13 open components across 9 fixtures updated
+    in both repos.
 12. **T4/T5's prose queues bypass T15.** Both say the non-data branch queues "T12
     (component-realization) directly", but T15 (component formation, added 2026-06-07,
     postdating that prose) must run first, and the onboarding diagram routes do-ui/show

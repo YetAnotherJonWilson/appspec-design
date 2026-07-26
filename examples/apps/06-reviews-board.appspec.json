@@ -133,11 +133,13 @@
     },
     {
       "id": "c-place-detail",
-      "name": "place detail — a place's info plus all its reviews (an info header atop a reviews list); the card:req-fanin + card:multi-datatype component",
+      "name": "place detail",
+      "openDescription": "a place's info plus all its reviews (an info header atop a reviews list)",
       "//bindings": "card:req-fanin — fulfills r4 (see the place's info) AND r2 (show all its reviews, aggregated). card:multi-datatype — binds Place (info) AND Review (via the bound method). The reviews arrive via the getReviewsForPlace method (DQ-23/P7: the read BINDS the method; render derives from returns = list of Review). Parameterized BY the selected place (the runtime place value rides the inbound drill-down from c-place-list; the method's static input slot is dt-place).",
       "bindings": { "requirementIds": ["r4", "r2"], "dataTypeIds": ["dt-place", "dt-review"], "methodIds": ["m-get-reviews-for-place"] },
       "componentType": "open",
-      "//realization": "open, accepted as terminal: a place-info header atop a reviews list is a compound the closed componentType set has no single primitive for (it is two data renders fused, like #5's input-atop-list). The desired kind is recorded in `name`. Completion predicate permits an open-terminal component (DQ-15/16/17). No origin (open carries none)."
+      "acceptedAsTerminal": true,
+      "//realization": "open, accepted as terminal (acceptedAsTerminal + openDescription, finding 11): a place-info header atop a reviews list is a compound the closed componentType set has no single primitive for (it is two data renders fused, like #5's input-atop-list). Completion predicate permits a MARKED open component (DQ-15/16/17). No origin (open carries none)."
     },
     {
       "id": "c-write-review",
@@ -149,11 +151,13 @@
     },
     {
       "id": "c-place-search",
-      "name": "place search — a name input for finding an existing place before adding a new one (search-before-create)",
+      "name": "place search",
+      "openDescription": "a name input for finding an existing place before adding a new one (search-before-create)",
       "//bindings": "do-ui input (r5), binds NO data type (a search box over names). Kept as its OWN component (not folded into the results read) because T15's consumer-cardinality criterion: the search has an independent purpose in the write path (search-before-create dedup, DQ-22) and the user reuses the typed value to decide add-vs-open. So input and results are SEPARATE — drawing the parameterizes edge.",
       "bindings": { "requirementIds": ["r5"] },
       "componentType": "open",
-      "//realization": "open, accepted as terminal: a no-data do-ui input has no bound type to derive a form from (the #5 c-feed / #3 c-timer pattern, DQ-20). Desired kind (a name search box) recorded in `name`. No origin.",
+      "acceptedAsTerminal": true,
+      "//realization": "open, accepted as terminal (acceptedAsTerminal + openDescription, finding 11): a no-data do-ui input has no bound type to derive a form from (the #5 c-feed / #3 c-timer pattern, DQ-20). No origin.",
       "//parameterizes": "COMPONENT-TARGET species (DQ-24, the #5 debt, first genuinely exercised): the search input's value parameterizes the in-place results read (c-place-results), which stays on screen — nothing navigates. Target is a COMPONENT (vs. c-place-list's VIEW target), so the edge does not navigate.",
       "parameterizes": "c-place-results"
     },

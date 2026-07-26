@@ -237,6 +237,19 @@ document shapes diverge); per-outcome document marks (fights the ratified absent
 conventions). The two-layers section states the rule; finding 11 (accepted-open) stays a separate
 triage — its state bears on completion judgment.
 
+**Update 2026-07-25 (C4 transcription finding 11 — the open realization's document slots; ratified in
+conversation):** incorporated. An open realization records **both its halves in the document**:
+`components[].openDescription` (the user's free-text description of the uncovered kind — required with
+`componentType:"open"`, the realization's entire content; no longer folded into `name`, which returns
+to a short label) and `components[].acceptedAsTerminal?: true` (the block-or-accept sign-off; **absent
+= still a blocking hole**). Completion becomes document-computable: the predicate permits an open
+component **iff marked** — the component-layer twin of DQ-47's `realization:"implicit"`, and the
+opposite resolution from finding 10 for the grid reason (blocking-by-default + sign-off-unblocks ⇒
+document mark; no completion consequence ⇒ session ledger). `SessionState.acceptedOpen` dissolves.
+Rejected: session-side completion (the emitted artifact could not say whether its holes were signed
+off); an `"open-accepted"` type value (a state in the realization vocabulary); a general
+`description` field (promote-on-evidence — closed realizations derive their render).
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -282,9 +295,9 @@ session-owned **asked/answered ledger**, keyed by template invocation, that keep
 their triggers from re-firing. The engine owns the ledger's lifecycle and **persists
 it alongside the working document**; it is never a slot in the document, working or
 emitted. A document loaded without its session re-asks those questions — a graceful
-degradation, not data loss. (Whether an accepted-as-terminal open realization gets a
-document slot is finding 11's separate question — there the completion judgment
-itself depends on the state.)
+degradation, not data loss. (The accepted-as-terminal open realization is the
+deliberate contrast: there the completion judgment depends on the state, so it is a
+**document** mark — `acceptedAsTerminal`, finding 11, 2026-07-25.)
 
 ## Template structure
 
@@ -948,14 +961,17 @@ It runs after a view's requirements are defined and before T12 realizes each com
     component (T6 attaches the data type whose `text` url field holds the link; T12 picks the
     realization, `componentType:"open"` for a player not yet in the closed set), classified
     `do-data` + `read` (DQ-18, 2026-06-01);
-  - **open** (decisions 2026-05-31; refined 2026-06-01) — the user describes a kind of component the
-    framework's closed `componentType` set does not yet cover. The wizard records the description as
-    an *open* realization (`componentType: "open"`). By default this is a **blocking hole** — the
-    spec is incomplete until the closed set grows (community→closed-top pathway, DQ-7) or another
-    realization is chosen. **But the user may explicitly accept the open realization as TERMINAL**
-    (DQ-15/16/17 session, 2026-06-01): the completion predicate then permits the open-realization
-    component (the realization-layer parallel to DQ-2 orphan answers), at the cost of a
-    not-fully-derivable render. Common case: a `do-ui` requirement whose realization is a widget kind
+  - **open** (decisions 2026-05-31; refined 2026-06-01; document slots finding 11, 2026-07-25) — the
+    user describes a kind of component the framework's closed `componentType` set does not yet cover.
+    The wizard records the description in **`openDescription`** (required with `componentType:"open"`
+    — the realization's entire content; `name` stays a short label). By default this is a **blocking
+    hole** — the spec is incomplete until the closed set grows (community→closed-top pathway, DQ-7) or
+    another realization is chosen. **But the user may explicitly accept the open realization as
+    TERMINAL** (DQ-15/16/17 session, 2026-06-01), recorded as **`acceptedAsTerminal: true`** on the
+    component (absent = still blocking): the completion predicate then permits the open-realization
+    component (the realization-layer parallel to DQ-2 orphan answers / DQ-47 implicit requirements),
+    at the cost of a not-fully-derivable render — and the judgment is computable from the document
+    alone. Common case: a `do-ui` requirement whose realization is a widget kind
     (timer, calculator, video-player) not yet in the closed set — e.g. #3's `c-timer`, accepted open.
   - a **reconcile-`form`** (DQ-43, 2026-06-28 — the #18 conflict resolver) — `componentType:"form"` with
     `componentConfig:{ mode:"reconcile", snapshotField:"<the record-snapshot field>" }`. Binds the
@@ -971,7 +987,8 @@ It runs after a view's requirements are defined and before T12 realizes each com
   *block-or-accept* confirm for the open case (open).
 - **Mutation:** sets the chosen realization; **`origin` is derived** for resolved realizations
   (componentType ⇒ first-party; inlayComponentRef ⇒ inlay). The render is not stored. An open
-  realization records the user's description and (if accepted as terminal) sets `componentType: "open"`;
+  realization sets `componentType: "open"` + **`openDescription`** (the user's description) and, on
+  an accept at the block-or-accept confirm, **`acceptedAsTerminal: true`** (finding 11, 2026-07-25);
   it does not set `origin`.
 - **Two component registers (DQ-7); origin is `{first-party, inlay}` (DQ-35, 2026-06-21).** Community
   members create/use components through exactly two registers, both surfaced here: (1) the **open
@@ -1017,7 +1034,8 @@ It runs after a view's requirements are defined and before T12 realizes each com
   binding needs it.
 - **No-data `do-ui` input (DQ-20, 2026-06-04; wiring revised 2026-06-07):** a component realizing a
   `do-ui` that binds **no** data type (the handle-picker) has no projection step. When realized as its
-  own component it takes **`componentType: "open"`, accepted as terminal** (the `c-timer` instance);
+  own component it takes **`componentType: "open"`, accepted as terminal** (`acceptedAsTerminal:
+  true` + `openDescription`, finding 11 — the `c-timer` instance);
   `form` is rejected (no bound type to derive fields from), `inlay` is rejected (no co-spec-named
   component to reference). **But whether it is its own component at all is now T15's call** (the
   consumer-cardinality criterion): a single-consumer input with no purpose of its own folds into the
@@ -1164,7 +1182,7 @@ flowchart TD
   T6 --> T15["T15: group requirements into components"]
   T15 --> R["T12: choose component realization"]
   R -->|"closed componentType / Inlay / contentNodes"| Worklist((back to worklist))
-  R -->|open| OpenC((open realization — blocks complete unless accepted as terminal))
+  R -->|open| OpenC((open realization — blocks complete unless marked acceptedAsTerminal))
   Sub --> Worklist
   Worklist -. ≥2 views .-> T10["T10: navigation sub-flow (chrome)"]
   Worklist -. list component .-> T11["T11: parameter edge — drill-down / input→read"]

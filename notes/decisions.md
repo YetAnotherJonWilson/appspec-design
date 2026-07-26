@@ -3323,3 +3323,65 @@ catalog already models.
   (session-owned by design; engine persists alongside the working document). **[done 2026-07-23]**
 - `builder/transcription-notes.md` — finding 10 marked resolved. **[done 2026-07-23]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up. **[done 2026-07-23]**
+
+## 2026-07-25 — An open realization records its acceptance and its description in the document: `acceptedAsTerminal` + `openDescription` (transcription finding 11)
+
+**Surfaced by the C4 step-2 catalog pass** (`builder/transcription-notes.md` finding 11), ratified in
+conversation. An open realization (`componentType:"open"`) is a **blocking hole by default** — the
+spec is incomplete until the closed set grows or another realization is chosen — but the user may
+explicitly accept it as terminal (DQ-15/16/17 session, 2026-06-01). The emitted document looked
+byte-identical either way, so the completion predicate could not be evaluated from a loaded
+document; the transcription had parked the acceptance in session state (`SessionState.acceptedOpen`).
+The user's free-text description of the uncovered kind — the *only* record of what the component is,
+since no render derives from an open realization — likewise had no slot, and was folded into the
+component's `name` (T12's append; every fixture's open component carries a sentence-long name).
+Not an edge case: **13 open components across 9 of the 17 fixtures**, all accepted as terminal —
+the standard realization for compound affordances (input-atop-list, fork pickers, generate/sync
+triggers).
+
+**The ruling — both halves are document slots on the component, scoped to the open realization:**
+
+1. **`components[].acceptedAsTerminal?: true`** — the user's block-or-accept sign-off, legal only
+   alongside `componentType:"open"`. **Absent = still a blocking hole** (absent-as-default: absence
+   is the unmarked, blocking state; the mark's presence is the deliberate sign-off). The completion
+   predicate becomes fully document-computable: it permits an open-realization component **iff
+   marked** — the component-layer twin of DQ-47's `requirements[].realization:"implicit"`, ratified
+   for the same reason ("no expressed intent is silently forgotten at generation").
+   `SessionState.acceptedOpen` dissolves, as finding 9's holding pens did.
+2. **`components[].openDescription: string`** — the user's description of the uncovered kind,
+   **required with `componentType:"open"`** (it is the realization's entire content), illegal
+   otherwise. Open-scoped rather than a general `description` (promote-on-evidence, DQ-7: nothing
+   has forced a description on closed realizations — they derive their render; a general field
+   would sit empty or hold decoration). `name` returns to being a short label.
+
+**Why the finding-10 precedent does not transfer (and DQ-47's does):** the precedent grid is clean.
+DQ-2 orphan answers are *permitted by default* — nothing to record. Finding 10's declined defaults
+have *no completion consequence* — session ledger, re-ask as graceful degradation. DQ-47's unbound
+requirements **block by default and the user's sign-off unblocks** — a document mark, so the gate
+reads from the document. Finding 11 is structurally DQ-47's case, not finding 10's; and by the
+finding-9/10 distinction, accepting an open realization as terminal is a **design judgment about
+the document** (this spec is complete *with* this hole), not interview history.
+
+Rejected: **(B) stay session-side, completion session-relative** — costlier than finding 10's
+accepted degradation: those re-asks were one-tap no-ops, but here the emitted artifact could not
+say whether its holes were signed off, and the generation gate would stop being document-computable
+— which DQ-47 just established it must be; **(C) split the type value (`"open"` /
+`"open-accepted"`)** — encodes a state in the realization vocabulary, two names for one kind of
+component; **(D) a general `components[].description`** — see (2) above.
+
+**Scope:** the two-register model (DQ-7/DQ-35) untouched — `open` still sets no `origin`; the
+community→closed-top promotion pathway unchanged. T15's consumer-cardinality call and the DQ-20
+no-data-input pattern unchanged (their outcome now *records* itself). No bearing on DQ-50.
+
+### To apply
+
+- `schema/v0.md` — the two slots on the components block; the `"open"` commentary sharpened
+  (completion permits an **accepted** open component; unaccepted blocks). **[done 2026-07-25]**
+- `notes/wizard-flow.md` — T12's open mutation records both slots; two-layers parenthetical
+  resolved; update log entry. **[done 2026-07-25]**
+- `../appspec-wizard` — `Component` gains the two fields; `SessionState.acceptedOpen` removed;
+  T12's mutation writes the document (no name-append fold); typecheck + tests. **[done 2026-07-25]**
+- Fixtures (both repos) — the 13 open components: `name` → short label, description →
+  `openDescription`, `acceptedAsTerminal: true`. **[done 2026-07-25]**
+- `builder/transcription-notes.md` — finding 11 marked resolved. **[done 2026-07-25]**
+- `README.md` pointers — at wrap-up. **[done 2026-07-25]**

@@ -181,19 +181,23 @@
   "components": [
     {
       "id": "c-rate-media",
-      "name": "rate media — a kind-picker (movie/music/book) then a catalog lookup, then a score+note form; creates-or-finds an owned Media keyed by externalId and writes a Rating referencing it",
+      "name": "rate media",
+      "openDescription": "a kind-picker (movie/music/book) then a catalog lookup, then a score+note form; creates-or-finds an owned Media keyed by externalId and writes a Rating referencing it",
       "//bindings": "card:req-fanin — folds the rate-flow selection (r5: pick kind + catalog lookup, do-ui) AND the write (r1: record a rating, do-data) into ONE component. T15 consumer-cardinality: the kind/catalog selection has one consumer (the rate form) and no purpose of its own, so it is the parameter-entry affordance of the write — one component, no parameterizes edge (the tie is internal). The catalog lookup (movie->TMDB / book->ISBN / music->MusicBrainz) yields (kind,title,externalId); the create-or-find of an owned Media and the duplicate convergence are app-level UX (meta-pattern, DQ-25).",
       "bindings": { "requirementIds": ["r5", "r1"], "dataTypeIds": ["dt-media", "dt-rating"] },
       "componentType": "open",
-      "//realization": "open, accepted as terminal: a kind-picker + external-catalog search + score/note form fused into one rate flow is a compound the closed componentType set has no single primitive for (the #5/#6 input-atop-data pattern). The desired kind is recorded in `name`. Completion predicate permits an open-terminal component (DQ-15/16/17). No origin (open carries none)."
+      "acceptedAsTerminal": true,
+      "//realization": "open, accepted as terminal (acceptedAsTerminal + openDescription, finding 11): a kind-picker + external-catalog search + score/note form fused into one rate flow is a compound the closed componentType set has no single primitive for (the #5/#6 input-atop-data pattern). Completion predicate permits a MARKED open component (DQ-15/16/17). No origin (open carries none)."
     },
     {
       "id": "c-media-search",
-      "name": "media search — a title input for finding an existing owned Media before viewing its ratings",
+      "name": "media search",
+      "openDescription": "a title input for finding an existing owned Media before viewing its ratings",
       "//bindings": "do-ui input (r6), binds no data type (a search box over Media titles). Kept as its OWN component (T15) because its value parameterizes a separate in-place results read (c-media-results) — input and results are separate, so the parameterizes edge is drawn.",
       "bindings": { "requirementIds": ["r6"] },
       "componentType": "open",
-      "//realization": "open, accepted as terminal: a no-data do-ui input has no bound type to derive a form from (the #5 c-feed-viewer / #6 c-place-search pattern). Desired kind (a title search box) recorded in `name`. No origin.",
+      "acceptedAsTerminal": true,
+      "//realization": "open, accepted as terminal (acceptedAsTerminal + openDescription, finding 11): a no-data do-ui input has no bound type to derive a form from (the #5 c-feed-viewer / #6 c-place-search pattern). No origin.",
       "//parameterizes": "COMPONENT-TARGET species (DQ-24 / #6 precedent): the search input's value parameterizes the in-place results read (c-media-results), which stays on screen — nothing navigates. Target is a COMPONENT, so the edge does not navigate.",
       "parameterizes": "c-media-results"
     },
@@ -209,11 +213,13 @@
     },
     {
       "id": "c-media-detail",
-      "name": "media detail — a selected media's info (kind, title) atop its ratings aggregated across everyone; the card:req-fanin + card:multi-datatype component",
+      "name": "media detail",
+      "openDescription": "a selected media's info (kind, title) atop its ratings aggregated across everyone",
       "//bindings": "card:req-fanin — fulfills the media info display AND r2 (show all its ratings, aggregated). card:multi-datatype — binds Media (info) AND Rating (via the bound method). The ratings arrive via getRatingsForMedia (DQ-23/P7: the read BINDS the method; render derives from returns = list of Rating). Parameterized BY the selected media — the runtime media value rides the inbound drill-down from c-media-results; the method's static input slot is dt-media. Mirrors #6's c-place-detail.",
       "bindings": { "requirementIds": ["r2"], "dataTypeIds": ["dt-media", "dt-rating"], "methodIds": ["m-get-ratings-for-media"] },
       "componentType": "open",
-      "//realization": "open, accepted as terminal: a media-info header atop an aggregated-ratings list is a compound the closed componentType set has no single primitive for (two data renders fused, like #6's c-place-detail). The desired kind is recorded in `name`. No origin (open carries none)."
+      "acceptedAsTerminal": true,
+      "//realization": "open, accepted as terminal (acceptedAsTerminal + openDescription, finding 11): a media-info header atop an aggregated-ratings list is a compound the closed componentType set has no single primitive for (two data renders fused, like #6's c-place-detail). No origin (open carries none)."
     },
     {
       "id": "c-follows",

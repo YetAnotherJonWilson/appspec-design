@@ -144,8 +144,10 @@
   "components": [
     {
       "id": "c-timer",
-      "name": "interactive countdown timer the user can start, pause, and reset; optionally configured from a saved Preset",
+      "name": "countdown timer",
+      "openDescription": "interactive countdown timer the user can start, pause, and reset; optionally configured from a saved Preset",
       "componentType": "open",
+      "acceptedAsTerminal": true,
       "bindings": {
         "requirementIds": ["r-start-preset-control", "r-from-scratch", "r-start-preset-read"],
         "dataTypeIds": ["dt-preset"]
@@ -194,8 +196,10 @@
     },
     {
       "id": "c-video-player",
-      "name": "an in-app player that renders and plays the selected saved video's embed URL",
+      "name": "video player",
+      "openDescription": "an in-app player that renders and plays the selected saved video's embed URL",
       "componentType": "open",
+      "acceptedAsTerminal": true,
       "bindings": {
         "requirementIds": ["r-play-video"],
         "dataTypeIds": ["dt-video"]

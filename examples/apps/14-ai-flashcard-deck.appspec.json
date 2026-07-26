@@ -68,9 +68,11 @@
   "components": [
     {
       "id": "c-generate",
-      "name": "generate flashcards — enter a topic and generate a batch into the deck",
-      "//bindings": "T15 one-per-requirement: r1 gets its own component (no do-ui input folding here). T12: realized componentType:'open', accepted as TERMINAL (the #3 c-timer pattern — DQ-15/16/17, 2026-06-01). The closed componentType set has no 'generate trigger': a form would author a single card field-by-field, but this affordance takes a runtime topic and produces a BATCH via the engine — not a per-field derivation. So 'open', recorded in name/description. It binds dt-card (the collection it writes into); it carries NO engine logic — it invokes dt-card.origin.source's first-party generator. Open realizations do NOT set origin.",
+      "name": "generate flashcards",
+      "openDescription": "enter a topic and generate a batch into the deck",
+      "//bindings": "T15 one-per-requirement: r1 gets its own component (no do-ui input folding here). T12: realized componentType:'open', accepted as TERMINAL (the #3 c-timer pattern — DQ-15/16/17, 2026-06-01). The closed componentType set has no 'generate trigger': a form would author a single card field-by-field, but this affordance takes a runtime topic and produces a BATCH via the engine — not a per-field derivation. So 'open', recorded in openDescription (finding 11). It binds dt-card (the collection it writes into); it carries NO engine logic — it invokes dt-card.origin.source's first-party generator. Open realizations do NOT set origin.",
       "componentType": "open",
+      "acceptedAsTerminal": true,
       "bindings": {
         "requirementIds": ["r1"],
         "dataTypeIds": ["dt-card"]

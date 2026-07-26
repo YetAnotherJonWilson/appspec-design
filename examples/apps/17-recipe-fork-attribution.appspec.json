@@ -73,9 +73,11 @@
   "components": [
     {
       "id": "c-community-import",
-      "name": "fork community recipes — browse peers' published recipes, pick the ones you like, and fork them into your cookbook (capturing the source credit)",
+      "name": "fork community recipes",
+      "openDescription": "browse peers' published recipes, pick the ones you like, and fork them into your cookbook (capturing the source credit)",
       "//bindings": "T15 one-per-requirement: r1 gets its own component (no do-ui input folding here). T12: realized componentType:'open', accepted as TERMINAL (the #15 c-community-import / #14 c-generate / #3 c-timer fork-picker pattern — DQ-15/16/17). The closed componentType set has no 'fork picker / community browse-and-adopt' realization. It binds dt-recipe (the collection it forks into); it carries NO fork/browse logic — it adopts records over dt-recipe.origin's community source. NEW vs. #15: at fork time it CAPTURES the individual upstream source (AT-URI + author DID) into the reserved _source field (origin.provenance:'per-record') — a stored snapshot, not a live link (honesty line 2). The browse surface here is the FORK PICKER (selection-time), NOT a standing read-appview (honesty line 3). Open realizations do NOT set origin.",
       "componentType": "open",
+      "acceptedAsTerminal": true,
       "bindings": {
         "requirementIds": ["r1"],
         "dataTypeIds": ["dt-recipe"]

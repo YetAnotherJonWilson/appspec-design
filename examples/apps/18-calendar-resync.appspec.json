@@ -106,9 +106,11 @@
   "components": [
     {
       "id": "c-event-sync",
-      "name": "sync events from the source — pull in newly-published events and reconcile against what's already imported",
+      "name": "sync events from the source",
+      "openDescription": "pull in newly-published events and reconcile against what's already imported",
       "//bindings": "T15 r1 -> its own component. T12: realized componentType:'open', accepted as TERMINAL (the #14 c-generate / #15 c-community-import / #3 c-timer trigger pattern — DQ-15/16/17). The closed componentType set has no 're-pull / refresh trigger' realization. It binds dt-event (the collection it syncs into); it carries NO sync logic — it INVOKES the recurring origin (dt-event.origin.refresh:'recurring'). HONESTY line 1: no pollEvery/cron/fetch-config field — the cadence is implementation, c-event-sync is just the trigger affordance. Open realizations do NOT set origin.",
       "componentType": "open",
+      "acceptedAsTerminal": true,
       "bindings": {
         "requirementIds": ["r1"],
         "dataTypeIds": ["dt-event"]

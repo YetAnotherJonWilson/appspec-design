@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-07-23._
+_Updated 2026-07-25._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -59,8 +59,25 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-23 (latest) — finding 10 ratified (Option A): the asked/answered ledger is session
-state, persisted by the engine — never a document slot; findings 11–16 & 18 + DQ-50 remain.**
+**2026-07-25 (latest) — finding 11 ratified: an open realization records both its halves in the
+document — `acceptedAsTerminal` + `openDescription`; findings 12–16 & 18 + DQ-50 remain.**
+Ratified in conversation: an open realization (`componentType:"open"`) is a blocking hole by default,
+and the user's block-or-accept sign-off now lands **in the document** as
+`components[].acceptedAsTerminal?: true` (absent = still blocking) — making completion
+document-computable, the component-layer twin of DQ-47's `realization:"implicit"`. The description of
+the uncovered kind gets its own **open-scoped required slot** `components[].openDescription` (no
+longer folded into `name`, which returns to a short label; a general `description` rejected —
+promote-on-evidence). The precedent grid ruled: blocking-by-default + sign-off-unblocks ⇒ document
+mark (DQ-47's case), unlike finding 10's no-completion-consequence outcomes (session ledger).
+Rejected: session-side completion; an `"open-accepted"` type value. Propagated same day: schema (two
+slots + sharpened `"open"` commentary), flow (T12 + two-layers + update log), catalog (`Component`
+fields; `SessionState.acceptedOpen` dissolved; T12 writes the document), and the **13 open components
+across 9 fixtures in both repos** (short labels + `openDescription` + the mark); typecheck + all 55
+tests clean; finding 11 marked resolved. **Next: triage findings 12–16 & 18 and ratify DQ-50 — step 3
+stays blocked on DQ-50.** No example ran; schema ⇄ flow ⇄ decisions in sync as of 2026-07-25.
+
+**2026-07-23 — finding 10 ratified (Option A): the asked/answered ledger is session
+state, persisted by the engine — never a document slot.**
 Ratified in conversation: outcomes that legally change nothing in the document (T3 answer-zero,
 T4/T5 confirmation, T10's declined default — the legal DQ-34 no-nav outcome, T11's "nothing", T17's
 manual default, T2's new-line-of-thought event) live in the session-owned `SessionState.asked`
@@ -537,25 +554,26 @@ question, procedure `output`, and the DQ-7 curated-promotion pathway). Then `not
 open question remains** — OQ8, composite components, was the last; resolved by DQ-49, 2026-07-04). Then
 `notes/decisions-queue.md` (**one item open: DQ-50, worklist ordering** — queued 2026-07-18 by the step-2
 transcription; everything earlier `promoted`). Then `notes/decisions.md` (ratified
-decisions; the **most recent is the 2026-07-23 finding-10 ruling** (the asked/answered ledger is session
-state, persisted by the engine alongside the working document — never a document slot) — atop the
-2026-07-22 finding-9 ruling (a data-bound requirement records its own `dataTypeIds`/`methodIds` edge;
-T15 copies it onto component bindings), the 2026-07-21 finding-17 ruling (T9's third beat), the
-2026-07-17 step-1 findings-triage closure, the 2026-07-12
+decisions; the **most recent is the 2026-07-25 finding-11 ruling** (an open realization records its
+block-or-accept sign-off and its description in the document — `acceptedAsTerminal` +
+`openDescription`; completion is document-computable) — atop the 2026-07-23 finding-10 ruling (the
+asked/answered ledger is session state, persisted by the engine alongside the working document —
+never a document slot), the 2026-07-22 finding-9 ruling (a data-bound requirement records its own
+`dataTypeIds`/`methodIds` edge; T15 copies it onto component bindings), the 2026-07-21 finding-17
+ruling (T9's third beat), the 2026-07-17 step-1 findings-triage closure, the 2026-07-12
 sub-object-field-kinds ruling (finding 5), the 2026-07-11 emission-conventions batch (findings 1–3), and
 DQ-49 (2026-07-04, the composite slot contract); the 2026-05-31
 four-category refactor is still the foundational *conceptual* entry) and the matched `schema/v0.md` +
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one (22 templates,
 T0–T20 incl. T3.5). Before delegating any future run, confirm the flow reflects the latest ratified decisions
-(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-23**).
+(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-25**).
 **One unratified decision is queued (DQ-50); no example is queued or expected to block.** The active work is
 **`builder/README.md`** (roadmap C4 — the five-step implementation plan; steps 1 and 2 done, step-1
-findings all resolved, step-2 findings 9, 10, and 17 resolved (latest 2026-07-23); the code lives in the
-sibling **`../appspec-wizard`** repo as of 2026-07-11): the immediate next action is **the user's triage of
-the remaining step-2 findings 11–16 and 18** (`builder/transcription-notes.md`; finding 11 — the
-accepted-open state, whose completion judgment gives it a stronger document-slot claim — is the natural
-next) **and the DQ-50 ratification** (worklist ordering) — **step 3 (the worklist engine + replay harness)
-is blocked on DQ-50**. Other unstarted directions live in **`notes/roadmap.md`** — the standing
+findings all resolved, step-2 findings 9, 10, 11, and 17 resolved (latest 2026-07-25); the code lives in
+the sibling **`../appspec-wizard`** repo as of 2026-07-11): the immediate next action is **the user's
+triage of the remaining step-2 findings 12–16 and 18** (`builder/transcription-notes.md`) **and the DQ-50
+ratification** (worklist ordering) — **step 3 (the worklist engine + replay harness) is blocked on
+DQ-50**. Other unstarted directions live in **`notes/roadmap.md`** — the standing
 backlog (the agent pipeline for example runs, the app-list field-testing phase, and the App Wizard product
 directions: CSS design frameworks, architecture separation, the rebuild tool).
 

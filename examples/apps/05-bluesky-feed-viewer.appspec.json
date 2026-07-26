@@ -33,9 +33,12 @@
   "components": [
     {
       "id": "c-feed-viewer",
-      "name": "feed viewer — a handle/feed input atop the list of that account's posts; one integrated component (consumer-cardinality criterion, 2026-06-07). The handle input's value parameterizes the post read internally — no parameterizes edge, since input and read are the same component. An input-atop-a-list is a compound the closed componentType set has no primitive for, so the realization is open-terminal (cost: c-feed's derived list render is given up for integration).",
+      "name": "feed viewer",
+      "openDescription": "a handle/feed input atop the list of that account's posts",
+      "//realization": "One integrated component (consumer-cardinality criterion, 2026-06-07). The handle input's value parameterizes the post read internally — no parameterizes edge, since input and read are the same component. An input-atop-a-list is a compound the closed componentType set has no primitive for, so the realization is open-terminal (cost: c-feed's derived list render is given up for integration).",
       "bindings": { "requirementIds": ["r1", "r2"], "dataTypeIds": ["dt-post"] },
-      "componentType": "open"
+      "componentType": "open",
+      "acceptedAsTerminal": true
     }
   ],
   "views": [

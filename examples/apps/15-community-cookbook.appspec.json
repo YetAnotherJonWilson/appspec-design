@@ -70,9 +70,11 @@
   "components": [
     {
       "id": "c-community-import",
-      "name": "fork community recipes — browse peers' published recipes, pick the ones you like, and fork them into your cookbook",
-      "//bindings": "T15 one-per-requirement: r1 gets its own component (no do-ui input folding here). T12: realized componentType:'open', accepted as TERMINAL (the #14 c-generate / #3 c-timer pattern — DQ-15/16/17, 2026-06-01). The closed componentType set has no 'fork picker / community browse-and-adopt' realization: a form would author a single recipe field-by-field, but this affordance browses many peers' published records and adopts SELECTED ones as owned copies via the community origin — not a per-field derivation, and not a standing list of a bound data type. So 'open', recorded in name/description. It binds dt-recipe (the collection it forks into); it carries NO fork/browse logic — it adopts records over dt-recipe.origin's community source. The browse surface here is the FORK PICKER (selection-time), NOT a standing read-appview (honesty line 3). Open realizations do NOT set origin.",
+      "name": "fork community recipes",
+      "openDescription": "browse peers' published recipes, pick the ones you like, and fork them into your cookbook",
+      "//bindings": "T15 one-per-requirement: r1 gets its own component (no do-ui input folding here). T12: realized componentType:'open', accepted as TERMINAL (the #14 c-generate / #3 c-timer pattern — DQ-15/16/17, 2026-06-01). The closed componentType set has no 'fork picker / community browse-and-adopt' realization: a form would author a single recipe field-by-field, but this affordance browses many peers' published records and adopts SELECTED ones as owned copies via the community origin — not a per-field derivation, and not a standing list of a bound data type. So 'open', recorded in openDescription (finding 11). It binds dt-recipe (the collection it forks into); it carries NO fork/browse logic — it adopts records over dt-recipe.origin's community source. The browse surface here is the FORK PICKER (selection-time), NOT a standing read-appview (honesty line 3). Open realizations do NOT set origin.",
       "componentType": "open",
+      "acceptedAsTerminal": true,
       "bindings": {
         "requirementIds": ["r1"],
         "dataTypeIds": ["dt-recipe"]
