@@ -250,6 +250,12 @@ Rejected: session-side completion (the emitted artifact could not say whether it
 off); an `"open-accepted"` type value (a state in the realization vocabulary); a general
 `description` field (promote-on-evidence — closed realizations derive their render).
 
+**Update 2026-07-26 (C4 transcription finding 12 — stale T4/T5 queue lines; ratified in
+conversation):** incorporated. T4's `do-ui` branch and T5's `show` branch queue **T15 (component
+formation) before T12**, as the onboarding diagram already showed — the two prose Queues lines
+predated T15 (2026-06-07) and were never updated. Doc-only fix; the catalog transcribed the diagram's
+routing from the start.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -461,7 +467,7 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   Answer); `free-text` fallback if the words aren't already there.
 - **Mutation:** sets the requirement's `description` (verb/object), linked to the Answer.
 - **Queues:** if `do-data`, **T6** (attach a data type — the requirement is data-backed by
-  definition of the cell). If `do-ui`, **T12** (component-realization) directly — no data attach
+  definition of the cell). If `do-ui`, **T15** (component formation), then T12 — no data attach
   step; any accompanying data flow rides a peer `read` requirement fanned out at T3.5.
 
 ### T5 — Define a passive/display requirement (its plan) and attach data if data-bound  *(generalized 2026-05-31; covers `show` and `read`)*
@@ -475,9 +481,9 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Mutation:** sets the requirement's `description` (the plan). Dataless for `show`; data
   binding lives on the component for `read`.
 - **Queues:** if `read`, **T6** (attach a data type — the requirement is data-backed). If `show`,
-  the **component-realization step (T12)** directly — composing content blocks
-  (heading / paragraph / infoBox / …) as `contentNodes` on the fulfilling component (DQ-5 / DQ-7).
-  Under A′, content lives on the component, **not** on this requirement.
+  **T15** (component formation), then the component-realization step (T12) — composing content
+  blocks (heading / paragraph / infoBox / …) as `contentNodes` on the fulfilling component
+  (DQ-5 / DQ-7). Under A′, content lives on the component, **not** on this requirement.
 
 ### T6 — Attach a data type to a data-bound requirement (`do-data` or `read`)  *(extrapolated; generalized 2026-05-31)*
 

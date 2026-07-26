@@ -126,6 +126,9 @@ as **DQ-50**; the rest await triage like the step-1 batch._
     postdating that prose) must run first, and the onboarding diagram routes do-ui/show
     through T15. Transcribed per the diagram; the two queue lines in the flow doc want
     updating.
+    **RESOLVED 2026-07-26**: transcription ratified — the two Queues lines (T4 `do-ui`, T5
+    `show`) now route through T15 (component formation) before T12, matching the onboarding
+    diagram. Doc-only fix; catalog and diagram already agreed.
 13. **T16 is unreachable — no step elicits its routing.** Its trigger defers to T6
     ("reached from T6 when the read's source is an aggregation across many writers or a
     derivation"), but T6's option set (existing / new / already-on-network / skip) has no

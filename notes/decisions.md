@@ -3385,3 +3385,23 @@ no-data-input pattern unchanged (their outcome now *records* itself). No bearing
   `openDescription`, `acceptedAsTerminal: true`. **[done 2026-07-25]**
 - `builder/transcription-notes.md` — finding 11 marked resolved. **[done 2026-07-25]**
 - `README.md` pointers — at wrap-up. **[done 2026-07-25]**
+
+## 2026-07-26 — T4/T5's non-data branches route through T15 before T12 (transcription finding 12; stale prose corrected)
+
+**Surfaced by the C4 step-2 catalog pass** (`builder/transcription-notes.md` finding 12), ratified in
+conversation. T4's and T5's Queues lines sent the non-data branches (`do-ui`, `show`) to "T12
+directly" — prose written before T15 (component formation) existed (2026-06-07) and never updated.
+You cannot realize a component before one is formed, and skipping T15 would skip its marquee call for
+`do-ui` (the one-vs-two choice when an input feeds a read) and the reuse decision for `show`. The
+flow doc's own onboarding diagram already routed both through T15; the catalog transcribed the
+diagram. **Ratified: the transcription is right — the two prose lines updated to queue T15, then
+T12.** Doc-only; no schema, types, or fixture change.
+
+### To apply
+
+- `notes/wizard-flow.md` — the two Queues lines (T4 line ~464, T5 line ~477) reroute through T15;
+  update log entry. **[done 2026-07-26]**
+- `../appspec-wizard` — `t4-user-action.ts` / `t5-display.ts` transcription-note comments replaced
+  by the ruling (routing already correct). **[done 2026-07-26]**
+- `builder/transcription-notes.md` — finding 12 marked resolved. **[done 2026-07-26]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.
