@@ -256,6 +256,17 @@ formation) before T12**, as the onboarding diagram already showed — the two pr
 predated T15 (2026-06-07) and were never updated. Doc-only fix; the catalog transcribed the diagram's
 routing from the start.
 
+**Update 2026-07-26 (C4 transcription finding 13 — T16's elicited routing; ratified in
+conversation):** incorporated. T6 gains a **read-serving follow-up**, asked for **every** `read`
+after the type question: **direct** (proceed as usual) / **gathered across everyone** (→ T16,
+appview species) / **worked out by the app** (→ T16, computed species). T16's trigger now names
+this route — previously it deferred to T6 while T6's option set had no such branch, leaving T16
+unreachable except by driver routing (the DQ-48 category: a producing-template gap). A fifth T6
+menu option was rejected — serving is orthogonal to *which thing* (#6's aggregated read binds
+`dt-review`, an existing-in-spec type, so one single-choice menu cannot carry both answers). The
+follow-up composes with the type question (`dataTypeIds` from T6, `methodIds` from T16 — the
+#6/#9 fixture shape); an external publisher's own aggregation (#5) answers **direct**.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -503,6 +514,19 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   requirement edge — the data-modeling sub-flow (T7/T8/T9) does **not** run; the field projection
   accretes at T12 (DQ-19), and topology follows the read (`read-appview` for the typical live
   external read, T13). A `skip for now` writes nothing (session ledger).
+- **Read-serving follow-up (finding 13, 2026-07-26 — asked for every `read`):** after the type
+  question is answered (any attaching branch; a `skip for now` defers this too), a `read`
+  requirement gets one more `closed-choice` question: is this read **direct** (read straight from
+  the records — the common case; proceed as usual), **gathered across everyone** (the app must
+  assemble it cross-repo → queue **T16**, appview species), or **worked out by the app** (the app
+  derives values present in no source record → queue **T16**, computed species)? *(phrasing TBD)*
+  This is T16's elicited routing — its trigger deferred to T6, but no option expressed it, so T16
+  was unreachable except by driver routing. The follow-up composes with (never replaces) the type
+  question: the method-served read keeps its `dataTypeIds` edge, and T16 adds the `methodIds` edge
+  (the #6/#9 shape — both fixtures carry both). NB a read served by an external publisher's own
+  infrastructure (#5's Bluesky feed) is **direct** here — T16 authors *this app's* method; the
+  external service's aggregation is its business (topology `read-appview` via T13, no `methods[]`
+  node).
 
 ### T7 — Is this a thing you keep several of?  *(directly grounded — verbatim in decisions.md)*
 
@@ -1110,9 +1134,9 @@ aggregated across everyone" — collect/merge existing records) and a **computed
 my interests with similar users" — derive values present in no source record). The first template to
 author a `methods[]` node.
 
-- **Trigger:** a `read` requirement whose data arrives via a server-side method (the co-spec names a
-  query, e.g. `getReviewsForPlace`, `getRecommendations`), reached from T6 when the read's source is an
-  aggregation across many writers **or** a derivation over one-or-more data corpora. A direct read of a
+- **Trigger:** a `read` requirement whose data arrives via a server-side method, reached from **T6's
+  read-serving follow-up** (finding 13, 2026-07-26): *gathered across everyone* routes here as the
+  appview species, *worked out by the app* as the computed species. A **direct** read of a
   single-writer / external type does **not** fire T16 — it binds the data type as usual.
 - **Step 1 — declare the method:**
   - **name** (`free-text`, re-supplied — `getReviewsForPlace` / `getRecommendations`) + **kind**
@@ -1193,16 +1217,17 @@ flowchart TD
   Worklist -. ≥2 views .-> T10["T10: navigation sub-flow (chrome)"]
   Worklist -. list component .-> T11["T11: parameter edge — drill-down / input→read"]
   Worklist -. input + separate read .-> T11
-  Worklist -. read served by aggregation .-> T16["T16: author appview query method + bind"]
+  T6 -.->|"read follow-up: gathered / worked out"| T16["T16: author appview query method + bind"]
   T10 --> Worklist
   T11 --> Worklist
   T16 --> Worklist
 ```
 
-Navigation, parameter wiring, and method authoring (T10/T11/T16) are worklist-driven off graph state
-(≥2 views; a collection component; a `do-ui` input realized separately from the read it drives; or a
-read served by an appview aggregation) — not part of the answer→requirement onboarding path, since
-they are view-level / cross-component / aggregation structure.
+Navigation and parameter wiring (T10/T11) are worklist-driven off graph state (≥2 views; a
+collection component; a `do-ui` input realized separately from the read it drives) — not part of the
+answer→requirement onboarding path, since they are view-level / cross-component structure. Method
+authoring (T16) is queued from **T6's read-serving follow-up** (finding 13, 2026-07-26) — its
+routing is an elicited answer, not graph state.
 
 ## Open questions specific to the flow
 

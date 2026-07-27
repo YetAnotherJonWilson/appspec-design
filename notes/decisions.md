@@ -3405,3 +3405,45 @@ T12.** Doc-only; no schema, types, or fixture change.
   by the ruling (routing already correct). **[done 2026-07-26]**
 - `builder/transcription-notes.md` — finding 12 marked resolved. **[done 2026-07-26]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-07-26 — T6 gains a read-serving follow-up, asked for every read: T16's elicited routing (transcription finding 13)
+
+**Surfaced by the C4 step-2 catalog pass** (`builder/transcription-notes.md` finding 13), ratified in
+conversation. T16 — the only template that authors a `methods[]` node — was **unreachable**: its
+trigger said "reached from T6 when the read's source is an aggregation … or a derivation," but T6's
+option set (existing / new / already-on-network / skip) had no such branch. The hand-simulated runs
+never noticed (the co-spec named the query and the human went there); a product user has no co-spec,
+so the #6/#9 layer could never be authored. The transcription marked T16 `queuedOnly` to keep the gap
+visible. The DQ-48 category: a producing-template gap.
+
+**The ruling — a follow-up on T6's `read` branch, asked for every read.** After the type question is
+answered, a `read` requirement gets one more `closed-choice` question: **direct** (read straight from
+the records — the common case; proceed as usual) / **gathered across everyone** (→ T16, appview
+species) / **worked out by the app** (→ T16, computed species). One cheap question in the common
+case — the accepted T17-manual-default posture; no gating heuristic (any "only ask when plausibly
+needed" test would be inference, barred by the no-AI-parsing principle).
+
+Rejected: **a fifth T6 menu option** (the literal DQ-48 fix shape) — serving is orthogonal to *which
+thing*: #6's aggregated read binds `dt-review`, an existing-in-spec type, so one single-choice menu
+cannot carry both answers; **staying `queuedOnly`** — honest but defeats the product (method
+authoring unreachable).
+
+**Scope:** the follow-up **composes with** the type question — a method-served read keeps its
+`dataTypeIds` edge from T6 and T16 adds `methodIds` (the shape both fixtures already carry). A read
+served by an external publisher's own infrastructure (#5's Bluesky feed) answers **direct** — T16
+authors *this app's* method; the external aggregation is the publisher's business (topology
+`read-appview` via T13, no `methods[]` node). A `skip for now` defers the follow-up with the type
+question. T16 stays trigger-empty in the catalog (`queuedOnly` — its routing is an elicited answer,
+not graph state), now with a real route in. Discharges the finding-9 scope note's anticipation ("the
+day T16 becomes reachable"). No schema or fixture change (#6/#9 already carry both edges).
+
+### To apply
+
+- `notes/wizard-flow.md` — T6 gains the read-serving follow-up bullet; T16's trigger names the
+  route; onboarding diagram edge re-sourced from T6; the worklist-driven prose drops T16; update
+  log entry. **[done 2026-07-26]**
+- `../appspec-wizard` — `t6-attach-data.ts`: `readServing?` on the answer shape, queues route T16,
+  prompt + notes updated; `t16-method.ts`: header comment replaced by the ruling (`queuedOnly`
+  stays); typecheck + tests. **[done 2026-07-26]**
+- `builder/transcription-notes.md` — finding 13 marked resolved. **[done 2026-07-26]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.

@@ -134,6 +134,12 @@ as **DQ-50**; the rest await triage like the step-1 batch._
     derivation"), but T6's option set (existing / new / already-on-network / skip) has no
     such branch. Transcribed `queuedOnly` (explicit driver routing); the DQ-48 category — a
     producing-template gap, likely a T6 option or follow-up.
+    **RESOLVED 2026-07-26** (`decisions.md`): a **read-serving follow-up** on T6, asked for
+    every read after the type question — direct / gathered across everyone (→ T16 appview) /
+    worked out by the app (→ T16 computed). Composes with the type question (`dataTypeIds`
+    from T6 + `methodIds` from T16, the #6/#9 fixture shape); #5-style external reads answer
+    direct. A fifth menu option rejected (serving is orthogonal to which thing). Flow +
+    catalog updated; T16 stays trigger-empty (`queuedOnly`) with a real route in.
 14. **T17's trigger is co-spec-driven, which a product doesn't have.** The flow fires T17
     only "when the co-spec says this owned type's records come from a non-manual source"
     ("the common case never reaches T17") — yet its own option set carries the manual
