@@ -146,6 +146,10 @@ as **DQ-50**; the rest await triage like the step-1 batch._
     default "I add them myself". Without a co-spec the engine must either ask every owned
     type (transcribed — the manual default answers it away, one extra question for the
     common case) or have no path to non-manual origins. Wants a ruling on which is intended.
+    **RESOLVED 2026-07-27** (`decisions.md`): ask every owned type — T13 queues T17 for each
+    `source:"new"` type; the manual default answers it away in one step (the posture finding 13
+    reused; a gating heuristic would be barred inference). Ratifies the transcription as-is;
+    doc-only fix to T13's Queues line and T17's trigger.
 15. **Existing-lexicon types' `cardinality` has no eliciting step.** T6's
     already-on-network branch skips the whole data-modeling sub-flow (T7–T9), yet emitted #5
     carries `cardinality:"collection"` — nothing asks it. (Topology is fine: T13 still fires

@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-07-25._
+_Updated 2026-07-27._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -59,7 +59,50 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-25 (latest) — finding 11 ratified: an open realization records both its halves in the
+**2026-07-27 (latest) — finding 14 ratified: T17 is queued for every owned type; findings 15, 16
+& 18 + DQ-50 remain.** One step-2 finding closed in conversation. **Finding 14** (ruling): T17
+(record origin) fired only "when the co-spec says this owned type's records come from a non-manual
+source" — but the co-spec is a design-time artifact of the worked examples; a product run has none,
+so the conditional trigger left no path to seeded/generated/community origins. Ratified: **T13
+queues T17 for every owned (`source:"new"`) type**; the manual default "I add them myself" answers
+it away in one step, so the common case costs one extra question, writes no `origin`, and lands in
+the session asked/answered ledger (finding 10 already listed it as an asked outcome). This is the
+posture finding 13's ruling named ("the accepted T17-manual-default posture"); a gating heuristic
+was rejected as inference barred by the no-AI-parsing principle. Ratifies the transcription's
+existing behavior — the catalog queued T17 this way from the start, so the fix is doc-only (T13's
+Queues line + T17's trigger + update-log entry in the flow; ruling comments in `t13-topology.ts` /
+`t17-origin.ts`); no schema, code, or fixture change; typecheck + all 55 tests clean; finding 14
+marked resolved. **Next: triage findings 15, 16 & 18 (next in order: 15 — existing-lexicon types'
+`cardinality` has no eliciting step; 16 is doc-wording; 15/18 want rulings) and ratify DQ-50 —
+step 3 stays blocked on DQ-50.** No example ran; schema ⇄ flow ⇄ decisions in sync as of
+2026-07-27.
+
+**2026-07-26 — findings 12 + 13 ratified: T4/T5's non-data branches route through T15,
+and T6 gains the read-serving follow-up that makes T16 reachable; findings 14–16 & 18 + DQ-50
+remain.** Two step-2 findings closed in conversation. **Finding 12** (doc-wording): T4's `do-ui`
+and T5's `show` Queues lines said "T12 directly" — prose predating T15 (2026-06-07); both now
+route **T15 (component formation), then T12**, as the onboarding diagram always showed; doc-only,
+the catalog transcribed the diagram from the start. **Finding 13** (ruling): T16 — the only
+template that authors a `methods[]` node — was unreachable: its trigger deferred to T6, whose
+option set (existing / new / already-on-network / skip) had no aggregation/derivation branch (the
+DQ-48 category, a producing-template gap; the hand-simulated runs never noticed because the
+co-spec named the query, and a product has no co-spec). Ratified: a **read-serving follow-up** on
+T6, asked for **every** read after the type question — *direct* (the common case; proceed) /
+*gathered across everyone* (→ T16, appview species) / *worked out by the app* (→ T16, computed
+species). A fifth T6 menu option was rejected — serving is orthogonal to *which thing* (#6's
+aggregated read binds `dt-review`, an existing-in-spec type, so one single-choice menu can't carry
+both answers). The follow-up composes with the type question (`dataTypeIds` from T6 + `methodIds`
+from T16 — the shape #6/#9 already carry, so no schema or fixture change); #5-style reads served
+by an external publisher's own infrastructure answer *direct* (T16 authors *this* app's method;
+topology `read-appview` rides T13). Propagated same day: flow (T6 follow-up bullet, T16 trigger,
+diagram + worklist prose, two update-log entries), catalog (`t4`/`t5` notes; `t6` answer shape +
+routing + prompt; `t16` header — `queuedOnly` stays, the routing is an elicited answer, not graph
+state); typecheck + all 55 tests clean; both findings marked resolved. **Next: triage findings
+14–16 & 18 (next in order: 14 — T17's trigger is co-spec-driven, which a product doesn't have; 16
+is doc-wording; 14/15/18 want rulings) and ratify DQ-50 — step 3 stays blocked on DQ-50.** No
+example ran; schema ⇄ flow ⇄ decisions in sync as of 2026-07-26.
+
+**2026-07-25 — finding 11 ratified: an open realization records both its halves in the
 document — `acceptedAsTerminal` + `openDescription`; findings 12–16 & 18 + DQ-50 remain.**
 Ratified in conversation: an open realization (`componentType:"open"`) is a blocking hole by default,
 and the user's block-or-accept sign-off now lands **in the document** as
@@ -566,7 +609,7 @@ DQ-49 (2026-07-04, the composite slot contract); the 2026-05-31
 four-category refactor is still the foundational *conceptual* entry) and the matched `schema/v0.md` +
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one (22 templates,
 T0–T20 incl. T3.5). Before delegating any future run, confirm the flow reflects the latest ratified decisions
-(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-25**).
+(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-26**).
 **One unratified decision is queued (DQ-50); no example is queued or expected to block.** The active work is
 **`builder/README.md`** (roadmap C4 — the five-step implementation plan; steps 1 and 2 done, step-1
 findings all resolved, step-2 findings 9, 10, 11, and 17 resolved (latest 2026-07-25); the code lives in

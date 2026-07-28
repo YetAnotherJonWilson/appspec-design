@@ -3447,3 +3447,35 @@ day T16 becomes reachable"). No schema or fixture change (#6/#9 already carry bo
   stays); typecheck + tests. **[done 2026-07-26]**
 - `builder/transcription-notes.md` — finding 13 marked resolved. **[done 2026-07-26]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-07-27 — T17 queued for every owned type: the trigger loses its co-spec dependence (transcription finding 14)
+
+**Surfaced by the C4 step-2 catalog pass** (`builder/transcription-notes.md` finding 14), ratified in
+conversation. The flow fired T17 (record origin) only "when the co-spec says this owned type's
+records come from a non-manual source" — yet its own option set carries the manual default "I add
+them myself." The co-spec is a design-time artifact of the worked examples; a product run has none,
+so the conditional trigger left no path to seeded/generated/community origins at all.
+
+**The ruling — T13 queues T17 for every owned (`source:"new"`) type.** The manual default answers it
+away in one step, so the common case (groceries, reviews, ratings) costs one extra question and
+writes no `origin`; the outcome lives in the session asked/answered ledger (finding 10, which
+already listed T17's manual default as an asked outcome). This is the posture finding 13's ruling
+already named for T6's read-serving follow-up — "the accepted T17-manual-default posture" — and the
+same principle bars the alternative: any "only ask when plausibly non-manual" gate would be
+inference over free text, barred by the no-AI-parsing principle.
+
+Rejected: **keeping the conditional trigger** — non-functional without a co-spec (no route to
+non-manual origins); **a gating heuristic** — barred as above.
+
+**Scope:** ratifies the transcription's existing behavior — the catalog queued T17 for every owned
+type from the start (T13's queues, session-guarded in T17's trigger). Doc-only; no schema, code, or
+fixture change.
+
+### To apply
+
+- `notes/wizard-flow.md` — T13's Queues line and T17's trigger reworded to ask-everyone; update log
+  entry. **[done 2026-07-27]**
+- `../appspec-wizard` — `t13-topology.ts` / `t17-origin.ts` transcription-note comments replaced by
+  the ruling (behavior already correct); typecheck + tests. **[done 2026-07-27]**
+- `builder/transcription-notes.md` — finding 14 marked resolved. **[done 2026-07-27]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.

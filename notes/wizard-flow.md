@@ -267,6 +267,16 @@ menu option was rejected — serving is orthogonal to *which thing* (#6's aggreg
 follow-up composes with the type question (`dataTypeIds` from T6, `methodIds` from T16 — the
 #6/#9 fixture shape); an external publisher's own aggregation (#5) answers **direct**.
 
+**Update 2026-07-27 (C4 transcription finding 14 — T17 asked for every owned type; ratified in
+conversation):** incorporated. T17's trigger was co-spec-driven ("when the co-spec says this owned
+type's records come from a non-manual source") — a signal a product run doesn't have, leaving no
+path to non-manual origins. Ratified: T13 queues **T17 for every owned type**; the manual default
+"I add them myself" answers it away in one step, so the common case costs one extra question — the
+posture finding 13's ruling already named ("the accepted T17-manual-default posture"), and a gating
+heuristic would be inference, barred by the no-AI-parsing principle. The catalog queued it this way
+from transcription, and the session ledger already carried the manual default as an asked outcome
+(finding 10). Doc-only fix — T13's Queues line and T17's trigger.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -671,8 +681,8 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   (`methods[].served:"appview"`). `read-appview` (reading someone *else's* appview, #5) stays — it is
   external-read provenance, a different thing.
 - **Mutation:** sets `dataTypes[].topology` on the type.
-- **Queues:** T9 (add fields) if not yet entered; **T17 (record origin)** when the co-spec says this
-  owned type's records come from a non-manual source. Mixed-topology apps (e.g. shared lists +
+- **Queues:** T9 (add fields) if not yet entered; **T17 (record origin)** for every owned type —
+  the manual default answers it away in one step (finding 14). Mixed-topology apps (e.g. shared lists +
   per-user settings) are the normal case — each type's topology is set independently.
 
 ### T14 — Set the data type's merge identity (only for multi-writer-merge)  *(grounded — decisions.md 2026-05-28 / DQ-9; collapsed to one step per the subtractive identity ratification, 2026-05-30, which supersedes DQ-13)*
@@ -714,12 +724,13 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 
 ### T17 — Declare a data type's record origin (non-manual: seeded / generated / community) + its corpus + per-record provenance  *(grounded — decisions.md 2026-06-14 / DQ-30 + 2026-06-26 / DQ-38 + 2026-06-26 / DQ-40 + 2026-06-27 / DQ-41; resolves OQ6, discharges DQ-27)*
 
-- **Trigger:** an **owned** DataType node (`source:"new"`) whose co-spec says its records come from a
-  **non-manual** source — they are **materialized into this editable collection** from somewhere. Queued by
-  T13; a peer of T13/T14 in the data-modeling sub-flow. **Not fired for manually-authored types** — manual is
-  the unmarked default (no `origin`), so the common case (groceries, reviews, ratings) never reaches T17.
-  **Not fired for live-external reads** — those are `topology:"read-appview"` (T13), read-only and not
-  materialized, a different thing.
+- **Trigger:** an **owned** DataType node (`source:"new"`). Queued by T13 for **every** owned type
+  (finding 14, 2026-07-27 — the trigger was previously co-spec-driven, a signal a product run doesn't
+  have); a peer of T13/T14 in the data-modeling sub-flow. The common case (groceries, reviews, ratings)
+  answers the manual default **"I add them myself"** and moves on — one question, no `origin` written,
+  the outcome held in the session ledger (finding 10). A non-manual answer means the records are
+  **materialized into this editable collection** from somewhere. **Not fired for live-external reads** —
+  those are `topology:"read-appview"` (T13), read-only and not materialized, a different thing.
 - **Prompt:** "Where do this type's records come from?" → default **"I add them myself"** (manual; leave
   `origin` absent) vs three non-manual origins (DQ-38):
   - **"seeded from an external source"** — one external feed/source streams records in (#8). (DQ-30)
