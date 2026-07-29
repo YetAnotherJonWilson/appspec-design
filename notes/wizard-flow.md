@@ -277,6 +277,18 @@ heuristic would be inference, barred by the no-AI-parsing principle. The catalog
 from transcription, and the session ledger already carried the manual default as an asked outcome
 (finding 10). Doc-only fix — T13's Queues line and T17's trigger.
 
+**Update 2026-07-27 (C4 transcription finding 15 — existing-lexicon cardinality; ratified in
+conversation):** incorporated. T6's already-on-network branch skips T7–T9, so nothing elicited the
+type's `cardinality` — yet the schema requires it, #5/#9 emit it, and T11's parameterizes trigger
+consumes it. Ratified: **T12 snapshots it from the consulted lexicon**, alongside the DQ-19 field
+projection — the record-key scheme decides (`literal:self` ⇒ singleton, else collection), written
+once on the first binding. Never asked: the published lexicon owns the shape (the very reason T9
+is skipped), so the wizard reads the fact rather than asking the user to state someone else's —
+the finding-14 ask-everyone posture applied where the answer was the user's call; this one isn't.
+A silent `collection` default was rejected (no-silent-default, DQ-8's posture), as was making the
+slot optional for these types (both fixtures carry it; T11 consumes it regardless of source). No
+schema shape or fixture change.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -522,8 +534,10 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   elicited it): capture/pick the published lexicon's **NSID**, create the type node with
   `source:"existing-lexicon"` + `lexicon.nsid` and **empty `fields[]`**, and write the same
   requirement edge — the data-modeling sub-flow (T7/T8/T9) does **not** run; the field projection
-  accretes at T12 (DQ-19), and topology follows the read (`read-appview` for the typical live
-  external read, T13). A `skip for now` writes nothing (session ledger).
+  accretes at T12 (DQ-19), `cardinality` is likewise **not asked** — T12 snapshots it from the
+  consulted lexicon's record-key scheme (finding 15, 2026-07-27) — and topology follows the read
+  (`read-appview` for the typical live external read, T13). A `skip for now` writes nothing
+  (session ledger).
 - **Read-serving follow-up (finding 13, 2026-07-26 — asked for every `read`):** after the type
   question is answered (any attaching branch; a `skip for now` defers this too), a `read`
   requirement gets one more `closed-choice` question: is this read **direct** (read straight from
@@ -1069,7 +1083,11 @@ It runs after a view's requirements are defined and before T12 realizes each com
   consults the published lexicon (`lexicon.nsid`) live and offers its fields as
   a `select-from-prior`-style picker; the user picks which fields this component shows; each pick is
   snapshotted to the type's `fields[]` as a v0 closed-set field type (the union over all binding
-  components). Only the projection persists — the lexicon is neither embedded nor re-resolved
+  components). The same consultation **snapshots the type's `cardinality`** (finding 15,
+  2026-07-27): the lexicon's record-key scheme decides — `literal:self` ⇒ singleton, else
+  collection — written once, on the first binding (T7 never runs for these types; the published
+  lexicon owns the shape, so the wizard reads the fact rather than asking the user to state it).
+  Only the projection persists — the lexicon is neither embedded nor re-resolved
   downstream. A picked field whose lexicon construct the closed field-type set cannot express
   (union/facet/blob-embed) is what would force a field-type extension — deferred until a real
   binding needs it.

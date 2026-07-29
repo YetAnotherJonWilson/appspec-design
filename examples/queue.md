@@ -64,7 +64,7 @@ blocks is still useful.
 building the new wizard (plan + findings in `builder/`; the code in the sibling `../appspec-wizard` repo,
 private/local-only, as of 2026-07-11). Step 2 (the template catalog) is DONE — 26 modules in
 `../appspec-wizard/src/templates/`, typecheck clean, every trigger evaluated over the 17 fixture AppSpecs
-(`npm test`). The step-2 findings triage is UNDERWAY — seven of ten resolved: finding 17 (2026-07-21, T9's
+(`npm test`). The step-2 findings triage is UNDERWAY — eight of ten resolved: finding 17 (2026-07-21, T9's
 third elicitation beat — required or optional per field), finding 9 (2026-07-22, Option C — a
 data-bound requirement records its own `dataTypeIds`/`methodIds` edge, methods symmetric; written at
 T6/T8/T16, copied by T15 onto component bindings; the session holding pens dissolved), finding 10
@@ -80,13 +80,20 @@ prose predated T15), and finding 13 (2026-07-26 — T6 gains a **read-serving fo
 every read after the type question: direct / gathered across everyone → T16 appview / worked out by
 the app → T16 computed — T16's elicited routing, making the only `methods[]`-authoring template
 reachable; `dataTypeIds` from T6 + `methodIds` from T16, the #6/#9 fixture shape; #5-style external
-reads answer direct), and finding 14 (2026-07-27 — T13 queues **T17 for every owned type**; the
+reads answer direct), finding 14 (2026-07-27 — T13 queues **T17 for every owned type**; the
 manual default "I add them myself" answers it away in one step, replacing the co-spec-driven trigger
-a product run can't evaluate; ratifies the transcription as-is, doc-only). Next: the user triages
-the remaining step-2 findings (15, 16, 18,
-`builder/transcription-notes.md` — 16 is doc-wording; 15/18 want rulings; **next in order: 15** —
-existing-lexicon types' `cardinality` has no eliciting step, T6's already-on-network branch skips
-T7–T9 yet emitted #5 carries `cardinality:"collection"`) and
+a product run can't evaluate; ratifies the transcription as-is, doc-only), and finding 15
+(2026-07-27 — an existing-lexicon type's `cardinality` is **snapshotted from the consulted lexicon
+at T12**, alongside the DQ-19 field projection, never asked: the record-key scheme decides,
+`literal:self` ⇒ singleton, else collection, write-once on the first binding; the lexicon owns the
+shape, so the wizard reads the fact rather than asking the user to state someone else's;
+`LexiconFieldPick.cardinality` + the T12 mutation in the catalog; no schema shape or fixture
+change). Next: the user triages
+the remaining step-2 findings (16 and 18,
+`builder/transcription-notes.md` — **next in order: 16**, doc-wording — T3's two-question
+elicitation understates two of its own exits (answer-zero and read+UI fan-out), both already
+transcribed, wanting flow wording; then 18, wanting a ruling — T18's inbox/resolver components
+bind requirements nobody authors) and
 ratifies DQ-50 (worklist ordering, `notes/decisions-queue.md` — the one open queue item, queued
 2026-07-18 exactly as step 2 predicted); step 3 (the worklist engine + replay harness) is blocked on
 DQ-50.** On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified

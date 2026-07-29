@@ -3479,3 +3479,46 @@ fixture change.
   the ruling (behavior already correct); typecheck + tests. **[done 2026-07-27]**
 - `builder/transcription-notes.md` — finding 14 marked resolved. **[done 2026-07-27]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-07-27 — Existing-lexicon cardinality is snapshotted from the published lexicon at T12 (transcription finding 15)
+
+**Surfaced by the C4 step-2 catalog pass** (`builder/transcription-notes.md` finding 15), ratified in
+conversation. T6's already-on-network branch skips the whole data-modeling sub-flow (T7–T9), so
+nothing ever elicits an existing-lexicon type's `cardinality` — yet the schema requires it, both
+fixtures that use the branch (#5 `dt-post`, #9 `dt-follow`) emit `cardinality:"collection"`, and it
+is consumed downstream (T11's parameterizes trigger fires only for collection types — #5 is exactly
+that case). The transcription left it unset on the working type, a visible hole.
+
+**The ruling — snapshot it from the published lexicon at T12, never ask.** The reason T9 is skipped
+for these types is that the published lexicon owns the shape (DQ-19); cardinality is part of that
+same shape, and an ATProto lexicon encodes it — a record type declares its record-key scheme, and
+`literal:self` means one record per user (singleton, e.g. a Bluesky profile) while the ordinary
+`tid` key means many (collection). T12 already posits a live consultation of the lexicon as the
+field-picker source; the same lookup snapshots `cardinality` onto the type alongside the field
+projection (write-once — a later binding of the same type finds it set). Between T6 and T12 the
+working type carries the same kind of hole its `fields[]` already does.
+
+Rejected: **an extra T6 question** (the finding-14 ask-everyone posture) — that posture applied
+where the answer was the user's call (origin); here the user would be asked to state a fact about
+someone else's lexicon, which they can get wrong, and T7's phrasing ("a thing you keep several
+of?") doesn't even fit external reads the user keeps nothing of; **a silent `collection` default**
+— fights the no-silent-default convention (DQ-8's posture); **making `cardinality` optional for
+existing-lexicon types** — both fixtures carry it and T11 consumes it regardless of source, so the
+hole would just move downstream.
+
+**Scope:** no schema shape change (`cardinality` stays required at emission) and no fixture change
+(#5/#9 already say `collection`, matching their lexicons' record keys). The live consultation
+remains an authoring-time-only dependency, exactly as DQ-19 bounded it — nothing new is resolved
+downstream; the snapshot persists in the self-contained document.
+
+### To apply
+
+- `schema/v0.md` — the `cardinality` line's comment names the second setter: T7 for
+  `source:"new"`, T12-snapshot for `source:"existing-lexicon"`. **[done 2026-07-27]**
+- `notes/wizard-flow.md` — T6's already-on-network mutation notes cardinality is not asked; T12's
+  DQ-19 projection bullet gains the snapshot; update log entry. **[done 2026-07-27]**
+- `../appspec-wizard` — `t12-realization.ts`: `LexiconFieldPick` carries the snapshotted
+  `cardinality`, the mutation writes it write-once; `t6-attach-data.ts` / `support.ts`
+  transcription-note comments replaced by the ruling; typecheck + tests. **[done 2026-07-27]**
+- `builder/transcription-notes.md` — finding 15 marked resolved. **[done 2026-07-27]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.

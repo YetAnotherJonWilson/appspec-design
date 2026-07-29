@@ -59,7 +59,27 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-27 (latest) — finding 14 ratified: T17 is queued for every owned type; findings 15, 16
+**2026-07-27 (latest) — finding 15 ratified: existing-lexicon `cardinality` is snapshotted from
+the lexicon at T12; findings 16 & 18 + DQ-50 remain.** One step-2 finding closed in conversation.
+**Finding 15** (ruling): T6's already-on-network branch skips T7–T9, so nothing elicited an
+existing-lexicon type's `cardinality` — yet the schema requires it, #5/#9 emit
+`cardinality:"collection"`, and T11's parameterizes trigger consumes it. Ratified: **T12 snapshots
+it from the consulted lexicon**, alongside the DQ-19 field projection — the record-key scheme
+decides (`literal:self` ⇒ singleton, else collection), written once on the first binding. Never
+asked: the published lexicon owns the shape (the very reason T9 is skipped), so the wizard reads
+the fact rather than asking the user to state someone else's — the finding-14 ask-everyone posture
+applied where the answer was the user's call; this one isn't. Rejected: an extra T6 question, a
+silent `collection` default (no-silent-default, DQ-8's posture), and making the slot optional for
+these types (the hole would just move downstream to T11). Applied: schema `cardinality` comment
+names both setters; flow T6/T12 + update-log entry; catalog `LexiconFieldPick.cardinality` + the
+T12 write-once mutation, ruling comments in `t6-attach-data.ts`/`support.ts`; no schema shape or
+fixture change (#5/#9 already match their lexicons' record keys); typecheck + all 55 tests clean;
+finding 15 marked resolved. **Next: triage findings 16 & 18 (next in order: 16 — doc-wording, T3's
+two-question elicitation understates its answer-zero and fan-out exits; then 18 — a ruling, T18's
+inbox/resolver components bind requirements nobody authors) and ratify DQ-50 — step 3 stays
+blocked on DQ-50.** No example ran; schema ⇄ flow ⇄ decisions in sync as of 2026-07-27.
+
+**2026-07-27 — finding 14 ratified: T17 is queued for every owned type; findings 15, 16
 & 18 + DQ-50 remain.** One step-2 finding closed in conversation. **Finding 14** (ruling): T17
 (record origin) fired only "when the co-spec says this owned type's records come from a non-manual
 source" — but the co-spec is a design-time artifact of the worked examples; a product run has none,

@@ -155,6 +155,13 @@ as **DQ-50**; the rest await triage like the step-1 batch._
     carries `cardinality:"collection"` — nothing asks it. (Topology is fine: T13 still fires
     and `read-appview` is the expected answer.) Transcribed with `cardinality` left unset on
     the working type — visible as a hole rather than silently defaulted.
+    **RESOLVED 2026-07-27** (`decisions.md`): T12 snapshots it from the consulted lexicon,
+    alongside the DQ-19 field projection — the record-key scheme decides (`literal:self` ⇒
+    singleton, else collection), write-once on the first binding. Never asked: the published
+    lexicon owns the shape (the reason T9 is skipped), so the wizard reads the fact rather
+    than asking the user to state someone else's. Schema comment + flow T6/T12 + catalog
+    (`LexiconFieldPick.cardinality`, T12 mutation) updated; no shape or fixture change
+    (#5/#9 already carry `collection`).
 16. **T3's two-question elicitation understates two of its own exits.** (a) Answer-zero: an
     answer may classify to nothing, but neither structural question offers that exit —
     transcribed as an explicit variant. (b) Fan-out: a read+UI intent classifies into TWO
