@@ -167,6 +167,12 @@ as **DQ-50**; the rest await triage like the step-1 batch._
     transcribed as an explicit variant. (b) Fan-out: a read+UI intent classifies into TWO
     cells, but T3.5's mutation says "type from T3" (singular) — transcribed as per-piece
     types defaulting to the classification cells in order. Both want doc wording.
+    **RESOLVED 2026-07-28** (`decisions.md`): both exits become stated escape choices offered
+    alongside the two questions — "neither — record it and move on" (answer-zero) and "both —
+    this reads data and has me act on it" (fan-out, classifying into read then do-ui, in that
+    order). T3.5's mutation line now reads per-requirement types defaulting to the
+    classification cells in order. Flow T3/T3.5 + update log; the catalog already accepted
+    both answer variants, so only the both choice joined its offered list — no behavior change.
 17. **T9 never elicits a field's `required` flag.** The interaction principles name
     optionality as structural guidance, and every emitted field carries `required` — but
     T9's steps elicit only name → type. Carried in the answer shape pending a ruling on

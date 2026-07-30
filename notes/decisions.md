@@ -3522,3 +3522,46 @@ downstream; the snapshot persists in the self-contained document.
   transcription-note comments replaced by the ruling; typecheck + tests. **[done 2026-07-27]**
 - `builder/transcription-notes.md` — finding 15 marked resolved. **[done 2026-07-27]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-07-28 — T3's answer-zero and fan-out become stated escape choices (transcription finding 16)
+
+**Surfaced by the C4 step-2 catalog pass** (`builder/transcription-notes.md` finding 16), ratified in
+conversation. T3 classifies an answer by two closed questions (substrate, then actor), and every way
+of answering them lands in one of the four cells — yet the flow describes two other outcomes those
+questions can never produce. **Answer-zero:** an answer may classify to nothing (#4's "make it look
+nice"), and the flow diagram draws a "nothing" arrow out of T3, but no stated choice reaches it.
+**Fan-out:** a read+UI intent (#3's a3 "start a preset") classifies into *two* cells — `read` and
+`do-ui`, differing on both axes, so no single answer to one question gets there — and T3.5's
+mutation line said "type from T3" (singular), which doesn't cover two cells.
+
+**The ruling — both exits are stated escape choices offered alongside the two questions.**
+**"Neither — record it and move on"** is the answer-zero exit: the answer stays a recorded node with
+no requirement edge (DQ-2), exactly as the flow's answer-zero bullet describes. **"Both — this reads
+data *and* has me act on it"** is the fan-out: the answer classifies into the `read` and `do-ui`
+cells, in that order, and T3.5 materializes the two requirements. The user picks; nothing is
+inferred (no-silent-default, no-AI-parsing). T3.5's mutation line is reworded: each created
+requirement takes its own type, defaulting to T3's classification cells in order — one cell for a
+single classification, `read` then `do-ui` for a fan-out.
+
+Rejected: **leaving the mechanics unstated** (fix only the wording gaps) — the elicitation hole
+survives, merely acknowledged, and the UI build would surface it again; **re-asking the two
+questions per piece** — deciding how many pieces an answer breaks into is T3.5's job (the A′
+decision put granularity in its own revisable step), so this smears T3.5 back into T3; **retiring
+T3's fan-out and routing it through T3.5's break-down** — contradicts the standing framing that the
+classification itself is two cells, removes a transcribed variant (a real code change), and leaves
+break-down piece-type elicitation unanswered.
+
+**Scope:** doc wording plus one line of catalog surface — the transcription already accepted both
+answer variants (`T3Answer`'s `answerZero` and `fanOut` arms) and offered the neither choice; only
+the both choice joins the offered list. No schema, fixture, or behavior change.
+
+### To apply
+
+- `notes/wizard-flow.md` — T3's elicitation states the two escapes; the fan-out and answer-zero
+  bullets name their eliciting choice; T3.5's mutation line reworded per-piece; update log entry.
+  **[done 2026-07-28]**
+- `../appspec-wizard` — `t3-classify.ts`: the both escape joins the offered choices, finding-16
+  comments replaced by the ruling; `t3-5-granularity.ts`: per-piece type comment cites the ruling;
+  typecheck + tests. **[done 2026-07-28]**
+- `builder/transcription-notes.md` — finding 16 marked resolved. **[done 2026-07-28]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.

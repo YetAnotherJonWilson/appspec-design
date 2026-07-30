@@ -289,6 +289,16 @@ A silent `collection` default was rejected (no-silent-default, DQ-8's posture), 
 slot optional for these types (both fixtures carry it; T11 consumes it regardless of source). No
 schema shape or fixture change.
 
+**Update 2026-07-28 (C4 transcription finding 16 — T3's stated escapes; ratified in conversation):**
+incorporated. T3's two closed questions can only ever land in one of the four cells, yet the flow
+described two outcomes they can't produce: answer-zero (classifies to nothing) and fan-out (a
+read+UI intent classifying into `read` *and* `do-ui` — cells differing on both axes). Ratified:
+both become **stated escape choices** offered alongside the questions — "neither — record it and
+move on" and "both — this reads data *and* has me act on it" — the user picks, nothing is inferred
+(no-silent-default, no-AI-parsing). T3.5's mutation line reworded: per-requirement types defaulting
+to T3's classification cells in order. The catalog already accepted both answer variants; only the
+both choice joins its offered list. No schema, fixture, or behavior change.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -443,6 +453,11 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
     | **app** | `show` (Display UI) | `read` (Get Data) |
     | **user** | `do-ui` (Interact with UI) | `do-data` (Interact with Data) |
 
+  - Two **stated escapes** are offered alongside the questions (finding 16, 2026-07-28), for the
+    intents the four cells can't hold: **"neither — record it and move on"** (the answer-zero
+    exit) and **"both — this reads data *and* has me act on it"** (the fan-out — the answer
+    classifies into the `read` and `do-ui` cells, in that order). The user picks; nothing is
+    inferred from the answer text.
   - There is **no** "movement" option: `navigate` is not a requirement type (DQ-6, 2026-05-27) —
     movement is view-level structure, authored later by the navigation sub-flow (T10/T11). A
     movement-shaped answer ("a menu between sections") decomposes into its *destination*
@@ -450,10 +465,12 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
 - **Fan-out for read + UI intents (decisions 2026-05-31):** an answer that combines reading data
   with a UI interaction (Example #3's a3 "start a preset" — read the Preset, drive the Timer)
   fans out via T3.5 into **two** requirements — a `read` and a `do-ui` — rather than collapsing
-  into one `do-data`. The fan-out path is the right path; users may omit the `do-ui` half, and
-  the `read` requirement's component realization will incidentally capture the interaction
-  (graceful failure).
-- **Answer-zero:** an answer may classify to *nothing* (#4's "make it look nice"). It stays a
+  into one `do-data`. Reached by the stated **both** escape (finding 16): the two cells differ on
+  both axes, so no single answer to one question produces them. The fan-out path is the right
+  path; users may omit the `do-ui` half, and the `read` requirement's component realization will
+  incidentally capture the interaction (graceful failure).
+- **Answer-zero:** an answer may classify to *nothing* (#4's "make it look nice"). Reached by the
+  stated **neither** escape (finding 16); the answer stays a
   recorded node in `answers[]` with no requirement edge (decisions 2026-05-25 / 2026-05-17). The
   four-category refactor shrinks this class — most intents that previously felt like answer-zero
   candidates now fit a cell — so answer-zero is reserved for genuinely orphan / aesthetic
@@ -486,7 +503,9 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   (each a `description`). This **is** `card:answer-fanout` made first-class and user-controlled.
 - **Revisable:** a requirement can be split into more later — the same template re-entered on an
   existing answer (an evolution event, OQ-flow-4).
-- **Mutation:** creates one or more Requirement nodes (type from T3), each linked to the Answer.
+- **Mutation:** creates one or more Requirement nodes, each linked to the Answer; each takes its
+  own type, defaulting to T3's classification cells in order — one cell for a single
+  classification, `read` then `do-ui` for a fan-out (finding 16, 2026-07-28).
 - **Queues:** per requirement — T4 (if `do-ui`/`do-data`) or T5 (if `show`/`read`).
 
 ### T4 — Define a user-action requirement (verb/object) and attach data if data-bound  *(generalized 2026-05-31; covers `do-ui` and `do-data`)*
