@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-07-27._
+_Updated 2026-07-30._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -59,7 +59,34 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-27 (latest) — finding 15 ratified: existing-lexicon `cardinality` is snapshotted from
+**2026-07-30 (latest) — findings 16 & 18 ratified: the step-2 triage is COMPLETE; only DQ-50
+remains.** The last two step-2 findings closed in conversation. **Finding 16** (2026-07-28,
+doc-wording plus one line of catalog surface): T3's two closed classification questions can only
+ever land in one of the four cells, yet the flow described two outcomes they can't produce —
+answer-zero (an answer classifying to nothing) and fan-out (a read+UI intent classifying into
+`read` *and* `do-ui`, cells differing on both axes). Ratified: both become **stated escape
+choices** offered alongside the questions — "neither — record it and move on" and "both — this
+reads data *and* has me act on it" (the read and do-ui cells, in that order); T3.5's mutation line
+reworded to per-requirement types defaulting to the classification cells in order. The catalog
+already accepted both answer variants, so only the both choice joined its offered list — no
+behavior change. **Finding 18** (2026-07-30, ruling + code change): T18's inbox/resolver
+components bind requirements nobody authors in a product run — fixture #18's arrived through T3.5
+only because its scripted answer contained the review sentence; a real user declares the intent by
+picking **ask-user from T17's closed menu**. Ratified: **T18 creates the two requirement nodes
+itself**, pre-filled from attributive type-name templates ("see the source changes waiting on
+[type] records you've edited" / "resolve a proposed update to a [type] record: keep your value or
+take the source's, field by field" — no guessed plurals; every domain word is the user's own type
+name) and user-confirmed; their `answerIds` point at the answers behind the re-syncing type and
+their `dataTypeIds` at the proposed-update type. Rejected: ordinary authoring through T2/T3/T3.5,
+requirement-less components, and a new framework-derived provenance marker. Applied: flow T3/T3.5/
+T18 + two update-log entries; schema T18 mapping line; catalog `t3-classify.ts` (both escape
+choice) / `t3-5-granularity.ts` / `t18-conflict-review.ts` (mutation now pushes the requirement
+nodes); fixture #18's r4/r5 re-narrated as T18-derived (no fixture-data or schema-shape change);
+typecheck + all 55 tests clean; both findings marked resolved. **Next: ratify DQ-50 (worklist
+ordering, the one open queue item) — step 3 (the worklist engine + replay harness) stays blocked
+on it.** No example ran; schema ⇄ flow ⇄ decisions in sync as of 2026-07-30.
+
+**2026-07-27 — finding 15 ratified: existing-lexicon `cardinality` is snapshotted from
 the lexicon at T12; findings 16 & 18 + DQ-50 remain.** One step-2 finding closed in conversation.
 **Finding 15** (ruling): T6's already-on-network branch skips T7–T9, so nothing elicited an
 existing-lexicon type's `cardinality` — yet the schema requires it, #5/#9 emit
@@ -617,24 +644,26 @@ question, procedure `output`, and the DQ-7 curated-promotion pathway). Then `not
 open question remains** — OQ8, composite components, was the last; resolved by DQ-49, 2026-07-04). Then
 `notes/decisions-queue.md` (**one item open: DQ-50, worklist ordering** — queued 2026-07-18 by the step-2
 transcription; everything earlier `promoted`). Then `notes/decisions.md` (ratified
-decisions; the **most recent is the 2026-07-25 finding-11 ruling** (an open realization records its
-block-or-accept sign-off and its description in the document — `acceptedAsTerminal` +
-`openDescription`; completion is document-computable) — atop the 2026-07-23 finding-10 ruling (the
-asked/answered ledger is session state, persisted by the engine alongside the working document —
-never a document slot), the 2026-07-22 finding-9 ruling (a data-bound requirement records its own
-`dataTypeIds`/`methodIds` edge; T15 copies it onto component bindings), the 2026-07-21 finding-17
-ruling (T9's third beat), the 2026-07-17 step-1 findings-triage closure, the 2026-07-12
-sub-object-field-kinds ruling (finding 5), the 2026-07-11 emission-conventions batch (findings 1–3), and
-DQ-49 (2026-07-04, the composite slot contract); the 2026-05-31
+decisions; the **most recent is the 2026-07-30 finding-18 ruling** (T18 derives its two conflict-review
+requirements itself, pre-filled and user-confirmed, hung off the re-syncing type's answers) — atop the
+2026-07-28 finding-16 ruling (T3's answer-zero and fan-out exits become stated escape choices), the
+2026-07-27 finding-15 ruling (existing-lexicon `cardinality` snapshotted at T12), the 2026-07-27
+finding-14 ruling (T17 queued for every owned type), the 2026-07-26 findings 12+13 (T15-before-T12
+queue lines; T6's read-serving follow-up), the 2026-07-25 finding-11 ruling (an open realization records
+its block-or-accept sign-off and its description in the document — `acceptedAsTerminal` +
+`openDescription`), the 2026-07-23 finding-10 ruling (the asked/answered ledger is session state), the
+2026-07-22 finding-9 ruling (a data-bound requirement records its own `dataTypeIds`/`methodIds` edge),
+the 2026-07-21 finding-17 ruling (T9's third beat), the 2026-07-17 step-1 findings-triage closure, the
+2026-07-12 sub-object-field-kinds ruling (finding 5), the 2026-07-11 emission-conventions batch
+(findings 1–3), and DQ-49 (2026-07-04, the composite slot contract); the 2026-05-31
 four-category refactor is still the foundational *conceptual* entry) and the matched `schema/v0.md` +
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one (22 templates,
 T0–T20 incl. T3.5). Before delegating any future run, confirm the flow reflects the latest ratified decisions
-(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-26**).
+(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-30**).
 **One unratified decision is queued (DQ-50); no example is queued or expected to block.** The active work is
 **`builder/README.md`** (roadmap C4 — the five-step implementation plan; steps 1 and 2 done, step-1
-findings all resolved, step-2 findings 9, 10, 11, and 17 resolved (latest 2026-07-25); the code lives in
-the sibling **`../appspec-wizard`** repo as of 2026-07-11): the immediate next action is **the user's
-triage of the remaining step-2 findings 12–16 and 18** (`builder/transcription-notes.md`) **and the DQ-50
+findings all resolved, **step-2 findings all ten resolved** (latest 2026-07-30); the code lives in
+the sibling **`../appspec-wizard`** repo as of 2026-07-11): the immediate next action is **the DQ-50
 ratification** (worklist ordering) — **step 3 (the worklist engine + replay harness) is blocked on
 DQ-50**. Other unstarted directions live in **`notes/roadmap.md`** — the standing
 backlog (the agent pipeline for example runs, the app-list field-testing phase, and the App Wizard product

@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-07-27._
+rather than guessing. _Updated 2026-07-30._
 
 ## Status legend
 
@@ -60,11 +60,11 @@ section — known stop points; a run may surface others.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Immediate next action (2026-07-27): no example is runnable or blocked — the active work is roadmap C4,
+**Immediate next action (2026-07-30): no example is runnable or blocked — the active work is roadmap C4,
 building the new wizard (plan + findings in `builder/`; the code in the sibling `../appspec-wizard` repo,
 private/local-only, as of 2026-07-11). Step 2 (the template catalog) is DONE — 26 modules in
 `../appspec-wizard/src/templates/`, typecheck clean, every trigger evaluated over the 17 fixture AppSpecs
-(`npm test`). The step-2 findings triage is UNDERWAY — eight of ten resolved: finding 17 (2026-07-21, T9's
+(`npm test`). The step-2 findings triage is COMPLETE — all ten resolved: finding 17 (2026-07-21, T9's
 third elicitation beat — required or optional per field), finding 9 (2026-07-22, Option C — a
 data-bound requirement records its own `dataTypeIds`/`methodIds` edge, methods symmetric; written at
 T6/T8/T16, copied by T15 onto component bindings; the session holding pens dissolved), finding 10
@@ -88,12 +88,17 @@ at T12**, alongside the DQ-19 field projection, never asked: the record-key sche
 `literal:self` ⇒ singleton, else collection, write-once on the first binding; the lexicon owns the
 shape, so the wizard reads the fact rather than asking the user to state someone else's;
 `LexiconFieldPick.cardinality` + the T12 mutation in the catalog; no schema shape or fixture
-change). Next: the user triages
-the remaining step-2 findings (16 and 18,
-`builder/transcription-notes.md` — **next in order: 16**, doc-wording — T3's two-question
-elicitation understates two of its own exits (answer-zero and read+UI fan-out), both already
-transcribed, wanting flow wording; then 18, wanting a ruling — T18's inbox/resolver components
-bind requirements nobody authors) and
+change), finding 16 (2026-07-28 — T3's answer-zero and read+UI fan-out become **stated escape
+choices** offered alongside the two classification questions: "neither — record it and move on"
+and "both — this reads data and has me act on it" (the read + do-ui cells, in that order); T3.5's
+mutation reworded to per-requirement types defaulting to the classification cells in order; the
+catalog already accepted both answer variants, so only the both choice joined its offered list),
+and finding 18 (2026-07-30 — **T18 derives its two requirements itself**, pre-filled from
+attributive type-name templates and user-confirmed, replacing driver-supplied requirement ids
+nobody authored in a product run; `answerIds` point at the answers behind the re-syncing type —
+the ask-user choice at T17 is the intent declaration — and `dataTypeIds` at the proposed-update
+type; catalog mutation now pushes the nodes; fixture #18's r4/r5 re-narrated as T18-derived, no
+fixture-data or schema change). **Next: the user
 ratifies DQ-50 (worklist ordering, `notes/decisions-queue.md` — the one open queue item, queued
 2026-07-18 exactly as step 2 predicted); step 3 (the worklist engine + replay harness) is blocked on
 DQ-50.** On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
@@ -105,7 +110,7 @@ supplied slot value is a contract fill, distinct from DQ-46 content), and **the 
 — the **#20 completion run (2026-07-04)** authored `c-tabs` over the ratified vocabulary, emitted
 `20-tabbed-home-hub.appspec.json` with no new Red, opened + ticked the **`composite:slot-contract`** axis, and
 ticked **`req:realization-implicit`** (r6 — the DQ-47 mark's first honest claim, the last debt). Schema ⇄ flow
-⇄ decisions are in sync as of 2026-07-27. A further example runs only if the user (re)opens an axis or poses a
+⇄ decisions are in sync as of 2026-07-30. A further example runs only if the user (re)opens an axis or poses a
 new forcing question — e.g. a second composite (an accordion sibling would run Green over the DQ-49 vocabulary,
 the #12/#13 pattern — only worth running if the tick is wanted), the dormant `widgets[]` question (awaits a
 NonDataElement-only forcing example), procedure `output` (awaits block-on-Red), or the DQ-7 curated-composite

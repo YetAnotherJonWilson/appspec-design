@@ -299,6 +299,20 @@ move on" and "both — this reads data *and* has me act on it" — the user pick
 to T3's classification cells in order. The catalog already accepted both answer variants; only the
 both choice joins its offered list. No schema, fixture, or behavior change.
 
+**Update 2026-07-30 (C4 transcription finding 18 — T18's derived requirements; ratified in
+conversation):** incorporated. T18's inbox and resolver components bind requirements nobody
+authors in a product run — fixture #18's were ordinary T3.5 break-down products only because its
+scripted answer contained the review sentence; a real user declares the intent by picking
+**ask-user from T17's closed menu**. Ratified: **T18 creates the two requirement nodes itself**,
+pre-filled and user-confirmed (a `read` "see the source changes waiting on [type] records you've
+edited"; a `do-data` "resolve a proposed update to a [type] record: keep your value or take the
+source's, field by field") — the construct's shape is the framework's (DQ-43); only the wording is
+the user's. `answerIds` point at the answers behind the re-syncing type; `dataTypeIds` at the
+proposed-update type. Rejected: ordinary authoring through T2/T3/T3.5 (re-opens the hole,
+free-text busywork for a forced construct), requirement-less components (the intent invisible to
+the generation gate), and a new framework-derived provenance marker (vocabulary minted on one
+example). No schema or fixture-data change; the producing step moves from T3.5 to T18.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -871,10 +885,19 @@ Numbered for reference, not for order. Order is determined by the worklist at ru
   3. **The resolver component** — realized at **T12** as a **reconcile-`form`** (see T12): binds the
      proposed-update only, edits the referenced target via the proposal's `reference`, renders each field as a
      two-candidate (current vs. incoming) choice.
-- **Response mode:** `closed-choice`/`free-text` to confirm/name the proposed-update type; the inbox and resolver
-  are realized by T12.
+- **The two requirements are T18-derived, user-confirmed (finding 18, 2026-07-30):** nothing upstream authors
+  them — a product run's user declares the review intent by picking **ask-user from T17's closed menu**, not by
+  an answer sentence T3.5 could break down (fixture #18's scripted answer happened to contain one; a real run's
+  won't). T18 presents both pre-filled and editable: a `read` — "see the source changes waiting on **[type]
+  records** you've edited" — and a `do-data` — "resolve a proposed update to a **[type] record**: keep your value
+  or take the source's, field by field." The attributive type-name pattern avoids guessed plurals; every domain
+  word in the pre-fill is the user's own type name re-displayed (no-AI-parsing; the keep-as-one confirm-or-edit
+  posture). Their `answerIds` point at the answers behind the re-syncing type (#18: a1) — the ask-user choice is
+  the intent declaration — and their `dataTypeIds` at the proposed-update type (the finding-9 edge).
+- **Response mode:** `closed-choice`/`free-text` to confirm/name the proposed-update type and to confirm/edit the
+  two pre-filled requirement descriptions; the inbox and resolver are realized by T12.
 - **Mutation:** adds the proposed-update `dataTypes[]` entry (with its `reference` + `record-snapshot` fields), the
-  inbox `read` component, and the resolver component (realized by T12).
+  two derived requirements, the inbox `read` component, and the resolver component (realized by T12).
 - **Scope (guardrail):** T18 declares the **record + screen + choice** only. It does **not** model *how* the app
   detected which fields differ, *how* the chosen values are applied to the target, or *how* the proposal is cleared
   on submit (all implementation, meta-pattern). The incoming values are a **stored snapshot** captured at re-pull

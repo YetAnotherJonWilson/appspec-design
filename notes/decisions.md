@@ -3565,3 +3565,55 @@ the both choice joins the offered list. No schema, fixture, or behavior change.
   typecheck + tests. **[done 2026-07-28]**
 - `builder/transcription-notes.md` — finding 16 marked resolved. **[done 2026-07-28]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-07-30 — T18 derives its two requirements itself, user-confirmed, hung off the re-syncing type's answers (transcription finding 18)
+
+**Surfaced by the C4 step-2 catalog pass** (`builder/transcription-notes.md` finding 18), ratified in
+conversation. T18 (the conflict-review flow) fires when an owned type re-syncs from a source and the
+user chose `onConflict:"ask-user"` at T17 — for *any* such type, not just #18's calendar. It sets up
+the proposed-update type plus two components (the inbox listing pending proposals; the per-field
+resolver), and both components bind requirements — but nothing upstream authors those requirements.
+Fixture #18 binds ordinary requirements (r4/r5) because its scripted answer happened to say "asks me
+field by field whether to keep mine or take theirs," so T3.5 break-down produced them; a product
+run's user declares the intent only by picking **ask-user from T17's closed menu**, so T18 would
+arrive with nothing to bind. The transcription punted (driver-supplied requirement ids) — the
+finding-14 shape again: a path that worked only because the worked example's co-spec fed it.
+
+**The ruling — T18 creates the two requirement nodes itself, pre-filled and user-confirmed.** The
+construct's *shape* is the framework's (DQ-43 dictates an inbox and a resolver — that is what
+ask-user means); only the wording is the user's. T18's elicitation presents both requirements
+pre-filled and editable, alongside the type-naming beat it already has:
+- a `read` — "see the source changes waiting on **[type] records** you've edited";
+- a `do-data` — "resolve a proposed update to a **[type] record**: keep your value or take the
+  source's, field by field."
+The attributive type-name pattern ("[event] records", never a guessed plural) keeps the template
+safe for any type name, and every domain word in the pre-fill is the user's own type name
+re-displayed — nothing parsed, nothing invented (no-AI-parsing; the keep-as-one confirm-or-edit
+posture). **Provenance:** their `answerIds` point at the answers behind the re-syncing type (#18:
+a1) — the T17 ask-user choice is the intent declaration, made as a closed structural choice — and
+their `dataTypeIds` at the proposed-update type (the finding-9 requirement-level edge).
+
+Rejected: **ordinary authoring** (require the review intent to arrive as an answer through
+T2/T3/T3.5; T18 binds what exists) — re-opens the hole for any user who picked ask-user without
+volunteering review language, and forces free-text authoring of a structurally forced construct,
+with room to classify it wrong; **requirement-less components** (schema-legal — `requirementIds` is
+optional) — the chosen review intent would live nowhere the generation gate can see, and the
+fixture would change; **a new framework-derived provenance marker** (empty `answerIds` plus a new
+slot) — new schema vocabulary minted on one example, against the DQ-7 promote-on-evidence lean.
+
+**Scope:** no schema or fixture-data change (#18's r4/r5 already have exactly this shape — hung off
+a1, typed read/do-data, bound to the proposed-update type); the producing step moves from T3.5 to
+T18. Code change in the catalog: T18's answer shape carries the two confirmed descriptions and ids,
+its mutation pushes the requirement nodes. Fixture #18's narrative comments re-narrate r4/r5 as
+T18-derived.
+
+### To apply
+
+- `notes/wizard-flow.md` — T18: a derived-requirements bullet (the ruling, the two templates, the
+  provenance edge); response-mode + mutation lines updated; update log entry. **[done 2026-07-30]**
+- `../appspec-wizard` — `t18-conflict-review.ts`: answer shape gains the two requirement
+  ids + descriptions, the mutation creates the nodes (answerIds from the triggering type's
+  requirements, dataTypeIds the proposed-update type), finding-18 comments replaced by the ruling;
+  fixture #18 r4/r5 `//desc` re-narrated; typecheck + tests. **[done 2026-07-30]**
+- `builder/transcription-notes.md` — finding 18 marked resolved. **[done 2026-07-30]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.

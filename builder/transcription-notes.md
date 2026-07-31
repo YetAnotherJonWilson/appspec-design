@@ -185,3 +185,10 @@ as **DQ-50**; the rest await triage like the step-1 batch._
     them to ordinary requirements (r4/r5), but T18's mutation list creates the type and the
     two components without saying whether those requirements are auto-derived or authored
     through T2/T3. Transcribed as driver-supplied requirement ids; wants the flow to say.
+    **RESOLVED 2026-07-30** (`decisions.md`): T18 creates the two requirement nodes itself,
+    pre-filled and user-confirmed — the construct's shape is the framework's (DQ-43); only
+    the wording is the user's (attributive type-name templates, no guessed plurals). Their
+    answerIds point at the answers behind the re-syncing type (the ask-user choice at T17 is
+    the intent declaration); dataTypeIds at the proposed-update type. Flow T18 + update log;
+    catalog mutation now pushes the nodes (ids + confirmed descriptions in the answer shape);
+    fixture #18's r4/r5 re-narrated as T18-derived — no fixture-data or schema change.
