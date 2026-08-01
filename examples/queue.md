@@ -71,12 +71,18 @@ chain of follow-ups before starting the next, via an answer-provenance tag on qu
 plus four ordering invariants; the rule is stated in `notes/wizard-flow.md` *Two layers*, and the
 **2026-08-01 addendum** pins the within-chain order (queued order, invariants as overrides) and the
 harness script format (each step asserts the expected question). **Step 3 is IN PROGRESS —
-milestone 1 done 2026-08-01**: the worklist + dispatcher (`../appspec-wizard/src/engine/worklist.ts`,
-provenance tags, depth-first dispatch, the four invariant overrides, dedup) with 16 synthetic-session
-tests — typecheck + all 71 tests clean. **The decisions queue is EMPTY. Next: step-3 milestone 2 —
-the engine shell** (the ask/answer loop over the catalog, trigger re-evaluation with provenance
-tagging after each mutation, session save/load, emission under absent-=-empty), then the replay
-harness starting with #1 (`builder/README.md` step 3). Nothing blocks it.** On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
+milestones 1–2 done 2026-08-01**: the worklist + dispatcher (`../appspec-wizard/src/engine/worklist.ts`,
+provenance tags, depth-first dispatch, the four invariant overrides, dedup; 16 synthetic-session tests)
+and the engine shell (`../appspec-wizard/src/engine/engine.ts` — the ask/answer loop over the catalog,
+worklist sync after every mutation, DQ-50 provenance by transitive descent, session save/load, emission;
+12 synthetic-session tests) — typecheck + all 83 tests clean. Building the shell surfaced **finding 19**
+(`builder/transcription-notes.md`): the ratified first-queued-first-asked within-chain order lets
+sibling requirements' earlier-queued questions interrupt the data-modeling sub-flow (and invariant 4
+stops protecting T15 once the last T6 is dispatched) — the engine implements the ratified letter, its
+tests pin the literal behavior, and the milestone-4 replay is expected to fail on it. **The decisions
+queue is EMPTY, but finding 19 awaits the user's triage. Next: triage finding 19, then step-3
+milestone 3 — the replay-harness scaffolding** (answer scripts asserting the expected question at each
+step, id injection, structural compare), then replay #1 (`builder/README.md` step 3). On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
 boundary, #19), no decisions-queue item is open, **OQ8 is resolved** (DQ-49, `decisions.md` 2026-07-04 — the
 composite slot contract: `bindings.slots` on the composite's component entry; thin-reference via the existing
 `inlayComponentRef`; definition-owned arity + the three-rung enforcement ladder; slotted children first-class

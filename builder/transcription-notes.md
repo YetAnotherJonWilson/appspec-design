@@ -4,8 +4,9 @@ _Started 2026-07-08. The running log of seams the audit-by-implementation pass s
 `schema/v0.md` and `notes/wizard-flow.md` stay canonical; nothing here changes them — each
 finding awaits the user's call (fix the doc, fix the emitted docs, or rule the transcription
 wrong). Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo.
-**All eight step-1 findings are resolved as of 2026-07-17. Step-2 findings 9–18 await
-review; the worklist-ordering decision is queued as DQ-50 in `notes/decisions-queue.md`.**_
+**All eight step-1 findings are resolved as of 2026-07-17, and all ten step-2 findings
+(9–18) as of 2026-07-30; the worklist-ordering decision was ratified as DQ-50 (2026-07-31,
+addendum 2026-08-01). Step-3 finding 19 awaits triage.**_
 
 ## From step 1 (types) — 2026-07-08
 
@@ -192,3 +193,43 @@ as **DQ-50**; the rest await triage like the step-1 batch._
     the intent declaration); dataTypeIds at the proposed-update type. Flow T18 + update log;
     catalog mutation now pushes the nodes (ids + confirmed descriptions in the answer shape);
     fixture #18's r4/r5 re-narrated as T18-derived — no fixture-data or schema change.
+
+## From step 3 (engine shell) — 2026-08-01
+
+_The engine shell (`src/engine/engine.ts`, milestone 2): the ask/answer loop over the
+catalog, with the worklist kept in sync after every mutation — the answered template's
+declared queue list first (in declared order), then a full trigger sweep, with a stale-item
+removal pass and the DQ-50 provenance tags assigned by transitive descent. Building that
+sync surfaced one finding, confirmed by the engine's own tests before any fixture replay._
+
+19. **The ratified within-chain order lets early-queued questions interrupt the
+    data-modeling sub-flow.** Plain story first: when the user says an intent involves a
+    *new* kind of data, the wizard walks a short fixed sequence — "do you keep several?"
+    (T7), "what's it called?" (T8), then its fields (T9) and who-writes-it (T13) — and the
+    flow doc itself calls this sub-flow "sequential enough to draw as a flowchart." But the
+    worklist queues every implied question the moment the graph implies it, so questions
+    about *sibling* requirements get queued (and seated) **earlier** than the sub-flow's own
+    steps — and the DQ-50 addendum's within-chain rule ("first queued, first asked") then
+    dispatches those older items at the sub-flow's seams. Three faces, all reproduced by the
+    engine tests (`src/engine/engine.test.ts`, the "literal ratified order" test):
+    (a) after one requirement's T6 answer opens the new-type draft, the interview jumps to a
+    sibling requirement's older T6 (attach-data) question before asking the draft's T7 —
+    and if that sibling also answered "new", it would overwrite the one-at-a-time draft slot;
+    (b) ordering invariant 4 ("a pending T6 defers T15 component formation") stops holding
+    the moment the last T6 is *dispatched*, so T15 forms the requirement's component while
+    the draft type is still unnamed — invariant 4's letter covers pending T6 items, not the
+    open draft window it was meant to protect (its own gloss says "T15 after its
+    requirements' T6 **attachments**", and the attachment isn't written until T8);
+    (c) a formed component's realization question (T12, queued at T15 time) dispatches
+    before the type's own field/topology questions (queued later, at T8 time).
+    None of this deadlocks and the emitted document may even come out right — but the
+    *order* contradicts every hand-simulated run's narrated flow, so replay (milestone 4)
+    is expected to fail on it at the first data-modeling fixture. Per the standing honesty
+    line the engine implements the ratified letter and the tests pin the literal behavior,
+    with this finding as the marker — nothing was silently reordered. Wants a ruling — the
+    shape of the candidates: extend invariant 4 to the whole data-modeling window (defer
+    T15 *and* sibling T6s while a draft type or its unfinished T9/T13 work is live), or a
+    general "an open sub-flow holds the floor" dispatch rule (the sub-flow's queued items
+    dispatch before older non-sub-flow items in the same chain), or accept the literal
+    order and re-narrate. The choice is DQ-50-addendum territory (an engine/flow rule, no
+    schema construct).

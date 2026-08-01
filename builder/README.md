@@ -158,13 +158,20 @@ over the 17 emitted AppSpecs (now frozen in `fixtures/` — pulled forward from 
 gate-clean invariants asserted. Findings 9–18 logged; **the worklist-ordering decision landed
 as predicted — queued as DQ-50** (blocks step 3, not the catalog).
 
-### Step 3 — Engine + replay harness — **in progress (milestone 1 done 2026-08-01)**
+### Step 3 — Engine + replay harness — **in progress (milestones 1–2 done 2026-08-01)**
 
 _Planned as five milestones (2026-08-01): (1) worklist + dispatcher — **done**
 (`src/engine/worklist.ts` + 16 synthetic-session tests: provenance tags, depth-first per answer,
 queued order within a chain per the DQ-50 addendum, the four invariants as overrides);
-(2) engine shell (ask/answer loop, trigger re-evaluation with provenance tagging, session
-save/load, emission); (3) harness scaffolding (answer scripts asserting the expected question at
+(2) engine shell — **done** (`src/engine/engine.ts` + 12 synthetic-session tests: the
+ask/answer loop over the catalog; worklist sync after every mutation — declared queues in
+declared order, then the trigger sweep, with stale-item removal and ledger filtering;
+DQ-50 provenance by transitive descent; explicit routes for the queued-only templates and
+loop continuations the sweep can't discover; session save/load as plain JSON; emission
+under the document conventions. Surfaced **finding 19** — the literal within-chain order
+interrupts the data-modeling sub-flow; see `transcription-notes.md` — which milestone 4 is
+expected to hit);
+(3) harness scaffolding (answer scripts asserting the expected question at
 each step, id injection, structural compare); (4) replay #1 to green; (5) grow toward all 17._
 
 *What:* the worklist engine (evaluate triggers after every mutation, queue implied questions,

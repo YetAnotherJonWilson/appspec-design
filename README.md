@@ -59,7 +59,41 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-08-01 (latest) — step 3 IN PROGRESS: milestone 1 (the worklist + dispatcher) is built and
+**2026-08-01 (latest) — step 3 milestone 2 (the engine shell) is built and green; it
+surfaced FINDING 19 — the ratified within-chain order interrupts the data-modeling
+sub-flow — which awaits triage.** The engine shell shipped in `../appspec-wizard`:
+`src/engine/engine.ts` — the ask/answer loop over the catalog (one interface: next question
+out, one answer in, document evolves), with the worklist kept in sync after every mutation
+(the answered template's declared queue list first, in declared order; then a full trigger
+sweep, ledger-filtered, with stale pending items removed when their trigger no longer
+fires), DQ-50 provenance assigned by transitive descent (T2 starts a chain; intake/gate
+templates stay untagged), an explicit-route table for the few queued templates the sweep
+cannot discover (queued-only T16/T9-external-id; T9's loop continuations; the T19 gate's
+re-queues, which bypass the asked ledger), session save/load as plain JSON, and emission
+under the document conventions (absent = empty; refuses an incomplete document naming the
+holes; `app.author` supplied by the driver). The engine owns the asked-ledger lifecycle —
+the catalog reads it but never writes it (finding 10's design). 12 synthetic-session tests
+drive the real catalog end to end (intake; a two-requirement chain through classification,
+granularity, data modeling, grouping, and stale removal; the T9 field loop incl. T9-media's
+route back; T6→T16; the gate; save/load; emission reproducing fixture #11); typecheck + all
+83 tests clean (55 catalog + 16 worklist + 12 new). **Finding 19**
+(`builder/transcription-notes.md`): the worklist queues every implied question the moment
+graph state implies it, so sibling requirements' questions hold *earlier* seats than the
+data-modeling sub-flow's own steps, and the DQ-50 addendum's first-queued-first-asked rule
+then dispatches them at the sub-flow's seams — a sibling T6 interrupts the open draft
+(and could overwrite the one-at-a-time draft slot), invariant 4 stops protecting T15 once
+the last T6 is *dispatched* (its letter covers pending items, not the draft window its
+"after the attachments" gloss intends), and T12 fires before the type's fields/topology.
+The engine implements the ratified letter and its tests pin the literal behavior (the
+honesty line: nothing silently reordered); milestone 4's replay is expected to fail on it.
+Candidate rulings sketched in the finding (extend invariant 4 to the whole data-modeling
+window / an open-sub-flow-holds-the-floor rule / accept and re-narrate) — DQ-50-addendum
+territory, no schema construct. **Next: triage finding 19, then milestone 3 — the replay
+harness scaffolding** (answer scripts asserting the expected question at each step, id
+injection, structural compare), then replay #1. No example ran; schema ⇄ flow ⇄ decisions
+in sync as of 2026-08-01.
+
+**2026-08-01 — step 3 IN PROGRESS: milestone 1 (the worklist + dispatcher) is built and
 green; a DQ-50 addendum pinned the within-chain order.** The session planned step 3 as five
 milestones (dispatcher → engine shell → harness scaffolding → replay #1 → all 17 fixtures) and
 ratified two small points in conversation, promoted as a **DQ-50 addendum** (`decisions.md`
