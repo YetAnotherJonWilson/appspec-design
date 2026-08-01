@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-07-30._
+rather than guessing. _Updated 2026-08-01._
 
 ## Status legend
 
@@ -60,48 +60,23 @@ section — known stop points; a run may surface others.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Immediate next action (2026-07-30): no example is runnable or blocked — the active work is roadmap C4,
+**Immediate next action (2026-08-01): no example is runnable or blocked — the active work is roadmap C4,
 building the new wizard (plan + findings in `builder/`; the code in the sibling `../appspec-wizard` repo,
 private/local-only, as of 2026-07-11). Step 2 (the template catalog) is DONE — 26 modules in
 `../appspec-wizard/src/templates/`, typecheck clean, every trigger evaluated over the 17 fixture AppSpecs
-(`npm test`). The step-2 findings triage is COMPLETE — all ten resolved: finding 17 (2026-07-21, T9's
-third elicitation beat — required or optional per field), finding 9 (2026-07-22, Option C — a
-data-bound requirement records its own `dataTypeIds`/`methodIds` edge, methods symmetric; written at
-T6/T8/T16, copied by T15 onto component bindings; the session holding pens dissolved), finding 10
-(2026-07-23, Option A — the asked/answered ledger is session state by design, never a document slot;
-the step-3 engine persists `SessionState` alongside the working document), finding 11 (2026-07-25 —
-an open realization records both halves in the document: `components[].acceptedAsTerminal?: true`, the
-block-or-accept sign-off, absent = blocking hole, making completion document-computable — the
-component-layer twin of DQ-47's `realization:"implicit"` — plus the open-scoped required
-`components[].openDescription`, `name` back to a short label; `SessionState.acceptedOpen` dissolved;
-the 13 open components across 9 fixtures updated in both repos; typecheck + 55 tests clean), finding 12
-(2026-07-26, doc-wording — T4 `do-ui` / T5 `show` queue **T15 then T12**; the stale "T12 directly"
-prose predated T15), and finding 13 (2026-07-26 — T6 gains a **read-serving follow-up**, asked for
-every read after the type question: direct / gathered across everyone → T16 appview / worked out by
-the app → T16 computed — T16's elicited routing, making the only `methods[]`-authoring template
-reachable; `dataTypeIds` from T6 + `methodIds` from T16, the #6/#9 fixture shape; #5-style external
-reads answer direct), finding 14 (2026-07-27 — T13 queues **T17 for every owned type**; the
-manual default "I add them myself" answers it away in one step, replacing the co-spec-driven trigger
-a product run can't evaluate; ratifies the transcription as-is, doc-only), and finding 15
-(2026-07-27 — an existing-lexicon type's `cardinality` is **snapshotted from the consulted lexicon
-at T12**, alongside the DQ-19 field projection, never asked: the record-key scheme decides,
-`literal:self` ⇒ singleton, else collection, write-once on the first binding; the lexicon owns the
-shape, so the wizard reads the fact rather than asking the user to state someone else's;
-`LexiconFieldPick.cardinality` + the T12 mutation in the catalog; no schema shape or fixture
-change), finding 16 (2026-07-28 — T3's answer-zero and read+UI fan-out become **stated escape
-choices** offered alongside the two classification questions: "neither — record it and move on"
-and "both — this reads data and has me act on it" (the read + do-ui cells, in that order); T3.5's
-mutation reworded to per-requirement types defaulting to the classification cells in order; the
-catalog already accepted both answer variants, so only the both choice joined its offered list),
-and finding 18 (2026-07-30 — **T18 derives its two requirements itself**, pre-filled from
-attributive type-name templates and user-confirmed, replacing driver-supplied requirement ids
-nobody authored in a product run; `answerIds` point at the answers behind the re-syncing type —
-the ask-user choice at T17 is the intent declaration — and `dataTypeIds` at the proposed-update
-type; catalog mutation now pushes the nodes; fixture #18's r4/r5 re-narrated as T18-derived, no
-fixture-data or schema change). **Next: the user
-ratifies DQ-50 (worklist ordering, `notes/decisions-queue.md` — the one open queue item, queued
-2026-07-18 exactly as step 2 predicted); step 3 (the worklist engine + replay harness) is blocked on
-DQ-50.** On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
+(`npm test`) — and the step-2 findings triage is COMPLETE, all ten resolved (the rulings live in
+`notes/decisions.md`, 2026-07-21 through 2026-07-30). **DQ-50 is RATIFIED** (2026-07-31,
+`decisions.md`): worklist dispatch is **depth-first per answer** — the engine finishes one answer's
+chain of follow-ups before starting the next, via an answer-provenance tag on queued invocations —
+plus four ordering invariants; the rule is stated in `notes/wizard-flow.md` *Two layers*, and the
+**2026-08-01 addendum** pins the within-chain order (queued order, invariants as overrides) and the
+harness script format (each step asserts the expected question). **Step 3 is IN PROGRESS —
+milestone 1 done 2026-08-01**: the worklist + dispatcher (`../appspec-wizard/src/engine/worklist.ts`,
+provenance tags, depth-first dispatch, the four invariant overrides, dedup) with 16 synthetic-session
+tests — typecheck + all 71 tests clean. **The decisions queue is EMPTY. Next: step-3 milestone 2 —
+the engine shell** (the ask/answer loop over the catalog, trigger re-evaluation with provenance
+tagging after each mutation, session save/load, emission under absent-=-empty), then the replay
+harness starting with #1 (`builder/README.md` step 3). Nothing blocks it.** On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
 boundary, #19), no decisions-queue item is open, **OQ8 is resolved** (DQ-49, `decisions.md` 2026-07-04 — the
 composite slot contract: `bindings.slots` on the composite's component entry; thin-reference via the existing
 `inlayComponentRef`; definition-owned arity + the three-rung enforcement ladder; slotted children first-class
@@ -110,7 +85,7 @@ supplied slot value is a contract fill, distinct from DQ-46 content), and **the 
 — the **#20 completion run (2026-07-04)** authored `c-tabs` over the ratified vocabulary, emitted
 `20-tabbed-home-hub.appspec.json` with no new Red, opened + ticked the **`composite:slot-contract`** axis, and
 ticked **`req:realization-implicit`** (r6 — the DQ-47 mark's first honest claim, the last debt). Schema ⇄ flow
-⇄ decisions are in sync as of 2026-07-30. A further example runs only if the user (re)opens an axis or poses a
+⇄ decisions are in sync as of 2026-08-01. A further example runs only if the user (re)opens an axis or poses a
 new forcing question — e.g. a second composite (an accordion sibling would run Green over the DQ-49 vocabulary,
 the #12/#13 pattern — only worth running if the tick is wanted), the dormant `widgets[]` question (awaits a
 NonDataElement-only forcing example), procedure `output` (awaits block-on-Red), or the DQ-7 curated-composite

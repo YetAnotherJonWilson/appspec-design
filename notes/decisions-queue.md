@@ -3047,7 +3047,10 @@ linked OQ/P, without replaying the run.
 - **Status:** **promoted → `decisions.md` 2026-07-31.** RESOLVED — **Option B, depth-first per
   answer**: the engine finishes one answer's chain of follow-ups before starting the next, via an
   answer-provenance tag on queued invocations; the four hard constraints ratified as engine
-  invariants. Step 3 (the worklist engine + replay harness) unblocked.
+  invariants. Step 3 (the worklist engine + replay harness) unblocked. **Addendum ratified in
+  conversation 2026-08-01** (`decisions.md`): within a chain, dispatch order is queued order
+  (first queued, first asked) with the invariants as overrides; replay scripts assert the
+  expected question at each step.
 - **Maps to:** the known hard spot named in `builder/README.md` ("Worklist ordering is
   unspecified" — anticipated there as "likely the first queued decision" for the engine); a
   flow-level question, no OQ number. The flow doc says only "order is determined by the

@@ -3666,3 +3666,33 @@ principle).
   dispatcher implements depth-first-per-answer plus the four invariants; the replay harness
   reconstructs the 17 committed sessions as answer scripts under this rule. **[upcoming — step 3]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-01 — DQ-50 addendum: within a chain, dispatch order is queued order; replay scripts assert the expected question at each step
+
+**Surfaced by C4 step-3 planning**, ratified in conversation. DQ-50 (2026-07-31) fixed the
+between-answers policy — depth-first per answer — and four ordering invariants, but one answer's
+chain routinely queues several follow-ups at once (T8 queues both T9 and T13; T3.5 queues a T4/T5
+per requirement), and nothing stated which of those runs first.
+
+**The ruling — queued order, invariants as overrides.** Within a chain (and among chains awaiting
+their turn), the dispatcher takes invocations **in the order they were queued** — first queued,
+first asked. The four DQ-50 invariants are overrides of that order, not instances of it: a pending
+T0 defers T1; a pending T8 dispatches ahead of anything else in its chain (T7→T8 sequential); a
+pending T13 for a type defers that type's T9-enum; any pending T6 defers T15. The honesty line
+carries over from DQ-50's caveat: the committed sessions were hand-simulated, so **any fixture
+replay whose hand-simulated order disagrees with queued-order dispatch is a finding for the user**
+— the engine never silently reorders to make a fixture pass.
+
+**Ratified alongside — the harness script format:** each replay-script step asserts the **expected
+question** (template id + target node) as well as supplying the answer, so a dispatch divergence
+fails loudly at the exact step it appears instead of surfacing as an inscrutable diff of the final
+document.
+
+### To apply
+
+- `notes/wizard-flow.md` — *Two layers*: the within-chain sentence added after the invariant
+  list; header update-log entry. **[done 2026-08-01]**
+- `../appspec-wizard` — step-3 milestone 1: `src/engine/worklist.ts` implements the dispatcher
+  (provenance tags, queued-order, the four overrides) with synthetic-session unit tests.
+  **[done 2026-08-01]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.

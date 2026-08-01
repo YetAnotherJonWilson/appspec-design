@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-07-30._
+_Updated 2026-08-01._
 
 Designing the AppSpec schema by the **example-driven method** (`notes/coverage-matrix.md`):
 hand-authored worked apps pressure-test the model, and the schema + wizard flow accrete from
@@ -59,7 +59,44 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-07-30 (latest) — findings 16 & 18 ratified: the step-2 triage is COMPLETE; only DQ-50
+**2026-08-01 (latest) — step 3 IN PROGRESS: milestone 1 (the worklist + dispatcher) is built and
+green; a DQ-50 addendum pinned the within-chain order.** The session planned step 3 as five
+milestones (dispatcher → engine shell → harness scaffolding → replay #1 → all 17 fixtures) and
+ratified two small points in conversation, promoted as a **DQ-50 addendum** (`decisions.md`
+2026-08-01): within a chain, dispatch order is **queued order** — first queued, first asked — with
+the four DQ-50 invariants as overrides, not instances; and each replay-script step asserts the
+**expected question** (template + target) alongside its answer, so dispatch drift fails at the
+exact divergent step. Honesty line carried over: a fixture replay disagreeing with its
+hand-simulated order is a finding for the user, never silently reordered around. **Milestone 1
+shipped** in `../appspec-wizard`: `src/engine/worklist.ts` — the pending-invocation queue
+(answer-provenance tags, dedup that keeps a re-queued question's place in line) plus the
+dispatcher (depth-first per answer; queued order within a chain; the four invariants as
+deferral/priority overrides — deadlock-free by construction) — with 16 synthetic-session tests
+(`src/engine/worklist.test.ts`); typecheck + all 71 tests clean (55 catalog + 16 new). Applied:
+flow *Two layers* within-chain sentence + header update-log entry; DQ-50 queue entry notes the
+addendum; no schema change (an engine/flow rule, like DQ-50 itself). **Next: milestone 2 — the
+engine shell** (ask/answer loop over the catalog, trigger re-evaluation with provenance tagging
+after each mutation, session save/load, emission), then the replay harness starting with #1. No
+example ran; schema ⇄ flow ⇄ decisions in sync as of 2026-08-01.
+
+**2026-07-31 — DQ-50 ratified: worklist dispatch is depth-first per answer; the decisions
+queue is EMPTY and step 3 is unblocked.** The one open queue item closed in conversation. Ratified:
+**Option B — depth-first per answer** — the engine finishes one answer's chain of follow-ups
+(classify, break down, define, attach, model data) before dispatching another answer's pending
+items, via an **answer-provenance tag** on queued invocations (transitively: a T9 queued by a T8
+queued by a T4 belongs to that T4's answer). Four ordering invariants ratified alongside: T0 before
+T1; T7 then T8 sequential; T13 before T9-enum's second beat (the tombstoneValue question is gated
+on topology); T15 after its requirements' T6 attachments (finding 9's seam). Rejected: FIFO
+(interleaves unrelated answers' sub-flows), layer priority (batch-like, unlike every committed
+run's narrated flow), and catalog-declared priority numbers (encode as opaque data what B states as
+a principle). Caveat recorded: the 17 committed sessions were hand-simulated, not engine-dispatched
+— the step-3 **replay harness** is the test. Applied: flow *Two layers* states the rule +
+invariants and the *Templates* order line points at it; queue entry promoted; `builder/README.md`
+hard-spot bullet marked resolved; no schema construct touched (an engine/flow rule, not a document
+one). **Next: build C4 step 3 — the worklist engine + replay harness — nothing blocks it.** No
+example ran; schema ⇄ flow ⇄ decisions in sync as of 2026-08-01.
+
+**2026-07-30 — findings 16 & 18 ratified: the step-2 triage is COMPLETE; only DQ-50
 remains.** The last two step-2 findings closed in conversation. **Finding 16** (2026-07-28,
 doc-wording plus one line of catalog surface): T3's two closed classification questions can only
 ever land in one of the four cells, yet the flow described two outcomes they can't produce —
@@ -642,10 +679,13 @@ coverage matrix is at **zero open debt**. The named user-optional doors: a secon
 would run Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant `widgets[]`
 question, procedure `output`, and the DQ-7 curated-promotion pathway). Then `notes/open-questions.md` (**no
 open question remains** — OQ8, composite components, was the last; resolved by DQ-49, 2026-07-04). Then
-`notes/decisions-queue.md` (**one item open: DQ-50, worklist ordering** — queued 2026-07-18 by the step-2
-transcription; everything earlier `promoted`). Then `notes/decisions.md` (ratified
-decisions; the **most recent is the 2026-07-30 finding-18 ruling** (T18 derives its two conflict-review
-requirements itself, pre-filled and user-confirmed, hung off the re-syncing type's answers) — atop the
+`notes/decisions-queue.md` (**EMPTY — nothing open**; DQ-50, worklist ordering, was the last item,
+promoted 2026-07-31; everything `promoted` or `dropped`). Then `notes/decisions.md` (ratified
+decisions; the **most recent is the 2026-07-31 DQ-50 ruling** (worklist dispatch is **depth-first per
+answer** — one answer's chain of follow-ups finished before the next begins, via an answer-provenance
+tag on queued invocations, plus four ordering invariants; stated in `notes/wizard-flow.md` *Two
+layers*) — atop the 2026-07-30 finding-18 ruling (T18 derives its two conflict-review
+requirements itself, pre-filled and user-confirmed, hung off the re-syncing type's answers), the
 2026-07-28 finding-16 ruling (T3's answer-zero and fan-out exits become stated escape choices), the
 2026-07-27 finding-15 ruling (existing-lexicon `cardinality` snapshotted at T12), the 2026-07-27
 finding-14 ruling (T17 queued for every owned type), the 2026-07-26 findings 12+13 (T15-before-T12
@@ -659,13 +699,14 @@ the 2026-07-21 finding-17 ruling (T9's third beat), the 2026-07-17 step-1 findin
 four-category refactor is still the foundational *conceptual* entry) and the matched `schema/v0.md` +
 `notes/wizard-flow.md` pair — what a document *can be*, and the dialog flow that *produces* one (22 templates,
 T0–T20 incl. T3.5). Before delegating any future run, confirm the flow reflects the latest ratified decisions
-(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-07-30**).
-**One unratified decision is queued (DQ-50); no example is queued or expected to block.** The active work is
+(it lags them until propagated — **schema ⇄ flow ⇄ decisions are in sync as of 2026-08-01**).
+**No decision is queued; no example is queued or expected to block.** The active work is
 **`builder/README.md`** (roadmap C4 — the five-step implementation plan; steps 1 and 2 done, step-1
-findings all resolved, **step-2 findings all ten resolved** (latest 2026-07-30); the code lives in
-the sibling **`../appspec-wizard`** repo as of 2026-07-11): the immediate next action is **the DQ-50
-ratification** (worklist ordering) — **step 3 (the worklist engine + replay harness) is blocked on
-DQ-50**. Other unstarted directions live in **`notes/roadmap.md`** — the standing
+findings all resolved, **step-2 findings all ten resolved**, DQ-50 ratified 2026-07-31; the code lives in
+the sibling **`../appspec-wizard`** repo as of 2026-07-11): the immediate next action is **building
+step 3 — the worklist engine + replay harness** (depth-first-per-answer dispatch + the four
+invariants; the harness reconstructs the 17 committed sessions as answer scripts) — **nothing
+blocks it**. Other unstarted directions live in **`notes/roadmap.md`** — the standing
 backlog (the agent pipeline for example runs, the app-list field-testing phase, and the App Wizard product
 directions: CSS design frameworks, architecture separation, the rebuild tool).
 

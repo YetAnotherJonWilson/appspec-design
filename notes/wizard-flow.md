@@ -313,6 +313,17 @@ free-text busywork for a forced construct), requirement-less components (the int
 the generation gate), and a new framework-derived provenance marker (vocabulary minted on one
 example). No schema or fixture-data change; the producing step moves from T3.5 to T18.
 
+**Update 2026-08-01 (DQ-50 addendum — the within-chain order; ratified in conversation):**
+incorporated. DQ-50 fixed the between-answers policy (depth-first per answer) and four
+invariants, but left unstated what orders the rest of a chain when one answer queues several
+follow-ups at once. Ratified: **within a chain, invocations dispatch in the order they were
+queued** — first queued, first asked — with the four invariants as overrides of that order,
+not instances of it. Also ratified for the step-3 replay harness: each script step asserts
+the **expected question** (template + target) alongside its answer, so a dispatch divergence
+fails at the exact step it appears rather than as a diff of the final document. Any fixture
+replay that disagrees with its hand-simulated session's order is a finding for the user,
+never something the engine reorders silently.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -361,6 +372,10 @@ whatever else is pending:
 - **T15 after its requirements' T6 attachments** — component formation materializes the
   requirement→dataType edges into `bindings` (finding 9); a sibling requirement's pending
   T6 defers T15.
+
+Otherwise, within a chain, invocations dispatch **in the order they were queued** — first
+queued, first asked; the invariants above are overrides of that order, not instances of it
+(DQ-50 addendum, decisions.md 2026-08-01).
 
 The worklist makes the iterative core non-linear: there is no global flowchart of the
 session, because the path depends on what the spec graph looks like at each step.
