@@ -96,10 +96,10 @@ reports a genuine gap).
 
 ## Known hard spots (found in this first pass)
 
-- **Worklist ordering is unspecified.** The flow says order is "determined by the worklist
-  at runtime" but states no priority rule (FIFO? depth-first per answer? data sub-flow
-  before component formation?). The completed examples' session shapes imply an ordering;
-  first real design question for the engine — likely the first queued decision.
+- **Worklist ordering** — RESOLVED (DQ-50, decisions.md 2026-07-31): **depth-first per
+  answer**, via an answer-provenance tag on queued invocations, plus four ratified ordering
+  invariants (stated in `notes/wizard-flow.md` *Two layers*). It was, as predicted, the
+  first queued decision.
 - **Trigger formalization.** Most triggers are cleanly computable; a few lean on judgment
   calls (e.g. T15's consumer-cardinality grouping criterion, T19's gate conditions are fine,
   but "an answer that combines reading with UI interaction fans out" in T3 is user-guided —

@@ -345,6 +345,23 @@ The flow has two pieces:
    schema but not yet filled in get queued as questions. The wizard always pulls the
    next item from the worklist; the user never picks "what to do next" from a menu.
 
+**Dispatch rule (DQ-50, decisions.md 2026-07-31): depth-first per answer.** Every queued
+invocation carries a provenance tag naming the answer it descends from (transitively — a
+T9 queued by a T8 queued by a T4 belongs to that T4's answer). The engine finishes one
+answer's chain — classify, break down, define, attach, model data — before dispatching
+another answer's pending items, so the user's train of thought is followed, not
+interleaved. Four ordering invariants bind dispatch *within* a chain (and at intake),
+whatever else is pending:
+
+- **T0 before T1** — both trigger on the empty document; T0 fires first.
+- **T7 then T8, sequential** — the draft type's cardinality precedes node creation.
+- **T13 before T9-enum's second beat** — the tombstoneValue question is gated on
+  `topology:"multi-writer-merge"`, so topology must be set before an enum field's values
+  are finished.
+- **T15 after its requirements' T6 attachments** — component formation materializes the
+  requirement→dataType edges into `bindings` (finding 9); a sibling requirement's pending
+  T6 defers T15.
+
 The worklist makes the iterative core non-linear: there is no global flowchart of the
 session, because the path depends on what the spec graph looks like at each step.
 Only certain *sub-flows* (the onboarding fork; the data-modeling sub-flow once
@@ -381,7 +398,8 @@ Each template specifies:
 
 ## Templates
 
-Numbered for reference, not for order. Order is determined by the worklist at runtime.
+Numbered for reference, not for order. Order is determined by the worklist's
+depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 2026-07-31).
 
 ### T0 — Fit framing & scope-setting  *(grounded — decisions.md 2026-06-26 / DQ-39; the app-level statement of the meta-pattern)*
 

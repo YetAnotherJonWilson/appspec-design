@@ -3617,3 +3617,52 @@ T18-derived.
   fixture #18 r4/r5 `//desc` re-narrated; typecheck + tests. **[done 2026-07-30]**
 - `builder/transcription-notes.md` — finding 18 marked resolved. **[done 2026-07-30]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-07-31 — DQ-50: worklist dispatch is depth-first per answer — one thought finished before the next begins; four ordering invariants ratified (unblocks C4 step 3)
+
+**Queued by the C4 step-2 catalog pass** (2026-07-18, exactly as `builder/README.md` predicted),
+ratified in conversation. The catalog declares per template *what it queues*, but nothing declared
+*what runs first* when several invocations are pending — every session's normal state (T3.5 queues
+a T4/T5 per requirement; T8 queues both T9 and T13). The flow doc said only "order is determined
+by the worklist at runtime" and stated no rule. The step-3 engine cannot dispatch without one.
+
+**The ruling — Option B, depth-first per answer.** The engine finishes one answer's chain of
+follow-ups (classify, break down, define, attach, model data) before dispatching another answer's
+pending items. Mechanically: every queued invocation carries a **provenance tag** naming the
+answer it descends from (transitively — a T9 queued by a T8 queued by a T4 belongs to that T4's
+answer); the dispatcher prefers items whose tag matches the chain in progress and starts the next
+answer's chain only when the current one is drained. This matches how the 17 committed sessions
+read — each run narrates answer-by-answer — and keeps the user's train of thought unbroken, at
+the cost of the engine tracking provenance. Caveat recorded honestly: the committed sessions were
+hand-simulated, not engine-dispatched; the step-3 **replay harness** is the test — a
+straightforward answer script should reach each committed document under this rule.
+
+**Four ordering invariants ratified alongside**, binding dispatch *within* a chain (and at
+intake), whatever the between-answers policy:
+1. **T0 before T1** — both trigger on the empty document; T0 fires first (already stated in flow).
+2. **T7 then T8, sequential** — the draft type's cardinality precedes node creation (already
+   stated in flow).
+3. **T13 before T9-enum's second beat** — the tombstoneValue question is gated on
+   `topology:"multi-writer-merge"`, so topology must be set before an enum field's values are
+   finished.
+4. **T15 after its requirements' T6 attachments** — component formation materializes the
+   requirement→dataType edges into `bindings` (finding 9); a sibling requirement's pending T6
+   defers T15.
+
+Rejected: **A — FIFO** (simplest engine, but interleaves unrelated answers' sub-flows — one
+answer's data-modeling questions split by another's classification); **C — layer priority** (all
+classification before any data modeling — matches the column-map mental model but produces a
+batch-like session unlike every committed run's narrated flow); **D — catalog-declared priority
+numbers** (maximally tunable, but the numbers encode as opaque data a policy B states as a
+principle).
+
+### To apply
+
+- `notes/wizard-flow.md` — *Two layers*: dispatch rule + the four invariants stated; the "order
+  is determined by the worklist at runtime" line under *Templates* now names the rule.
+  **[done 2026-07-31]**
+- `notes/decisions-queue.md` — DQ-50 promoted. **[done 2026-07-31]**
+- `../appspec-wizard` — step 3 builds to it: worklist items carry the answer-provenance tag; the
+  dispatcher implements depth-first-per-answer plus the four invariants; the replay harness
+  reconstructs the 17 committed sessions as answer scripts under this rule. **[upcoming — step 3]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.

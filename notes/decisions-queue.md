@@ -3044,7 +3044,10 @@ linked OQ/P, without replaying the run.
 ### DQ-50 — What ordering rule governs the worklist?
 
 - **Raised by:** C4 step 2 (template-catalog transcription, `builder/`) — 2026-07-18
-- **Status:** queued
+- **Status:** **promoted → `decisions.md` 2026-07-31.** RESOLVED — **Option B, depth-first per
+  answer**: the engine finishes one answer's chain of follow-ups before starting the next, via an
+  answer-provenance tag on queued invocations; the four hard constraints ratified as engine
+  invariants. Step 3 (the worklist engine + replay harness) unblocked.
 - **Maps to:** the known hard spot named in `builder/README.md` ("Worklist ordering is
   unspecified" — anticipated there as "likely the first queued decision" for the engine); a
   flow-level question, no OQ number. The flow doc says only "order is determined by the
