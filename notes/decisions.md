@@ -1,6 +1,78 @@
 # Decisions Log
 
-Running log of design decisions for the AppSpec framework. Newest at the bottom.
+Running log of design decisions for the AppSpec framework. Newest at the bottom. Entries
+are append-only history — use the index to jump to a heading rather than reading through.
+
+## Index
+
+- 2026-05-16 — Artifact store: separate private repo
+- 2026-05-16 — AppSpec is a first-class, self-contained, hand-authorable document
+- 2026-05-17 — Free-text answers are their own node
+- 2026-05-17 — First examples: single-user then shared grocery list; topology axis
+- 2026-05-18 — Wizard interaction model: no-AI, user-driven, structural guidance
+- 2026-05-18 — The AppSpec is evolved, not authored once
+- 2026-05-21 — Requirement type is elicited by a concrete question, never named
+- 2026-05-21 — Views are logical, not physical routing
+- 2026-05-24 — Example slate finalized; sequencing by isolation ladder
+- 2026-05-24 — Behavior is declared by reference; its logic is implementation
+- 2026-05-25 — A requirement is the *plan* (A′); the chain is uniform; content lives on the component
+- 2026-05-25 — Two AppSpec shape calls from #4: zero-yield answers are kept; topology is data-gated
+- 2026-05-25 — DQ-5: content is an explicit framework `contentNodes[]` on the component; render is derived (option 1)
+- 2026-05-27 — Navigation is view-level structure; `navigate` is not a requirement type (DQ-6)
+- 2026-05-27 — A component's realization is `componentType` | `inlayComponentRef`; render is derived (DQ-7)
+- 2026-05-28 — Topology is a property of the data type, not the app (DQ-8, DQ-12)
+- 2026-05-28 — Cross-repo record identity is a per-data-type choice on multi-writer-merge types (DQ-9)
+- 2026-05-30 — Composite sharedKey: mergeIdentity.sharedKey generalizes to a list of fields (DQ-13)
+- 2026-05-30 — Status enum unifies lifecycle and tombstone; enum field type added (DQ-10, DQ-11, OQ-flow-2)
+- 2026-05-30 — Subtractive identity model: per-record | system-id with explicit `id` field; supersedes DQ-13's composite sharedKey
+- 2026-05-31 — Requirement-type set refactored: `show` / `do-ui` / `do-data` / `read` (supersedes `know`/`do`)
+- 2026-06-01 — #3's four remaining Reds ratified: embedded sub-records; media field (blob | URL) with a chooser; external-media content-node; open componentType as terminal
+- 2026-06-01 (later) — #3's a7 clarified to a saved-video library: DQ-18 resolved, DQ-17 scoped to static embeds, OQ4 gets a two-case answer
+- 2026-06-04 — #5's existing-lexicon binding (DQ-19) and the no-data `do-ui` input (DQ-20) resolved
+- 2026-06-07 — #5 revisited: component grouping (T15) and the parameter edge (revises DQ-20b)
+- 2026-06-08 — #6 appview cluster: aggregation marker, place identity, method threading, parameterizes species (DQ-21..24)
+- 2026-06-13 — #9 media identity (DQ-25): hybrid owned `Media` + an `external-id` field kind, authority-agnostic
+- 2026-06-13 — #9 computed recommendations (DQ-26, OQ5 CLOSED): `served:"computed"` marker + engine location on the method
+- 2026-06-13 — #9 follow list (DQ-27): LIVE read-appview; OQ6 seed-into-owned deferred to #8
+- 2026-06-13 — #9 multi-input computed method (DQ-28): a `derivesFrom?: [dataTypeId]` corpus slot, distinct from `input`
+- 2026-06-14 — #8 heterogeneous calendar display (DQ-31): a component-level union render over a closed member set, not a flattened discriminator (B) or a type interface (C)
+- 2026-06-14 — #8 data origin / seed-into-owned (DQ-30, OQ6 / A8): a per-type `origin` sub-object naming an external seed source; manual is the unmarked default
+- 2026-06-14 — #8 customizable UI / settings (DQ-32): settings are ordinary single-writer singleton data — no construct; #8 authors a small `Settings` singleton
+- 2026-06-16 — #7 overload split (DQ-1): NARROW #7 — drop the now-covered cardinality cramming; keep only the genuinely-uncovered axes plus its community-template provenance job
+- 2026-06-16 — Community-template DISPLAY component (DQ-33): NSID-thin resolved-instance + provenance (no inlined definition); a local display derivation (streak) is component-internal, no method — closes the A3 open question
+- 2026-06-21 — `view:multi` is a legal terminal state (DQ-34); origin collapses to `{first-party, inlay}` (DQ-35) — `community-template` + component `provenance` dropped; DQ-33 superseded; DQ-26 deferred
+- 2026-06-22 — DQ-26 re-resolved: a computed engine is a **callable service**, referenced by DID (`servedBy`), not a fetched "community template"; method `origin`/`provenance` dropped; generation always yields a runnable app
+- 2026-06-22 — DQ-36: view *audience* (owner vs visitor) is implied by topology + the meta-pattern, not a declared construct
+- 2026-06-23 — Chrome nav config is a per-subtype discriminated shape on the nav component (DQ-37)
+- 2026-06-26 — A8 open bottom opened: `origin.kind` gains `generated` (engine-as-source) + `community` (forked-into-owned); distinct kinds, one shared sub-object (DQ-38)
+- 2026-06-26 — T0 fit framing: a front-of-flow scope-setting preamble; the app-level statement of the meta-pattern (DQ-39)
+- 2026-06-26 — Corpus-on-origin: a non-manual origin declares its source data with `origin.derivesFrom?: [dataTypeId]` — the write-side analog of `methods[].derivesFrom` (DQ-40)
+- 2026-06-27 — Per-record provenance: a non-manual origin marks `provenance:"per-record"` to auto-add a reserved source field (AT-URI + author DID) — the write-side identity analog of system-id (DQ-41)
+- 2026-06-28 — Conflict-review construct: a `record-snapshot` field type + a reconcile-`form` realization, for a machine-proposes / user-reviews loop over owned data (DQ-43)
+- 2026-06-28 — Re-syncing origin: `origin.refresh` (recurrence) + `origin.onConflict` (three-valued, per-record edit-precedence); dedup is implicit on the `_source` provenance field (DQ-42)
+- 2026-07-03 — DQ-44: subscriptions / notifications are OUT OF DECLARATIVE SCOPE (the client-realizable-floor boundary); the requirement set stays closed at four; #19 retires as the canonical near-miss fit example; OQ7 fully resolved
+- 2026-07-03 — DQ-45: `componentType` gains `forward-back` + `direct` — the chrome nav siblings of `menu`; must-match `navControlType`
+- 2026-07-03 — DQ-46: the exactly-one realization rule is AFFIRMED — a label/heading over a data component is its own small `show` content component, never decoration on the data component
+- 2026-07-03 — DQ-47: the generation gate — every requirement must be BOUND, REMOVED, or explicitly MARKED implicitly-realized before generation; new `requirements[].realization?: "implicit"` slot; new flow step T19
+- 2026-07-03 — Audit mechanical batch: three stale sentences fixed; origin-derivation wording aligned to practice; absent-equals-empty emission convention ratified
+- 2026-07-03 — DQ-48: the flow-completion batch — T20 view formation; T6's already-on-network branch; T1 app metadata; T19 extended to unplaced components
+- 2026-07-04 — DQ-49: the composite slot contract — a composite realizes via `inlayComponentRef` + a new `bindings.slots` fill surface; slotted children stay first-class and leave the view's top level; the composite binds only its own requirement; a supplied slot value is a contract fill, distinct from DQ-46 content
+- 2026-07-11 — Step-1 transcription batch: binding arrays optional; absent-=-empty extended (emit-omit / read-lenient); the `//` annotation convention documented
+- 2026-07-12 — Sub-object field kinds are T9's menu minus `a list of …` (transcription finding 5; supersedes DQ-15's frozen kind list)
+- 2026-07-17 — Step-1 findings triage complete: branch/kind-scoped `?` marks are required within their branch or kind (findings 6+7); findings 4 and 8 closed
+- 2026-07-21 — T9 gains a third elicitation beat: required or optional, asked per field (transcription finding 17)
+- 2026-07-22 — A data-bound requirement records its own data/method edge: `requirements[].dataTypeIds` / `methodIds` (transcription finding 9; methods ruled symmetrically)
+- 2026-07-23 — The asked/answered ledger is session state, owned and persisted by the engine — never a document slot (transcription finding 10)
+- 2026-07-25 — An open realization records its acceptance and its description in the document: `acceptedAsTerminal` + `openDescription` (transcription finding 11)
+- 2026-07-26 — T4/T5's non-data branches route through T15 before T12 (transcription finding 12; stale prose corrected)
+- 2026-07-26 — T6 gains a read-serving follow-up, asked for every read: T16's elicited routing (transcription finding 13)
+- 2026-07-27 — T17 queued for every owned type: the trigger loses its co-spec dependence (transcription finding 14)
+- 2026-07-27 — Existing-lexicon cardinality is snapshotted from the published lexicon at T12 (transcription finding 15)
+- 2026-07-28 — T3's answer-zero and fan-out become stated escape choices (transcription finding 16)
+- 2026-07-30 — T18 derives its two requirements itself, user-confirmed, hung off the re-syncing type's answers (transcription finding 18)
+- 2026-07-31 — DQ-50: worklist dispatch is depth-first per answer — one thought finished before the next begins; four ordering invariants ratified (unblocks C4 step 3)
+- 2026-08-01 — DQ-50 addendum: within a chain, dispatch order is queued order; replay scripts assert the expected question at each step
+- 2026-08-01 — DQ-50 addendum 2 (finding 19): the data-modeling sub-flow holds the floor within its chain
 
 ## 2026-05-16 — Artifact store: separate private repo
 

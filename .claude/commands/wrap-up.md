@@ -21,19 +21,27 @@ Work through these, reporting what you find and what you change:
 1. **Detect undecided vs. decided Reds.** Scan `notes/decisions-queue.md`. For each item still
    `queued`/`under-review`, the next session is *blocked* on it — say so, don't try to resolve it.
    For each item the user ruled on this session but isn't yet `promoted`/`dropped`, do step 2.
-2. **Promote the decided Reds.** Draft the promotion into `notes/decisions.md`, the
-   `notes/open-questions.md` update (a resolved OQ keeps its line for history), and the queue
-   entry's `promoted`/`dropped` mark.
+2. **Promote the decided Reds.** Draft the promotion into `notes/decisions.md` (entry + index
+   line at the top), the `notes/open-questions.md` update, and the queue entry's
+   `promoted`/`dropped` mark; then move the resolved bodies verbatim to
+   `archive/decisions-queue-resolved.md` / `archive/open-questions-resolved.md`, leaving a
+   one-line entry in each file's resolved index.
 3. **Propagate into the schema/flow pair, and check sync.** For every newly-ratified decision,
    reflect it in **both** `schema/v0.md` and `notes/wizard-flow.md`. Then verify
    `decisions.md` ⇄ schema ⇄ flow agree — flag any decision dated more recently than the schema/flow
    that mentions it, since the flow lagging the decisions is the exact failure this command exists
    to catch.
-4. **Update the pointers.** Set `examples/queue.md` *Next up* + the Slate status rows to the real
-   next action, naming whatever blocks it.
-5. **Refresh the README.** If the Current-status prose changed, update it and re-date its stamp.
+4. **Update the pointers.** Rewrite `examples/queue.md` *Next up*'s current-action paragraph in
+   place (the real next action, naming whatever blocks it — kept short) and update the affected
+   Slate status rows. *Next up* never accretes progress notes; run history belongs in the Slate
+   row and `archive/status-log.md`.
+5. **Refresh the README.** Rewrite the Current-status section in place — current state and next
+   action only, about a page, re-dated — and append this session's dated entry to the top of
+   `archive/status-log.md`'s Session entries. Never add dated entries to the README itself.
 
-**Final gate — report this explicitly, every run:** can a fresh session reconstruct the immediate
-next action from `README.md` + `examples/queue.md` *Next up* with no chat note? Walk it once and
-say yes/no. List anything that fails the test as still-open so the user can fix it or stop
-knowingly — never report "ready" while a gap remains.
+**Final gate — report this explicitly, every run:** first run **`scripts/check-accretion.sh`**
+and include its output — any FAIL is history re-accreting on a resume surface; fix it (move the
+flagged content to `archive/` per the message) before continuing. Then: can a fresh session
+reconstruct the immediate next action from `README.md` + `examples/queue.md` *Next up* with no
+chat note? Walk it once and say yes/no. List anything that fails either test as still-open so
+the user can fix it or stop knowingly — never report "ready" while a gap remains.

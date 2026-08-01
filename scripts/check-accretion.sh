@@ -1,0 +1,34 @@
+#!/bin/sh
+# Accretion check for the standing resume surfaces — run by /wrap-up's final gate.
+# Exits non-zero listing any surface that has started re-accreting history.
+# Ceilings are generous bounds, not targets; raise one only as a deliberate decision.
+
+cd "$(dirname "$0")/.." || exit 1
+fail=0
+flag() { echo "FAIL: $1"; fail=1; }
+
+# README: current state only — no dated session entries, bounded size.
+n=$(grep -c '^\*\*20[0-9][0-9]-' README.md)
+[ "$n" -eq 0 ] || flag "README.md holds $n dated session entrie(s) — they belong at the top of archive/status-log.md"
+w=$(wc -w < README.md | tr -d ' ')
+[ "$w" -le 1500 ] || flag "README.md is $w words (ceiling 1500) — rewrite Current status in place, don't append"
+
+# examples/queue.md 'Next up': a short current-action paragraph.
+nu=$(awk '/^## Next up/{f=1;next} /^## /{f=0} f' examples/queue.md | wc -l | tr -d ' ')
+[ "$nu" -le 45 ] || flag "examples/queue.md 'Next up' is $nu lines (ceiling 45) — run history belongs in the Slate row and archive/status-log.md"
+
+# decisions-queue: resolved entry bodies live in the archive, not the Queue section.
+r=$(awk '/^## Queue/{f=1} f' notes/decisions-queue.md | grep -c 'Status:.*\(promoted\|dropped\)')
+[ "$r" -eq 0 ] || flag "notes/decisions-queue.md holds $r resolved entry bod(ies) — move verbatim to archive/decisions-queue-resolved.md, leave an index line"
+
+# open-questions: resolved bodies live in the archive, not the Open section.
+o=$(awk '/^## Open$/{f=1} /^## Resolved/{f=0} f' notes/open-questions.md | grep -c 'RESOLVED')
+[ "$o" -eq 0 ] || flag "notes/open-questions.md Open section holds $o RESOLVED bod(ies) — move verbatim to archive/open-questions-resolved.md, leave an index line"
+
+# decisions.md: every entry has an index line at the top.
+idx=$(grep -c '^- 20' notes/decisions.md)
+ent=$(grep -c '^## 20' notes/decisions.md)
+[ "$idx" -eq "$ent" ] || flag "notes/decisions.md index has $idx line(s) for $ent entrie(s) — add the missing index line(s)"
+
+[ "$fail" -eq 0 ] && echo "OK: no accretion on the resume surfaces (README ${w}w; Next up ${nu} lines; queue/OQ clean; decisions index ${idx}/${ent})"
+exit $fail
