@@ -169,8 +169,9 @@ declared order, then the trigger sweep, with stale-item removal and ledger filte
 DQ-50 provenance by transitive descent; explicit routes for the queued-only templates and
 loop continuations the sweep can't discover; session save/load as plain JSON; emission
 under the document conventions. Surfaced **finding 19** — the literal within-chain order
-interrupts the data-modeling sub-flow; see `transcription-notes.md` — which milestone 4 is
-expected to hit);
+interrupts the data-modeling sub-flow — **resolved same day** as DQ-50 addendum 2: a fifth
+ordering invariant, the data-modeling floor, implemented in `worklist.ts` and asserted by
+the engine's full-chain test; see `transcription-notes.md`);
 (3) harness scaffolding (answer scripts asserting the expected question at
 each step, id injection, structural compare); (4) replay #1 to green; (5) grow toward all 17._
 

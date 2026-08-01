@@ -324,6 +324,18 @@ fails at the exact step it appears rather than as a diff of the final document. 
 replay that disagrees with its hand-simulated session's order is a finding for the user,
 never something the engine reorders silently.
 
+**Update 2026-08-01 (DQ-50 addendum 2 — the data-modeling floor; C4 engine-shell finding 19,
+ratified in conversation):** incorporated. The engine shell showed that first-queued-first-asked
+lets sibling requirements' earlier-queued questions interrupt the data-modeling sub-flow (a
+sibling T6 could even overwrite the one-at-a-time draft slot), because invariant 4's letter
+protects T15 only while a T6 is *pending*, not while the routed-into draft/type work is live.
+Ratified: a **fifth ordering invariant** — while any data-modeling-family invocation (T7, T8,
+T9 + sub-templates, T13, T14, T17, T18) is pending in a chain, every non-family invocation of
+that chain defers; the family's interior keeps queued order under invariants 2 and 3. Rejected:
+within-chain recursive depth-first (reorders beyond the evidence; makes invariant 3 dead
+letter) and accept-and-re-narrate (the draft overwrite is an illegal state). The replay honesty
+line carries over unchanged.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -372,6 +384,14 @@ whatever else is pending:
 - **T15 after its requirements' T6 attachments** — component formation materializes the
   requirement→dataType edges into `bindings` (finding 9); a sibling requirement's pending
   T6 defers T15.
+- **The data-modeling sub-flow holds the floor within its chain** (addendum 2, decisions.md
+  2026-08-01 — finding 19): while any invocation from the data-modeling family — T7, T8,
+  T9 (+ its four sub-templates), T13, T14, T17, T18 — is pending in a chain, every
+  non-family invocation of that same chain defers. The family's interior keeps queued
+  order (with invariants 2 and 3 as its overrides — topology landing inside the field loop
+  stays sanctioned); chainless items and other chains are untouched. This is the
+  "sequential enough to draw as a flowchart" line below made into dispatch law, and it
+  makes a sibling T6 unable to overwrite the one-at-a-time draft slot.
 
 Otherwise, within a chain, invocations dispatch **in the order they were queued** — first
 queued, first asked; the invariants above are overrides of that order, not instances of it

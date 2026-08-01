@@ -4,9 +4,9 @@ _Started 2026-07-08. The running log of seams the audit-by-implementation pass s
 `schema/v0.md` and `notes/wizard-flow.md` stay canonical; nothing here changes them — each
 finding awaits the user's call (fix the doc, fix the emitted docs, or rule the transcription
 wrong). Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo.
-**All eight step-1 findings are resolved as of 2026-07-17, and all ten step-2 findings
-(9–18) as of 2026-07-30; the worklist-ordering decision was ratified as DQ-50 (2026-07-31,
-addendum 2026-08-01). Step-3 finding 19 awaits triage.**_
+**All eight step-1 findings are resolved as of 2026-07-17, all ten step-2 findings
+(9–18) as of 2026-07-30, and step-3 finding 19 as of 2026-08-01; the worklist-ordering
+decision was ratified as DQ-50 (2026-07-31, addenda 2026-08-01). No finding is open.**_
 
 ## From step 1 (types) — 2026-07-08
 
@@ -233,3 +233,17 @@ sync surfaced one finding, confirmed by the engine's own tests before any fixtur
     dispatch before older non-sub-flow items in the same chain), or accept the literal
     order and re-narrate. The choice is DQ-50-addendum territory (an engine/flow rule, no
     schema construct).
+    **RESOLVED 2026-08-01** (`decisions.md`, DQ-50 addendum 2): a **fifth ordering
+    invariant** — the data-modeling sub-flow holds the floor within its chain: while any
+    family invocation (T7, T8, T9 + its four sub-templates, T13, T14, T17, T18) is pending
+    in a chain, that chain's non-family invocations defer; the family's interior keeps
+    queued order under invariants 2 and 3 (topology inside the field loop stays
+    sanctioned). Fixes all three faces and makes the draft-slot overwrite structurally
+    impossible. Rejected: within-chain recursive depth-first (reorders beyond the evidence
+    — sibling definitions no longer back-to-back, topology pushed after the whole field
+    loop, invariant 3 dead letter — and buys no future-proofing: the plausible analogs,
+    composite slot-filling and object-list sub-fields, are single-invocation today) and
+    accept-and-re-narrate (the overwrite is an illegal state). Flow *Two layers* + update
+    log; `worklist.ts` implements the floor (family set + one deferral clause) with four
+    new unit tests; the engine's full-chain test re-asserted over the ruled order;
+    typecheck + all 87 tests clean.

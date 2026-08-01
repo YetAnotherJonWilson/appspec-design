@@ -76,13 +76,15 @@ provenance tags, depth-first dispatch, the four invariant overrides, dedup; 16 s
 and the engine shell (`../appspec-wizard/src/engine/engine.ts` — the ask/answer loop over the catalog,
 worklist sync after every mutation, DQ-50 provenance by transitive descent, session save/load, emission;
 12 synthetic-session tests) — typecheck + all 83 tests clean. Building the shell surfaced **finding 19**
-(`builder/transcription-notes.md`): the ratified first-queued-first-asked within-chain order lets
-sibling requirements' earlier-queued questions interrupt the data-modeling sub-flow (and invariant 4
-stops protecting T15 once the last T6 is dispatched) — the engine implements the ratified letter, its
-tests pin the literal behavior, and the milestone-4 replay is expected to fail on it. **The decisions
-queue is EMPTY, but finding 19 awaits the user's triage. Next: triage finding 19, then step-3
-milestone 3 — the replay-harness scaffolding** (answer scripts asserting the expected question at each
-step, id injection, structural compare), then replay #1 (`builder/README.md` step 3). On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
+(`builder/transcription-notes.md`) — the ratified first-queued-first-asked within-chain order let
+sibling requirements' earlier-queued questions interrupt the data-modeling sub-flow — **resolved the
+same day as DQ-50 addendum 2** (`decisions.md` 2026-08-01): a fifth ordering invariant, **the
+data-modeling sub-flow holds the floor within its chain** (while any T7/T8/T9+subs/T13/T14/T17/T18
+invocation is pending in a chain, that chain's non-family invocations defer), implemented in
+`worklist.ts` and asserted by the engine's full-chain test — typecheck + all 87 tests clean. **The
+decisions queue is EMPTY and no finding is open. Next: step-3 milestone 3 — the replay-harness
+scaffolding** (answer scripts asserting the expected question at each step, id injection, structural
+compare), then replay #1 (`builder/README.md` step 3). On the example side nothing is runnable or blocked: every example is `complete` (or `out-of-scope` by ratified
 boundary, #19), no decisions-queue item is open, **OQ8 is resolved** (DQ-49, `decisions.md` 2026-07-04 — the
 composite slot contract: `bindings.slots` on the composite's component entry; thin-reference via the existing
 `inlayComponentRef`; definition-owned arity + the three-rung enforcement ladder; slotted children first-class

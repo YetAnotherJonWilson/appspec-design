@@ -3050,7 +3050,10 @@ linked OQ/P, without replaying the run.
   invariants. Step 3 (the worklist engine + replay harness) unblocked. **Addendum ratified in
   conversation 2026-08-01** (`decisions.md`): within a chain, dispatch order is queued order
   (first queued, first asked) with the invariants as overrides; replay scripts assert the
-  expected question at each step.
+  expected question at each step. **Addendum 2 ratified in conversation 2026-08-01**
+  (`decisions.md`; engine-shell finding 19): a fifth invariant — the data-modeling sub-flow
+  holds the floor within its chain (while any T7/T8/T9+subs/T13/T14/T17/T18 invocation is
+  pending in a chain, that chain's non-family invocations defer).
 - **Maps to:** the known hard spot named in `builder/README.md` ("Worklist ordering is
   unspecified" — anticipated there as "likely the first queued decision" for the engine); a
   flow-level question, no OQ number. The flow doc says only "order is determined by the

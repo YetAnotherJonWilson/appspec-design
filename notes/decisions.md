@@ -3696,3 +3696,57 @@ document.
   (provenance tags, queued-order, the four overrides) with synthetic-session unit tests.
   **[done 2026-08-01]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-01 — DQ-50 addendum 2 (finding 19): the data-modeling sub-flow holds the floor within its chain
+
+**Surfaced by C4 step-3 milestone 2** (the engine shell, `builder/transcription-notes.md`
+finding 19), ratified in conversation. The worklist queues every implied question the moment
+graph state implies it, so sibling requirements' questions hold *earlier* seats than the
+data-modeling sub-flow's own steps — and the addendum's first-queued-first-asked rule then
+dispatches them at the sub-flow's seams. Three faces, all reproduced by the engine's tests
+before any fixture replay: a sibling requirement's T6 interrupts the open draft (and a second
+"new" answer would overwrite the one-at-a-time `draftDataType` slot — an illegal state, not a
+style problem); invariant 4 stops protecting T15 the moment the last T6 is *dispatched*,
+though its own gloss says "after its requirements' T6 **attachments**" and a "new" route's
+attachment is only written at T8; and a formed component's T12 dispatches before the type's
+own field/topology questions.
+
+**The ruling — a fifth ordering invariant.** Within a chain, while any **data-modeling
+family** invocation is pending — family = **T7, T8, T9 (+ its four sub-templates), T13, T14,
+T17, T18** — every **non-family** invocation of that same chain defers. The family's interior
+keeps the addendum's queued order, with invariants 2 (T8 priority) and 3 (T13 before
+T9-enum's second beat) as its existing overrides — topology landing inside the field loop
+stays sanctioned (invariant 3 exists precisely because it can). Chainless (global) items are
+untouched; other chains were already held back by depth-first-per-answer. Invariant 4's
+letter (any pending T6 defers T15) stands — it covers the pre-draft phase. Deadlock-free by
+the same argument as DQ-50: the deferral only ever names pending family items as blockers,
+and no family item is deferred by this rule. Structural consequence: a sibling T6 can never
+fire while a draft is open (a pending T7 or T8 always accompanies the draft), so the
+one-at-a-time draft slot cannot be overwritten. The "already on the network" route benefits
+identically: its T13 is family, so component formation waits for topology. This is the flow
+doc's own "the data-modeling sub-flow, once entered, is sequential enough to draw as a
+flowchart" made into dispatch law.
+
+**Rejected:** **within-chain recursive depth-first** (any answer's follow-ups before anything
+queued earlier in its chain) — fixes the same three faces but reorders beyond the evidence:
+it dives into one requirement's data attachment before its sibling's description question
+(the addendum's baseline asks the sibling definitions back-to-back), pushes topology after
+the entire field loop (making invariant 3 dead letter), supersedes the just-ratified
+queued-order baseline rather than extending it, and buys no future-proofing — the plausible
+future analogs (composite slot-filling, object-list sub-fields) are single-invocation today,
+and chainless items have no chain for it to govern. **Accept-and-re-narrate** — incoherent
+without new machinery: the draft overwrite is an illegal state. The honesty line carries
+over unchanged: a fixture replay disagreeing with its hand-simulated order under this rule
+is a finding for the user, never silently reordered around.
+
+### To apply
+
+- `notes/wizard-flow.md` — *Two layers*: the fifth invariant added to the invariant list;
+  header update-log entry. **[done 2026-08-01]**
+- `notes/decisions-queue.md` — DQ-50 entry notes addendum 2. **[done 2026-08-01]**
+- `../appspec-wizard` — `src/engine/worklist.ts` implements the floor deferral (the family
+  set + one clause in the dispatcher); worklist unit tests for the floor; the engine test
+  that pinned finding 19's literal order re-asserted over the ruled order.
+  **[done 2026-08-01]**
+- `builder/transcription-notes.md` — finding 19 marked resolved. **[done 2026-08-01]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.

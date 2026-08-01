@@ -59,9 +59,37 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-**2026-08-01 (latest) — step 3 milestone 2 (the engine shell) is built and green; it
+**2026-08-01 (latest) — finding 19 RESOLVED as DQ-50 addendum 2: the data-modeling
+sub-flow holds the floor within its chain; no finding or queue item is open — milestone 3
+(the replay-harness scaffolding) is unblocked.** The triage weighed the three candidate
+rulings by asking whether the general rule (within-chain recursive depth-first) would
+prevent future findings of the same shape: it would not — the plausible future analogs
+(composite slot-filling, object-list sub-fields) are single-invocation today, chainless
+items have no chain for it to govern, and the general rule introduces its own divergences
+(one requirement's data attachment would run before its sibling's description question,
+topology would land after the entire field loop, making invariant 3 dead letter). Ratified
+instead (`decisions.md` 2026-08-01, addendum 2): a **fifth ordering invariant** — while any
+**data-modeling-family** invocation (T7, T8, T9 + its four sub-templates, T13, T14, T17,
+T18) is pending in a chain, every non-family invocation of that same chain defers; the
+family's interior keeps the addendum's queued order under invariants 2 and 3 (topology
+inside the field loop stays sanctioned — invariant 3 exists because it can). Fixes all
+three of the finding's faces and makes the draft-slot overwrite structurally impossible (a
+sibling T6 can never fire while a draft is open); deadlock-free by the DQ-50 argument (no
+family item is deferred by the new clause). Applied same day: flow *Two layers* fifth
+invariant + header update-log entry; DQ-50 queue entry notes addendum 2; `worklist.ts`
+implements the floor (the family set + one deferral clause) with four new unit tests; the
+engine's full-chain test re-asserted over the ruled order — which now reads as the natural
+narrated session (draft → name → fields with topology and origin inside → sibling
+attachment → component formation → realization); typecheck + all 87 tests clean (55 catalog
++ 20 worklist + 12 engine); finding 19 marked resolved. No schema change (an engine/flow
+rule, like DQ-50 itself). **Next: step-3 milestone 3 — the replay-harness scaffolding**
+(answer scripts asserting the expected question at each step, id injection, structural
+compare), then replay #1. No example ran; schema ⇄ flow ⇄ decisions in sync as of
+2026-08-01.
+
+**2026-08-01 — step 3 milestone 2 (the engine shell) is built and green; it
 surfaced FINDING 19 — the ratified within-chain order interrupts the data-modeling
-sub-flow — which awaits triage.** The engine shell shipped in `../appspec-wizard`:
+sub-flow — which awaited triage (resolved later the same day; see above).** The engine shell shipped in `../appspec-wizard`:
 `src/engine/engine.ts` — the ask/answer loop over the catalog (one interface: next question
 out, one answer in, document evolves), with the worklist kept in sync after every mutation
 (the answered template's declared queue list first, in declared order; then a full trigger
