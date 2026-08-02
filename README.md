@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-01._
+_Updated 2026-08-02._
 
 **The design phase is closed; the active work is building the new wizard (roadmap C4) in
 the sibling `../appspec-wizard` repo.**
@@ -31,12 +31,16 @@ the sibling `../appspec-wizard` repo.**
 `../appspec-wizard` (private/local-only, working title). Step 1 (schema → types) and step 2
 (the template catalog) are **done**, with all 19 transcription findings resolved
 (`builder/transcription-notes.md`). Step 3 (the worklist engine + replay harness) is **in
-progress**: milestone 1 (the worklist + dispatcher) and milestone 2 (the engine shell) are
-built and green — typecheck + all 87 tests clean (55 catalog + 20 worklist + 12 engine).
+progress**: milestone 1 (the worklist + dispatcher), milestone 2 (the engine shell), and
+milestone 3 (the replay-harness scaffolding — `src/engine/replay.ts`: answer scripts
+asserting the expected question at each step, id injection via answer payloads, structural
+compare with annotation stripping) are built and green — typecheck + all 97 tests clean
+(55 catalog + 20 worklist + 12 engine + 10 replay).
 
-**Immediate next action: step-3 milestone 3 — the replay-harness scaffolding** (answer
-scripts asserting the expected question at each step, id injection, structural compare),
-then replay #1, then all 17 fixtures. Nothing blocks it.
+**Immediate next action: step-3 milestone 4 — replay #1 (grocery list, the schema's own
+worked instance) to green**: reconstruct its session as an answer script and require the
+emitted document to structurally equal `fixtures/01-grocery-list-single-user.appspec.json`;
+then milestone 5, growing toward all 17 fixtures. Nothing blocks it.
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant

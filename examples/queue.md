@@ -60,15 +60,16 @@ section — known stop points; a run may surface others.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Immediate next action (2026-08-01): no example is runnable or blocked — the active work is
+**Immediate next action (2026-08-02): no example is runnable or blocked — the active work is
 roadmap C4, building the new wizard.** Every example is `complete` (or `out-of-scope` by the
 DQ-44 boundary ruling — #19), the coverage matrix is at **zero open debt**, no decisions-queue
 item is open, and schema ⇄ flow ⇄ decisions are in sync as of 2026-08-01. The build plan and
 findings live in `builder/README.md`; the code lives in the sibling `../appspec-wizard` repo.
-Step 3 (the worklist engine + replay harness) is in progress with milestones 1–2 built and
-green: **next is milestone 3 — the replay-harness scaffolding** (answer scripts asserting the
-expected question at each step, id injection, structural compare), then replay #1, then all 17
-fixtures.
+Step 3 (the worklist engine + replay harness) is in progress with milestones 1–3 built and
+green (the milestone-3 harness scaffolding landed 2026-08-02 — `src/engine/replay.ts`, no
+findings surfaced): **next is milestone 4 — replay #1 (grocery list) to green** (reconstruct
+its session as an answer script; the emitted document must structurally equal the committed
+fixture), then milestone 5, all 17 fixtures.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

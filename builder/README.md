@@ -158,7 +158,7 @@ over the 17 emitted AppSpecs (now frozen in `fixtures/` — pulled forward from 
 gate-clean invariants asserted. Findings 9–18 logged; **the worklist-ordering decision landed
 as predicted — queued as DQ-50** (blocks step 3, not the catalog).
 
-### Step 3 — Engine + replay harness — **in progress (milestones 1–2 done 2026-08-01)**
+### Step 3 — Engine + replay harness — **in progress (milestones 1–3 done 2026-08-02)**
 
 _Planned as five milestones (2026-08-01): (1) worklist + dispatcher — **done**
 (`src/engine/worklist.ts` + 16 synthetic-session tests: provenance tags, depth-first per answer,
@@ -172,8 +172,16 @@ under the document conventions. Surfaced **finding 19** — the literal within-c
 interrupts the data-modeling sub-flow — **resolved same day** as DQ-50 addendum 2: a fifth
 ordering invariant, the data-modeling floor, implemented in `worklist.ts` and asserted by
 the engine's full-chain test; see `transcription-notes.md`);
-(3) harness scaffolding (answer scripts asserting the expected question at
-each step, id injection, structural compare); (4) replay #1 to green; (5) grow toward all 17._
+(3) harness scaffolding — **done** (`src/engine/replay.ts` + 10 tests: answer scripts as
+flat step lists — each `ask` step asserts the exact expected invocation and answers it,
+`event` steps replay the two out-of-loop user events; a mismatch or unexpected quiescence
+fails with the step number, both invocations, and the pending queue. Id injection needed no
+machinery — no template generates ids, every node id arrives in an answer payload, so the
+script supplies the fixture's hand-chosen ids. Structural compare = strip `"//"`-prefixed
+annotation keys at every depth (they appear both bare and prefixed, e.g. `"//cardinality"`),
+then deep-equal — key order ignored by object equality, array order kept; emission compared
+authorless since no fixture carries `app.author`. No findings surfaced);
+(4) replay #1 to green; (5) grow toward all 17._
 
 *What:* the worklist engine (evaluate triggers after every mutation, queue implied questions,
 one interface: next question out / one answer in) plus a replay harness: an example's session
