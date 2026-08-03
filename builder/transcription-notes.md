@@ -5,8 +5,9 @@ _Started 2026-07-08. The running log of seams the audit-by-implementation pass s
 finding awaits the user's call (fix the doc, fix the emitted docs, or rule the transcription
 wrong). Code paths (`src/...`) are paths in the sibling `../appspec-wizard` repo.
 **All eight step-1 findings are resolved as of 2026-07-17, all ten step-2 findings
-(9–18) as of 2026-07-30, and step-3 finding 19 as of 2026-08-01; the worklist-ordering
-decision was ratified as DQ-50 (2026-07-31, addenda 2026-08-01). No finding is open.**_
+(9–18) as of 2026-07-30, and step-3 findings 19 (2026-08-01) and 20 (2026-08-02); the
+worklist-ordering decision was ratified as DQ-50 (2026-07-31, addenda 2026-08-01). No
+finding is open.**_
 
 ## From step 1 (types) — 2026-07-08
 
@@ -247,3 +248,28 @@ sync surfaced one finding, confirmed by the engine's own tests before any fixtur
     log; `worklist.ts` implements the floor (family set + one deferral clause) with four
     new unit tests; the engine's full-chain test re-asserted over the ruled order;
     typecheck + all 87 tests clean.
+
+## From step 3 (replay harness, milestone 4 — fixture #1) — 2026-08-02
+
+_Milestone 4 reconstructs the grocery-list session as an answer script
+(`src/engine/replay-01.test.ts`) and replays it through the real engine. The script runs
+start-to-finish and every node it produces matches its fixture twin; full structural
+equality is blocked on two queued decisions (DQ-51, DQ-52 — see `notes/decisions-queue.md`),
+not on any engine defect. One mechanical seam surfaced and was fixed in place:_
+
+20. **The asked ledger's key under-identifies the new-type draft questions (T7/T8) —
+    the second new data type's cardinality question never fires.** Plain story: when the
+    user's first intent needs a new kind of data, the wizard asks "is this a thing you keep
+    several of?" (T7) and "what should we call it?" (T8). Those two questions are asked
+    about the *prospective* type — the type node doesn't exist yet — so their trigger hits
+    carried no target, and the once-asked ledger recorded them as bare `T7:` / `T8:`. When a
+    *later* intent needs a second new type (the grocery list's `List`, right after `grocery-item`),
+    the trigger sweep finds `T7:` already in the ledger and filters the hit — the draft sits
+    forever unfinished and the interview walks on without it. The ledger exists to stop
+    *declined* questions from re-firing; here it swallowed a *different* question that
+    happened to share a key. **Fixed in the catalog (same day):** T7/T8 trigger hits now
+    carry the routing requirement's id as their target (the draft's `forRequirementId` —
+    the only stable id the draft has), so each draft's questions get their own ledger
+    identity. No schema or flow-doc change — the flow never speaks of invocation identity;
+    this is the transcription's own bookkeeping. Engine full-chain test updated to the
+    targeted form; typecheck + all 100 tests clean.

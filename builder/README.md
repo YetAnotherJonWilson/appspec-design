@@ -181,7 +181,18 @@ script supplies the fixture's hand-chosen ids. Structural compare = strip `"//"`
 annotation keys at every depth (they appear both bare and prefixed, e.g. `"//cardinality"`),
 then deep-equal — key order ignored by object equality, array order kept; emission compared
 authorless since no fixture carries `app.author`. No findings surfaced);
-(4) replay #1 to green; (5) grow toward all 17._
+(4) replay #1 — **run 2026-08-02, blocked on DQ-51 + DQ-52** (`src/engine/replay-01.test.ts`:
+the reconstructed 60-step session replays start-to-finish and every emitted node matches its
+fixture twin — pinned by a passing test — but strict equality is blocked on two queued
+decisions: **DQ-51**, the fixture's hand-ordered top-level arrays vs the session's creation
+order (r5-after-r4 is provably unreachable — one T3.5 materializes r3+r5 together), and
+**DQ-52**, dt-item's `list` reference field, which no legal forward-only session can author
+because dt-list doesn't exist yet at dt-item's field loop — the OQ-flow-4 evolution sliver
+made concrete. The strict compare is committed as an `it.fails` tripwire that flips when the
+rulings land. Surfaced + fixed **finding 20** (T7/T8's untargeted ledger keys collided across
+drafts — the second new type's cardinality question never fired; hits now target the routing
+requirement). Typecheck + all 100 tests clean);
+(5) grow toward all 17._
 
 *What:* the worklist engine (evaluate triggers after every mutation, queue implied questions,
 one interface: next question out / one answer in) plus a replay harness: an example's session

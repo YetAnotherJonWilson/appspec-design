@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-02 — C4 step-3 milestone 3: the replay-harness scaffolding, built and green.**
+`src/engine/replay.ts` in `../appspec-wizard` (+ 10 tests; suite now 97, typecheck clean).
+Answer scripts are flat step lists — each `ask` step asserts the exact expected invocation
+(template + target) and answers it; `event` steps replay the two out-of-loop user events; a
+mismatch or unexpected quiescence fails with the step number, both invocations, and the
+pending queue. Id injection needed no machinery: no template generates ids — every node id
+arrives in an answer payload, so scripts supply the fixtures' hand-chosen ids directly.
+Structural compare strips `"//"`-prefixed annotation keys at every depth (they appear bare
+and prefixed, e.g. `"//cardinality"`) then deep-equals — key order ignored, array order
+kept, emission compared authorless (no fixture carries `app.author`). No findings, no Reds.
+Next: milestone 4 — replay #1 (grocery list) to green.
+
 **2026-08-01 (later) — repo reorganized for session-start context: history moved to
 `archive/`; the resume surfaces are now short.** The README's dated session entries
 (2026-05-31 → 2026-08-01) and its slate-history overview moved verbatim into this file; the
