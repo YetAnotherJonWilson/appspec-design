@@ -62,14 +62,15 @@ blocks is still useful.
 
 **Immediate next action (2026-08-02): no example is runnable or blocked — the active work is
 roadmap C4, building the new wizard.** Every example is `complete` (or `out-of-scope` by the
-DQ-44 boundary ruling — #19), the coverage matrix is at **zero open debt**, no decisions-queue
-item is open, and schema ⇄ flow ⇄ decisions are in sync as of 2026-08-01. The build plan and
-findings live in `builder/README.md`; the code lives in the sibling `../appspec-wizard` repo.
-Step 3 (the worklist engine + replay harness) is in progress with milestones 1–3 built and
-green (the milestone-3 harness scaffolding landed 2026-08-02 — `src/engine/replay.ts`, no
-findings surfaced): **next is milestone 4 — replay #1 (grocery list) to green** (reconstruct
-its session as an answer script; the emitted document must structurally equal the committed
-fixture), then milestone 5, all 17 fixtures.
+DQ-44 boundary ruling — #19), the coverage matrix is at **zero open debt**, the decisions
+queue is **empty** (DQ-51 and DQ-52 ratified + propagated 2026-08-02), and
+schema ⇄ flow ⇄ decisions are in sync as of 2026-08-02. The build plan and findings live in
+`builder/README.md`; the code lives in the sibling `../appspec-wizard` repo. Step 3 (the
+worklist engine + replay harness) has milestones 1–4 built and green — milestone 4
+(2026-08-02) replayed #1 to a full structural match against its fixture, forcing DQ-51
+(node-array order non-normative) and DQ-52 (the revisit-fields user event): **next is
+milestone 5 — grow the replay suite toward all 17 fixtures**, starting with #2 (shared
+grocery list — #1's shape plus the multi-writer/merge-identity branch). Nothing blocks it.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

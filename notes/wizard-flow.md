@@ -336,6 +336,21 @@ within-chain recursive depth-first (reorders beyond the evidence; makes invarian
 letter) and accept-and-re-narrate (the draft overwrite is an illegal state). The replay honesty
 line carries over unchanged.
 
+**Update 2026-08-02 (DQ-52 — the revisit event; C4 replay milestone 4, ratified in
+conversation):** incorporated. Replaying #1 through the real engine made OQ-flow-4's own
+example concrete: dt-item's `list` reference field points at dt-list, which does not exist
+yet when dt-item's field loop runs (a1's chain precedes a2's) — the reference option is not
+offerable there, and nothing re-opened a finished type's field loop. Ratified: a third
+out-of-loop **user event** — **revisit a type's fields** — alongside "new line of thought"
+and "generate": the user points at an existing data type and re-enters its normal T9 field
+loop (same menu, same sub-flows, same ledger; append-only by construction — T9 only adds).
+This settles the **field-addition sliver of OQ-flow-4 only**: user-initiated, no wizard-led
+relation prompting (a possible later layer that would fire the same event), no field
+editing or removal — those stay open. Rejected: a trigger extension interrogating existing
+types whenever a new type is created (decides wizard-led interruption behavior from one
+example); a script-only forward-reference stand-in (the conformance suite would certify a
+session no user could have); re-authoring the worked example to fit the tool.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -660,7 +675,8 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 ### T9 — Add a field  *(extrapolated for the slot; field-type list and the reference framing are grounded — verbatim in decisions.md; enum branch grounded — decisions.md 2026-05-30 / DQ-10)*
 
 - **Trigger:** a DataType node exists but has no fields, or the user opts to add
-  another.
+  another, or the user **revisits an existing type's fields** (the DQ-52 evolution
+  event, 2026-08-02 — a user event, like "new line of thought").
 - **Prompt:** "What's something you'd record about a *<type name>*?" → field name →
   field type → required or optional.
 - **Response mode:**
@@ -1424,3 +1440,9 @@ that mutates the data model (e.g. "I need multiple lists") goes through the same
 creating new ones. The same templates fire; the worklist supplies different context.
 Worth explicit examples once Example #1 reaches the point where A2's data-model
 consequence is wizard-modeled (not just retroactively recorded).
+
+**Update 2026-08-02 (DQ-52):** that point arrived — the C4 replay of #1. The
+**field-addition sliver is ratified**: adding a field to an existing type is a user
+event ("revisit a type's fields") that re-enters the normal T9 loop (see T9 and the
+update log). Everything else here — splitting/merging requirements later, revising
+views, editing or removing fields — remains open.

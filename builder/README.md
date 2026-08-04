@@ -106,7 +106,9 @@ reports a genuine gap).
   need to confirm each judgment stays on the user's side of the interface).
 - **Evolution events (OQ-flow-4).** Re-entering templates on existing nodes (split a
   requirement later, revise a view) is designed-for but under-specified; v1 can be
-  forward-only with revision stubbed, but the stance should be explicit.
+  forward-only with revision stubbed, but the stance should be explicit. **Partially
+  explicit as of 2026-08-02 (DQ-52):** field addition is a ratified user event
+  (revisit a type's fields → the normal T9 loop); everything else stays stubbed.
 - **Composite enforcement ladder (DQ-49).** Rung 2 (the fetched definition's self-declared
   shape) implies fetching definitions; stub with fixture definitions in v1.
 - **Two fixtures may be reconstructible only loosely** — #4 and #7 have no committed
@@ -181,15 +183,17 @@ script supplies the fixture's hand-chosen ids. Structural compare = strip `"//"`
 annotation keys at every depth (they appear both bare and prefixed, e.g. `"//cardinality"`),
 then deep-equal — key order ignored by object equality, array order kept; emission compared
 authorless since no fixture carries `app.author`. No findings surfaced);
-(4) replay #1 — **run 2026-08-02, blocked on DQ-51 + DQ-52** (`src/engine/replay-01.test.ts`:
-the reconstructed 60-step session replays start-to-finish and every emitted node matches its
-fixture twin — pinned by a passing test — but strict equality is blocked on two queued
-decisions: **DQ-51**, the fixture's hand-ordered top-level arrays vs the session's creation
-order (r5-after-r4 is provably unreachable — one T3.5 materializes r3+r5 together), and
-**DQ-52**, dt-item's `list` reference field, which no legal forward-only session can author
-because dt-list doesn't exist yet at dt-item's field loop — the OQ-flow-4 evolution sliver
-made concrete. The strict compare is committed as an `it.fails` tripwire that flips when the
-rulings land. Surfaced + fixed **finding 20** (T7/T8's untargeted ledger keys collided across
+(4) replay #1 — **done 2026-08-02, GREEN** (`src/engine/replay-01.test.ts`: the reconstructed
+63-step session replays start-to-finish and the emitted document structurally equals the
+committed fixture in full. Forced and got two same-day rulings: **DQ-51** — top-level
+node-array order is non-normative (the fixture's hand-arranged order vs the session's
+creation order; r5-after-r4 was provably session-unreachable); comparison pairs nodes by id,
+`answers` keeps capture order, nested arrays stay ordered — stated in the schema's
+conventions, implemented as the harness's `sortNodeArrays`. **DQ-52** — adding a field to an
+existing type is a third user event, **revisit a type's fields**, re-entering the normal T9
+loop (the ratified field-addition sliver of OQ-flow-4; `engine.revisitFields` + a
+`revisit-fields` script step): dt-item's `list` reference is authored honestly after dt-list
+exists. Also surfaced + fixed **finding 20** (T7/T8's untargeted ledger keys collided across
 drafts — the second new type's cardinality question never fired; hits now target the routing
 requirement). Typecheck + all 100 tests clean);
 (5) grow toward all 17._

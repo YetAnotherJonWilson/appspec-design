@@ -3055,3 +3055,97 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
   `notes/wizard-flow.md`'s "Two layers" section states the rule and step 3 builds to it.
 - **Blocks:** C4 step 3 (the worklist engine + replay harness). No example is blocked; the
   step-2 catalog is complete as data regardless.
+
+### DQ-51 — Does the order of items inside an AppSpec's top-level arrays mean anything? (replay compare vs hand-ordered fixtures)
+
+- **Raised by:** builder step 3, milestone 4 — the replay of example #1 (grocery list) — 2026-08-02
+- **Status:** promoted → decisions.md 2026-08-02
+- **Maps to:** the schema's document-comparison convention (`schema/v0.md`, *Document conventions*: comparison is structural, annotations stripped, key order insignificant — it says nothing about array order); the milestone-3 harness rule "array order kept"
+- **What the run hit:** The replay harness rebuilds a finished example's interview as a
+  script of answers, runs it through the real engine, and requires the document that comes
+  out to equal the committed example file. The interview replays perfectly and every piece
+  of the document — every answer, requirement, data type, component, and view — comes out
+  identical to its counterpart in the committed file. What differs is only the *position*
+  of items inside three lists. The committed file's lists were hand-arranged for
+  readability when the example was re-authored on 2026-07-03 (the picker heading and
+  add-list form were added then, and the lists were laid out to read view-by-view). A real
+  interview can only ever append items in the order they are created, and one case is
+  provably unreachable: the committed file lists the "display the picker header"
+  requirement (r5) *after* the "see the items on the opened list" requirement (r4), but r5
+  is born in the same single wizard step as "see my lists" (r3) — the step that turns one
+  classified answer into its requirement nodes materializes all of that answer's pieces at
+  once — and r4 comes from a *later* answer. So no legal session can ever produce the
+  committed order.
+- **Options:**
+  - **(a) Rule that top-level array order carries no meaning**, and have the replay
+    comparison match the five node lists (answers excepted or included — answers do carry
+    capture order) by id rather than by position. Cost: if emission order ever *should*
+    matter (say, a UI that lists requirements in authoring order), a regression there
+    would no longer be caught; and it quietly amends the schema's comparison convention,
+    so the schema text should say it.
+  - **(b) Re-order the committed example files to a session-producible order** (both the
+    frozen copies in `appspec-wizard/fixtures/` and the canonical `examples/apps/*.appspec.json`
+    here). Keeps the strict position-for-position comparison. Cost: hand-edits to ratified
+    artifacts across up to 17 files — every re-authored or audit-touched example likely
+    drifted the same way — and the hand-readability of the committed files (grouped
+    view-by-view) is lost to creation order.
+  - **(c) Treat the committed order as canonical and accept that #1 (and its like) cannot
+    replay.** Cost: the 17-fixture conformance suite the plan counts on stops being
+    reachable — this mostly defeats milestone 5.
+- **At stake:** what the conformance suite actually certifies. Choosing (a) certifies
+  content but not presentation order; choosing (b) certifies both but rewrites canon;
+  choosing (c) gives up the suite's breadth.
+- **What would resolve it:** one ruling on whether node-array order is part of an
+  AppSpec's meaning, recorded in the schema's conventions section, plus the matching
+  harness (or fixture) change.
+- **Blocks:** milestone 4's final strict compare (pinned as an expected-failure test in
+  `src/engine/replay-01.test.ts`), and milestone 5 (all 17 fixtures) behind it.
+
+### DQ-52 — How does a later answer add a field to an already-modeled data type? (the OQ-flow-4 evolution sliver, forced by #1's own data model)
+
+- **Raised by:** builder step 3, milestone 4 — the replay of example #1 (grocery list) — 2026-08-02
+- **Status:** promoted → decisions.md 2026-08-02
+- **Maps to:** OQ-flow-4 (how evolution events fit — `notes/wizard-flow.md`), which names exactly this example; the C4 plan's "v1 is forward-only with revision stubbed, but the stance should be explicit"
+- **What the run hit:** In the grocery-list example, the user's first intent ("I want to
+  be able to add an item") produces the `grocery-item` data type, and the wizard
+  immediately asks for its fields. At that moment the user can give it a name field — but
+  the committed example also gives `grocery-item` a second field: a *reference* pointing
+  each item at the `List` it belongs to. `List` is born from the user's *second* intent
+  ("I need multiple lists"), which hasn't been said yet. The wizard's field-type menu only
+  offers "reference to X" for types that already exist, so at `grocery-item`'s field step
+  the reference is not offerable; and once a type's field step is finished, nothing in the
+  transcribed flow ever re-opens it — the field question's trigger only covers a type with
+  no fields yet. The flow doc saw this coming: its open question OQ-flow-4 says a late
+  answer like "I need multiple lists" should flow through the same templates but *add
+  fields to existing types*, and adds "worth explicit examples once Example #1 reaches the
+  point where A2's data-model consequence is wizard-modeled." The replay is that point.
+- **Options:**
+  - **(a) A revisit event.** Alongside the two existing out-of-loop user events (starting
+    a new line of thought; asking to generate), add a third: "add a field to <existing
+    type>", which re-queues that type's field-loop question. The loop machinery already
+    handles everything after the re-entry. Cost: a new flow-level user event — a real
+    piece of the OQ-flow-4 answer, decided now rather than as part of a full evolution
+    design.
+  - **(b) A trigger extension.** When a new data type is created, the wizard itself
+    re-offers the field loop on existing types ("does grocery-item relate to List?").
+    Cost: decides wizard-led evolution behavior (when to interrupt, for which types) —
+    a bigger bite of OQ-flow-4 than (a), and it fires whether or not the user wanted it.
+  - **(c) A v1 stand-in in the script only.** Keep the engine forward-only; have the
+    replay script answer the reference field during `grocery-item`'s original field loop,
+    before `List` exists (the engine accepts it — nothing validates a reference target's
+    existence yet). Cost: the "reconstructed session" contains an answer the wizard could
+    never have offered, so replay #1 certifies the engine against a session no user could
+    have; the validator checklist would also eventually flag the forward reference.
+  - **(d) Change the example** so the relation is authored differently (e.g. the reference
+    lives on `List`, or the field is dropped). Cost: edits the schema's own worked
+    instance — the canonical example — to fit the tool.
+- **At stake:** whether v1's "forward-only, revision stubbed" stance survives contact with
+  the very first fixture — and if it does (option c), whether the conformance suite is
+  allowed to contain impossible answers; if it doesn't (a or b), how much of OQ-flow-4
+  gets decided now.
+- **What would resolve it:** a ruling picking one of the four (or a variant), plus — for
+  (a)/(b) — the matching flow-doc note under OQ-flow-4.
+- **Blocks:** milestone 4's final strict compare (pinned as an expected-failure test in
+  `src/engine/replay-01.test.ts`; with DQ-51 ruled 2026-08-02 this is the sole remaining
+  block), and any milestone-5 fixture whose data model carries a cross-type reference
+  authored across intents (#2 shares #1's shape; others likely).

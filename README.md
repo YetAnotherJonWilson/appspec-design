@@ -20,27 +20,31 @@ the sibling `../appspec-wizard` repo.**
   boundary ruling: a standing background watch fails the client-realizable-floor test).
 - **Coverage:** `notes/coverage-matrix.md` stands at **zero open debt** — every axis value,
   committed combo, and chrome nav sub-axis has a `complete` example behind it.
-- **Open questions:** none — OQ1–OQ8 all resolved (index in `notes/open-questions.md`).
-- **Decisions queue:** **empty** — DQ-1..50 all ruled (index in `notes/decisions-queue.md`;
+- **Open questions:** none — OQ1–OQ8 all resolved (index in `notes/open-questions.md`);
+  of the flow-side questions only OQ-flow-4 (evolution) retains open ground — its
+  field-addition sliver was ratified 2026-08-02 (DQ-52).
+- **Decisions queue:** **empty** — DQ-1..52 all ruled (index in `notes/decisions-queue.md`;
   full resolved entries in `archive/`).
 - **Canonical pair:** `schema/v0.md` (what a document *can be*) + `notes/wizard-flow.md`
   (the dialog flow that *produces* one — templates T0–T20 incl. T3.5 and the four T9
-  sub-templates). **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-01.**
+  sub-templates). **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-02.**
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard` (private/local-only, working title). Step 1 (schema → types) and step 2
-(the template catalog) are **done**, with all 19 transcription findings resolved
-(`builder/transcription-notes.md`). Step 3 (the worklist engine + replay harness) is **in
-progress**: milestone 1 (the worklist + dispatcher), milestone 2 (the engine shell), and
-milestone 3 (the replay-harness scaffolding — `src/engine/replay.ts`: answer scripts
-asserting the expected question at each step, id injection via answer payloads, structural
-compare with annotation stripping) are built and green — typecheck + all 97 tests clean
-(55 catalog + 20 worklist + 12 engine + 10 replay).
+(the template catalog) are **done**, with all 20 transcription findings resolved
+(`builder/transcription-notes.md`). Step 3 (the worklist engine + replay harness) has
+**milestones 1–4 built and green** — the worklist + dispatcher, the engine shell, the
+replay-harness scaffolding, and **replay #1 (2026-08-02): the grocery-list session
+reconstructed as a 63-step answer script replays through the real engine to a full
+structural match** against its committed fixture. Getting there ratified **DQ-51**
+(top-level node-array order is non-normative; comparison pairs nodes by id — schema
+conventions + the harness's `sortNodeArrays`) and **DQ-52** (a third user event, *revisit a
+type's fields*, re-enters the T9 loop — the field-addition sliver of OQ-flow-4), and fixed
+finding 20 (per-draft ledger identity for T7/T8). Typecheck + all 100 tests clean.
 
-**Immediate next action: step-3 milestone 4 — replay #1 (grocery list, the schema's own
-worked instance) to green**: reconstruct its session as an answer script and require the
-emitted document to structurally equal `fixtures/01-grocery-list-single-user.appspec.json`;
-then milestone 5, growing toward all 17 fixtures. Nothing blocks it.
+**Immediate next action: step-3 milestone 5 — grow the replay suite toward all 17
+fixtures**, starting with #2 (shared grocery list — #1's shape plus the
+multi-writer/merge-identity branch). Nothing blocks it.
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant

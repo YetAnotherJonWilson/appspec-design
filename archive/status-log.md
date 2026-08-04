@@ -56,6 +56,27 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-02 (later) — C4 step-3 milestone 4: replay #1 GREEN; DQ-51 + DQ-52 ratified;
+finding 20 fixed.** The grocery-list session reconstructed as a 63-step answer script
+(`src/engine/replay-01.test.ts` in `../appspec-wizard`) replays through the real engine to a
+**full structural match** against `fixtures/01-grocery-list-single-user.appspec.json`.
+Three things stood between the first run and green, all resolved in-session: **finding 20**
+(mechanical, fixed in the catalog) — T7/T8's untargeted asked-ledger keys collided across
+new-type drafts, so the second type's cardinality question never fired; their trigger hits
+now target the routing requirement. **DQ-51** (ratified + propagated) — the fixture's
+top-level arrays are hand-arranged (2026-07-03 re-authoring) and r5-after-r4 is provably
+session-unreachable (one T3.5 stroke materializes r3+r5 together); ruled: node-array order
+is **non-normative**, comparison pairs nodes by id, `answers` keeps capture order, nested
+arrays stay ordered — stated in `schema/v0.md` *Document conventions*, implemented as the
+harness's `sortNodeArrays`. **DQ-52** (ratified + propagated) — dt-item's `list` reference
+is unauthorable forward-only (dt-list doesn't exist yet at dt-item's field loop; OQ-flow-4's
+own named example); ruled: a third out-of-loop user event, **revisit a type's fields**,
+re-enters the normal T9 loop (append-only) — `engine.revisitFields` + a `revisit-fields`
+script step; flow doc's update log, T9 trigger, and OQ-flow-4 note the ratified sliver
+(everything else in OQ-flow-4 stays open). Queue empty again (DQ-1..52 all ruled);
+typecheck + all 100 tests clean (55 catalog + 20 worklist + 13 engine + 11 replay + 1
+replay-01). Next: milestone 5 — grow toward all 17 fixtures, starting with #2.
+
 **2026-08-02 — C4 step-3 milestone 3: the replay-harness scaffolding, built and green.**
 `src/engine/replay.ts` in `../appspec-wizard` (+ 10 tests; suite now 97, typecheck clean).
 Answer scripts are flat step lists — each `ask` step asserts the exact expected invocation

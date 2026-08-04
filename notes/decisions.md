@@ -73,6 +73,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-07-31 — DQ-50: worklist dispatch is depth-first per answer — one thought finished before the next begins; four ordering invariants ratified (unblocks C4 step 3)
 - 2026-08-01 — DQ-50 addendum: within a chain, dispatch order is queued order; replay scripts assert the expected question at each step
 - 2026-08-01 — DQ-50 addendum 2 (finding 19): the data-modeling sub-flow holds the floor within its chain
+- 2026-08-02 — DQ-51: top-level node-array order is non-normative — structural comparison pairs nodes by id; `answers` keeps capture order
+- 2026-08-02 — DQ-52: adding a field to an existing type is a user event re-entering T9 (the revisit event — the ratified field-addition sliver of OQ-flow-4)
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -3821,4 +3823,91 @@ is a finding for the user, never silently reordered around.
   that pinned finding 19's literal order re-asserted over the ruled order.
   **[done 2026-08-01]**
 - `builder/transcription-notes.md` — finding 19 marked resolved. **[done 2026-08-01]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-02 — DQ-51: top-level node-array order is non-normative — structural comparison pairs nodes by id; `answers` keeps capture order
+
+**Surfaced by C4 step-3 milestone 4** (the first fixture replay, `builder/README.md`),
+ratified in conversation. The replay of example #1 reproduces every node of the committed
+document exactly — but not the *positions* of nodes inside three top-level arrays. The
+committed file's arrays were hand-arranged for readability in the 2026-07-03 re-authoring
+(components grouped view-by-view; the added r5 appended last), and one arrangement is
+provably session-unreachable: r5 is materialized in the same single T3.5 stroke as r3, so no
+legal session can seat r4 between them.
+
+**The ruling.** The order of items inside the top-level **node arrays** — `requirements`,
+`dataTypes`, `methods`, `widgets`, `components`, `views` — carries **no meaning**. Nodes
+reference each other by id; nothing ratified consumes their positions; committed documents
+may stay hand-arranged for readability. Structural comparison (already: annotations
+stripped, key order insignificant) pairs these nodes **by id**. **`answers` is the
+exception:** it is the chronological record of what the user said, every legal session
+reproduces it, so it stays order-sensitive. Order remains meaningful exactly where a
+construct declares it, one level down: a view's `componentIds` (render order), nav
+`items`/`pageOrder`/`links`, `contentNodes`, `object-list` sub-fields, ordered slot fills,
+and `fields[]` (authoring order; positional for object-list sub-fields). Emission is
+untouched — the engine still emits creation order deterministically; only comparison is
+defined down.
+
+**Rejected:** re-ordering the committed fixtures to session order (hand-edits across up to
+17 ratified artifacts, and the tool would be wagging the canon — the worked examples are
+teaching documents, grouped to be read); treating hand-order as canonical and accepting that
+re-authored fixtures cannot replay (defeats milestone 5's 17-fixture conformance suite).
+Accepted cost: a regression that scrambled emission order would not be caught — order is
+consumed nowhere, so nothing user-visible depends on it.
+
+### To apply
+
+- `schema/v0.md` — *Document conventions*: node-array-order bullet added. **[done 2026-08-02]**
+- `notes/decisions-queue.md` — DQ-51 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`. **[done 2026-08-02]**
+- `../appspec-wizard` — `src/engine/replay.ts`: structural compare pairs node arrays by id
+  (`answers` excepted); replay #1's tests re-cut over the ruled compare (the strict tripwire
+  now names DQ-52 alone). **[done 2026-08-02]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-02 — DQ-52: adding a field to an existing type is a user event re-entering T9 (the revisit event — the ratified field-addition sliver of OQ-flow-4)
+
+**Surfaced by C4 step-3 milestone 4** (the replay of example #1), ratified in conversation.
+The committed #1 gives `dt-item` a `list` reference field pointing at `dt-list` — but the
+engine asks for `dt-item`'s fields during a1's chain, before a2 has created `dt-list`: the
+reference option is not offerable there (T9 shows `reference to <T>` only for existing
+types), and nothing in the transcribed flow re-opens a finished type's field loop (T9's
+trigger covers only the zero-fields state; the self-queue ends at "done"). This is
+OQ-flow-4's own named example ("I need multiple lists" as data-model evolution) reaching the
+point the flow doc said to wait for — the original run recorded the field retroactively;
+the hand-simulation never had to obey dispatch.
+
+**The ruling — a third user event.** Alongside the two existing out-of-loop user events (a
+new line of thought; the generation request), the user can **revisit an existing data
+type's fields**: the event re-enqueues that type's normal T9 invocation, and the standard
+field loop takes over — same menu (which now offers the reference, since the target type
+exists), same sub-flow routing, same ledger and self-queue. Append-only by construction:
+T9 only adds. This settles **only the field-addition sliver** of OQ-flow-4 — the event is
+user-initiated, and it decides nothing about wizard-led relation prompting (a later layer
+could fire this same event), field editing/removal, requirement splitting, or view
+revision, which all stay open. Engine mechanics: the event enqueues untagged (chainless,
+like every user event); T9 is already exempt from stale-removal (route/event-justified),
+and direct enqueue bypasses the asked ledger by design — an elicited event always asks.
+
+**Rejected:** a **trigger extension** (the wizard interrogates existing types whenever a
+new type is created — "does grocery-item relate to List?") — wizard-led interruption
+behavior decided from a single example, and it fires whether or not the user wants it; a
+**script-only forward-reference stand-in** (keep the engine forward-only, have the replay
+answer the reference before its target exists) — the conformance suite would certify a
+session no user could have, and any future answer-against-options validation would break
+replay #1 again; **re-authoring the worked example** — editing the schema's own worked
+instance to fit the tool's limitation. Accepted cost: v1's "forward-only, revision
+stubbed" stance now carries one deliberate, append-only revision primitive, decided from
+one forcing example.
+
+### To apply
+
+- `notes/wizard-flow.md` — update-log entry; T9 trigger names the revisit event;
+  OQ-flow-4 notes the ratified sliver. **[done 2026-08-02]**
+- `notes/decisions-queue.md` — DQ-52 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`; the queue is empty again. **[done 2026-08-02]**
+- `../appspec-wizard` — `src/engine/engine.ts`: `revisitFields(dataTypeId)` beside
+  `newLineOfThought()`; `src/engine/replay.ts`: a `revisit-fields` event step; replay #1's
+  script fires it after a2's modeling and the strict-compare tripwire flips to a real
+  passing full-document test; engine unit test for the event. **[done 2026-08-02]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.
