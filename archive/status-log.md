@@ -56,6 +56,34 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-03 — C4 step-3 milestone 5 (started): replay #2 GREEN; DQ-53 + DQ-54 ratified.**
+Reconstructing #2 (shared grocery list) forward-only surfaced two Reds before any script
+was written; both were queued, ruled, promoted, and propagated in-session. **DQ-53** — the
+component-layer evolution sliver of OQ-flow-4: #2's lifecycle answers (a5 check-off, a6
+remove) arrive after c3 is formed and realized as `list`, but T15 only creates components
+and T12 never re-fires; the committed document folds r5/r6 into c3 as a `checklist` with
+`componentConfig` naming the late-arriving `status` field. Ruled (Option C): T15 gains a
+**join arm** — a requirement may land on an existing component, merging into its bindings
+(the formation copy rule) and **clearing its realization**, so T12's standing trigger
+re-fires and the user re-chooses the enlarged component's render; placement stands (T20
+covers only unplaced components); whether the old realization can absorb the new job is the
+user's judgment at the re-ask, `open` the honest bottom. The **split/un-join** counterpart
+is now explicitly stubbed in OQ-flow-4's list. Engine: the join arm plus a small catalog
+extension — `reopens`, by which the engine un-ledgers what a ruling re-opens (the catalog
+still never writes the ledger). **DQ-54** — T14 auto-appends the reserved `id` field while
+#2's fixture hand-places it first; under DQ-51's boundary clause (`fields[]` ordered) the
+replay could never match. Interrogating the clause dissolved it: **field-definition order
+is authoring order only** at both levels — fields map to lexicon named properties, so
+comparison pairs fields **by name**; DQ-15's "positional" describes stored sub-object
+instances (a preset's intervals at runtime), never present in an AppSpec. Amends DQ-51's
+clause; no fixture edited; emission untouched. **Replay #2**
+(`src/engine/replay-02.test.ts`, 89 steps) then ran green — first exercises of T14
+(system-id + the auto-added `id` field), T9-enum (values + tombstoneValue), and the T15
+join → T12 re-ask (twice), over the DQ-52 revisit for the `status` enum. One empirical
+correction: T17 dispatches before T14 in the data-modeling chain. Typecheck + all 103
+tests clean. Suite: 2 of 16 fixtures replay. Next: replay #3 (meditation timer — first
+object-list, media sub-flow, open realization).
+
 **2026-08-02 (later) — C4 step-3 milestone 4: replay #1 GREEN; DQ-51 + DQ-52 ratified;
 finding 20 fixed.** The grocery-list session reconstructed as a 63-step answer script
 (`src/engine/replay-01.test.ts` in `../appspec-wizard`) replays through the real engine to a

@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-02._
+_Updated 2026-08-03._
 
 **The design phase is closed; the active work is building the new wizard (roadmap C4) in
 the sibling `../appspec-wizard` repo.**
@@ -22,29 +22,33 @@ the sibling `../appspec-wizard` repo.**
   committed combo, and chrome nav sub-axis has a `complete` example behind it.
 - **Open questions:** none — OQ1–OQ8 all resolved (index in `notes/open-questions.md`);
   of the flow-side questions only OQ-flow-4 (evolution) retains open ground — its
-  field-addition sliver was ratified 2026-08-02 (DQ-52).
-- **Decisions queue:** **empty** — DQ-1..52 all ruled (index in `notes/decisions-queue.md`;
+  field-addition (DQ-52) and component-join (DQ-53) slivers are ratified; the rest
+  (split/un-join, merging components, view revision, field edit/removal) is explicitly
+  stubbed, each awaiting a forcing example.
+- **Decisions queue:** **empty** — DQ-1..54 all ruled (index in `notes/decisions-queue.md`;
   full resolved entries in `archive/`).
 - **Canonical pair:** `schema/v0.md` (what a document *can be*) + `notes/wizard-flow.md`
   (the dialog flow that *produces* one — templates T0–T20 incl. T3.5 and the four T9
-  sub-templates). **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-02.**
+  sub-templates). **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-03.**
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard` (private/local-only, working title). Step 1 (schema → types) and step 2
 (the template catalog) are **done**, with all 20 transcription findings resolved
 (`builder/transcription-notes.md`). Step 3 (the worklist engine + replay harness) has
-**milestones 1–4 built and green** — the worklist + dispatcher, the engine shell, the
-replay-harness scaffolding, and **replay #1 (2026-08-02): the grocery-list session
-reconstructed as a 63-step answer script replays through the real engine to a full
-structural match** against its committed fixture. Getting there ratified **DQ-51**
-(top-level node-array order is non-normative; comparison pairs nodes by id — schema
-conventions + the harness's `sortNodeArrays`) and **DQ-52** (a third user event, *revisit a
-type's fields*, re-enters the T9 loop — the field-addition sliver of OQ-flow-4), and fixed
-finding 20 (per-draft ledger identity for T7/T8). Typecheck + all 100 tests clean.
+milestones 1–4 done and **milestone 5 underway — replays #1 and #2 both green** against
+their committed fixtures. Replay #2 (2026-08-03, an 89-step script) forced and got two
+same-day rulings: **DQ-53** — a later requirement lands on an already-formed component via
+a **T15 join arm** that re-opens the component's realization (the component-layer sliver
+of OQ-flow-4; engine-side, a `reopens` catalog extension lets a ruling un-ledger a
+question) — and **DQ-54** — field-definition order is authoring order only, comparison
+pairs fields **by name** at both levels (amends DQ-51's boundary clause; DQ-15's
+"positional" is about stored sub-object instances, not definitions). First exercises: T14
+(merge identity, system-id + the auto-added `id` field), T9-enum (values +
+tombstoneValue), and the join → T12 re-ask, twice. Typecheck + all 103 tests clean.
 
-**Immediate next action: step-3 milestone 5 — grow the replay suite toward all 17
-fixtures**, starting with #2 (shared grocery list — #1's shape plus the
-multi-writer/merge-identity branch). Nothing blocks it.
+**Immediate next action: continue step-3 milestone 5 — next is replay #3** (meditation
+timer — the first object-list, the media sub-flow, and the open-realization player).
+Nothing blocks it.
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant

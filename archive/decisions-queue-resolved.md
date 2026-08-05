@@ -3149,3 +3149,31 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
   `src/engine/replay-01.test.ts`; with DQ-51 ruled 2026-08-02 this is the sole remaining
   block), and any milestone-5 fixture whose data model carries a cross-type reference
   authored across intents (#2 shares #1's shape; others likely).
+
+### DQ-53 — How does a later answer's requirement land on an already-formed component? (the component-layer evolution sliver, forced by replay #2)
+
+- **Raised by:** C4 step-3 milestone 5 — reconstructing fixture #2 (grocery list, shared) as a forward-only replay script — 2026-08-03
+- **Status:** promoted → decisions.md 2026-08-03
+- **Maps to:** OQ-flow-4 (evolution events — the component-layer ground DQ-52 explicitly left stubbed); the unspecified "evolution event" in `wizard-flow.md` T15's *Revisable* line
+- **What the run hit:** In #2's session, the check-off and remove answers (a5, a6) arrive *after* the items-list component c3 already exists — it was formed and realized as `list` in a4's chain (depth-first ordering, DQ-50). The committed fixture ends with r5/r6 in c3's bindings and c3 realized `checklist` with `componentConfig: {labelField: "name", lifecycleField: "status"}`. But the flow has no legal path there: T15's mutation only *creates* components (answering r5's T15 with c3's id would push a duplicate node), and T12 only fires for a component with *no* realization — nothing re-opens either. Realizing c3 as `checklist` up front in a4's chain is not honest either: `lifecycleField: "status"` references a field that doesn't exist until the lifecycle answers arrive. The original 2026-05-30 completion run did this fold by hand, outside the strict template loop; the flow doc defers it to "an evolution event" that was never specified.
+- **Options:**
+  - **(A) A new user event, the DQ-52 parallel** — "revisit a component's grouping/realization" re-enters T15 (and consequently T12) for the affected pieces. Symmetric with the ratified data-layer pattern (a user event re-opens the normal loop). Costs: the event's shape is wider than DQ-52's (grouping touches several requirements and components at once — what exactly re-opens?).
+  - **(B) T15 gains a "join an existing component" answer arm** — a group naming an existing component id merges its `requirementIds` (and copied `dataTypeIds`) into that component's bindings; realization stays as-is. Costs: #2 still needs a *second* mechanism to re-open c3's realization (`list` → `checklist` + config), so B alone doesn't unblock.
+  - **(C) The join arm of (B), and joining re-opens realization** — merging a requirement into a component clears its realization, so T12's existing trigger re-fires naturally and the user re-confirms how the now-larger component renders (picking `checklist`, supplying `componentConfig` once `status` exists). One mechanism, no new event. Costs: a join forces a re-ask even when the realization would not change; and since T12 queues T20, a re-realized component re-raises placement it already has (any option must say what re-placement means — re-confirm, or skip when already placed).
+- **At stake:** the shape of the whole evolution-events family (OQ-flow-4). DQ-52 set the data-layer pattern; this decides whether the component layer follows the same user-event pattern or grows answer-arm machinery inside T15 — i.e. whether "this requirement belongs to an existing component" is a grouping-time fact or an after-the-fact edit.
+- **What the run needs to proceed:** any ratified mechanism by which r5/r6 legally join c3's bindings and c3's realization legally becomes `checklist` + `componentConfig` after the `status` field exists.
+- **Blocks:** replay #2 (step-3 milestone 5). May also gate later replays whose fixtures carry cross-answer fan-in onto one component — to check as each script is written; #2 is the first forcing.
+
+### DQ-54 — Where does the framework-supplied `id` field sit in `fields[]`? (fixture #2's id-first order vs the append convention)
+
+- **Raised by:** C4 step-3 milestone 5 — same reconstruction — 2026-08-03
+- **Status:** promoted → decisions.md 2026-08-03
+- **Maps to:** DQ-51's nested-array clause (`fields[]` keeps declared order — normative); the subtractive-identity ratification (2026-05-30, the auto-added `id` field); the reserved-field precedent in #17/#18
+- **What the run hit:** T14 (merge identity → system-id) auto-adds `{name: "id", type: "id", required: true}` by *appending*. Session order for dt-item is: `name` authored first (T9), then T13/T14 in the same chain — so the engine emits `[name, id, list, status]`. The committed fixture hand-places `id` first: `[id, name, list, status]`. Under DQ-51, `fields[]` order is normative, so replay #2 can never match. Meanwhile the later reserved fields — `_source` (#17) and `_userEdited` (#18) — sit *last* in their fixtures, matching the engine's append and contradicting #2's id-first arrangement.
+- **Options:**
+  - **(1) Ratify append** — auto-added reserved fields land at the end of `fields[]` at the moment they're added (the #17/#18 precedent, and what the engine already does), and **correct #2's `.appspec.json` + frozen fixture** to `[name, id, list, status]`. Costs: touching a committed fixture (re-authoring precedent exists, 2026-07-03).
+  - **(2) Ratify identity-first** — the `id` field prepends. Costs: either an id-only special case (id prepends, underscore reserved fields append — two conventions), or all reserved fields prepend (then #17/#18 fixtures *and* the engine change).
+  - **(3) Extend DQ-51** — `fields[]` order is non-normative too; the harness pairs fields by name. Costs: gives up declared-order-as-render-order semantics for fields, a day after DQ-51 deliberately kept nested arrays ordered.
+- **At stake:** whether `fields[]` order carries meaning downstream (form/render order in the generated app), and fixture integrity as frozen evidence.
+- **What the run needs to proceed:** one convention for where an auto-added reserved field sits, and — if (1) or (2) — the corrected fixture(s) to compare against.
+- **Blocks:** replay #2's final compare (even once DQ-53 is ratified).

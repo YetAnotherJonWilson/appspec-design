@@ -160,7 +160,7 @@ over the 17 emitted AppSpecs (now frozen in `fixtures/` — pulled forward from 
 gate-clean invariants asserted. Findings 9–18 logged; **the worklist-ordering decision landed
 as predicted — queued as DQ-50** (blocks step 3, not the catalog).
 
-### Step 3 — Engine + replay harness — **in progress (milestones 1–3 done 2026-08-02)**
+### Step 3 — Engine + replay harness — **in progress (milestones 1–4 done 2026-08-02; milestone 5 underway)**
 
 _Planned as five milestones (2026-08-01): (1) worklist + dispatcher — **done**
 (`src/engine/worklist.ts` + 16 synthetic-session tests: provenance tags, depth-first per answer,
@@ -196,7 +196,20 @@ loop (the ratified field-addition sliver of OQ-flow-4; `engine.revisitFields` + 
 exists. Also surfaced + fixed **finding 20** (T7/T8's untargeted ledger keys collided across
 drafts — the second new type's cardinality question never fired; hits now target the routing
 requirement). Typecheck + all 100 tests clean);
-(5) grow toward all 17._
+(5) grow toward all 17 — **underway**: replay #2 done 2026-08-03, GREEN
+(`src/engine/replay-02.test.ts`, 89 steps — #1's shape plus the sharing + lifecycle layers).
+Reconstructing it forced two same-day rulings before any script ran: **DQ-53** — a later
+requirement lands on an already-formed component via a **T15 join arm** that merges into the
+component's bindings and clears its realization, so T12 re-fires (the component-layer sliver
+of OQ-flow-4; split/un-join stays explicitly stubbed); engine-side, a `reopens` catalog
+extension lets a ruling un-ledger a question (the catalog still never writes the ledger).
+**DQ-54** — field-definition order is authoring order only; comparison pairs fields **by
+name** at both levels (amends DQ-51's boundary clause — DQ-15's "positional" is about stored
+sub-object instances, not definitions; harness `sortNodeArrays` extended, no fixture edited).
+First exercises: T14 (system-id + auto-added `id`), T9-enum (values + tombstoneValue), join →
+T12 re-ask ×2 over the DQ-52 revisit. One empirical correction: T17 dispatches before T14 in
+the modeling chain. Typecheck + all 103 tests clean; 2 of 16 fixtures replay. Next: #3
+(meditation timer — first object-list, media sub-flow, open realization)._
 
 *What:* the worklist engine (evaluate triggers after every mutation, queue implied questions,
 one interface: next question out / one answer in) plus a replay harness: an example's session

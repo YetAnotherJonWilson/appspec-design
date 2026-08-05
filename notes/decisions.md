@@ -75,6 +75,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-01 — DQ-50 addendum 2 (finding 19): the data-modeling sub-flow holds the floor within its chain
 - 2026-08-02 — DQ-51: top-level node-array order is non-normative — structural comparison pairs nodes by id; `answers` keeps capture order
 - 2026-08-02 — DQ-52: adding a field to an existing type is a user event re-entering T9 (the revisit event — the ratified field-addition sliver of OQ-flow-4)
+- 2026-08-03 — DQ-53: a later requirement joins an already-formed component via a T15 join arm that re-opens the component's realization (the join sliver of OQ-flow-4)
+- 2026-08-03 — DQ-54: field-definition order is non-normative — comparison pairs fields by name at both levels; DQ-15's "positional" belongs to stored sub-object instances (amends DQ-51's boundary clause)
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -3910,4 +3912,91 @@ one forcing example.
   `newLineOfThought()`; `src/engine/replay.ts`: a `revisit-fields` event step; replay #1's
   script fires it after a2's modeling and the strict-compare tripwire flips to a real
   passing full-document test; engine unit test for the event. **[done 2026-08-02]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-03 — DQ-53: a later requirement lands on an already-formed component via a T15 join that re-opens the realization (the join sliver of OQ-flow-4)
+
+**Surfaced by C4 step-3 milestone 5** (reconstructing replay #2 — grocery list, shared),
+ratified in conversation. #2's lifecycle answers (a5 check-off, a6 remove) arrive after the
+items display c3 is formed and realized as `list` in a4's chain; the committed document ends
+with r5/r6 in c3's bindings and c3 realized `checklist` with `componentConfig` naming the
+`status` field. No legal path existed: T15 only creates components, T12 only fires for a
+component with no realization, and realizing `checklist` up front is dishonest (its config
+names a field that does not exist until the lifecycle intent arrives). The original
+2026-05-30 completion run performed the fold by hand, outside dispatch.
+
+**The ruling — a join arm on T15 that re-opens the realization (Option C).** T15's answer
+may, instead of forming a new component, name an **existing** component: the requirement
+joins that component's `bindings.requirementIds`, its dataType/method edges union into the
+bindings (the same copy rule as formation), and the component's **chosen realization is
+cleared** — every T12-authored slot — so T12's standing trigger re-fires and the user
+re-confirms how the enlarged component renders (for #2: re-picking `checklist` and supplying
+`componentConfig` now that `status` exists). Placement stands untouched: T20's trigger
+covers only unplaced components, so the re-queued placement question dissolves against a
+component already on a view. Capability judgment stays on the user's side of the interface:
+whether the existing realization can absorb the new job is the user's call at the re-ask —
+the full T12 menu is open, with the open realization as the honest bottom if nothing fits.
+
+This settles **only the join sliver** of OQ-flow-4. The **split/un-join counterpart** —
+discovering that no single realization serves the combined requirements and pulling one back
+out into its own component — is explicitly added to OQ-flow-4's stubbed list, awaiting a
+forcing example (none of the 17 committed sessions un-joins).
+
+**Rejected:** a **general revisit-a-component user event** (the DQ-52 parallel) — wider than
+the forcing example: what exactly re-opens (which requirements, which components) is
+undecided, and its extra coverage is exactly the split sliver now explicitly parked; a
+**join arm that keeps the realization** — does not unblock #2 alone (the `list` → `checklist`
+change still needs a second re-open mechanism). Accepted cost: a join always re-asks the
+realization, even when it would not change.
+
+### To apply
+
+- `schema/v0.md` — no change (the join writes only existing document shape).
+- `notes/wizard-flow.md` — update-log entry; T15 gains the join clause; OQ-flow-4 notes the
+  ratified sliver and lists split/un-join explicitly. **[done 2026-08-03]**
+- `notes/decisions-queue.md` — DQ-53 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md` (DQ-54 remains queued). **[done 2026-08-03]**
+- `../appspec-wizard` — `src/templates/t15-group.ts`: the join arm (merge requirementIds,
+  union dataType/method edges, clear the realization); engine test. **[done 2026-08-03]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-03 — DQ-54: field-definition order is non-normative — comparison pairs fields by name at both levels; DQ-15's "positional" belongs to stored sub-object instances (amends DQ-51's boundary clause)
+
+**Surfaced by C4 step-3 milestone 5** (reconstructing replay #2), ratified in conversation.
+T14 auto-appends the reserved `{name:"id", type:"id"}` field when merge identity is set, so
+a session emits dt-item's fields as `[name, id, list, status]`; the committed #2 hand-places
+`id` first. Under DQ-51's boundary clause (`fields[]` kept ordered) the replay could never
+match — and the later reserved fields (#17's `_source`, #18's `_userEdited`) sit *last* in
+their fixtures, contradicting #2's arrangement. Interrogating the clause dissolved it:
+
+**The ruling.** A field-definition list is **authoring order only** — both a data type's
+`fields[]` and the nested field-set defining an `object-list` sub-object. Fields map to
+lexicon **named** properties; no ratified construct consumes definition positions.
+Structural comparison pairs fields **by name** at both levels. DQ-51's "positional for
+`object-list` sub-fields" was a conflation: DQ-15's "positional ordering, no `order` field"
+describes the **stored sub-object instances** (a preset's intervals play in array order —
+runtime data, never present in an AppSpec document), not the definitions that describe
+them. That runtime semantic is untouched. Emission is untouched (the engine still emits
+deterministic arrival order; T14's append stands as behavior, stripped of comparison
+weight); committed fixtures keep their hand-arranged field order; no fixture is edited.
+Everything genuinely consumed stays order-sensitive: a view's `componentIds`, nav lists,
+`contentNodes`, ordered slot fills — and stored sub-objects at runtime.
+
+**Rejected:** ratifying an **append convention** for auto-added reserved fields + correcting
+#2's fixture (fixes one fixture by hand-editing ratified artifacts, and leaves definition
+order carrying comparison weight nothing consumes); **identity-first placement** (`id`
+prepends — either an id-only special case or engine + #17/#18 fixture churn). Accepted cost
+(the DQ-51 shape): a regression scrambling emitted field order would not be caught — order
+is consumed nowhere.
+
+### To apply
+
+- `schema/v0.md` — *Document conventions*: DQ-51's bullet trimmed (`fields[]` / sub-fields
+  out of the ordered list); a field-definition-order bullet added. **[done 2026-08-03]**
+- `notes/wizard-flow.md` — no change (no template touched).
+- `notes/decisions-queue.md` — DQ-54 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`; the queue is empty again. **[done 2026-08-03]**
+- `../appspec-wizard` — `src/engine/replay.ts`: structural compare sorts field definitions
+  by name at both levels (`sortNodeArrays` → field normalization); replay #2 written over
+  the ruled compare. **[done 2026-08-03]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.

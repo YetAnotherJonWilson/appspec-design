@@ -351,6 +351,21 @@ types whenever a new type is created (decides wizard-led interruption behavior f
 example); a script-only forward-reference stand-in (the conformance suite would certify a
 session no user could have); re-authoring the worked example to fit the tool.
 
+**Update 2026-08-03 (DQ-53 — the T15 join arm; C4 replay milestone 5, ratified in
+conversation):** incorporated. Reconstructing #2 forward-only made T15's unspecified
+"Revisable" ground concrete: the lifecycle answers (check-off, remove) arrive after the
+items display is formed and realized as `list`, yet the committed document folds r5/r6 into
+it and upgrades it to `checklist` with `componentConfig` naming the late-arriving `status`
+field. Ratified: T15's answer may **join** a requirement to an existing component instead of
+forming a new one — the requirement enters that component's `bindings.requirementIds`, its
+dataType/method edges union in (the formation copy rule), and the component's chosen
+realization is **cleared**, so T12's standing trigger re-fires and the user re-chooses the
+enlarged component's render. Placement is unaffected (T20 triggers only for unplaced
+components). Settles the **join sliver of OQ-flow-4 only**; the split/un-join counterpart is
+explicitly stubbed there. Rejected: a general revisit-a-component user event (wider than the
+forcing example; its extra ground is the parked split sliver); a join that keeps the
+realization (fails to unblock #2 alone).
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -1100,7 +1115,15 @@ It runs after a view's requirements are defined and before T12 realizes each com
   its slots keep their own requirement bindings and are **not** merged into it — containment is recorded by
   T12's `bindings.slots`, not by requirement grouping. Every requirement keeps exactly one realizing
   component (the DQ-46/DQ-47 honesty).
-- **Revisable:** re-enterable to split an integrated component or merge two (an evolution event).
+- **Join (DQ-53, 2026-08-03):** instead of forming a new component, the answer may name an **existing**
+  one — the requirement joins its `bindings.requirementIds`, the requirement's dataType/method edges
+  union into the bindings (the formation copy rule), and the component's chosen realization is
+  **cleared** (every T12-authored slot), so T12's standing trigger re-fires and the user re-chooses how
+  the enlarged component renders. Placement stands (T20 triggers only for unplaced components). Whether
+  the existing realization can absorb the new job is the user's judgment at the re-ask — the full T12
+  menu is open, with `open` as the honest bottom if nothing fits.
+- **Revisable:** joining a later requirement is ratified (DQ-53, above); splitting/un-joining — pulling
+  a requirement back out into its own component — stays an unspecified evolution event (OQ-flow-4).
 
 ### T12 — Choose a component's realization  *(grounded — decisions.md 2026-05-27 / DQ-7; fills the #4 component-content gap; open option added 2026-05-31; union render added 2026-06-14 / DQ-31)*
 
@@ -1446,3 +1469,11 @@ consequence is wizard-modeled (not just retroactively recorded).
 event ("revisit a type's fields") that re-enters the normal T9 loop (see T9 and the
 update log). Everything else here — splitting/merging requirements later, revising
 views, editing or removing fields — remains open.
+
+**Update 2026-08-03 (DQ-53):** the **join sliver is ratified** — a later answer's
+requirement lands on an already-formed component through T15's join arm, which re-opens
+the component's realization (see T15 and the update log). **Still open, each awaiting a
+forcing example:** **splitting / un-joining** (pulling a requirement back out of a
+component when no single realization serves the combined set — added explicitly by the
+DQ-53 session), merging two components, splitting/merging requirements later, revising
+views, editing or removing fields.
