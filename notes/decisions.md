@@ -77,6 +77,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-02 — DQ-52: adding a field to an existing type is a user event re-entering T9 (the revisit event — the ratified field-addition sliver of OQ-flow-4)
 - 2026-08-03 — DQ-53: a later requirement joins an already-formed component via a T15 join arm that re-opens the component's realization (the join sliver of OQ-flow-4)
 - 2026-08-03 — DQ-54: field-definition order is non-normative — comparison pairs fields by name at both levels; DQ-15's "positional" belongs to stored sub-object instances (amends DQ-51's boundary clause)
+- 2026-08-05 — DQ-55: id-reference-array order is non-normative — a component's `bindings` arrays and a requirement's edge arrays are sets; comparison pairs members by id (amends DQ-51's boundary clause)
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -3999,4 +4000,47 @@ is consumed nowhere.
 - `../appspec-wizard` — `src/engine/replay.ts`: structural compare sorts field definitions
   by name at both levels (`sortNodeArrays` → field normalization); replay #2 written over
   the ruled compare. **[done 2026-08-03]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-05 — DQ-55: id-reference-array order is non-normative — a component's `bindings` arrays and a requirement's edge arrays are sets; comparison pairs members by id (amends DQ-51's boundary clause)
+
+**Surfaced by C4 step-3 milestone 5** (reconstructing replay #3, the meditation timer),
+ratified in conversation. The fixture's `c-timer` binds
+`["r-start-preset-control", "r-from-scratch", "r-start-preset-read"]` — a hand arrangement
+(the two timer modes first, the read peer last, the design doc's narrative order). No
+forward session reaches it: during a3 only the read + control requirements exist, so the
+natural DQ-53 session forms `c-timer` over those two and a4's join **appends**
+`r-from-scratch` — the middle placement is session-unreachable. The same DQ-51 phenomenon,
+one level further in.
+
+**The ruling.** The id-reference arrays — a component's `bindings.requirementIds` /
+`bindings.dataTypeIds` / `bindings.methodIds` and a requirement's `dataTypeIds` /
+`methodIds` — are **sets**: a component fulfills *a set of* requirements over *a set of*
+data types; nodes reference each other by id and no ratified construct consumes member
+positions. Structural comparison pairs members **by id** (sort both sides). Emission is
+untouched (the engine still emits deterministic arrival order — formation order, joins
+appended — stripped of comparison weight); committed fixtures keep their hand-arranged
+order; no fixture is edited. Everything genuinely consumed stays order-sensitive: a view's
+`componentIds` (render order), nav `items`/`pageOrder`/`links`, `contentNodes`, ordered
+slot fills, and `answers` (capture order). A requirement's `answerIds` rides the same
+set reading (provenance edges), though no example yet turns on it.
+
+**Rejected:** **(b) order-normative + a T15 defer arm** — reproducing the fixture would
+require answering a3's two T15 asks with *no formation* (empty `groups`), quietly ratifying
+a defer answer the flow's option set doesn't declare, and re-admitting the DQ-51 problem
+(scripts hostage to hand-arranged orders) one level down; **(c) editing the fixture** —
+breaks fixtures-as-frozen-snapshots (the DQ-54 line). Accepted cost (the DQ-51/DQ-54
+shape): a regression scrambling emitted binding order would not be caught — order is
+consumed nowhere.
+
+### To apply
+
+- `schema/v0.md` — *Document conventions*: an id-reference-array bullet added after the
+  DQ-54 bullet. **[done 2026-08-05]**
+- `notes/wizard-flow.md` — no change (no template touched; T15's formation/join behavior
+  stands as ratified by DQ-53).
+- `notes/decisions-queue.md` — DQ-55 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`; the queue is empty again. **[done 2026-08-05]**
+- `../appspec-wizard` — `src/engine/replay.ts`: `sortNodeArrays` extended to sort the
+  binding/edge id arrays; replay #3 written over the ruled compare. **[done 2026-08-05]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.

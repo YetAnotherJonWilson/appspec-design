@@ -208,8 +208,20 @@ name** at both levels (amends DQ-51's boundary clause — DQ-15's "positional" i
 sub-object instances, not definitions; harness `sortNodeArrays` extended, no fixture edited).
 First exercises: T14 (system-id + auto-added `id`), T9-enum (values + tombstoneValue), join →
 T12 re-ask ×2 over the DQ-52 revisit. One empirical correction: T17 dispatches before T14 in
-the modeling chain. Typecheck + all 103 tests clean; 2 of 16 fixtures replay. Next: #3
-(meditation timer — first object-list, media sub-flow, open realization)._
+the modeling chain. Replay #3 done 2026-08-05, GREEN (`src/engine/replay-03.test.ts`, 106
+steps — meditation timer). Reconstructing it forced one same-day ruling: **DQ-55** —
+id-reference-array order is non-normative (the fixture hand-arranges c-timer's
+`bindings.requirementIds` in a session-unreachable order; a component's bindings arrays and
+a requirement's edge arrays are SETS, comparison pairs members by id — amends DQ-51's
+boundary clause again; harness `sortNodeArrays` extended, no fixture edited). First
+exercises: T9-object (the `intervals` object-list), T9-media on both storage arms (blob
+upload + external link), T12's open realization accepted as terminal ×2 (timer + data-bound
+player), T3's answer-zero and fan-out escapes, T11's drill-down creating the detail view.
+The timer accretes by the DQ-53 join shape (formed at a3, joined at a4); `intervals` rides
+the DQ-52 revisit after `dt-sound` exists so its `sound` reference is authored honestly.
+Typecheck + all 104 tests clean; 3 fixtures replay. Next: #5 (bluesky feed viewer — first
+existing-lexicon type: T6's already-on-network arm, the DQ-19 projection at T12,
+read-appview topology)._
 
 *What:* the worklist engine (evaluate triggers after every mutation, queue implied questions,
 one interface: next question out / one answer in) plus a replay harness: an example's session

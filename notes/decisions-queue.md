@@ -60,7 +60,7 @@ linked OQ/P, without replaying the run.
 
 ## Queue
 
-*(Empty — no decision is awaiting ratification. DQ-54 was the last item, promoted 2026-08-03.)*
+*(Empty — no decision is awaiting ratification. DQ-55 was the last item, promoted 2026-08-05.)*
 
 ## Resolved (index)
 
@@ -119,3 +119,4 @@ queue.
 - DQ-52 — How does a later answer add a field to an already-modeled data type? (the OQ-flow-4 evolution sliver, forced by #1's own data model)
 - DQ-53 — How does a later answer's requirement land on an already-formed component? (the component-layer evolution sliver, forced by replay #2)
 - DQ-54 — Where does the framework-supplied `id` field sit in `fields[]`? (fixture #2's id-first order vs the append convention)
+- DQ-55 — Does the order of a component's `bindings.requirementIds` (and sibling id-reference arrays) mean anything? (fixture #3's hand-arranged c-timer bindings vs any reachable session order)
