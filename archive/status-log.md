@@ -56,6 +56,30 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-05 — C4 step-3 milestone 5: replay #3 GREEN; DQ-55 ratified; context-hygiene
+pass on the standing docs.** Replay #3 done (`src/engine/replay-03.test.ts`, 106 steps —
+meditation timer). Reconstructing it forced one same-day ruling: **DQ-55** —
+id-reference-array order is non-normative (the fixture hand-arranges c-timer's
+`bindings.requirementIds` as `[control, from-scratch, read]`, an order no forward session
+reaches — the DQ-53 join can only append; a component's bindings arrays and a requirement's
+edge arrays are **sets**, comparison pairs members by id — amends DQ-51's boundary clause
+again; harness `sortNodeArrays` extended, no fixture edited; rejected: a T15 defer arm to
+chase the hand order, and editing the fixture). First exercises: T9-object (the `intervals`
+object-list), T9-media on both storage arms (blob upload for `Sound.audio`, external link
+for `Video.url`), T12's open realization accepted as terminal ×2 (timer + data-bound
+player), T3's answer-zero (a1) and fan-out escapes (a3, a7), T11's drill-down creating the
+detail view (`v-video`). The timer accretes by the DQ-53 join shape (formed at a3, joined
+at a4 with a T12 re-confirm); `intervals` rides the DQ-52 revisit after `dt-sound` exists
+so its `sound` reference is authored honestly. One script-side correction (not an engine
+seam): T11 is chain-tagged and dispatches before the chainless T20 placement gates — the
+replay-#2 pattern. Typecheck + all 104 tests clean; 3 fixtures replay. **Context hygiene
+(user-driven):** the frozen Slate table's per-example history rows moved verbatim to
+`archive/slate-history.md` (queue.md keeps a one-line-per-example index; 4,252 → ~1,500
+words); `builder/README.md`'s step-3 paragraph trimmed to a current-state block (per-replay
+recaps live here now); and the replay-authoring how-to written at
+`../appspec-wizard/docs/replay-authoring.md` — the next replay is authored from it + the
+fixture + the co-spec, without re-reading the engine/templates.
+
 **2026-08-03 — C4 step-3 milestone 5 (started): replay #2 GREEN; DQ-53 + DQ-54 ratified.**
 Reconstructing #2 (shared grocery list) forward-only surfaced two Reds before any script
 was written; both were queued, ruled, promoted, and propagated in-session. **DQ-53** — the

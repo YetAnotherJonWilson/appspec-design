@@ -1,11 +1,9 @@
 # builder — C4: building the new wizard (plan + findings)
 
-_Created 2026-07-05 as `impl/`. Status: **active** (roadmap item C4) as of 2026-07-08 —
-steps 1 and 2 of the plan below are done (step 1: `src/types/appspec.ts` + smoke check,
-its eight findings resolved 2026-07-17; step 2: the template catalog `src/templates/`
-done 2026-07-18, findings 9–18 in `transcription-notes.md` awaiting review, the
-worklist-ordering decision queued as DQ-50). Steps 3–5 (engine + replay harness, headless
-driver, UI) are still proposed, not existing._
+_Created 2026-07-05 as `impl/`. Status: **active** (roadmap item C4) — steps 1 (types)
+and 2 (the template catalog) are done with all transcription findings resolved; step 3
+(engine + replay harness) is in progress on milestone 5 (see its section below). Steps 4–5
+(headless driver, UI) are still proposed, not existing._
 
 _**The code lives in the sibling repo `../appspec-wizard`** (moved 2026-07-11 — the product
 repo, private/local-only, working title). This folder holds the build **process**: the plan
@@ -162,66 +160,17 @@ as predicted — queued as DQ-50** (blocks step 3, not the catalog).
 
 ### Step 3 — Engine + replay harness — **in progress (milestones 1–4 done 2026-08-02; milestone 5 underway)**
 
-_Planned as five milestones (2026-08-01): (1) worklist + dispatcher — **done**
-(`src/engine/worklist.ts` + 16 synthetic-session tests: provenance tags, depth-first per answer,
-queued order within a chain per the DQ-50 addendum, the four invariants as overrides);
-(2) engine shell — **done** (`src/engine/engine.ts` + 12 synthetic-session tests: the
-ask/answer loop over the catalog; worklist sync after every mutation — declared queues in
-declared order, then the trigger sweep, with stale-item removal and ledger filtering;
-DQ-50 provenance by transitive descent; explicit routes for the queued-only templates and
-loop continuations the sweep can't discover; session save/load as plain JSON; emission
-under the document conventions. Surfaced **finding 19** — the literal within-chain order
-interrupts the data-modeling sub-flow — **resolved same day** as DQ-50 addendum 2: a fifth
-ordering invariant, the data-modeling floor, implemented in `worklist.ts` and asserted by
-the engine's full-chain test; see `transcription-notes.md`);
-(3) harness scaffolding — **done** (`src/engine/replay.ts` + 10 tests: answer scripts as
-flat step lists — each `ask` step asserts the exact expected invocation and answers it,
-`event` steps replay the two out-of-loop user events; a mismatch or unexpected quiescence
-fails with the step number, both invocations, and the pending queue. Id injection needed no
-machinery — no template generates ids, every node id arrives in an answer payload, so the
-script supplies the fixture's hand-chosen ids. Structural compare = strip `"//"`-prefixed
-annotation keys at every depth (they appear both bare and prefixed, e.g. `"//cardinality"`),
-then deep-equal — key order ignored by object equality, array order kept; emission compared
-authorless since no fixture carries `app.author`. No findings surfaced);
-(4) replay #1 — **done 2026-08-02, GREEN** (`src/engine/replay-01.test.ts`: the reconstructed
-63-step session replays start-to-finish and the emitted document structurally equals the
-committed fixture in full. Forced and got two same-day rulings: **DQ-51** — top-level
-node-array order is non-normative (the fixture's hand-arranged order vs the session's
-creation order; r5-after-r4 was provably session-unreachable); comparison pairs nodes by id,
-`answers` keeps capture order, nested arrays stay ordered — stated in the schema's
-conventions, implemented as the harness's `sortNodeArrays`. **DQ-52** — adding a field to an
-existing type is a third user event, **revisit a type's fields**, re-entering the normal T9
-loop (the ratified field-addition sliver of OQ-flow-4; `engine.revisitFields` + a
-`revisit-fields` script step): dt-item's `list` reference is authored honestly after dt-list
-exists. Also surfaced + fixed **finding 20** (T7/T8's untargeted ledger keys collided across
-drafts — the second new type's cardinality question never fired; hits now target the routing
-requirement). Typecheck + all 100 tests clean);
-(5) grow toward all 17 — **underway**: replay #2 done 2026-08-03, GREEN
-(`src/engine/replay-02.test.ts`, 89 steps — #1's shape plus the sharing + lifecycle layers).
-Reconstructing it forced two same-day rulings before any script ran: **DQ-53** — a later
-requirement lands on an already-formed component via a **T15 join arm** that merges into the
-component's bindings and clears its realization, so T12 re-fires (the component-layer sliver
-of OQ-flow-4; split/un-join stays explicitly stubbed); engine-side, a `reopens` catalog
-extension lets a ruling un-ledger a question (the catalog still never writes the ledger).
-**DQ-54** — field-definition order is authoring order only; comparison pairs fields **by
-name** at both levels (amends DQ-51's boundary clause — DQ-15's "positional" is about stored
-sub-object instances, not definitions; harness `sortNodeArrays` extended, no fixture edited).
-First exercises: T14 (system-id + auto-added `id`), T9-enum (values + tombstoneValue), join →
-T12 re-ask ×2 over the DQ-52 revisit. One empirical correction: T17 dispatches before T14 in
-the modeling chain. Replay #3 done 2026-08-05, GREEN (`src/engine/replay-03.test.ts`, 106
-steps — meditation timer). Reconstructing it forced one same-day ruling: **DQ-55** —
-id-reference-array order is non-normative (the fixture hand-arranges c-timer's
-`bindings.requirementIds` in a session-unreachable order; a component's bindings arrays and
-a requirement's edge arrays are SETS, comparison pairs members by id — amends DQ-51's
-boundary clause again; harness `sortNodeArrays` extended, no fixture edited). First
-exercises: T9-object (the `intervals` object-list), T9-media on both storage arms (blob
-upload + external link), T12's open realization accepted as terminal ×2 (timer + data-bound
-player), T3's answer-zero and fan-out escapes, T11's drill-down creating the detail view.
-The timer accretes by the DQ-53 join shape (formed at a3, joined at a4); `intervals` rides
-the DQ-52 revisit after `dt-sound` exists so its `sound` reference is authored honestly.
-Typecheck + all 104 tests clean; 3 fixtures replay. Next: #5 (bluesky feed viewer — first
-existing-lexicon type: T6's already-on-network arm, the DQ-19 projection at T12,
-read-appview topology)._
+_Five milestones (2026-08-01): (1) worklist + dispatcher (`src/engine/worklist.ts`),
+(2) engine shell (`src/engine/engine.ts`), (3) harness scaffolding (`src/engine/replay.ts`),
+(4) replay #1 — **all done 2026-08-02**; (5) grow the replay suite toward all fixtures —
+**underway: replays #1–#3 GREEN** (`src/engine/replay-0N.test.ts`). Each reconstruction has
+forced same-day rulings, now ratified and propagated: **DQ-51/DQ-52** from #1,
+**DQ-53/DQ-54** from #2, **DQ-55** from #3 (with findings 19–20 en route). The per-replay
+recaps live in `archive/status-log.md` (dated entries, newest first); the how-to for
+writing the next script is `../appspec-wizard/docs/replay-authoring.md`. Typecheck + all
+104 tests clean. **Next: replay #5** (bluesky feed viewer — first existing-lexicon type:
+T6's already-on-network arm, the DQ-19 projection at T12, read-appview topology; there is
+no #4 or #7 fixture)._
 
 *What:* the worklist engine (evaluate triggers after every mutation, queue implied questions,
 one interface: next question out / one answer in) plus a replay harness: an example's session
