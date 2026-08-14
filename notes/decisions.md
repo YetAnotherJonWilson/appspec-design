@@ -78,6 +78,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-03 — DQ-53: a later requirement joins an already-formed component via a T15 join arm that re-opens the component's realization (the join sliver of OQ-flow-4)
 - 2026-08-03 — DQ-54: field-definition order is non-normative — comparison pairs fields by name at both levels; DQ-15's "positional" belongs to stored sub-object instances (amends DQ-51's boundary clause)
 - 2026-08-05 — DQ-55: id-reference-array order is non-normative — a component's `bindings` arrays and a requirement's edge arrays are sets; comparison pairs members by id (amends DQ-51's boundary clause)
+- 2026-08-14 — DQ-56: the DQ-19 projection rides any data-binding realization — T12's open arm gains the field-pick payload (caveats finding 11: `openDescription` stays the render content)
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -4043,4 +4044,53 @@ consumed nowhere.
   `archive/decisions-queue-resolved.md`; the queue is empty again. **[done 2026-08-05]**
 - `../appspec-wizard` — `src/engine/replay.ts`: `sortNodeArrays` extended to sort the
   binding/edge id arrays; replay #3 written over the ruled compare. **[done 2026-08-05]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-14 — DQ-56: the DQ-19 projection rides any data-binding realization — T12's open arm gains the field-pick payload
+
+**Surfaced by replay #5** (bluesky feed viewer — the first replay over an existing-lexicon
+type). Three ratified pieces collide on #5's single component: DQ-19 puts an
+existing-lexicon type's field projection (and, per finding 15, its cardinality snapshot) on
+the T12 realization answer of the binding component; the 2026-06-07 consumer-cardinality
+re-authoring makes #5's only binding component the integrated input-atop-a-list compound,
+realized **open**; finding 11 makes an open realization's entire content `openDescription` +
+`acceptedAsTerminal` — no pick payload. So no legal answer sequence can set `dt-post`'s
+fields or cardinality, and the engine's emit-time completeness check rejects the document
+("dataType dt-post has no cardinality"). Not a test artifact: any app whose only consumer of
+a network lexicon is an open-realized compound is a live wizard dead-end.
+
+**The ruling — (a): the open arm carries the pick payload too.** The projection is a fact
+about the **bound type** (which fields this component consumes from the consulted lexicon),
+not about the render; every realization kind that can bind a data type therefore carries the
+optional `lexiconFieldPicks` payload — componentType, inlay, **and open**. The one arm
+without it, contentNodes, realizes dataless `show` content and never binds a type, so the
+principle is uniform: *pick payload wherever data binds.* **Finding 11 is caveated, not
+overturned:** `openDescription` remains the open realization's entire **render** content;
+the pick payload it gains is type-side authoring, the same consultation every other binding
+arm performs.
+
+Rejected: **(b) move the snapshot to T6 (or a T6-queued sub-template)** — relocates DQ-19's
+ratified locus ("accreted by component binding"); at attach time no component exists, so the
+picker would elicit a projection nothing binds, and a second binding component's union-merge
+would need a new home; **(c) amend the fixture side** — reverting #5 to two components
+un-ratifies the 2026-06-07 consumer-cardinality re-authoring, and dropping the
+projection/cardinality guts DQ-19's self-containedness while still failing the emit gate.
+
+**Scope:** no schema shape change (`fields[]`/`cardinality` unchanged; only *where the
+answer rides* widens) and no fixture change. T12's open prompt gains the same field-picker
+sub-step the other binding arms have, only when the component binds an existing-lexicon type.
+
+### To apply
+
+- `notes/wizard-flow.md` — T12's open bullet + mutation note: the finding-11 "entire
+  content" sentence caveated (render content only); the DQ-19 projection bullet names the
+  open arm. **[done 2026-08-14]**
+- `schema/v0.md` — no change (the projection/cardinality comments say "at T12, by component
+  binding," which stands; no realization-kind restriction was stated).
+- `notes/decisions-queue.md` — DQ-56 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`. **[done 2026-08-14]**
+- `../appspec-wizard` — `t12-realization.ts`: the open answer variant gains
+  `lexiconFieldPicks?`, the mutate applies picks for open too, notes updated; replay #5
+  un-skipped with the projection riding the re-asked T12; `docs/replay-authoring.md`
+  updated. **[done 2026-08-14]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.

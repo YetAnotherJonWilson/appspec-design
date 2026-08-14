@@ -240,7 +240,9 @@ triage — its state bears on completion judgment.
 **Update 2026-07-25 (C4 transcription finding 11 — the open realization's document slots; ratified in
 conversation):** incorporated. An open realization records **both its halves in the document**:
 `components[].openDescription` (the user's free-text description of the uncovered kind — required with
-`componentType:"open"`, the realization's entire content; no longer folded into `name`, which returns
+`componentType:"open"`, the realization's entire **render** content (caveat DQ-56, 2026-08-14: an open
+component binding an existing-lexicon type also carries the DQ-19 field-pick payload — type-side
+authoring, not render); no longer folded into `name`, which returns
 to a short label) and `components[].acceptedAsTerminal?: true` (the block-or-accept sign-off; **absent
 = still a blocking hole**). Completion becomes document-computable: the predicate permits an open
 component **iff marked** — the component-layer twin of DQ-47's `realization:"implicit"`, and the
@@ -365,6 +367,20 @@ components). Settles the **join sliver of OQ-flow-4 only**; the split/un-join co
 explicitly stubbed there. Rejected: a general revisit-a-component user event (wider than the
 forcing example; its extra ground is the parked split sliver); a join that keeps the
 realization (fails to unblock #2 alone).
+
+**Update 2026-08-14 (DQ-56 — the projection rides any data-binding realization; C4 replay
+milestone 5, ratified in conversation):** incorporated. Replay #5 exposed a collision:
+DQ-19 puts an existing-lexicon type's field projection (+ finding 15's cardinality
+snapshot) on the binding component's T12 answer, but #5's only binding component — the
+integrated input-atop-a-list compound — realizes **open**, whose finding-11 content is
+`openDescription` + `acceptedAsTerminal` alone, so nothing could ever set `dt-post`'s
+fields or cardinality and the document was unemittable. Ratified: the **field-pick payload
+rides any realization that binds a data type** — componentType, inlay, and now open
+(contentNodes never binds one). Finding 11 is caveated, not overturned: `openDescription`
+stays the open realization's entire *render* content; the pick payload is type-side
+authoring. Rejected: moving the snapshot to T6 (relocates DQ-19's accreted-by-binding
+locus; no component exists yet to bind); amending the fixture (un-ratifies the 2026-06-07
+consumer-cardinality re-authoring, or guts DQ-19's self-containedness).
 
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
@@ -1153,7 +1169,9 @@ It runs after a view's requirements are defined and before T12 realizes each com
   - **open** (decisions 2026-05-31; refined 2026-06-01; document slots finding 11, 2026-07-25) — the
     user describes a kind of component the framework's closed `componentType` set does not yet cover.
     The wizard records the description in **`openDescription`** (required with `componentType:"open"`
-    — the realization's entire content; `name` stays a short label). By default this is a **blocking
+    — the realization's entire *render* content; `name` stays a short label; when the component binds
+    an existing-lexicon type the answer also carries the DQ-19 field-pick payload — see the projection
+    bullet below, DQ-56). By default this is a **blocking
     hole** — the spec is incomplete until the closed set grows (community→closed-top pathway, DQ-7) or
     another realization is chosen. **But the user may explicitly accept the open realization as
     TERMINAL** (DQ-15/16/17 session, 2026-06-01), recorded as **`acceptedAsTerminal: true`** on the
@@ -1178,7 +1196,8 @@ It runs after a view's requirements are defined and before T12 realizes each com
   (componentType ⇒ first-party; inlayComponentRef ⇒ inlay). The render is not stored. An open
   realization sets `componentType: "open"` + **`openDescription`** (the user's description) and, on
   an accept at the block-or-accept confirm, **`acceptedAsTerminal: true`** (finding 11, 2026-07-25);
-  it does not set `origin`.
+  it does not set `origin`. Whatever the realization, if the component binds an existing-lexicon
+  type the same answer applies the DQ-19 projection + cardinality snapshot (DQ-56, 2026-08-14).
 - **Two component registers (DQ-7); origin is `{first-party, inlay}` (DQ-35, 2026-06-21).** Community
   members create/use components through exactly two registers, both surfaced here: (1) the **open
   community register** — author an Inlay component, select it by `inlayComponentRef` (permissionless,
@@ -1217,7 +1236,9 @@ It runs after a view's requirements are defined and before T12 realizes each com
   consults the published lexicon (`lexicon.nsid`) live and offers its fields as
   a `select-from-prior`-style picker; the user picks which fields this component shows; each pick is
   snapshotted to the type's `fields[]` as a v0 closed-set field type (the union over all binding
-  components). The same consultation **snapshots the type's `cardinality`** (finding 15,
+  components). The pick payload rides **any data-binding realization** — componentType, inlay, or
+  open (DQ-56, 2026-08-14: the projection is a fact about the bound type, not the render, so an
+  open-realized compound over external data still authors it; contentNodes never binds a type). The same consultation **snapshots the type's `cardinality`** (finding 15,
   2026-07-27): the lexicon's record-key scheme decides — `literal:self` ⇒ singleton, else
   collection — written once, on the first binding (T7 never runs for these types; the published
   lexicon owns the shape, so the wizard reads the fact rather than asking the user to state it).

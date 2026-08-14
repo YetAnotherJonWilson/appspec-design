@@ -3191,3 +3191,64 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
 - **At stake:** whether bindings arrays are semantically sets (a component fulfills *a set of* requirements) or ordered lists something consumes; every future fixture with a multi-requirement component hits the same wall; option (b) additionally decides a flow-vocabulary question (T15 deferral) as a side effect.
 - **What would resolve it:** a ruling on where these arrays fall under the DQ-51 boundary clause, and (if (b)) whether T15 has a defer answer.
 - **Blocks:** replay #3 (`replay-03.test.ts`) — the reconstruction is otherwise complete; no other fork surfaced.
+
+### DQ-56 — Where does the DQ-19 projection (and cardinality snapshot) live when the only component binding an existing-lexicon type is `open`-realized?
+
+- **Raised by:** replay #05 (bluesky feed viewer) — 2026-08-14
+- **Status:** promoted → decisions.md 2026-08-14 (option (a) — the pick payload rides any data-binding realization; T12's open arm gains `lexiconFieldPicks`, finding 11 caveated to render content)
+- **Maps to:** the intersection of three ratified rulings — DQ-19 (an existing-lexicon
+  type's `fields[]` is a declared projection accreted at T12 from what the binding
+  component projects), finding 15 (2026-07-27: cardinality is snapshotted at T12 with the
+  projection, never asked — T7 doesn't run for these types), and finding 11 (2026-07-25:
+  an `open` realization's entire content is `openDescription` + `acceptedAsTerminal`).
+  No OQ/P slot; a new question their intersection forces.
+- **What the run hit:** the replay re-enacts fixture #5's interview exactly — a1's handle
+  input forms `c-feed-viewer` (open-terminal, DQ-20), the one-view T20 places it, a2's
+  read attaches `dt-post` via T6 `already-on-network` (NSID-only, empty `fields[]`, no
+  cardinality — both left for T12 per the T6 template's own notes), T13 sets
+  `read-appview`, and T15 joins r2 into the component (DQ-53), re-opening T12. That
+  re-asked T12 is the only step where the projection could ride — but the honest answer
+  is the same `open` realization, and T12's `open` answer variant carries no
+  `lexiconFieldPicks` (both the answer type and the mutate restrict picks to
+  `componentType`/`inlay`). All 20 steps match; then `emit()` itself throws **"document
+  incomplete — cannot emit: dataType dt-post has no cardinality (T7 / T12 snapshot)"** —
+  so the fixture's document state (dt-post with `cardinality: "collection"` and the
+  projected `text`/`createdAt` fields, bound only by an open component) is unreachable
+  by any forward session, and is in fact un-emittable by the engine.
+- **Options:**
+  - **(a) Extend T12's `open` variant to carry `lexiconFieldPicks`.** The projection is
+    a fact about the *bound type* (what the component consumes from the consulted
+    lexicon), not about the render, so arguably it is realization-independent and the
+    open arm should carry it like the other binding realizations. Cost: a template
+    change, and finding 11's "openDescription is the open realization's entire content"
+    needs a caveat — the open arm gains structured authoring beyond its description.
+  - **(b) Move the projection + cardinality snapshot off T12** — e.g. a T6 follow-up or
+    a dedicated sub-template queued by `already-on-network`, running the lexicon
+    field-picker when the type is attached. Makes the snapshot independent of
+    realization kind (open / contentNodes / future arms all covered uniformly). Cost:
+    changes DQ-19's ratified locus — "accreted by component *binding*" elicits the
+    projection at the realization step, and at T6 time no component exists yet, so the
+    picker would run before anything binds; a later second binding component's
+    union-merge semantics would also need a new home.
+  - **(c) Amend the fixture side** — either revert #5 to the superseded two-component
+    shape (the `list`-realized `c-feed` carries the picks; but this un-ratifies the
+    2026-06-07 consumer-cardinality re-authoring and un-exercises the integrated open
+    compound), or drop the projection/cardinality from open-bound existing-lexicon
+    types (but the projection is the heart of DQ-19's self-containedness, and the
+    engine's emit gate requires cardinality regardless — this would also need an engine
+    ruling for what completeness means for such types).
+- **At stake:** whether DQ-19's projection-by-binding model survives the DQ-53 /
+  consumer-cardinality world in which compounds over external data go `open`. Any future
+  app whose only consumer of a network lexicon is an open-realized compound hits the same
+  wall — and not just as a replay mismatch: the emit-time completeness check makes the
+  document unemittable, so this is a live wizard dead-end, not a test artifact. #6/#9
+  also build on existing-lexicon reads (their feed/list components are expected to be
+  componentType-realized, so they may not hit it, but the gap is structural).
+- **What would resolve it:** a ruling on where the projection and cardinality snapshot
+  live when no `componentType`/`inlay` realization binds the type. Once ratified (and
+  the corresponding template/engine change made by the user's side), replay #5 completes:
+  the draft script (`../appspec-wizard/src/engine/replay-05.test.ts`, currently
+  `it.skip` with the blocked step marked) needs only the ratified projection-carrying
+  answer added.
+- **Blocks:** replay #5 (fixture 05 is unreachable/unemittable as-is); first replay
+  coverage of `data:existing-lexicon` and `topology:read-appview`.
