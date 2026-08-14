@@ -56,6 +56,26 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-14 — Roadmap session: C5 (component contract) added + Inlay ground-truthed live;
+replay-author agent agreed.** No runs, no rulings; schema ⇄ flow ⇄ decisions untouched (the
+2026-08-05 sync stands). Added roadmap **C5** — a uniform component interface description
+("component contract": (a) rendering-pattern role, (b) accepted data shapes, (c)
+config/slots, (d) generation-time hand-off) plus a pluggable-component-sources sub-part —
+with its overlap notes (C1 is the look layer vs. this interface layer, both bound by
+design-is-extruded; C2's search-service candidate is the sources part's infrastructure face;
+the DQ-35 no-third-register tension; D as the data-side analog). **Ground-truthed the Inlay
+design fiction:** pulled all 20 live `at.inlay.component` records from the two authors
+hardcoded in the public repo's discovery layer (`atproto-app-builder`
+`.specs/done/inlay-component-discovery.md`, `src/inlay/discovery.ts`) — `view.accepts`
+(declared acceptable record collections — contract part (b) at record-type level) is real
+and already parsed by the old wizard; pattern/role, config/slot (DQ-49's self-declared slot
+shape included), and generation hand-off declarations are unobserved in the wild; field-level
+acceptance is derivable from a template body's binding paths. Findings saved into C5 so the
+research needn't be redone. Assessed roadmap **A** against the replay work: only the
+Red-unblocking assistant (and partly the summarizer) transfers; the high-value missing agent
+is a **replay author** — agreed to build it and try it on **replay #5**, queued as the next
+action for a fresh session.
+
 **2026-08-05 — C4 step-3 milestone 5: replay #3 GREEN; DQ-55 ratified; context-hygiene
 pass on the standing docs.** Replay #3 done (`src/engine/replay-03.test.ts`, 106 steps —
 meditation timer). Reconstructing it forced one same-day ruling: **DQ-55** —

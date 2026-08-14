@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-08-05._
+rather than guessing. _Updated 2026-08-14._
 
 ## Status legend
 
@@ -60,16 +60,18 @@ authored and ticked) are in `archive/slate-history.md`; each example's own
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Immediate next action (2026-08-05): no example is runnable or blocked — the active work is
+**Immediate next action (2026-08-14): no example is runnable or blocked — the active work is
 roadmap C4, building the new wizard.** Every example is `complete` (or `out-of-scope` by the
 DQ-44 boundary ruling — #19), the coverage matrix is at **zero open debt**, the decisions
-queue is **empty** (DQ-55 ratified + propagated 2026-08-05), and schema ⇄ flow ⇄ decisions
-are in sync as of 2026-08-05. The build plan and findings live in `builder/README.md`; the
-code lives in the sibling `../appspec-wizard` repo. Step 3 (the worklist engine + replay
-harness) is on **milestone 5 — grow the replay suite**: replays #1–#3 are green (#3 forced
-DQ-55, id-reference arrays compare as sets). **Next: replay #5** (bluesky feed viewer — the
-first existing-lexicon type; there is no #4 or #7 fixture), authored from
-`../appspec-wizard/docs/replay-authoring.md` + the fixture + the co-spec. Nothing blocks it.
+queue is **empty**, and schema ⇄ flow ⇄ decisions are in sync as of 2026-08-05 (untouched
+since). The build plan and findings live in `builder/README.md`; the code lives in the
+sibling `../appspec-wizard` repo. Step 3 (the worklist engine + replay harness) is on
+**milestone 5 — grow the replay suite**: replays #1–#3 are green. **Next: build a
+`replay-author` subagent (agreed 2026-08-14), then use it to author and run replay #5**
+(bluesky feed viewer — the first existing-lexicon type; there is no #4 or #7 fixture). The
+agent drafts a replay script from `../appspec-wizard/docs/replay-authoring.md` + the fixture
++ the co-spec — the how-to was written to make that possible without re-reading the engine.
+Nothing blocks it.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

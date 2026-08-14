@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-05._
+_Updated 2026-08-14._
 
 **The design phase is closed; the active work is building the new wizard (roadmap C4) in
 the sibling `../appspec-wizard` repo.**
@@ -48,15 +48,20 @@ recaps: `archive/status-log.md`. Script authoring how-to:
 `../appspec-wizard/docs/replay-authoring.md` (write the next replay from it + the fixture
 + the co-spec, without re-reading the engine). Typecheck + all 104 tests clean.
 
-**Immediate next action: continue step-3 milestone 5 — next is replay #5** (bluesky feed
-viewer — the first existing-lexicon type: T6's already-on-network arm, the DQ-19
-projection at T12, read-appview topology; there is no #4 or #7 fixture). Nothing blocks
-it.
+**Immediate next action: build a `replay-author` subagent, then use it to author and run
+replay #5** (bluesky feed viewer — the first existing-lexicon type: T6's already-on-network
+arm, the DQ-19 projection at T12, read-appview topology; there is no #4 or #7 fixture). The
+agent (agreed 2026-08-14, `.claude/agents/`) drafts a replay script from
+`../appspec-wizard/docs/replay-authoring.md` + the fixture + the co-spec, which that how-to
+already makes possible without re-reading the engine. Nothing blocks it.
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant
 `widgets[]` question, procedure `output`, and the DQ-7 curated-promotion pathway. The
-standing backlog of unstarted directions is `notes/roadmap.md`.
+standing backlog of unstarted directions is `notes/roadmap.md` — newest entry **C5**
+(2026-08-14): a uniform component interface description ("component contract") + pluggable
+component sources, with live-verified notes on what published Inlay components actually
+contain.
 
 ## To resume
 
