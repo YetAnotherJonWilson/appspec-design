@@ -106,6 +106,39 @@ implementation generating real evidence. Natural sequencing question to settle w
 picked up: does B (app-list field-testing) run before this, through the simulated flow — or
 through this implementation once it exists?
 
+### C5. A component interface description ("component contract") + pluggable component sources — `idea`
+
+Today the builder adopts a component through exactly two registers (DQ-7; DQ-35 collapsed the
+rest): the closed-top framework primitives (`componentType` — the wizard knows each one's derived
+render and config needs innately) and the open community register (`inlayComponentRef`, an AT-URI
+to a published Inlay component — opaque to the validator). The only adoption-time *checking* that
+exists is DQ-49's slot-contract enforcement ladder: a fill is checked against the referenced
+definition's **self-declared shape** when present, else the builder confirms the fit by hand.
+
+The idea: generalize that into a **standard interface description every adoptable component
+carries** (or is wrapped in), uniform across sources, stating (a) which rendering pattern(s) it
+realizes; (b) what data shapes it accepts — its bindings contract; (c) what config/inputs it
+needs (slots, field→role maps like `componentConfig`); (d) what the generator must hand it at
+generation time (bound user data, parameters). With that, the builder can pull in a component
+from *any* source, check pattern-fit and data-fit at adoption, and the generation step knows
+mechanically what to feed it. For first-party primitives this makes today's implicit contract
+explicit; for Inlay refs it extends DQ-49's self-declared-shape mechanism from slot fills to the
+component's whole interface.
+
+**Sub-part — pluggable component sources:** beyond Inlay, let a builder add other component
+sources to search and adopt from. Tension to resolve when explored: DQ-35 ruled there is **no
+third register** — new sources either resolve into the open register's AT-URI reference as-is,
+or this feature reopens that ruling.
+
+Boundaries and neighbors: **C1** is adjacent, not overlapping — C1 is the look layer, this is
+the interface layer; both must hold the design-is-extruded line (a contract ranges over declared
+facts, never rendered output — the DQ-49 posture). **C2**'s search-service candidate is the
+infrastructure face of the sources sub-part. **D** is the data-side analog (bounding what can
+honestly be consumed). **B**'s missing-primitives ledger would be a natural client of the
+contract vocabulary. Design-fiction caveat: Inlay definitions with self-declared shapes are
+posited by DQ-49, not an observed published format — exploring this item includes checking what
+Inlay components actually publish.
+
 ## D. Lexicon-coverage audit — `idea` (agreed 2026-07-12)
 
 Walk the official atproto Lexicon specification's **record-schema constructs** and classify each
