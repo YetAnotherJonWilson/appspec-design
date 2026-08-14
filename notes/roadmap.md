@@ -135,9 +135,23 @@ the interface layer; both must hold the design-is-extruded line (a contract rang
 facts, never rendered output — the DQ-49 posture). **C2**'s search-service candidate is the
 infrastructure face of the sources sub-part. **D** is the data-side analog (bounding what can
 honestly be consumed). **B**'s missing-primitives ledger would be a natural client of the
-contract vocabulary. Design-fiction caveat: Inlay definitions with self-declared shapes are
-posited by DQ-49, not an observed published format — exploring this item includes checking what
-Inlay components actually publish.
+contract vocabulary.
+
+**What real Inlay records contain (verified live 2026-08-14).** An Inlay component is an
+`at.inlay.component` record in its author's repo; the public `atproto-app-builder` repo already
+has a working discovery layer (`.specs/done/inlay-component-discovery.md`,
+`src/inlay/discovery.ts`) that lists them from a **hardcoded two-author registry** — Inlay has no
+public query API, so network-wide search would need a firehose-indexing service or a grown author
+list. A live pull of all 20 records from both authors showed: a **`body`** (usually a declarative
+template tree whose `at.inlay.Binding` nodes read record fields by path; some point at external
+code, which the old wizard filters out); **`view.accepts`** — a declared list of the record
+collections the component can display, present on nearly every record and already parsed by the
+old wizard for compatibility filtering — i.e. **part (b) of the contract exists in the wild** at
+the record-type level; **`imports`**; and a `description` (1 of 20). **Still unobserved** (our
+addition if pursued): a rendering-pattern/role declaration (a), any config/slot declaration (c)
+— no slot contract seen, so DQ-49's self-declared shape remains a posit — and a generation-time
+hand-off list (d). Field-level acceptance could be *derived* by walking a template's binding
+paths even where undeclared. Caveat: a 20-record sample, mostly one author's Bluesky widgets.
 
 ## D. Lexicon-coverage audit — `idea` (agreed 2026-07-12)
 
