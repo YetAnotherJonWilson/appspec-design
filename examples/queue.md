@@ -62,18 +62,19 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Immediate next action (2026-08-14): no example is runnable or blocked — the active work is
-roadmap C4, building the new wizard.** Every example is `complete` (or `out-of-scope` by the
-DQ-44 boundary ruling — #19), the coverage matrix is at **zero open debt**, the decisions
-queue is **empty**, and schema ⇄ flow ⇄ decisions are in sync as of 2026-08-05 (untouched
-since). The build plan and findings live in `builder/README.md`; the code lives in the
-sibling `../appspec-wizard` repo. Step 3 (the worklist engine + replay harness) is on
-**milestone 5 — grow the replay suite**: replays #1–#3 are green. **Next: build a
-`replay-author` subagent (agreed 2026-08-14), then use it to author and run replay #5**
-(bluesky feed viewer — the first existing-lexicon type; there is no #4 or #7 fixture). The
-agent drafts a replay script from `../appspec-wizard/docs/replay-authoring.md` + the fixture
-+ the co-spec — the how-to was written to make that possible without re-reading the engine.
-Nothing blocks it.
+**Immediate next action (2026-08-14): run example #21** (`apps/21-feed-viewer-component-merge.md`,
+`pre-spec`, co-spec agreed 2026-08-14) — delegate to the `wizard-interviewer` subagent per the
+run protocol below. #21 is a session-shape forcing example: the #5 feed viewer built as two
+components wired by a parameterizes edge, then a late answer asks to unify them — forcing the
+**merge sliver of OQ-flow-4** (merging two already-realized components), which has no flow
+construct yet. **The expected outcome is `blocked`** with one well-framed merge DQ queued, not
+`complete`; a phase-1 Red would be a separate genuine finding (that phase is all ratified
+ground). Nothing blocks the run. The decisions queue is **empty** (DQ-1..56 all ruled) and
+schema ⇄ flow ⇄ decisions are in sync as of 2026-08-14. On the code side (roadmap C4, the
+sibling `../appspec-wizard` repo), step-3 milestone 5 stands at **replays #1–#3 and #5 green**
+(105 tests; #5 first-exercised the existing-lexicon arm and forced DQ-56, ratified same-day);
+the `replay-author` subagent (`.claude/agents/replay-author.md`) authors the next replay from
+the how-to + fixture + co-spec — #6 is the next candidate fixture.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

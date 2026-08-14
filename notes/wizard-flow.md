@@ -382,6 +382,18 @@ authoring. Rejected: moving the snapshot to T6 (relocates DQ-19's accreted-by-bi
 locus; no component exists yet to bind); amending the fixture (un-ratifies the 2026-06-07
 consumer-cardinality re-authoring, or guts DQ-19's self-containedness).
 
+**Update 2026-08-14 (structural guidance part; ratified in conversation):** incorporated.
+The template structure gains an optional **Guidance** part — a short structural hint shown
+with the prompt, stating a framework rule of thumb or an honest cost, never a
+domain-specific suggestion (the no-AI line). Motivated by the #5/DQ-56 discussion: the
+one-vs-two grouping fork and the open realization's render cost are both places a builder
+decides without feedback, and both have ratified structural answers the wizard can simply
+say. First occupants: **T15** voices the consumer-cardinality criterion at the one-vs-two
+ask; **T12** states the open realization's derived-render cost at the open option.
+Guidance accretes from examples — one hint per demonstrated builder trap, no speculative
+enumeration. Final phrasing stays polishable under OQ-flow-3 (content ratified, wording
+adjustable at mockup time).
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -467,6 +479,12 @@ Each template specifies:
 - **Trigger** — what state of the spec graph causes this question to be queued.
 - **Prompt** — the question text shown to the user. Plain language, no
   domain-specific content.
+- **Guidance** *(optional; added 2026-08-14)* — a short structural hint shown with the
+  prompt, helping the user pick well **without feedback on their content** (the no-AI
+  line: guidance states a framework rule of thumb or an honest cost, never a
+  domain-specific suggestion). Guidance accretes from examples like everything else —
+  one hint per demonstrated builder trap, no speculative enumeration. First occupants:
+  T15's one-vs-two hint (consumer-cardinality) and T12's open-cost note.
 - **Response mode** — how the user answers. One of:
   - `closed-choice` — pick one (or more) from a framework-defined enum.
   - `free-text` — open user vocabulary, typed.
@@ -1121,6 +1139,12 @@ It runs after a view's requirements are defined and before T12 realizes each com
 - **Prompt (the interesting case):** "Is *<this input>* part of *<the thing it drives>*, or its own
   reusable piece used elsewhere?" *(phrasing TBD)* — pre-answered by the criterion; the user confirms or
   overrides.
+- **Guidance (ratified 2026-08-14; final phrasing polishable under OQ-flow-3):** shown with the
+  one-vs-two ask — *"If this input exists only to drive this one display, they usually work best as a
+  single piece. If it might drive other things, stands on its own, or you'd reuse it elsewhere, keep
+  them separate — separate pieces can use the framework's ready-made displays and can be rewired
+  later."* The consumer-cardinality criterion said to the builder, structurally — no domain content,
+  so the no-AI line holds.
 - **Response mode:** `closed-choice` — **one integrated component** / **two linked components**.
 - **Mutation:** creates the component node(s) and their `bindings.requirementIds`, copying the grouped
   requirements' own `dataTypeIds`/`methodIds` edges (T6/T8/T16, finding 9) onto the component's
@@ -1192,6 +1216,12 @@ It runs after a view's requirements are defined and before T12 realizes each com
 - **Response mode:** `closed-choice` (componentType) / `select-from-prior` (Inlay component) /
   content-block authoring (contentNodes, incl. external-media) / free-text + open marker, then a
   *block-or-accept* confirm for the open case (open).
+- **Guidance (ratified 2026-08-14; final phrasing polishable under OQ-flow-3):** shown when the
+  builder heads toward the open option — *"Picking 'something not covered yet' means describing the
+  component in your words — the framework then can't derive its display the way it can for a
+  building block. That's a fair trade for a custom shape; accept it to finish with it, or choose a
+  building block if one fits."* The honest cost the #5 re-authoring accepted knowingly, stated to
+  every builder; structural only, so the no-AI line holds.
 - **Mutation:** sets the chosen realization; **`origin` is derived** for resolved realizations
   (componentType ⇒ first-party; inlayComponentRef ⇒ inlay). The render is not stored. An open
   realization sets `componentType: "open"` + **`openDescription`** (the user's description) and, on
@@ -1472,8 +1502,9 @@ accrete-from-examples rule holds.
 
 ### OQ-flow-3 — Phrasing.
 
-All prompts above are placeholders. Real phrasing should be co-designed with the
-column UI mockups, not finalized here.
+All prompts above (and the guidance texts, whose *content* is ratified — 2026-08-14) are
+placeholders. Real phrasing should be co-designed with the column UI mockups, not
+finalized here.
 
 ### OQ-flow-4 — How do evolution events fit?
 
@@ -1496,5 +1527,6 @@ requirement lands on an already-formed component through T15's join arm, which r
 the component's realization (see T15 and the update log). **Still open, each awaiting a
 forcing example:** **splitting / un-joining** (pulling a requirement back out of a
 component when no single realization serves the combined set — added explicitly by the
-DQ-53 session), merging two components, splitting/merging requirements later, revising
-views, editing or removing fields.
+DQ-53 session), merging two components (**forcing example #21 queued 2026-08-14**, its
+run pending), splitting/merging requirements later, revising views, editing or removing
+fields.

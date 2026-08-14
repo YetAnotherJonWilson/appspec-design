@@ -79,6 +79,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-03 — DQ-54: field-definition order is non-normative — comparison pairs fields by name at both levels; DQ-15's "positional" belongs to stored sub-object instances (amends DQ-51's boundary clause)
 - 2026-08-05 — DQ-55: id-reference-array order is non-normative — a component's `bindings` arrays and a requirement's edge arrays are sets; comparison pairs members by id (amends DQ-51's boundary clause)
 - 2026-08-14 — DQ-56: the DQ-19 projection rides any data-binding realization — T12's open arm gains the field-pick payload (caveats finding 11: `openDescription` stays the render content)
+- 2026-08-14 — Structural guidance part on templates: T15 voices the consumer-cardinality criterion, T12 states the open-realization render cost (no-AI line holds; guidance accretes from examples)
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -4093,4 +4094,44 @@ sub-step the other binding arms have, only when the component binds an existing-
   `lexiconFieldPicks?`, the mutate applies picks for open too, notes updated; replay #5
   un-skipped with the projection riding the re-asked T12; `docs/replay-authoring.md`
   updated. **[done 2026-08-14]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-14 — Structural guidance part on templates: T15's one-vs-two hint and T12's open-cost note
+
+**Surfaced by the DQ-56 discussion**, ratified in conversation. The #5 fork — one
+integrated compound vs. a separate input and display — is a choice a builder makes with no
+feedback, since the wizard does no AI parsing of their content. But the framework already
+holds ratified, purely structural answers for both sides of that fork: the
+**consumer-cardinality criterion** (2026-06-07) for the grouping choice, and the open
+realization's **derived-render cost** (the trade the #5 re-authoring accepted knowingly).
+The no-AI commitment (2026-05-18) bars domain-specific suggestions, not framework rules of
+thumb — guidance that states a structural criterion or an honest cost is exactly the
+"domain-independent, structural" help the interaction model always permitted.
+
+**The ruling.** The template structure gains an optional **Guidance** part: a short
+structural hint shown with the prompt. Two occupants now:
+
+- **T15 (grouping), at the one-vs-two ask:** *"If this input exists only to drive this one
+  display, they usually work best as a single piece. If it might drive other things,
+  stands on its own, or you'd reuse it elsewhere, keep them separate — separate pieces can
+  use the framework's ready-made displays and can be rewired later."*
+- **T12 (realization), at the open option:** *"Picking 'something not covered yet' means
+  describing the component in your words — the framework then can't derive its display the
+  way it can for a building block. That's a fair trade for a custom shape; accept it to
+  finish with it, or choose a building block if one fits."*
+
+**Bounds.** Guidance accretes from examples — one hint per demonstrated builder trap, no
+speculative enumeration of foreseeable mistakes (the accrete-from-examples rule applied to
+guidance). Final phrasing stays polishable under OQ-flow-3 (content ratified; wording
+adjustable when the column-UI mockups exist). Precedent: the T0 fit framing (DQ-39) — the
+one prior ratified guidance layer.
+
+### To apply
+
+- `notes/wizard-flow.md` — Template structure gains the Guidance part; T15 + T12 sections
+  gain their guidance bullets; update-log entry. **[done 2026-08-14]**
+- `schema/v0.md` — no change (guidance is dialog-side only; nothing lands in the document).
+- `../appspec-wizard` — `support.ts`: `Template` gains `guidance?: string`;
+  `t15-group.ts` / `t12-realization.ts` carry the two texts; typecheck + tests.
+  **[done 2026-08-14]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.

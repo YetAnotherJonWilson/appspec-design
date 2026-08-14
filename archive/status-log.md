@@ -56,6 +56,34 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-14 (second session) — replay-author built + replay #5 GREEN via DQ-56; guidance
+part ratified; #21 (merge sliver) co-specified.** Built the `replay-author` subagent
+(`.claude/agents/replay-author.md`) and ran it on replay #5 (bluesky feed viewer). First
+outing worked exactly as designed: the agent authored the full 20-step script, found the
+fixture **unemittable** — the DQ-19 projection/cardinality could only ride the re-asked T12
+after r2's DQ-53 join, but the honest realization is `open`, whose finding-11 content
+carries no picks — and **stopped, queuing DQ-56** instead of scripting around it. **DQ-56
+ratified same-day, option (a):** the pick payload rides **any** data-binding realization
+(componentType / inlay / open; contentNodes never binds a type); finding 11 caveated —
+`openDescription` stays the open realization's entire *render* content, the picks are
+type-side authoring. Applied: T12's open variant + mutate extended, replay #5 un-skipped
+and green (**105 tests**, typecheck clean), how-to updated (#5 removed from remaining;
+open-arm picks documented), promotion + propagation done (flow: three T12-section spots +
+update log; schema: no change needed — its wording was realization-neutral). Second
+same-day ratification: the **template structure gains an optional Guidance part**
+(structural hints only — a framework rule of thumb or an honest cost, never domain
+content; accretes one hint per demonstrated trap) with two occupants: T15 voices the
+consumer-cardinality criterion at the one-vs-two ask; T12 states the open realization's
+derived-render cost. Implemented in flow doc + `support.ts`/`t15-group.ts`/
+`t12-realization.ts`. Discussion of the builder-path fork (compound vs. two-stacked vs.
+build-then-combine) also produced **example #21** (`21-feed-viewer-component-merge.md`,
+co-spec agreed, `pre-spec`): the #5 app built as two components + parameterizes edge, then
+a late unify request — the forcing example for OQ-flow-4's stubbed **merge sliver**;
+expected outcome `blocked` on one merge DQ; merged end state = the committed #5 document
+(answer key; its `c-feed-viewer` id matches neither phase-1 id, so survivor identity is
+genuinely forced). Next session: run #21 via `wizard-interviewer`. Next replay candidate:
+#6.
+
 **2026-08-14 — Roadmap session: C5 (component contract) added + Inlay ground-truthed live;
 replay-author agent agreed.** No runs, no rulings; schema ⇄ flow ⇄ decisions untouched (the
 2026-08-05 sync stands). Added roadmap **C5** — a uniform component interface description
