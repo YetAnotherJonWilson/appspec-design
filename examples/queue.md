@@ -27,10 +27,11 @@ AppSpec (`decisions.md` 2026-05-16). Otherwise a run that surfaced Reds ends `bl
 
 ## Slate
 
-All examples are finished — the slate froze 2026-07-04 (#20's completion). The full
-per-example history rows (what blocked, which rulings cleared it, what each completion run
-authored and ticked) are in `archive/slate-history.md`; each example's own
-`apps/NN-*.md` file holds its co-spec and worked graph.
+The frozen slate (#1–#20) finished 2026-07-04 (#20's completion); its full per-example
+history rows (what blocked, which rulings cleared it, what each completion run authored
+and ticked) are in `archive/slate-history.md`; each example's own `apps/NN-*.md` file
+holds its co-spec and worked graph. **#21** (added 2026-08-14) is a post-slate forcing
+example for the merge sliver of OQ-flow-4.
 
 | # | App | File | Status |
 |---|---|---|---|
@@ -54,6 +55,7 @@ authored and ticked) are in `archive/slate-history.md`; each example's own
 | 18 | Re-syncing seeded calendar + conflict review | `apps/18-calendar-resync.md` | `complete` |
 | 19 | Event watch with notifications | `apps/19-event-watch-notify.md` | `out-of-scope` (DQ-44) |
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
+| 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `pre-spec` |
 
 ## Next up
 
