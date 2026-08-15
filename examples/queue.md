@@ -55,7 +55,7 @@ example for the merge sliver of OQ-flow-4.
 | 18 | Re-syncing seeded calendar + conflict review | `apps/18-calendar-resync.md` | `complete` |
 | 19 | Event watch with notifications | `apps/19-event-watch-notify.md` | `out-of-scope` (DQ-44) |
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
-| 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `pre-spec` |
+| 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `blocked` (DQ-57; phase 1 Green, run 2026-08-15) |
 
 ## Next up
 

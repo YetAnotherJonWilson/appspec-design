@@ -60,7 +60,139 @@ linked OQ/P, without replaying the run.
 
 ## Queue
 
-*(empty)*
+### DQ-57 — The merge event: how does a session unify two already-realized, already-placed components into one?
+
+- **Raised by:** example #21 (feed viewer built as two components, then merged) — 2026-08-15
+- **Status:** queued
+- **Maps to:** **OQ-flow-4, the merge sliver** (`notes/wizard-flow.md` — "merging two
+  components (forcing example #21 queued 2026-08-14)", explicitly stubbed by the DQ-53
+  session). The example's pre-identified BLOCK item ("the merge event itself"), with the
+  pre-identified survivor-identity and edge-dissolution items folded in (assessed not
+  genuinely separable — each is meaningless without the event).
+- **What the run hit:** Phase 1 built the #5 feed viewer the other legitimate way, all
+  Green: `c-handle-picker` (open-terminal `do-ui` input, the DQ-20 shape) and `c-feed`
+  (`list` over `dt-post`, carrying the DQ-19 projection), wired by
+  `c-handle-picker.parameterizes = "c-feed"` (T11 species B, first wizard-flow exercise),
+  both placed on `v-feed`. Then the co-spec's late intent — *the input and the feed should
+  be one integrated piece* (the same judgment the consumer-cardinality criterion reaches) —
+  had no next step. T15's DQ-53 **join** arm needs a *new, ungrouped* requirement landing on
+  an existing component; here both requirements are already bound to already-realized,
+  already-placed components, so T15 never triggers. The DQ-52 revisit event re-enters a
+  type's field loop only. No template or user event in `notes/wizard-flow.md` merges two
+  components. The run stopped **before** capturing the intent as an Answer node, because
+  even the intake vehicle is part of the open ground (see options).
+- **Open ground the ruling must cover** (from the co-spec's phase-2 sketch, confirmed by
+  the run):
+  1. **What the event is and where it lives** — template arm vs. out-of-loop user event,
+     and its intake vehicle (answer-borne or pointing).
+  2. **Survivor identity/naming** — which component id/name the merged piece carries, or
+     whether a fresh id is minted. NB the #5 fixture's `c-feed-viewer` matches *neither*
+     natural phase-1 id, and structural comparison (DQ-51) pairs nodes **by id** — so
+     "the merged document equals the committed #5 fixture" is literally satisfiable only
+     if the event lets the id/name land on `c-feed-viewer` (fresh mint from a user-supplied
+     name, a rename step, or the equality claim is loosened).
+  3. **Binding union** — `requirementIds` and dataType/method edges union into the
+     survivor (the DQ-53 formation-copy rule extended to a whole component's bindings).
+  4. **Parameterizes-edge dissolution** — the edge's two ends become one component.
+     Silent removal (an edge from a node to itself is an illegal state removed by
+     construction) vs. a confirming step (the no-silent-default posture, DQ-8 — though
+     that posture has so far governed *authored* slots, not cleanup of a state the user's
+     own merge choice made meaningless). Folded here, not separate: the question cannot
+     arise without the event.
+  5. **Whether the intent leaves an `answers[]` trace** — couples to (1): an answer-borne
+     event adds a third answer node the #5 fixture does not have (its `answers[]` is
+     a1/a2 only); a pointing user event leaves the document's answers untouched. Decides
+     whether fixture equality can include `answers[]`.
+- **Likely resolvable by precedent once the event exists (NOTE, not part of the fork):**
+  the merged component's **realization** — DQ-53's clear-and-re-ask rule (realization
+  cleared, T12's standing trigger re-fires; the honest answer for the input-atop-list
+  compound is `open` + re-authored `openDescription` + block-or-accept). The **DQ-56
+  composition check comes out clean**: `dt-post`'s projection and cardinality were already
+  snapshotted by phase 1's `list` realization (write-once union), so the merged re-ask has
+  nothing left to author type-side. **Placement**: T20's rules nearly cover it — DQ-53
+  says "placement stands", but here *two* slots in `v-feed.componentIds` collapse to one
+  (the donor's slot must vacate), a small clause DQ-53's single-component wording does not
+  literally state. Both are flagged so the ruling can absorb them in a sentence each, not
+  options requiring their own forks.
+- **User constraint (2026-08-15, recorded during review — governs whichever option wins):**
+  the merge must **not** discard the children's concrete renderings. As built, `c-feed` is
+  `list`-realized (first-party, render derived from the data) and `c-handle-picker` is
+  `open` with its own accepted description; fusing both into one fresh `open` component —
+  the natural end state of (a)–(d), and the #5 fixture's literal shape — re-authors the
+  whole render as prose and loses the list's derived rendering (exactly the T12
+  render-cost guidance's trap). The ruling should preserve the children.
+- **Options** (laid out, none recommended):
+  - **(a) Extend T15 with a merge arm** (generalize DQ-53's join): a user event re-enters
+    T15 pointing at two existing components; the survivor absorbs the other's
+    `requirementIds` + data/method edges, the donor is deleted, realization cleared per
+    DQ-53. *Trade-offs:* keeps all grouping judgment in one template and reuses the join
+    machinery; but T15's trigger is graph-state-driven (ungrouped requirements) and this
+    needs a user-initiated entry anyway, so the "arm" is really a new event wearing T15's
+    name — and the join arm's asymmetric survivor (the named existing component) may not
+    generalize cleanly to a symmetric two-component pick.
+  - **(b) A new out-of-loop user event** ("merge two components"), the DQ-52 precedent:
+    user points at two components; the engine unions bindings into the survivor, deletes
+    the donor, dissolves a parameterizes edge whose ends coincide, clears the realization
+    (T12 re-fires), collapses the placement slots. *Trade-offs:* symmetric with the
+    ratified revisit-fields event and decides nothing about T3/T15; but mints a new user
+    event from one example (the DQ-52 session accepted exactly that for its sliver), and
+    the un-join/split counterpart stays parked — a later split ruling might have wanted a
+    shared shape.
+  - **(c) Answer-driven through T2 → T3:** honors "evolution uses the same machinery"
+    (decisions.md 2026-05-18) most literally. *Trade-offs:* no T3 cell holds a
+    structure-revision intent — the four-cell set is scoped to in-session on-screen
+    capabilities (DQ-44), so this either grows the closed classification surface (heavy —
+    touches the closed-top vocabulary) or lands answer-zero + a separate mechanism (the
+    answer records honestly as an inert node, and some event from (a)/(b) still has to
+    exist — so (c) reduces to (a)/(b) plus an extra answer node the #5 fixture lacks).
+    Finding 18's precedent cuts the other way: a framework-shaped intent may enter by a
+    closed choice rather than free text.
+  - **(d) Decompose into existing vocabulary — remove both, re-form:** un-place and
+    remove both components, returning r1/r2 to ungrouped, so T15's standing trigger
+    re-fires and the *ratified one-integrated arm* rebuilds the compound (fresh id —
+    which would incidentally explain a neither-phase-1-id fixture like `c-feed-viewer`).
+    *Trade-offs:* no new merge construct at all; but a component-removal user event is
+    *also* unspecified (a second hole in place of the first), the session loses
+    continuity (ledger outcomes, acceptedAsTerminal sign-offs re-asked), and "merge"
+    becomes an indirect two-step no user would recognize as one action.
+  - **(e) (added 2026-08-15 at user direction) Merge as composition — wrap, don't fuse:**
+    the merge event (vehicle per (a)/(b) — the user's current lean is (b)'s pointing
+    user event) creates a **container** holding both existing components as children,
+    reusing the **DQ-49 composite bookkeeping wholesale**: children stay first-class in
+    `components[]` with all their own bindings and realizations, leave `v-feed`'s
+    top-level `componentIds` (the container alone sits there — the two-slots-collapse
+    question answers itself), and slot placement counts as placed at T19. The
+    parameterizes edge **survives intact** — its ends remain distinct components — so
+    edge-dissolution (open-ground item 4) evaporates rather than needing a rule. No
+    realization clear/re-ask on the children. *Open sub-forks this option carries:*
+    (i) the container's source — a DQ-49 composite needs a *published* definition with
+    a slot contract, and no generic stack/container definition exists today (it would
+    be hypothetical); the alternative is a **first-party curated container** (a closed
+    `componentType` using `bindings.slots`, the pathway DQ-49 §2 explicitly anticipated)
+    — which must answer DQ-46's rejection of semantics-free grouping (here the wrapper
+    arguably *carries* semantics: the internal parameter tie). (ii) **Requirement
+    linkage** — DQ-49 §5 has the composite bind its own requirement; this wrapper has
+    none (r1/r2 stay with the children), so a requirement-less container is new ground.
+    (iii) **The example's target end state changes**: the merged document can never
+    equal the #5 fixture (one open component); the co-spec's "Target end state" would
+    be amended to "a second, different-but-legitimate realization of the same app" —
+    a co-spec change only the user can make. *Trade-offs:* honors the render-cost
+    guidance and keeps every trace line; but it redefines "merge" (the two pieces are
+    grouped, not unified — arguably what the builder's "one integrated piece" intent
+    actually wants), and it opens the curated-container question (a) – (d) avoid.
+- **At stake:** the shape of component-layer evolution. Choosing an event that can't
+  state survivor identity deterministically breaks replay/conformance against committed
+  fixtures (DQ-51 pairs by id); choosing (c)'s classification growth touches the
+  closed-top requirement surface for a non-requirement need; choosing (d) trades one
+  missing event for another. The reverse sliver (split/un-join) is still parked — the
+  ruling here sets the pattern it will likely mirror.
+- **What would resolve it:** a ratified merge event — its home (template arm vs. user
+  event), intake vehicle + answers[] trace, survivor-id/name rule, binding-union rule,
+  edge-dissolution behavior, and one-sentence confirmations of the realization-re-ask and
+  placement-collapse precedents — promoted into `notes/wizard-flow.md` (and
+  `decisions.md`/OQ-flow-4). Then #21's phase 2 can run to the fixture-equal end state.
+- **Blocks:** #21 phase 2 (the merge, the example's whole purpose — status `blocked`).
+  Phase 1's graph stands and blocks nothing else; no other example depends on this.
 
 ## Resolved (index)
 

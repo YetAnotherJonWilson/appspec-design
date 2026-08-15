@@ -1,6 +1,10 @@
 # Example #21 — Feed viewer, built as two components, then merged
 
-**Status: pre-spec** — co-spec agreed 2026-08-14; interview not yet run. A
+**Status: blocked** — interview run 2026-08-15. Phase 1 (the two-component authoring)
+built Green end to end on ratified ground; phase 2 (unify the two components) hit the
+expected wall — no flow construct merges two already-realized, already-placed components
+— and is queued as **DQ-57** (the merge sliver of OQ-flow-4). The expected outcome: the
+example's purpose was to force exactly this Red. A
 **session-shape forcing example**: same app as #5 (the Bluesky feed viewer), but
 the session builds it the *other* legitimate way — two separate components wired by a
 parameter edge — and then a late answer asks to unify them. Forces the **merge sliver of
@@ -90,3 +94,116 @@ author** on the type — a clean check that DQ-56's payload and the merge compos
   queue it separately from the merge Red.
 - The #5 file (`05-bluesky-feed-viewer.md`) documents both authorings of this app; its
   "Completion run" section is the narrative source for phase 1's intended shape.
+
+---
+
+## Established (run output) — interview run 2026-08-15
+
+Phase 1 ran entirely Green (all ratified ground — no phase-1 finding). Phase 2 stopped at
+its first step: the merge event does not exist in `notes/wizard-flow.md`, queued as
+**DQ-57**. Component ids below reuse the #5 file's superseded 2026-06-04 two-component
+authoring's names (`c-handle-picker` + `c-feed`) — the established naming for exactly this
+shape; the co-spec names no ids.
+
+### Phase-1 session (Green, in dispatch order)
+
+- **T0** — fit framing; advisory, no mutation (session ledger). The app is pure PDS-data
+  display — core fit.
+- **T1** — `archetype = "know-led"` (the #5 ratified value; the co-spec says the app is #5
+  unchanged). App metadata (DQ-48): `app.name = "Bluesky Feed Viewer"`,
+  `app.description = "Shows posts from a chosen Bluesky handle/feed, read from the public
+  Bluesky appview. Owns no data."` (the #5 app, verbatim from its committed document).
+- **T2 ×2 (intake)** — Answers verbatim from the co-spec/#5 Definition:
+  - `a1` — "The user picks a handle."
+  - `a2` — "The app reads that account's posts from the public Bluesky appview and
+    displays them."
+- **a1's chain:** T3 (substrate: no stored data — the handle is a transient parameter;
+  actor: the user) → **`do-ui`**; T3.5 keep-as-one → `r1` — *"pick a handle/feed to
+  view"* (`answerIds: ["a1"]`); T4 confirms. T15 queued, **deferred** (invariant 4 — the
+  sibling `read`'s T6 is pending).
+- **a2's chain:** T3 (substrate: yes — posts are records; actor: the app) → **`read`**;
+  T3.5 keep-as-one → `r2` — *"see the posts from the chosen account"*
+  (`answerIds: ["a2"]`); T5 confirms. **T6** → *already out on the network*: creates
+  `dt-post` (`source: "existing-lexicon"`, `lexicon.nsid: "app.bsky.feed.post"`, empty
+  `fields[]`), writes `r2.dataTypeIds = ["dt-post"]` (finding 9); T7–T9 skipped (DQ-19).
+  Read-serving follow-up (finding 13): **direct** — the external publisher's own
+  aggregation is its business, no T16. **T13** → `topology: "read-appview"` (re-supplying
+  the co-spec's "read from the public Bluesky appview"). T17 not queued (not an owned
+  type).
+- **T15** — the one-vs-two ask, guidance shown (the consumer-cardinality criterion voices
+  the one-integrated default). **The builder overrides to two separate components** — the
+  co-spec's phase-1 directive; overriding the pre-answer is T15's ratified surface.
+  Forms:
+  - `c-handle-picker` — binds `r1`; no data.
+  - `c-feed` — binds `r2`; formation copies `r2`'s edge → `bindings.dataTypeIds:
+    ["dt-post"]`.
+  Queues T11 species B + T12 for each.
+- **T12 (c-handle-picker)** — the DQ-20 shape for a no-data `do-ui` input realized
+  separately: `componentType: "open"`, `openDescription: "a handle/feed input"`,
+  block-or-accept → `acceptedAsTerminal: true`. No `origin` (open sets none). Guidance
+  (open-cost note) shown.
+- **T12 (c-feed)** — `componentType: "list"` (derived `origin: "first-party"`). The same
+  answer carries the DQ-19 projection from the live-consulted lexicon —
+  `dt-post.fields[]` = `text` (`text`, required) + `createdAt` (`date`, required); author
+  identity is appview-ambient (not projected), `embed` (a union) not bound so not
+  projected — and the finding-15 cardinality snapshot: record-key scheme not
+  `literal:self` ⇒ `dt-post.cardinality: "collection"`. No `componentConfig` (a plain
+  list derives its render; the #1 precedent).
+- **T11 species B** — trigger live (a `do-ui` input component and the read it drives are
+  separate): `c-handle-picker.parameterizes = "c-feed"` — the component-target species'
+  first wizard-flow exercise (#6 remains its committed coverage owner).
+- **T20** — default one view holding everything, authoring order = co-spec order (input
+  above list): `v-feed` — "feed viewer" — `componentIds: ["c-handle-picker", "c-feed"]`.
+- **T11 species A** — trigger live (`c-feed` is a `list` over a collection type): "when
+  someone selects an item, what happens?" → **nothing** (the target end state has one
+  view, no drill-down; session ledger, no mutation).
+- T10 not triggered (<2 views); T19 not reached (generation not requested — phase 2
+  arrives first).
+
+### Phase-1 graph (standing)
+
+- **Answers:** `a1`, `a2` (above).
+- **Requirements:** `r1` (`do-ui`, ← a1) · `r2` (`read`, ← a2, `dataTypeIds:
+  ["dt-post"]`).
+- **DataType:** `dt-post` — post · `collection` · `existing-lexicon`
+  (`app.bsky.feed.post`, NSID-only) · `read-appview` · fields `text` + `createdAt` (the
+  DQ-19 projection, accreted by `c-feed`'s binding).
+- **Components:**
+  - `c-handle-picker` — "handle picker" · binds `r1` · `componentType: "open"` ·
+    `openDescription: "a handle/feed input"` · `acceptedAsTerminal: true` ·
+    `parameterizes: "c-feed"`.
+  - `c-feed` — "feed" · binds `r2` + `dt-post` · `componentType: "list"` ·
+    `origin: "first-party"`.
+- **View:** `v-feed` — "feed viewer" · `["c-handle-picker", "c-feed"]`.
+
+### Phase 2 — BLOCKED (DQ-57)
+
+The co-spec's late intent — *the input and the feed should be one integrated piece* —
+has no honest next step:
+
+- **No template or user event merges two components.** T15's DQ-53 join arm needs a
+  *new, ungrouped* requirement to land on an existing component — here both `r1` and `r2`
+  are already bound to already-realized, already-placed components, so T15 has no
+  trigger. The DQ-52 revisit event re-enters a *type's field loop* only. Nothing else
+  touches formed components.
+- **Even the intake vehicle is open**, so the run stopped *before* capturing the intent
+  as an Answer node: if the merge is answer-borne (T2 → T3), no T3 cell holds a
+  structure-revision intent and answer-zero would falsely record it as inert; if it is a
+  pointing user event (the DQ-52 shape), no answer node exists — which also decides
+  whether the merged document's `answers[]` can equal the #5 fixture's two. Creating `a3`
+  would have pre-decided part of the Red, so it was not created.
+- Survivor identity/naming, binding union, and parameterizes-edge dissolution are folded
+  into the same Red (not genuinely separable — each is meaningless without the event).
+  Realization re-ask + placement are noted in the DQ as likely resolvable by the
+  DQ-53/T20/DQ-56 precedents once the event exists — including the clean composition
+  check: `dt-post`'s projection and cardinality are already snapshotted (write-once
+  union), so a merged re-ask has nothing left to author type-side.
+
+**Resume here:** when DQ-57 is ratified, re-enter at the phase-2 intent — fire the
+ratified merge event over `c-handle-picker` + `c-feed`, carry the merged component to the
+open realization (re-ask per the ratified rule; expected end state: one open-terminal
+component binding `r1`+`r2`+`dt-post`, tie internal, no `parameterizes` edge, one view)
+and check the merged document against
+`../appspec-wizard/fixtures/05-bluesky-feed-viewer.appspec.json` (structural comparison —
+note the survivor-id question decides whether `c-feed-viewer` can literally match). Then
+enter coverage.
