@@ -12,9 +12,10 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-15._
 
-**The design side is fully quiet — every example `complete` or retired, queue empty, zero
-coverage debt; the live track is the new-wizard build (roadmap C4) in the sibling
-`../appspec-wizard` repo.**
+**The design side is live again: three Reds await ruling (DQ-58/59/60), surfaced by the
+replay track — the interviews replay cleanly but the #21 and #6 fixtures hold states no
+forward engine session can produce. Every example stays `complete` or retired, zero
+coverage debt.**
 
 - **Examples:** #1–#18, #20, and **#21** `complete`; #19 retired `out-of-scope` (DQ-44).
   **#21 completed 2026-08-15 in one day** — phase 1 (the #5 feed viewer as two components
@@ -29,27 +30,34 @@ coverage debt; the live track is the new-wizard build (roadmap C4) in the siblin
 - **Open questions:** OQ1–OQ8 all resolved. Of OQ-flow-4 (evolution): field-addition
   (DQ-52), component-join (DQ-53), and now **component-merge (DQ-57)** ratified; still
   stubbed: split/un-join, view revision, field edit/removal.
-- **Decisions queue:** **empty** — DQ-1..57 all ruled. **DQ-57** (2026-08-15, surfaced by
-  #21): merging two components **composes, never fuses** — a fourth out-of-loop user event
-  ("combine components") wraps the two pointed-at components in a first-party
-  **`componentType:"group"`** container (one ordered `children` slot on `bindings.slots`;
-  binds no requirement; children keep realizations/bindings/traces; an internal
-  parameterizes edge survives; fusing-to-`open` stays a formation-time T15 outcome only).
+- **Decisions queue:** **three open Reds** (DQ-1..57 ruled; queued 2026-08-15 by the two
+  replay authorings): **DQ-58** — fixture #21 unreachable: (a) a second intent can't be
+  captured before the first intent's T15 fires, (b) the species-B parameterizes edge can
+  never be written on the input component (T11 only ever targets lists; #6 confirms);
+  **DQ-59** — no event/arm attaches a later answer to an existing requirement (#6's
+  `r2.answerIds: ["a2","a3"]`; #9 shares the shape — the third evolution sliver after
+  DQ-52/DQ-53); **DQ-60** — T16 can't author #6's methods layer (no bind-existing arm for
+  method reuse; T15-before-T16 dispatch leaves the component-side `methodIds` edge
+  unwritable; no `description` slot).
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20).
   **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-15.**
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
-milestones 1–4 done, **milestone 5 underway — replays #1–#3 and #5 green** (typecheck +
-all 105 tests clean; #5's completion re-verified 2026-08-15). The **`replay-author`
-subagent** (`.claude/agents/replay-author.md`) authors one replay per run from the how-to
-+ fixture + co-spec, stopping-and-queuing on any unreachable fixture state.
+milestones 1–4 done, **milestone 5 underway — replays #1–#3 and #5 green; #21 and #6
+authored 2026-08-15 and parked `it.skip` on DQ-58/59/60** (steps marked in
+`src/engine/replay-21.test.ts` / `replay-06.test.ts`; typecheck + 111 tests green, 2
+skipped). The DQ-57 constructs are in (the `combineComponents` user event, the `group`
+componentType, a `combine-components` script event, fixture #21 frozen — 18 fixtures); the
+combine event itself works (an engine test reconstructs committed #21 from its phase-1
+state) — it is the interview road *to* that state that DQ-58 blocks. The
+**`replay-author` subagent** (`.claude/agents/replay-author.md`) authors one replay per
+run, stopping-and-queuing on any unreachable fixture state — which is exactly what both
+runs did.
 
-**Immediate next action — two runnable items on the code side:** **(1) author replay #6**
-(reviews board — methods/T16, both parameterizes species) via `replay-author`; **(2)
-implement the DQ-57 constructs in the engine** (the combine user event + the `group`
-componentType — required before a #21 replay is authorable against its new
-`.appspec.json`). Independent; either order.
+**Immediate next action — user rules on DQ-58 / DQ-59 / DQ-60** (`notes/decisions-queue.md`;
+options laid out, none recommended). Then: promote + propagate, implement the rulings in
+the engine, un-skip replays #21 and #6 (#9's future replay shares DQ-59's shape).
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant

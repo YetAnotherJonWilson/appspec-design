@@ -56,6 +56,55 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-15 (third session) — replays #21 and #6 authored in parallel; both
+stopped-and-queued: three new Reds (DQ-58/59/60) — the first fixtures unreachable by any
+forward engine session.** Two `replay-author` runs, one per replay, concurrent. **#21**
+(feed viewer merge): the 20-step script transcribes fully, but two engine gaps block the
+road to the pre-combine state — (a) intake: a second intent cannot be captured before the
+first intent's chain reaches T15 (verified both directions: `new-line-of-thought` mid-chain
+is absorbed; after, T2 waits behind the chain), so the both-requirements T15 that forms two
+components in one answer is unreachable; (b) T11's queued invocation only ever targets the
+*list*, so `c-handle-picker.parameterizes = "c-feed"` is unwritable by any legal answer —
+**DQ-58** queued (four intake options, three edge options). The combine event itself is
+fine (the engine test reconstructs committed #21 from phase-1 state). **#6** (reviews
+board): all 69 interview steps dispatch and answer cleanly — first methods-layer exercise —
+but emission diverges from the fixture in five spots, all unreachable states: **DQ-59** (no
+event/arm attaches a later answer to an existing requirement — `r2.answerIds:["a2","a3"]`;
+the third evolution sliver after DQ-52/DQ-53; #9 shares the shape) and **DQ-60** (T16: no
+bind-existing arm — second ask duplicates the method; T15-before-T16 dispatch leaves the
+component-side `methodIds` edge unwritable; no `description` slot; honesty caveat — the
+query input references Place a turn before it exists), plus a second-fixture confirmation
+of DQ-58(b) (the queue condition fires and the question still lands on the list). Both
+drafts parked `it.skip` with steps + DQ ids marked (`replay-21.test.ts`,
+`replay-06.test.ts`); suite green — 111 passed, 2 skipped; no engine/template/fixture
+edits. The how-to gained the T16 answer shape + dispatch position, the species-B
+unreachability note, and two dispatch rules (T4s before T5s on a mixed break-down,
+template-grouped; T10 materializes only at ≥2 real views). Next: **user rules on
+DQ-58/59/60**, then promote + propagate, implement in the engine, un-skip both replays.
+
+**2026-08-15 (later session) — the DQ-57 constructs implemented in the engine
+(`../appspec-wizard`); both remaining replays now authorable.** The last open "to apply"
+item of DQ-57 landed: **(1)** the **`combineComponents(firstId, secondId, name?)` user
+event** on the engine, alongside the three existing out-of-loop events — validates both
+components sit on a view's top level (a slotted child or unplaced component throws),
+mints the `group` with its id **derived from the optional name** (`c-` + kebab-case,
+numeric suffix only on collision — deterministic, DQ-51 pair-by-id holds), orders the
+`children` slot by **prior view order regardless of pointing order**, swaps the group into
+the earlier child's view position, touches no realization/ledger/answers, and re-syncs the
+worklist (nothing re-fires by construction); **(2)** `"group"` added to the types'
+`ComponentType` closed set, and **excluded from T12's answer type**
+(`Exclude<ComponentType, "open" | "group">`) so the menu can never offer it — event-minted
+only; **(3)** a **`combine-components` replay-script event** in the harness +
+`docs/replay-authoring.md` (the one engine-minted id, documented); **(4)** fixture **#21
+frozen into `fixtures/`** (17 → 18) — the catalog's gate-clean invariants pass over it, and
+a new engine test **reconstructs the committed #21 fixture from its phase-1 state** by
+firing the event pointed in *reverse* order (plus id-collision and refusal tests).
+Typecheck + **all 111 tests green** (was 105). Design-repo bookkeeping: DQ-57's engine
+to-apply item marked done; `builder/README.md` milestone-5 status brought current. Next:
+author **replay #6** (reviews board — methods/T16, both parameterizes species) and
+**replay #21** (first `combine-components` script), either order, one `replay-author` run
+each.
+
 **2026-08-15 — #21 run to `complete` in one day: DQ-57 ratified (merge = composition — the
 "combine components" user event + the first-party `group` componentType); the merge sliver
 of OQ-flow-4 settled.** The `wizard-interviewer` ran #21: phase 1 (the two-component

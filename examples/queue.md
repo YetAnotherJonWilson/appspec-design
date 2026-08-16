@@ -62,18 +62,19 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No example is queued (2026-08-15): #21 completed same-day** — phase 1 Green, DQ-57 ratified
-(combining two components is the fourth user event, "combine components", wrapping them in a
-first-party `group` component — composition, never fusion), and the completion run emitted
-`apps/21-feed-viewer-component-merge.appspec.json`, a **second legitimate realization** of the
-#5 app per the amended target; coverage entered (`evolution:combine-group` opened + ticked).
-The decisions queue is **empty** (DQ-1..57 all ruled) and schema ⇄ flow ⇄ decisions are in
-sync as of 2026-08-15. **The parallel track is the immediate next action — the C4 build**
-(`../appspec-wizard`, step-3 milestone 5, replays #1–#3 and #5 green, 105 tests), with two
-runnable items: **(1) author replay #6** (reviews board — methods/T16, both parameterizes
-species; delegate to the `replay-author` subagent), and **(2) implement the DQ-57 constructs
-in the engine** (the combine user event + `group` componentType — required before a #21
-replay is authorable against the new `.appspec.json`).
+**No example is queued, but the decisions queue is live again (2026-08-15): the next
+action is the user ruling on DQ-58 / DQ-59 / DQ-60** in `notes/decisions-queue.md`. Both
+remaining replay authorings ran 2026-08-15 and **stopped-and-queued** — the interviews
+replay cleanly but each committed fixture holds states no forward session can produce:
+**DQ-58** (two facets: a second intent can't be captured before the first intent's T15
+fires, and the species-B parameterizes edge can never be written on the input component —
+hit by #21, confirmed by #6), **DQ-59** (a later answer can't attach to an existing
+requirement — #6's `r2.answerIds`, same shape in #9), **DQ-60** (T16 gaps: no bind-existing
+arm, one-sided `methodIds` edge under T15-before-T16 dispatch, no `description` slot). The
+draft scripts are parked `it.skip` with steps marked (`../appspec-wizard`
+`src/engine/replay-21.test.ts`, `replay-06.test.ts`; suite stays green — 111 passed, 2
+skipped). After ruling: propagate, implement the rulings in the engine, un-skip both
+replays; #9's replay shares DQ-59's shape.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant
