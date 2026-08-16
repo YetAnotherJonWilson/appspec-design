@@ -163,13 +163,19 @@ as predicted — queued as DQ-50** (blocks step 3, not the catalog).
 _Five milestones (2026-08-01): (1) worklist + dispatcher (`src/engine/worklist.ts`),
 (2) engine shell (`src/engine/engine.ts`), (3) harness scaffolding (`src/engine/replay.ts`),
 (4) replay #1 — **all done 2026-08-02**; (5) grow the replay suite toward all fixtures —
-**underway: replays #1–#3 GREEN** (`src/engine/replay-0N.test.ts`). Each reconstruction has
-forced same-day rulings, now ratified and propagated: **DQ-51/DQ-52** from #1,
-**DQ-53/DQ-54** from #2, **DQ-55** from #3 (with findings 19–20 en route). The per-replay
-recaps live in `archive/status-log.md` (dated entries, newest first); the how-to for
-writing the next script is `../appspec-wizard/docs/replay-authoring.md`. Typecheck + all
-104 tests clean. **Next: replay #5** (bluesky feed viewer — first existing-lexicon type:
-T6's already-on-network arm, the DQ-19 projection at T12, read-appview topology; there is
+**underway: replays #1–#3 and #5 GREEN** (`src/engine/replay-0N.test.ts`). Each
+reconstruction has forced same-day rulings, now ratified and propagated: **DQ-51/DQ-52**
+from #1, **DQ-53/DQ-54** from #2, **DQ-55** from #3 (with findings 19–20 en route). The
+per-replay recaps live in `archive/status-log.md` (dated entries, newest first); the how-to
+for writing the next script is `../appspec-wizard/docs/replay-authoring.md`. **The DQ-57
+constructs are implemented (2026-08-15):** the `combineComponents` user event on the engine
+(group id derived from the scripted name; children in prior view order; the group takes the
+earlier child's view position), `"group"` in the `ComponentType` set (excluded from T12's
+answer type — event-minted only), a `combine-components` replay-script event, and fixture
+#21 frozen into `fixtures/` (18 fixtures; its gate-clean invariants pass; an engine test
+reconstructs the committed #21 from its phase-1 state through the event). Typecheck + all
+111 tests clean. **Next: replay #6** (reviews board — methods/T16, both parameterizes
+species) and **replay #21** (now authorable — first `combine-components` script; there is
 no #4 or #7 fixture)._
 
 *What:* the worklist engine (evaluate triggers after every mutation, queue implied questions,

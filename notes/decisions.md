@@ -79,6 +79,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-03 — DQ-54: field-definition order is non-normative — comparison pairs fields by name at both levels; DQ-15's "positional" belongs to stored sub-object instances (amends DQ-51's boundary clause)
 - 2026-08-05 — DQ-55: id-reference-array order is non-normative — a component's `bindings` arrays and a requirement's edge arrays are sets; comparison pairs members by id (amends DQ-51's boundary clause)
 - 2026-08-14 — DQ-56: the DQ-19 projection rides any data-binding realization — T12's open arm gains the field-pick payload (caveats finding 11: `openDescription` stays the render content)
+- 2026-08-15 — DQ-57: merging two components COMPOSES, never fuses — a fourth user event ("combine components") wraps them in a first-party `group` componentType via `bindings.slots`; children keep their realizations, bindings, and traces; the group binds no requirement (the merge sliver of OQ-flow-4)
 - 2026-08-14 — Structural guidance part on templates: T15 voices the consumer-cardinality criterion, T12 states the open-realization render cost (no-AI line holds; guidance accretes from examples)
 
 ## 2026-05-16 — Artifact store: separate private repo
@@ -4135,3 +4136,92 @@ one prior ratified guidance layer.
   `t15-group.ts` / `t12-realization.ts` carry the two texts; typecheck + tests.
   **[done 2026-08-14]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-15 — DQ-57: merging two components composes, never fuses — the "combine components" user event + the first-party `group` componentType
+
+**Run-surfaced (#21, 2026-08-15 — the OQ-flow-4 merge-sliver forcing example).** Phase 1 built the #5
+feed viewer the other legitimate way, all Green: `c-handle-picker` (open-terminal `do-ui` input, DQ-20)
+and `c-feed` (`list` over `dt-post`, carrying the DQ-19 projection), wired by a species-B
+`parameterizes` edge, both on one view. The late "make them one integrated piece" intent had no next
+step: T15's join arm (DQ-53) needs a *new, ungrouped* requirement; the DQ-52 revisit event re-enters a
+type's field loop only; nothing merges two formed components. The run stopped before even capturing the
+intent as an answer (the intake vehicle was itself open ground) and queued DQ-57. Ratified 2026-08-15
+in conversation, with one user constraint governing the whole ruling: **the merge must not discard the
+children's concrete renderings** (fusing to a fresh `open` compound — the natural end state of the four
+queued fusion options, and the #5 fixture's literal shape — re-authors the whole render as prose and
+loses the list's derived rendering: exactly the T12 render-cost guidance's trap).
+
+**Resolution — seven rulings:**
+
+1. **The event.** Combining two components is the **fourth out-of-loop user event** — "combine
+   components" — alongside "new line of thought", "generate", and the DQ-52 revisit event. The user
+   points at **two placed components** (in the visible column/trace map) and invokes *combine*; the
+   wizard never proactively offers it (the DQ-52 no-wizard-led-interruption posture; the only nudge
+   stays T15's ratified formation-time guidance). It is **not answer-borne**: `answers[]` is untouched.
+   The event carries **one optional prompt for the group's name**; the fresh id derives from it
+   (deterministic under a scripted event — DQ-51's pair-by-id comparison holds).
+2. **The result, always: composition.** The engine mints a **`componentType:"group"`** component whose
+   single ordered **`children` slot** (`bindings.slots`, the DQ-49 surface) holds both components, in
+   their prior view order. Children **stay first-class in `components[]`** with all their own
+   realizations, bindings, and requirement traces (the DQ-49 bookkeeping wholesale); an internal
+   `parameterizes` edge **survives intact** — its ends remain distinct components, so the
+   edge-dissolution question dissolves rather than needing a rule. In the view, the group takes the
+   **earlier child's position** in `componentIds` and both children leave the list (slot placement
+   counts as placed at T19 — the DQ-48/DQ-49 clause extends).
+3. **The `group` componentType.** A **first-party curated container** — the first occupant of the
+   pathway DQ-49 §2 explicitly anticipated (a closed `componentType` using `bindings.slots`). Its
+   contract is framework-defined: one slot, `children`, ordered list, no constraints. Its meaning is
+   exactly one semantic — **"one placeable unit; children render in order"** — which answers DQ-46's
+   rejection of semantics-free grouping: this wrapper changes placement semantics and carries the
+   internal wiring; it adds no layout language (the same flat ordering views use). Render is derived
+   trivially (children in order); `origin` ⇒ `first-party`.
+4. **Requirement linkage: the group binds NO requirement.** A principled exception, not a loophole:
+   the linkage chain guarantees *behavior* traces to answers, and a pure display grouping has no
+   behavior — the behaviors stay traced on the children. DQ-49 §5 is unchanged for contract
+   composites (a composite selected for its own behavior, like #20's tab unit, still binds that
+   requirement).
+5. **No fusion variant.** Merge never produces an `open` compound. The single-open-compound shape
+   stays reachable only at **formation time** (T15's one-integrated arm — #5's path, untouched, DQ-20
+   with it). DQ-53's clear-and-re-ask stays the join rule (a requirement landing on a component);
+   under combine, **no realization is cleared and T12 does not re-fire** — nothing about the children
+   changed. (`group` is **event-minted only** — never offered on T12's menu.)
+6. **Intent honored.** The builder's "one integrated piece" reads as *placement* intent — "these are
+   always displayed together; place them as one" — and composition delivers it. The declarative
+   counterpart of the parent-state/prop-threading implementation a generator would write is the
+   surviving `parameterizes` wire; per the meta-pattern, that implementation stays extruded.
+7. **Naming.** Code value **`"group"`** (fits the closed set's short-lowercase register; "component"
+   would be redundant on a component); user-facing **"component group"** (glosses itself). Rejected:
+   `container` (connotes a visual layout box — a render claim this type deliberately does not make);
+   `componentGroup` (register break).
+
+**Rejected (the queued fusion options).** (a) a T15 merge arm — T15's trigger is graph-state-driven
+and can't fire on this state; the "arm" was a new event wearing T15's name. (b) fuse-into-survivor via
+a pointing event — the vehicle survives in ruling 1, but union-and-clear destroys earned renderings
+and forces a survivor-identity rule; under composition there is no survivor. (c) answer-driven through
+T2→T3 — no T3 cell holds a structure-revision intent; growing the closed classification surface for a
+non-requirement need, or an inert answer-zero plus (a)/(b) anyway. (d) remove-both-and-re-form —
+trades one missing event for another (removal is also unspecified) and loses session continuity.
+
+**Consequences.** The **merge sliver of OQ-flow-4 is settled** (split/un-join stays parked; the
+ruling here — wrap, don't destroy — is the pattern a split ruling may mirror by unwrapping). **#21's
+co-spec target is amended** (user, 2026-08-15): the merged document is **not** expected to equal the
+#5 fixture (one open compound) — it is a **second legitimate realization of the same app**, richer
+where #5 is prose. The DQ-56 interplay check goes moot in the best way: no re-ask fires at all, so
+there is nothing left to author type-side by construction.
+
+### To apply
+
+- `notes/wizard-flow.md` — update-log entry; OQ-flow-4 section (merge sliver ratified); T15
+  Revisable note; T12 componentType note (`group` event-minted only); T19/T20 slot-placement
+  wording extended to `group`. **[done 2026-08-15]**
+- `schema/v0.md` — `componentType` gains `"group"`; `bindings.slots` comment gains the
+  framework-defined-contract case; views `componentIds` NB extended. **[done 2026-08-15]**
+- `notes/decisions-queue.md` — DQ-57 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`. **[done 2026-08-15]**
+- `examples/apps/21-feed-viewer-component-merge.md` — target end state amended; status
+  header updated (ruling ratified; phase 2 runnable). **[done 2026-08-15]**
+- `examples/queue.md` — #21 row + Next up. **[done 2026-08-15]**
+- `../appspec-wizard` — engine: the combine user event + `group` componentType (C4 step-3
+  follow-on; then #21's replay becomes authorable once the completion run lands a fixture).
+  **[done 2026-08-15]**
+- `README.md` pointers — at wrap-up.

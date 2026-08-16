@@ -10,46 +10,46 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-14 (second session)._
+_Updated 2026-08-15._
 
-**One example is queued to run — #21, the merge-sliver forcing example; the parallel track
-is the new-wizard build (roadmap C4) in the sibling `../appspec-wizard` repo.**
+**The design side is fully quiet — every example `complete` or retired, queue empty, zero
+coverage debt; the live track is the new-wizard build (roadmap C4) in the sibling
+`../appspec-wizard` repo.**
 
-- **Examples:** #1–#18 and #20 `complete`; **#19** retired `out-of-scope` (DQ-44); **#21
-  `pre-spec`** (`apps/21-feed-viewer-component-merge.md`, co-spec agreed 2026-08-14) — a
-  session-shape forcing example: the #5 feed viewer built as *two* components wired by a
-  parameterizes edge, then a late answer asks to unify them, forcing the **merge sliver of
-  OQ-flow-4** (no flow construct exists; the expected run outcome is `blocked` with one
-  merge DQ). The frozen Slate's history rows live in `archive/slate-history.md`.
-- **Coverage:** `notes/coverage-matrix.md` stands at **zero open debt**.
-- **Open questions:** OQ1–OQ8 all resolved; of the flow-side questions only OQ-flow-4
-  (evolution) retains open ground — field-addition (DQ-52) and component-join (DQ-53) are
-  ratified; still stubbed: split/un-join, **merging components (#21's target)**, view
-  revision, field edit/removal.
-- **Decisions queue:** **empty** — DQ-1..56 all ruled. **DQ-56** (2026-08-14, surfaced by
-  replay #5): the DQ-19 field-pick payload rides **any** data-binding realization — T12's
-  open arm carries it too; finding 11 caveated (`openDescription` = render content only).
-  Also ratified 2026-08-14: templates gain an optional **Guidance** part (structural hints
-  only — the no-AI line holds); first occupants T15 (consumer-cardinality one-vs-two hint)
-  and T12 (open-realization render-cost note).
+- **Examples:** #1–#18, #20, and **#21** `complete`; #19 retired `out-of-scope` (DQ-44).
+  **#21 completed 2026-08-15 in one day** — phase 1 (the #5 feed viewer as two components
+  + parameterizes edge) Green, the merge wall queued **DQ-57**, ratified same day, and the
+  completion run emitted `apps/21-feed-viewer-component-merge.appspec.json`: a **second
+  legitimate realization** of the #5 app (a `group` over the two preserved children, where
+  #5's compound is one open prose description). The frozen Slate's history rows live in
+  `archive/slate-history.md`.
+- **Coverage:** `notes/coverage-matrix.md` at **zero open debt**; new axis
+  **`evolution:combine-group`** opened + ticked by #21 (parameterizes-species ownership
+  stays with #6).
+- **Open questions:** OQ1–OQ8 all resolved. Of OQ-flow-4 (evolution): field-addition
+  (DQ-52), component-join (DQ-53), and now **component-merge (DQ-57)** ratified; still
+  stubbed: split/un-join, view revision, field edit/removal.
+- **Decisions queue:** **empty** — DQ-1..57 all ruled. **DQ-57** (2026-08-15, surfaced by
+  #21): merging two components **composes, never fuses** — a fourth out-of-loop user event
+  ("combine components") wraps the two pointed-at components in a first-party
+  **`componentType:"group"`** container (one ordered `children` slot on `bindings.slots`;
+  binds no requirement; children keep realizations/bindings/traces; an internal
+  parameterizes edge survives; fusing-to-`open` stays a formation-time T15 outcome only).
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20).
-  **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-14.**
+  **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-15.**
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
 milestones 1–4 done, **milestone 5 underway — replays #1–#3 and #5 green** (typecheck +
-all 105 tests clean). Replay #5 (bluesky feed viewer) was authored by the new
-**`replay-author` subagent** (`.claude/agents/replay-author.md` — drafts a replay from
-`../appspec-wizard/docs/replay-authoring.md` + the fixture + the co-spec, stops-and-queues
-on any unreachable fixture state) on its first outing: it correctly stopped on DQ-56
-(fixture unemittable — ruled same-day, option (a)), and the completion followed. First
-exercises: T6 already-on-network, the DQ-19 projection riding a re-asked T12 after a DQ-53
-join, read-appview topology. **Next replay candidate: #6** (methods/T16, both
-parameterizes species). Per-replay recaps: `archive/status-log.md`.
+all 105 tests clean; #5's completion re-verified 2026-08-15). The **`replay-author`
+subagent** (`.claude/agents/replay-author.md`) authors one replay per run from the how-to
++ fixture + co-spec, stopping-and-queuing on any unreachable fixture state.
 
-**Immediate next action: run example #21** — delegate to `wizard-interviewer` per the run
-protocol in `examples/queue.md`. Nothing blocks it; expected outcome `blocked` with the
-merge DQ queued for ruling.
+**Immediate next action — two runnable items on the code side:** **(1) author replay #6**
+(reviews board — methods/T16, both parameterizes species) via `replay-author`; **(2)
+implement the DQ-57 constructs in the engine** (the combine user event + the `group`
+componentType — required before a #21 replay is authorable against its new
+`.appspec.json`). Independent; either order.
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant

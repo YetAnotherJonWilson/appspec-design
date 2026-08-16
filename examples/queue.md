@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-08-14._
+rather than guessing. _Updated 2026-08-15._
 
 ## Status legend
 
@@ -55,26 +55,25 @@ example for the merge sliver of OQ-flow-4.
 | 18 | Re-syncing seeded calendar + conflict review | `apps/18-calendar-resync.md` | `complete` |
 | 19 | Event watch with notifications | `apps/19-event-watch-notify.md` | `out-of-scope` (DQ-44) |
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
-| 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `blocked` (DQ-57; phase 1 Green, run 2026-08-15) |
+| 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` (phase 1 Green + DQ-57 ratified + phase-2 completion run, all 2026-08-15; AppSpec emitted, coverage entered — `evolution:combine-group` opened + ticked) |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Immediate next action (2026-08-14): run example #21** (`apps/21-feed-viewer-component-merge.md`,
-`pre-spec`, co-spec agreed 2026-08-14) — delegate to the `wizard-interviewer` subagent per the
-run protocol below. #21 is a session-shape forcing example: the #5 feed viewer built as two
-components wired by a parameterizes edge, then a late answer asks to unify them — forcing the
-**merge sliver of OQ-flow-4** (merging two already-realized components), which has no flow
-construct yet. **The expected outcome is `blocked`** with one well-framed merge DQ queued, not
-`complete`; a phase-1 Red would be a separate genuine finding (that phase is all ratified
-ground). Nothing blocks the run. The decisions queue is **empty** (DQ-1..56 all ruled) and
-schema ⇄ flow ⇄ decisions are in sync as of 2026-08-14. On the code side (roadmap C4, the
-sibling `../appspec-wizard` repo), step-3 milestone 5 stands at **replays #1–#3 and #5 green**
-(105 tests; #5 first-exercised the existing-lexicon arm and forced DQ-56, ratified same-day);
-the `replay-author` subagent (`.claude/agents/replay-author.md`) authors the next replay from
-the how-to + fixture + co-spec — #6 is the next candidate fixture.
+**No example is queued (2026-08-15): #21 completed same-day** — phase 1 Green, DQ-57 ratified
+(combining two components is the fourth user event, "combine components", wrapping them in a
+first-party `group` component — composition, never fusion), and the completion run emitted
+`apps/21-feed-viewer-component-merge.appspec.json`, a **second legitimate realization** of the
+#5 app per the amended target; coverage entered (`evolution:combine-group` opened + ticked).
+The decisions queue is **empty** (DQ-1..57 all ruled) and schema ⇄ flow ⇄ decisions are in
+sync as of 2026-08-15. **The parallel track is the immediate next action — the C4 build**
+(`../appspec-wizard`, step-3 milestone 5, replays #1–#3 and #5 green, 105 tests), with two
+runnable items: **(1) author replay #6** (reviews board — methods/T16, both parameterizes
+species; delegate to the `replay-author` subagent), and **(2) implement the DQ-57 constructs
+in the engine** (the combine user event + `group` componentType — required before a #21
+replay is authorable against the new `.appspec.json`).
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

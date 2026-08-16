@@ -111,7 +111,10 @@ read; nothing navigates, no extra view). The component-target species is **first
 integrated component and never drew the edge). Both species are now covered. **#9 re-exercises both:**
 component-target (`c-media-search → c-media-results`, search owned media) and view-target
 (`c-media-results → v-media-detail`, drill into a media's aggregated ratings; `c-recommendations`
-also view-targets `v-media-detail`).
+also view-targets `v-media-detail`). **#21 walks the component-target species through the wizard flow
+itself** (T11 species B's first in-flow exercise, 2026-08-15: `c-handle-picker → c-feed`, the
+two-component authoring of the #5 app); the species' committed coverage ownership **stays with #6** —
+#21 does not discharge that debt — and the edge ends #21's session as the DQ-57 group's internal wiring.
 
 ### A6 — Linkage cardinality (`card:*`)
 
@@ -278,6 +281,28 @@ grouping. In-wizard authoring of composite definitions stays out of scope (the w
 |---|---|
 | `composite:slot-contract` | A composite component: `inlayComponentRef` to a slot-contract definition + `bindings.slots` fills (component-shaped and/or value-shaped). **First exercise: #20's `c-tabs`** — a community tabs definition; two value-shaped label slots (`"Chores"`/`"Groceries"`) + two component-shaped panel slots, each an ordered pair (checklist + add-form); binds only `r7` (the tab-switching `do-ui`); the four slotted children left `v-hub`'s top level. |
 
+### Evolution — combine components / component group (`evolution:combine-group`)
+
+A new axis opened by **DQ-57 (2026-08-15, settles the merge sliver of OQ-flow-4)** — the matrix's first
+*session-evolution* construct: merging two already-realized, already-placed components is the **fourth
+out-of-loop user event** ("combine components" — alongside "new line of thought", "generate", and DQ-52's
+revisit event) and it **composes, never fuses**. The user points at two placed components; the engine mints a
+first-party **`componentType:"group"`** — a framework-defined container with one ordered **`children`** slot on
+the DQ-49 `bindings.slots` surface (the curated-composite pathway's first occupant; no published definition, no
+fetch), meaning exactly "one placeable unit; children render in order" (no layout language — the same flat
+ordering views use). Children stay first-class in `components[]` with all their own realizations, bindings, and
+requirement traces; an internal `parameterizes` edge survives intact; the group takes the earlier child's view
+position and both children leave the view's `componentIds` (slot placement counts as placed at T19 — the DQ-49
+clause extended). The group **binds no requirement** (a pure display grouping has no behavior to trace — the
+principled exception to the linkage chain's behavior guarantee). The event is **not answer-borne** (`answers[]`
+untouched); **no T12 re-ask** fires (nothing about the children changed); merge **never** produces an `open`
+compound — that shape stays a formation-time choice only (T15's one-integrated arm, #5's path); `group` is
+**event-minted only**, never offered on T12's menu. The split/un-join counterpart stays parked.
+
+| Value | Meaning |
+|---|---|
+| `evolution:combine-group` | Two placed components wrapped in an event-minted `group` (`componentType:"group"` + `bindings.slots.children`), the group alone representing them on the view. **First exercise: #21's `c-feed-viewer`** — the combine event over `c-handle-picker` (open `do-ui` input) + `c-feed` (`list` over `dt-post`), their component-target `parameterizes` wire surviving as internal wiring; the emitted document is a **second legitimate realization** of the #5 app (richer than #5's single open compound — the list's derived rendering is kept, by the ruling's design). |
+
 ### Display — heterogeneous union (`display:union`)
 
 Tracked here for completeness (a component-render capability, not a data axis). A `read` component that
@@ -363,6 +388,7 @@ example lands in `examples/`.
 | #17 Forked recipe with attribution (per-record provenance) | `do-data`, `read` | `do-led` | `first-party` (`c-recipe-form` form, `c-recipe-list` list); `c-community-import` is **`open`** (no origin — the fork-picker affordance, the #15 `c-community-import` / #14 `c-generate` / #3 `c-timer` pattern; binds `dt-recipe`, captures `_source` at fork, carries no fork logic) | `new-lexicon` (`dt-recipe` `source:new`) | `single` (one owned type, one view; no nav, no `parameterizes`) | `answer-fanout` (a1 → r1/r2/r3) | `single-writer` (`dt-recipe`) · A8 `origin:community` (`dt-recipe.origin.kind = "community"`, the *value* — #15) · **A8-provenance `provenance:per-record`** (`dt-recipe.origin.provenance = "per-record"` via T17's DQ-41 follow-up — auto-adds the reserved `{name:"_source", type:"provenance", required:false}` field, composite `{sourceUri, author}`; each forked recipe credits its individual upstream source — AT-URI + author DID — `c-community-import` captures it at fork, `c-recipe-list` renders "forked from @author"; a from-scratch recipe carries none (mixed origin, `required:false`). The write-side reconciliation-identity sibling of `mergeIdentity:"system-id"`; a stored snapshot, not a live read; attributional, not DQ-22's functional `reference`; supplies #18's re-sync dedup identity). |
 | #18 Re-syncing seeded calendar + conflict review | `do-data`, `read` | `do-led` | `first-party` (`c-event-form` form, `c-event-list` list, `c-pending-list` list inbox, `c-conflict-resolver` reconcile-`form`); `c-event-sync` is **`open`** (no origin — the re-pull/refresh trigger affordance, the #14 `c-generate` / #3 `c-timer` pattern; binds `dt-event`, invokes the recurring origin, carries no sync logic) | `new-lexicon` (`dt-event` + `dt-pending-update` both `source:new`) | **`multi-nav` (drill-down)** — `c-pending-list` inbox → `v-resolve` resolver via `parameterizes` view-target (already covered) | `answer-fanout` (a1 → r1..r5), `multi-datatype` (`dt-event` + `dt-pending-update`) | `single-writer` (both types) · A8 `origin:seeded` (`dt-event.origin.kind = "seeded"`, the *value* — #8) · A8-provenance `provenance:per-record` (reuse — the re-sync dedup key) · **A8-resync `origin-resync:recurring`** (`dt-event.origin.refresh = "recurring"` + implicit `_source` dedup + three-valued per-record `origin.onConflict = "ask-user"` auto-adding the reserved `_userEdited` `yes-no` field; via T17's DQ-42 re-sync follow-up — source-temporal dedup, single-writer, NOT #2's multi-writer-merge) · **`conflict-review`** (`dt-pending-update` = `record-snapshot` of `dt-event`'s incoming fields + a `reference` to it; `c-conflict-resolver` reconcile-`form` `componentConfig:{mode:"reconcile", snapshotField:"incoming"}` per-field your/theirs choice — via DQ-43, the `ask-user` bridge). FOUR honesty lines held (shape-not-cadence; re-sync ≠ multi-writer-merge; conflict record+screen+choice, not the field-diff; resolver real, not auto-merge). |
 | #20 Tabbed home hub (composite / slot contract) | `do-data`, `read`, `show`, `do-ui`, **`realization-implicit`** (r6 — first honest claim of the DQ-47 gate mark: "chores and groceries stay separate lists" is a structural property of the data model — two distinct collections, each component binding exactly one — not producible data; the matrix's last open debt, cleared) | `do-led` | `first-party` (`c-heading` `contentNodes`, two `checklist`s, two `form`s); **`inlay`** on `c-tabs` (`inlayComponentRef` to a community tabs definition) | `new-lexicon` (`dt-chore` + `dt-grocery` both `source:new`, manual origin) | `single` (`v-hub` — top level = `[c-heading, c-tabs]` after the slot-filling; no nav, no `parameterizes`) | `answer-fanout` (a1 → r1..r7), `req-fanin` (each checklist binds its section's pair) | `single-writer` (both types) · **`composite:slot-contract`** (`c-tabs` — `bindings.slots` with two value-shaped label fills + two component-shaped ordered-list panel fills; binds only `r7`; slotted children first-class + placed-in-slot at T19; via DQ-49, resolves OQ8) |
+| #21 Feed viewer, built as two components, then merged (OQ-flow-4 merge sliver) | `do-ui`, `read` | `know-led` | `first-party` (`c-feed` `list` + the DQ-57 **`c-feed-viewer` `group`**; `c-handle-picker` is `open`, no origin) | `existing-lexicon` (`dt-post` — the #5 DQ-19 projection, NSID-only, snapshotted at `c-feed`'s `list` realization) | `single` (one view; the **component-target `parameterizes`** species walked *through the wizard flow* for the first time — T11 species B, `c-handle-picker → c-feed`; **#6 remains that species' committed coverage owner** — the debt is not discharged here; the edge ends phase 2 as the group's internal wiring) | `one-to-one` (r1/r2 each to its own component — deliberately NOT #5's `req-fanin` fold), `zero-datatype` (r1, the no-data `do-ui` input) | `read-appview` (`dt-post`) · **`evolution:combine-group`** (`c-feed-viewer` — the DQ-57 "combine components" user event; composition, never fusion; the emitted document is a second legitimate realization of the #5 app) |
 
 ---
 
@@ -506,6 +532,19 @@ method ships a runnable default so generation always yields a working app.
       `v-hub`'s `componentIds`** (top level = `[c-heading, c-tabs]`); sitting in a slot counted as placed at
       T19's gate. Tabs ≠ #11's menu chrome (in-page component, one view, no `viewIds`/`navControlType`). First
       exercise; **resolves OQ8**.)_
+
+**Evolution — combine components / component group** _(opened by DQ-57, 2026-08-15 — settles the merge sliver of OQ-flow-4)_
+- [x] `evolution:combine-group` _(#21 — the "combine components" user event fired over `c-handle-picker` +
+      `c-feed` (both already realized + placed by the session's phase 1 — the two-component authoring of the #5
+      feed viewer): minted `c-feed-viewer` (`componentType:"group"`, derived `origin:"first-party"`,
+      `bindings.slots: {children: {componentIds: ["c-handle-picker", "c-feed"]}}` — the prior view order, input
+      first), binding NO requirement; `v-feed.componentIds` collapsed to `["c-feed-viewer"]` (the earlier
+      child's position; both children slot-placed at T19's gate). The children's realizations, bindings,
+      requirement traces, and the internal component-target `parameterizes` edge all untouched; no T12 re-ask
+      (nothing about the children changed — the DQ-56 interplay moot by construction); `answers[]` untouched
+      (not answer-borne — `a1`/`a2` only, no `a3`). The emitted document is a second legitimate realization of
+      the #5 app, deliberately NOT the #5 fixture's fused open compound (the DQ-57-amended target). First
+      exercise; settles the OQ-flow-4 merge sliver — split/un-join stays parked.)_
 
 **Display — heterogeneous union (`display:union`) — first exercise.** #8's `c-calendar` merges
 `Event | Deadline | TicketRelease | Todo | Note` into one date-keyed surface via

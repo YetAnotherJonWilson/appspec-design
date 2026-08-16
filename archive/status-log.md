@@ -56,6 +56,35 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-15 — #21 run to `complete` in one day: DQ-57 ratified (merge = composition — the
+"combine components" user event + the first-party `group` componentType); the merge sliver
+of OQ-flow-4 settled.** The `wizard-interviewer` ran #21: phase 1 (the two-component
+authoring) Green end to end — T11 species B's first wizard-flow exercise, no phase-1
+finding — then stopped at the unify intent *before* creating an answer node (the intake
+vehicle was itself open ground) and queued **DQ-57** with four fusion options. User review
+reframed the question with a governing constraint — the merge must **not** discard the
+children's concrete renderings (fusing to a fresh `open` compound loses the list's derived
+render: the T12 render-cost trap) — adding option (e), which was ratified with (b)'s
+vehicle: a **fourth out-of-loop user event ("combine components")** wraps the two pointed-at
+components in a **`componentType:"group"`** container (first occupant of DQ-49 §2's
+curated-composite pathway; one ordered `children` slot on `bindings.slots`; binds **no**
+requirement — a pure display grouping has no behavior to trace; user-facing "component
+group"). Children stay first-class with realizations/bindings/traces; an internal
+`parameterizes` edge survives; the group takes the earlier child's view position; **merge
+never fuses** — the single-open-compound shape stays a formation-time T15 outcome only
+(#5's path, untouched). Survivor identity dissolved (nobody survives; fresh id from the
+event's optional name prompt — the completion run named it "feed viewer" ⇒ `c-feed-viewer`).
+**#21's co-spec target amended:** a second legitimate realization of the #5 app, not
+fixture equality. Promotion + propagation done same day (decisions entry + index; flow:
+update log, OQ-flow-4 merge sliver ratified, T15/T12/T19/T20 touches; schema: `group` in
+the closed set, first-party slots case, views NB, requirementIds none-case; DQ-57 archived,
+queue empty at DQ-1..57). The completion run fired the event, emitted
+`21-feed-viewer-component-merge.appspec.json` (2 answers · 2 reqs · 1 data type · 3
+components · 1 view), and entered coverage — new **`evolution:combine-group`** axis opened
++ ticked; parameterizes-species debt stays with #6. Also confirmed replay #5 completion
+(test re-run green). Next: the code side — author replay #6 (`replay-author`) and implement
+the DQ-57 constructs in the engine (required before a #21 replay is authorable).
+
 **2026-08-14 (second session) — replay-author built + replay #5 GREEN via DQ-56; guidance
 part ratified; #21 (merge sliver) co-specified.** Built the `replay-author` subagent
 (`.claude/agents/replay-author.md`) and ran it on replay #5 (bluesky feed viewer). First

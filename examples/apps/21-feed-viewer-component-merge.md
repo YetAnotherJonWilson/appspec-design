@@ -1,15 +1,18 @@
 # Example #21 — Feed viewer, built as two components, then merged
 
-**Status: blocked** — interview run 2026-08-15. Phase 1 (the two-component authoring)
-built Green end to end on ratified ground; phase 2 (unify the two components) hit the
-expected wall — no flow construct merges two already-realized, already-placed components
-— and is queued as **DQ-57** (the merge sliver of OQ-flow-4). The expected outcome: the
-example's purpose was to force exactly this Red. A
-**session-shape forcing example**: same app as #5 (the Bluesky feed viewer), but
-the session builds it the *other* legitimate way — two separate components wired by a
-parameter edge — and then a late answer asks to unify them. Forces the **merge sliver of
-OQ-flow-4** ("merging two components"), explicitly stubbed since the DQ-53 session,
-awaiting exactly this example.
+**Status: complete** — interview run 2026-08-15 in two phases plus a same-day completion
+run. Phase 1 (the two-component authoring) built Green end to end on ratified ground;
+phase 2 (unify the two components) hit the expected wall and queued **DQ-57**, **ratified
+same day**: combining two components is a user event ("combine components") that wraps
+them in a first-party `group` component — composition, never fusion. The completion run
+fired the ratified event, emitted the self-contained
+`21-feed-viewer-component-merge.appspec.json` — a **second legitimate realization** of the
+#5 app, per the amended target — and entered coverage (the new `evolution:combine-group`
+axis + incidentals). A **session-shape forcing example**: same app as #5 (the Bluesky feed
+viewer), but the session builds it the *other* legitimate way — two separate components
+wired by a parameter edge — and then a late answer asks to unify them. Forced (and
+settled) the **merge sliver of OQ-flow-4** ("merging two components"), explicitly stubbed
+since the DQ-53 session, awaiting exactly this example.
 
 ## Definition (co-spec draft)
 
@@ -30,10 +33,15 @@ data. What is new is the *session*, in two phases:
    its own). The wizard must now **merge two already-realized, already-placed components
    into one** — the event the flow does not yet have.
 
-**Target end state:** the merged document equals the committed
-`05-bluesky-feed-viewer.appspec.json` — one integrated component (open, accepted as
-terminal, binding both requirements and the post type, its parameter tie internal, no
-parameterizes edge), one view. The ratified #5 document is the known-good answer key.
+**Target end state (amended 2026-08-15 with the DQ-57 ruling — supersedes the original
+fixture-equality target):** the combined document is a **second legitimate realization of
+the same app**, NOT a copy of `05-bluesky-feed-viewer.appspec.json`. One `group` component
+(binding no requirement) holds `c-handle-picker` and `c-feed` in its ordered `children`
+slot; both children keep their realizations, bindings, and the internal `parameterizes`
+edge; the group alone sits on the one view. Where #5's single open compound describes its
+whole render in prose, this document keeps the list's derived rendering — the richer
+document, by the ruling's design. The #5 document remains the *formation-time* authoring
+of the same app, for contrast, not an answer key.
 
 ## Target coverage
 
@@ -100,10 +108,11 @@ author** on the type — a clean check that DQ-56's payload and the merge compos
 ## Established (run output) — interview run 2026-08-15
 
 Phase 1 ran entirely Green (all ratified ground — no phase-1 finding). Phase 2 stopped at
-its first step: the merge event does not exist in `notes/wizard-flow.md`, queued as
-**DQ-57**. Component ids below reuse the #5 file's superseded 2026-06-04 two-component
-authoring's names (`c-handle-picker` + `c-feed`) — the established naming for exactly this
-shape; the co-spec names no ids.
+its first step: the merge event did not exist in `notes/wizard-flow.md`, queued as
+**DQ-57** — ratified same day; the completion run below fired the ratified event and
+finished the example. Component ids below reuse the #5 file's superseded 2026-06-04
+two-component authoring's names (`c-handle-picker` + `c-feed`) — the established naming
+for exactly this shape; the co-spec names no ids.
 
 ### Phase-1 session (Green, in dispatch order)
 
@@ -160,9 +169,9 @@ shape; the co-spec names no ids.
 - T10 not triggered (<2 views); T19 not reached (generation not requested — phase 2
   arrives first).
 
-### Phase-1 graph (standing)
+### Final graph (standing — phase 1 plus the phase-2 combine event)
 
-- **Answers:** `a1`, `a2` (above).
+- **Answers:** `a1`, `a2` (above; the combine event is not answer-borne — no `a3`).
 - **Requirements:** `r1` (`do-ui`, ← a1) · `r2` (`read`, ← a2, `dataTypeIds:
   ["dt-post"]`).
 - **DataType:** `dt-post` — post · `collection` · `existing-lexicon`
@@ -171,15 +180,20 @@ shape; the co-spec names no ids.
 - **Components:**
   - `c-handle-picker` — "handle picker" · binds `r1` · `componentType: "open"` ·
     `openDescription: "a handle/feed input"` · `acceptedAsTerminal: true` ·
-    `parameterizes: "c-feed"`.
+    `parameterizes: "c-feed"` (after phase 2: the group's internal wiring, intact).
   - `c-feed` — "feed" · binds `r2` + `dt-post` · `componentType: "list"` ·
     `origin: "first-party"`.
-- **View:** `v-feed` — "feed viewer" · `["c-handle-picker", "c-feed"]`.
+  - `c-feed-viewer` — "feed viewer" · **`componentType: "group"`** (phase-2-minted by
+    the DQ-57 combine event) · binds NO requirement · `bindings.slots.children =
+    { componentIds: ["c-handle-picker", "c-feed"] }` (ordered — the prior view order,
+    input first) · `origin: "first-party"` (derived).
+- **View:** `v-feed` — "feed viewer" · `["c-feed-viewer"]` (the group took the earlier
+  child's position; both children left the top level — slot placement counts as placed).
 
-### Phase 2 — BLOCKED (DQ-57)
+### Phase 2, first entry — blocked, queued DQ-57 (ratified same day)
 
 The co-spec's late intent — *the input and the feed should be one integrated piece* —
-has no honest next step:
+had no honest next step at the time of the run:
 
 - **No template or user event merges two components.** T15's DQ-53 join arm needs a
   *new, ungrouped* requirement to land on an existing component — here both `r1` and `r2`
@@ -199,11 +213,70 @@ has no honest next step:
   check: `dt-post`'s projection and cardinality are already snapshotted (write-once
   union), so a merged re-ask has nothing left to author type-side.
 
-**Resume here:** when DQ-57 is ratified, re-enter at the phase-2 intent — fire the
-ratified merge event over `c-handle-picker` + `c-feed`, carry the merged component to the
-open realization (re-ask per the ratified rule; expected end state: one open-terminal
-component binding `r1`+`r2`+`dt-post`, tie internal, no `parameterizes` edge, one view)
-and check the merged document against
-`../appspec-wizard/fixtures/05-bluesky-feed-viewer.appspec.json` (structural comparison —
-note the survivor-id question decides whether `c-feed-viewer` can literally match). Then
-enter coverage.
+### Phase-2 completion run 2026-08-15 — DQ-57 ratified; the combine event fired; AppSpec emitted; coverage entered
+
+Completion run over the ratified, propagated DQ-57 (`notes/decisions.md` 2026-08-15 —
+seven rulings: the fourth out-of-loop user event; composition, never fusion; the
+first-party `group` componentType; the group binds no requirement; no fusion variant;
+placement intent honored; naming). Re-entered at the phase-2 intent; the whole session was
+the one event plus the generation gate — **no template fired, no new Red**. Emitted at
+`examples/apps/21-feed-viewer-component-merge.appspec.json`.
+
+**Final counts:** 2 answers · 2 requirements · 1 data type · 0 methods · **3 components**
+· 1 view.
+
+**The combine event (ruling 1):** the builder points at the two placed components
+`c-handle-picker` + `c-feed` in the trace map and invokes **combine** — the co-spec's late
+"one integrated piece" intent, read as placement intent (ruling 6: "these are always
+displayed together; place them as one"). **Not answer-borne:** `answers[]` stays
+`a1`/`a2` — no `a3`. The event's one optional prompt (the group's name) answered
+**"feed viewer"** — re-supplied from the co-spec's own naming of the surface (the app the
+group now *is* on screen; an event-local free choice per ruling 1); the fresh id derives
+deterministically: `c-feed-viewer`.
+
+**Mutations (rulings 2/3/4):**
+
+- Minted `c-feed-viewer` — `componentType: "group"` (the first-party curated container;
+  `origin` derives to `first-party`), with the framework-defined single ordered
+  `children` slot on the DQ-49 `bindings.slots` surface:
+  `{ componentIds: ["c-handle-picker", "c-feed"] }` — the prior view order, input first.
+  Binds **no requirement** (ruling 4 — a pure display grouping has no behavior to trace;
+  the behaviors stay traced on the children).
+- `v-feed.componentIds` → `["c-feed-viewer"]` — the group took the earlier child's
+  position (index 0); both children left the top level.
+- **Nothing else touched:** the children's realizations, bindings, and requirement traces
+  are unchanged; the `parameterizes` edge survives intact as the group's internal wiring
+  (its ends remain distinct components — the edge-dissolution question dissolved rather
+  than needing a rule); **no T12 re-ask fired**, no realization cleared (ruling 5 —
+  nothing about the children changed). The DQ-56 interplay check went moot in the best
+  way: with no re-ask, there was nothing left to author type-side by construction.
+
+**Generate → T19 (gate clean):** both requirements bound (`r1` → `c-handle-picker`,
+`r2` → `c-feed`); every component placed — the group at `v-feed`'s top level, both
+children **in the group's `children` slot** (slot placement counts as placed — the DQ-49
+clause, extended to `group` by DQ-57); the one open realization (`c-handle-picker`)
+carries its `acceptedAsTerminal: true` sign-off from phase 1. Emitted.
+
+**Amended-target check (a second legitimate realization, not #5-fixture equality):**
+where #5's single open compound describes its whole render in prose (`openDescription`),
+this document keeps `c-feed`'s derived `list` rendering — the richer document, by the
+ruling's design. Same app, same two answers, same `dt-post` projection; a different,
+equally legitimate realization layer.
+
+**Coverage entered:** opened + ticked the **`evolution:combine-group`** axis (first
+exercise — the DQ-57 merge sliver of OQ-flow-4); noted the **T11 species B** walk on the
+A5 species paragraph (#6 remains that species' committed coverage owner — this example
+does not discharge that debt); ledger row with the incidentals (`arch:know-led`,
+`req:do-ui`/`read`, `data:existing-lexicon`, `topology:read-appview`, `view:single`,
+`card:one-to-one`/`zero-datatype`, `origin:first-party` + the no-origin `open` input).
+
+## Resume here
+
+**`complete` (completion run 2026-08-15).** No Red remains and the decisions queue is
+empty; the self-contained `21-feed-viewer-component-merge.appspec.json` is emitted and
+coverage is entered. The **merge sliver of OQ-flow-4 is settled** by DQ-57; the
+split/un-join counterpart stays parked, awaiting its own forcing example (the
+wrap-don't-destroy shape here is the pattern a split ruling may mirror by unwrapping).
+The engine-side follow-on (the combine event + `group` componentType in
+`../appspec-wizard`, before a #21 replay is authorable) is tracked in
+`examples/queue.md`, not here. **Next action:** none queued from this example.

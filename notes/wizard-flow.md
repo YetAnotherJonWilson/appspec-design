@@ -394,6 +394,23 @@ Guidance accretes from examples — one hint per demonstrated builder trap, no s
 enumeration. Final phrasing stays polishable under OQ-flow-3 (content ratified, wording
 adjustable at mockup time).
 
+**Update 2026-08-15 (DQ-57 — the merge event: combine composes, never fuses; ratified in
+conversation):** incorporated. Example #21 (the #5 feed viewer built as two components,
+then asked to unify) hit the merge sliver of OQ-flow-4: nothing merges two already-formed
+components — T15's join arm needs a new ungrouped requirement, the revisit event re-enters
+a field loop only. Ratified: a **fourth out-of-loop user event — "combine components"** —
+the user points at two placed components and the engine wraps them in a first-party
+**`group`** component (`componentType:"group"`, a framework-defined single ordered
+`children` slot on the DQ-49 `bindings.slots` surface). Children stay first-class with
+their realizations, bindings, and traces; an internal `parameterizes` edge survives; the
+group takes the earlier child's view position and **binds no requirement** (a pure display
+grouping has no behavior to trace — the principled exception). No realization clears, T12
+never re-fires, and merge **never** produces an `open` compound — that shape stays a
+formation-time choice only (T15's one-integrated arm, #5's path). `group` is event-minted
+only, never on T12's menu. User-facing name: "component group". Rejected: the four fusion
+options (T15 merge arm; fuse-into-survivor; answer-driven via T2→T3; remove-and-re-form) —
+all destroy earned renderings or trade one missing event for another.
+
 **Method:** templates accrete from worked examples. This file is the *flow* artifact
 that grows alongside the schema as examples are built. When a new example introduces
 a wizard step not yet captured, add or refine a template here.
@@ -1045,7 +1062,9 @@ drill-down detail views, as a side effect).
   component left unplaced at generation — place it / remove it. **Composites (DQ-49, 2026-07-04):** a
   view's `componentIds` is the page's **top level** only — when T12's slot-filling puts a component
   into a composite's slot, it leaves this list (the composite represents it) while staying first-class
-  in `components[]`; a slotted child needs no placement here.
+  in `components[]`; a slotted child needs no placement here. The same holds for a `group`'s children
+  (DQ-57, 2026-08-15): the combine event swaps the group into the earlier child's position and both
+  children leave the list.
 - **Revisable:** re-enterable to move components between views, rename, merge, or split (an
   evolution event).
 
@@ -1162,8 +1181,11 @@ It runs after a view's requirements are defined and before T12 realizes each com
   the enlarged component renders. Placement stands (T20 triggers only for unplaced components). Whether
   the existing realization can absorb the new job is the user's judgment at the re-ask — the full T12
   menu is open, with `open` as the honest bottom if nothing fits.
-- **Revisable:** joining a later requirement is ratified (DQ-53, above); splitting/un-joining — pulling
-  a requirement back out into its own component — stays an unspecified evolution event (OQ-flow-4).
+- **Revisable:** joining a later requirement is ratified (DQ-53, above). **Merging two formed
+  components is NOT a T15 move** — it is the "combine components" user event (DQ-57, 2026-08-15),
+  which wraps them in a `group` component without touching their realizations; T15's trigger cannot
+  fire on two already-grouped requirements. Splitting/un-joining — pulling a requirement back out
+  into its own component — stays an unspecified evolution event (OQ-flow-4).
 
 ### T12 — Choose a component's realization  *(grounded — decisions.md 2026-05-27 / DQ-7; fills the #4 component-content gap; open option added 2026-05-31; union render added 2026-06-14 / DQ-31)*
 
@@ -1176,7 +1198,9 @@ It runs after a view's requirements are defined and before T12 realizes each com
     `text`/`checklist`/`forward-back`/`direct` — the last two added by DQ-45, 2026-07-03, the chrome
     nav siblings of `menu`, must-match `navControlType`) — render **derived** from the type + the
     bound data type's fields; some primitives need a small field→role config (`componentConfig`,
-    e.g. label/checkbox fields);
+    e.g. label/checkbox fields). NB **`group`** (DQ-57, 2026-08-15) is in the closed set but
+    **event-minted only** — created by the "combine components" user event, never offered on this
+    menu;
   - an **`inlayComponentRef`** (open-bottom AT-URI of a chosen/authored Inlay component) — when the
     referenced definition declares a **slot contract**, the component is a **composite** and T12 continues
     into the slot-filling sub-flow (DQ-49, below);
@@ -1318,8 +1342,8 @@ generated picker could never show one).
 
 - **Trigger:** generation requested and ≥1 requirement is named in no component's
   `bindings.requirementIds`, **or** ≥1 component is named in no view's `componentIds` **and in no
-  composite's `bindings.slots`** (the DQ-48 clause, below; slot placement per DQ-49 — sitting in a
-  slot counts as placed).
+  composite's or group's `bindings.slots`** (the DQ-48 clause, below; slot placement per DQ-49,
+  extended to `group` by DQ-57 — sitting in a slot counts as placed).
 - **Prompt (per unbound requirement):** "Nothing in the app is built yet to *<description>*. What
   should happen?" *(phrasing TBD)*
 - **Response mode:** `closed-choice` —
@@ -1332,8 +1356,9 @@ generated picker could never show one).
   capability nothing realizes (r2's create-a-list), the honest choice is **build it**. The mark is
   for genuinely emergent coverage (e.g. a "see X" requirement fully subsumed by a broader view).
 - **Unplaced components (DQ-48, 2026-07-03 — the matching clause, one gate not two):** the same gate
-  also checks for a component named in **no view's `componentIds` and no composite's `bindings.slots`**
-  (DQ-49 — a slotted child is placed; the composite represents it in the view). Per unplaced component:
+  also checks for a component named in **no view's `componentIds` and no composite's or group's
+  `bindings.slots`** (DQ-49/DQ-57 — a slotted child is placed; its parent represents it in the
+  view). Per unplaced component:
   **place it** (queues T20) / **remove it**. Deliberately **no implicit option** — an unplaced
   component simply never renders, so there is no honest "already covered" claim; the asymmetry with
   requirements is the point.
@@ -1527,6 +1552,11 @@ requirement lands on an already-formed component through T15's join arm, which r
 the component's realization (see T15 and the update log). **Still open, each awaiting a
 forcing example:** **splitting / un-joining** (pulling a requirement back out of a
 component when no single realization serves the combined set — added explicitly by the
-DQ-53 session), merging two components (**forcing example #21 queued 2026-08-14**, its
-run pending), splitting/merging requirements later, revising views, editing or removing
+DQ-53 session), splitting/merging requirements later, revising views, editing or removing
 fields.
+
+**Update 2026-08-15 (DQ-57):** the **merge sliver is ratified** — combining two formed
+components is the fourth user event ("combine components"), which wraps them in a
+first-party `group` component; composition, never fusion — children keep their
+realizations and traces (see the update log). The split/un-join counterpart stays open;
+the wrap-don't-destroy shape here is the pattern a split ruling may mirror by unwrapping.
