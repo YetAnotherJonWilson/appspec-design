@@ -81,6 +81,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-14 — DQ-56: the DQ-19 projection rides any data-binding realization — T12's open arm gains the field-pick payload (caveats finding 11: `openDescription` stays the render content)
 - 2026-08-15 — DQ-57: merging two components COMPOSES, never fuses — a fourth user event ("combine components") wraps them in a first-party `group` componentType via `bindings.slots`; children keep their realizations, bindings, and traces; the group binds no requirement (the merge sliver of OQ-flow-4)
 - 2026-08-14 — Structural guidance part on templates: T15 voices the consumer-cardinality criterion, T12 states the open-realization render cost (no-AI line holds; guidance accretes from examples)
+- 2026-08-16 — DQ-59: a later answer attaches to an already-materialized requirement via T3.5's attach arm — a break-down piece may name an existing requirement, whose `answerIds` gains the answer (the provenance-attach sliver of OQ-flow-4)
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -4225,3 +4226,49 @@ there is nothing left to author type-side by construction.
   follow-on; then #21's replay becomes authorable once the completion run lands a fixture).
   **[done 2026-08-15]**
 - `README.md` pointers — at wrap-up.
+
+## 2026-08-16 — DQ-59: a later answer attaches to an already-materialized requirement via T3.5's attach arm (the provenance-attach sliver of OQ-flow-4)
+
+**Surfaced by C4 step-3 milestone 5** (authoring replay #6 — public reviews board), ratified
+in conversation. Fixture #6's r2 (the aggregated reviews read) traces to two answers:
+`answerIds: ["a2","a3"]` — a2 created it (keep-as-one), and a3's detail-view half re-states
+the same read. Forward-only, nothing could add a3: T3.5 only *creates* requirements (each
+new node stamped with the current answer alone), and no other template or user event writes
+an existing requirement's `answerIds`. DQ-55 already reads `answerIds` as a set, noting no
+example yet turned on it — #6 turned on it with no reachable second member. Fixture #9
+carries the same shape.
+
+**The ruling — an attach arm on T3.5 (option a, the DQ-53-style template arm).** A
+break-down piece may, instead of naming a new requirement, name an **existing** one —
+"this part of my answer is that requirement, already on the books". The mutation adds the
+answer to that requirement's `answerIds` (append-only, set semantics per DQ-55); no node is
+created, and **no downstream chain is queued** for the attached piece — the requirement's
+structure already stands; only provenance accretes. The arm rides break-down only:
+keep-as-one still means "this whole answer is one new requirement", and a wholly-redundant
+answer is not this arm's ground (no forcing example). This settles **only the
+provenance-attach sliver** of OQ-flow-4 — it decides nothing about editing or removing a
+requirement's answers, splitting requirements, or the wholly-covered-answer case.
+
+**Rejected:** an **out-of-loop user event** (the DQ-52 parallel) — the connection surfaces
+naturally exactly where the wizard is already walking the later answer's break-down; a
+separate deliberate event would draw the edge outside any prompt and require the builder to
+re-notice the overlap on their own (DQ-52's event ground — re-entering an existing loop
+from a standing start — does not apply: here a question is already open); **a fixture edit
+dropping a3 from r2** — breaks fixtures-as-reachable-sessions and would freeze provenance
+at the moment of materialization, with #9 needing the same edit. Accepted cost: the
+keep-as-one/break-down menu carries a third kind of piece, and T3.5's mutation stops being
+create-only.
+
+### To apply
+
+- `schema/v0.md` — no change (`answerIds` already exists; DQ-55 already reads it as a set).
+- `notes/wizard-flow.md` — update-log entry; T3.5 gains the attach arm; OQ-flow-4 notes the
+  ratified sliver. **[done 2026-08-16]**
+- `notes/decisions-queue.md` — DQ-59 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`. **[done 2026-08-16]**
+- `../appspec-wizard` — `src/templates/t3-5-granularity.ts`: `attachRequirementIds` on the
+  T3.5 answer (provenance-only mutation, nothing queued); engine tests (attach writes
+  `["a1","a2"]`, no chain re-runs, unknown id is a no-op). **[done 2026-08-16]**
+- Replay #6 — the DQ-59 divergence is now scriptable; the replay stays parked until
+  DQ-58(b) and DQ-60 rule (its other blocked steps). Replay #9 inherits the same arm.
+- `README.md` + `examples/queue.md` pointers — at wrap-up.

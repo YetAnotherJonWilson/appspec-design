@@ -56,6 +56,24 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-16 — DQ-59 ratified (option a: the T3.5 attach arm) + implemented; the flow
+doc's update log moved to `archive/wizard-flow-updates.md`.** The user ruled DQ-59 as the
+attach arm: a break-down piece may name an existing requirement — "this part of my answer
+is that requirement" — adding the answer to its `answerIds` (append-only, DQ-55 set
+semantics); no node created, no chain queued; rides break-down only, the wholly-covered
+answer stays open (the fourth OQ-flow-4 sliver ratified, after DQ-52/53/57). Rejected: an
+out-of-loop user event (the edge surfaces naturally inside the break-down already being
+asked) and a fixture edit (freezes provenance at birth; #9 shares the shape). Promoted +
+propagated same session (decisions.md entry, T3.5 + OQ-flow-4 in the flow doc, schema
+unchanged by the ruling's own terms); engine implemented (`t3-5-granularity.ts`
+`attachRequirementIds`, three new engine tests — 114 passed, 2 skipped; replays #21/#6
+stay parked on DQ-58 / DQ-58(b)+DQ-60). **Repo hygiene:** the 37-entry dated update log
+at the top of `notes/wizard-flow.md` (~400 of 1,591 lines, a third copy of ratified
+content) moved verbatim to `archive/wizard-flow-updates.md` after a per-entry
+verification that every ruling is restated in a live surface (flow sections, schema
+validator clause, replay-authoring doc); new update entries append to the archive file
+(pointer in the flow doc header, README, and a project memory). Next: rule DQ-58 / DQ-60.
+
 **2026-08-15 (third session) — replays #21 and #6 authored in parallel; both
 stopped-and-queued: three new Reds (DQ-58/59/60) — the first fixtures unreachable by any
 forward engine session.** Two `replay-author` runs, one per replay, concurrent. **#21**

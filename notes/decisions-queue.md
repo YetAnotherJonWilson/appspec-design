@@ -152,46 +152,6 @@ linked OQ/P, without replaying the run.
 - **Blocks:** replay #21 (draft parked at `../appspec-wizard/src/engine/replay-21.test.ts`,
   skipped, blocked step marked); the species-B leg of the eventual #6 replay.
 
-### DQ-59 — How does a later answer attach to an already-materialized requirement? (fixture #6's `r2.answerIds: ["a2","a3"]`)
-
-- **Raised by:** replay #6 (public reviews board) — 2026-08-15
-- **Status:** queued
-- **Maps to:** OQ-flow-4 (evolution events) — the third sliver in the DQ-52 (a later
-  answer adds a *field* to an existing type) / DQ-53 (a later answer's requirement lands
-  on an existing *component*) series, one layer up: a later answer standing behind an
-  existing *requirement*.
-- **What the run hit:** In the fixture, the reviews-read requirement r2 traces to two
-  answers — a2 ("the app shows all reviews of a given place, aggregated across
-  everyone") *and* a3 (the co-spec extension's sentence, whose detail-view half re-states
-  the same reviews read). In a forward session, a2's keep-as-one T3.5 creates r2 with
-  `answerIds: ["a2"]`, and when a3 arrives nothing can add a3 to it: T3.5 only *creates*
-  requirements (each new node gets `answerIds: [the current answer]`), and no other
-  template or user event writes an existing requirement's `answerIds`. DQ-55 already
-  reads `answerIds` as a set, noting "no example yet turns on it" — #6 is the example
-  that turns on it, and the set has no reachable second member. The draft replay runs the
-  whole interview to quiescence and its emission differs from the fixture exactly here
-  (among the DQ-58(b)/DQ-60 spots).
-- **Options:**
-  - **(a) A T3.5 attach arm** — a break-down piece may name an *existing* requirement id,
-    meaning "this part of my answer is that requirement", adding the answer to its
-    `answerIds` instead of creating a node. Cost: the keep-as-one/break-down menu gains a
-    third choice to ratify, and T3.5's mutation stops being create-only.
-  - **(b) An out-of-loop user event** (the DQ-52/DQ-53 mechanism): "this answer is
-    already covered by requirement X" — the provenance edge drawn without touching
-    T3.5's closed menu. Cost: a new user event; the edge lands outside any template's
-    prompt, so the flow doc's answer-driven story needs a line for it.
-  - **(c) Read the fixture's `["a2","a3"]` as hand-authored provenance and drop a3
-    from it** — a fixture edit; breaks fixtures-as-frozen-snapshots (the DQ-54 line).
-  - Note: fixture #9 carries the same shape (a requirement with `answerIds:
-    ["a2","a3"]`), so the choice repeats at the capstone.
-- **At stake:** whether answer→requirement provenance can accrete after materialization
-  or is frozen at the moment T3.5 runs — i.e. whether "which answers does this
-  requirement trace to" stays honest when a later answer re-states earlier intent.
-- **What would resolve it:** a ratified arm/event (or the fixture ruling); replay #6
-  then scripts the step.
-- **Blocks:** replay #6 (draft parked at `../appspec-wizard/src/engine/replay-06.test.ts`,
-  skipped, blocked steps marked); replay #9 when it comes.
-
 ### DQ-60 — Can T16 author fixture #6's methods layer? Three gaps: no bind-existing arm (method reuse), a one-sided `methodIds` edge under T15-before-T16 dispatch, and no `description` slot
 
 - **Raised by:** replay #6 (public reviews board) — 2026-08-15
@@ -315,3 +275,4 @@ queue.
 - DQ-55 — Does the order of a component's `bindings.requirementIds` (and sibling id-reference arrays) mean anything? (fixture #3's hand-arranged c-timer bindings vs any reachable session order)
 - DQ-56 — Where does the DQ-19 projection (and cardinality snapshot) live when the only component binding an existing-lexicon type is `open`-realized? (replay #5's integrated open compound)
 - DQ-57 — The merge event: how does a session unify two already-realized, already-placed components into one?
+- DQ-59 — How does a later answer attach to an already-materialized requirement? (fixture #6's `r2.answerIds: ["a2","a3"]`)

@@ -3386,3 +3386,43 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
   `decisions.md`/OQ-flow-4). Then #21's phase 2 can run to the fixture-equal end state.
 - **Blocks:** #21 phase 2 (the merge, the example's whole purpose — status `blocked`).
   Phase 1's graph stands and blocks nothing else; no other example depends on this.
+
+### DQ-59 — How does a later answer attach to an already-materialized requirement? (fixture #6's `r2.answerIds: ["a2","a3"]`)
+
+- **Raised by:** replay #6 (public reviews board) — 2026-08-15
+- **Status:** promoted → `decisions.md` 2026-08-16. **Resolution: option (a), the T3.5 attach arm** — a break-down piece may name an existing requirement ("this part of my answer is that requirement"), adding the answer to its `answerIds` (append-only, set semantics per DQ-55); no node created, no chain queued for the attached piece. The arm rides break-down only; the wholly-covered-answer case stays open under OQ-flow-4. Engine + tests landed same day; replay #6 stays parked on DQ-58(b)/DQ-60.
+- **Maps to:** OQ-flow-4 (evolution events) — the third sliver in the DQ-52 (a later
+  answer adds a *field* to an existing type) / DQ-53 (a later answer's requirement lands
+  on an existing *component*) series, one layer up: a later answer standing behind an
+  existing *requirement*.
+- **What the run hit:** In the fixture, the reviews-read requirement r2 traces to two
+  answers — a2 ("the app shows all reviews of a given place, aggregated across
+  everyone") *and* a3 (the co-spec extension's sentence, whose detail-view half re-states
+  the same reviews read). In a forward session, a2's keep-as-one T3.5 creates r2 with
+  `answerIds: ["a2"]`, and when a3 arrives nothing can add a3 to it: T3.5 only *creates*
+  requirements (each new node gets `answerIds: [the current answer]`), and no other
+  template or user event writes an existing requirement's `answerIds`. DQ-55 already
+  reads `answerIds` as a set, noting "no example yet turns on it" — #6 is the example
+  that turns on it, and the set has no reachable second member. The draft replay runs the
+  whole interview to quiescence and its emission differs from the fixture exactly here
+  (among the DQ-58(b)/DQ-60 spots).
+- **Options:**
+  - **(a) A T3.5 attach arm** — a break-down piece may name an *existing* requirement id,
+    meaning "this part of my answer is that requirement", adding the answer to its
+    `answerIds` instead of creating a node. Cost: the keep-as-one/break-down menu gains a
+    third choice to ratify, and T3.5's mutation stops being create-only.
+  - **(b) An out-of-loop user event** (the DQ-52/DQ-53 mechanism): "this answer is
+    already covered by requirement X" — the provenance edge drawn without touching
+    T3.5's closed menu. Cost: a new user event; the edge lands outside any template's
+    prompt, so the flow doc's answer-driven story needs a line for it.
+  - **(c) Read the fixture's `["a2","a3"]` as hand-authored provenance and drop a3
+    from it** — a fixture edit; breaks fixtures-as-frozen-snapshots (the DQ-54 line).
+  - Note: fixture #9 carries the same shape (a requirement with `answerIds:
+    ["a2","a3"]`), so the choice repeats at the capstone.
+- **At stake:** whether answer→requirement provenance can accrete after materialization
+  or is frozen at the moment T3.5 runs — i.e. whether "which answers does this
+  requirement trace to" stays honest when a later answer re-states earlier intent.
+- **What would resolve it:** a ratified arm/event (or the fixture ruling); replay #6
+  then scripts the step.
+- **Blocks:** replay #6 (draft parked at `../appspec-wizard/src/engine/replay-06.test.ts`,
+  skipped, blocked steps marked); replay #9 when it comes.

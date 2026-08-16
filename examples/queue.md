@@ -62,19 +62,19 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No example is queued, but the decisions queue is live again (2026-08-15): the next
-action is the user ruling on DQ-58 / DQ-59 / DQ-60** in `notes/decisions-queue.md`. Both
-remaining replay authorings ran 2026-08-15 and **stopped-and-queued** — the interviews
-replay cleanly but each committed fixture holds states no forward session can produce:
-**DQ-58** (two facets: a second intent can't be captured before the first intent's T15
-fires, and the species-B parameterizes edge can never be written on the input component —
-hit by #21, confirmed by #6), **DQ-59** (a later answer can't attach to an existing
-requirement — #6's `r2.answerIds`, same shape in #9), **DQ-60** (T16 gaps: no bind-existing
-arm, one-sided `methodIds` edge under T15-before-T16 dispatch, no `description` slot). The
-draft scripts are parked `it.skip` with steps marked (`../appspec-wizard`
-`src/engine/replay-21.test.ts`, `replay-06.test.ts`; suite stays green — 111 passed, 2
-skipped). After ruling: propagate, implement the rulings in the engine, un-skip both
-replays; #9's replay shares DQ-59's shape.
+**No example is queued: the next action is the user ruling on DQ-58 / DQ-60** in
+`notes/decisions-queue.md` — the two Reds left from the 2026-08-15 replay authorings,
+which stopped-and-queued because each committed fixture holds states no forward session
+can produce. **DQ-58** (two facets: a second intent can't be captured before the first
+intent's T15 fires, and the species-B parameterizes edge can never be written on the
+input component — hit by #21, confirmed by #6); **DQ-60** (T16 gaps: no bind-existing
+arm, one-sided `methodIds` edge under T15-before-T16 dispatch, no `description` slot).
+**DQ-59 was ratified 2026-08-16** (T3.5 attach arm — a break-down piece may name an
+existing requirement, whose `answerIds` gains the answer) and is implemented in the
+engine with tests (114 passed, 2 skipped). The draft replay scripts stay parked `it.skip`
+with steps marked (`../appspec-wizard` `src/engine/replay-21.test.ts` on DQ-58;
+`replay-06.test.ts` on DQ-58(b) + DQ-60). After ruling: propagate, implement, un-skip
+both replays; #9's future replay reuses DQ-59's arm.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant
