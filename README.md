@@ -12,10 +12,10 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-17._
 
-**Three Reds await ruling: DQ-60 (the methods layer — the only one blocking work) plus
-the two lighter DQ-62/DQ-63 from the 2026-08-17 replay-#21 walkthrough review. DQ-61
-(wizard-led intake) was ratified and implemented 2026-08-17; every example stays
-`complete` or retired, zero coverage debt.**
+**Two Reds await ruling: DQ-60 (the methods layer — the only one blocking work) and
+DQ-63 (a replay-authoring convention; blocks nothing). DQ-61 (wizard-led intake) and
+DQ-62 (the late-arrival wire arm) were both ratified and implemented 2026-08-17; every
+example stays `complete` or retired, zero coverage debt.**
 
 - **Examples:** #1–#18, #20, and **#21** `complete`; #19 retired `out-of-scope` (DQ-44).
   #21's emitted AppSpec is a **second legitimate realization** of the #5 app (a `group`
@@ -28,18 +28,17 @@ the two lighter DQ-62/DQ-63 from the 2026-08-17 replay-#21 walkthrough review. D
   (DQ-52), component-join (DQ-53), component-merge (DQ-57), and provenance-attach
   (DQ-59) ratified; still stubbed: split/un-join, view revision, field edit/removal,
   the wholly-covered answer.
-- **Decisions queue:** **three open Reds** (DQ-1..59 and DQ-61 ruled): **DQ-60** — T16
-  can't author #6's methods layer (no bind-existing arm for method reuse;
+- **Decisions queue:** **two open Reds** (DQ-1..59, DQ-61, and DQ-62 ruled): **DQ-60** —
+  T16 can't author #6's methods layer (no bind-existing arm for method reuse;
   T15-before-T16 dispatch leaves the component-side `methodIds` edge unwritable; no
-  `description` slot); **DQ-62** — the input-feeds-read wire has no eliciting path once
-  the pair's components formed at different times (the late ordering degrades to the #5
-  compound; the wire is the one unrecoverable piece); **DQ-63** — should replays declare
-  their out-of-loop event dependencies and timing sensitivity. **DQ-61 ratified
-  2026-08-17** (option a): intent intake is **wizard-led** — after each answer's chain
-  drains, T2 re-offers itself ("anything else?") with a ledger-only "that's everything"
-  exit; intake-not-interruption (DQ-52 posture untouched); after the exit, later
-  thoughts go back through the "new line of thought" event, which survives as a
-  mid-chain interrupt; no double-fire.
+  `description` slot); **DQ-63** — should replays declare their out-of-loop event
+  dependencies and timing sensitivity. **DQ-62 ratified 2026-08-17** (option b): T15's
+  late-arrival question gains a **wire arm** — "keep it separate, and wire it" forms the
+  late half of an input/read pair as its own component and queues T11 species B at the
+  input (the DQ-58(b) route reused; the answer pins the input end, T11's answer picks
+  the read; no realization churn on the counterpart), with fork guidance stating the
+  join's open-placeholder cost against the wire's ready-made-primitives payoff; declined
+  wires stay an OQ-flow-4 repair.
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20).
   **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-17.** The flow doc's dated
   update log lives in `archive/wizard-flow-updates.md` (new entries append there).
@@ -47,21 +46,22 @@ the two lighter DQ-62/DQ-63 from the 2026-08-17 replay-#21 walkthrough review. D
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
 milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, and #21 green; #6
-parked `it.skip` on DQ-60 alone** (typecheck + 120 tests green, 1 skipped). The DQ-61
-mechanics are in (`src/templates/t2-intent.ts` answer union + T2→T2 self-queue;
-`src/engine/engine.ts` route + beginChain guard; `src/engine/worklist.ts`
-chain-transparent T2 dispatch), alongside the DQ-58 route/invariant, the DQ-59 attach
-arm, and the DQ-57 combine constructs; replays #1/#2/#3/#5 carry per-round exit steps
-and #21's event is replaced by the re-offer. #6's parked draft predates DQ-61 — its
-re-script folds the exits in. The **`replay-author` subagent**
+parked `it.skip` on DQ-60 alone** (typecheck + 122 tests green, 1 skipped). The DQ-62
+wire arm is in (`src/templates/t15-group.ts` `wire` answer field + choice + guidance;
+`src/engine/engine.ts` `T15→T11` route prefers the pinned input; unit tests cover both
+arrival orders), alongside the DQ-61 intake mechanics (T2 answer union + self-queue,
+chain-transparent dispatch), the DQ-58 route/invariant, the DQ-59 attach arm, and the
+DQ-57 combine constructs; replays #1/#2/#3/#5 carry per-round exit steps and #21's
+event is replaced by the re-offer. #6's parked draft predates DQ-61 — its re-script
+folds the exits in. The **`replay-author` subagent**
 (`.claude/agents/replay-author.md`) authors one replay per run, stopping-and-queuing on
 any unreachable fixture state; its how-to (`../appspec-wizard/docs/replay-authoring.md`)
-carries the DQ-61 re-offer/exit idiom.
+carries the DQ-61 re-offer/exit idiom and the DQ-62 wire-arm answer shape.
 
 **Immediate next action — user rules on DQ-60** (`notes/decisions-queue.md`; options
 laid out per gap, none recommended). Then: promote + propagate, implement the ruling in
-the engine, re-script #6's T16 steps and un-skip it. DQ-62 and DQ-63 can be ruled in
-any order; neither blocks anything.
+the engine, re-script #6's T16 steps and un-skip it. DQ-63 can be ruled any time; it
+blocks nothing.
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant

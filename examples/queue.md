@@ -62,16 +62,16 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No example is queued: the next action is the user ruling on the three open Reds in
+**No example is queued: the next action is the user ruling on the two open Reds in
 `notes/decisions-queue.md`.** The one that blocks work is **DQ-60** — T16 cannot author
 fixture #6's methods layer (no bind-existing arm for method reuse; a one-sided
 `methodIds` edge under T15-before-T16 dispatch; no `description` slot); replay #6 stays
 parked `it.skip` on it alone. After ruling: promote + propagate, implement, re-script
 #6's T16 steps (folding in the DQ-61 exit steps its parked draft predates), un-skip;
-#9's future replay reuses the DQ-59 arm. The other two Reds block nothing: **DQ-62**
-(can the input-feeds-read wire be authored after formation?) and **DQ-63** (must a
-replay declare its out-of-loop event dependencies?), both from the 2026-08-17
-replay-#21 walkthrough review.
+#9's future replay reuses the DQ-59 arm. The other Red blocks nothing: **DQ-63** (must
+a replay declare its out-of-loop event dependencies?), from the 2026-08-17 replay-#21
+walkthrough review. Its sibling **DQ-62 was ratified 2026-08-17** (the late-arrival
+wire arm on T15) and is fully propagated + implemented.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

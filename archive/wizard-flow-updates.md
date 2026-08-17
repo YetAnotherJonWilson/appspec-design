@@ -461,3 +461,16 @@ exit is ledger-only (finding 10); an interrupt's pending T2 is that round's cont
 (no double-fire). Rejected: a visible-but-unprompted affordance (timing stays silent);
 status quo (one-at-a-time builders silently lose the grouping ask). Engine + replay-script
 follow-on pending, tracked in `examples/queue.md`.
+
+**Update 2026-08-17 (DQ-62):** incorporated. T15's late-arrival question gains a **wire
+arm** — "keep it separate, and wire it" — offered when the late requirement is one half of
+an input/read pair whose other half is already a formed component: it forms the late
+requirement's own component and queues T11 (species B) targeted at the input (the DQ-58(b)
+route reused; the answer pins the input end, T11's answer picks the read; the counterpart
+component is untouched — no realization churn). Fork guidance states the join's cost
+(the combined piece lands on the `open` placeholder in practice) against the wire's payoff
+(both halves stay framework primitives; the edge is modeled). Rejected: a doc-computed
+standing species-B trigger (silent at the join fork — the actual exposure — and carries
+the decline-recording convention DQ-58 already rejected) and the status quo (a modeled
+edge whose authorability depended on intent order). Declined wires, and pairs formed with
+no late-arrival T15 firing, stay OQ-flow-4 repairs.

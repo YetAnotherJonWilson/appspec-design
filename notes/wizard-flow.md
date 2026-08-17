@@ -767,8 +767,9 @@ Draws the **`parameterizes`** edge — a component's output supplies a parameter
   - **Trigger:** a `do-ui` input component and the **read it drives** were realized as **separate**
     components (T15 chose two, not one integrated component — the consumer-cardinality criterion).
     Queue-driven, not doc-computed: T15's two-linked answer queues the invocation **targeted at the
-    input component** (DQ-58(b)), and the queued item outlives trigger sweeps on that answer's
-    authority.
+    input component** (DQ-58(b)) — as does T15's late-arrival **wire arm** (DQ-62, 2026-08-17),
+    which pins the input end when one half of the pair formed before the other arrived — and the
+    queued item outlives trigger sweeps on that answer's authority.
   - **Prompt:** "When someone supplies a value in *<this input>*, which read does it drive?"
     *(phrasing TBD)*
   - **Response mode:** `select-from-prior` — pick the consuming read component.
@@ -828,6 +829,20 @@ It runs after a view's requirements are defined and before T12 realizes each com
   the enlarged component renders. Placement stands (T20 triggers only for unplaced components). Whether
   the existing realization can absorb the new job is the user's judgment at the re-ask — the full T12
   menu is open, with `open` as the honest bottom if nothing fits.
+- **Wire (DQ-62, 2026-08-17):** when the late requirement is one half of an input/read pair whose
+  other half is already a formed component (recognized structurally: the late requirement's
+  classified kind + an unwired pure-`do-ui` component — no inference), the question offers a third
+  arm beside new-component and join: **"keep it separate, and wire it"** *(phrasing TBD,
+  OQ-flow-3)* — form the late requirement's own component **and** queue T11 (species B) targeted
+  at the input, the DQ-58(b) route reused. The answer pins the *input* end (the new component when
+  the input arrived late; a named existing component when the read did); T11's select-from-prior
+  picks the read, and `parameterizes` lands on the input either way. No realization churn: unlike
+  the join, the counterpart component is untouched. **Fork guidance** *(phrasing TBD, OQ-flow-3)*:
+  the join's cost is stated where the choice is made — the combined piece falls outside the closed
+  `componentType` set in practice (the T12 open-realization placeholder, #5's accepted shape) —
+  against the wire's payoff (both halves stay ready-made building blocks; the connection is
+  modeled). A wire offered and *declined* is not re-offered — that repair, like un-joining, waits
+  for OQ-flow-4's editing machinery.
 - **Revisable:** joining a later requirement is ratified (DQ-53, above). **Merging two formed
   components is NOT a T15 move** — it is the "combine components" user event (DQ-57, 2026-08-15),
   which wraps them in a `group` component without touching their realizations; T15's trigger cannot

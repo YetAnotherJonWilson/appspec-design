@@ -84,6 +84,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-16 — DQ-59: a later answer attaches to an already-materialized requirement via T3.5's attach arm — a break-down piece may name an existing requirement, whose `answerIds` gains the answer (the provenance-attach sliver of OQ-flow-4)
 - 2026-08-16 — DQ-58: (a) sixth ordering invariant — T15 waits while any T2 is pending (+ the answered-T2 chain hand-off), so one grouping ask can form several intents' components; (b) T15's two-linked answer queues T11 species B targeted at the input component (unparks replay #21)
 - 2026-08-17 — DQ-61: intent intake is wizard-led — after each answer's chain drains, T2 re-offers itself ("anything else this app should do?") with a "that's everything" exit (ledger-only); intake, not interruption (DQ-52 posture untouched); after the exit, later thoughts require the explicit "new line of thought" event, which survives as a mid-chain interrupt
+- 2026-08-17 — DQ-62: the late-arrival grouping question gains a WIRE arm — "keep it separate, and wire it" forms the late half of an input/read pair as its own component and queues T11 species B at the input (the T15→T11 route reused; guidance states the join's placeholder cost at the fork)
+- 2026-08-17 — DQ-63: every replay declares its out-of-loop user events — a REQUIRED header block naming each scripted event, its builder motivation, and any precondition or TIMING-sensitivity; part of a replay's done bar (option (a))
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -4419,3 +4421,126 @@ session, and every existing replay script gains its re-offer steps.
 - `examples/apps/21-feed-viewer-component-merge.md` — phase-1 narrative amended (the
   DQ-58 precedent): the deferring T2 is the chain-drain re-offer, and T15 follows a2's
   exit. **[done 2026-08-17]**
+
+## 2026-08-17 — DQ-62: the late-arrival grouping question gains a wire arm — "keep it separate, and wire it" forms the late component and queues T11 species B at the input
+
+**Surfaced by user review of replay #21's walkthrough (queued 2026-08-17), ratified in
+conversation.** When the second half of an input/read pair arrives *after* the first half's
+component has formed (the builder exited intake with "that's everything" and later fired
+"new line of thought" — the ordering DQ-61 shrinks but does not eliminate), T15's one-vs-two
+question cannot fire: its interesting case needs both requirements coexisting ungrouped, and
+species B is queued only by that question's two-linked answer (DQ-58(b)). The late
+requirement's T15 offered only new-component or join (DQ-53) — so the wired two-component
+shape (#21's phase 1) was unreachable, and the only pair-landing was the join → the single
+open compound. The conversation sharpened the stake: the compound is not merely the plainer
+modeling — in practice it lands on the `open` realization (no closed-set primitive covers
+both jobs, as #5 shows), i.e. a described placeholder the framework cannot derive a render
+for, where the wired shape keeps both halves framework primitives with derived, working
+displays. An ordering accident silently downgraded "the framework builds this for you" to
+"you've described it; nothing builds it," with no warning at the fork.
+
+**The ruling — option (b), a wire arm on the late-arrival T15 question.** When a late
+requirement is one half of an input/read pair whose other half is already a formed
+component, T15's question offers a third arm alongside new-component and join: **"keep it
+separate, and wire it"** *(phrasing TBD, OQ-flow-3)* — form the late requirement's own
+component (the normal formation copy rule) *and* queue T11 species B **targeted at the
+input component**, reusing the DQ-58(b) route and its `routed` stale-sweep exemption
+verbatim. Sub-rulings:
+
+1. **The answer pins the input; T11's answer picks the read.** The arm's answer carries the
+   wire's input end — the newly formed component when the *input* is the late arrival, or
+   the named existing input component when the *read* is — and the queued species-B
+   question's select-from-prior resolves the read end, exactly as in the on-time flow. Both
+   arrival orders are covered; `parameterizes` is always written on the input, by T11, its
+   single writer.
+2. **No realization churn.** Unlike the join, the wire arm touches no existing component:
+   the counterpart keeps its realization and placement; only the new component proceeds to
+   T12/T20 normally.
+3. **Guidance at the fork.** The late-arrival question states both costs where the choice
+   is made *(phrasing TBD, OQ-flow-3)*: joining makes one combined piece the closed
+   componentType set does not cover — the builder describes it themselves and the framework
+   cannot derive its display (T12's ratified open-cost guidance, now surfaced at the moment
+   that leads there) — while wiring keeps both halves ready-made building blocks and
+   records the connection. Structural only; the no-AI line holds — pair recognition is a
+   type-check over the graph (the late requirement's classified kind + an unwired
+   pure-`do-ui` component), and whether the two actually relate is the builder's answer,
+   never inferred.
+
+**Rejected:** **(a) a doc-computed standing trigger** (fire the species-B question whenever
+an unwired input + read coexist, with a "none" answer) — the stronger guarantee for the
+*separate* shape, but silent at the join fork: a builder who joins has no separate input
+left to trigger on and is never warned, so it fails the actual exposure (the misinformed
+join, not the missed wire); it also carries the decline-recording convention (session
+ledger vs. a negative written into the document) and the fires-when-unwanted risk for
+which DQ-58 already rejected a doc-computed species-B arm. **(c) status quo** — a modeled
+structural edge whose authorability depends on when, within a session, the builder happens
+to voice each intent, with the silent placeholder downgrade attached. **Accepted residual
+gap of (b):** a wire offered and declined (or a pair reached with no late-arrival T15
+firing, e.g. across future sessions) stays unrepairable until the OQ-flow-4 editing
+machinery — the same boundary as splitting/un-joining, and the same for (a) once a decline
+is recorded.
+
+### To apply
+
+- `schema/v0.md` — no change (`parameterizes` already holds the component-target species;
+  no new document shape). **[n/a]**
+- `notes/wizard-flow.md` — T15: the wire arm bullet beside the join arm (both orderings,
+  the fork guidance, the OQ-flow-4 residual); T11 species B's trigger clause gains the
+  second queue source. Update-log entry in `archive/wizard-flow-updates.md`. **[done
+  2026-08-17]**
+- `notes/decisions-queue.md` — DQ-62 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`. **[done 2026-08-17]**
+- `../appspec-wizard` — `src/templates/t15-group.ts` (the `wire` answer field, the choice,
+  the guidance sentence); `src/engine/engine.ts` (the `T15→T11` route prefers the wire
+  answer's input); unit tests (both arrival orders reach #21's phase-1 wired shape);
+  `docs/replay-authoring.md` (the T15 answer shape + species-B bullet). Suite: 122
+  passed, 1 skipped (replay #6 parked on DQ-60, unchanged). **[done 2026-08-17]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-17 — DQ-63: every replay declares its out-of-loop user events — a required header block with builder motivation and timing flags
+
+**Surfaced by user review of replay #21's walkthrough (queued 2026-08-17), ratified in
+conversation.** A replay that scripts an out-of-loop user event (`new-line-of-thought`,
+`revisit-fields`, `request-generation`, `combine-components`) is silently asserting "a real
+builder would do this, unprompted, at this exact moment." Replay #21 scripted two events of
+very different character with nothing marking the difference: combine-components (the
+example's purpose, inherently user-initiated per DQ-57) and a mid-chain
+new-line-of-thought whose *timing* — before the first chain drained — was the only way the
+fixture was reachable. That fragility surfaced only in post-hoc review, not at authoring
+time; DQ-61/DQ-62 then dissolved it, but the general gap remained: nothing forces the
+assertion into view when a replay is authored.
+
+**The ruling — option (a), required.** Every replay's header comment ends with a
+`User events (DQ-63):` block — one line per scripted event (multiplicity noted), stating
+(1) the builder action it asserts and why a real person would take it unprompted there,
+and (2) any reachability constraint on *when* it fires: a `precondition:` (must follow
+some state existing; any later moment emits the same document) or a `TIMING:` flag (the
+fixture is reachable only in a specific window). A no-event replay writes `none`. The
+block is part of a replay's done bar — the replay-author agent, which works from the
+how-to, treats a missing or incomplete block as unfinished work. Silence is thereby
+informative: a header with no TIMING flag *means* no timing-sensitive events, because
+every replay was forced to consider the question. A TIMING flag is a design signal at
+authoring time: either the dependence is the example's point, or it is a UX fragility
+worth a DQ (the DQ-61/DQ-62 precedent).
+
+**Rejected:** **(b) declaration in the example doc** — puts the flag one file away from
+the script that makes the assertion, where the authoring agent isn't forced through it;
+**(c) status quo** — the next fragility again surfaces only in later review, if at all;
+**advisory strength** — a bare header would mean either "no events" or "the author didn't
+look," which is exactly the failure mode that let #21's fragility slip through, and
+unenforced conventions erode.
+
+### To apply
+
+- `../appspec-wizard/docs/replay-authoring.md` — the declaration rule (its own section,
+  before dispatch order). **[done 2026-08-17]**
+- `../appspec-wizard/src/engine/replay-0*.test.ts` — one-time sweep: all six existing
+  replays (01, 02, 03, 05, 06, 21) gain the block; none is TIMING-sensitive post-DQ-61
+  (#21's note records the dissolved fragility; #6's notes its pre-DQ-61 draft status).
+  Suite: 122 passed, 1 skipped (replay #6 parked on DQ-60, unchanged). **[done
+  2026-08-17]**
+- `schema/v0.md` / `notes/wizard-flow.md` — no change (an authoring-process convention;
+  no document shape or flow step touched). **[n/a]**
+- `notes/decisions-queue.md` — DQ-63 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`. **[done 2026-08-17]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.

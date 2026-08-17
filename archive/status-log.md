@@ -56,6 +56,28 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-17 — DQ-62 ratified (option b: the late-arrival wire arm) + implemented.**
+Picked up DQ-62 from the queue: once "that's everything" closes intake, a pair's late
+second intent could only *join* the existing component — the wired two-component shape
+(#21's phase 1) was unreachable, and the conversation sharpened what that costs: the
+joined compound lands on the `open` realization in practice (a described placeholder the
+framework can't derive a render for), where the wired shape keeps both halves working
+framework primitives. Ruled **option (b)**: T15's late-arrival question gains a third arm
+— "keep it separate, and wire it" — forming the late component and queueing T11 species B
+at the input (the DQ-58(b) route reused; the answer pins the input end in either arrival
+order, T11's answer picks the read; no realization churn on the counterpart), with fork
+guidance stating the join's placeholder cost against the wire's payoff. Rejected: (a) a
+doc-computed standing trigger (silent at the join fork — the actual exposure — and
+carries the decline-recording convention DQ-58 already rejected) and (c) status quo.
+Declined wires stay an OQ-flow-4 repair, like un-joining. Applied end-to-end same
+session: `decisions.md` entry + index, queue entry archived, `wizard-flow.md` T15 wire
+bullet + T11 trigger clause + update-log entry, engine (`t15-group.ts` `wire` field /
+choice / guidance; `engine.ts` route prefers the pinned input), two end-to-end unit tests
+(read-late and input-late both reach the wired shape), `replay-authoring.md` answer
+shapes. Suite 122 passed, 1 skipped (#6 on DQ-60). Also saved a wording rule to memory:
+"ask" is a verb, "question" is the noun. Queue now holds two Reds: DQ-60 (blocks replay
+#6) and DQ-63 (blocks nothing).
+
 **2026-08-17 — DQ-61 ratified (option a: wizard-led intake) + implemented; DQ-62/DQ-63
 queued.** The session opened with a user-requested walkthrough of replay #21 from the
 builder's chair, which surfaced a UX finding: the replay's target state depended on the
