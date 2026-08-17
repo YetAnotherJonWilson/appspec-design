@@ -3518,3 +3518,46 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
   narration under a4), the replay follows the amended narrative.
 - **Blocks:** replay #21 (draft parked at `../appspec-wizard/src/engine/replay-21.test.ts`,
   skipped, blocked step marked); the species-B leg of the eventual #6 replay.
+
+### DQ-61 — Should intent intake be wizard-led? An "anything else?" ask at chain-drain vs. relying on the unprompted "new line of thought" event
+
+- **Raised by:** user review of replay #21's walkthrough (discussion, not a run) — 2026-08-17
+- **Status:** promoted → decisions.md 2026-08-17
+- **Maps to:** T2's trigger ("user explicitly starting a new line of thought"); the DQ-58(a)
+  invariant (T15 waits while any T2 is pending); the DQ-52 no-wizard-led-interruption
+  posture; the out-of-loop user-event set (now four: new-line-of-thought, generate, DQ-52
+  revisit, DQ-57 combine).
+- **What the review hit:** replay #21's target state is reachable only because the builder
+  fires "new line of thought" *before* the first intent's chain drains. If they don't, T15
+  dispatches at chain-drain, silently forms the input component alone, and the one-vs-two
+  grouping ask (with its ratified guidance) can never fire for that pair — see DQ-62 for
+  what becomes unreachable. Nothing tells the builder the event exists or that its *timing*
+  carries meaning; it is unprompted by design, and a builder cannot be expected to intuit
+  it. Grounding: the inherited builder's intake is a standing, visible **"+ Add
+  Requirement"** panel affordance (`atproto-app-builder` RequirementsPanel) — the redesign
+  turned that into an interrupt whose timing silently matters. Mitigation already on the
+  books: the natural single-sentence phrasing of a paired intent ("pick a handle and see
+  the posts") routes through T3's stated **both** escape (finding 16) and fans out at T3.5,
+  needing no event — the exposure is builders who voice intents one at a time.
+- **Options:**
+  - **(a) Wizard-led "anything else?"** — after an answer's chain drains, before
+    formation-stage items dispatch, T2 re-offers itself as a direct question ("Is there
+    anything else this app should do?" / "that's everything"). The DQ-58(a) invariant
+    already does the waiting (a pending T2 holds T15 back), so no new sequencing rule; the
+    event survives as an *interrupt* (answer early, mid-chain) rather than the only door.
+    Costs: one more ask per intent in every session; needs an explicit "that's everything"
+    exit so sessions can drain; must be squared with the DQ-52 posture (arguably ordinary
+    intake, not an interruption of it — the ruling should say so explicitly either way).
+  - **(b) Keep the event unprompted but make it visible** — a standing "+ add another
+    thought" affordance shown during chains (the inherited panel's shape, no new ask).
+    Costs: still relies on the builder noticing and knowing they *should*; the timing
+    sensitivity remains silent.
+  - **(c) Status quo** — rely on the finding-16 "both" escape for the common phrasing and
+    on after-the-fact repair (DQ-62) for the rest. Costs: one-at-a-time builders silently
+    lose the grouping choice and its guidance.
+- **At stake:** whether component-grouping outcomes depend on the unprompted timing of an
+  undiscoverable event; the realism of every multi-intent replay; the intake shape of every
+  future session.
+- **What would resolve it:** a ruling on whether T2 re-offers itself at chain-drain (and
+  its exit), or the event stays the only door with what visibility.
+- **Blocks:** nothing parked; interacts with DQ-62 (each shrinks the other's exposure).

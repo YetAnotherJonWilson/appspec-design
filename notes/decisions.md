@@ -83,6 +83,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-14 — Structural guidance part on templates: T15 voices the consumer-cardinality criterion, T12 states the open-realization render cost (no-AI line holds; guidance accretes from examples)
 - 2026-08-16 — DQ-59: a later answer attaches to an already-materialized requirement via T3.5's attach arm — a break-down piece may name an existing requirement, whose `answerIds` gains the answer (the provenance-attach sliver of OQ-flow-4)
 - 2026-08-16 — DQ-58: (a) sixth ordering invariant — T15 waits while any T2 is pending (+ the answered-T2 chain hand-off), so one grouping ask can form several intents' components; (b) T15's two-linked answer queues T11 species B targeted at the input component (unparks replay #21)
+- 2026-08-17 — DQ-61: intent intake is wizard-led — after each answer's chain drains, T2 re-offers itself ("anything else this app should do?") with a "that's everything" exit (ledger-only); intake, not interruption (DQ-52 posture untouched); after the exit, later thoughts require the explicit "new line of thought" event, which survives as a mid-chain interrupt
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -4344,3 +4345,77 @@ carries per-item routed targets, and the dispatcher's chain state is written by 
 - Replay #6 — its species-B divergence (the search inputs) is now scriptable once DQ-60
   rules on the methods layer; the same route serves it unchanged.
 - `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-17 — DQ-61: intent intake is wizard-led — T2 re-offers itself at chain-drain ("anything else?"), with a "that's everything" exit
+
+**Surfaced by user review of replay #21's walkthrough (queued 2026-08-17), ratified in
+conversation.** The #21 target state is reachable only because the builder fires "new line
+of thought" *before* the first intent's chain drains — an unprompted action whose *timing*
+silently governs whether T15's one-vs-two grouping ask (and its ratified guidance) can ever
+fire for the pair. Nothing tells the builder the event exists or that timing matters; the
+inherited builder's intake was a standing, visible "+ Add Requirement" panel affordance
+(`atproto-app-builder` RequirementsPanel), and the redesign had turned it into an interrupt
+a builder cannot be expected to intuit. Mitigation already on the books (noted, not relied
+on): a paired intent phrased in one sentence routes through T3's stated **both** escape
+(finding 16) and fans out at T3.5 with no event needed.
+
+**The ruling — option (a), wizard-led re-offer.** After an answer's chain drains — before
+formation-stage items dispatch — **T2 re-offers itself as a direct question**: "Is there
+anything else this app should do?" *(phrasing TBD, OQ-flow-3)*, with a **"that's
+everything"** exit. One invocation, two outcomes: free text captures the next intent (a
+normal T2 answer — the Answer node is created and the DQ-58 chain hand-off gives its chain
+the floor); "that's everything" retires the invocation. Four sub-rulings:
+
+1. **Intake, not interruption.** The DQ-52 no-wizard-led-interruption posture governs
+   proactive offers of *evolution* events and is untouched — an end-of-chain intake
+   re-offer is the session's normal forward motion, not an interruption of it.
+2. **The exit closes wizard-led intake.** The re-offer fires after each chain until the
+   builder answers "that's everything"; after that, a later thought requires the explicit
+   "new line of thought" event again — the out-of-loop events are the door, as today.
+3. **Ledger-only.** "That's everything" (and the re-offer invocation itself) mutate
+   nothing in the document — a session asked/answered-ledger outcome (finding 10), like
+   T0's answer and a declined T10 default.
+4. **No double-fire.** If the builder interrupts a chain with "new line of thought," that
+   pending T2 *is* the intake continuation — no additional chain-drain re-offer is queued
+   for that round. The event survives as what it honestly is: a way to interrupt early,
+   no longer the only door.
+
+**Mechanics (no new sequencing machinery).** Answering a T2 with intent text queues the
+re-offer T2 at its chain's tail; depth-first dispatch (DQ-50) drains the chain first, and
+worklist invariant 6 (DQ-58(a) — T15 waits while any T2 is pending) already holds grouping
+back while the re-offer is pending, so the one-vs-two ask keeps firing only when every
+voiced intent is in. The intake-opening T2 (queued by T1) is unchanged; only re-offers
+carry the "anything else?" framing.
+
+**Rejected:** **(b) visible but unprompted** — a standing "+ add another thought"
+affordance shown during chains (the inherited panel's shape) still relies on the builder
+noticing it and knowing that timing matters; the trap shrinks but stays silent. **(c)
+status quo** — the finding-16 escape covers only single-sentence phrasings; builders who
+voice intents one at a time silently lose the grouping choice, recoverable only as far as
+DQ-62 (still open) allows. Accepted cost of (a): one extra ask per intent in every
+session, and every existing replay script gains its re-offer steps.
+
+### To apply
+
+- `schema/v0.md` — no change (ledger-only; no document-shape consequence). **[n/a]**
+- `notes/wizard-flow.md` — T2: the re-offer trigger arm, the exit, sub-rulings 2–4;
+  *Two layers*: invariant-6 note (the re-offer rides it) + ledger example list gains the
+  exit. Update-log entry in `archive/wizard-flow-updates.md`. **[done 2026-08-17]**
+- `notes/decisions-queue.md` — DQ-61 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`; DQ-62's cross-reference updated. **[done
+  2026-08-17]**
+- `../appspec-wizard` — engine: `src/templates/t2-intent.ts` (the answer union — intent
+  text or `{done:true}` — and the T2→T2 self-queue), `src/engine/engine.ts` (the `T2→T2`
+  route; `beginChain` only on a created answer; `Worklist.enqueue`'s dedup doubles as the
+  no-double-fire guard), `src/engine/worklist.ts` (dispatching a T2 moves no floor — the
+  exit is chain-transparent, preserving DQ-58's T15-on-the-later-chain shape). Replays
+  #1/#2/#3/#5 gained a `{done:true}` exit per intent round (their events stay — the
+  post-exit door); **#21 dropped its new-line-of-thought event** (the re-offer captures
+  a2) plus one exit before T15. Unit tests added (no-double-fire; chain-transparent
+  dispatch); `docs/replay-authoring.md` updated (re-offer rule, exit idiom — and its stale
+  pre-DQ-58 species-B bullet corrected). Suite: 120 passed, 1 skipped — replay #6 stays
+  parked on DQ-60; its draft predates DQ-61 and the re-script folds the exits in.
+  **[done 2026-08-17]**
+- `examples/apps/21-feed-viewer-component-merge.md` — phase-1 narrative amended (the
+  DQ-58 precedent): the deferring T2 is the chain-drain re-offer, and T15 follows a2's
+  exit. **[done 2026-08-17]**

@@ -56,6 +56,37 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-17 — DQ-61 ratified (option a: wizard-led intake) + implemented; DQ-62/DQ-63
+queued.** The session opened with a user-requested walkthrough of replay #21 from the
+builder's chair, which surfaced a UX finding: the replay's target state depended on the
+*unprompted, timing-critical* "new line of thought" event — a builder could not be
+expected to intuit it, and missing it silently forfeits T15's one-vs-two grouping ask.
+Three Reds queued from the review: DQ-61 (should intake be wizard-led?), DQ-62 (the
+input-feeds-read wire has no after-formation eliciting path — the late ordering degrades
+to the #5 compound, recoverable except for the wire), DQ-63 (replay authoring should
+declare out-of-loop event dependencies and timing sensitivity). **The user ruled DQ-61 as
+option (a)** with four sub-rulings: after each answer's chain drains T2 **re-offers
+itself** ("is there anything else this app should do?") with a "that's everything" exit;
+it is *intake, not interruption* (the DQ-52 posture governs evolution-event offers only);
+the exit closes wizard-led intake — later thoughts require the explicit event again,
+which survives as a mid-chain interrupt; the exit is **ledger-only** (finding 10); an
+interrupt's pending T2 is that round's continuation (**no double-fire**). Mechanics ride
+existing machinery: the re-offer queues at the answered T2's chain tail and invariant 6
+(DQ-58(a)) already holds T15 behind it. Promoted + propagated same session (decisions.md
+entry; flow doc T2 + *Two layers* + ledger list; update-log entry in the archive; #21's
+narrative amended per the DQ-58 precedent; schema untouched by the ruling's own terms).
+**Engine implemented:** `t2-intent.ts` answer union + T2→T2 self-queue; `engine.ts`
+route + beginChain-only-on-created-answer; `worklist.ts` — dispatching a T2 moves no
+floor (the exit is *chain-transparent*, preserving DQ-58's T15-on-the-later-chain
+shape); `Worklist.enqueue`'s dedup doubles as the no-double-fire guard. Replays
+re-scripted: #1/#2/#3/#5 gained a `{done:true}` exit per intent round (their events stay
+as the post-exit door); **#21 dropped its event** — the re-offer captures a2, the
+wizard-led form of the deferral. Two new unit tests (no-double-fire; chain-transparent
+dispatch); `docs/replay-authoring.md` updated (re-offer rule, exit idiom, and its stale
+pre-DQ-58 species-B bullet corrected). **Suite: 120 passed, 1 skipped** (#6 parked on
+DQ-60; its draft predates DQ-61 — the re-script folds the exits in). Next: rule DQ-60
+(blocking); DQ-62/DQ-63 open, non-blocking.
+
 **2026-08-16 (second session) — DQ-58 ratified (a2 + b1) + implemented; replay #21
 un-skipped and green.** The user ruled both facets in conversation: **(a) option a2** — a
 sixth worklist ordering invariant, *T15 waits while any T2 is pending* (the mirror of the

@@ -5,6 +5,27 @@ verbatim. These accreted one entry per run and largely duplicate the Slate table
 rows and `archive/status-log.md`; they are kept for the occasional nuance recorded nowhere
 else. Newest first, as they stood.
 
+**No example is queued: the next action is the user ruling on DQ-60** in
+`notes/decisions-queue.md` — the last Red from the 2026-08-15 replay authorings: T16
+cannot author fixture #6's methods layer (no bind-existing arm for method reuse; a
+one-sided `methodIds` edge under T15-before-T16 dispatch; no `description` slot).
+**DQ-58 and DQ-59 are both ratified and implemented** (2026-08-16): DQ-58 added worklist
+invariant 6 (T15 waits while any T2 is pending, + the answered-T2 chain hand-off) and
+routes T11 species B at the input component — **replay #21 is un-skipped and green**
+(suite: 118 passed, 1 skipped). Replay #6 stays parked `it.skip` on DQ-60 alone — its
+DQ-58(b) and DQ-59 divergences are now scriptable. After ruling: propagate, implement,
+re-script #6's T16 steps, un-skip; #9's future replay reuses the DQ-59 arm.
+
+**DQ-61 is ratified, propagated, and implemented (2026-08-17):** intent intake is
+wizard-led — after each answer's chain drains, T2 re-offers itself ("Is there anything
+else this app should do?") with a ledger-only "that's everything" exit; "new line of
+thought" survives as a mid-chain interrupt and the post-exit door (decisions.md
+2026-08-17, incl. the engine detail). Replays #1/#2/#3/#5 gained per-round exits, #21
+dropped its event (the re-offer captures a2) — **suite: 120 passed, 1 skipped** (replay
+#6 stays parked on DQ-60; its draft predates DQ-61 and the re-script folds the exits in).
+**DQ-62 and DQ-63 are queued** from the same replay-#21 walkthrough review (the
+after-formation wire ask; the replay event-dependency declaration convention).
+
 **Immediate next action (2026-08-01): no example is runnable or blocked — the active work is roadmap C4,
 building the new wizard (plan + findings in `builder/`; the code in the sibling `../appspec-wizard` repo,
 private/local-only, as of 2026-07-11). Step 2 (the template catalog) is DONE — 26 modules in

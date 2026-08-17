@@ -122,9 +122,10 @@ for exactly this shape; the co-spec names no ids.
   unchanged). App metadata (DQ-48): `app.name = "Bluesky Feed Viewer"`,
   `app.description = "Shows posts from a chosen Bluesky handle/feed, read from the public
   Bluesky appview. Owns no data."` (the #5 app, verbatim from its committed document).
-- **T2 ×2** — Answers verbatim from the co-spec/#5 Definition; the builder signals the
-  second line of thought right after the first, so its T2 sits pending through a1's chain
-  and is captured the moment that chain reaches grouping:
+- **T2 ×2** — Answers verbatim from the co-spec/#5 Definition; a1's answer queues the
+  chain-drain re-offer (amended 2026-08-17, DQ-61 — originally narrated as the builder
+  signaling a new line of thought), so a pending T2 sits through a1's chain and captures
+  a2 the moment that chain reaches grouping:
   - `a1` — "The user picks a handle."
   - `a2` — "The app reads that account's posts from the public Bluesky appview and
     displays them."
@@ -142,7 +143,8 @@ for exactly this shape; the co-spec names no ids.
   the co-spec's "read from the public Bluesky appview"). T17 not queued (not an owned
   type).
 - **T15** — the one-vs-two ask, dispatched on a2's chain once both intents' chains have
-  drained (DQ-58), guidance shown (the consumer-cardinality criterion voices
+  drained and a2's re-offer is answered "that's everything" (DQ-58; DQ-61's exit is
+  chain-transparent), guidance shown (the consumer-cardinality criterion voices
   the one-integrated default). **The builder overrides to two separate components** — the
   co-spec's phase-1 directive; overriding the pre-answer is T15's ratified surface.
   Forms:

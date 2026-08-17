@@ -83,7 +83,9 @@ whatever else is pending:
   several intents (#21's two-component formation). Single-intent sessions are unchanged.
   Alongside it, **answering T2 hands the dispatch floor to the chain it begins** (T2 is
   the chain source — DQ-50's own definition), so the no-longer-deferred T15 cannot
-  dispatch ahead of the new intent's first follow-up.
+  dispatch ahead of the new intent's first follow-up. The DQ-61 chain-drain re-offer
+  (2026-08-17) is a pending T2 for this invariant's purposes — wizard-led intake holds
+  grouping back through the same rule, no new machinery.
 
 Otherwise, within a chain, invocations dispatch **in the order they were queued** — first
 queued, first asked; the invariants above are overrides of that order, not instances of it
@@ -96,7 +98,8 @@ entered) are sequential enough to draw as flowcharts.
 
 Not all interview state is document state (finding 10, decisions.md 2026-07-23).
 Outcomes that legally change nothing in the document — a declined default (T10), a
-confirmed pre-fill (T4/T5), an "anything else?" answered *nothing* (T11), the manual
+confirmed pre-fill (T4/T5), an "anything else?" answered *nothing* (T11), an intake
+re-offer answered "that's everything" (T2, DQ-61), the manual
 origin default (T17), an answer classified to no requirement (T3) — live in a
 session-owned **asked/answered ledger**, keyed by template invocation, that keeps
 their triggers from re-firing. The engine owns the ledger's lifecycle and **persists
@@ -193,14 +196,28 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 
 ### T2 — Capture a free-text intent  *(extrapolated; required to produce Answer nodes)*
 
-- **Trigger:** spec needs a new Answer node (initial intake, or user explicitly
-  starting a new line of thought).
+- **Trigger:** spec needs a new Answer node — initial intake (queued by T1), the
+  **chain-drain re-offer** (DQ-61, decisions.md 2026-08-17: answering a T2 with intent
+  text queues the next T2 at its chain's tail, so it dispatches once the chain drains),
+  or the user explicitly starting a new line of thought (which survives as a mid-chain
+  *interrupt*, no longer the only door; an interrupt's pending T2 **is** that round's
+  intake continuation — no additional re-offer is queued, the DQ-61 no-double-fire rule).
 - **Prompt:** archetype-tuned. For `do-led`: "In your own words — what's something a
   user should be able to *do* in this app?" For `know-led`: "…what should a user be
-  able to *learn or look up*?" *(phrasing TBD)*
-- **Response mode:** `free-text`.
-- **Mutation:** creates an Answer node carrying the verbatim text.
-- **Queues:** T3.
+  able to *learn or look up*?" Re-offers carry the continuation framing instead: "Is
+  there anything else this app should do?" *(phrasing TBD)*
+- **Response mode:** `free-text`, plus — on re-offers only — a **"that's everything"**
+  exit (`closed-choice` escape). The exit **closes wizard-led intake**: no further
+  re-offer is queued, and a later thought requires the explicit "new line of thought"
+  event again (DQ-61 sub-ruling 2). The re-offer is *intake, not interruption* — the
+  DQ-52 no-wizard-led-interruption posture governs proactive offers of evolution events
+  and is untouched.
+- **Mutation:** intent text creates an Answer node carrying it verbatim; "that's
+  everything" mutates **nothing** — a session asked/answered-ledger outcome
+  (finding 10).
+- **Queues:** T3 (for a created Answer, whose chain takes the floor — the DQ-58
+  hand-off); the next re-offer T2 rides the created Answer's chain tail. Nothing on the
+  exit.
 
 ### T3 — Classify the answer, by structural questions (never by naming the type)  *(grounded — decisions.md 2026-05-21, four-category refactor 2026-05-31)*
 

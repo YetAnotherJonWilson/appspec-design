@@ -123,6 +123,81 @@ linked OQ/P, without replaying the run.
   species-B `parameterizes` edge on c-place-search — was DQ-58's facet (b), ratified
   2026-08-16 (T15 routes T11 at the input); #6's re-script picks it up for free.
 
+### DQ-62 — Can the input-feeds-read wire (T11 species B) be authored after formation? The late-second-intent ordering makes the wired two-component shape unreachable
+
+- **Raised by:** user review of replay #21's walkthrough (discussion, not a run) — 2026-08-17
+- **Maps to:** T11 species B's trigger (queue-driven per DQ-58(b) — routed only by T15's
+  two-linked answer); T15's join arm (DQ-53); the OQ-flow-4 evolution family (late
+  structure on formed components).
+- **Status:** queued
+- **What the review hit:** if the second intent of an input/read pair arrives *after* the
+  first intent's component has formed (the builder never fired, or late-fired, "new line of
+  thought" — DQ-61), T15's one-vs-two ask cannot fire: its interesting case needs both
+  requirements coexisting ungrouped, and species B is queued *only* by that ask's
+  two-linked answer (DQ-58(b) — T11's own trigger computes species-A list targets only).
+  Consequence: no forward path reaches the two-separate-components-plus-`parameterizes`
+  shape (#21's phase-1 graph). The only in-wizard landing is the DQ-53 join arm → cleared
+  realization → re-ask → the single open compound (#5's shape) — a legitimate realization
+  of the app, but the *richer* one (derived list render + modeled wire) is lost with no
+  in-wizard repair. The wire is the one genuinely unrecoverable piece; everything else
+  about a missed grouping degrades gracefully.
+- **Options:**
+  - **(a) Doc-computed species-B trigger** — an input component realized separately, a
+    read component it could drive, no edge between them → fire the "which read does this
+    drive?" ask (with a "none" answer). Makes ordering not matter at all. Costs: must be
+    reconciled with DQ-58(b)'s queue-driven rationale (that ruling solved *targeting*; a
+    doc-computed trigger must decide where a "none" answer is recorded so the ask doesn't
+    re-fire — session ledger vs. document state); risks asking about pairs that were
+    deliberately left unwired.
+  - **(b) A wire arm on the late-arrival T15 ask** — when a late requirement's formation
+    ask offers the DQ-53 join, add "keep it separate, and wire it": form the new component
+    and queue species B targeted at the input. Costs: covers only arrivals through T15
+    (a pair *both* formed long ago stays unwireable); needs both orderings handled (input
+    arriving second vs. read arriving second — species B's mutation writes on the input).
+  - **(c) Status quo** — late arrivals reach only the compound shape; the wire is
+    repairable only by the eventual direct-edit tools / fresh-session-over-existing-app
+    machinery (OQ-flow-4). Costs: a modeled edge whose authorability depends on intent
+    order within a session.
+- **At stake:** ordering-robustness of a modeled structural edge; whether both legitimate
+  realizations of an input/read app stay reachable regardless of when the builder voices
+  which intent.
+- **What would resolve it:** a ruling picking the trigger shape (doc-computed vs. a T15
+  arm vs. deferred to editing tools), including where a declined wire is recorded.
+- **Blocks:** nothing parked; DQ-61 (ratified 2026-08-17 — the wizard-led intake
+  re-offer) shrinks how often this ordering occurs but does not eliminate it: a builder
+  who answers "that's everything" and later voices the pair's second intent lands here.
+
+### DQ-63 — Replay-authoring convention: must a replay declare its out-of-loop user-event dependencies (and their timing sensitivity)?
+
+- **Raised by:** user review of replay #21's walkthrough (discussion, not a run) — 2026-08-17
+- **Status:** queued
+- **Maps to:** the replay-authoring how-to (`../appspec-wizard/docs/replay-authoring.md`);
+  DQ-51 (scripted events are deterministic under pair-by-id compare — determinism is not
+  the issue; *discoverability* is).
+- **What the review hit:** replay #21 depends on two out-of-loop user events, of very
+  different character, and nothing marks the difference: **combine-components** (the
+  example's purpose; inherently user-initiated by DQ-57 ruling 1 — unproblematic) and
+  **new-line-of-thought** (an accidental fragility: the target state is reachable only if
+  the event fires before the first chain drains — DQ-61/DQ-62). The fragility surfaced
+  only in post-hoc review of the walkthrough, not at authoring time. A replay that scripts
+  an event is silently asserting "a real builder would do this, unprompted, at this exact
+  moment" — an assertion worth making visible.
+- **Options:**
+  - **(a) Required declaration in the replay** — the how-to gains a rule: every replay's
+    header comment lists the out-of-loop events it scripts, and flags any whose *timing*
+    (not just occurrence) is what makes the fixture reachable; the replay-author agent
+    checks it.
+  - **(b) Declaration in the example doc instead/also** — the flag lives in the example
+    `.md` (co-spec / coverage notes), where session-shape assumptions are already
+    discussed, and the replay header just points there.
+  - **(c) Status quo** — event dependencies stay implicit in the script's step list.
+- **At stake:** whether UX fragilities of the kind DQ-61/DQ-62 name are surfaced when a
+  replay is authored, instead of discovered in later review.
+- **What would resolve it:** a ruling on where the declaration lives (replay header, example
+  doc, or both) and whether it is required or advisory; then a one-time sweep of existing
+  replays.
+- **Blocks:** nothing parked; purely an authoring-process convention.
+
 ## Resolved (index)
 
 Full entries — the options considered, what was at stake, what each blocked — live verbatim
@@ -185,3 +260,4 @@ queue.
 - DQ-57 — The merge event: how does a session unify two already-realized, already-placed components into one?
 - DQ-59 — How does a later answer attach to an already-materialized requirement? (fixture #6's `r2.answerIds: ["a2","a3"]`)
 - DQ-58 — Fixture #21 is unreachable by any forward engine session: (a) a second intent cannot be captured before the first intent's grouping step fires, and (b) the "input feeds a read" edge can never be written on the input component
+- DQ-61 — Should intent intake be wizard-led? An "anything else?" ask at chain-drain vs. relying on the unprompted "new line of thought" event

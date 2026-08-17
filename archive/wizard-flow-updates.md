@@ -444,3 +444,20 @@ menu surface); doc-aware species-B queueing with two T15 firings (re-narrates th
 committed session, doubles the guidance). Rejected on (b): a doc-computed species-B
 trigger arm (can fire where no wire is wanted); re-pointing the answer at the read while
 mutating the named input (asked and mutated components diverge — no other template does).
+
+**Update 2026-08-17 (DQ-61 — wizard-led intake: the T2 chain-drain re-offer; user review
+of replay #21's walkthrough, ratified in conversation):** incorporated. The #21 target was
+reachable only if the builder fired "new line of thought" *before* the first intent's
+chain drained — an unprompted action whose timing silently decided whether T15's
+one-vs-two ask could ever fire; the inherited builder's intake had been a standing visible
+"+ Add Requirement" affordance. Ratified: after an answer's chain drains, **T2 re-offers
+itself** ("Is there anything else this app should do?") with a **"that's everything"**
+exit. The re-offer is queued at the answered T2's chain tail, so depth-first dispatch
+drains the chain first and invariant 6 (T15 waits while any T2 is pending) holds grouping
+back through it — no new machinery. Sub-rulings: intake, not interruption (the DQ-52
+posture governs evolution-event offers only); the exit closes wizard-led intake — later
+thoughts require the explicit event again, which survives as a mid-chain interrupt; the
+exit is ledger-only (finding 10); an interrupt's pending T2 is that round's continuation
+(no double-fire). Rejected: a visible-but-unprompted affordance (timing stays silent);
+status quo (one-at-a-time builders silently lose the grouping ask). Engine + replay-script
+follow-on pending, tracked in `examples/queue.md`.

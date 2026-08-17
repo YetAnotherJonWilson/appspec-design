@@ -10,17 +10,17 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-16._
+_Updated 2026-08-17._
 
-**One Red awaits ruling (DQ-60, the methods layer) — the last of the three Reds the
-2026-08-15 replay authorings queued. DQ-58 was ratified and implemented 2026-08-16 and
-replay #21 is green; DQ-59 likewise. Every example stays `complete` or retired, zero
-coverage debt.**
+**Three Reds await ruling: DQ-60 (the methods layer — the only one blocking work) plus
+the two lighter DQ-62/DQ-63 from the 2026-08-17 replay-#21 walkthrough review. DQ-61
+(wizard-led intake) was ratified and implemented 2026-08-17; every example stays
+`complete` or retired, zero coverage debt.**
 
 - **Examples:** #1–#18, #20, and **#21** `complete`; #19 retired `out-of-scope` (DQ-44).
   #21's emitted AppSpec is a **second legitimate realization** of the #5 app (a `group`
-  over two preserved children); its committed fixture is now **proven re-enactable** by
-  the green replay. The frozen Slate's history rows live in `archive/slate-history.md`.
+  over two preserved children); its committed fixture is proven re-enactable by the
+  green replay. The frozen Slate's history rows live in `archive/slate-history.md`.
 - **Coverage:** `notes/coverage-matrix.md` at **zero open debt**; newest axis
   **`evolution:combine-group`** opened + ticked by #21 (parameterizes-species ownership
   stays with #6).
@@ -28,32 +28,40 @@ coverage debt.**
   (DQ-52), component-join (DQ-53), component-merge (DQ-57), and provenance-attach
   (DQ-59) ratified; still stubbed: split/un-join, view revision, field edit/removal,
   the wholly-covered answer.
-- **Decisions queue:** **one open Red** (DQ-1..59 ruled): **DQ-60** — T16 can't author
-  #6's methods layer (no bind-existing arm for method reuse; T15-before-T16 dispatch
-  leaves the component-side `methodIds` edge unwritable; no `description` slot).
-  **DQ-58 ratified 2026-08-16** (a2 + b1): worklist **invariant 6** — T15 waits while
-  any T2 is pending, plus the answered-T2 chain hand-off (T2 is the chain source) — so
-  one grouping ask forms several intents' components; and T15's two-linked answer routes
-  T11 species B **targeted at the input component**, whose answer writes the
-  `parameterizes` edge there.
+- **Decisions queue:** **three open Reds** (DQ-1..59 and DQ-61 ruled): **DQ-60** — T16
+  can't author #6's methods layer (no bind-existing arm for method reuse;
+  T15-before-T16 dispatch leaves the component-side `methodIds` edge unwritable; no
+  `description` slot); **DQ-62** — the input-feeds-read wire has no eliciting path once
+  the pair's components formed at different times (the late ordering degrades to the #5
+  compound; the wire is the one unrecoverable piece); **DQ-63** — should replays declare
+  their out-of-loop event dependencies and timing sensitivity. **DQ-61 ratified
+  2026-08-17** (option a): intent intake is **wizard-led** — after each answer's chain
+  drains, T2 re-offers itself ("anything else?") with a ledger-only "that's everything"
+  exit; intake-not-interruption (DQ-52 posture untouched); after the exit, later
+  thoughts go back through the "new line of thought" event, which survives as a
+  mid-chain interrupt; no double-fire.
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20).
-  **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-16.** The flow doc's dated
+  **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-17.** The flow doc's dated
   update log lives in `archive/wizard-flow-updates.md` (new entries append there).
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
 milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, and #21 green; #6
-parked `it.skip` on DQ-60 alone** (its DQ-58(b)/DQ-59 divergences are now scriptable;
-typecheck + 118 tests green, 1 skipped). The DQ-58 mechanics are in
-(`src/engine/worklist.ts` invariant 6 + `beginChain`; `src/engine/engine.ts` T15→T11
-route + `routed` sweep exemption), as are the DQ-59 attach arm and the DQ-57 combine
-constructs. The **`replay-author` subagent** (`.claude/agents/replay-author.md`) authors
-one replay per run, stopping-and-queuing on any unreachable fixture state.
+parked `it.skip` on DQ-60 alone** (typecheck + 120 tests green, 1 skipped). The DQ-61
+mechanics are in (`src/templates/t2-intent.ts` answer union + T2→T2 self-queue;
+`src/engine/engine.ts` route + beginChain guard; `src/engine/worklist.ts`
+chain-transparent T2 dispatch), alongside the DQ-58 route/invariant, the DQ-59 attach
+arm, and the DQ-57 combine constructs; replays #1/#2/#3/#5 carry per-round exit steps
+and #21's event is replaced by the re-offer. #6's parked draft predates DQ-61 — its
+re-script folds the exits in. The **`replay-author` subagent**
+(`.claude/agents/replay-author.md`) authors one replay per run, stopping-and-queuing on
+any unreachable fixture state; its how-to (`../appspec-wizard/docs/replay-authoring.md`)
+carries the DQ-61 re-offer/exit idiom.
 
 **Immediate next action — user rules on DQ-60** (`notes/decisions-queue.md`; options
 laid out per gap, none recommended). Then: promote + propagate, implement the ruling in
-the engine, re-script #6's T16 steps and un-skip it (#9's future replay reuses DQ-59's
-attach arm and the DQ-58 route).
+the engine, re-script #6's T16 steps and un-skip it. DQ-62 and DQ-63 can be ruled in
+any order; neither blocks anything.
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant
