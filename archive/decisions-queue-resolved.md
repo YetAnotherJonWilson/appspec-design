@@ -3426,3 +3426,95 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
   then scripts the step.
 - **Blocks:** replay #6 (draft parked at `../appspec-wizard/src/engine/replay-06.test.ts`,
   skipped, blocked steps marked); replay #9 when it comes.
+
+### DQ-58 — Fixture #21 is unreachable by any forward engine session: (a) a second intent cannot be captured before the first intent's grouping step fires, and (b) the "input feeds a read" edge can never be written on the input component
+
+- **Raised by:** replay #21 (feed viewer component merge) — 2026-08-15
+- **Status:** promoted → `decisions.md` 2026-08-16. **Resolution: a2 + b1** — (a) a sixth ordering invariant, T15 waits while any T2 is pending (the invariant-4 mirror), plus the answered-T2 chain hand-off (T2 is the chain source), so one T15 dispatched on the later intent's chain forms both components; (b) T15's two-linked answer queues T11 species B targeted at the input component (`routed`, sweep-exempt), whose answer writes the edge there. Engine + tests landed same day; replay #21 un-skipped and green.
+- **Maps to:** facet (a) — the DQ-50 worklist-ordering ground (the "one line of thought
+  drains before the next begins" rule) and T15's dispatch invariants; facet (b) — the
+  T11 species-B (component-target `parameterizes`) contract from DQ-24, first committed
+  in fixture #21 and also needed by #6's search inputs.
+- **What the run hit:** The #21 co-spec narrates a session where the builder gives both
+  intents up front ("the user picks a handle"; "the app reads … and displays them"), and
+  only then does the wizard ask how to group the first intent's requirement into
+  components — one T15 ask, answered "two linked components", naming both
+  `c-handle-picker` and `c-feed`. The engine cannot re-enact that shape, and even when the
+  shape is forced, the parameter edge cannot be written:
+  1. *Intake.* After the first intent (a1) is answered, its chain — classify (T3),
+     granularity (T3.5), confirm (T4), then group (T15) — runs to completion before a
+     second intent question can dispatch. The "new line of thought" event fired while an
+     intent question is already pending is absorbed (afterwards the pending queue is
+     empty); fired after a1 is answered, its T2 waits behind the whole chain. The run's
+     concrete block: at step 8 the script expected the second T2 and got
+     `the engine asks T15:r1 — pending: [T2:]`. At that point `r2` does not exist, so the
+     T15 answer cannot honestly name `c-feed` (the formation copy of `dt-post` onto the
+     feed's bindings needs `r2.dataTypeIds`, written later by T6), and the species-B queue
+     condition — one T15 answer holding a pure `do-ui` group *and* a read group — can
+     never be satisfied in any session where the input and the read come from different
+     answers.
+  2. *The edge.* A probe run deferred the early T15 with an empty answer (`groups: []` —
+     accepted by the engine; the requirement stays unbound and the later T15:r2 then
+     forms both components correctly and queues T11). Even so, the engine's only T11
+     invocation targets the *list*: at the probe's step 18 the script expected
+     `T11:c-handle-picker` and got `the engine asks T11:c-feed — pending:
+     [T20:c-handle-picker, T20:c-feed]`, and after answering it (species A, "nothing") no
+     input-targeted T11 ever dispatched. T11's trigger computes only species-A targets
+     (collection-bound lists); the item T15 queues resolves to that same target; and T11's
+     mutate writes `parameterizes` on its target. So the fixture's committed
+     `c-handle-picker.parameterizes = "c-feed"` — the species-B edge on the input,
+     pointing at its consumer, which is also the template's own documented semantics —
+     cannot be produced by any legal answer. (Answering the c-feed-targeted ask with the
+     species-B shape would write a self-edge on the feed.) The empty-`groups` defer
+     itself matches no option on T15's menu and no narrated builder turn, so scripting it
+     would invent interview content — it is a probe, not a path.
+- **Options:**
+  - *Facet (a) — how a forward session reaches the one-T15-forms-both shape:*
+    - **a1. Intake-first dispatch.** Let `new-line-of-thought` during intake queue a
+      second T2 that dispatches before the first answer's chain (the co-spec's "T2 ×2
+      intake"). Cost: pierces the ratified DQ-50 rule that a chain drains before the next
+      T2; needs a carve-out (e.g. consecutive T2s legal only before any chain item has
+      been asked) and every existing replay's ordering re-checked against it.
+    - **a2. T15 waits while any T2 is pending.** A new worklist invariant mirroring the
+      existing "T15 waits while any T6 is pending": the builder defers grouping simply by
+      opening the next line of thought before the chain reaches T15. Cost: an engine
+      change; the co-spec's narrated reason ("the sibling read's T6 is pending") is
+      replaced by a pending-T2 reason, and single-intent sessions are unchanged.
+    - **a3. An explicit defer choice on T15's menu** ("wait — more intents coming"),
+      making a defer-then-answer session the canonical narrative; the probe shows the
+      engine already tolerates the equivalent empty answer. Cost: a menu surface that
+      exists only for session sequencing; the co-spec's run-output (one T15) would need
+      amending, and the empty-answer tolerance is promoted from accident to contract.
+    - **a4. Doc-aware species-B queueing.** Keep two natural T15 firings (r1 forms the
+      input alone; r2 forms the feed alone) and change T15's queue condition to consult
+      the document (a separate all-`do-ui` component exists alongside this answer's read
+      group) instead of requiring both groups in one answer. Cost: no dispatch change,
+      but the co-spec's single-T15 narration (the builder overrides the pre-answer once)
+      would need re-narration as two answers, and the consumer-cardinality guidance shows
+      twice.
+  - *Facet (b) — how the edge lands on the input (needed under every (a) option):*
+    - **b1. Target the queued item.** When T15's two-linked answer queues T11, give that
+      queued item the `do-ui` input component as its target (the trigger keeps computing
+      species A only). Cost: the worklist must carry per-item targets derived from the
+      queuing answer's content (today T15 queues plain template ids).
+    - **b2. A species-B trigger arm.** Extend T11's trigger to also target a
+      `do-ui`-only component with no `parameterizes` while a read component exists.
+      Cost: doc-computed, so it can fire in sessions where no wire is wanted, and needs
+      an asked-ledger "nothing" convention like species A's.
+    - **b3. Re-point the answer.** Keep the ask targeted at the read component and have
+      the species-B answer name the input (`inputComponentId`), with mutate writing the
+      edge on the named input. Cost: the asked component and the mutated component
+      diverge — unlike every other template — and the prompt's "this input" phrasing no
+      longer matches the target.
+- **At stake:** whether the committed #21 fixture and its DQ-57-ratified run narrative
+  are reachable at all — the replay suite's honesty claim that every fixture is a
+  re-enactable session; the shape of multi-intent intake for every future example; and
+  the species-B edge itself, which #6 (the species' committed coverage owner — its search
+  inputs) will hit again at replay time. Choosing wrong on (b) either strands species B
+  or bends the target-equals-mutated-node convention.
+- **What would resolve it:** a ratified ruling per facet, promoted to
+  `notes/decisions.md`, with the engine/worklist/template edits made outside the replay
+  author's remit — or, if instead the co-spec/fixture is amended (e.g. a two-T15
+  narration under a4), the replay follows the amended narrative.
+- **Blocks:** replay #21 (draft parked at `../appspec-wizard/src/engine/replay-21.test.ts`,
+  skipped, blocked step marked); the species-B leg of the eventual #6 replay.

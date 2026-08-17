@@ -58,7 +58,7 @@ invocation carries a provenance tag naming the answer it descends from (transiti
 T9 queued by a T8 queued by a T4 belongs to that T4's answer). The engine finishes one
 answer's chain — classify, break down, define, attach, model data — before dispatching
 another answer's pending items, so the user's train of thought is followed, not
-interleaved. Four ordering invariants bind dispatch *within* a chain (and at intake),
+interleaved. Six ordering invariants bind dispatch *within* a chain (and at intake),
 whatever else is pending:
 
 - **T0 before T1** — both trigger on the empty document; T0 fires first.
@@ -77,6 +77,13 @@ whatever else is pending:
   stays sanctioned); chainless items and other chains are untouched. This is the
   "sequential enough to draw as a flowchart" line below made into dispatch law, and it
   makes a sibling T6 unable to overwrite the one-at-a-time draft slot.
+- **T15 waits while any T2 is pending** (DQ-58(a), decisions.md 2026-08-16 — the mirror of
+  the T6 invariant): the builder defers component grouping simply by opening the next line
+  of thought before the chain reaches T15, so one T15 ask can group requirements from
+  several intents (#21's two-component formation). Single-intent sessions are unchanged.
+  Alongside it, **answering T2 hands the dispatch floor to the chain it begins** (T2 is
+  the chain source — DQ-50's own definition), so the no-longer-deferred T15 cannot
+  dispatch ahead of the new intent's first follow-up.
 
 Otherwise, within a chain, invocations dispatch **in the order they were queued** — first
 queued, first asked; the invariants above are overrides of that order, not instances of it
@@ -742,6 +749,9 @@ Draws the **`parameterizes`** edge — a component's output supplies a parameter
 - **Species B — do-ui input → read component (in-place).**
   - **Trigger:** a `do-ui` input component and the **read it drives** were realized as **separate**
     components (T15 chose two, not one integrated component — the consumer-cardinality criterion).
+    Queue-driven, not doc-computed: T15's two-linked answer queues the invocation **targeted at the
+    input component** (DQ-58(b)), and the queued item outlives trigger sweeps on that answer's
+    authority.
   - **Prompt:** "When someone supplies a value in *<this input>*, which read does it drive?"
     *(phrasing TBD)*
   - **Response mode:** `select-from-prior` — pick the consuming read component.
@@ -784,7 +794,10 @@ It runs after a view's requirements are defined and before T12 realizes each com
 - **Response mode:** `closed-choice` — **one integrated component** / **two linked components**.
 - **Mutation:** creates the component node(s) and their `bindings.requirementIds`, copying the grouped
   requirements' own `dataTypeIds`/`methodIds` edges (T6/T8/T16, finding 9) onto the component's
-  `bindings` — the realized landing spot. If two, queues T11 (species B). Either way, queues T12 to
+  `bindings` — the realized landing spot. If two, queues T11 (species B) **targeted at the input** —
+  the pure-`do-ui` group's component, derived from this answer (DQ-58(b), decisions.md 2026-08-16):
+  T11's own trigger computes species-A (list) targets only, and its mutation writes on its target,
+  so the queued item must carry the component the edge lands on. Either way, queues T12 to
   realize each component.
 - **Composite formation (DQ-49, 2026-07-04):** a composite component (#20's tabbed unit) binds **only its own
   requirement** in `bindings.requirementIds` (r7, the tab-switching `do-ui`); the components that will fill

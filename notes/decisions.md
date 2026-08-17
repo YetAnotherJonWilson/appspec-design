@@ -82,6 +82,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-15 — DQ-57: merging two components COMPOSES, never fuses — a fourth user event ("combine components") wraps them in a first-party `group` componentType via `bindings.slots`; children keep their realizations, bindings, and traces; the group binds no requirement (the merge sliver of OQ-flow-4)
 - 2026-08-14 — Structural guidance part on templates: T15 voices the consumer-cardinality criterion, T12 states the open-realization render cost (no-AI line holds; guidance accretes from examples)
 - 2026-08-16 — DQ-59: a later answer attaches to an already-materialized requirement via T3.5's attach arm — a break-down piece may name an existing requirement, whose `answerIds` gains the answer (the provenance-attach sliver of OQ-flow-4)
+- 2026-08-16 — DQ-58: (a) sixth ordering invariant — T15 waits while any T2 is pending (+ the answered-T2 chain hand-off), so one grouping ask can form several intents' components; (b) T15's two-linked answer queues T11 species B targeted at the input component (unparks replay #21)
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -4271,4 +4272,75 @@ create-only.
   `["a1","a2"]`, no chain re-runs, unknown id is a no-op). **[done 2026-08-16]**
 - Replay #6 — the DQ-59 divergence is now scriptable; the replay stays parked until
   DQ-58(b) and DQ-60 rule (its other blocked steps). Replay #9 inherits the same arm.
+- `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-16 — DQ-58: T15 waits while any T2 is pending (invariant 6 + the answered-T2 chain hand-off), and T15's two-linked answer queues T11 species B targeted at the input component
+
+**Surfaced by C4 step-3 milestone 5** (authoring replay #21 — feed viewer component merge;
+queued 2026-08-15), ratified in conversation. Two independent gaps made the committed #21
+fixture unreachable by any forward session: (a) under depth-first dispatch a1's grouping
+ask (T15) fired before the second intent could be captured, so the co-spec's
+one-T15-forms-both shape had no legal path — at the run's step 8 the script expected the
+second T2 and got `T15:r1`, and no honest T15:r1 answer could name the not-yet-existing
+feed; (b) T11's only target computation is the species-A (drill-down) trigger over lists,
+so the species-B ask could never address the input and the fixture's committed
+`c-handle-picker.parameterizes = "c-feed"` could never be written by any legal answer.
+
+**The ruling, facet (a) — option a2, a sixth ordering invariant: T15 waits while any T2 is
+pending.** The mirror of the existing "T15 waits while any T6 is pending": the builder
+defers component grouping simply by opening the next line of thought before the chain
+reaches T15, and grouping fires only once every signaled intent has been captured and its
+chain drained — so one T15 ask can group requirements from several intents. Single-intent
+sessions are unchanged. **Mechanics folded into the ruling:** answering T2 hands the
+dispatch floor to the chain it begins (T2 is the chain source — DQ-50's own definition,
+now expressed in dispatch state as well as provenance). Without the hand-off the invariant
+alone fails at the seam: the moment the second T2 is answered, the no-longer-deferred
+T15 holds the lowest seat and would dispatch ahead of the new intent's first follow-up.
+With it, the new chain holds the floor until drained (DQ-50 depth-first proper), and the
+one T15 then dispatches on the **later** intent's chain (replay #21's single grouping ask
+is `T15:r2`; the sibling `T15:r1` goes stale when the answer binds r1). The #21 narrated
+deferral reason ("the sibling read's T6 is pending") becomes a pending-T2 reason.
+
+**The ruling, facet (b) — option b1, target the queued item.** When T15's two-linked
+answer queues T11 (species B), the queued invocation carries the **input component** — the
+answer's pure-`do-ui` group's component — as its target. T11's trigger keeps computing
+species-A targets only; its mutation keeps writing `parameterizes` on its target, which is
+now the node the edge belongs on. Engine face: an `EXPLICIT_ROUTES` entry (`T15→T11`)
+derives the target from the answer, the established mechanism for answer-derived targets
+(T6→T16's shape); routed items gain a `routed` mark exempting them from stale-removal
+sweeps — the item-level face of the existing route-justified exemption — since a species-B
+invocation has no trigger hit of its own to keep it alive.
+
+**Rejected, facet (a):** **a1 intake-first consecutive T2s** — pierces the ratified DQ-50
+chain-drains-first rule and re-opens every existing replay's ordering; **a3 an explicit
+defer choice on T15's menu** — a menu surface that exists only for session sequencing, and
+it promotes the probe's empty-answer tolerance into contract; **a4 doc-aware species-B
+queueing over two natural T15 firings** — no dispatch change, but re-narrates the
+committed single-ask session as two answers and shows the consumer-cardinality guidance
+twice. **Rejected, facet (b):** **b2 a doc-computed species-B trigger arm** — can fire in
+sessions where no wire is wanted and needs a new asked-ledger convention; **b3 re-pointing
+the answer** (ask the read, mutate the named input) — the asked component and the mutated
+component diverge, unlike every other template. Accepted cost of a2+b1: the worklist
+carries per-item routed targets, and the dispatcher's chain state is written by an answer
+(T2's) as well as by dispatch.
+
+### To apply
+
+- `schema/v0.md` — no change (no document-shape consequence; `parameterizes` already holds
+  the component-target species).
+- `notes/wizard-flow.md` — *Two layers*: invariant 6 + the hand-off stated; T15's mutation
+  clause and T11 species B's trigger clause name the routed input target. Update-log entry
+  in `archive/wizard-flow-updates.md`. **[done 2026-08-16]**
+- `examples/apps/21-feed-viewer-component-merge.md` — phase-1 narrative amended: the
+  intake shape (the second intent signaled during a1's chain) and T15's deferral reason
+  (pending T2, then a2's T6). **[done 2026-08-16]**
+- `notes/decisions-queue.md` — DQ-58 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`. **[done 2026-08-16]**
+- `../appspec-wizard` — `src/engine/worklist.ts`: invariant 6 + `beginChain`;
+  `src/engine/engine.ts`: the T2 hand-off, the `T15→T11` route, the `routed` stale-removal
+  exemption; `src/templates/t15-group.ts` comment; unit tests (invariant 6, the hand-off,
+  the end-to-end #21 phase-1 shape). Replay #21 un-skipped and **green** — the full suite
+  passes (replay #6 stays skipped on DQ-60). **[done 2026-08-16]**
+- Replay #6 — its species-B divergence (the search inputs) is now scriptable once DQ-60
+  rules on the methods layer; the same route serves it unchanged.
 - `README.md` + `examples/queue.md` pointers — at wrap-up.

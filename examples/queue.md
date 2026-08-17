@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-08-15._
+rather than guessing. _Updated 2026-08-16._
 
 ## Status legend
 
@@ -55,26 +55,23 @@ example for the merge sliver of OQ-flow-4.
 | 18 | Re-syncing seeded calendar + conflict review | `apps/18-calendar-resync.md` | `complete` |
 | 19 | Event watch with notifications | `apps/19-event-watch-notify.md` | `out-of-scope` (DQ-44) |
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
-| 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` (phase 1 Green + DQ-57 ratified + phase-2 completion run, all 2026-08-15; AppSpec emitted, coverage entered — `evolution:combine-group` opened + ticked) |
+| 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` (phase 1 Green + DQ-57 ratified + phase-2 completion run, all 2026-08-15; AppSpec emitted, coverage entered — `evolution:combine-group` opened + ticked; replay green 2026-08-16 under DQ-58) |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No example is queued: the next action is the user ruling on DQ-58 / DQ-60** in
-`notes/decisions-queue.md` — the two Reds left from the 2026-08-15 replay authorings,
-which stopped-and-queued because each committed fixture holds states no forward session
-can produce. **DQ-58** (two facets: a second intent can't be captured before the first
-intent's T15 fires, and the species-B parameterizes edge can never be written on the
-input component — hit by #21, confirmed by #6); **DQ-60** (T16 gaps: no bind-existing
-arm, one-sided `methodIds` edge under T15-before-T16 dispatch, no `description` slot).
-**DQ-59 was ratified 2026-08-16** (T3.5 attach arm — a break-down piece may name an
-existing requirement, whose `answerIds` gains the answer) and is implemented in the
-engine with tests (114 passed, 2 skipped). The draft replay scripts stay parked `it.skip`
-with steps marked (`../appspec-wizard` `src/engine/replay-21.test.ts` on DQ-58;
-`replay-06.test.ts` on DQ-58(b) + DQ-60). After ruling: propagate, implement, un-skip
-both replays; #9's future replay reuses DQ-59's arm.
+**No example is queued: the next action is the user ruling on DQ-60** in
+`notes/decisions-queue.md` — the last Red from the 2026-08-15 replay authorings: T16
+cannot author fixture #6's methods layer (no bind-existing arm for method reuse; a
+one-sided `methodIds` edge under T15-before-T16 dispatch; no `description` slot).
+**DQ-58 and DQ-59 are both ratified and implemented** (2026-08-16): DQ-58 added worklist
+invariant 6 (T15 waits while any T2 is pending, + the answered-T2 chain hand-off) and
+routes T11 species B at the input component — **replay #21 is un-skipped and green**
+(suite: 118 passed, 1 skipped). Replay #6 stays parked `it.skip` on DQ-60 alone — its
+DQ-58(b) and DQ-59 divergences are now scriptable. After ruling: propagate, implement,
+re-script #6's T16 steps, un-skip; #9's future replay reuses the DQ-59 arm.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

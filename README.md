@@ -12,56 +12,48 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-16._
 
-**Two Reds await ruling (DQ-58 / DQ-60), surfaced by the replay track — the interviews
-replay cleanly but the #21 and #6 fixtures hold states no forward engine session can
-produce. DQ-59 (the third of that batch) was ratified and implemented 2026-08-16. Every
-example stays `complete` or retired, zero coverage debt.**
+**One Red awaits ruling (DQ-60, the methods layer) — the last of the three Reds the
+2026-08-15 replay authorings queued. DQ-58 was ratified and implemented 2026-08-16 and
+replay #21 is green; DQ-59 likewise. Every example stays `complete` or retired, zero
+coverage debt.**
 
 - **Examples:** #1–#18, #20, and **#21** `complete`; #19 retired `out-of-scope` (DQ-44).
-  **#21 completed 2026-08-15 in one day** — phase 1 (the #5 feed viewer as two components
-  + parameterizes edge) Green, the merge wall queued **DQ-57**, ratified same day, and the
-  completion run emitted `apps/21-feed-viewer-component-merge.appspec.json`: a **second
-  legitimate realization** of the #5 app (a `group` over the two preserved children, where
-  #5's compound is one open prose description). The frozen Slate's history rows live in
-  `archive/slate-history.md`.
-- **Coverage:** `notes/coverage-matrix.md` at **zero open debt**; new axis
+  #21's emitted AppSpec is a **second legitimate realization** of the #5 app (a `group`
+  over two preserved children); its committed fixture is now **proven re-enactable** by
+  the green replay. The frozen Slate's history rows live in `archive/slate-history.md`.
+- **Coverage:** `notes/coverage-matrix.md` at **zero open debt**; newest axis
   **`evolution:combine-group`** opened + ticked by #21 (parameterizes-species ownership
   stays with #6).
 - **Open questions:** OQ1–OQ8 all resolved. Of OQ-flow-4 (evolution): field-addition
-  (DQ-52), component-join (DQ-53), component-merge (DQ-57), and now **provenance-attach
-  (DQ-59)** ratified; still stubbed: split/un-join, view revision, field edit/removal,
+  (DQ-52), component-join (DQ-53), component-merge (DQ-57), and provenance-attach
+  (DQ-59) ratified; still stubbed: split/un-join, view revision, field edit/removal,
   the wholly-covered answer.
-- **Decisions queue:** **two open Reds** (DQ-1..57 + 59 ruled; queued 2026-08-15 by the
-  two replay authorings): **DQ-58** — fixture #21 unreachable: (a) a second intent can't
-  be captured before the first intent's T15 fires, (b) the species-B parameterizes edge
-  can never be written on the input component (T11 only ever targets lists; #6 confirms);
-  **DQ-60** — T16 can't author #6's methods layer (no bind-existing arm for method reuse;
-  T15-before-T16 dispatch leaves the component-side `methodIds` edge unwritable; no
-  `description` slot). **DQ-59 ratified 2026-08-16**: a later answer attaches to an
-  existing requirement via **T3.5's attach arm** — a break-down piece names the
-  requirement, whose `answerIds` gains the answer; no node created, no chain queued.
+- **Decisions queue:** **one open Red** (DQ-1..59 ruled): **DQ-60** — T16 can't author
+  #6's methods layer (no bind-existing arm for method reuse; T15-before-T16 dispatch
+  leaves the component-side `methodIds` edge unwritable; no `description` slot).
+  **DQ-58 ratified 2026-08-16** (a2 + b1): worklist **invariant 6** — T15 waits while
+  any T2 is pending, plus the answered-T2 chain hand-off (T2 is the chain source) — so
+  one grouping ask forms several intents' components; and T15's two-linked answer routes
+  T11 species B **targeted at the input component**, whose answer writes the
+  `parameterizes` edge there.
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20).
   **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-16.** The flow doc's dated
-  update log now lives in `archive/wizard-flow-updates.md` (moved 2026-08-16; new
-  entries append there).
+  update log lives in `archive/wizard-flow-updates.md` (new entries append there).
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
-milestones 1–4 done, **milestone 5 underway — replays #1–#3 and #5 green; #21 and #6
-authored 2026-08-15 and parked `it.skip`, #21 on DQ-58 and #6 on DQ-58(b) + DQ-60**
-(steps marked in `src/engine/replay-21.test.ts` / `replay-06.test.ts`; typecheck + 114
-tests green, 2 skipped). The **DQ-59 attach arm is implemented**
-(`src/templates/t3-5-granularity.ts` `attachRequirementIds` + three engine tests). The DQ-57 constructs are in (the `combineComponents` user event, the `group`
-componentType, a `combine-components` script event, fixture #21 frozen — 18 fixtures); the
-combine event itself works (an engine test reconstructs committed #21 from its phase-1
-state) — it is the interview road *to* that state that DQ-58 blocks. The
-**`replay-author` subagent** (`.claude/agents/replay-author.md`) authors one replay per
-run, stopping-and-queuing on any unreachable fixture state — which is exactly what both
-runs did.
+milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, and #21 green; #6
+parked `it.skip` on DQ-60 alone** (its DQ-58(b)/DQ-59 divergences are now scriptable;
+typecheck + 118 tests green, 1 skipped). The DQ-58 mechanics are in
+(`src/engine/worklist.ts` invariant 6 + `beginChain`; `src/engine/engine.ts` T15→T11
+route + `routed` sweep exemption), as are the DQ-59 attach arm and the DQ-57 combine
+constructs. The **`replay-author` subagent** (`.claude/agents/replay-author.md`) authors
+one replay per run, stopping-and-queuing on any unreachable fixture state.
 
-**Immediate next action — user rules on DQ-58 / DQ-60** (`notes/decisions-queue.md`;
-options laid out, none recommended). Then: promote + propagate, implement the rulings in
-the engine, un-skip replays #21 and #6 (#9's future replay reuses DQ-59's attach arm).
+**Immediate next action — user rules on DQ-60** (`notes/decisions-queue.md`; options
+laid out per gap, none recommended). Then: promote + propagate, implement the ruling in
+the engine, re-script #6's T16 steps and un-skip it (#9's future replay reuses DQ-59's
+attach arm and the DQ-58 route).
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant

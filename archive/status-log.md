@@ -56,6 +56,27 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-16 (second session) — DQ-58 ratified (a2 + b1) + implemented; replay #21
+un-skipped and green.** The user ruled both facets in conversation: **(a) option a2** — a
+sixth worklist ordering invariant, *T15 waits while any T2 is pending* (the mirror of the
+T6 invariant): the builder defers component grouping by opening the next line of thought,
+so one T15 groups several intents' requirements. Folded into the ruling's mechanics: the
+**answered-T2 chain hand-off** (T2 is the chain source, DQ-50's own definition, now
+expressed in dispatch state) — without it the no-longer-deferred T15 held the lowest seat
+and dispatched ahead of the new intent's first follow-up; the single grouping ask lands on
+the *later* intent's chain (replay #21's is `T15:r2`). **(b) option b1** — T15's
+two-linked answer queues T11 species B **targeted at the input component** (the answer's
+pure-`do-ui` group) via an engine `EXPLICIT_ROUTES` entry; routed items carry a `routed`
+mark exempting them from stale-removal sweeps (a species-B invocation has no trigger hit
+of its own). Rejected: a1/a3/a4 (intake-first T2s; a defer menu choice; doc-aware
+species-B queueing) and b2/b3 (a doc-computed trigger arm; asked/mutated divergence).
+Promoted + propagated same session (decisions.md entry; flow doc *Two layers* invariant 6
++ T15/T11 clauses; update-log entry in the archive; #21's narrative re-reasoned; schema
+unchanged by the ruling's own terms). Engine implemented with new unit tests (invariant 6,
+the hand-off, the end-to-end #21 phase-1 shape); **replay #21 un-skipped and green on
+first run** — suite 118 passed, 1 skipped (#6 on DQ-60 alone; its DQ-58(b)/DQ-59
+divergences are now scriptable). Next: rule DQ-60.
+
 **2026-08-16 — DQ-59 ratified (option a: the T3.5 attach arm) + implemented; the flow
 doc's update log moved to `archive/wizard-flow-updates.md`.** The user ruled DQ-59 as the
 attach arm: a break-down piece may name an existing requirement — "this part of my answer

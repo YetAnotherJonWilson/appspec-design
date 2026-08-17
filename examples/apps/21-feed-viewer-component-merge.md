@@ -122,14 +122,16 @@ for exactly this shape; the co-spec names no ids.
   unchanged). App metadata (DQ-48): `app.name = "Bluesky Feed Viewer"`,
   `app.description = "Shows posts from a chosen Bluesky handle/feed, read from the public
   Bluesky appview. Owns no data."` (the #5 app, verbatim from its committed document).
-- **T2 ×2 (intake)** — Answers verbatim from the co-spec/#5 Definition:
+- **T2 ×2** — Answers verbatim from the co-spec/#5 Definition; the builder signals the
+  second line of thought right after the first, so its T2 sits pending through a1's chain
+  and is captured the moment that chain reaches grouping:
   - `a1` — "The user picks a handle."
   - `a2` — "The app reads that account's posts from the public Bluesky appview and
     displays them."
 - **a1's chain:** T3 (substrate: no stored data — the handle is a transient parameter;
   actor: the user) → **`do-ui`**; T3.5 keep-as-one → `r1` — *"pick a handle/feed to
-  view"* (`answerIds: ["a1"]`); T4 confirms. T15 queued, **deferred** (invariant 4 — the
-  sibling `read`'s T6 is pending).
+  view"* (`answerIds: ["a1"]`); T4 confirms. T15 queued, **deferred** (invariant 6,
+  DQ-58 — the second intent's T2 is pending; then invariant 4, once a2's T6 arrives).
 - **a2's chain:** T3 (substrate: yes — posts are records; actor: the app) → **`read`**;
   T3.5 keep-as-one → `r2` — *"see the posts from the chosen account"*
   (`answerIds: ["a2"]`); T5 confirms. **T6** → *already out on the network*: creates
@@ -139,7 +141,8 @@ for exactly this shape; the co-spec names no ids.
   aggregation is its business, no T16. **T13** → `topology: "read-appview"` (re-supplying
   the co-spec's "read from the public Bluesky appview"). T17 not queued (not an owned
   type).
-- **T15** — the one-vs-two ask, guidance shown (the consumer-cardinality criterion voices
+- **T15** — the one-vs-two ask, dispatched on a2's chain once both intents' chains have
+  drained (DQ-58), guidance shown (the consumer-cardinality criterion voices
   the one-integrated default). **The builder overrides to two separate components** — the
   co-spec's phase-1 directive; overriding the pre-answer is T15's ratified surface.
   Forms:
@@ -158,8 +161,8 @@ for exactly this shape; the co-spec names no ids.
   projected — and the finding-15 cardinality snapshot: record-key scheme not
   `literal:self` ⇒ `dt-post.cardinality: "collection"`. No `componentConfig` (a plain
   list derives its render; the #1 precedent).
-- **T11 species B** — trigger live (a `do-ui` input component and the read it drives are
-  separate): `c-handle-picker.parameterizes = "c-feed"` — the component-target species'
+- **T11 species B** — routed by T15's two-linked answer, targeted at the input (DQ-58):
+  `c-handle-picker.parameterizes = "c-feed"` — the component-target species'
   first wizard-flow exercise (#6 remains its committed coverage owner).
 - **T20** — default one view holding everything, authoring order = co-spec order (input
   above list): `v-feed` — "feed viewer" — `componentIds: ["c-handle-picker", "c-feed"]`.

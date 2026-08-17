@@ -425,3 +425,22 @@ editing/removing provenance, splitting requirements, and the wholly-covered-answ
 stay open. Rejected: an out-of-loop user event (the edge surfaces naturally inside the
 break-down already being asked); editing the fixture (freezes provenance at birth; #9
 carries the same shape).
+
+**Update 2026-08-16 (DQ-58 — deferred grouping + species-B targeting; C4 replay
+milestone 5, ratified in conversation):** incorporated. Authoring replay #21 forward-only
+showed the committed fixture unreachable on two counts. (a) Under depth-first dispatch,
+a1's grouping ask (T15) fired before the second intent could be captured, so no session
+could reach the co-spec's one-T15-forms-both shape. Ratified: a **sixth ordering
+invariant** — T15 waits while any T2 is pending (the T6-invariant's mirror; the builder
+defers grouping by opening the next line of thought) — plus the **answered-T2 chain
+hand-off** (T2 is the chain source, per DQ-50's own definition), so the new intent's chain
+holds the floor the moment its answer exists. (b) T11's trigger computes species-A (list)
+targets only, so the species-B ask could never target the input and the
+`parameterizes` edge could never land on it. Ratified: T15's two-linked answer queues T11
+**targeted at the input component** (the answer's pure-`do-ui` group), and the routed item
+outlives trigger sweeps on that answer's authority. Rejected on (a): intake-first
+consecutive T2s (pierces DQ-50); an explicit defer choice on T15's menu (sequencing-only
+menu surface); doc-aware species-B queueing with two T15 firings (re-narrates the
+committed session, doubles the guidance). Rejected on (b): a doc-computed species-B
+trigger arm (can fire where no wire is wanted); re-pointing the answer at the read while
+mutating the named input (asked and mutated components diverge — no other template does).
