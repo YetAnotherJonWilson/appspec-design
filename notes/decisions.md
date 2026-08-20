@@ -86,6 +86,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-17 — DQ-61: intent intake is wizard-led — after each answer's chain drains, T2 re-offers itself ("anything else this app should do?") with a "that's everything" exit (ledger-only); intake, not interruption (DQ-52 posture untouched); after the exit, later thoughts require the explicit "new line of thought" event, which survives as a mid-chain interrupt
 - 2026-08-17 — DQ-62: the late-arrival grouping question gains a WIRE arm — "keep it separate, and wire it" forms the late half of an input/read pair as its own component and queues T11 species B at the input (the T15→T11 route reused; guidance states the join's placeholder cost at the fork)
 - 2026-08-17 — DQ-63: every replay declares its out-of-loop user events — a REQUIRED header block naming each scripted event, its builder motivation, and any precondition or TIMING-sensitivity; part of a replay's done bar (option (a))
+- 2026-08-19 — DQ-60: the methods layer is forward-authorable — T16 gains a bind-existing arm (1a) and a `description?` slot (3a); its mutation writes BOTH method edges — the requirement's `methodIds` always, the formed component's `bindings.methodIds` when present (2b, order-independent; `readComponentId` retired); a method's `input` may not forward-reference an unmodeled type — the fifth user event ("revisit a method") fills the empty input slot later (the DQ-52 mirror; unparks replays #6 and #9)
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -4543,4 +4544,66 @@ unenforced conventions erode.
   no document shape or flow step touched). **[n/a]**
 - `notes/decisions-queue.md` — DQ-63 marked promoted, entry moved verbatim to
   `archive/decisions-queue-resolved.md`. **[done 2026-08-17]**
+- `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-19 — DQ-60: the methods layer is forward-authorable — T16 gains a bind-existing arm and a description slot, writes both method edges itself, and a method's empty input is filled by the fifth user event ("revisit a method" — the DQ-52 mirror)
+
+**Surfaced by replay #6** (the public reviews board — the methods layer's isolating
+example), ratified in conversation. Four rulings:
+
+1. **Bind-existing (gap 1 → 1a).** T16 gains a "use an existing method" arm, mirroring
+   T6's `existing` arm for data types: the user selects a prior method and only the edge
+   is written — no `methods[]` node is created. Forced by r3/r6 both binding
+   `m-get-places`. Rejected: answering the second read `direct` (a fixture edit — the
+   declared same-aggregation tie would go unrecorded); silent dedup by `methodId` inside
+   the mutation (hides genuine id collisions).
+
+2. **Both edges (gap 2 → 2b).** T16's mutation maintains the DQ-23/P7 symmetry itself:
+   the target requirement's `methodIds` edge **always**, and the consuming component's
+   `bindings.methodIds` **when the component is already formed** (derived via
+   `bindings.requirementIds`, so `T16Answer.readComponentId` is retired). Pre-formation,
+   T15's copy rule lands the component side exactly as before. The property that decided
+   it: **order-independence** — correct whether the method is authored before formation
+   (today's only path) or after it (any future revisit / serving-change event). Rejected:
+   **2a** — ranking T16 ahead of T15 in dispatch by completing invariant 4's blocker list
+   (its rationale does extend word-for-word to T16, but it fixes only the ordering and
+   leaves the one-sided XOR write as a landmine that re-fires on any late-authored
+   method); dropping one edge from the fixture (against the DQ-54 line — the dual edge is
+   deliberate schema symmetry).
+
+3. **Description (gap 3 → 3a).** T16's answer gains `description?` — re-supplied prose,
+   like T4/T5 descriptions; the schema's `methods[].description?` slot already existed,
+   it was simply unauthorable. Rejected: treating method descriptions as
+   compare-stripped annotation (they are content, and it would widen DQ-51's `"//"`
+   rule); deleting them from the fixture.
+
+4. **No forward references (the caveat — the DQ-52 mirror).** A method's `input` may
+   **not** name a data type that does not yet exist: select-from-prior stays honest, and
+   the conformance suite must never certify a session no user could have (DQ-52's own
+   rejected stand-in, recurring here). The repair is the **fifth user event, "revisit a
+   method"**: it re-enqueues T16 targeted at the *method* (elsewhere T16's target is the
+   read requirement), and the fill answer sets **only the empty `input` slot** —
+   fill-empty-only is the stated boundary, since T16 lacks the append-only-by-construction
+   shape that made T9's revisit safe for free. Wider fills and edits await forcing
+   examples. Replay #6 authors `getReviewsForPlace` with no input during a2's chain and
+   fires the event once `dt-place` exists — replay #1's `revisit-fields` shape exactly.
+   Accepted cost (same as DQ-52's): one more user event, decided from one forcing example.
+
+### To apply
+
+- `notes/wizard-flow.md` — T16: the three arms (new / bind-existing / fill), the
+  `description?` slot, the both-edges mutation, the forward-reference ban + revisit
+  event; OQ-flow-4 notes the ratified method-input-fill sliver. Update-log entry in
+  `archive/wizard-flow-updates.md`. **[done 2026-08-19]**
+- `schema/v0.md` — no change (`methods[].description?` and both edges already the
+  documented shape). **[n/a]**
+- `notes/decisions-queue.md` — DQ-60 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`; the queue is empty again. **[done 2026-08-19]**
+- `../appspec-wizard` — `src/templates/t16-method.ts`: the answer becomes a three-arm
+  union (`new` / `existing` / `fill`), gains `description?`, drops `readComponentId`,
+  and the mutation writes both edges; `src/engine/engine.ts`: `revisitMethod(methodId)`
+  beside `revisitFields`; `src/engine/replay.ts`: a `revisit-method` event step;
+  `docs/replay-authoring.md`: five out-of-loop events + the method-input late-reference
+  rule; engine unit tests updated/added. **[done 2026-08-19]**
+- Replay #6 re-scripted against the ruling (replay-author), replay #9 unparked.
 - `README.md` + `examples/queue.md` pointers — at wrap-up.

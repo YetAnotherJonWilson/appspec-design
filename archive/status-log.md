@@ -56,6 +56,25 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-17 — DQ-63 ratified (option a: the required user-event declaration) + applied
+(wrapped 2026-08-19).** Picked up DQ-63 from the queue: a replay that scripts an
+out-of-loop user event silently asserts "a real builder would do this, unprompted, at
+this exact moment," and #21's timing-critical new-line-of-thought showed that assertion
+can hide until post-hoc review. Ruled **option (a), required**: every replay's header
+comment ends with a `User events (DQ-63):` block — one line per scripted event, its
+builder motivation, and any `precondition:` (any later moment works) or `TIMING:` flag
+(reachable only in a window); `none` if no events. Required over advisory so silence is
+informative — a header with no TIMING flag *means* none, because every replay was forced
+to consider the question; a TIMING flag is a design signal (example's point, or a DQ —
+the DQ-61/DQ-62 precedent). Rejected: (b) declaration in the example doc (one file from
+the assertion, outside the authoring agent's path) and (c) status quo. Applied same
+session: the how-to gained the rule as its own section (enforcement rides the
+replay-author agent working from it); one-time sweep of all six replays (#1, #2, #3,
+#5, #6, #21) — none TIMING-sensitive post-DQ-61, #21's block records the dissolved
+fragility that raised the DQ, #6's notes its pre-DQ-61 draft status; `decisions.md`
+entry + index; queue entry archived. Schema and flow untouched by the ruling's own
+terms. Suite 122 passed, 1 skipped (#6 on DQ-60). Queue now holds one Red: DQ-60.
+
 **2026-08-17 — DQ-62 ratified (option b: the late-arrival wire arm) + implemented.**
 Picked up DQ-62 from the queue: once "that's everything" closes intake, a pair's late
 second intent could only *join* the existing component — the wired two-component shape

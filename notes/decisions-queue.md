@@ -60,68 +60,7 @@ linked OQ/P, without replaying the run.
 
 ## Queue
 
-### DQ-60 — Can T16 author fixture #6's methods layer? Three gaps: no bind-existing arm (method reuse), a one-sided `methodIds` edge under T15-before-T16 dispatch, and no `description` slot
-
-- **Raised by:** replay #6 (public reviews board) — 2026-08-15
-- **Status:** queued
-- **Maps to:** P7 / DQ-21 / DQ-23 (the methods layer) and finding 13 (T6's read-serving
-  follow-up routing) — their first forward-session exercise; #6 is the methods layer's
-  isolating example.
-- **What the run hit** (three concrete spots, all confirmed by the draft replay's
-  emission diff — every other part of the methods layer replayed cleanly, including
-  T6's aggregated routing, the T16 asks themselves, and both `served:"appview"` nodes):
-  1. **Reuse.** Two reads are served by the same aggregation: r3 (browse the place list)
-     and r6 (the in-place search results) both bind `m-get-places`. T6's "gathered
-     across everyone" follow-up queues T16 for each read, and T16's mutation *always
-     creates* a `methods[]` node — answering the r6 ask emits a duplicate
-     `m-get-places`. There is no "bind the existing method" arm (T6 has one for data
-     types; T16 does not).
-  2. **The dual edge.** The fixture puts each method on *both* the requirement
-     (`r2/r3/r6.methodIds`) and the consuming component (`bindings.methodIds`) — the
-     DQ-23/P7 shape. But the engine dispatches T15 (component formation, which copies
-     the requirement's edges onto the new component) *before* the same T6's queued T16
-     (the engine's declared order), and T16 then writes exactly one side — the named
-     component's bindings XOR the target requirement's `methodIds`. No session order
-     produces both edges: all three method-bound components (c-place-detail,
-     c-place-list, c-place-results) emit without `bindings.methodIds`. (A mechanical
-     workaround exists but is unratified and partial: re-listing an already-bound
-     requirement in a later T15 join re-merges its edges — and no later join touches
-     c-place-list or c-place-results at all.)
-  3. **Description.** Both fixture methods carry prose `description`; T16's answer shape
-     has no such field, so it is unauthorable.
-  - Honesty caveat (accepted by the engine, no emission diff):
-    `getReviewsForPlace.input = {dataTypeId: dt-place}` is answered at a2, one chain
-    before dt-place exists — a forward reference T16's select-from-prior could not
-    actually offer (the methods-layer analog of DQ-52's late-reference problem; no
-    revisit event exists for methods).
-- **Options:**
-  - *Gap 1 (reuse):* **(1a)** a T16 bind-existing arm — select a prior method, write
-    only the edge (mirrors T6's `existing`); **(1b)** answer the second read's serving
-    as `direct` and accept it carries no method edge (a fixture edit — r6 and
-    c-place-results lose `methodIds`, and the "also the source for the search results"
-    tie goes undeclared); **(1c)** dedup by `methodId` inside the mutation (silent;
-    hides genuine id collisions).
-  - *Gap 2 (dual edge):* **(2a)** T16 outranks T15 in dispatch — the method is authored
-    before formation, and the existing copy rule then lands both edges; **(2b)** T16
-    writes both edges (the requirement's *and*, when formed, the consuming component's);
-    **(2c)** the fixture drops one side (edit — against the DQ-54 line, and the schema
-    prose treats the two edges as deliberate symmetry).
-  - *Gap 3 (description):* **(3a)** add `description?` to T16's answer (re-supplied
-    prose, like T4/T5 descriptions); **(3b)** treat method descriptions as annotation
-    the compare strips (they are not `"//"`-prefixed today, so this widens the DQ-51
-    stripping rule); **(3c)** drop them from the fixture (edit).
-  - *Caveat:* fold into the ruling whether a query's `input` may forward-reference a
-    not-yet-modeled type, or whether methods need a DQ-52-style revisit event.
-- **At stake:** the entire methods layer's forward authorability — #6 isolates it, #9's
-  capstone (computed / `servedBy` / `derivesFrom`) builds directly on it, and the
-  `topology:appview` coverage axis ticks on exactly these nodes.
-- **What would resolve it:** a ruling per gap (any mix of template arms, dispatch rank,
-  compare rule, or fixture edits — the user's call, made outside the replay author's
-  remit); replay #6 then re-scripts its T16 steps.
-- **Blocks:** replay #6 (draft parked at `../appspec-wizard/src/engine/replay-06.test.ts`,
-  skipped, blocked steps marked); replay #9. Note replay #6's fifth divergence — the
-  species-B `parameterizes` edge on c-place-search — was DQ-58's facet (b), ratified
-  2026-08-16 (T15 routes T11 at the input); #6's re-script picks it up for free.
+*(Empty — nothing awaiting a ruling.)*
 
 ## Resolved (index)
 
@@ -188,3 +127,4 @@ queue.
 - DQ-61 — Should intent intake be wizard-led? An "anything else?" ask at chain-drain vs. relying on the unprompted "new line of thought" event
 - DQ-62 — Can the input-feeds-read wire (T11 species B) be authored after formation? The late-second-intent ordering makes the wired two-component shape unreachable
 - DQ-63 — Replay-authoring convention: must a replay declare its out-of-loop user-event dependencies (and their timing sensitivity)?
+- DQ-60 — Can T16 author fixture #6's methods layer? Three gaps: no bind-existing arm (method reuse), a one-sided `methodIds` edge under T15-before-T16 dispatch, and no `description` slot

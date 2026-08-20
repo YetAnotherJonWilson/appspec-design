@@ -474,3 +474,21 @@ standing species-B trigger (silent at the join fork — the actual exposure — 
 the decline-recording convention DQ-58 already rejected) and the status quo (a modeled
 edge whose authorability depended on intent order). Declined wires, and pairs formed with
 no late-arrival T15 firing, stay OQ-flow-4 repairs.
+
+**Update 2026-08-19 (DQ-60 — the methods layer made forward-authorable; replay #6's three
+gaps, ratified in conversation):** incorporated. T16 gains a **bind-existing arm** (prior
+methods enumerated alongside "new", mirroring T6 — picking one writes only the edges; forced
+by r3/r6 both binding `m-get-places`) and a **`description?` slot** (re-supplied prose; the
+schema slot already existed, it was simply unauthorable). Its mutation now writes **both
+method edges itself** (2b): the requirement's `methodIds` always, the formed consuming
+component's `bindings.methodIds` when present (derived from `bindings.requirementIds` —
+`readComponentId` retired from the answer); pre-formation, T15's copy rule lands the
+component side as before. Chosen for order-independence over the rejected dispatch fix
+(completing invariant 4's blocker list — it repairs only today's ordering and re-breaks on
+any late-authored method). And a method's `input` may **not** forward-reference an unmodeled
+type (the DQ-52 mirror — the suite must never certify a session no user could have): the
+**fifth user event, "revisit a method,"** re-enqueues T16 targeted at the method and fills
+only the empty `input` slot (fill-empty-only stated as the boundary; T16 lacks T9's
+append-only-by-construction safety). Rejected per gap: `direct`-serving the second read or
+deleting descriptions (fixture edits), silent id dedup, compare-stripping descriptions
+(DQ-51 widening), dropping one edge (against the DQ-54 line). Unparks replays #6 and #9.

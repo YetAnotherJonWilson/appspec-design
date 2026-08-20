@@ -1039,9 +1039,15 @@ author a `methods[]` node.
   read-serving follow-up** (finding 13, 2026-07-26): *gathered across everyone* routes here as the
   appview species, *worked out by the app* as the computed species. A **direct** read of a
   single-writer / external type does **not** fire T16 — it binds the data type as usual.
-- **Step 1 — declare the method:**
+- **Bind-existing arm (DQ-60, 2026-08-19):** when prior `methods[]` exist, the ask offers them
+  (enumerated, mirroring T6's existing-type choices) alongside **new**. Picking a prior method
+  writes only the edges (step 2) — no node is created. Forced by #6: the browse list and the
+  in-place search results are both served by `m-get-places`.
+- **Step 1 — declare the method** (the `new` arm)**:**
   - **name** (`free-text`, re-supplied — `getReviewsForPlace` / `getRecommendations`) + **kind**
     (`closed-choice` `query`/`procedure`; both species here are `query`).
+  - **description** (`free-text`, optional — DQ-60): re-supplied prose, like T4/T5 descriptions;
+    fills the schema's existing `methods[].description?` slot.
   - **served** (`closed-choice` — `appview` / `computed` / unset): `served:"appview"` when answered by
     a server-side cross-repo **aggregation** (owned-appview infra, DQ-21); `served:"computed"` when the
     query **derives** values present in no source record (DQ-26 — recommendations, rankings, digests).
@@ -1052,7 +1058,9 @@ author a `methods[]` node.
   - **input** (`select-from-prior`, optional — DQ-23): the per-call **caller parameter**, e.g.
     `getReviewsForPlace` → `{ dataTypeId: dt-place }`. The *static signature*; runtime value wired by
     `parameterizes` (T11). May be **absent** (e.g. `getRecommendations` — subject is the ambient
-    current user, not a selected parameter).
+    current user, not a selected parameter). **May not forward-reference** a type that does not
+    yet exist (DQ-60, 2026-08-19 — the DQ-52 mirror; select-from-prior stays honest): a late
+    input is filled by the **"revisit a method" user event** (below).
   - **derivesFrom** (`select-from-prior`, multi, **only when `served:"computed"`** — DQ-28): the
     dataType ids the derivation reads **over** (its corpus) — distinct from `input`. E.g.
     `getRecommendations.derivesFrom = [dt-follow, dt-rating]`. A **pure static declaration** — the
@@ -1072,15 +1080,27 @@ author a `methods[]` node.
     gets a runnable default (framework engine or marked stub) so the app always works post-generation; a
     custom engine is a scaffolded stub + one config value (only the algorithm is the builder's). The
     **algorithm itself is implementation**.
-- **Step 2 — bind it to the read component:** the read component surfacing the method sets
-  `bindings.methodIds: [<method>]` (DQ-23 / P7 — the component binds the **method**, render derived
-  from `returns`), rather than binding the raw output data type (reachable via `returns.dataTypeId`).
-  If the consuming component is not yet formed, the read requirement's **own `methodIds` edge**
-  carries the tie (finding 9, 2026-07-22) and T15 copies it over.
-- **Mutation:** creates the `methods[]` node; sets `bindings.methodIds` on the consuming read
-  component (or the requirement's `methodIds` edge pre-component).
+- **Step 2 — bind it, both edges (DQ-60 2b, 2026-08-19):** the component binds the **method**
+  (DQ-23 / P7 — render derived from `returns`), rather than the raw output data type (reachable
+  via `returns.dataTypeId`). T16 maintains the two-sided symmetry itself, order-independently:
+  it writes the target requirement's **own `methodIds` edge always** (finding 9, 2026-07-22),
+  *and* the consuming component's `bindings.methodIds` **when that component is already formed**
+  (derived from `bindings.requirementIds`, never answered). Pre-formation, T15's copy rule lands
+  the component side as before. (The rejected alternative — completing invariant 4's blocker
+  list so T16 outranks T15 — fixes only today's ordering and re-breaks on any late-authored
+  method.)
+- **Mutation:** `new` arm — creates the `methods[]` node and writes both edges. `existing` arm —
+  writes both edges only. `fill` arm (revisit, below) — sets the method's **empty** `input`
+  slot, nothing else.
+- **Revisit a method — the fifth user event (DQ-60, 2026-08-19; the DQ-52 mirror):** re-enqueues
+  T16 targeted at the *method* (elsewhere the target is the read requirement), so the builder
+  fills the empty `input` once its data type exists — #6 authors `getReviewsForPlace` inputless
+  during a2's chain and fires the event after `dt-place` is modeled. **Fill-empty-only** is the
+  stated boundary (T16 lacks the append-only-by-construction shape that made T9's revisit safe
+  for free); wider fills and edits await forcing examples.
 - **Queues:** T11 (parameter edge) when the query's `input` value comes from a selection affordance
-  (a drill-down detail, or a search input — DQ-24). **Not** queued for `derivesFrom` corpora (no edge).
+  (a drill-down detail, or a search input — DQ-24) — whether declared at authoring or supplied by
+  the revisit fill. **Not** queued for `derivesFrom` corpora (no edge).
 - **Engine is implementation (OQ5 CLOSED 2026-06-13; engine-location re-closed 2026-06-22):** T16 declares
   the I/O **shape**, the **corpus** (`derivesFrom`), and the **engine location** (`servedBy` — own appview
   by default, or a DID-referenced external service) — but the aggregation-merge or derivation **algorithm**
@@ -1230,3 +1250,9 @@ nothing else re-runs (see T3.5 and the update log). **Still open:** editing/remo
 requirement's provenance, splitting/merging requirements later, the wholly-covered answer
 (an answer all of whose pieces attach), splitting/un-joining components, revising views,
 editing or removing fields.
+
+**Update 2026-08-19 (DQ-60):** the **method-input-fill sliver is ratified** — a method
+authored before its input's data type exists is completed by the fifth user event
+("revisit a method"), which re-enqueues T16 targeted at the method; the fill sets only
+the empty `input` slot (see T16 and the update log). Editing a method's set slots, and
+every other sliver listed above, stays open.

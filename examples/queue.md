@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-08-17._
+rather than guessing. _Updated 2026-08-19._
 
 ## Status legend
 
@@ -62,16 +62,16 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No example is queued: the next action is the user ruling on the two open Reds in
-`notes/decisions-queue.md`.** The one that blocks work is **DQ-60** — T16 cannot author
-fixture #6's methods layer (no bind-existing arm for method reuse; a one-sided
-`methodIds` edge under T15-before-T16 dispatch; no `description` slot); replay #6 stays
-parked `it.skip` on it alone. After ruling: promote + propagate, implement, re-script
-#6's T16 steps (folding in the DQ-61 exit steps its parked draft predates), un-skip;
-#9's future replay reuses the DQ-59 arm. The other Red blocks nothing: **DQ-63** (must
-a replay declare its out-of-loop event dependencies?), from the 2026-08-17 replay-#21
-walkthrough review. Its sibling **DQ-62 was ratified 2026-08-17** (the late-arrival
-wire arm on T15) and is fully propagated + implemented.
+**No example is queued: the next action is the user ruling on the one open Red in
+`notes/decisions-queue.md` — DQ-60**: T16 cannot author fixture #6's methods layer (no
+bind-existing arm for method reuse; a one-sided `methodIds` edge under T15-before-T16
+dispatch; no `description` slot); replay #6 stays parked `it.skip` on it alone. After
+ruling: promote + propagate, implement, re-script #6's T16 steps (folding in the DQ-61
+exit steps its parked draft predates), un-skip; #9's future replay reuses the DQ-59
+arm. **DQ-63 was ratified 2026-08-17** (option a — required): every replay's header
+ends with a `User events (DQ-63):` block declaring its out-of-loop events with
+precondition/TIMING flags; the how-to rule and the six-replay sweep are done, so #6's
+re-script only updates its existing block.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant
