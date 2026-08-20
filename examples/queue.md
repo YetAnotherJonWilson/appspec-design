@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-08-19._
+rather than guessing. _Updated 2026-08-20._
 
 ## Status legend
 
@@ -40,7 +40,7 @@ example for the merge sliver of OQ-flow-4.
 | 3 | Meditation timer | `apps/03-meditation-timer-single-user.md` | `complete` |
 | 4 | Static info page | `apps/04-static-info-page.md` | `complete` |
 | 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `complete` |
-| 6 | Public reviews board | `apps/06-reviews-board.md` | `complete` |
+| 6 | Public reviews board | `apps/06-reviews-board.md` | `complete` (replay green 2026-08-20 under DQ-60 — the methods layer's three T16 arms + the revisit-method event; 76 steps) |
 | 7 | Habit tracker (Inlay streak-calendar) | `apps/07-habit-tracker.md` | `complete` |
 | 8 | IRL-interests calendar | `apps/08-interests-calendar.md` | `complete` |
 | 9 | Media ratings + recommendations | `apps/09-media-ratings.md` | `complete` |
@@ -62,16 +62,13 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No example is queued: the next action is the user ruling on the one open Red in
-`notes/decisions-queue.md` — DQ-60**: T16 cannot author fixture #6's methods layer (no
-bind-existing arm for method reuse; a one-sided `methodIds` edge under T15-before-T16
-dispatch; no `description` slot); replay #6 stays parked `it.skip` on it alone. After
-ruling: promote + propagate, implement, re-script #6's T16 steps (folding in the DQ-61
-exit steps its parked draft predates), un-skip; #9's future replay reuses the DQ-59
-arm. **DQ-63 was ratified 2026-08-17** (option a — required): every replay's header
-ends with a `User events (DQ-63):` block declaring its out-of-loop events with
-precondition/TIMING flags; the how-to rule and the six-replay sweep are done, so #6's
-re-script only updates its existing block.
+**No example is queued and no Red is open: the next action is C4 step-3 milestone 5 —
+author replay #8** (`../appspec-wizard/fixtures/08-interests-calendar.appspec.json`;
+first-exercises per the how-to's remaining list: union render, seeded origin, singleton)
+via the `replay-author` subagent. Nothing is known to block it in advance; a run that
+queues a Red is still useful. Then replay #9 (computed/`servedBy` + external-id —
+unparked by DQ-60, ratified 2026-08-19), and onward down the how-to's list (#10–#18,
+#20).
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

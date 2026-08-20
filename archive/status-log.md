@@ -56,6 +56,32 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-19 — DQ-60 ratified (all four parts) + applied end-to-end; replay #6 green
+(wrapped 2026-08-20).** Picked up DQ-60, the last open Red: replay #6 showed the methods
+layer's fixture shape unreachable in three ways, plus a forward-reference caveat. Ruled:
+**(1a)** T16 gains a bind-existing arm — a repeat serving selects the prior method,
+edges only, no node (the T6 mirror; forced by r3/r6 both binding `m-get-places`);
+**(2b)** T16's mutation writes BOTH method edges itself — the requirement's `methodIds`
+always, the formed consuming component's `bindings.methodIds` when present (derived
+from `bindings.requirementIds`; `readComponentId` retired) — chosen over the 2a
+dispatch reorder for order-independence (2a fixes only today's ordering and re-breaks
+on any late-authored method); **(3a)** T16's answer gains `description?` (the schema
+slot already existed, it was simply unauthorable); and **the DQ-52 mirror** — a
+method's `input` may not forward-reference an unmodeled type, repaired by the **fifth
+user event, "revisit a method"**, which re-enqueues T16 targeted at the method and
+fills only the empty `input` slot (fill-empty-only stated as the boundary; wider
+fills/edits await forcing examples). Applied same session: `decisions.md` entry +
+index, queue entry archived (queue empty), flow doc T16 + OQ-flow-4 sliver + archived
+update-log entry (schema untouched — already the documented shape); engine:
+`t16-method.ts` three-arm answer union with the dual-edge write, `engine.ts`
+`revisitMethod`, `replay.ts` `revisit-method` step, unit tests for all three arms;
+how-to updated (five events, late-input idiom). The `replay-author` re-scripted #6
+(76 steps, 5 events, DQ-63 block updated): green, un-skipped — **suite 125 passed, 0
+skipped**, typecheck clean. One accepted ordering surprise, rule-consistent: under
+DQ-61's pending re-offer T16 now dispatches *before* T15, so the pre-formation copy
+path lands the component edge — 2b's order-independence confirmed in practice from the
+opposite direction than feared. Replay #9 unparked; next: replay #8.
+
 **2026-08-17 — DQ-63 ratified (option a: the required user-event declaration) + applied
 (wrapped 2026-08-19).** Picked up DQ-63 from the queue: a replay that scripts an
 out-of-loop user event silently asserts "a real builder would do this, unprompted, at

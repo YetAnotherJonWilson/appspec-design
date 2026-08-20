@@ -4605,5 +4605,10 @@ example), ratified in conversation. Four rulings:
   beside `revisitFields`; `src/engine/replay.ts`: a `revisit-method` event step;
   `docs/replay-authoring.md`: five out-of-loop events + the method-input late-reference
   rule; engine unit tests updated/added. **[done 2026-08-19]**
-- Replay #6 re-scripted against the ruling (replay-author), replay #9 unparked.
+- Replay #6 re-scripted against the ruling (replay-author) and green — 76 steps, all
+  three T16 arms + the revisit-method event exercised; suite 125 passed, 0 skipped.
+  Replay #9 unparked. One accepted ordering flip: under DQ-61's pending re-offer, T16 now
+  dispatches *before* T15 (rule-consistent), and the pre-formation path — T15's copy rule
+  landing the component edge — is the one exercised; 2b's order-independence confirmed in
+  practice. **[done 2026-08-20]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.

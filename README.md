@@ -10,58 +10,56 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-19._
+_Updated 2026-08-20._
 
-**One Red awaits ruling: DQ-60 (the methods layer), which parks replay #6 — the only
-queued work. DQ-63 was ratified 2026-08-17 (option a): every replay must declare its
-out-of-loop user events in a required header block; the how-to rule and the six-replay
-sweep are applied. Every example stays `complete` or retired, zero coverage debt.**
+**The decisions queue is empty — no Red awaits ruling. DQ-60 (the methods layer) was
+ratified 2026-08-19 and applied end-to-end the same session: engine, docs, and replay #6,
+now green and un-skipped (suite 125 passed, 0 skipped). Every example stays `complete` or
+retired, zero coverage debt. Next: author replay #8.**
 
 - **Examples:** #1–#18, #20, and **#21** `complete`; #19 retired `out-of-scope` (DQ-44).
-  #21's emitted AppSpec is a **second legitimate realization** of the #5 app (a `group`
-  over two preserved children); its committed fixture is proven re-enactable by the
-  green replay. The frozen Slate's history rows live in `archive/slate-history.md`.
-- **Coverage:** `notes/coverage-matrix.md` at **zero open debt**; newest axis
-  **`evolution:combine-group`** opened + ticked by #21 (parameterizes-species ownership
-  stays with #6).
+  The frozen Slate's history rows live in `archive/slate-history.md`.
+- **Coverage:** `notes/coverage-matrix.md` at **zero open debt**; the
+  `topology:appview` axis's owning nodes (#6's methods layer) are now proven
+  re-enactable by the green replay.
 - **Open questions:** OQ1–OQ8 all resolved. Of OQ-flow-4 (evolution): field-addition
-  (DQ-52), component-join (DQ-53), component-merge (DQ-57), and provenance-attach
-  (DQ-59) ratified; still stubbed: split/un-join, view revision, field edit/removal,
-  the wholly-covered answer.
-- **Decisions queue:** **one open Red** (DQ-1..59 and DQ-61..63 ruled): **DQ-60** —
-  T16 can't author #6's methods layer (no bind-existing arm for method reuse;
-  T15-before-T16 dispatch leaves the component-side `methodIds` edge unwritable; no
-  `description` slot). **DQ-63 ratified 2026-08-17** (option a — required): every
-  replay's header ends with a `User events (DQ-63):` block — one line per scripted
-  out-of-loop event with its builder motivation and any `precondition:`/`TIMING:`
-  reachability constraint (`none` if no events) — part of the done bar, enforced via
-  the authoring how-to, so a header with no TIMING flag reliably means no
-  timing-sensitive events. Schema and flow untouched by its own terms (an
-  authoring-process convention).
+  (DQ-52), component-join (DQ-53), component-merge (DQ-57), provenance-attach (DQ-59),
+  and **method-input-fill (DQ-60)** ratified; still stubbed: split/un-join, view
+  revision, field edit/removal, the wholly-covered answer.
+- **Decisions queue:** **empty** — DQ-1..63 all ruled. Newest, **DQ-60 (2026-08-19)**,
+  made the methods layer forward-authorable: T16 gains a **bind-existing arm** (method
+  reuse — the T6 mirror) and a **`description?` slot**, and writes **both** method
+  edges itself (the requirement's `methodIds` always, the formed component's
+  `bindings.methodIds` when present — order-independent, chosen over a dispatch
+  reorder); a method's `input` may **not** forward-reference an unmodeled type — the
+  **fifth user event ("revisit a method")** fills the empty slot once the type exists
+  (the DQ-52 mirror, fill-empty-only).
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20).
-  **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-19.** The flow doc's dated
-  update log lives in `archive/wizard-flow-updates.md` (new entries append there).
+  **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-19** (DQ-60 needed no schema
+  change — `methods[].description?` and the dual edge were already its documented
+  shape). The flow doc's dated update log lives in `archive/wizard-flow-updates.md`
+  (new entries append there).
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
-milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, and #21 green; #6
-parked `it.skip` on DQ-60 alone** (typecheck + 122 tests green, 1 skipped). The DQ-62
-wire arm is in (`src/templates/t15-group.ts` `wire` answer field + choice + guidance;
-`src/engine/engine.ts` `T15→T11` route prefers the pinned input; unit tests cover both
-arrival orders), alongside the DQ-61 intake mechanics (T2 answer union + self-queue,
-chain-transparent dispatch), the DQ-58 route/invariant, the DQ-59 attach arm, and the
-DQ-57 combine constructs; replays #1/#2/#3/#5 carry per-round exit steps and #21's
-event is replaced by the re-offer. All six replay headers now carry the required
-DQ-63 `User events` block (none TIMING-sensitive post-DQ-61). #6's parked draft
-predates DQ-61 — its re-script folds the exits in. The **`replay-author` subagent**
+milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, and #21 green**
+(typecheck clean, 125 tests, none skipped). The DQ-60 mechanics are in:
+`src/templates/t16-method.ts` is a three-arm answer union (`new`/`existing`/`fill`)
+with the dual-edge write (`readComponentId` retired); `src/engine/engine.ts` gains
+`revisitMethod` and `src/engine/replay.ts` the `revisit-method` step; unit tests cover
+all three arms. Replay #6 (76 steps) exercises the methods layer end-to-end — both
+`parameterizes` species, the DQ-59 attach arm, the DQ-61 exits — and confirmed the 2b
+ruling's order-independence in practice: under DQ-61's pending re-offer, T16 now
+dispatches *before* T15 (rule-consistent), and the pre-formation copy path lands the
+component-side edge. The **`replay-author` subagent**
 (`.claude/agents/replay-author.md`) authors one replay per run, stopping-and-queuing on
 any unreachable fixture state; its how-to (`../appspec-wizard/docs/replay-authoring.md`)
-carries the DQ-61 re-offer/exit idiom, the DQ-62 wire-arm answer shape, and the DQ-63
-declaration rule.
+carries the DQ-60 arms and the revisit-method late-input idiom.
 
-**Immediate next action — user rules on DQ-60** (`notes/decisions-queue.md`; options
-laid out per gap, none recommended). Then: promote + propagate, implement the ruling in
-the engine, re-script #6's T16 steps and un-skip it.
+**Immediate next action — author replay #8** (`fixtures/08-interests-calendar.appspec.json`;
+first-exercises per the how-to: union render, seeded origin, singleton) via the
+`replay-author` subagent. Then #9 (computed/`servedBy` + external-id — unparked by
+DQ-60), and onward down the how-to's remaining-fixtures list (#10–#18, #20).
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant
