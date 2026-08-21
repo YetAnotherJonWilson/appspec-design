@@ -63,11 +63,11 @@ Any example whose prereqs are `complete` and which is not gated is **runnable**;
 blocks is still useful.
 
 **No example is queued and no Red is open: the next action is C4 step-3 milestone 5 —
-author replay #14** (`../appspec-wizard/fixtures/14-ai-flashcard-deck.appspec.json`;
-first-exercises per the how-to's remaining list: the **`origin:generated`** data-origin
+author replay #15** (`../appspec-wizard/fixtures/15-community-cookbook.appspec.json`;
+first-exercises per the how-to's remaining list: the **`origin:community`** data-origin
 declaration) via the `replay-author` subagent. Nothing is known to block it in advance;
 a run that queues a Red is still useful. Then onward down the how-to's list
-(#15–#18, #20).
+(#16–#18, #20).
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant
