@@ -56,6 +56,24 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-20 (sixth session) — replay #13 green on its first run; no DQ.** The
+`replay-author` run on fixture #13 (product landing microsite — three static pages,
+Home/Features/Pricing, joined by specific asymmetric cross-links) authored
+`src/engine/replay-13.test.ts` — 20 steps, zero out-of-loop user events (DQ-63
+declaration: none) — and it passed with no harness mismatch at any step. Suite after:
+**typecheck clean, 138 tests, 0 skipped** (was 137). First-exercised: the **T10 nav
+direct-links branch** — the last of the three nav kinds (menu was #11, forward-back
+#12). The customize answer supplies `navControlType:"direct"` with a per-edge link
+graph (`{fromViewId, toViewId, label}` entries, deliberately asymmetric — the reason a
+menu wasn't the honest model); the engine creates the nav component whole, deriving
+its view references from the links in encounter order. Everything else reused settled
+#11/#12 machinery: the dataless content path, defer-placement minting all three views
+at the last page's placement question, and the trailing nav question. Ordering
+surprises: none. How-to updates: T10 entry gained the direct-branch answer shape
+(learned read-only from the template catalog), and #13 left the remaining-fixtures
+list. Nothing queued; the decisions queue stays empty. Next: replay #14
+(`origin:generated`).
+
 **2026-08-20 (fifth session) — replay #12 green on its first run; no DQ.** The
 `replay-author` run on fixture #12 (guided walkthrough / slideshow — a dataless
 four-step pour-over coffee how-to) authored `src/engine/replay-12.test.ts` — 24

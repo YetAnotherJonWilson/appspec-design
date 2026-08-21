@@ -12,10 +12,10 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-20._
 
-**The decisions queue is empty — no Red awaits ruling. Replay #12 (guided walkthrough)
-went green on its first run 2026-08-20 — no DQ, no dispatch surprises
-(suite 137 passed, 0 skipped). Every example stays `complete` or retired, zero coverage
-debt. Next: author replay #13.**
+**The decisions queue is empty — no Red awaits ruling. Replay #13 (landing microsite,
+direct cross-links) went green on its first run 2026-08-20 — no DQ, no dispatch
+surprises (suite 138 passed, 0 skipped). Every example stays `complete` or retired,
+zero coverage debt. Next: author replay #14.**
 
 - **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44).
   The frozen Slate's history rows live in `archive/slate-history.md`.
@@ -41,24 +41,23 @@ debt. Next: author replay #13.**
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
-milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8–#12, and #21
-green** (typecheck clean, 137 tests, none skipped). Replay #12 (24 steps, no user
+milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8–#13, and #21
+green** (typecheck clean, 138 tests, none skipped). Replay #13 (20 steps, no user
 events) landed green on its first run — no harness mismatch, no DQ. It first-exercises
-the **T10 nav forward-back branch** — the first replay to take the fixed-sequence arm
-(the customize answer supplies `navControlType:"forward-back"`, a `pageOrder` of the
-four views, and a landing view; omitted prev/next labels mean framework-default
-Back/Next; the engine creates the nav component whole, componentType = nav kind by the
-must-match rule). Everything else reused #11's settled machinery: the dataless content
-path, defer-placement minting all views at once, and the trailing nav-placement T20
-re-fire. The how-to (`../appspec-wizard/docs/replay-authoring.md`) gained the
-forward-back answer shape. The
+the **T10 nav direct-links branch** — the last unexercised nav arm (menu was #11,
+forward-back #12): the customize answer supplies `navControlType:"direct"` with a
+per-edge link graph (`{fromViewId, toViewId, label}` entries, deliberately asymmetric),
+and the engine creates the nav component whole, deriving its view references from the
+links in encounter order. Everything else reused the settled dataless machinery from
+#11/#12. The how-to (`../appspec-wizard/docs/replay-authoring.md`) gained the
+direct-branch answer shape. The
 **`replay-author` subagent** (`.claude/agents/replay-author.md`) authors one replay
 per run, stopping-and-queuing on any unreachable fixture state.
 
-**Immediate next action — author replay #13**
-(`fixtures/13-landing-cross-links.appspec.json`; first-exercises per the how-to: the
-T10 nav **direct-links** branch, the last unexercised nav arm) via the `replay-author`
-subagent. Then onward down the how-to's remaining-fixtures list (#14–#18, #20).
+**Immediate next action — author replay #14**
+(`fixtures/14-ai-flashcard-deck.appspec.json`; first-exercises per the how-to: the
+**`origin:generated`** data-origin declaration) via the `replay-author` subagent.
+Then onward down the how-to's remaining-fixtures list (#15–#18, #20).
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant
