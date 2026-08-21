@@ -56,6 +56,28 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-20 (tenth session) — replay #17 green on its first run; no DQ.** The
+`replay-author` run on fixture #17 (recipe-fork-attribution — a community cookbook app
+where the user forks recipes published by other people into their own owned cookbook,
+and each forked recipe carries a visible credit naming the specific upstream record it
+was copied from) authored `src/engine/replay-17.test.ts` — 33 steps, zero out-of-loop
+user events (DQ-63 declaration: none) — and it passed with no harness mismatch at any
+step. Suite after: **typecheck clean, 142 tests, 0 skipped** (was 141). First-exercised:
+**per-record provenance** (DQ-41) — the origin question's answer carries
+`provenance:"per-record"` alongside the community-origin declaration, and that answer
+auto-adds a reserved optional `{name:"_source", type:"provenance"}` field to the data
+type, holding the upstream record's AT-URI plus its author's DID snapshotted at fork
+time. The distinctive scripting fact is negative: the script authors the type's four
+ordinary fields through the normal field-modeling question and never authors `_source`
+— the fixture's fifth field appears in the emission purely from the one T17 answer,
+mirroring the system-id reserved-`id` auto-add. The field is optional, so from-scratch
+recipes carry no credit (the mixed-origin shape). Everything else was settled machinery:
+one intent fanned into three requirements, one new-type modeling sub-flow holding the
+floor, attach-loop declines with a direct read serving, an open-realization fork-picker
+terminal, a declined drill-down, and defer-placement minting the single view. The
+how-to's T17 answer-shape entry gained the per-record auto-add note and #17 left its
+remaining-fixtures list. Next: replay #18 (refresh/onConflict + T18).
+
 **2026-08-20 (ninth session) — replay #16 green on its first run; no DQ.** The
 `replay-author` run on fixture #16 (notes-to-flashcards — a study app where the user
 keeps their own notes, presses "generate flashcards," and an AI engine reads those

@@ -63,11 +63,11 @@ Any example whose prereqs are `complete` and which is not gated is **runnable**;
 blocks is still useful.
 
 **No example is queued and no Red is open: the next action is C4 step-3 milestone 5 —
-author replay #17** (`../appspec-wizard/fixtures/17-recipe-fork-attribution.appspec.json`;
-first-exercises per the how-to's remaining list: **provenance** — the fork-attribution
-declaration linking a record to the record it was copied from) via the `replay-author`
-subagent. Nothing is known to block it in advance; a run that queues a Red is still useful.
-Then onward down the how-to's list (#18, #20).
+author replay #18** (`../appspec-wizard/fixtures/18-calendar-resync.appspec.json`;
+first-exercises per the how-to's remaining list: **refresh/onConflict + T18** — the
+re-sync declaration for seeded data and the conflict review it triggers) via the
+`replay-author` subagent. Nothing is known to block it in advance; a run that queues a
+Red is still useful. Then #20 (composite slots), the how-to's last remaining fixture.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

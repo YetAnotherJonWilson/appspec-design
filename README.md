@@ -12,10 +12,10 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-20._
 
-**The decisions queue is empty — no Red awaits ruling. Replay #16 (notes-to-flashcards,
-origin `derivesFrom`) went green on its first run 2026-08-20 — no DQ, no dispatch
-surprises (suite 141 passed, 0 skipped). Every example stays `complete` or retired,
-zero coverage debt. Next: author replay #17.**
+**The decisions queue is empty — no Red awaits ruling. Replay #17 (recipe-fork-attribution,
+per-record provenance) went green on its first run 2026-08-20 — no DQ, no dispatch
+surprises (suite 142 passed, 0 skipped). Every example stays `complete` or retired,
+zero coverage debt. Next: author replay #18.**
 
 - **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44).
   The frozen Slate's history rows live in `archive/slate-history.md`.
@@ -41,26 +41,26 @@ zero coverage debt. Next: author replay #17.**
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
-milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8–#16, and #21
-green** (typecheck clean, 141 tests, none skipped). Replay #16 (45 steps, no user
+milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8–#17, and #21
+green** (typecheck clean, 142 tests, none skipped). Replay #17 (33 steps, no user
 events) landed green on its first run — no harness mismatch, no DQ. It first-exercises
-the origin **`derivesFrom`** declaration (DQ-40): the Flashcard type's generated
-origin statically names the owned Note type its records are produced from —
-`origin:{kind:"generated", source:{name:"AI flashcard generator"}, derivesFrom:["dt-note"]}`
-— the write-side sibling of the computed read-method corpus, distinct from a runtime
-prompt (which stays out of the spec; #16 has none). In the script it is one T17 answer
-carrying `derivesFrom:[...]`, no parameterizes edge. Everything else was settled
-machinery (two back-to-back new-type modeling sub-flows, an open-terminal generate
-trigger, defer-placement, one view). The how-to
-(`../appspec-wizard/docs/replay-authoring.md`) T17 answer-shape bullet gained the
-derivesFrom guidance. The **`replay-author` subagent** (`.claude/agents/replay-author.md`)
+**per-record provenance** (DQ-41): the origin question's answer carries
+`provenance:"per-record"` alongside the community-origin declaration, and that answer
+auto-adds a reserved optional `{name:"_source", type:"provenance"}` field to the type —
+the AT-URI + author DID of the upstream record a fork was copied from, snapshotted at
+fork time. The script never authors `_source` through the field-modeling question; the
+fixture's fifth field appears in the emission purely from that one T17 answer (the
+system-id auto-add pattern). Everything else was settled machinery (T6 attach-loop
+declines, an open-realization fork-picker terminal, defer-placement, one view). The
+how-to (`../appspec-wizard/docs/replay-authoring.md`) T17 answer-shape entry gained the
+per-record auto-add note. The **`replay-author` subagent** (`.claude/agents/replay-author.md`)
 authors one replay per run, stopping-and-queuing on any unreachable fixture state.
 
-**Immediate next action — author replay #17**
-(`fixtures/17-recipe-fork-attribution.appspec.json`; first-exercises per the how-to:
-**provenance** — the fork-attribution declaration linking a record to the record it was
-copied from) via the `replay-author` subagent. Then onward down the how-to's
-remaining-fixtures list (#18, #20).
+**Immediate next action — author replay #18**
+(`fixtures/18-calendar-resync.appspec.json`; first-exercises per the how-to:
+**refresh/onConflict + T18** — the re-sync declaration for seeded data and the conflict
+review it triggers) via the `replay-author` subagent. Then #20 (composite slots), the
+how-to's last remaining fixture.
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant
