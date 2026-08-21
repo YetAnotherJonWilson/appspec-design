@@ -12,10 +12,10 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-20._
 
-**The decisions queue is empty — no Red awaits ruling. Replay #10 (audience-split
-profile) went green on its first run 2026-08-20 — no DQ, no dispatch surprises
-(suite 135 passed, 0 skipped). Every example stays `complete` or retired, zero coverage
-debt. Next: author replay #11.**
+**The decisions queue is empty — no Red awaits ruling. Replay #11 (multi-page personal
+site) went green on its first run 2026-08-20 — no DQ, no dispatch surprises
+(suite 136 passed, 0 skipped). Every example stays `complete` or retired, zero coverage
+debt. Next: author replay #12.**
 
 - **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44).
   The frozen Slate's history rows live in `archive/slate-history.md`.
@@ -41,16 +41,16 @@ debt. Next: author replay #11.**
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
-milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8–#10, and #21
-green** (typecheck clean, 135 tests, none skipped). Replay #10 (32 steps + one user
-event) landed green on its first run — no harness mismatch, no DQ. It first-exercises
-the multi-view-no-nav tail: **views minted by T20 alone** (no drill-down — the final
-view-forming answer creates both views), **T10 unlocked purely by the view count
-crossing two and then declined** (two views with no nav is the DQ-34 terminal state),
-and **component reuse across views** (`c-profile-display` in both views' lists). The
-how-to (`../appspec-wizard/docs/replay-authoring.md`) got dispatch rule 6 corrected —
-T10's trigger is "the document holds ≥2 views," however reached, not a drill-down —
-plus a note that a component id may appear in several views' lists. The
+milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8–#11, and #21
+green** (typecheck clean, 136 tests, none skipped). Replay #11 (21 steps, no user
+events) landed green on its first run — no harness mismatch, no DQ. It first-exercises
+**dataless contentNodes** (a non-data intent skips T6; each page component is an
+ordered list of static text blocks rather than a data-bound widget) and the **T10 nav
+menu branch** (the customize arm creates the nav component whole — type `menu`, view
+references, landing + item labels under `bindings.nav` — and, being realized but
+unplaced, it triggers one final T20 placement pass, per T20's documented trigger).
+The how-to (`../appspec-wizard/docs/replay-authoring.md`) gained the T10 nav-arm
+answer-shape mechanics and a "dataless show rounds" idiom. The
 **`replay-author` subagent** (`.claude/agents/replay-author.md`) authors one replay
 per run, stopping-and-queuing on any unreachable fixture state.
 

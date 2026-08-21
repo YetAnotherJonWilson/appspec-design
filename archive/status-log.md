@@ -56,6 +56,25 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-20 (fourth session) — replay #11 green on its first run; no DQ.** The
+`replay-author` run on fixture #11 (multi-page personal site) authored
+`src/engine/replay-11.test.ts` — 21 steps, zero out-of-loop user events (DQ-63
+declaration: none) — and it passed with no harness mismatch at any step. Suite after:
+**typecheck clean, 136 tests, 0 skipped** (was 135). First-exercised: **dataless
+contentNodes** (a non-data intent skips T6; each page component is an ordered list of
+static text blocks — headings, paragraphs, captions — with first-party origin derived
+and empty data bindings omitted) and the **T10 nav menu branch** (every prior replay
+declined T10; here the customize arm creates the nav component whole — type `menu`
+by the must-match rule, view references from the menu items, landing view + labeled
+items under `bindings.nav`). One ordering, covered by the documented rules: the nav
+component is created realized-but-unplaced, so T20 fires one final time and its answer
+re-supplies all three views' full component lists. How-to updates: T10 answer-shape
+entry expanded with the nav-arm mechanics (keep-default vs. customize, the trailing
+nav-placement T20 re-fire), a new "dataless show rounds" idiom, #11 removed from the
+remaining-fixtures list (#12/#13 now listed for the two unexercised nav branches).
+Next: replay #12 (`12-guided-walkthrough`; first-exercises the T10 nav forward-back
+branch), then #13–#18, #20.
+
 **2026-08-20 (third session) — replay #10 green on its first run; no DQ.** The
 `replay-author` run on fixture #10 (audience-split profile) authored
 `src/engine/replay-10.test.ts` — 32 steps + one user event — and it passed with no
