@@ -56,6 +56,25 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-20 (fifth session) — replay #12 green on its first run; no DQ.** The
+`replay-author` run on fixture #12 (guided walkthrough / slideshow — a dataless
+four-step pour-over coffee how-to) authored `src/engine/replay-12.test.ts` — 24
+steps, zero out-of-loop user events (DQ-63 declaration: none) — and it passed with
+no harness mismatch at any step. Suite after: **typecheck clean, 137 tests, 0
+skipped** (was 136). First-exercised: the **T10 nav forward-back branch** — the
+first replay to take the fixed-sequence arm (prior replays declined T10 or, in #11,
+customized into a menu). The customize answer supplies `navControlType:
+"forward-back"`, a `pageOrder` of the four views, and a landing view; prev/next
+labels omitted = framework-default Back/Next; the engine creates the nav component
+whole (componentType = nav kind by the must-match rule, view references derived from
+the page order). Everything else was settled machinery from #11: the dataless
+content path, defer-placement minting all four views at once, and the trailing
+nav-placement T20 re-fire. Ordering surprises: none — #11's shape with four pages.
+How-to updates: T10 entry gained the forward-back answer shape (learned read-only
+from the template file), #12 removed from the remaining-fixtures list (#13 now the
+last nav branch — direct links). Next: replay #13 (`13-landing-cross-links`;
+first-exercises the T10 nav direct-links branch), then #14–#18, #20.
+
 **2026-08-20 (fourth session) — replay #11 green on its first run; no DQ.** The
 `replay-author` run on fixture #11 (multi-page personal site) authored
 `src/engine/replay-11.test.ts` — 21 steps, zero out-of-loop user events (DQ-63

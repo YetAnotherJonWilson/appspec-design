@@ -46,7 +46,7 @@ example for the merge sliver of OQ-flow-4.
 | 9 | Media ratings + recommendations | `apps/09-media-ratings.md` | `complete` |
 | 10 | Audience-split profile | `apps/10-audience-split-profile.md` | `complete` |
 | 11 | Multi-page personal site | `apps/11-personal-site.md` | `complete` |
-| 12 | Guided walkthrough / slideshow | `apps/12-guided-walkthrough.md` | `complete` |
+| 12 | Guided walkthrough / slideshow | `apps/12-guided-walkthrough.md` | `complete` (replay green 2026-08-20 — first T10 forward-back nav branch; 24 steps) |
 | 13 | Product landing microsite (direct cross-links) | `apps/13-landing-cross-links.md` | `complete` |
 | 14 | AI flashcard deck (generated origin) | `apps/14-ai-flashcard-deck.md` | `complete` |
 | 15 | Community cookbook (community origin) | `apps/15-community-cookbook.md` | `complete` |
@@ -63,10 +63,11 @@ Any example whose prereqs are `complete` and which is not gated is **runnable**;
 blocks is still useful.
 
 **No example is queued and no Red is open: the next action is C4 step-3 milestone 5 —
-author replay #12** (`../appspec-wizard/fixtures/12-guided-walkthrough.appspec.json`;
-first-exercises per the how-to's remaining list: the T10 nav **forward-back** branch)
-via the `replay-author` subagent. Nothing is known to block it in advance; a run that
-queues a Red is still useful. Then onward down the how-to's list (#13–#18, #20).
+author replay #13** (`../appspec-wizard/fixtures/13-landing-cross-links.appspec.json`;
+first-exercises per the how-to's remaining list: the T10 nav **direct-links** branch,
+the last unexercised nav arm) via the `replay-author` subagent. Nothing is known to
+block it in advance; a run that queues a Red is still useful. Then onward down the
+how-to's list (#14–#18, #20).
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant
