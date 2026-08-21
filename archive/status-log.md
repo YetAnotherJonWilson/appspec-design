@@ -56,6 +56,27 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-20 (eighth session) — replay #15 green on its first run; no DQ.** The
+`replay-author` run on fixture #15 (community cookbook — a personal recipe app where
+the user forks other people's published recipes into their own editable collection)
+authored `src/engine/replay-15.test.ts` — 32 steps, zero out-of-loop user events
+(DQ-63 declaration: none) — and it passed with no harness mismatch at any step. Suite
+after: **typecheck clean, 140 tests, 0 skipped** (was 139). First-exercised: the
+**`origin:community`** data-origin declaration — T17 answered "forked from the
+community," yielding `origin:{kind:"community", sourceName:"community recipes"}` with
+no `sourceRef` (the co-spec deliberately names no concrete lexicon identifier); the
+fork affordance is realized as an `open`-terminal component, not a method (the
+established #3/#14 pattern). The answer shape was already covered by the how-to's
+generic non-manual-origin line, which is why nothing blocked. Everything else was
+settled machinery, structurally a twin of #14: one intent fanned into three
+requirements (two `do`, one `read` with `readServing:"direct"`), one data type
+(`dt-recipe`, four fields), the attach-loop declines, one component per requirement,
+and defer-placement minting the single view at the last placement question. Ordering
+surprises: none. How-to updates: the T17 answer-shape line gained #15's
+`{kind:"community", sourceName}` example (ref absent; fork picker open-terminal), and
+#15 left the remaining-fixtures list. Nothing queued; the decisions queue stays
+empty. Next: replay #16 (origin `derivesFrom`).
+
 **2026-08-20 (seventh session) — replay #14 green on its first run; no DQ.** The
 `replay-author` run on fixture #14 (AI flashcard deck — a personal study app where an
 AI engine generates flashcards into the user's own editable collection) authored
