@@ -87,7 +87,7 @@ signal the framing has drifted into drill-down — stop and reconsider, do not f
 
 ## Established (run output) — interview run 2026-06-23, all Green
 
-Final graph: **2 answers · 2 requirements · 1 data type · 0 methods · 3 components · 2 views.**
+Final graph: **2 answers · 2 requirements · 1 data type · 0 methods · 2 components · 2 views.**
 The `view:multi` pair (`v-owner`, `v-public`) carries **no nav edge** between the views (DQ-34 terminal
 state) and **no audience marker** (DQ-36 — audience implied by topology + requirement-actor). No Red.
 

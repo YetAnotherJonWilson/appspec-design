@@ -12,11 +12,10 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-20._
 
-**The decisions queue is empty — no Red awaits ruling. DQ-64 (one requirement, several
-data types) and its addendum DQ-65 were ratified 2026-08-20 and applied end-to-end the
-same session: engine, docs, and replay #8, now green and un-skipped (suite 133 passed,
-0 skipped). Every example stays `complete` or retired, zero coverage debt. Next: author
-replay #9.**
+**The decisions queue is empty — no Red awaits ruling. Replay #10 (audience-split
+profile) went green on its first run 2026-08-20 — no DQ, no dispatch surprises
+(suite 135 passed, 0 skipped). Every example stays `complete` or retired, zero coverage
+debt. Next: author replay #11.**
 
 - **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44).
   The frozen Slate's history rows live in `archive/slate-history.md`.
@@ -42,26 +41,23 @@ replay #9.**
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
-milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8, and #21 green**
-(typecheck clean, 133 tests, none skipped). The DQ-64/65 mechanics are in:
-`src/templates/t6-attach-data.ts` has the `nothing-else` arm, the T6→T6 self-route
-re-offer (the T9-loop pattern), and the repeat-`new` reopens of T7/T8;
-`src/templates/t15-group.ts` validates per-group `dataTypeIds` narrowing (subset-only,
-non-empty) and the fan-out partition BEFORE any node lands; replays #1–#3, #5, #6, #21
-carry the new decline beat (the accepted extra beat per data-bound requirement). Replay
-#8 (124 steps) exercises all four of its firsts — the union render, the seeded origin,
-the first singleton, and the req-fanout (five per-kind forms over one five-type
-requirement). Two dispatch findings are folded into the how-to
-(`../appspec-wizard/docs/replay-authoring.md`): the fold-group T15 targets the *latest*
-unbound requirement, and rule 5's "template-grouped" claim is corrected to
-requirement-order-with-pull-forward. The **`replay-author` subagent**
-(`.claude/agents/replay-author.md`) authors one replay per run, stopping-and-queuing on
-any unreachable fixture state — this session it did exactly that, twice (DQ-64, DQ-65).
+milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8–#10, and #21
+green** (typecheck clean, 135 tests, none skipped). Replay #10 (32 steps + one user
+event) landed green on its first run — no harness mismatch, no DQ. It first-exercises
+the multi-view-no-nav tail: **views minted by T20 alone** (no drill-down — the final
+view-forming answer creates both views), **T10 unlocked purely by the view count
+crossing two and then declined** (two views with no nav is the DQ-34 terminal state),
+and **component reuse across views** (`c-profile-display` in both views' lists). The
+how-to (`../appspec-wizard/docs/replay-authoring.md`) got dispatch rule 6 corrected —
+T10's trigger is "the document holds ≥2 views," however reached, not a drill-down —
+plus a note that a component id may appear in several views' lists. The
+**`replay-author` subagent** (`.claude/agents/replay-author.md`) authors one replay
+per run, stopping-and-queuing on any unreachable fixture state.
 
-**Immediate next action — author replay #9** (`fixtures/09-media-ratings.appspec.json`,
-the capstone; first-exercises per the how-to: computed/`servedBy` + external-id) via the
-`replay-author` subagent. Then onward down the how-to's remaining-fixtures list
-(#10–#18, #20).
+**Immediate next action — author replay #11**
+(`fixtures/11-personal-site.appspec.json`; first-exercises per the how-to: dataless
+contentNodes + the T10 nav **menu** branch) via the `replay-author` subagent. Then
+onward down the how-to's remaining-fixtures list (#12–#18, #20).
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant

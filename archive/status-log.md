@@ -56,6 +56,43 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-20 (third session) — replay #10 green on its first run; no DQ.** The
+`replay-author` run on fixture #10 (audience-split profile) authored
+`src/engine/replay-10.test.ts` — 32 steps + one user event — and it passed with no
+harness mismatch at any step. Suite after: **typecheck clean, 135 tests, 0 skipped**
+(was 134). First-exercised, all in the multi-view-no-nav tail: **views minted by T20
+alone** (no drill-down anywhere — the final view-forming answer creates both views),
+**T10 unlocked purely by the view count crossing two, then declined** (two views with
+no nav is the DQ-34-ratified terminal state), and **component reuse across views**
+(`c-profile-display` appears in both views' `componentIds` — a suite first). How-to
+updates: dispatch rule 6 corrected (T10's trigger is "the document holds ≥2 views,"
+however reached — the prior wording tied it to a drill-down T11), a T20 note that a
+component id may appear in several views' lists, #10 removed from the
+remaining-fixtures list. One co-spec typo fixed at wrap-up: `apps/10-*.md`'s summary
+line said "3 components"; the file's own itemized list and the fixture both have 2
+(display + edit; nav declined), so the summary now says 2. Next: replay #11
+(`11-personal-site`; first-exercises dataless contentNodes + the T10 nav menu branch),
+then #12–#18, #20.
+
+**2026-08-20 (later session) — replay #9 (the capstone) green on its first run; no DQ.**
+The `replay-author` run on fixture #9 (media ratings + recommendations) authored
+`src/engine/replay-09.test.ts` — 66 steps (65 question/answer steps + one
+`new-line-of-thought` event) — and it passed with **no harness mismatch at any step**:
+every dispatch position followed the how-to's documented rules (fan-out pull-forward, the
+modeling family holding the floor, attach-loop re-offer seat order, T15 deferring behind
+the pending "anything else?" question). Suite after: **typecheck clean, 134 tests, 0
+skipped** (was 133). First-exercised: the **computed** serving method (`served:"computed"`
+with `derivesFrom` + external `servedBy` DID), the **external-id** field kind (T9's
+external-id sub-question + authority list), an **attach-only** intent (provenance on an
+existing requirement, no new requirement), and **drill-down into an already-existing
+view** (second drill-down answer names the existing view id; only the edge is written).
+The two pre-flagged risk spots — the cross-type `media` reference and the aggregation
+method's `input` — were both authorable inline (Media is modeled first in the attach
+loop), so no revisit events were needed. How-to updates: the T9-external-id answer shape,
+the attach-only T3.5 idiom, the existing-view drill-down note on T11; #9 removed from the
+remaining-fixtures list. Next: replay #10 (`10-audience-split-profile`; first-exercises
+multi-view no-nav), then #11–#18, #20.
+
 **2026-08-20 — DQ-64 + DQ-65 ratified and applied end-to-end; replay #8 green.** The
 `replay-author` run on fixture #8 (the interests calendar) stopped as designed on
 **DQ-64**: the fixture's `card:req-fanout` — one requirement binding five dated types and
