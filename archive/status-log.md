@@ -56,6 +56,26 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-20 (ninth session) — replay #16 green on its first run; no DQ.** The
+`replay-author` run on fixture #16 (notes-to-flashcards — a study app where the user
+keeps their own notes, presses "generate flashcards," and an AI engine reads those
+owned notes and materializes editable flashcard records into the repo) authored
+`src/engine/replay-16.test.ts` — 45 steps, zero out-of-loop user events (DQ-63
+declaration: none) — and it passed with no harness mismatch at any step. Suite after:
+**typecheck clean, 141 tests, 0 skipped** (was 140). First-exercised: the origin
+**`derivesFrom`** declaration (DQ-40) — the Flashcard type's
+`origin:{kind:"generated", source:{name:"AI flashcard generator"}, derivesFrom:["dt-note"]}`
+statically names the owned Note type its records are produced from (the write-side
+sibling of the computed read-method corpus; distinct from a runtime prompt, which
+stays out of the spec — #16 has none). In the script it is one T17 answer with a
+`derivesFrom:[...]` field; no parameterizes edge (the engine reads the corpus
+server-side). Everything else was settled machinery: one intent fanned into four
+requirements, two back-to-back new-type modeling sub-flows (manual Note, generated
+Flashcard), attach-loop declines with a direct read serving, an open-componentType
+terminal for the generate trigger, and defer-placement minting the single view. The
+how-to's T17 answer-shape bullet gained the derivesFrom guidance sentence and #16 left
+its remaining-fixtures list. Next: replay #17 (provenance).
+
 **2026-08-20 (eighth session) — replay #15 green on its first run; no DQ.** The
 `replay-author` run on fixture #15 (community cookbook — a personal recipe app where
 the user forks other people's published recipes into their own editable collection)

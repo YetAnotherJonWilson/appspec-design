@@ -50,7 +50,7 @@ example for the merge sliver of OQ-flow-4.
 | 13 | Product landing microsite (direct cross-links) | `apps/13-landing-cross-links.md` | `complete` |
 | 14 | AI flashcard deck (generated origin) | `apps/14-ai-flashcard-deck.md` | `complete` |
 | 15 | Community cookbook (community origin) | `apps/15-community-cookbook.md` | `complete` (replay green 2026-08-20 — first `origin:community`; 32 steps) |
-| 16 | Notes-to-flashcards (origin corpus) | `apps/16-notes-to-flashcards.md` | `complete` |
+| 16 | Notes-to-flashcards (origin corpus) | `apps/16-notes-to-flashcards.md` | `complete` (replay green 2026-08-20 — first `derivesFrom`; 45 steps) |
 | 17 | Forked recipe with attribution (per-record provenance) | `apps/17-recipe-fork-attribution.md` | `complete` |
 | 18 | Re-syncing seeded calendar + conflict review | `apps/18-calendar-resync.md` | `complete` |
 | 19 | Event watch with notifications | `apps/19-event-watch-notify.md` | `out-of-scope` (DQ-44) |
@@ -63,11 +63,11 @@ Any example whose prereqs are `complete` and which is not gated is **runnable**;
 blocks is still useful.
 
 **No example is queued and no Red is open: the next action is C4 step-3 milestone 5 —
-author replay #16** (`../appspec-wizard/fixtures/16-notes-to-flashcards.appspec.json`;
-first-exercises per the how-to's remaining list: the origin **`derivesFrom`** declaration —
-a generated origin naming the owned data type(s) its records are produced from) via the
-`replay-author` subagent. Nothing is known to block it in advance; a run that queues a Red
-is still useful. Then onward down the how-to's list (#17, #18, #20).
+author replay #17** (`../appspec-wizard/fixtures/17-recipe-fork-attribution.appspec.json`;
+first-exercises per the how-to's remaining list: **provenance** — the fork-attribution
+declaration linking a record to the record it was copied from) via the `replay-author`
+subagent. Nothing is known to block it in advance; a run that queues a Red is still useful.
+Then onward down the how-to's list (#18, #20).
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

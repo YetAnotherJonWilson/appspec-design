@@ -12,10 +12,10 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-20._
 
-**The decisions queue is empty — no Red awaits ruling. Replay #15 (community cookbook,
-community origin) went green on its first run 2026-08-20 — no DQ, no dispatch
-surprises (suite 140 passed, 0 skipped). Every example stays `complete` or retired,
-zero coverage debt. Next: author replay #16.**
+**The decisions queue is empty — no Red awaits ruling. Replay #16 (notes-to-flashcards,
+origin `derivesFrom`) went green on its first run 2026-08-20 — no DQ, no dispatch
+surprises (suite 141 passed, 0 skipped). Every example stays `complete` or retired,
+zero coverage debt. Next: author replay #17.**
 
 - **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44).
   The frozen Slate's history rows live in `archive/slate-history.md`.
@@ -41,24 +41,26 @@ zero coverage debt. Next: author replay #16.**
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
-milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8–#15, and #21
-green** (typecheck clean, 140 tests, none skipped). Replay #15 (32 steps, no user
+milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8–#16, and #21
+green** (typecheck clean, 141 tests, none skipped). Replay #16 (45 steps, no user
 events) landed green on its first run — no harness mismatch, no DQ. It first-exercises
-the **`origin:community`** data-origin declaration: T17 answered "forked from the
-community," yielding `origin:{kind:"community", sourceName:"community recipes"}` with
-no `sourceRef` (the co-spec names no concrete lexicon) — the fork picker itself is an
-`open`-terminal component, not a method (the #3/#14 pattern). Everything else was
-settled machinery, structurally a twin of #14 (one intent fanned into three
-requirements, one data type, one component each, one view, no nav). The how-to
-(`../appspec-wizard/docs/replay-authoring.md`) T17 answer-shape line gained #15's
-community example. The **`replay-author` subagent** (`.claude/agents/replay-author.md`)
+the origin **`derivesFrom`** declaration (DQ-40): the Flashcard type's generated
+origin statically names the owned Note type its records are produced from —
+`origin:{kind:"generated", source:{name:"AI flashcard generator"}, derivesFrom:["dt-note"]}`
+— the write-side sibling of the computed read-method corpus, distinct from a runtime
+prompt (which stays out of the spec; #16 has none). In the script it is one T17 answer
+carrying `derivesFrom:[...]`, no parameterizes edge. Everything else was settled
+machinery (two back-to-back new-type modeling sub-flows, an open-terminal generate
+trigger, defer-placement, one view). The how-to
+(`../appspec-wizard/docs/replay-authoring.md`) T17 answer-shape bullet gained the
+derivesFrom guidance. The **`replay-author` subagent** (`.claude/agents/replay-author.md`)
 authors one replay per run, stopping-and-queuing on any unreachable fixture state.
 
-**Immediate next action — author replay #16**
-(`fixtures/16-notes-to-flashcards.appspec.json`; first-exercises per the how-to: the
-origin **`derivesFrom`** declaration — a generated origin naming the owned data type(s)
-its records are produced from) via the `replay-author` subagent. Then onward down the
-how-to's remaining-fixtures list (#17, #18, #20).
+**Immediate next action — author replay #17**
+(`fixtures/17-recipe-fork-attribution.appspec.json`; first-exercises per the how-to:
+**provenance** — the fork-attribution declaration linking a record to the record it was
+copied from) via the `replay-author` subagent. Then onward down the how-to's
+remaining-fixtures list (#18, #20).
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant
