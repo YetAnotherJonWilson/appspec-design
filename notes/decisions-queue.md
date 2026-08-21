@@ -60,8 +60,6 @@ linked OQ/P, without replaying the run.
 
 ## Queue
 
-*(Empty — nothing awaiting a ruling.)*
-
 ## Resolved (index)
 
 Full entries — the options considered, what was at stake, what each blocked — live verbatim
@@ -128,3 +126,5 @@ queue.
 - DQ-62 — Can the input-feeds-read wire (T11 species B) be authored after formation? The late-second-intent ordering makes the wired two-component shape unreachable
 - DQ-63 — Replay-authoring convention: must a replay declare its out-of-loop user-event dependencies (and their timing sensitivity)?
 - DQ-60 — Can T16 author fixture #6's methods layer? Three gaps: no bind-existing arm (method reuse), a one-sided `methodIds` edge under T15-before-T16 dispatch, and no `description` slot
+- DQ-64 — Fixture #8's `card:req-fanout` is unreachable: one requirement can never bind several data types, and T15 can never fan it out into per-type components
+- DQ-65 — The DQ-64 attach loop cannot create a SECOND new data type on the same requirement: T7/T8's per-requirement ledger keys block the repeat modeling sub-flow

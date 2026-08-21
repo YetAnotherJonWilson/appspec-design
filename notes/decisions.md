@@ -87,6 +87,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-17 — DQ-62: the late-arrival grouping question gains a WIRE arm — "keep it separate, and wire it" forms the late half of an input/read pair as its own component and queues T11 species B at the input (the T15→T11 route reused; guidance states the join's placeholder cost at the fork)
 - 2026-08-17 — DQ-63: every replay declares its out-of-loop user events — a REQUIRED header block naming each scripted event, its builder motivation, and any precondition or TIMING-sensitivity; part of a replay's done bar (option (a))
 - 2026-08-19 — DQ-60: the methods layer is forward-authorable — T16 gains a bind-existing arm (1a) and a `description?` slot (3a); its mutation writes BOTH method edges — the requirement's `methodIds` always, the formed component's `bindings.methodIds` when present (2b, order-independent; `readComponentId` retired); a method's `input` may not forward-reference an unmodeled type — the fifth user event ("revisit a method") fills the empty input slot later (the DQ-52 mirror; unparks replays #6 and #9)
+- 2026-08-20 — DQ-64: one requirement may span several data types — T6 gains an attach loop ("does this involve another thing?", declined to exit; the read-serving follow-up fires once, after the loop), and a T15 group may narrow its copied types (subset-only, non-empty); fan-out is the composition — a requirement may appear in several groups whose subsets partition its type set (options 1+2; no first-class fan-out construct; unblocks replay #8)
+- 2026-08-20 — DQ-65 (DQ-64 addendum): a repeat `new` on the same requirement re-runs the full modeling sub-flow — T6's `new` arm re-opens T7/T8 past their per-requirement ledger keys (the DQ-53 reopens mechanism, option 2); the ledger keys themselves keep finding 20's target-=-requirement shape
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -4612,3 +4614,110 @@ example), ratified in conversation. Four rulings:
   landing the component edge — is the one exercised; 2b's order-independence confirmed in
   practice. **[done 2026-08-20]**
 - `README.md` + `examples/queue.md` pointers — at wrap-up.
+
+## 2026-08-20 — DQ-64: one requirement may span several data types — T6 gains an attach loop, T15 groups may narrow their copied types (subset-only); fan-out is their composition (options 1+2)
+
+**Surfaced by replay #8** (the interests calendar — the `card:req-fanout` first), ratified
+in conversation. The fixture's shape: one requirement (r3, "add and update dated items
+manually") binds all five dated types (Event, Deadline, TicketRelease, Todo, Note — distinct
+types per DQ-31) and fans out into five add-forms, each binding exactly one; the read side
+(r4) binds the same five under a single union-render calendar. Three template facts made it
+unreachable: T6 fires only on an empty requirement and never re-offers; types are created
+only through T6; T15's copy rule gives every group the union of its requirements' type
+edges. Rulings:
+
+1. **The attach loop (option 1).** After any attaching T6 arm finishes — an
+   existing-in-spec edge write, the new-type modeling sub-flow's return, or the
+   already-on-network capture — T6 **re-offers on the same requirement**: "Does this
+   involve another thing?" — the same menu plus a leading **"nothing else"** decline.
+   Each further attach re-queues the re-offer; the decline ends the loop (ledger-only,
+   like DQ-61's exit). Every data-bound requirement pays the one extra beat — the accepted
+   cost of choosing option 1; `skip for now` defers exactly as today. The **read-serving
+   follow-up** (finding 13) is asked **once per read, after the loop concludes** (at the
+   decline) — it is about how the read is served, not about any one type, so it does not
+   repeat per attach.
+
+2. **Subset groups (option 2).** A T15 group may carry an optional `dataTypeIds` — a
+   narrowing of what the formation copy rule would produce. The validator's bound is
+   **subset-only, non-empty**: a component's `bindings.dataTypeIds` must sit inside the
+   union of its requirements' own type edges — the override removes, never adds. Component
+   bindings stay requirement-honest; the linkage chain is untouched. No schema shape
+   change — the slot exists; its derivation note changes from "copied" to "copied,
+   optionally narrowed."
+
+3. **Fan-out is the composition, not a construct.** A requirement may appear in **more
+   than one** T15 group when the groups carry distinct type subsets — one intent, several
+   per-type components. A fanned-out requirement's subsets must **partition** its type set:
+   together they cover every attached type (nothing silently unrealized — the DQ-47
+   honesty), and they do not overlap (an overlapping fan-out waits for a forcing example).
+   Elicitation: when a multi-type requirement reaches formation, T15 asks one question —
+   **one component over all of them** (the default; the plain copy rule, exactly what the
+   union read wants) or **one per kind** (the fan-out; each formed component confirmed with
+   its one type). Phrasing TBD under OQ-flow-3.
+
+4. **Rejected.** A first-class fan-out arm (DQ-64 option 3): the composition of two
+   generic moves covers the case; a dedicated construct adds surface without new
+   expressive power — revisit only if the fan-out elicitation proves clumsy in practice.
+   Refitting the fixture (option 4): rewrites a committed document whose stated point is
+   the fan-out, and cannot cover the union read anyway (r4 is deliberately one requirement
+   over five member types).
+
+### To apply
+
+- `notes/wizard-flow.md` — T6: the attach loop + "nothing else" decline + the
+  follow-up-once rule; T15: subset groups + the fan-out question + the partition bound.
+  Update-log entry in `archive/wizard-flow-updates.md`. **[done 2026-08-20]**
+- `schema/v0.md` — no shape change; the two agree-clauses (header invariant + the
+  requirement-edge and `bindings.dataTypeIds` comments) now state the subset-only bound
+  and the partition rule. **[done 2026-08-20]**
+- `notes/decisions-queue.md` — DQ-64 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`; the queue is empty again. **[done 2026-08-20]**
+- `../appspec-wizard` — `src/templates/t6-attach-data.ts`: the `nothing-else` arm, the
+  re-offer as the engine's T6→T6 self-route (the T9-loop pattern; `already-on-network`
+  now queues T13 + the re-offer, the decline queues T15 + the T16 routing), the decline
+  leading the choices only on a re-offer; `src/templates/t15-group.ts`: per-group
+  `dataTypeIds` narrowing validated (subset-only, non-empty) + the partition check, both
+  BEFORE any node lands; `docs/replay-authoring.md` updated (loop, decline,
+  readServing-on-decline, subset groups, the typical-run line); 6 new DQ-64 unit tests;
+  replays #1–#3, #5, #6, #21 re-scripted with the decline beat (the accepted extra beat,
+  in re-offer seat order). Typecheck clean; suite 131 passed, 1 skipped (the #8 draft).
+  **[done 2026-08-20]**
+- **DQ-65 follow-through (2026-08-20):** the re-script surfaced one implementation gap in
+  the loop — a second `new` on the same requirement never re-ran the modeling sub-flow
+  (T7/T8's per-requirement asked-ledger keys, finding 20's shape, were never un-ledgered),
+  so the ratified multi-new case (r3 creating five types — this ruling's headline) was
+  unreachable. Assessed as within this ruling's mandate, not a new fork: fixed via the
+  DQ-53 `reopens` mechanism (T6's `new` arm re-opens T7/T8 on its requirement; option 2
+  of the DQ-65 queue entry), + a two-new-types unit test; suite 132 passed, 1 skipped.
+  Promoted the same day as the DQ-65 addendum entry (below). **[applied 2026-08-20]**
+- Replay #8 re-scripted against the ruling (replay-author) and driven to green.
+
+## 2026-08-20 — DQ-65 (DQ-64 addendum): a repeat `new` re-runs the modeling sub-flow — T6's `new` arm re-opens T7/T8
+
+**Surfaced by replay #8's re-script** (the second `new` on r3 dead-ended), ratified as an
+addendum to DQ-64 — the multi-new case was that ruling's headline (r3 creating its five
+dated types), so this closes an implementation gap rather than opening a fork. The gap:
+T7/T8's asked-ledger keys are per-requirement (finding 20's target rule), were written when
+the first new type was modeled, and nothing un-ledgered them — so a requirement could
+attach existing types forever but create only one new type, ever.
+
+**The mechanism (DQ-65 option 2):** T6's `new` arm declares `reopens` for T7 and T8 on its
+requirement — the DQ-53 mechanism (delete the ledger keys so the standing triggers re-fire
+on the sweep). Each `new` therefore runs the full sub-flow (T7 → T8 → T9… → T13 → T17)
+for a fresh draft. Finding 20's clean "target = the routing requirement" key shape is kept.
+
+Rejected: an explicit `T6→T7` route (needs a second `T7→T8` route too — the declared-queues
+path still consults the ledger — and widens the ledger-bypass exemption); re-keying T7/T8
+per draft (synthetic targets every script must mirror; loses finding 20's rule); amending
+DQ-64/the fixture (re-opens the ratified one-requirement-five-forms design).
+
+### To apply
+
+- `../appspec-wizard` — `src/templates/t6-attach-data.ts` reopens hook + the support.ts
+  reopens doc note; two-new-types unit test; `docs/replay-authoring.md` T6 entry +
+  "Remaining fixtures" #8 line. **[done 2026-08-20]**
+- `notes/wizard-flow.md` — T6's attach-loop clause notes the repeat-`new` re-runs the
+  sub-flow (engine ledger mechanics stay in the engine docs). Update-log entry in
+  `archive/wizard-flow-updates.md`. **[done 2026-08-20]**
+- `notes/decisions-queue.md` — DQ-65 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`; the queue is empty again. **[done 2026-08-20]**

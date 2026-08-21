@@ -63,11 +63,10 @@ Any example whose prereqs are `complete` and which is not gated is **runnable**;
 blocks is still useful.
 
 **No example is queued and no Red is open: the next action is C4 step-3 milestone 5 —
-author replay #8** (`../appspec-wizard/fixtures/08-interests-calendar.appspec.json`;
-first-exercises per the how-to's remaining list: union render, seeded origin, singleton)
-via the `replay-author` subagent. Nothing is known to block it in advance; a run that
-queues a Red is still useful. Then replay #9 (computed/`servedBy` + external-id —
-unparked by DQ-60, ratified 2026-08-19), and onward down the how-to's list (#10–#18,
+author replay #9** (`../appspec-wizard/fixtures/09-media-ratings.appspec.json`, the
+capstone; first-exercises per the how-to's remaining list: computed/`servedBy` +
+external-id) via the `replay-author` subagent. Nothing is known to block it in advance;
+a run that queues a Red is still useful. Then onward down the how-to's list (#10–#18,
 #20).
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —

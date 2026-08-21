@@ -3704,3 +3704,81 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
   species-B `parameterizes` edge on c-place-search — was DQ-58's facet (b), ratified
   2026-08-16 (T15 routes T11 at the input); #6's re-script picks it up for free.
 
+### DQ-64 — Fixture #8's `card:req-fanout` is unreachable: one requirement can never bind several data types, and T15 can never fan it out into per-type components
+
+- **Raised by:** replay #08 — 2026-08-20
+- **Status:** promoted → decisions.md 2026-08-20
+- **Maps to:** a new question (the flow-coverage cousin of DQ-58/DQ-60: a committed fixture
+  state no forward engine session reaches). The #8 co-spec names `card:req-fanout` as a
+  first exercise; no ratified template mechanism implements it.
+- **What the run hit:** In plain terms: the #8 calendar app has one requirement, r3 ("add
+  and update upcoming dated items manually"), that spans five different kinds of dated item
+  — Event, Deadline, TicketRelease, Todo, Note — each its own data type (the DQ-31 ruling:
+  the kinds genuinely diverge, so they are distinct types). The committed fixture therefore
+  gives r3 a `dataTypeIds` list of five entries, gives the calendar's read requirement r4
+  the same five, and fans r3 out into five add-forms, each form binding r3 plus exactly ONE
+  of the five types. The replay run got through the interests branch and through modeling
+  the first dated type (Event, including its seeded origin) and then stopped: after Event
+  attached to r3, the wizard never asks r3 the "what thing does this involve?" question
+  (T6) again. Three template facts each independently make the fixture unreachable:
+  (a) T6's trigger fires only while a requirement's `dataTypeIds`/`methodIds` are empty,
+  and nothing ever re-queues T6 — so a requirement attaches at most one data type, ever;
+  (b) new data types are created only through some requirement's T6 (`new` /
+  `already-on-network`), so the five dated types cannot all come into existence via r3 and
+  r4 (two requirements ⇒ at most two creations); (c) even granting a five-type r3, T15's
+  formation copy rule gives every group the UNION of its requirements' type edges — five
+  form groups binding `["r3"]` would all carry the identical five-entry `dataTypeIds`,
+  never the fixture's one-type-per-form bindings. The blocked step is marked in the draft
+  `appspec-wizard/src/engine/replay-08.test.ts` (suite-skipped). Note the stop is ONLY this
+  layer: #8's other firsts — the union render (T12 `union`), the seeded origin (T17), the
+  singleton (T7) — are all scriptable as-is.
+- **Options:**
+  1. **A T6 re-offer loop ("does this involve another thing?").** After a type completes
+     (or an existing type attaches), T6 re-fires / is re-queued on the same requirement
+     until the builder says "no more". Gets r3 and r4 their five types. Trade-off: every
+     single-type requirement — the overwhelmingly common case — gains an extra beat to
+     decline; and this alone does NOT produce the per-form bindings (fact (c) still
+     stands), so it needs pairing with option 2 or 3.
+  2. **T15 per-group type subsetting.** Give a T15 group an optional `dataTypeIds` (a
+     subset of what the copy rule would produce) so a fan-out group can bind one member
+     type. Trade-off: component bindings stop being purely derived facts — the copy rule
+     gains a user override the validator must bound (subset-only?); needs option 1 (or 3)
+     to get the types onto the requirement in the first place.
+  3. **A first-class fan-out arm.** Model `card:req-fanout` as its own construct — e.g. a
+     T15 arm ("this requirement fans out one component per bound type", auto-naming or
+     eliciting a component per type and auto-subsetting each binding), possibly with the
+     multi-type attach elicited in the same move. Trade-off: a new construct to ratify and
+     an elicitation script to design, but it matches the co-spec's own card and keeps the
+     common path untouched.
+  4. **Refit the fixture/co-spec instead.** Split r3 into five per-kind do-data
+     requirements. Trade-off: it rewrites a committed true-document plus the co-spec
+     narrative whose stated point is req-fanout; and it does not fully cover r4 — the
+     union read is deliberately ONE requirement over five member types (splitting it into
+     five reads contradicts the single merged surface), so r4 still needs a multi-type
+     attach from options 1–3 (T12's union payload writes `bindings.union` only, not the
+     requirement's `dataTypeIds`).
+- **At stake:** whether one requirement can span several data types at all. The fixture's
+  fan-out shape and the union display's requirement-level member set both hang on it, and
+  any later heterogeneous fixture will re-hit it. Choosing a mechanism also fixes where
+  the elicitation cost lands (every requirement vs. only fan-out ones).
+- **What would resolve it / what the run needs to proceed:** a ratified mechanism for
+  (i) attaching further data types to an already-typed requirement and (ii) forming
+  per-type components whose bindings subset the requirement's type set — or a ratified
+  revision of fixture #8 + its co-spec. The replay then scripts a3/a4 to green.
+- **Blocks:** replay #8 (`fixtures/08-interests-calendar.appspec.json`); the how-to's
+  "Remaining fixtures" #8 line stays until then.
+
+### DQ-65 — The DQ-64 attach loop cannot create a SECOND new data type on the same requirement: T7/T8's per-requirement ledger keys block the repeat modeling sub-flow
+
+- **Raised by:** replay #8 — 2026-08-20
+- **Status:** promoted → decisions.md 2026-08-20 (DQ-64 addendum)
+- **Maps to:** DQ-64's ratified mechanics (the T6 attach loop), one gap deeper; the engine-side cousin of finding 20 (which keyed T7/T8 to the routing requirement so *different* requirements' drafts don't collide). Blocks fixture #8's `card:req-fanout`.
+- **What the run hit:** Plain story first. Fixture #8 has one requirement, r3 ("add and update upcoming dated items manually"), that must end up owning FIVE newly-created data types — Event, Deadline, TicketRelease, Todo, Note. Under DQ-64 the session does this by answering the "what thing does this involve?" question (T6) with "new" five times: each "new" runs the modeling sub-flow — "do you keep several?" (T7), "what's it called?" (T8), then the field questions — and then T6 re-offers on the same requirement. The FIRST "new" works end to end (Event is fully modeled, seeded origin and all). The SECOND "new" — replay step 43 — is accepted by the engine (it sets a fresh prospective-type draft) but the cardinality question never comes: T7's invocation is keyed `T7:r3` in the session's asked-ledger, that key was recorded when Event's T7 was answered, and the engine's enqueue admits only trigger hits NOT already in the ledger. There is no explicit `T6→T7` route (unlike `T6→T6` and `T6→T16`) and nothing un-ledgers T7/T8 (only T15's join declares `reopens`, and only for T12). So T7 never re-fires, T8 (queued only by T7) never runs, the draft sits orphaned in session state, and the second type can never be created. The engine re-asks the T6 re-offer instead — a loop that can attach *existing* types forever but create only one *new* one, ever, per requirement. Counting escape routes: every fixture type is `source:"new"`, so `already-on-network` (which creates the type itself, no T7/T8) is not a legal stand-in; the five dated kinds' only possible creators are r3 and r4 (r1/r2 are fixed to dt-interest, r5 to dt-settings), and each can create at most one — five types cannot come from two first-`new`s. No forward session reaches the fixture. The engine's own DQ-64 tests never hit this: they pre-seed the types in the snapshot and drive the loop with `existing` attaches only.
+- **Options:**
+  1. **An explicit `T6→T7` route** (the mechanism already used for `T6→T6`, `T6→T16`, and the T9 loop): a `new` answer directly enqueues T7 at the requirement, bypassing the asked-ledger. Cost: the explicit-route table grows another engine special case; T8 still rides T7's `queues`, so one route suffices — but the "routed item bypasses the ledger" exemption widens.
+  2. **T6's `new` arm declares `reopens` for T7/T8 on its requirement** (the DQ-53 mechanism: delete the ledger keys so the standing triggers re-fire on the sweep). Cost: `reopens` was designed for *re-confirming* an existing answer (T12 after a join); stretching it to "a fresh question about a fresh draft" blurs that meaning.
+  3. **Re-key T7/T8's ledger identity per draft** (finding 20's fix taken one level deeper — e.g. the target carries a draft ordinal, or the key includes a per-draft nonce). Cost: targets become synthetic strings the replay harness and scripts must mirror; finding 20's clean "target = the routing requirement" rule is lost.
+  4. **Amend DQ-64 / the fixture instead of the engine:** rule that one requirement may *attach* several types but *create* only its first new one, so #8's a3 must break down into per-kind requirements (or the kinds must be created elsewhere). Cost: changes committed fixture #8 and the co-spec's `card:req-fanout` narrative — the very state DQ-64 was ratified to reach — and re-opens the one-requirement-five-forms design.
+- **At stake:** whether `card:req-fanout` over freshly-modeled kinds is honestly reachable — DQ-64's headline case. #8's five divergent kinds are the motivating example; any future fixture where one intent yields several new types hits the same wall. Choosing a ledger-bypass mechanism (1–3) also sets precedent for every "the same question, legitimately again" situation.
+- **What would resolve it:** a ratified ruling picking the repeat-T7/T8 mechanism (or amending DQ-64/the fixture), applied to the engine. The replay script is otherwise complete — its prefix replays green through the second `new` and the remainder is the full intended transcription.
+- **Blocks:** replay #8 from its marked step (the second `new` on r3) — r3's remaining four kinds, r4's five-type union read, the T15 subset fan-out, c-calendar's union T12, and the single-view close are all downstream. The suite skips replay #8 until then.

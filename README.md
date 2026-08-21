@@ -12,54 +12,56 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-20._
 
-**The decisions queue is empty — no Red awaits ruling. DQ-60 (the methods layer) was
-ratified 2026-08-19 and applied end-to-end the same session: engine, docs, and replay #6,
-now green and un-skipped (suite 125 passed, 0 skipped). Every example stays `complete` or
-retired, zero coverage debt. Next: author replay #8.**
+**The decisions queue is empty — no Red awaits ruling. DQ-64 (one requirement, several
+data types) and its addendum DQ-65 were ratified 2026-08-20 and applied end-to-end the
+same session: engine, docs, and replay #8, now green and un-skipped (suite 133 passed,
+0 skipped). Every example stays `complete` or retired, zero coverage debt. Next: author
+replay #9.**
 
-- **Examples:** #1–#18, #20, and **#21** `complete`; #19 retired `out-of-scope` (DQ-44).
+- **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44).
   The frozen Slate's history rows live in `archive/slate-history.md`.
-- **Coverage:** `notes/coverage-matrix.md` at **zero open debt**; the
-  `topology:appview` axis's owning nodes (#6's methods layer) are now proven
-  re-enactable by the green replay.
+- **Coverage:** `notes/coverage-matrix.md` at **zero open debt**.
 - **Open questions:** OQ1–OQ8 all resolved. Of OQ-flow-4 (evolution): field-addition
   (DQ-52), component-join (DQ-53), component-merge (DQ-57), provenance-attach (DQ-59),
-  and **method-input-fill (DQ-60)** ratified; still stubbed: split/un-join, view
-  revision, field edit/removal, the wholly-covered answer.
-- **Decisions queue:** **empty** — DQ-1..63 all ruled. Newest, **DQ-60 (2026-08-19)**,
-  made the methods layer forward-authorable: T16 gains a **bind-existing arm** (method
-  reuse — the T6 mirror) and a **`description?` slot**, and writes **both** method
-  edges itself (the requirement's `methodIds` always, the formed component's
-  `bindings.methodIds` when present — order-independent, chosen over a dispatch
-  reorder); a method's `input` may **not** forward-reference an unmodeled type — the
-  **fifth user event ("revisit a method")** fills the empty slot once the type exists
-  (the DQ-52 mirror, fill-empty-only).
+  and method-input-fill (DQ-60) ratified; still stubbed: split/un-join, view revision,
+  field edit/removal, the wholly-covered answer.
+- **Decisions queue:** **empty** — DQ-1..65 all ruled. Newest, **DQ-64 (2026-08-20)**:
+  one requirement may span several data types — T6 gains an **attach loop** ("does this
+  involve another thing?", a leading "nothing else" decline ends it; the read-serving
+  follow-up fires once, at the loop's end) and a T15 group may **narrow its copied
+  types** (subset-only, non-empty). The fan-out is their composition — a requirement may
+  appear in several groups whose subsets **partition** its type set; no first-class
+  construct. **DQ-65 (the addendum, same day):** a repeat `new` re-runs the modeling
+  sub-flow — T6's `new` arm re-opens T7/T8 past their per-requirement ledger keys (the
+  DQ-53 reopens mechanism), so one requirement can create several new types.
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20).
-  **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-19** (DQ-60 needed no schema
-  change — `methods[].description?` and the dual edge were already its documented
-  shape). The flow doc's dated update log lives in `archive/wizard-flow-updates.md`
+  **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-20** (DQ-64/65 needed no schema
+  shape change — the subset-only bound and partition rule are stated in the existing
+  agree-clauses). The flow doc's dated update log lives in `archive/wizard-flow-updates.md`
   (new entries append there).
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
-milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, and #21 green**
-(typecheck clean, 125 tests, none skipped). The DQ-60 mechanics are in:
-`src/templates/t16-method.ts` is a three-arm answer union (`new`/`existing`/`fill`)
-with the dual-edge write (`readComponentId` retired); `src/engine/engine.ts` gains
-`revisitMethod` and `src/engine/replay.ts` the `revisit-method` step; unit tests cover
-all three arms. Replay #6 (76 steps) exercises the methods layer end-to-end — both
-`parameterizes` species, the DQ-59 attach arm, the DQ-61 exits — and confirmed the 2b
-ruling's order-independence in practice: under DQ-61's pending re-offer, T16 now
-dispatches *before* T15 (rule-consistent), and the pre-formation copy path lands the
-component-side edge. The **`replay-author` subagent**
+milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8, and #21 green**
+(typecheck clean, 133 tests, none skipped). The DQ-64/65 mechanics are in:
+`src/templates/t6-attach-data.ts` has the `nothing-else` arm, the T6→T6 self-route
+re-offer (the T9-loop pattern), and the repeat-`new` reopens of T7/T8;
+`src/templates/t15-group.ts` validates per-group `dataTypeIds` narrowing (subset-only,
+non-empty) and the fan-out partition BEFORE any node lands; replays #1–#3, #5, #6, #21
+carry the new decline beat (the accepted extra beat per data-bound requirement). Replay
+#8 (124 steps) exercises all four of its firsts — the union render, the seeded origin,
+the first singleton, and the req-fanout (five per-kind forms over one five-type
+requirement). Two dispatch findings are folded into the how-to
+(`../appspec-wizard/docs/replay-authoring.md`): the fold-group T15 targets the *latest*
+unbound requirement, and rule 5's "template-grouped" claim is corrected to
+requirement-order-with-pull-forward. The **`replay-author` subagent**
 (`.claude/agents/replay-author.md`) authors one replay per run, stopping-and-queuing on
-any unreachable fixture state; its how-to (`../appspec-wizard/docs/replay-authoring.md`)
-carries the DQ-60 arms and the revisit-method late-input idiom.
+any unreachable fixture state — this session it did exactly that, twice (DQ-64, DQ-65).
 
-**Immediate next action — author replay #8** (`fixtures/08-interests-calendar.appspec.json`;
-first-exercises per the how-to: union render, seeded origin, singleton) via the
-`replay-author` subagent. Then #9 (computed/`servedBy` + external-id — unparked by
-DQ-60), and onward down the how-to's remaining-fixtures list (#10–#18, #20).
+**Immediate next action — author replay #9** (`fixtures/09-media-ratings.appspec.json`,
+the capstone; first-exercises per the how-to: computed/`servedBy` + external-id) via the
+`replay-author` subagent. Then onward down the how-to's remaining-fixtures list
+(#10–#18, #20).
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant

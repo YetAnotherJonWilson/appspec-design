@@ -328,12 +328,20 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 
 ### T6 — Attach a data type to a data-bound requirement (`do-data` or `read`)  *(extrapolated; generalized 2026-05-31)*
 
-- **Trigger:** a `do-data` or `read` Requirement exists with no data type bound.
+- **Trigger:** a `do-data` or `read` Requirement exists with no data type bound. **And the
+  attach loop (DQ-64, 2026-08-20):** after any attaching arm finishes — an existing-in-spec
+  edge write, the new-type sub-flow's return, or the already-on-network capture — T6
+  **re-offers on the same requirement**, so one requirement may accumulate several data
+  types (#8's r3/r4 fan-out and union read). Each further attach re-queues the re-offer;
+  a repeat `new` runs the full modeling sub-flow again for a fresh type (DQ-65, the DQ-64
+  addendum); the decline ends the loop (ledger-only, like DQ-61's exit). Every data-bound
+  requirement pays the one extra beat — the accepted cost.
 - **Prompt:** "What thing in the app does this involve? An existing one, or
-  something new?"
+  something new?" On a re-offer: "Does this involve another thing?" *(phrasing TBD)*
 - **Response mode:** `closed-choice`.
 - **Options:** *(existing data types in this spec — enumerated)* / `new` / **`already out on the
-  network`** (DQ-48, 2026-07-03) / `skip for now`.
+  network`** (DQ-48, 2026-07-03) / `skip for now`. A re-offer leads with **`nothing else`**
+  (the decline) ahead of the same menu.
 - **Mutation:** if existing-in-spec, writes the requirement's **own edge** —
   `requirements[].dataTypeIds` (finding 9, 2026-07-22: the attachment's document home from the
   moment it is made; T15 later copies it onto the formed component's bindings). If `new`, routes
@@ -346,9 +354,10 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   consulted lexicon's record-key scheme (finding 15, 2026-07-27) — and topology follows the read
   (`read-appview` for the typical live external read, T13). A `skip for now` writes nothing
   (session ledger).
-- **Read-serving follow-up (finding 13, 2026-07-26 — asked for every `read`):** after the type
-  question is answered (any attaching branch; a `skip for now` defers this too), a `read`
-  requirement gets one more `closed-choice` question: is this read **direct** (read straight from
+- **Read-serving follow-up (finding 13, 2026-07-26 — asked for every `read`):** after the
+  attach loop concludes (the `nothing else` decline — **once per read, not per attach**,
+  DQ-64: the follow-up is about how the read is served, not about any one type; a
+  `skip for now` defers this too), a `read` requirement gets one more `closed-choice` question: is this read **direct** (read straight from
   the records — the common case; proceed as usual), **gathered across everyone** (the app must
   assemble it cross-repo → queue **T16**, appview species), or **worked out by the app** (the app
   derives values present in no source record → queue **T16**, computed species)? *(phrasing TBD)*
@@ -812,11 +821,25 @@ It runs after a view's requirements are defined and before T12 realizes each com
 - **Response mode:** `closed-choice` — **one integrated component** / **two linked components**.
 - **Mutation:** creates the component node(s) and their `bindings.requirementIds`, copying the grouped
   requirements' own `dataTypeIds`/`methodIds` edges (T6/T8/T16, finding 9) onto the component's
-  `bindings` — the realized landing spot. If two, queues T11 (species B) **targeted at the input** —
+  `bindings` — the realized landing spot. **A group may narrow the copy (DQ-64, 2026-08-20):**
+  an optional per-group `dataTypeIds` subsets what the copy rule would produce — the
+  validator's bound is **subset-only, non-empty** (a component's `bindings.dataTypeIds` must
+  sit inside the union of its requirements' own type edges; the override removes, never
+  adds — bindings stay requirement-honest). If two, queues T11 (species B) **targeted at the input** —
   the pure-`do-ui` group's component, derived from this answer (DQ-58(b), decisions.md 2026-08-16):
   T11's own trigger computes species-A (list) targets only, and its mutation writes on its target,
   so the queued item must carry the component the edge lands on. Either way, queues T12 to
   realize each component.
+- **Fan-out (DQ-64, 2026-08-20):** a requirement may appear in **more than one** group when
+  the groups carry distinct type subsets — one intent, several per-type components (#8's
+  r3: five add-forms, one per dated type). A fanned-out requirement's subsets must
+  **partition** its type set: together they cover every attached type (nothing silently
+  unrealized — the DQ-47 honesty) and they do not overlap (an overlapping fan-out waits
+  for a forcing example). Elicitation: when a multi-type requirement reaches formation,
+  one question — **one component over all of them** (the default; the plain copy rule,
+  exactly what a union read wants) or **one per kind** (the fan-out; each formed component
+  confirmed with its one type). *(phrasing TBD, OQ-flow-3)* Fan-out is this composition —
+  the attach loop plus subset groups — not a first-class construct (DQ-64 rejected arm).
 - **Composite formation (DQ-49, 2026-07-04):** a composite component (#20's tabbed unit) binds **only its own
   requirement** in `bindings.requirementIds` (r7, the tab-switching `do-ui`); the components that will fill
   its slots keep their own requirement bindings and are **not** merged into it — containment is recorded by

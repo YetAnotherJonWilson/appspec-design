@@ -492,3 +492,32 @@ only the empty `input` slot (fill-empty-only stated as the boundary; T16 lacks T
 append-only-by-construction safety). Rejected per gap: `direct`-serving the second read or
 deleting descriptions (fixture edits), silent id dedup, compare-stripping descriptions
 (DQ-51 widening), dropping one edge (against the DQ-54 line). Unparks replays #6 and #9.
+
+**Update 2026-08-20 (DQ-64 — the attach loop + subset groups; fan-out is their
+composition):** incorporated. Forced by replay #8 (the interests calendar): its committed
+fixture has one requirement binding all five dated types and fanning out into five
+per-kind add-forms — unreachable, since T6 fired only on an empty requirement (one type
+per requirement, ever), types are created only through T6, and T15's copy rule gave every
+group the union of its requirements' type edges. Two generic moves ratified: **T6
+re-offers on the same requirement after every attaching arm** ("does this involve another
+thing?", a leading `nothing else` decline ends the loop, ledger-only; every data-bound
+requirement pays the one extra beat; the read-serving follow-up now fires once per read,
+at the decline, not per attach) — and **a T15 group may narrow its copied `dataTypeIds`**
+(subset-only, non-empty, validator-bounded: remove, never add). A requirement may appear
+in several groups whose subsets **partition** its type set (cover all, no overlap —
+overlap awaits a forcing example); at formation a multi-type requirement gets one
+question: one component over all of them (default — the union read's shape) or one per
+kind (the fan-out). Rejected: a first-class fan-out construct (the composition covers it;
+no new expressive power) and refitting the fixture (its stated point is the fan-out, and
+the union read still needs the multi-type attach).
+
+**Update 2026-08-20 (DQ-65, the DQ-64 addendum — a repeat `new` re-runs the modeling
+sub-flow):** incorporated. Replay #8's re-script showed the attach loop could accumulate
+existing types but create only one NEW type per requirement, ever — the cardinality/naming
+questions' per-requirement asked-ledger keys were never cleared, orphaning a second draft.
+Ratified as an addendum (the multi-new case is DQ-64's headline — r3 creating its five
+dated types): T6's `new` arm re-opens T7/T8 on its requirement (the DQ-53 reopens
+mechanism), so each `new` runs the full sub-flow for a fresh type. T6's attach-loop clause
+gained one sentence; the ledger mechanics live in the engine docs. Rejected: an explicit
+T6→T7 route (needs T7→T8 too; widens the ledger-bypass exemption), per-draft ledger keys
+(synthetic targets; loses finding 20's rule), amending DQ-64/the fixture.

@@ -56,6 +56,31 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-20 — DQ-64 + DQ-65 ratified and applied end-to-end; replay #8 green.** The
+`replay-author` run on fixture #8 (the interests calendar) stopped as designed on
+**DQ-64**: the fixture's `card:req-fanout` — one requirement binding five dated types and
+fanning out into five per-kind forms — was unreachable three ways (T6 asked once per
+requirement and never re-offered; types created only through T6; T15's copy rule handing
+every group the full union). Ruled options **1+2**: T6 gains the **attach loop** (every
+attaching arm re-offers "does this involve another thing?"; a leading "nothing else"
+decline ends it, ledger-only; the read-serving follow-up moves to the decline — once per
+read) and T15 groups gain an optional **`dataTypeIds` narrowing** (subset-only, non-empty
+— the validator's bound; a fanned-out requirement's subsets must partition its type set).
+A first-class fan-out construct (option 3) and a fixture refit (option 4) were rejected.
+Applied same-session: flow doc T6/T15, schema agree-clauses, engine templates
+(`t6-attach-data.ts` decline arm + T6→T6 self-route; `t15-group.ts` two-pass
+validate-then-form), six new unit tests, and the decline beat threaded through replays
+#1–#3, #5, #6, #21 (~25 insertions, harness-guided). The #8 re-script then surfaced
+**DQ-65** — a second `new` on the same requirement never re-ran T7/T8 (per-requirement
+asked-ledger keys, never cleared) — assessed as within DQ-64's mandate (the multi-new
+case was its headline), fixed via the DQ-53 `reopens` mechanism (option 2), and promoted
+by the user as a **DQ-64 addendum**. Replay #8 finished **green: 124 steps**, all four
+firsts exercised (union render, seeded origin, singleton, req-fanout). Two dispatch
+findings folded into the how-to: the fold-group T15 targets the latest unbound
+requirement, and rule 5's "template-grouped" fan-out claim corrected to
+requirement-order-with-pull-forward (a repeated template id pulls later hits to its first
+slot). Queue empty; suite **133 passed, 0 skipped**; typecheck clean. Next: replay #9.
+
 **2026-08-19 — DQ-60 ratified (all four parts) + applied end-to-end; replay #6 green
 (wrapped 2026-08-20).** Picked up DQ-60, the last open Red: replay #6 showed the methods
 layer's fixture shape unreachable in three ways, plus a forward-reference caveat. Ruled:
