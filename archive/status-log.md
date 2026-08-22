@@ -56,6 +56,26 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-21 (eleventh session) — replay #18 green; no DQ; only #20 remains.** The
+`replay-author` run on fixture #18 (calendar-resync — a calendar whose events are seeded
+from an external source that re-pulls over time, asking the user field-by-field before
+overwriting hand-edited events) landed green: 48 steps, full gate passing (typecheck
+clean; 143 tests across 21 files, 0 skipped). First-exercised: the T17 re-sync facets
+`refresh:"recurring"` + `onConflict:"ask-user"` (auto-adding the reserved `_userEdited`
+field), and **T18**, whose single answer creates the whole conflict-review flow — the
+proposed-update type (`reference` + new `record-snapshot` field), two derived
+already-data-bound requirements (inbox read + resolver action, skipping data-attach and
+grouping), two pre-bound components — plus the reconcile-form realization
+(`componentConfig:{mode:"reconcile", snapshotField:"incoming"}`). Two ordering surprises
+were accepted as consequences of the documented first-queued-first-asked rule (the field
+loop re-queues itself at the back of the queue); one judgment call needed no DQ (the
+fixture's "T17 not fired" annotation read as describing the outcome — the scripted
+`{kind:"manual"}` answer writes no origin, matching the emission exactly). How-to
+updates: T18 answer shape + aftershocks, T17 refresh/onConflict + `_userEdited`
+auto-add, generalized back-of-queue seating in dispatch rule 4, #18 struck from the
+remaining list. Wrap-up moved the pointers to **replay #20 (composite slots)**, the
+how-to's last remaining fixture — milestone 5 closes when it lands.
+
 **2026-08-20 (tenth session) — replay #17 green on its first run; no DQ.** The
 `replay-author` run on fixture #17 (recipe-fork-attribution — a community cookbook app
 where the user forks recipes published by other people into their own owned cookbook,

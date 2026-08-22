@@ -10,12 +10,12 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-20._
+_Updated 2026-08-21._
 
-**The decisions queue is empty — no Red awaits ruling. Replay #17 (recipe-fork-attribution,
-per-record provenance) went green on its first run 2026-08-20 — no DQ, no dispatch
-surprises (suite 142 passed, 0 skipped). Every example stays `complete` or retired,
-zero coverage debt. Next: author replay #18.**
+**The decisions queue is empty — no Red awaits ruling. Replay #18 (calendar-resync,
+refresh/onConflict + T18 conflict review) went green 2026-08-21 — no DQ (suite 143
+passed across 21 files, 0 skipped). Every example stays `complete` or retired, zero
+coverage debt. Next: author replay #20 — the how-to's last remaining fixture.**
 
 - **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44).
   The frozen Slate's history rows live in `archive/slate-history.md`.
@@ -41,26 +41,31 @@ zero coverage debt. Next: author replay #18.**
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
-milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8–#17, and #21
-green** (typecheck clean, 142 tests, none skipped). Replay #17 (33 steps, no user
-events) landed green on its first run — no harness mismatch, no DQ. It first-exercises
-**per-record provenance** (DQ-41): the origin question's answer carries
-`provenance:"per-record"` alongside the community-origin declaration, and that answer
-auto-adds a reserved optional `{name:"_source", type:"provenance"}` field to the type —
-the AT-URI + author DID of the upstream record a fork was copied from, snapshotted at
-fork time. The script never authors `_source` through the field-modeling question; the
-fixture's fifth field appears in the emission purely from that one T17 answer (the
-system-id auto-add pattern). Everything else was settled machinery (T6 attach-loop
-declines, an open-realization fork-picker terminal, defer-placement, one view). The
-how-to (`../appspec-wizard/docs/replay-authoring.md`) T17 answer-shape entry gained the
-per-record auto-add note. The **`replay-author` subagent** (`.claude/agents/replay-author.md`)
-authors one replay per run, stopping-and-queuing on any unreachable fixture state.
+milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8–#18, and #21
+green** (typecheck clean, 143 tests across 21 files, none skipped). Replay #18 (48
+steps) landed green with no DQ. It first-exercises the **re-sync declaration and its
+conflict review**: the origin question's answer carries `refresh:"recurring"` +
+`onConflict:"ask-user"` (auto-adding a reserved `_userEdited` yes-no field the script
+never authors), and the ask-user policy triggers **T18**, whose one answer creates the
+whole review flow — a proposed-update data type (with a `reference` field and the new
+`record-snapshot` field), two derived, already-data-bound requirements (inbox read +
+resolver action) that therefore skip data-attach and grouping, and two pre-bound
+components; the resolver realizes as a reconcile form
+(`componentConfig:{mode:"reconcile", snapshotField:"incoming"}`). Both ordering
+surprises reduced to the documented first-queued-first-asked rule (the field loop
+re-queues itself at the back of the queue). One judgment call, no DQ: the fixture's
+"T17 not fired" annotation for the proposed-update type was read as describing the
+outcome — the scripted `{kind:"manual"}` answer writes no origin, so the emission
+matches exactly. The how-to (`../appspec-wizard/docs/replay-authoring.md`) gained the
+T18 answer shape (+ its aftershocks), the T17 refresh/onConflict facets with the
+`_userEdited` auto-add, and the generalized back-of-queue seating in dispatch rule 4.
+The **`replay-author` subagent** (`.claude/agents/replay-author.md`) authors one replay
+per run, stopping-and-queuing on any unreachable fixture state.
 
-**Immediate next action — author replay #18**
-(`fixtures/18-calendar-resync.appspec.json`; first-exercises per the how-to:
-**refresh/onConflict + T18** — the re-sync declaration for seeded data and the conflict
-review it triggers) via the `replay-author` subagent. Then #20 (composite slots), the
-how-to's last remaining fixture.
+**Immediate next action — author replay #20**
+(`fixtures/20-tabbed-home-hub.appspec.json`; first-exercises per the how-to:
+**composite slots** — the DQ-49 slot-contract vocabulary) via the `replay-author`
+subagent. It is the how-to's last remaining fixture; milestone 5 closes when it lands.
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant
