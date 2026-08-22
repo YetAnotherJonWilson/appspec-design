@@ -56,6 +56,28 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-21 (twelfth session) — replay #20 green; no DQ; milestone 5 closed — every
+committed fixture replays.** The `replay-author` run on fixture #20 (tabbed-home-hub — a
+one-page app with a chores checklist and a groceries checklist inside a community-defined
+tabbed section, plus a page heading) landed green: 50 steps (49 answers + one user event),
+full gate passing (typecheck clean; 144 tests across 22 files, 0 skipped). First-exercised:
+**composite slots** (DQ-49) — the T12 realization answer carries a `slots` map filling the
+community tabs definition's slot contract (two component-shaped fills, each an ordered
+checklist-above-add-form pair; two value-shaped fills, the "Chores"/"Groceries" tab
+labels), with slotted components counted as *placed* so the view pass leaves the page's
+top level `[c-heading, c-tabs]`; the **T6 skip arm** (the "separate lists" requirement is
+a structural property of the data model, attachable to no single type); and the **T19
+generation gate + `request-generation` event** — the gate surfaces the one unbound
+requirement and "already covered" writes `realization:"implicit"`, the mark's first
+honest use. Two judgment calls, no DQ: T15 split into two answers (the ratified
+no-overlap partition bound forbids one answer's groups overlapping a requirement's type
+set — r1 and r3 each carry two components over one type), and the composite's
+do-ui-only group drew the T11 species-B wire offer, declined ledger-only (covered by the
+documented T15-queues rule). How-to updates: the T6 skip arm, the T12 `slots` fill shapes
++ placement bookkeeping, a T19 answer-shape line (+ the request-generation arming), the
+T15 two-answer split idiom — and the remaining-fixtures list is now **empty**. Wrap-up
+marked C4 step 3 **done**; the plan's next step is **step 4, the headless driver**.
+
 **2026-08-21 (eleventh session) — replay #18 green; no DQ; only #20 remains.** The
 `replay-author` run on fixture #18 (calendar-resync — a calendar whose events are seeded
 from an external source that re-pulls over time, asking the user field-by-field before

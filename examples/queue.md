@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-08-20._
+rather than guessing. _Updated 2026-08-21._
 
 ## Status legend
 
@@ -54,7 +54,7 @@ example for the merge sliver of OQ-flow-4.
 | 17 | Forked recipe with attribution (per-record provenance) | `apps/17-recipe-fork-attribution.md` | `complete` |
 | 18 | Re-syncing seeded calendar + conflict review | `apps/18-calendar-resync.md` | `complete` (replay green 2026-08-21 — first refresh/onConflict + T18 conflict review; 48 steps) |
 | 19 | Event watch with notifications | `apps/19-event-watch-notify.md` | `out-of-scope` (DQ-44) |
-| 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
+| 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` (replay green 2026-08-21 — first composite slots (DQ-49), T6 skip arm, and T19 generation gate; 50 steps) |
 | 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` (phase 1 Green + DQ-57 ratified + phase-2 completion run, all 2026-08-15; AppSpec emitted, coverage entered — `evolution:combine-group` opened + ticked; replay green 2026-08-16 under DQ-58, re-scripted 2026-08-17 under DQ-61 — the re-offer replaces its event) |
 
 ## Next up
@@ -62,12 +62,12 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No example is queued and no Red is open: the next action is C4 step-3 milestone 5 —
-author replay #20** (`../appspec-wizard/fixtures/20-tabbed-home-hub.appspec.json`;
-first-exercises per the how-to's remaining list: **composite slots** — the DQ-49
-slot-contract vocabulary) via the `replay-author` subagent. It is the how-to's **last
-remaining fixture**; milestone 5 closes when it lands. Nothing is known to block it in
-advance; a run that queues a Red is still useful.
+**No example is queued and no Red is open: C4 step 3 closed 2026-08-21 — replay #20
+landed green, so every committed fixture now replays** (typecheck clean; 144 tests
+across 22 files, 0 skipped). The next action is **C4 step 4 — the headless driver for
+new apps** (`builder/README.md` step 4: the same engine driven by a *new* app's session,
+with wall states reported as structured outcomes — the gate to roadmap B). Nothing
+blocks it; it starts when the user directs it.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

@@ -158,12 +158,14 @@ over the 17 emitted AppSpecs (now frozen in `fixtures/` — pulled forward from 
 gate-clean invariants asserted. Findings 9–18 logged; **the worklist-ordering decision landed
 as predicted — queued as DQ-50** (blocks step 3, not the catalog).
 
-### Step 3 — Engine + replay harness — **in progress (milestones 1–4 done 2026-08-02; milestone 5 underway)**
+### Step 3 — Engine + replay harness — **done 2026-08-21 (milestones 1–4 done 2026-08-02; milestone 5 — every committed fixture replays green — 2026-08-21)**
 
 _Five milestones (2026-08-01): (1) worklist + dispatcher (`src/engine/worklist.ts`),
 (2) engine shell (`src/engine/engine.ts`), (3) harness scaffolding (`src/engine/replay.ts`),
 (4) replay #1 — **all done 2026-08-02**; (5) grow the replay suite toward all fixtures —
-**underway: replays #1–#3 and #5 GREEN** (`src/engine/replay-0N.test.ts`). Each
+**complete 2026-08-21: replays #1–#3, #5, #6, #8–#18, #20, and #21 all green**
+(`src/engine/replay-NN.test.ts`; there is no #4, #7, or #19 fixture; typecheck clean,
+144 tests across 22 files). Each
 reconstruction has forced same-day rulings, now ratified and propagated: **DQ-51/DQ-52**
 from #1, **DQ-53/DQ-54** from #2, **DQ-55** from #3 (with findings 19–20 en route). The
 per-replay recaps live in `archive/status-log.md` (dated entries, newest first); the how-to
@@ -173,10 +175,7 @@ constructs are implemented (2026-08-15):** the `combineComponents` user event on
 earlier child's view position), `"group"` in the `ComponentType` set (excluded from T12's
 answer type — event-minted only), a `combine-components` replay-script event, and fixture
 #21 frozen into `fixtures/` (18 fixtures; its gate-clean invariants pass; an engine test
-reconstructs the committed #21 from its phase-1 state through the event). Typecheck + all
-111 tests clean. **Next: replay #6** (reviews board — methods/T16, both parameterizes
-species) and **replay #21** (now authorable — first `combine-components` script; there is
-no #4 or #7 fixture)._
+reconstructs the committed #21 from its phase-1 state through the event)._
 
 *What:* the worklist engine (evaluate triggers after every mutation, queue implied questions,
 one interface: next question out / one answer in) plus a replay harness: an example's session

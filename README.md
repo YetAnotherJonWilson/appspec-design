@@ -12,10 +12,11 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-21._
 
-**The decisions queue is empty — no Red awaits ruling. Replay #18 (calendar-resync,
-refresh/onConflict + T18 conflict review) went green 2026-08-21 — no DQ (suite 143
-passed across 21 files, 0 skipped). Every example stays `complete` or retired, zero
-coverage debt. Next: author replay #20 — the how-to's last remaining fixture.**
+**C4 step 3 is closed: replay #20 (tabbed-home-hub, composite slots) went green
+2026-08-21 — the how-to's last fixture, so every committed fixture now replays
+(typecheck clean, 144 tests across 22 files, 0 skipped). The decisions queue is empty,
+every example `complete` or retired, zero coverage debt. Next: C4 step 4 — the
+headless driver for new apps.**
 
 - **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44).
   The frozen Slate's history rows live in `archive/slate-history.md`.
@@ -40,32 +41,30 @@ coverage debt. Next: author replay #20 — the how-to's last remaining fixture.*
   (new entries append there).
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
-`../appspec-wizard`. Steps 1–2 **done**. Step 3 (worklist engine + replay harness):
-milestones 1–4 done, **milestone 5 underway — replays #1–#3, #5, #6, #8–#18, and #21
-green** (typecheck clean, 143 tests across 21 files, none skipped). Replay #18 (48
-steps) landed green with no DQ. It first-exercises the **re-sync declaration and its
-conflict review**: the origin question's answer carries `refresh:"recurring"` +
-`onConflict:"ask-user"` (auto-adding a reserved `_userEdited` yes-no field the script
-never authors), and the ask-user policy triggers **T18**, whose one answer creates the
-whole review flow — a proposed-update data type (with a `reference` field and the new
-`record-snapshot` field), two derived, already-data-bound requirements (inbox read +
-resolver action) that therefore skip data-attach and grouping, and two pre-bound
-components; the resolver realizes as a reconcile form
-(`componentConfig:{mode:"reconcile", snapshotField:"incoming"}`). Both ordering
-surprises reduced to the documented first-queued-first-asked rule (the field loop
-re-queues itself at the back of the queue). One judgment call, no DQ: the fixture's
-"T17 not fired" annotation for the proposed-update type was read as describing the
-outcome — the scripted `{kind:"manual"}` answer writes no origin, so the emission
-matches exactly. The how-to (`../appspec-wizard/docs/replay-authoring.md`) gained the
-T18 answer shape (+ its aftershocks), the T17 refresh/onConflict facets with the
-`_userEdited` auto-add, and the generalized back-of-queue seating in dispatch rule 4.
-The **`replay-author` subagent** (`.claude/agents/replay-author.md`) authors one replay
-per run, stopping-and-queuing on any unreachable fixture state.
+`../appspec-wizard`. Steps 1–3 **done** — step 3's replay suite is complete: replays
+#1–#3, #5, #6, #8–#18, #20, and #21 all green (there is no #4, #7, or #19 fixture).
+Replay #20 (50 steps: 49 answers + one user event) landed green with no DQ. It
+first-exercises **composite slots** (DQ-49): the realization answer's `slots` map fills
+the community tabs definition's slot contract — two component-shaped fills (each an
+ordered checklist-above-add-form pair) and two value fills (the tab labels) — and
+slotted components count as *placed*, leaving the page's top level `[c-heading,
+c-tabs]`. Also first-fired: the **T6 skip arm** (a requirement that is a property of
+the data model as a whole, attachable to no single type) and the **T19 generation
+gate** with the `request-generation` event — the gate surfaces the one unbound
+requirement and "already covered" writes `realization:"implicit"`, the mark's first
+honest use. Two judgment calls, no DQ: the component-formation step split into two
+answers under the ratified no-overlap partition bound (one requirement's two components
+over one type per answer), and a T11 species-B wire offer at the composite was declined
+ledger-only per the documented T15-queues rule. The how-to
+(`../appspec-wizard/docs/replay-authoring.md`) gained the new shapes and its
+remaining-fixtures list is now **empty**. The **`replay-author` subagent**
+(`.claude/agents/replay-author.md`) stays available for any future fixture.
 
-**Immediate next action — author replay #20**
-(`fixtures/20-tabbed-home-hub.appspec.json`; first-exercises per the how-to:
-**composite slots** — the DQ-49 slot-contract vocabulary) via the `replay-author`
-subagent. It is the how-to's last remaining fixture; milestone 5 closes when it lands.
+**Immediate next action — C4 step 4: the headless driver for new apps**
+(`builder/README.md` step 4): the same engine driven by a *new* app's session — a
+script, or the `wizard-interviewer` agent driving the real engine — with wall states
+reported as structured outcomes (the Red analog), not crashes. It is the gate to
+roadmap B (the app-list field-testing phase). Nothing blocks it.
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant
