@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-08-21._
+rather than guessing. _Updated 2026-08-22._
 
 ## Status legend
 
@@ -62,12 +62,14 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No example is queued and no Red is open: C4 step 3 closed 2026-08-21 — replay #20
-landed green, so every committed fixture now replays** (typecheck clean; 144 tests
-across 22 files, 0 skipped). The next action is **C4 step 4 — the headless driver for
-new apps** (`builder/README.md` step 4: the same engine driven by a *new* app's session,
-with wall states reported as structured outcomes — the gate to roadmap B). Nothing
-blocks it; it starts when the user directs it.
+**No example is queued and no Red is open. C4 step 4 (the headless driver) is in
+progress: the machinery landed 2026-08-22** — the driver with structured outcomes
+(emitted / wall / abandoned), the file-backed session CLI (`npm run wizard` in
+`../appspec-wizard`), the driving how-to (`../appspec-wizard/docs/driving.md`), and a
+driver test suite (156 tests across 24 files, typecheck clean). The next action is the
+step's done-gate: **co-specify the first never-before-run app with the user, then drive
+it through the engine under block-on-Red** — the door into roadmap B (whose input is
+the user's app-idea list, still to be brought into the repo).
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

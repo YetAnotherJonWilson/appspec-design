@@ -56,8 +56,30 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
-**2026-08-21 (twelfth session) — replay #20 green; no DQ; milestone 5 closed — every
-committed fixture replays.** The `replay-author` run on fixture #20 (tabbed-home-hub — a
+**2026-08-22 (thirteenth session) — C4 step 4 opened: the headless-driver machinery
+landed; no DQ.** After weighing rolling step 4 into the UI step (kept separate: the
+driver is small, the UI is large, and merging would put UI design on the critical path
+of the B-phase field-testing), the step-4 machinery was built in
+`../appspec-wizard/src/driver/`: the `DriverSession` (engine-led sessions for apps with
+no fixture, ending in exactly one structured outcome — **emitted / wall / abandoned**,
+wall kinds `no-legal-answer` · `no-question-applies` · `incomplete-document`; a
+transcript of every question/answer/rejection; restore-on-refusal — a rejected answer
+or event restores the pre-step state instead of half-corrupting the session; whole-
+session JSON round-trip), the file-backed session CLI (`npm run wizard -- start |
+question | answer | event | wall | abandon | finish | status`, one invocation per
+step, state wholly in the session file — smoke-tested live), and the driving how-to
+(`docs/driving.md`, the step-4 counterpart to `replay-authoring.md`: answer shapes stay
+cataloged there; walls go to this repo's decisions queue with the transcript, never
+scripted around). One additive engine seam: `Engine.holes()` (the emission-blocker
+list, extracted from `emit`) so the driver reports quiescent-but-incomplete
+structurally. Gate: typecheck clean; **156 tests across 24 files, 0 skipped** (12 new:
+a never-fixtured mini app — a reading log — driven end to end with the engine leading,
+every wall kind, rejection-restore, mid-session JSON round-trip, and the CLI; the
+mini-session matched the documented dispatch rules on the first run, and the DQ-64
+subset-only narrowing threw as documented, exercising restore-on-refusal for real).
+Both repos' READMEs, `builder/README.md`'s step-4 section, and *Next up* updated.
+Remaining for step 4's done-gate: co-spec the first never-before-run app and drive it
+under block-on-Red — the door into roadmap B. The `replay-author` run on fixture #20 (tabbed-home-hub — a
 one-page app with a chores checklist and a groceries checklist inside a community-defined
 tabbed section, plus a page heading) landed green: 50 steps (49 answers + one user event),
 full gate passing (typecheck clean; 144 tests across 22 files, 0 skipped). First-exercised:

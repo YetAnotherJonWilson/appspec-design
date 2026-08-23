@@ -10,13 +10,16 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-21._
+_Updated 2026-08-22._
 
-**C4 step 3 is closed: replay #20 (tabbed-home-hub, composite slots) went green
-2026-08-21 — the how-to's last fixture, so every committed fixture now replays
-(typecheck clean, 144 tests across 22 files, 0 skipped). The decisions queue is empty,
-every example `complete` or retired, zero coverage debt. Next: C4 step 4 — the
-headless driver for new apps.**
+**C4 step 4 (the headless driver for new apps) is in progress: the machinery landed
+2026-08-22 — the driver with structured outcomes (emitted / wall / abandoned; wall
+kinds `no-legal-answer` · `no-question-applies` · `incomplete-document`), the
+file-backed session CLI (`npm run wizard`), and the driving how-to
+(`../appspec-wizard/docs/driving.md`). Typecheck clean, 156 tests across 24 files,
+0 skipped. The decisions queue is empty, every example `complete` or retired, zero
+coverage debt. Next: co-spec the first never-before-run app and drive it — the step's
+done-gate and the door into roadmap B.**
 
 - **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44).
   The frozen Slate's history rows live in `archive/slate-history.md`.
@@ -60,11 +63,14 @@ ledger-only per the documented T15-queues rule. The how-to
 remaining-fixtures list is now **empty**. The **`replay-author` subagent**
 (`.claude/agents/replay-author.md`) stays available for any future fixture.
 
-**Immediate next action — C4 step 4: the headless driver for new apps**
-(`builder/README.md` step 4): the same engine driven by a *new* app's session — a
-script, or the `wizard-interviewer` agent driving the real engine — with wall states
-reported as structured outcomes (the Red analog), not crashes. It is the gate to
-roadmap B (the app-list field-testing phase). Nothing blocks it.
+**Immediate next action — C4 step 4's done-gate: the first driven app**
+(`builder/README.md` step 4). The driver machinery exists (`../appspec-wizard/src/driver/`
++ the `npm run wizard` CLI + `docs/driving.md`); what remains is one never-before-run
+app taken intent → emitted AppSpec entirely through the engine, wall hits reported as
+structured outcomes. It needs a co-specified app first (product intent is the user's),
+then a driven session under block-on-Red. That run opens roadmap B (the app-list
+field-testing phase, whose input — the user's app-idea list — is still to be brought
+into the repo).
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant
