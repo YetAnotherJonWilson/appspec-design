@@ -75,10 +75,10 @@ into the repo).
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant
 `widgets[]` question, procedure `output`, and the DQ-7 curated-promotion pathway. The
-standing backlog of unstarted directions is `notes/roadmap.md` — newest entry **C5**
-(2026-08-14): a uniform component interface description ("component contract") + pluggable
-component sources, with live-verified notes on what published Inlay components actually
-contain.
+standing backlog of unstarted directions is `notes/roadmap.md` — newest entry **C6**
+(2026-08-23): private per-user data via atproto Spaces (first slice: a secret light/dark
+preference), the mechanism for the private-read construct DQ-36 left unforced; protocol
+research in `notes/atproto-spaces.md`.
 
 ## To resume
 
@@ -115,7 +115,7 @@ private, and leaves open the option of a private remote (`gh repo create --priva
 
 ## Structure
 
-- `notes/` — design decisions and working docs: `decisions.md` (the ratified log, index at top), `open-questions.md` (unresolved questions + resolved index), `decisions-queue.md` (inbox for decisions a run surfaced, awaiting your ratification, + resolved index), `wizard-flow.md` (the dialog-side flow, the matched counterpart to the schema), `coverage-matrix.md` (the example-driven coverage ledger), `roadmap.md` (backlog of unstarted directions — for this process and the App Wizard product)
+- `notes/` — design decisions and working docs: `decisions.md` (the ratified log, index at top), `open-questions.md` (unresolved questions + resolved index), `decisions-queue.md` (inbox for decisions a run surfaced, awaiting your ratification, + resolved index), `wizard-flow.md` (the dialog-side flow, the matched counterpart to the schema), `coverage-matrix.md` (the example-driven coverage ledger), `roadmap.md` (backlog of unstarted directions — for this process and the App Wizard product), `atproto-spaces.md` (reference note on atproto Spaces / permissioned data — sources, API shapes, live-verified facts; companion to roadmap C6)
 - `schema/` — AppSpec schema drafts, versioned
 - `examples/` — worked examples (`apps/` driving the schema) plus `queue.md`, the live run-state for the slate
 - `builder/` — the C4 build process: the five-step plan + the findings log (`builder/README.md`); the code itself lives in the sibling `../appspec-wizard` repo

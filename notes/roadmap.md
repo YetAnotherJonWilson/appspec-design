@@ -153,6 +153,71 @@ addition if pursued): a rendering-pattern/role declaration (a), any config/slot 
 hand-off list (d). Field-level acceptance could be *derived* by walking a template's binding
 paths even where undeclared. Caveat: a 20-record sample, mostly one author's Bluesky widgets.
 
+### C6. Private per-user data via atproto Spaces — first slice: a private light/dark preference — `idea` (captured 2026-08-23)
+
+**The feature.** A logged-in user of a generated app sets a preference (light or dark mode — the modes
+themselves need not be implemented; the preference is the proof of concept) and that one value is
+**kept secret** while everything else the app stores stays public and works as today. The secret lives
+in an atproto **Space** — the new (alpha, Aug 2026) permissioned-data feature: an access-control fence
+around records, kept as a separate small repo on the user's own PDS beside their public repo. Protocol
+research, sources, API shapes, verified facts, and open risks are in **`notes/atproto-spaces.md`**;
+read that first when picking this up or when a general Spaces question comes up.
+
+**The question that gated this, answered.** Can one atproto login do CRUD in both the public PDS repo
+and a private Space? **Yes, by design**: Spaces use the same DID, signing key, and PDS as the public
+repo (spec: "tied to the same DID and signing key as its public atproto identity"). The separate
+`*.spaces-alpha.bsky.network` account exists only because the alpha runs on a throwaway hosted PDS that
+`bsky.social` doesn't match yet. Test with the throwaway account; never migrate a real one there.
+
+**Where it lands in the design, not just the code.** This is the mechanism for the construct DQ-36
+(2026-06-22) deliberately left unforced: DQ-36 ruled that a view's *audience* is emergent (owner-view vs
+visitor-view falls out of topology + requirement actor) and reserved "a declared visibility construct
+for the unforced private-*read* case, if an app ever needs it." A private preference is exactly that
+case — owner-only *readable* data. So the honest route in this repo's method is to **force it with an
+example**: co-spec a tiny app whose intent requires a secret per-user value, run it under block-on-Red,
+and let the Red that surfaces decide the construct. Expected shape of the ruling (a lean, not a
+decision): a per-data-type posture rather than per-field or per-view — a data type declared
+`private`/owner-only, which the framework realizes as a personal Space (authority = the user's own DID,
+`skey = self`) and which the generator writes and reads through `com.atproto.space.*` instead of
+`com.atproto.repo.*`. Mixed public/private *fields* in one record type should be rejected or split
+at the schema level, since a Space is a whole-record boundary. Whether `private` is a `know`/`do`
+requirement attribute, a data-type attribute, or both is for the Red to settle.
+
+**Implementation steps for the new wizard** (`../appspec-wizard`; sequenced so each is checkable alone):
+
+1. **Force the construct.** Co-spec the example ("private theme preference": one public data type as
+   control, one owner-only preference type), queue it in `examples/queue.md`, run it. Ratify the Red;
+   apply to `schema/v0.md` (data-type posture + the lexicon it compiles to) and `notes/wizard-flow.md`
+   (where the posture is elicited — likely at data-type classification, DQ-19's neighborhood — and the
+   DQ-36 note that currently says "unforced" gets replaced).
+2. **Compile target.** The generator must emit, for a private type: a **space type declaration**
+   lexicon (`"type": "space"`, `key: literal:self`, `collections: [<the private collection>]`,
+   `name` for the consent screen) alongside the record lexicon; and the app's OAuth scope gains
+   `space:<spaceType>?manage=create` (authority defaults to the user's own DID). Lexicon publishing
+   (`_lexicon` DNS TXT → DID, plus `com.atproto.lexicon.schema` records) is needed for the consent
+   screen and default collections — the same publishing the wizard's public lexicons already need.
+3. **Runtime calls in generated apps.** On first use, `com.atproto.simplespace.createSpace({ type,
+   skey: 'self', policy: memberListPolicy, appAccess: open })`; then `com.atproto.space.putRecord` /
+   `getRecord` with `space = at://<did>/space/<type>/self`, `repo = <did>`, `rkey = 'self'`. The
+   user's own data needs only the OAuth token — no delegation-token / space-credential dance.
+4. **SDK pin.** Use the `alpha` dist-tag snapshots of `@atproto/api` (has `agent.com.atproto.space.*`
+   and `agent.com.atproto.simplespace.*`) and `@atproto/oauth-client-browser`, pinned to one timestamp.
+5. **Prove secrecy.** Fetch the preference record unauthenticated and via public `com.atproto.repo.*`;
+   both must miss, while the control type's public records still resolve as today.
+6. **Then widen.** Only after the one-value case works: private types with many records, blobs in
+   Spaces (`uploadBlob` + reference), and — a separate, bigger idea — shared Spaces (authority = a
+   dedicated DID, member lists, the credential chain), which is where communities/groups would go.
+
+**Prerequisites and blockers.** Runs only against the alpha PDS until `bsky.social` ships Spaces
+(announcement: "goal of launching later this year"). Do the three untested risks in
+`notes/atproto-spaces.md` first — unresolvable-space-type scope refusal, alpha SDK breakage, and
+`simplespace` lag behind the spec. The old wizard's silent scope fallback to `transition:generic` is a
+trap to avoid reproducing: a refused `space:` scope must fail loudly.
+
+**Neighbors.** DQ-36 (the reserved construct); DQ-19 (existing-lexicon adoption — a private *existing*
+type is a further question); D (the lexicon-coverage audit should gain a row for the `space` lexicon
+type); C4 (the implementation this targets).
+
 ## D. Lexicon-coverage audit — `idea` (agreed 2026-07-12)
 
 Walk the official atproto Lexicon specification's **record-schema constructs** and classify each
