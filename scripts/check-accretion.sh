@@ -15,7 +15,13 @@ w=$(wc -w < README.md | tr -d ' ')
 
 # examples/queue.md 'Next up': a short current-action paragraph.
 nu=$(awk '/^## Next up/{f=1;next} /^## /{f=0} f' examples/queue.md | wc -l | tr -d ' ')
-[ "$nu" -le 45 ] || flag "examples/queue.md 'Next up' is $nu lines (ceiling 45) — run history belongs in the Slate row and archive/status-log.md"
+[ "$nu" -le 45 ] || flag "examples/queue.md 'Next up' is $nu lines (ceiling 45) — run history belongs in archive/status-log.md"
+
+# examples/queue.md Slate table: one line per example — a status cell holds the status
+# token plus at most a short current-state note; run history retires to the example's
+# row in archive/slate-history.md.
+sc=$(awk -F'|' '/^## Slate/{f=1} /^## /{if(!/^## Slate/)f=0} f && $2 ~ /[0-9]/ {gsub(/^[ \t]+|[ \t]+$/,"",$5); if (length($5) > 100) n++} END{print n+0}' examples/queue.md)
+[ "$sc" -eq 0 ] || flag "examples/queue.md Slate table has $sc status cell(s) over 100 chars — move the run history to that example's row in archive/slate-history.md"
 
 # decisions-queue: resolved entry bodies live in the archive, not the Queue section.
 r=$(awk '/^## Queue/{f=1} f' notes/decisions-queue.md | grep -c 'Status:.*\(promoted\|dropped\)')
@@ -30,5 +36,5 @@ idx=$(grep -c '^- 20' notes/decisions.md)
 ent=$(grep -c '^## 20' notes/decisions.md)
 [ "$idx" -eq "$ent" ] || flag "notes/decisions.md index has $idx line(s) for $ent entrie(s) — add the missing index line(s)"
 
-[ "$fail" -eq 0 ] && echo "OK: no accretion on the resume surfaces (README ${w}w; Next up ${nu} lines; queue/OQ clean; decisions index ${idx}/${ent})"
+[ "$fail" -eq 0 ] && echo "OK: no accretion on the resume surfaces (README ${w}w; Next up ${nu} lines; Slate cells short; queue/OQ clean; decisions index ${idx}/${ent})"
 exit $fail

@@ -1,17 +1,10 @@
 ---
 name: replay-author
 description: >-
-  Authors one replay script for the AppSpec wizard engine
-  (`../appspec-wizard/src/engine/replay-0N.test.ts`) and drives it to green. Use for C4
-  step-3 milestone-5 work ("author and run replay #N"). It works from three inputs — the
-  authoring how-to (`../appspec-wizard/docs/replay-authoring.md`), the committed fixture,
-  and the design repo's co-spec — without re-reading the engine; consults the template
-  catalog read-only for constructs the how-to doesn't cover and folds what it learns back
-  into the how-to. It iterates only against harness mismatch errors, accepts only
-  orderings consistent with the documented dispatch rules, and STOPS and queues a DQ to
-  notes/decisions-queue.md when a fixture state is unreachable by any forward session or a
-  harness/engine/fixture change would be needed — it never makes that change itself.
-  Delegate one replay per run.
+  Authors one replay script for the AppSpec wizard engine in `../appspec-wizard` per its
+  authoring how-to and drives it to green; stops and queues a DQ rather than changing the
+  harness, engine, or fixture. The replay suite is complete — use only if a new fixture
+  needs a replay. Delegate one replay per run.
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: inherit
 ---

@@ -218,6 +218,45 @@ trap to avoid reproducing: a refused `space:` scope must fail loudly.
 type is a further question); D (the lexicon-coverage audit should gain a row for the `space` lexicon
 type); C4 (the implementation this targets).
 
+### C7. Identity annotations on fields — `idea` (direction agreed 2026-08-24; set aside for a future session)
+
+Background: shared catalogs built across many PDSs (app #22's movies/books/etc.) have a
+deduplication problem with nowhere for consensus to live — no central place can rule that two
+records mean the same real-world thing. The practical mitigation is ids from **public reference
+databases** (TMDB, MusicBrainz, ISBN, Open Library, Wikidata): two records carrying the same
+authority id are provably the same thing, so grouping becomes exact match instead of fuzzy text.
+App #22 now carries such ids, but only as ordinary optional text fields — the schema cannot tell
+`tmdbId` apart from any other string.
+
+The idea (hypothetical — no such construct exists in `schema/v0.md`): a **field-level annotation
+marking a field as an external identifier with a named authority** — e.g. a field is not just
+`text` but "identifier, authority: wikidata / isbn / tmdb / musicbrainz / open-library-work".
+That is purely a data-shape statement, at AppSpec's altitude. What it buys: records whose fields
+are annotated stay forever linkable (any later reader, aggregator, or app iteration can group by
+exact id); free-text-only records stay forever fuzzy. A useful sub-distinction the vocabulary
+would want: **work-level vs edition-level** ids (an ISBN names one edition of a book; an Open
+Library Work ID groups all its editions — the library world's FRBR distinction).
+
+Neighbors and method: DQ-22 (canonical/external place id) and DQ-25 (external-catalog media id)
+both surfaced exactly this identity-across-repos option during the slate; D's lexicon audit would
+ask what the annotation compiles to in a lexicon. Per the repo's method this gets **forced by an
+example** — a Red at field-typing — rather than designed in the abstract; a future additive
+iteration on #22 is a natural forcing app. (A third companion idea from the same 2026-08-24
+discussion — declaring external *service* dependencies in the spec — was considered and set
+aside entirely: a higher-level app-building concept the current system handles as well as it
+needs to.)
+
+### C8. Capture-time lookup as a flow concept — `idea` (low priority, captured 2026-08-24)
+
+"Search the external authority before creating a thing": when a data type carries an external
+identifier (C7), the creation flow could offer a lookup against that authority's database —
+find the book on Open Library, and the id (and maybe title/author) fills itself in. Same shape
+as the search-the-catalog-first soft defense against duplicates (#22 decision 5), pointed at a
+second, external catalog. The open question is altitude: is this an affordance the wizard flow
+can elicit and the spec declare, or implementation detail beneath the spec (generation-layer
+polish)? Depends on C7 existing first; #22's pressure point 3 (whether "searchable list" is
+even expressible) is the in-catalog cousin of the same question.
+
 ## D. Lexicon-coverage audit — `idea` (agreed 2026-07-12)
 
 Walk the official atproto Lexicon specification's **record-schema constructs** and classify each

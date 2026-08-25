@@ -33,8 +33,9 @@ Work through these, reporting what you find and what you change:
    to catch.
 4. **Update the pointers.** Rewrite `examples/queue.md` *Next up*'s current-action paragraph in
    place (the real next action, naming whatever blocks it — kept short) and update the affected
-   Slate status rows. *Next up* never accretes progress notes; run history belongs in the Slate
-   row and `archive/status-log.md`.
+   Slate status rows (status token + at most a short current-state note). Neither *Next up* nor
+   a Slate row accretes run history — it belongs in `archive/status-log.md` and the example's
+   row in `archive/slate-history.md`.
 5. **Refresh the README.** Rewrite the Current-status section in place — current state and next
    action only, about a page, re-dated — and append this session's dated entry to the top of
    `archive/status-log.md`'s Session entries. Never add dated entries to the README itself.

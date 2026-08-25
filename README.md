@@ -10,75 +10,51 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-22._
+_Updated 2026-08-24._
 
-**C4 step 4 (the headless driver for new apps) is in progress: the machinery landed
-2026-08-22 — the driver with structured outcomes (emitted / wall / abandoned; wall
-kinds `no-legal-answer` · `no-question-applies` · `incomplete-document`), the
-file-backed session CLI (`npm run wizard`), and the driving how-to
-(`../appspec-wizard/docs/driving.md`). Typecheck clean, 156 tests across 24 files,
-0 skipped. The decisions queue is empty, every example `complete` or retired, zero
-coverage debt. Next: co-spec the first never-before-run app and drive it — the step's
-done-gate and the door into roadmap B.**
+**C4 step 4 (the headless driver for new apps) is at its done-gate: #22 — "If you
+like…" (`examples/apps/22-if-you-like.md`) — is co-specified in draft and awaits final
+sign-off.** It is a social recommendation catalog: six thing kinds, public same-kind
+recommendations read through a follows-only lens, a one-time selective Bluesky
+follow-import, driven whole; seven product decisions are settled in the file and the
+fields are user-shaped. **Still to review: the anticipated pressure points** —
+headline: the follows-filtered recommendation lens, an aggregation filtered through
+the reader's own follow records, a candidate wall. On sign-off: mark it `pre-spec` and
+drive the session via `npm run wizard` under block-on-Red
+(`../appspec-wizard/docs/driving.md`); the outcome is exactly one of emitted / wall /
+abandoned, walls queued with the transcript. That run opens roadmap B (the app-list
+field-testing phase, whose input — the user's app-idea list — is still to be brought
+into the repo).
 
-- **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44).
-  The frozen Slate's history rows live in `archive/slate-history.md`.
+- **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44);
+  **#22 `draft`** (the first driven app — co-spec awaiting sign-off). The frozen
+  Slate's history rows live in `archive/slate-history.md`.
 - **Coverage:** `notes/coverage-matrix.md` at **zero open debt**.
 - **Open questions:** OQ1–OQ8 all resolved. Of OQ-flow-4 (evolution): field-addition
   (DQ-52), component-join (DQ-53), component-merge (DQ-57), provenance-attach (DQ-59),
   and method-input-fill (DQ-60) ratified; still stubbed: split/un-join, view revision,
   field edit/removal, the wholly-covered answer.
-- **Decisions queue:** **empty** — DQ-1..65 all ruled. Newest, **DQ-64 (2026-08-20)**:
-  one requirement may span several data types — T6 gains an **attach loop** ("does this
-  involve another thing?", a leading "nothing else" decline ends it; the read-serving
-  follow-up fires once, at the loop's end) and a T15 group may **narrow its copied
-  types** (subset-only, non-empty). The fan-out is their composition — a requirement may
-  appear in several groups whose subsets **partition** its type set; no first-class
-  construct. **DQ-65 (the addendum, same day):** a repeat `new` re-runs the modeling
-  sub-flow — T6's `new` arm re-opens T7/T8 past their per-requirement ledger keys (the
-  DQ-53 reopens mechanism), so one requirement can create several new types.
-- **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20).
-  **Schema ⇄ flow ⇄ decisions are in sync as of 2026-08-20** (DQ-64/65 needed no schema
-  shape change — the subset-only bound and partition rule are stated in the existing
-  agree-clauses). The flow doc's dated update log lives in `archive/wizard-flow-updates.md`
-  (new entries append there).
+- **Decisions queue:** **empty** — DQ-1..65 all ruled (`notes/decisions.md`, index at
+  top).
+- **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20),
+  **in sync with the decisions as of 2026-08-20**. The flow doc's dated update log
+  lives in `archive/wizard-flow-updates.md` (new entries append there).
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
-`../appspec-wizard`. Steps 1–3 **done** — step 3's replay suite is complete: replays
-#1–#3, #5, #6, #8–#18, #20, and #21 all green (there is no #4, #7, or #19 fixture).
-Replay #20 (50 steps: 49 answers + one user event) landed green with no DQ. It
-first-exercises **composite slots** (DQ-49): the realization answer's `slots` map fills
-the community tabs definition's slot contract — two component-shaped fills (each an
-ordered checklist-above-add-form pair) and two value fills (the tab labels) — and
-slotted components count as *placed*, leaving the page's top level `[c-heading,
-c-tabs]`. Also first-fired: the **T6 skip arm** (a requirement that is a property of
-the data model as a whole, attachable to no single type) and the **T19 generation
-gate** with the `request-generation` event — the gate surfaces the one unbound
-requirement and "already covered" writes `realization:"implicit"`, the mark's first
-honest use. Two judgment calls, no DQ: the component-formation step split into two
-answers under the ratified no-overlap partition bound (one requirement's two components
-over one type per answer), and a T11 species-B wire offer at the composite was declined
-ledger-only per the documented T15-queues rule. The how-to
-(`../appspec-wizard/docs/replay-authoring.md`) gained the new shapes and its
-remaining-fixtures list is now **empty**. The **`replay-author` subagent**
+`../appspec-wizard`. Steps 1–3 **done**: the replay suite is complete — replays #1–#3,
+#5, #6, #8–#18, #20, and #21 all green (there is no #4, #7, or #19 fixture). Step 4's
+machinery landed 2026-08-22: the headless driver with structured outcomes (emitted /
+wall / abandoned), the `npm run wizard` CLI, `../appspec-wizard/docs/driving.md`; 156
+tests across 24 files, 0 skipped. The **`replay-author` subagent**
 (`.claude/agents/replay-author.md`) stays available for any future fixture.
-
-**Immediate next action — C4 step 4's done-gate: the first driven app**
-(`builder/README.md` step 4). The driver machinery exists (`../appspec-wizard/src/driver/`
-+ the `npm run wizard` CLI + `docs/driving.md`); what remains is one never-before-run
-app taken intent → emitted AppSpec entirely through the engine, wall hits reported as
-structured outcomes. It needs a co-specified app first (product intent is the user's),
-then a driven session under block-on-Red. That run opens roadmap B (the app-list
-field-testing phase, whose input — the user's app-idea list — is still to be brought
-into the repo).
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant
 `widgets[]` question, procedure `output`, and the DQ-7 curated-promotion pathway. The
-standing backlog of unstarted directions is `notes/roadmap.md` — newest entry **C6**
-(2026-08-23): private per-user data via atproto Spaces (first slice: a secret light/dark
-preference), the mechanism for the private-read construct DQ-36 left unforced; protocol
-research in `notes/atproto-spaces.md`.
+standing backlog of unstarted directions is `notes/roadmap.md` — newest entries **C7**
+(identity annotations on fields — agreed direction, awaiting a future session) and
+**C8** (capture-time lookup as a flow concept, low priority); **C6** remains the Spaces
+private-data slice, with protocol research in `notes/atproto-spaces.md`.
 
 ## To resume
 

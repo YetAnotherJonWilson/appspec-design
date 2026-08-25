@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-08-22._
+rather than guessing. _Updated 2026-08-24._
 
 ## Status legend
 
@@ -29,7 +29,8 @@ AppSpec (`decisions.md` 2026-05-16). Otherwise a run that surfaced Reds ends `bl
 
 The frozen slate (#1–#20) finished 2026-07-04 (#20's completion); its full per-example
 history rows (what blocked, which rulings cleared it, what each completion run authored
-and ticked) are in `archive/slate-history.md`; each example's own `apps/NN-*.md` file
+and ticked) are in `archive/slate-history.md` — a finished example's row retires there,
+later per-example notes (replay greens) included; each example's own `apps/NN-*.md` file
 holds its co-spec and worked graph. **#21** (added 2026-08-14) is a post-slate forcing
 example for the merge sliver of OQ-flow-4.
 
@@ -40,36 +41,39 @@ example for the merge sliver of OQ-flow-4.
 | 3 | Meditation timer | `apps/03-meditation-timer-single-user.md` | `complete` |
 | 4 | Static info page | `apps/04-static-info-page.md` | `complete` |
 | 5 | Bluesky feed viewer | `apps/05-bluesky-feed-viewer.md` | `complete` |
-| 6 | Public reviews board | `apps/06-reviews-board.md` | `complete` (replay green 2026-08-20 under DQ-60 — the methods layer's three T16 arms + the revisit-method event; 76 steps) |
+| 6 | Public reviews board | `apps/06-reviews-board.md` | `complete` |
 | 7 | Habit tracker (Inlay streak-calendar) | `apps/07-habit-tracker.md` | `complete` |
 | 8 | IRL-interests calendar | `apps/08-interests-calendar.md` | `complete` |
 | 9 | Media ratings + recommendations | `apps/09-media-ratings.md` | `complete` |
 | 10 | Audience-split profile | `apps/10-audience-split-profile.md` | `complete` |
 | 11 | Multi-page personal site | `apps/11-personal-site.md` | `complete` |
-| 12 | Guided walkthrough / slideshow | `apps/12-guided-walkthrough.md` | `complete` (replay green 2026-08-20 — first T10 forward-back nav branch; 24 steps) |
+| 12 | Guided walkthrough / slideshow | `apps/12-guided-walkthrough.md` | `complete` |
 | 13 | Product landing microsite (direct cross-links) | `apps/13-landing-cross-links.md` | `complete` |
 | 14 | AI flashcard deck (generated origin) | `apps/14-ai-flashcard-deck.md` | `complete` |
-| 15 | Community cookbook (community origin) | `apps/15-community-cookbook.md` | `complete` (replay green 2026-08-20 — first `origin:community`; 32 steps) |
-| 16 | Notes-to-flashcards (origin corpus) | `apps/16-notes-to-flashcards.md` | `complete` (replay green 2026-08-20 — first `derivesFrom`; 45 steps) |
+| 15 | Community cookbook (community origin) | `apps/15-community-cookbook.md` | `complete` |
+| 16 | Notes-to-flashcards (origin corpus) | `apps/16-notes-to-flashcards.md` | `complete` |
 | 17 | Forked recipe with attribution (per-record provenance) | `apps/17-recipe-fork-attribution.md` | `complete` |
-| 18 | Re-syncing seeded calendar + conflict review | `apps/18-calendar-resync.md` | `complete` (replay green 2026-08-21 — first refresh/onConflict + T18 conflict review; 48 steps) |
+| 18 | Re-syncing seeded calendar + conflict review | `apps/18-calendar-resync.md` | `complete` |
 | 19 | Event watch with notifications | `apps/19-event-watch-notify.md` | `out-of-scope` (DQ-44) |
-| 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` (replay green 2026-08-21 — first composite slots (DQ-49), T6 skip arm, and T19 generation gate; 50 steps) |
-| 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` (phase 1 Green + DQ-57 ratified + phase-2 completion run, all 2026-08-15; AppSpec emitted, coverage entered — `evolution:combine-group` opened + ticked; replay green 2026-08-16 under DQ-58, re-scripted 2026-08-17 under DQ-61 — the re-offer replaces its event) |
+| 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
+| 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` |
+| 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `draft` (co-spec awaiting user sign-off before the driven run) |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No example is queued and no Red is open. C4 step 4 (the headless driver) is in
-progress: the machinery landed 2026-08-22** — the driver with structured outcomes
-(emitted / wall / abandoned), the file-backed session CLI (`npm run wizard` in
-`../appspec-wizard`), the driving how-to (`../appspec-wizard/docs/driving.md`), and a
-driver test suite (156 tests across 24 files, typecheck clean). The next action is the
-step's done-gate: **co-specify the first never-before-run app with the user, then drive
-it through the engine under block-on-Red** — the door into roadmap B (whose input is
-the user's app-idea list, still to be brought into the repo).
+**No Red is open. C4 step 4's done-gate is underway: the first driven app, #22
+("If you like…", `apps/22-if-you-like.md`), has a draft co-spec awaiting the user's
+final sign-off.** The co-spec file is the agreed intent — it holds the app description
+and its seven settled product decisions; **still unreviewed there: the anticipated
+pressure points** (the follows-filtered appview lens is the genuinely new pressure).
+**Next action: the user gives final sign-off; on sign-off, mark it `pre-spec` and
+drive the session** via `npm run wizard` under block-on-Red per
+`../appspec-wizard/docs/driving.md` — outcome emitted / wall / abandoned, walls queued
+here with the transcript. That run opens roadmap B (whose input, the user's app-idea
+list, is still to be brought into the repo).
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

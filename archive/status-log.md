@@ -56,6 +56,71 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-24 (sixteenth session) — resume-surface prune: README, queue, and agent
+description slimmed; the accretion check gains a Slate-row guard. No design work — no DQ,
+no schema/flow change.** An eight-session growth audit found all README growth sitting in
+Current status (58 → 86 lines; the file at 1,432 words, 68 shy of the ceiling); it was
+rewritten in place to 973 words — the replay-#20 walkthrough, the DQ-64/65 recaps, and the
+duplicate tellings of #22 and C7/C8 deleted (all already recorded here). In
+`examples/queue.md`, *Next up* was deduplicated to the next action plus a pointer at the
+co-spec file, and the Slate table returned to one line per example — the run-history
+parentheticals on #6/#12/#15/#16/#18/#20/#21 moved verbatim to `archive/slate-history.md`
+(replay-green notes appended to their rows; #21 added as a full row), whose header now
+states it also receives post-slate rows and later per-example notes. The `replay-author`
+agent's frontmatter description (injected into every session's system prompt) was cut to
+four lines — the suite is complete, and the operating rules stay in the agent body.
+`scripts/check-accretion.sh` gained a Slate-cell ceiling (100 chars per status cell;
+verified to flag the pre-trim rows) and its *Next up* failure message no longer points run
+history at the Slate row; `.claude/commands/wrap-up.md` step 4 was updated to match. #22
+remains `draft`, awaiting the user's final sign-off before the driven run.
+
+**2026-08-24 (fifteenth session) — the decentralized-dedup discussion: #22 gains
+external-identifier fields (decision 6); roadmap gains C7 + C8; no DQ, no schema/flow
+change.** Prompted by #22's shared-catalog duplication problem, the session worked
+through entity resolution in a decentralized setting (no place for consensus to live;
+work-level vs edition-level ids — FRBR; public reference databases as the practical
+authority layer; an appview-style service as the only true global-consensus route, and
+why that stays outside AppSpec's altitude). Outcomes, all ratified by the user in
+conversation: **(1)** the #22 co-spec gained settled decision 6 (2026-08-24) — optional,
+hand-filled external-identifier text fields on every thing type: `tmdbId` (Movie),
+`musicbrainzId` (Song=recording / Album=release-group / Musician=artist UUIDs), `isbn` +
+`openLibraryWorkId` (Book — edition- vs work-level), `wikidataId` (Author); decision 5
+(duplicates accepted, no merge) stands, and the app does not query the databases.
+**(2)** Roadmap **C7** — identity annotations on fields (a field-level
+external-identifier/authority marking, hypothetical construct): agreed *direction*, set
+aside for a future session, to be forced by an example per the repo's method; the
+companion declared-service-dependencies idea was considered and set aside entirely.
+**(3)** Roadmap **C8** — capture-time lookup as a flow concept (search the authority
+before creating): captured low-priority, depends on C7. #22 stays `draft`; the fields
+are now user-shaped and only the pressure points remain to review before final
+sign-off. Decisions queue still empty; schema ⇄ flow ⇄ decisions unchanged and in sync
+(2026-08-20).
+
+**2026-08-23 (fourteenth session) — #22, the first driven app, co-specified in draft;
+no DQ, no schema/flow change.** The user supplied the app idea for step 4's done-gate:
+a **social recommendation catalog** ("If you like…", `examples/apps/22-if-you-like.md`)
+— choose or create a movie/song/album/musician/book/author in a shared community
+catalog, and on a thing's page read "if you like X, you might also like Y"
+recommendations from people you follow, where follows are in-app or imported from
+Bluesky. Five product decisions were settled one at a time and recorded in the co-spec:
+**six separate types** (not one kind-labeled type — chosen after weighing the
+add-TV-shows-later hypothetical: additive extension is well-supported forward-flow
+territory while editing an existing field's value list is still-stubbed evolution
+ground; also noted that T6 as it exists would *receive*, not guide, that decision — a
+roadmap-B-grade finding about the wizard's assumed data-modeling judgment);
+**recommendations never cross kinds** (structural, given six types); a recommendation
+is a **public** same-kind link + optional note with **follows-only as the sole reading
+lens**; the Bluesky import is a **one-time selective copy** (not a live link — no
+re-sync machinery); **duplicates accepted** (search-before-create is the only defense);
+and **driven whole** (no trimming). The draft also proposes minimal per-type fields
+(flat text creator names, deliberately no cross-type references) and names the
+candidate walls — headline: whether T16's query vocabulary can express the
+follows-filtered aggregation; also the import's origin fit (neither `seeded` nor
+`community` is exact) and search-within-a-list. **Awaiting: user sign-off on the draft**
+(fields + pressure points are the unreviewed parts), then `pre-spec` → drive via
+`npm run wizard` under block-on-Red. Queue row #22 added (`draft`); *Next up* and the
+README rewritten to point at the sign-off.
+
 **2026-08-22 (thirteenth session) — C4 step 4 opened: the headless-driver machinery
 landed; no DQ.** After weighing rolling step 4 into the UI step (kept separate: the
 driver is small, the UI is large, and merging would put UI design on the critical path
