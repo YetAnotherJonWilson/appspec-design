@@ -1,6 +1,7 @@
 # Example #22 — "If you like…" (social recommendation catalog) — the first driven app
 
-**Status: `draft` — co-spec drafted 2026-08-23, awaiting user sign-off.** Not a slate example: #22
+**Status: `blocked` — driven run 2026-08-24 hit a wall (DQ-66); see the run record at the
+bottom.** Not a slate example: #22
 is **C4 step 4's done-gate** — the first never-before-run app taken intent → emitted AppSpec through
 the real engine via the headless driver (`../appspec-wizard/docs/driving.md`), and the door into
 roadmap B. There is no fixture and no target coverage; the run's outcome (emitted / wall /
@@ -121,3 +122,63 @@ a time, answers only from this co-spec — a choice this document does not settl
 stop and ask the user**, never the dice. Outcome is exactly one of **emitted** (`.appspec.json` +
 this file gains the run record), **wall** (structured outcome + queue entry with transcript), or
 **abandoned**. Update `examples/queue.md`'s row and this status header as the run proceeds.
+
+## Run record — driven session 2026-08-24: **wall** (DQ-66)
+
+Session file (full transcript + structured wall outcome):
+`../appspec-wizard/sessions/22-if-you-like.json`.
+
+The run expressed intent a1 (browse/filter/search the six catalogs) cleanly: six read
+requirements (per-kind break-down), all six thing types modeled — `single-writer`
+collections, `origin: manual`, fields per the data sketch with the identifier fields
+authored as `external-id` (see the interpretive note below) — six appview aggregation
+query methods, six `list` catalog components, and six drill-down detail views. It then
+**walled at the navigation question (T10)**: the drill-down answers had just minted the six
+detail views, which tripped T10's two-or-more-views trigger *before* the deferred placement
+pass could mint the catalog views the menu actually needs — and T10 is asked once, ever.
+`no-legal-answer` declared verbatim; queued as **DQ-66** with options. Never reached:
+create-missing-thing, follows + Bluesky import (pressure point 2), the follows-filtered
+lens (pressure point 1).
+
+Two driving notes for review:
+
+- **Interpretive call:** the data sketch types the identifier fields as `text?`, but they
+  were authored as `external-id` fields (authorities: tmdb / musicbrainz / isbn /
+  openlibrary / wikidata). Decision 6's stated purpose — "an id from a shared authority
+  means two records carrying the same id are provably the same thing" — is verbatim the
+  `external-id` kind's definition (DQ-25, and #9's "NOT plain text" precedent note), and
+  the sketch's "text" reads as contrasting text-vs-number ("an id is an opaque token, not
+  a quantity"), not text-vs-external-id. If that reading is wrong, the fields flatten to
+  plain `text` on the re-run.
+- **Engine robustness finding (not a wall):** the driver CLI accepts payloads that don't
+  match the floor question's answer shape — an early mis-delivered field payload was
+  silently accepted by the topology question (T13) and corrupted the document. The session
+  was restarted clean with a check-the-floor-first discipline; the committed session file
+  is the clean second run. A shape-validation guard in the driver would catch this class
+  of mistake.
+
+### Consultation log (retroactive — the first under the allowed-but-logged rule, `driving.md`)
+
+Each entry is a legibility finding: a place the question's own presentation wasn't enough
+and a real builder would have stumbled.
+
+1. **Before the first intake round** — read the classification template's source (T3, the
+   fan-out arm) to understand how one intent could classify into two requirement cells.
+   Preparation, not floor-driven; the prompt alone would likely have sufficed once on the
+   floor, but the driver read ahead rather than risk it.
+2. **At topology (T13) and origin (T17) for the six thing types** — consulted the #6
+   reviews-board and #9 media-ratings fixtures for precedent: that "everyone sees the
+   shared catalog" is `single-writer` records plus an appview-served aggregation method,
+   *not* a multi-writer topology. The T13 question as presented does not teach that the
+   cross-repo aggregation lives on the method, not the topology — a real builder plausibly
+   picks a "shared" topology here.
+3. **At the field loop (T9)** — consulted `schema/v0.md` (DQ-25) and #9's fixture to
+   choose `external-id` over plain `text` for the identifier fields. The T9 prompt names
+   field types but not the convergence-key role that makes `external-id` the honest pick;
+   the co-spec's own sketch said "text", so presentation alone would have produced flatter
+   fields.
+4. **At the navigation wall (T10)** — read the template's trigger source to confirm the
+   asked-once ledger before declaring `no-legal-answer`. Decisive: nothing in the question
+   as presented says it never re-offers, so a real builder would likely decline, finish,
+   and ship six catalogs with no way to reach them — the legibility reading of DQ-66 is
+   that this wall manifests as *silent* breakage for a real user.

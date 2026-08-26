@@ -12,40 +12,46 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-24._
 
-**C4 step 4 (the headless driver for new apps) is at its done-gate: #22 — "If you
-like…" (`examples/apps/22-if-you-like.md`) — is co-specified in draft and awaits final
-sign-off.** It is a social recommendation catalog: six thing kinds, public same-kind
-recommendations read through a follows-only lens, a one-time selective Bluesky
-follow-import, driven whole; seven product decisions are settled in the file and the
-fields are user-shaped. **Still to review: the anticipated pressure points** —
-headline: the follows-filtered recommendation lens, an aggregation filtered through
-the reader's own follow records, a candidate wall. On sign-off: mark it `pre-spec` and
-drive the session via `npm run wizard` under block-on-Red
-(`../appspec-wizard/docs/driving.md`); the outcome is exactly one of emitted / wall /
-abandoned, walls queued with the transcript. That run opens roadmap B (the app-list
-field-testing phase, whose input — the user's app-idea list — is still to be brought
-into the repo).
+**C4 step 4's done-gate ran: #22 — "If you like…" (`examples/apps/22-if-you-like.md`)
+— was signed off and driven 2026-08-24, and hit a wall: DQ-66, now the one open Red.**
+The session expressed the first intent cleanly — six per-kind catalog reads, all six
+thing types modeled (single-writer collections, `origin: manual`, identifier fields as
+`external-id`), six appview aggregation methods, six `list` components drilling into
+per-kind detail views — then **walled at the navigation question (T10)**: drill-down
+answers mint detail views immediately, tripping T10's two-or-more-views trigger before
+the deferred placement pass (T20) can mint the catalog views a menu needs, and T10 is
+asked once, ever. `no-legal-answer` declared verbatim. **DQ-66**
+(`notes/decisions-queue.md`) lays out four candidate mechanisms; the transcript is
+`../appspec-wizard/sessions/22-if-you-like.json`; the run record — including the first
+consultation log under `driving.md`'s new **allowed-but-logged** rule — is in the
+co-spec file. **Next action: the user rules on DQ-66**, then propagate (decisions →
+flow → engine) and re-drive #22 — unreached: create-missing-thing, follows + Bluesky
+import, and the follows-filtered lens (both anticipated pressure points). Roadmap B
+stays gated on #22's completion.
 
 - **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44);
-  **#22 `draft`** (the first driven app — co-spec awaiting sign-off). The frozen
+  **#22 `blocked`** (the first driven app — walled at T10, DQ-66). The frozen
   Slate's history rows live in `archive/slate-history.md`.
 - **Coverage:** `notes/coverage-matrix.md` at **zero open debt**.
 - **Open questions:** OQ1–OQ8 all resolved. Of OQ-flow-4 (evolution): field-addition
   (DQ-52), component-join (DQ-53), component-merge (DQ-57), provenance-attach (DQ-59),
   and method-input-fill (DQ-60) ratified; still stubbed: split/un-join, view revision,
   field edit/removal, the wholly-covered answer.
-- **Decisions queue:** **empty** — DQ-1..65 all ruled (`notes/decisions.md`, index at
-  top).
+- **Decisions queue:** **one open — DQ-66** (T10's worklist-ordering wall); DQ-1..65
+  ruled (`notes/decisions.md`, index at top).
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20),
-  **in sync with the decisions as of 2026-08-20**. The flow doc's dated update log
-  lives in `archive/wizard-flow-updates.md` (new entries append there).
+  **in sync with the decisions as of 2026-08-20**; DQ-66's ruling will touch T10's
+  trigger/ledger prose and the engine. The flow doc's dated update log lives in
+  `archive/wizard-flow-updates.md` (new entries append there).
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–3 **done**: the replay suite is complete — replays #1–#3,
 #5, #6, #8–#18, #20, and #21 all green (there is no #4, #7, or #19 fixture). Step 4's
 machinery landed 2026-08-22: the headless driver with structured outcomes (emitted /
-wall / abandoned), the `npm run wizard` CLI, `../appspec-wizard/docs/driving.md`; 156
-tests across 24 files, 0 skipped. The **`replay-author` subagent**
+wall / abandoned), the `npm run wizard` CLI, `../appspec-wizard/docs/driving.md` —
+which now carries the **allowed-but-logged** consultation rule (2026-08-24); 156
+tests across 24 files, 0 skipped. Known driver gap: the CLI accepts wrong-shaped
+payloads (robustness note in #22's run record). The **`replay-author` subagent**
 (`.claude/agents/replay-author.md`) stays available for any future fixture.
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run

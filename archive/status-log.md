@@ -56,6 +56,28 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries (newest first)
 
+**2026-08-24 (seventeenth session) — #22 signed off and driven; the first driven-run
+wall: DQ-66; `driving.md` gains the allowed-but-logged consultation rule.** On sign-off
+#22 went `in-progress` and was driven via `npm run wizard` under block-on-Red. Round 1
+(browse/filter/search the six catalogs) expressed cleanly: six per-kind read
+requirements, six thing types (single-writer collections, `origin: manual`, identifier
+fields authored `external-id` — an interpretive call recorded in the run record), six
+appview aggregation methods, six `list` components, six drill-down detail views. The
+run then walled at T10 (`no-legal-answer`): the drill-down-minted detail views tripped
+its two-or-more-views trigger before the deferred T20 pass could mint the catalog
+views a menu needs, and T10's asked-ledger never re-offers — a state no replay ever
+reached (nav fixtures #11–#13 have no drill-downs; drill-down fixtures #3/#6/#9
+declined nav). Queued as **DQ-66** with four candidate mechanisms; transcript at
+`../appspec-wizard/sessions/22-if-you-like.json`; run record in the co-spec file. Two
+process outcomes: an early driver mis-delivery (the CLI silently accepts wrong-shaped
+payloads — robustness note; session restarted clean with a check-the-floor-first
+discipline), and a user ruling that driver consultation of fixtures/engine source is
+**allowed but logged** — written into `../appspec-wizard/docs/driving.md`, with #22's
+retroactive four-entry consultation log noting three entries cluster on
+sharing/aggregation vocabulary legibility. Unreached in the run: create-missing-thing,
+follows + Bluesky import, the follows-filtered lens. No schema/flow edits; the pair
+stays in sync as of 2026-08-20.
+
 **2026-08-24 (sixteenth session) — resume-surface prune: README, queue, and agent
 description slimmed; the accretion check gains a Slate-row guard. No design work — no DQ,
 no schema/flow change.** An eight-session growth audit found all README growth sitting in

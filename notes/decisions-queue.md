@@ -60,6 +60,67 @@ linked OQ/P, without replaying the run.
 
 ## Queue
 
+### DQ-66 — The navigation question fires before the views it should link exist (and it never re-fires)
+
+- **Raised by:** example #22 ("If you like…"), the first **driven** run — 2026-08-24
+- **Status:** queued
+- **Maps to:** a new question — worklist ordering territory (the same family as the queued
+  DQ-50 "T0-before-T1 is worklist ordering" note); touches the flow's re-offer/ledger
+  rules, not the schema.
+- **What the run hit (the story, from scratch):** The app has six catalogs (movies, songs,
+  albums, musicians, books, authors). Each catalog is a list component; clicking an item
+  opens that thing's own detail page. In the flow, saying "clicking opens a detail page"
+  (the drill-down answer, template T11) **creates the detail page's view immediately**. The
+  catalog pages themselves, though, don't exist yet at that point: under the standing
+  defer-placement idiom, the top-level pages are only created at the very end, in the
+  placement pass (template T20). So mid-session the document briefly holds *only* the six
+  detail views. That count tripped the navigation question (template T10 — "here's a menu
+  linking all your views — keep, change, or remove?"), which triggers on "two or more views
+  exist." It jumped ahead of the six pending placement questions. At that moment the only
+  views a menu could reference were the six detail pages — and a menu between detail pages
+  is meaningless; the menu the app actually needs links the six *catalog* pages (plus a
+  follows page from a later round). T10 is also asked **once, ever** (an asked-ledger in
+  its trigger), so "answer it later" is not an option the flow offers.
+- **The wall as declared:** `no-legal-answer` at T10. The session file
+  (`../appspec-wizard/sessions/22-if-you-like.json`) holds the full transcript and the
+  wall's `need` verbatim; the question as presented offered `menu / forward-back / direct`
+  plus keep/change/remove over the six detail views only.
+- **Why no fixture ever hit this:** every replay that has chrome navigation (#11 menu,
+  #12 forward-back, #13 direct) built its views through the final placement pass with no
+  drill-downs, so T10 fired *after* all views existed; every replay with drill-down detail
+  views (#3, #6, #9) declined navigation. The combination "drill-down-created views + chrome
+  navigation" had never been exercised — the driven run's first genuinely new state.
+- **Options (laid out, not recommended):**
+  1. **Order the worklist so placement precedes navigation:** let the pending T20
+     (placement) items drain before a triggered T10 takes the floor. Cost: a global
+     worklist-priority rule where today floor-taking is trigger-order; may ripple into
+     other trigger-vs-queue races (the DQ-50 family).
+  2. **Drop T10's asked-ledger — re-offer navigation when the view set grows:** T10
+     becomes re-offerable (like T6's attach loop), each firing proposing a menu over the
+     *current* views; the last firing is the binding one. Cost: re-answer/supersede
+     semantics for a component that was already created whole (the nav component's
+     config would need revision machinery the flow deliberately lacks).
+  3. **Add an explicit late door — a `revisit-nav` user event** (the DQ-52 `revisit-fields`
+     / DQ-60 `revisit-method` pattern): T10 declined mid-session stays declinable, and the
+     builder re-opens navigation deliberately once the real views exist. Cost: one more
+     out-of-loop event; the honesty rule (DQ-63) needs a story for when firing it is
+     plausible.
+  4. **Sanction forward references in nav answers:** allow the menu to name view ids the
+     defer-placement pass will mint later (validated at emission, not at answer time).
+     Cost: breaks the "every domain value is a VIEW REFERENCE, never free text" invariant
+     mid-session; the late-reference precedents (DQ-52/DQ-60) chose explicit doors over
+     forward promises, so this would reverse that stance.
+- **At stake:** whether chrome navigation is usable at all in any app whose lists drill
+  into detail views — under current rules those apps can only ever decline navigation.
+  That is most catalog-shaped apps, so the gap is broad, not a #22 quirk.
+- **What would resolve it:** a ruling picking one mechanism (or a different cut), promoted
+  into `decisions.md`, propagated into `notes/wizard-flow.md` (T10's trigger/ledger prose)
+  and the engine, plus — for options 2/3 — the re-offer/event semantics spelled out.
+- **Blocks:** example #22 entirely (the driven session stopped at the wall; rounds still
+  unexpressed: create-missing-thing, follows + Bluesky import, the follows-filtered
+  recommendation lens — including anticipated pressure points 1 and 2, which the run never
+  reached).
+
 ## Resolved (index)
 
 Full entries — the options considered, what was at stake, what each blocked — live verbatim

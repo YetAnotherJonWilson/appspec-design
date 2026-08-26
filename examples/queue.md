@@ -57,23 +57,24 @@ example for the merge sliver of OQ-flow-4.
 | 19 | Event watch with notifications | `apps/19-event-watch-notify.md` | `out-of-scope` (DQ-44) |
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
 | 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` |
-| 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `draft` (co-spec awaiting user sign-off before the driven run) |
+| 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `blocked` (driven run 2026-08-24 walled at T10 — DQ-66) |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No Red is open. C4 step 4's done-gate is underway: the first driven app, #22
-("If you like…", `apps/22-if-you-like.md`), has a draft co-spec awaiting the user's
-final sign-off.** The co-spec file is the agreed intent — it holds the app description
-and its seven settled product decisions; **still unreviewed there: the anticipated
-pressure points** (the follows-filtered appview lens is the genuinely new pressure).
-**Next action: the user gives final sign-off; on sign-off, mark it `pre-spec` and
-drive the session** via `npm run wizard` under block-on-Red per
-`../appspec-wizard/docs/driving.md` — outcome emitted / wall / abandoned, walls queued
-here with the transcript. That run opens roadmap B (whose input, the user's app-idea
-list, is still to be brought into the repo).
+**One Red is open: DQ-66.** The first driven app, #22 ("If you like…",
+`apps/22-if-you-like.md`), ran 2026-08-24 after sign-off and **walled at the navigation
+question (T10)**: drill-down answers mint detail views immediately, which trips T10's
+two-or-more-views trigger before the deferred placement pass can mint the catalog views
+the menu needs — and T10 is asked once, ever. `no-legal-answer` declared; entry **DQ-66**
+in `notes/decisions-queue.md` lays out the options (transcript:
+`../appspec-wizard/sessions/22-if-you-like.json`; run record in the co-spec file).
+**Next action: the user rules on DQ-66**; on ratification, propagate (decisions → flow →
+engine) and re-drive #22 — still unreached: create-missing-thing, follows + Bluesky
+import (pressure point 2), the follows-filtered lens (pressure point 1). Roadmap B (the
+user's app-idea list) stays gated on #22's completion.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant
