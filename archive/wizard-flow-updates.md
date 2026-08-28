@@ -521,3 +521,27 @@ mechanism), so each `new` runs the full sub-flow for a fresh type. T6's attach-l
 gained one sentence; the ledger mechanics live in the engine docs. Rejected: an explicit
 T6→T7 route (needs T7→T8 too; widens the ledger-bypass exemption), per-draft ledger keys
 (synthetic targets; loses finding 20's rule), amending DQ-64/the fixture.
+
+**Update 2026-08-27 (DQ-66 — navigation waits for placement and re-asks on growth):**
+incorporated. Forced by #22 ("If you like…"), the first driven session: six drill-down
+answers (T11) minted six detail views on the spot while the catalog pages a menu needs were
+still queued behind six placement questions (T20); the count tripped T10's two-or-more-views
+trigger, the DQ-50 chain preference dispatched the chain-tagged T10 ahead of the chainless
+placements, and a once-ever question could only be declined or answered over detail pages —
+`no-legal-answer`. Ratified: a **seventh ordering invariant** (a queued T10 is ineligible
+while any T20 is pending — the first invariant that reaches across the chain preference);
+T10's trigger counts **top-level views only** (a view reached only by a `parameterizes` edge
+is not top-level, and detail views are left out of the default proposal); T10 **loses its
+once-ever ledger key** and re-fires whenever the top-level view set grows, proposing the
+**current menu plus the new page** (never the default over all views); a re-answer
+**supersedes the nav component whole under the same id**, a **decline leaves the menu
+exactly as it is** (`remove` stays an explicit choice), and answers name only existing views;
+T19 gains a **third gate item — the unreachable view** (no menu item, page-order entry,
+direct link, or parameter edge reaches it, and it is neither landing nor sole view), whose
+"link it" arm re-opens T10. The *Two layers* ledger paragraph now keys T10 by the view set it
+last fired over; T20 and T11 each carry an interplay sentence; the onboarding diagram's edge
+reads "≥2 top-level views, after placement"; OQ-flow-4 records the navigation-revision
+sliver. Rejected: a separate "revisit navigation" user event (the re-ask plus the gate cover
+every case), forward references in navigation answers (reverses DQ-52/DQ-60; a broken promise
+dead-ends at finish), automatic change of the menu (the wizard proposes, the builder answers),
+and "decline now, come back later" as the remedy (fair, but no longer needed).

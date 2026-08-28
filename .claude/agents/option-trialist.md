@@ -65,6 +65,10 @@ and in the notes — your trial lives entirely in the worktree and in one report
    diff is reviewable — this is the one place committing is expected, because the branch
    is throwaway and named as a trial.
 
+**Helper scripts and scratch files live in your worktree** (e.g. `sessions/replay-trial-K.ts`),
+never in the shared scratchpad directory — sibling trialists run in parallel and have
+overwritten each other's helpers there. Name them by option number.
+
 ## The report — fixed format
 
 `notes/trials/dq-N/option-K.md`:

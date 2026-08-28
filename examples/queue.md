@@ -57,30 +57,33 @@ example for the merge sliver of OQ-flow-4.
 | 19 | Event watch with notifications | `apps/19-event-watch-notify.md` | `out-of-scope` (DQ-44) |
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
 | 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` |
-| 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `blocked` (driven run 2026-08-24 walled at T10 — DQ-66) |
+| 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `blocked` (re-driven 2026-08-27 past DQ-66; walled at T16, the follows-filtered lens — DQ-67) |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**One Red is open: DQ-66 — `under-review`, evidence attached.** The first driven app, #22
-("If you like…", `apps/22-if-you-like.md`), walled 2026-08-24 at the navigation question
-(T10): drill-down answers mint detail views immediately, which trips T10's two-or-more-views
-trigger before the placement pass (T20) can mint the catalog views the menu needs — and T10
-is asked once, ever. On 2026-08-26/27 all four DQ-66 options were **tried in throwaway
-worktrees** (`../appspec-wizard-trials/dq66-opt1..4`; reports and `comparison.md` in
-`notes/trials/dq-66/`) and the entry gained a *Prepared for ruling* block. Every option
-passes the wall; every session then reached the same **next** wall at the round-4 method
-question (T16, the follows-filtered lens — pressure point 1), which is independent of
-DQ-66 and **not yet queued**. **Next action: the user rules on DQ-66** from the prepared
-block (six user-only questions); then propagate (decisions → flow → engine, lifting the
-chosen trial branch's `docs/proposed-flow-DQ-66-option-N.md`), re-drive #22, and queue the
-T16 wall. Roadmap B stays gated on #22's completion.
+**One Red is open: DQ-67 — trialed and prepared.** DQ-66 (the navigation question firing
+before its pages existed) was **ruled 2026-08-27** (`decisions.md` 2026-08-27): placement
+before navigation (invariant 7), re-ask on top-level growth proposing the current menu plus
+the new page, decline leaves the menu untouched, no forward references, an unreachable-view
+gate item, detail views excluded from the default. Propagated into `notes/wizard-flow.md`
+and the engine (`../appspec-wizard`, **uncommitted on `main`**, 168 tests). #22 ("If you
+like…", `apps/22-if-you-like.md`) was **re-driven the same day**: the menu re-offer behaved as
+ruled, all four rounds opened, and it walled at the round-4 method question (T16) — the
+follows-filtered recommendation lens, the co-spec's pressure point 1 — now **DQ-67** in
+`notes/decisions-queue.md` (five options). Its five options were trialed in
+`../appspec-wizard-trials/dq67-opt1..5` (reports + `comparison.md` in `notes/trials/dq-67/`)
+and the entry carries a *Prepared for ruling* block (`under-review`, seven user-only
+questions). **Next action: the user rules on DQ-67** from
+that block; then propagate, re-drive #22 to emission, and enter its coverage. Roadmap B stays
+gated on #22's completion.
 
-**Runnable while DQ-66 waits:** the user reacts to the **C6 Spaces co-spec draft**,
-`apps/23-private-theme-preference.md` (draft proposal — not queued, no status row until
-agreed). Anything in `notes/roadmap.md` whose *Blocked on:* line is empty.
+**Runnable while DQ-67 waits:** the user reacts to the **C6 Spaces co-spec draft**,
+`apps/23-private-theme-preference.md` (draft proposal — not queued until agreed). Anything in
+`notes/roadmap.md` whose *Blocked on:* line is empty (D, the lexicon audit, is the best
+candidate).
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

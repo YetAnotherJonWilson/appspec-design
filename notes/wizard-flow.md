@@ -58,8 +58,8 @@ invocation carries a provenance tag naming the answer it descends from (transiti
 T9 queued by a T8 queued by a T4 belongs to that T4's answer). The engine finishes one
 answer's chain — classify, break down, define, attach, model data — before dispatching
 another answer's pending items, so the user's train of thought is followed, not
-interleaved. Six ordering invariants bind dispatch *within* a chain (and at intake),
-whatever else is pending:
+interleaved. Seven ordering invariants bind dispatch *within* a chain (at intake, and — the
+seventh — across chains), whatever else is pending:
 
 - **T0 before T1** — both trigger on the empty document; T0 fires first.
 - **T7 then T8, sequential** — the draft type's cardinality precedes node creation.
@@ -86,6 +86,14 @@ whatever else is pending:
   dispatch ahead of the new intent's first follow-up. The DQ-61 chain-drain re-offer
   (2026-08-17) is a pending T2 for this invariant's purposes — wizard-led intake holds
   grouping back through the same rule, no new machinery.
+- **T10 waits while any T20 is pending** (DQ-66, decisions.md 2026-08-27 — placement before
+  navigation): the wizard never proposes a menu before the pages it would link exist. The
+  placement pass mints top-level pages one answer at a time, so mid-pass the "two or more
+  top-level views" trigger is met while pages are still to come; and placement items are
+  chainless while a T11-queued T10 carries its intent's chain tag, so without this rule the
+  in-chain preference hands navigation the floor ahead of six earlier-queued placements
+  (#22's wall). The first invariant that reaches *across* the chain preference rather than
+  ordering within a chain. Deadlock-free: T20 is never deferred.
 
 Otherwise, within a chain, invocations dispatch **in the order they were queued** — first
 queued, first asked; the invariants above are overrides of that order, not instances of it
@@ -97,7 +105,7 @@ Only certain *sub-flows* (the onboarding fork; the data-modeling sub-flow once
 entered) are sequential enough to draw as flowcharts.
 
 Not all interview state is document state (finding 10, decisions.md 2026-07-23).
-Outcomes that legally change nothing in the document — a declined default (T10), a
+Outcomes that legally change nothing in the document — a
 confirmed pre-fill (T4/T5), an "anything else?" answered *nothing* (T11), an intake
 re-offer answered "that's everything" (T2, DQ-61), the manual
 origin default (T17), an answer classified to no requirement (T3) — live in a
@@ -105,7 +113,10 @@ session-owned **asked/answered ledger**, keyed by template invocation, that keep
 their triggers from re-firing. The engine owns the ledger's lifecycle and **persists
 it alongside the working document**; it is never a slot in the document, working or
 emitted. A document loaded without its session re-asks those questions — a graceful
-degradation, not data loss. (The accepted-as-terminal open realization is the
+degradation, not data loss. T10 is keyed differently (DQ-66, 2026-08-27): the session
+remembers the **top-level view set** T10 last fired over rather than a once-ever invocation,
+so a declined navigation offer holds only until that set grows — same home, different key.
+(The accepted-as-terminal open realization is the
 deliberate contrast: there the completion judgment depends on the state, so it is a
 **document** mark — `acceptedAsTerminal`, finding 11, 2026-07-25.)
 
@@ -694,7 +705,7 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 
 The step that **forms view nodes from realized components** — the view-layer parallel of T15 (which
 forms components from requirements). Previously implicit: every example's `views[]` was authored
-silently (the audit gap — T10 *requires* ≥2 views but nothing created them; T11 creates only
+silently (the audit gap — T10 *requires* ≥2 top-level views but nothing created them; T11 creates only
 drill-down detail views, as a side effect).
 
 - **Trigger:** realized components exist that are placed on no view. The inherited "Unassigned
@@ -708,8 +719,10 @@ drill-down detail views, as a side effect).
   `select-from-prior` (placement).
 - **Mutation:** creates/updates `views[]` (`id`, `name`, ordered `componentIds`).
 - **Interplay:** T11 (species A) may still create a detail view directly — it lands in `views[]` and
-  is renameable here. T10 (chrome nav) unlocks at ≥2 views. T19's gate (the DQ-48 clause) catches any
-  component left unplaced at generation — place it / remove it. **Composites (DQ-49, 2026-07-04):** a
+  is renameable here. T10 (chrome nav) unlocks at ≥2 top-level views and dispatches only once every
+  pending placement here has drained (invariant 7, DQ-66) — and a placement that mints a new top-level
+  view after a menu exists re-fires T10 over the current menu plus that page. T19's gate (the DQ-48
+  clause) catches any component left unplaced at generation — place it / remove it. **Composites (DQ-49, 2026-07-04):** a
   view's `componentIds` is the page's **top level** only — when T12's slot-filling puts a component
   into a composite's slot, it leaves this list (the composite represents it) while staying first-class
   in `components[]`; a slotted child needs no placement here. The same holds for a `group`'s children
@@ -718,15 +731,30 @@ drill-down detail views, as a side effect).
 - **Revisable:** re-enterable to move components between views, rename, merge, or split (an
   evolution event).
 
-### T10 — Navigation sub-flow: chrome navigation over the views  *(grounded — decisions.md 2026-05-27 / DQ-6; inherited navigation-subtypes)*
+### T10 — Navigation sub-flow: chrome navigation over the views  *(grounded — decisions.md 2026-05-27 / DQ-6; inherited navigation-subtypes; waits for placement and re-asks on growth 2026-08-27 / DQ-66)*
 
-- **Trigger:** the spec graph has **≥2 views** (matches the inherited gating — nav forms are
-  disabled until views exist). Worklist-queued, not user-initiated.
-- **Auto-default (wizard leads):** a **menu** linking all views is proposed by default (inherited:
-  "every view gets a navigation menu linking to all other views"). The user keeps, customizes, or
-  deletes it — they do not author it from scratch. **Declinable (DQ-34, 2026-06-21):** nav is an
-  *optional overlay* — ≥2 views with no nav is a legal terminal state (`view:multi`). Deleting the
-  default menu is a valid, complete outcome; do not treat the auto-default as mandatory.
+- **Trigger:** the spec graph has **≥2 top-level views** (the inherited gating — nav forms are
+  disabled until views exist — narrowed by DQ-66, decisions.md 2026-08-27: a view reached only by a
+  `parameterizes` edge, a drill-down's detail view, is **not top-level**). Worklist-queued, not
+  user-initiated, and **dispatched only after placement** — a queued T10 is ineligible while any T20
+  is pending (invariant 7), so the menu is always proposed over pages that exist. **Re-fires on
+  growth:** whenever the top-level view set has grown since T10 last fired (a later round's page,
+  minted by its placement pass), T10 is queued again and dispatches after that placement drains.
+  There is no once-ever ledger key: the session remembers the top-level view set T10 last fired
+  over (session state, never a document slot); an unchanged set never re-fires.
+- **Auto-default (wizard leads):** on the **first** firing, a **menu** linking the top-level views
+  (inherited: "every view gets a navigation menu linking to all other views"; detail views are left
+  out of the proposal — the builder may add one by hand at customize). On a **re-firing**, the
+  **current menu plus the newly added top-level view(s)** — never the default menu over all views,
+  so a plain "keep" cannot overwrite a customized menu. Either way the builder **keeps, customizes,
+  or removes** — they do not author it from scratch. **Declinable (DQ-34, 2026-06-21):** nav is an
+  *optional overlay* — ≥2 views with no nav is a legal terminal state (`view:multi`). Removing the
+  menu is a valid, complete outcome; do not treat the auto-default as mandatory. **Declining a
+  re-offer changes nothing:** the existing menu stays exactly as it is — `remove` is an explicit
+  choice, never the meaning of a decline, and the menu never changes without an answer. A declined
+  re-offer that leaves a page unreachable is reported by T19's unreachable-view gate item, which
+  re-opens T10; there is no separate "revisit navigation" user event (DQ-66 rejected one — the
+  re-ask plus the gate cover every case).
 - **NB — view audience is NOT elicited here (DQ-36, 2026-06-22):** an **audience-split** `view:multi`
   (an owner-view vs a visitor-view of the same data, e.g. #10's profile) is **not** chrome nav and needs
   **no** audience/visibility field. Which view a viewer gets is **implied** by topology + requirement-actor
@@ -746,8 +774,10 @@ drill-down detail views, as a side effect).
     `parameterizes` view-target edge carries a selected item (drill-down / data-determined). Do **not** model
     a direct link as a no-parameter `parameterizes` edge (DQ-37 issue 1, option ii — boundary kept crisp).
 - **Response mode:** `closed-choice` (kind) + view references (`select-from-prior` over existing
-  views). Every domain value is a *view reference*, never free text.
-- **Mutation:** creates/updates a **nav component** whose bindings target the **view graph**
+  views). Every domain value is a *view reference*, never free text — and **never a forward
+  reference** (DQ-66): an answer names only views that exist when it is given.
+- **Mutation:** creates — or, at a re-firing, **supersedes whole under the same component id** —
+  a **nav component** whose bindings target the **view graph**
   (`bindings.viewIds`, the canonical edge) plus the per-subtype **`bindings.nav`** config (DQ-37); realized
   by the **matching** framework `componentType` (`menu`/`forward-back`/`direct`) via T12 — must-match rule
   (DQ-45, 2026-07-03): the nav component's `componentType` equals its `navControlType`. Validation: views in
@@ -755,7 +785,11 @@ drill-down detail views, as a side effect).
 - **Status (DQ-37 ratified 2026-06-23; enum completed by DQ-45, 2026-07-03):** the chrome-config shape is
   **settled** — the per-subtype `bindings.nav` object above (`navControlType` discriminator +
   menu/forward-back/direct field sets), on the nav component. All three branches are exercised: **#11** menu,
-  **#12** forward-back, **#13** direct.
+  **#12** forward-back, **#13** direct. **Dispatch and re-ask (DQ-66, decisions.md 2026-08-27):**
+  forced by the first driven session (#22 — six drill-down detail views tripped the old trigger
+  ahead of six pending placements, and a once-ever question could only be declined); the
+  placement-first invariant, the growth re-ask with its current-menu-plus-new-page proposal, the
+  decline-changes-nothing rule and the T19 backstop are exercised by no replay fixture yet.
 - **Future (caveat, DQ-6):** "control the look and feel of a nav component" = pointing its T12
   realization at an authored component — a future UI feature, **no schema change**.
 
@@ -771,7 +805,9 @@ Draws the **`parameterizes`** edge — a component's output supplies a parameter
   - **Response mode:** `closed-choice` — **open a detail view** / **nothing**.
   - **Mutation:** if "open a detail view," sets the collection component's **`parameterizes`** to the
     **`detail` view** of that data type (linking to it, or creating it) — the view-target species.
-    Data-determined; the master-detail edge, **view-level structure** on the component.
+    Data-determined; the master-detail edge, **view-level structure** on the component. A detail view
+    minted here is reached by the `parameterizes` edge, so it is **not top-level** for T10's purposes
+    (DQ-66): it neither counts toward the navigation trigger nor enters the default menu proposal.
 - **Species B — do-ui input → read component (in-place).**
   - **Trigger:** a `do-ui` input component and the **read it drives** were realized as **separate**
     components (T15 chose two, not one integrated component — the consumer-cardinality criterion).
@@ -1016,7 +1052,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
   meta-pattern (behavior-by-reference); where it *drives* a read, the existing **`parameterizes`** edge
   (T11) carries it. #8's `Settings` is the slate's first `singleton`.
 
-### T19 — Generation gate: resolve unbound requirements + unplaced components  *(grounded — decisions.md 2026-07-03 / DQ-47; extended same day / DQ-48)*
+### T19 — Generation gate: resolve unbound requirements + unplaced components + unreachable views  *(grounded — decisions.md 2026-07-03 / DQ-47; extended same day / DQ-48; extended 2026-08-27 / DQ-66)*
 
 The completeness check that runs when the user asks to **generate the app** (or marks the spec done).
 Authoring order is free — requirements routinely precede their components — so an unbound requirement
@@ -1028,7 +1064,8 @@ generated picker could never show one).
 - **Trigger:** generation requested and ≥1 requirement is named in no component's
   `bindings.requirementIds`, **or** ≥1 component is named in no view's `componentIds` **and in no
   composite's or group's `bindings.slots`** (the DQ-48 clause, below; slot placement per DQ-49,
-  extended to `group` by DQ-57 — sitting in a slot counts as placed).
+  extended to `group` by DQ-57 — sitting in a slot counts as placed), **or** ≥1 view is
+  **unreachable** (the DQ-66 clause, below).
 - **Prompt (per unbound requirement):** "Nothing in the app is built yet to *<description>*. What
   should happen?" *(phrasing TBD)*
 - **Response mode:** `closed-choice` —
@@ -1040,13 +1077,19 @@ generated picker could never show one).
 - **Guardrail:** the mark is a *deliberate claim*, not an escape hatch — if the intent names a
   capability nothing realizes (r2's create-a-list), the honest choice is **build it**. The mark is
   for genuinely emergent coverage (e.g. a "see X" requirement fully subsumed by a broader view).
-- **Unplaced components (DQ-48, 2026-07-03 — the matching clause, one gate not two):** the same gate
+- **Unplaced components (DQ-48, 2026-07-03 — the matching clause; one gate, not one per layer):** the same gate
   also checks for a component named in **no view's `componentIds` and no composite's or group's
   `bindings.slots`** (DQ-49/DQ-57 — a slotted child is placed; its parent represents it in the
   view). Per unplaced component:
   **place it** (queues T20) / **remove it**. Deliberately **no implicit option** — an unplaced
   component simply never renders, so there is no honest "already covered" claim; the asymmetry with
   requirements is the point.
+- **Unreachable views (DQ-66, 2026-08-27 — the third item):** a view that no menu item, page-order
+  entry, direct link, or `parameterizes` edge reaches, and which is not the landing view or the
+  app's sole view. Legal working state (DQ-34: pages with no nav are a legal app) and the expected
+  residue of a declined navigation re-offer — but at generation it is a page nobody can reach, so
+  the gate reports it. Per unreachable view: **link it** (re-opens T10 — the re-proposal is the
+  current menu plus this page) / **remove it**. This is the backstop for a declined re-ask.
 - **Status:** authored-ahead 2026-07-03; the `realization:"implicit"` slot is **un-exercised** by any
   example (small coverage debt until a forcing example legitimately claims it).
 
@@ -1158,7 +1201,7 @@ flowchart TD
   R -->|"closed componentType / Inlay / contentNodes"| Worklist((back to worklist))
   R -->|open| OpenC((open realization — blocks complete unless marked acceptedAsTerminal))
   Sub --> Worklist
-  Worklist -. ≥2 views .-> T10["T10: navigation sub-flow (chrome)"]
+  Worklist -. "≥2 top-level views, after placement" .-> T10["T10: navigation sub-flow (chrome)"]
   Worklist -. list component .-> T11["T11: parameter edge — drill-down / input→read"]
   Worklist -. input + separate read .-> T11
   T6 -.->|"read follow-up: gathered / worked out"| T16["T16: author appview query method + bind"]
@@ -1167,8 +1210,8 @@ flowchart TD
   T16 --> Worklist
 ```
 
-Navigation and parameter wiring (T10/T11) are worklist-driven off graph state (≥2 views; a
-collection component; a `do-ui` input realized separately from the read it drives) — not part of the
+Navigation and parameter wiring (T10/T11) are worklist-driven off graph state (≥2 top-level views,
+once placement has drained, and again whenever that set grows; a collection component; a `do-ui` input realized separately from the read it drives) — not part of the
 answer→requirement onboarding path, since they are view-level / cross-component structure. Method
 authoring (T16) is queued from **T6's read-serving follow-up** (finding 13, 2026-07-26) — its
 routing is an elicited answer, not graph state.
@@ -1279,3 +1322,10 @@ authored before its input's data type exists is completed by the fifth user even
 ("revisit a method"), which re-enqueues T16 targeted at the method; the fill sets only
 the empty `input` slot (see T16 and the update log). Editing a method's set slots, and
 every other sliver listed above, stays open.
+
+**Update 2026-08-27 (DQ-66):** the **navigation-revision sliver is ratified** — no user event
+this time: T10 re-fires whenever the top-level view set grows, proposing the current menu plus
+the new page, and a re-answer supersedes the nav component whole (see T10, T19, invariant 7,
+and the update log). Replacing a whole menu is ordinary forward motion under "evolved, not
+authored once," not a revision door. Revising views themselves — moving components, renaming,
+merging, splitting — and every other sliver listed above stay open.

@@ -56,6 +56,22 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-08-27 — DQ-66 ruled and propagated; #22 re-driven; DQ-67 queued and trialed
+
+The user ruled DQ-66 from the prepared block (placement before navigation; re-ask on
+top-level growth proposing the current menu plus the new page; decline leaves the menu
+untouched; no forward references; unreachable-view gate item; detail views excluded from
+the default; no separate revisit event; a kept re-offer is placed on the new page). Promoted
+to `decisions.md`, propagated into `wizard-flow.md` (+ update-log entry) and the engine
+(lifting the opt1/opt2 trial branches, amended; 168 tests, all replays green; **uncommitted
+on `main`**). The four DQ-66 worktrees retired (branches kept). #22 re-driven: the re-offer
+fired as ruled; walled at T16 (the follows lens) → **DQ-67**, five options. The user settled
+the lens's intent (co-spec decisions 8–10). Five DQ-67 trials in
+`../appspec-wizard-trials/dq67-opt1..5` (base = DQ-66 engine state): 1, 2, 3, 4 emitted,
+5's literal reading walled at T11 and its second reading emitted but breaks decision 10;
+only option 1 puts the relation in the document; `comparison.md` and the prepared block in
+`notes/trials/dq-67/` / the entry. Next: the user rules on DQ-67.
+
 ### 2026-08-26/27 — runnable-when-unblocked; DQ-66 option trials; C6 co-spec draft
 
 Discussed and built a way for one open Red not to stall everything. `notes/roadmap.md` items

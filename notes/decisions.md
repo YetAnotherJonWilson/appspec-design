@@ -89,6 +89,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-19 — DQ-60: the methods layer is forward-authorable — T16 gains a bind-existing arm (1a) and a `description?` slot (3a); its mutation writes BOTH method edges — the requirement's `methodIds` always, the formed component's `bindings.methodIds` when present (2b, order-independent; `readComponentId` retired); a method's `input` may not forward-reference an unmodeled type — the fifth user event ("revisit a method") fills the empty input slot later (the DQ-52 mirror; unparks replays #6 and #9)
 - 2026-08-20 — DQ-64: one requirement may span several data types — T6 gains an attach loop ("does this involve another thing?", declined to exit; the read-serving follow-up fires once, after the loop), and a T15 group may narrow its copied types (subset-only, non-empty); fan-out is the composition — a requirement may appear in several groups whose subsets partition its type set (options 1+2; no first-class fan-out construct; unblocks replay #8)
 - 2026-08-20 — DQ-65 (DQ-64 addendum): a repeat `new` on the same requirement re-runs the full modeling sub-flow — T6's `new` arm re-opens T7/T8 past their per-requirement ledger keys (the DQ-53 reopens mechanism, option 2); the ledger keys themselves keep finding 20's target-=-requirement shape
+- 2026-08-27 — DQ-66: navigation waits for placement and re-asks on growth — seventh ordering invariant (a queued T10 waits while any T20 is pending); T10 loses its once-ever key and re-fires when the set of top-level views grows, proposing the current menu plus the new page (a re-answer supersedes the menu whole; declining leaves it untouched; drill-down detail views excluded from the default proposal and the growth trigger); no forward references; T19 gains an unreachable-view gate item; no separate revisit event
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -4721,3 +4722,83 @@ DQ-64/the fixture (re-opens the ratified one-requirement-five-forms design).
   `archive/wizard-flow-updates.md`. **[done 2026-08-20]**
 - `notes/decisions-queue.md` — DQ-65 marked promoted, entry moved verbatim to
   `archive/decisions-queue-resolved.md`; the queue is empty again. **[done 2026-08-20]**
+
+## 2026-08-27 — DQ-66: navigation waits for placement and re-asks on growth
+
+**Surfaced by #22 ("If you like…"), the first driven app** (2026-08-24): the drill-down
+answer (T11, "open a detail page") creates the detail view on the spot, while the catalog
+views a menu needs are created only by the placement pass (T20) at the end of the round. The
+document therefore briefly held only detail views, which met T10's two-or-more-views trigger;
+T10 took the floor ahead of the six queued placements and, being asked once ever, could only
+be declined or answered over pages a menu should not link. `no-legal-answer` declared.
+
+**Cause, corrected by the option trials** (`notes/trials/dq-66/`): not trigger order but the
+DQ-50 chain preference — T20 items are chainless, the T11-queued T10 carried the intent's
+chain tag, and `Worklist.next()` takes the in-chain pool first.
+
+**The ruling** (the user's answers to the six prepared questions, 2026-08-27):
+
+1. **Placement before navigation — seventh ordering invariant.** A queued T10 is ineligible
+   while any T20 is pending. The wizard never proposes a menu before the pages it would
+   link exist. (Option 1's mechanism; trial branch `trial/dq66-opt1`.)
+2. **Re-ask on growth — T10 loses its once-ever ledger key.** Whenever the set of
+   top-level views grows after T10 was last asked, T10 fires again (after the new view's
+   placement, by invariant 7), **proposing the current menu plus the new page** — never the
+   default menu over all views, so a plain "keep" cannot overwrite a customized menu. The
+   menu itself never changes without an answer. (Option 2's trigger; trial branch
+   `trial/dq66-opt2`, with the proposal changed as stated.)
+3. **A re-answer supersedes the menu whole; declining leaves the menu exactly as it is.**
+   Removing a menu remains the explicit `remove` choice, never the meaning of a decline.
+   Replacing the menu is ordinary behavior, not an exception: the flow's earlier refusals
+   of revision doors were scope discipline ("wider than its example"), not a prohibition —
+   "the AppSpec is evolved, not authored once" (2026-05-18) is the standing principle. The
+   phrase "revision machinery the flow deliberately lacks" (DQ-66 entry) overstated it.
+4. **No forward references.** A navigation answer names only views that exist; the "every
+   domain value is a VIEW REFERENCE" invariant stands. (Option 4 rejected.)
+5. **"Decline now, come back later" is fair but no longer needed**: under 1 and 2 the
+   builder is never asked early and never has to remember to return.
+6. **An unreachable view is a defect the generation gate (T19) reports** — a third gate
+   item beside unbound requirements and unplaced components: a view that no menu item,
+   page-order entry, direct link, or parameter edge reaches (and is not the landing / sole
+   view). Answering it re-opens T10. This is the backstop for a declined re-ask.
+7. **Drill-down detail views are excluded** from the default menu proposal and from the
+   growth trigger (a view reached by a `parameterizes` edge is not top-level). They may
+   still be added by hand at customize.
+
+**Rejected:** a separate "revisit navigation" user event (option 3 — the re-ask plus the
+gate cover every case named; adding an event nothing requires would be the DQ-53 posture
+in reverse); forward promises (option 4 — reverses DQ-52/DQ-60's doors-over-promises
+stance and, as trialed, a broken promise dead-ends at finish); automatic *change* of the
+menu (the wizard proposes; the builder answers). The DQ-52 worry about wizard-led
+re-triggers does not apply: T10's default is wizard-proposed by design (DQ-6), and a
+re-proposal at the end of a round is intake, not interruption (DQ-61's reading).
+
+**Settled at propagation (within this ruling's mandate):** a kept or customized re-offer also
+places the nav component on the newly added view(s) — `menuVisibleOn`'s default of "all
+views" applied — so the revised menu is rendered where it links; declining places nothing.
+
+Also settled at propagation: the unreachable-view gate item is raised only when a nav
+component exists (with no chrome at all, DQ-34's runtime-routed `view:multi` stays legal — #10);
+a re-offer answer must keep the nav component's id (a different id is refused, not swapped);
+the gate item has a `remove` arm beside `link`, like the other two items.
+
+**Left open, to be forced by an example:** what `remove` at a re-firing does to the
+component's existing placements; how a re-firing proposes an extension to `forward-back`'s
+`pageOrder` or `direct`'s `links` (the ruling's "current menu plus the new page" is
+menu-shaped); and T19's *link it* arm when no menu exists yet (a first-firing default, per
+T10's own rule).
+
+### To apply
+
+- `../appspec-wizard` — worklist invariant 7 (lift `trial/dq66-opt1`); T10 trigger
+  re-fire on top-level-view-set growth with proposal = current menu + new views, decline =
+  no change, detail views excluded (lift and amend `trial/dq66-opt2`); T19 unreachable-view
+  gate item that re-opens T10; unit tests; replays green; `docs/replay-authoring.md` T10
+  line; the four trial worktrees retired after lifting.
+- `notes/wizard-flow.md` — invariant 7 in the worklist section; T10 trigger / ledger /
+  re-offer / decline prose; T19's third gate item; the T20 and T11 interplay sentences;
+  update-log entry in `archive/wizard-flow-updates.md`.
+- `notes/decisions-queue.md` — DQ-66 marked promoted, entry (with its *Prepared for
+  ruling* block) moved verbatim to `archive/decisions-queue-resolved.md`.
+- Re-drive #22 from the co-spec to its next wall (expected: the round-4 method question,
+  T16 — pressure point 1, not yet queued).
