@@ -15,9 +15,29 @@ its own note, co-spec, or open question, and update its status here with a point
 `idea` (captured, not examined) · `exploring` (being thought through) · `active` (has its own
 artifact; this entry is just a pointer) · `done` / `dropped`.
 
+**Blocked on (added 2026-08-26).** Every item carries a **Blocked on:** line naming what must
+happen before it can start — a queued decision (`DQ-N`), another item, or an input only the
+user can supply. An item whose line says *nothing* is **runnable now**, whoever is idle. This is
+the same rule `examples/queue.md` applies to examples ("prereqs complete, not gated →
+runnable"), extended to the whole backlog, so that one open Red never stalls everything: a
+session waiting on a ruling picks the next runnable item instead. Two kinds of work are
+runnable *because* of a pending Red, not despite it: **option trials** (each option of the
+open DQ tried in its own throwaway worktree of `../appspec-wizard`, reported as evidence —
+`.claude/agents/option-trialist.md`) and **preparing the ruling** (`red-preparer.md`). Trial
+output lives under `notes/trials/dq-N/`; nothing speculative lands on `main` or in the notes.
+
 ---
 
-## A. Process: an agent pipeline for example runs — `idea`
+## A. Process: an agent pipeline for example runs — `active` (three agents built 2026-08-26)
+
+**Blocked on:** nothing. Built so far, in `.claude/agents/`: **`run-summarizer`** (role 5 —
+digests one run into a fixed-format page, or merges several trial reports into one comparison
+table), **`red-preparer`** (role 4 — appends a *Prepared for ruling* block to a queued DQ:
+story, precedents, per-option costs, the user-only questions, propagation map), and a role the
+list below did not have, **`option-trialist`** (tries one option of a queued DQ in a throwaway
+worktree and reports evidence). Not built: the co-spec proposer / reviewer (roles 1–2) —
+they pay off only once B's app list exists. First use: the DQ-66 pilot (`notes/trials/dq-66/`).
+The original sketch follows.
 
 Today an example run is: the user and the session co-specify by hand, the `wizard-interviewer`
 subagent runs the flow under block-on-Red, and the user reads the raw run output plus the
@@ -44,6 +64,8 @@ summarizer (lowest risk — purely additive, reads only).
 
 ## B. The app-list phase: from gap-filling to field-testing — `idea` (leading candidate for the next major phase)
 
+**Blocked on:** the user's app-idea list (or a first tranche) landing in the repo; and #22 completing (which waits on DQ-66).
+
 The example slate so far was **coverage-driven**: each app was designed to force a known gap.
 That method is essentially spent — the axes are covered and even the unexercised-schema tail
 (procedure `output`, `widgets[]`) is small. The next phase inverts the direction: take the
@@ -68,6 +90,8 @@ together.
 
 ### C1. CSS design frameworks for generated apps — `idea`
 
+**Blocked on:** nothing — but no consumer until the generator exists (C4 step 5 and beyond); low value to start now.
+
 Two-part question: **(a)** can the framework's primitive components adopt an existing CSS
 design framework (Bootstrap; Material Design; whatever is currently strong) rather than
 bespoke styling — and **(b)** if so, can the choice of design framework be a **user-facing
@@ -77,6 +101,8 @@ design-free; a design-framework choice would live at the generation layer, not i
 document — worth checking that boundary holds when this is explored.
 
 ### C2. Architecture: separation of parts (microservices?) — `idea`
+
+**Blocked on:** a first-principles exploration session with the user; no code prerequisite.
 
 Motivating concern, in the user's words: as the App Wizard grows, it gets harder for a human
 to parse what it's doing. The exploration is whether the answer is **clear internal
@@ -90,6 +116,8 @@ first-principles exploration session, not a quick answer.
 
 ### C3. A step-by-step App Wizard rebuild tool — `idea`
 
+**Blocked on:** C4 reaching parity, so there is a working implementation to derive the rebuild steps from.
+
 Can a tool be built **from these appspec-design docs** (schema + wizard-flow + decisions) that
 rebuilds the App Wizard step by step? I.e. the docs stop being only design artifacts and
 become the **source** the new wizard is constructed from — each flow template and schema
@@ -97,6 +125,8 @@ construct mapping to an implementation step. Related to C4 but distinct: C3 is a
 guided/incremental rebuild process; C4 is about getting a working implementation directly.
 
 ### C4. Implement the new wizard from the current schema + templates, and close the loop — `active` (see `builder/README.md`; step 1/5 — types — done 2026-07-08; code in the sibling `../appspec-wizard` repo as of 2026-07-11)
+
+**Blocked on:** step 4's first end-to-end driven app, #22, which waits on DQ-66.
 
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
 redesigned App Wizard, then run **new** example apps through the real implementation and feed
@@ -107,6 +137,8 @@ picked up: does B (app-list field-testing) run before this, through the simulate
 through this implementation once it exists?
 
 ### C5. A component interface description ("component contract") + pluggable component sources — `idea`
+
+**Blocked on:** nothing for further research; any construct change needs a forcing example (a Red), which needs a co-spec agreed with the user.
 
 Today the builder adopts a component through exactly two registers (DQ-7; DQ-35 collapsed the
 rest): the closed-top framework primitives (`componentType` — the wizard knows each one's derived
@@ -154,6 +186,8 @@ hand-off list (d). Field-level acceptance could be *derived* by walking a templa
 paths even where undeclared. Caveat: a 20-record sample, mostly one author's Bluesky widgets.
 
 ### C6. Private per-user data via atproto Spaces — first slice: a private light/dark preference — `idea` (captured 2026-08-23)
+
+**Blocked on:** a co-spec agreed with the user for the forcing example (step 1); a draft to react to is runnable now. Steps 2–5 are engineering against the documented API and do not wait on DQ-66.
 
 **The feature.** A logged-in user of a generated app sets a preference (light or dark mode — the modes
 themselves need not be implemented; the preference is the proof of concept) and that one value is
@@ -220,6 +254,8 @@ type); C4 (the implementation this targets).
 
 ### C7. Identity annotations on fields — `idea` (direction agreed 2026-08-24; set aside for a future session)
 
+**Blocked on:** a forcing example — the natural one is an additive iteration on #22, which waits on DQ-66.
+
 Background: shared catalogs built across many PDSs (app #22's movies/books/etc.) have a
 deduplication problem with nowhere for consensus to live — no central place can rule that two
 records mean the same real-world thing. The practical mitigation is ids from **public reference
@@ -248,6 +284,8 @@ needs to.)
 
 ### C8. Capture-time lookup as a flow concept — `idea` (low priority, captured 2026-08-24)
 
+**Blocked on:** C7 existing first.
+
 "Search the external authority before creating a thing": when a data type carries an external
 identifier (C7), the creation flow could offer a lookup against that authority's database —
 find the book on Open Library, and the id (and maybe title/author) fills itself in. Same shape
@@ -258,6 +296,8 @@ polish)? Depends on C7 existing first; #22's pressure point 3 (whether "searchab
 even expressible) is the in-catalog cousin of the same question.
 
 ## D. Lexicon-coverage audit — `idea` (agreed 2026-07-12)
+
+**Blocked on:** nothing; runnable now as a read-only ledger.
 
 Walk the official atproto Lexicon specification's **record-schema constructs** and classify each
 as **covered / not yet forced / deliberately out of scope**, kept as a standing ledger like

@@ -54,7 +54,25 @@ method-side engine-location (DQ-26), reopened
 by the DQ-35 collapse, was **re-resolved 2026-06-22** — a computed engine is a callable service referenced
 by DID (`servedBy`); no decisions are now outstanding (see below).
 
-## Session entries (newest first)
+## Session entries
+
+### 2026-08-26/27 — runnable-when-unblocked; DQ-66 option trials; C6 co-spec draft
+
+Discussed and built a way for one open Red not to stall everything. `notes/roadmap.md` items
+now carry **Blocked on:** lines (none = runnable now); roadmap A (pipeline agents) went
+`active` with three agents in `.claude/agents/`: `option-trialist` (one DQ option per
+throwaway worktree of `../appspec-wizard`, re-drives the app, reports evidence),
+`run-summarizer` (digest / comparison), `red-preparer` (*Prepared for ruling* block).
+Pilot on DQ-66: four trials in `../appspec-wizard-trials/dq66-opt1..4` (branches
+`trial/dq66-optN`, each committed with a `docs/proposed-flow-DQ-66-option-N.md`); all four
+pass the T10 wall, no replay disturbed (tests 158/156/160/157 vs baseline 156); the cause was
+corrected to the DQ-50 chain preference; all four reached the same next wall at T16 (the
+follows lens, pressure point 1 — three declared it, option 3 expressed it in prose and
+emitted; a driver-judgment difference, not an option difference). `notes/trials/dq-66/`
+holds the reports and `comparison.md`; DQ-66 is `under-review` with the prepared block. In
+parallel: `examples/apps/23-private-theme-preference.md`, a draft C6 co-spec for the user to
+react to. Not done: the ruling itself; queuing the T16 wall.
+ (newest first)
 
 **2026-08-24 (seventeenth session) — #22 signed off and driven; the first driven-run
 wall: DQ-66; `driving.md` gains the allowed-but-logged consultation rule.** On sign-off

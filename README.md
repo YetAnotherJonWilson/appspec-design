@@ -10,35 +10,44 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-24._
+_Updated 2026-08-27._
 
-**C4 step 4's done-gate ran: #22 — "If you like…" (`examples/apps/22-if-you-like.md`)
-— was signed off and driven 2026-08-24, and hit a wall: DQ-66, now the one open Red.**
-The session expressed the first intent cleanly — six per-kind catalog reads, all six
-thing types modeled (single-writer collections, `origin: manual`, identifier fields as
-`external-id`), six appview aggregation methods, six `list` components drilling into
-per-kind detail views — then **walled at the navigation question (T10)**: drill-down
-answers mint detail views immediately, tripping T10's two-or-more-views trigger before
-the deferred placement pass (T20) can mint the catalog views a menu needs, and T10 is
-asked once, ever. `no-legal-answer` declared verbatim. **DQ-66**
-(`notes/decisions-queue.md`) lays out four candidate mechanisms; the transcript is
-`../appspec-wizard/sessions/22-if-you-like.json`; the run record — including the first
-consultation log under `driving.md`'s new **allowed-but-logged** rule — is in the
-co-spec file. **Next action: the user rules on DQ-66**, then propagate (decisions →
-flow → engine) and re-drive #22 — unreached: create-missing-thing, follows + Bluesky
-import, and the follows-filtered lens (both anticipated pressure points). Roadmap B
-stays gated on #22's completion.
+**DQ-66 — the one open Red — is now `under-review` with evidence attached; the next action
+is still the user's ruling, but it no longer waits on nothing.** App #22 ("If you like…",
+`examples/apps/22-if-you-like.md`) walled 2026-08-24 at the navigation question (T10):
+drill-down answers mint detail views immediately, tripping T10's two-or-more-views trigger
+before the placement pass (T20) mints the catalog views a menu needs, and T10 is asked
+once, ever. On 2026-08-26/27 the four candidate mechanisms in DQ-66 were each **tried in a
+throwaway worktree** of the engine (`../appspec-wizard-trials/dq66-opt1..4`, branches
+`trial/dq66-optN`, each with a propagation draft `docs/proposed-flow-DQ-66-option-N.md`):
+all four carry #22 past the wall with no replay disturbed; the trials also corrected the
+entry's cause (the DQ-50 chain preference, not trigger order) and every one reached the
+same **next** wall at the round-4 method question (T16, "recommendations from people I
+follow" — the co-spec's pressure point 1, independent of DQ-66, not yet queued). Evidence:
+`notes/trials/dq-66/` (four reports + `comparison.md`); the DQ-66 entry now ends with a
+*Prepared for ruling* block (story, 11 precedents, per-option costs, six user-only
+questions, propagation map). **Next action: the user rules on DQ-66** from that block,
+then propagate (decisions → flow → engine, lifting the chosen trial branch), re-drive #22,
+and queue the T16 wall.
+
+**Process change (2026-08-26): runnable-when-unblocked.** One open Red no longer stalls
+everything. `notes/roadmap.md` items carry **Blocked on:** lines (none = runnable now), and
+a pending Red creates work: option trials and ruling preparation. Three new agents in
+`.claude/agents/`: `option-trialist`, `run-summarizer`, `red-preparer` (roadmap A is now
+`active`). Also runnable now and awaiting the user's reaction: the **C6 Spaces co-spec
+draft**, `examples/apps/23-private-theme-preference.md` (draft proposal, nine numbered
+decisions each with its alternative; not yet queued).
 
 - **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44);
-  **#22 `blocked`** (the first driven app — walled at T10, DQ-66). The frozen
+  **#22 `blocked`** (the first driven app — walled at T10, DQ-66; four option trials done). **#23 `draft proposal`** (C6 Spaces slice, awaiting reaction; not queued). The frozen
   Slate's history rows live in `archive/slate-history.md`.
 - **Coverage:** `notes/coverage-matrix.md` at **zero open debt**.
 - **Open questions:** OQ1–OQ8 all resolved. Of OQ-flow-4 (evolution): field-addition
   (DQ-52), component-join (DQ-53), component-merge (DQ-57), provenance-attach (DQ-59),
   and method-input-fill (DQ-60) ratified; still stubbed: split/un-join, view revision,
   field edit/removal, the wholly-covered answer.
-- **Decisions queue:** **one open — DQ-66** (T10's worklist-ordering wall); DQ-1..65
-  ruled (`notes/decisions.md`, index at top).
+- **Decisions queue:** **one open — DQ-66** (T10's worklist-ordering wall, `under-review`,
+  evidence in `notes/trials/dq-66/`); DQ-1..65 ruled (`notes/decisions.md`, index at top).
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20),
   **in sync with the decisions as of 2026-08-20**; DQ-66's ruling will touch T10's
   trigger/ledger prose and the engine. The flow doc's dated update log lives in
@@ -81,6 +90,11 @@ making only local, reversible calls and stopping at any decision that resolves o
 open question, queuing it to `notes/decisions-queue.md` for the user rather than guessing.
 `examples/queue.md` holds the live run-state; `notes/decisions.md` stays the ratified log the
 user promotes surfaced decisions into.
+Since 2026-08-26 the work is also **runnable-when-unblocked**: every `notes/roadmap.md` item
+names what blocks it, and a queued Red spawns work instead of only stopping it — each option
+is tried in a throwaway worktree of `../appspec-wizard` (`option-trialist`), the trials are
+digested into one comparison (`run-summarizer`), and the ruling is prepared with precedents
+and the user-only questions (`red-preparer`). Trials are evidence; the user still rules.
 
 ## Why a separate repo
 
