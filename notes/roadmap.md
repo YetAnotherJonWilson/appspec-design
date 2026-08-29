@@ -64,7 +64,7 @@ summarizer (lowest risk — purely additive, reads only).
 
 ## B. The app-list phase: from gap-filling to field-testing — `idea` (leading candidate for the next major phase)
 
-**Blocked on:** the user's app-idea list (or a first tranche) landing in the repo; and #22 completing (which waits on DQ-66).
+**Blocked on:** the user's app-idea list (or a first tranche) landing in the repo. (#22 completed 2026-08-28 — the driver gate is open.)
 
 The example slate so far was **coverage-driven**: each app was designed to force a known gap.
 That method is essentially spent — the axes are covered and even the unexercised-schema tail
@@ -126,7 +126,8 @@ guided/incremental rebuild process; C4 is about getting a working implementation
 
 ### C4. Implement the new wizard from the current schema + templates, and close the loop — `active` (see `builder/README.md`; step 1/5 — types — done 2026-07-08; code in the sibling `../appspec-wizard` repo as of 2026-07-11)
 
-**Blocked on:** step 4's first end-to-end driven app, #22, which waits on DQ-66.
+**Blocked on:** nothing — step 4 completed 2026-08-28 (#22 emitted through the driver); the
+remaining step is 5 (the browser UI), whose start is the user's call.
 
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
 redesigned App Wizard, then run **new** example apps through the real implementation and feed
@@ -254,7 +255,8 @@ type); C4 (the implementation this targets).
 
 ### C7. Identity annotations on fields — `idea` (direction agreed 2026-08-24; set aside for a future session)
 
-**Blocked on:** a forcing example — the natural one is an additive iteration on #22, which waits on DQ-66.
+**Blocked on:** a forcing example — the natural one is an additive iteration on #22 (complete
+as of 2026-08-28), co-specified with the user when he opens this direction.
 
 Background: shared catalogs built across many PDSs (app #22's movies/books/etc.) have a
 deduplication problem with nowhere for consensus to live — no central place can rule that two

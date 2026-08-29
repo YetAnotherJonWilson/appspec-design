@@ -56,6 +56,32 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-08-28 — DQ-67 ruled (the `scope` slot); #22 emitted and `complete`; C4 step 4 done
+
+The user ruled **DQ-67 for option 1**: a scoped feed is an aggregation, and the scope is
+declared shape — `methods[]` gains an optional caller-relative **`scope`** slot
+(`{by: "author" | {field}, in: {dataTypeId, field}}`), legal only with `served:"appview"`,
+edge-less and static like `derivesFrom`, minimal grammar now (grown per forcing example under
+the DQ-44 client-floor admission test). The ruling answered the two prepared core questions
+explicitly (the lens is spec-level; filtering existing records is not derivation — accepted
+atproto/SQL/relational-algebra usage cited) and rejected the `derivesFrom`-widening variant
+even under a fresh name (naming only the collection leaves the relation in prose). Promoted
+(`decisions.md` 2026-08-28; queue entry archived; **OQ9 opened**: scope-grammar stopping
+point + the caller-kept-vs-communal collection distinction, the trial's 37-of-38 choice-list
+finding). Propagated: `schema/v0.md` (`methods[].scope` + P7/coverage lines),
+`notes/wizard-flow.md` § T16 (the trial's drafted wording; log entry in
+`archive/wizard-flow-updates.md`), engine lift of `trial/dq67-opt1`'s four files onto
+`../appspec-wizard` main (uncommitted; typecheck clean, **169 tests**, replays green).
+**#22 re-driven to emission** by replaying the option-1 trial's 317-step transcript with
+floor assertion at every step — zero mismatches, zero rejections, document byte-identical to
+the trial's (`sessions/22-if-you-like.json` + `.appspec.json`; the 2026-08-27 walled session
+archived). Run record appended to `apps/22-if-you-like.md` (run-summarizer); coverage
+entered (ledger row; A7 NB: the axis does not distinguish a scoped aggregation from a full
+one; first `scope` exercise noted). **#22 `complete` — C4 step 4's done-gate closed;
+roadmap B ungated on the engine side** (waits only on the app-idea list); C4's blocker line
+now points at step 5 (the UI), C7's at a future #22 iteration. Housekeeping: all nine trial
+worktrees/branches retired (`dq66-opt1..4` branches, `dq67-opt1..5` worktrees + branches).
+
 ### 2026-08-27 — DQ-66 ruled and propagated; #22 re-driven; DQ-67 queued and trialed
 
 The user ruled DQ-66 from the prepared block (placement before navigation; re-ask on

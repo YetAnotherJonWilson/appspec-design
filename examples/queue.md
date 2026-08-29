@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-08-24._
+rather than guessing. _Updated 2026-08-28._
 
 ## Status legend
 
@@ -57,33 +57,25 @@ example for the merge sliver of OQ-flow-4.
 | 19 | Event watch with notifications | `apps/19-event-watch-notify.md` | `out-of-scope` (DQ-44) |
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
 | 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` |
-| 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `blocked` (re-driven 2026-08-27 past DQ-66; walled at T16, the follows-filtered lens — DQ-67) |
+| 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `complete` (emitted 2026-08-28 on the post-DQ-67 engine; coverage entered) |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**One Red is open: DQ-67 — trialed and prepared.** DQ-66 (the navigation question firing
-before its pages existed) was **ruled 2026-08-27** (`decisions.md` 2026-08-27): placement
-before navigation (invariant 7), re-ask on top-level growth proposing the current menu plus
-the new page, decline leaves the menu untouched, no forward references, an unreachable-view
-gate item, detail views excluded from the default. Propagated into `notes/wizard-flow.md`
-and the engine (`../appspec-wizard`, **uncommitted on `main`**, 168 tests). #22 ("If you
-like…", `apps/22-if-you-like.md`) was **re-driven the same day**: the menu re-offer behaved as
-ruled, all four rounds opened, and it walled at the round-4 method question (T16) — the
-follows-filtered recommendation lens, the co-spec's pressure point 1 — now **DQ-67** in
-`notes/decisions-queue.md` (five options). Its five options were trialed in
-`../appspec-wizard-trials/dq67-opt1..5` (reports + `comparison.md` in `notes/trials/dq-67/`)
-and the entry carries a *Prepared for ruling* block (`under-review`, seven user-only
-questions). **Next action: the user rules on DQ-67** from
-that block; then propagate, re-drive #22 to emission, and enter its coverage. Roadmap B stays
-gated on #22's completion.
-
-**Runnable while DQ-67 waits:** the user reacts to the **C6 Spaces co-spec draft**,
-`apps/23-private-theme-preference.md` (draft proposal — not queued until agreed). Anything in
-`notes/roadmap.md` whose *Blocked on:* line is empty (D, the lexicon audit, is the best
-candidate).
+**No Red is open — the queue is empty and #22 is `complete` (2026-08-28).** DQ-67 was ruled
+for option 1 (the caller-relative `scope` slot on aggregation methods; `decisions.md`
+2026-08-28), promoted, and propagated into the schema, the flow doc, and the engine
+(`../appspec-wizard`, **uncommitted on `main`**, 169 tests); #22 was re-driven to emission
+(`sessions/22-if-you-like.json` + `.appspec.json`) and its coverage entered. C4 step 4's
+done-gate is closed; **roadmap B is ungated on the engine side** and now waits only on the
+user's app-idea list landing in the repo. **Next action: the user picks the next direction** —
+the leading candidates: bring a first tranche of the app-idea list (roadmap B), react to the
+**C6 Spaces co-spec draft** (`apps/23-private-theme-preference.md`, draft proposal — not
+queued until agreed), or open any `notes/roadmap.md` item whose *Blocked on:* line is empty
+(D, the lexicon audit, is the ready one). The new open question OQ9 (scope grammar; caller-kept
+vs communal collections) waits for a forcing example, not a session.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

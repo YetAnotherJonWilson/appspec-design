@@ -1,7 +1,7 @@
 # Example #22 — "If you like…" (social recommendation catalog) — the first driven app
 
-**Status: `blocked` — re-driven 2026-08-27 on the DQ-66 engine; passed the navigation wall and
-hit the anticipated wall at the method question (DQ-67); see the run records at the bottom.**
+**Status: `complete` — emitted 2026-08-28 on the post-DQ-67 engine, by mechanical replay of the
+DQ-67 option-1 trial path; see the run records at the bottom.**
 Not a slate example: #22
 is **C4 step 4's done-gate** — the first never-before-run app taken intent → emitted AppSpec through
 the real engine via the headless driver (`../appspec-wizard/docs/driving.md`), and the door into
@@ -365,3 +365,50 @@ session's `drive.sh` harness.
    exactly the reading this run declined to take.
 
 No engine or template source was read during the session.
+
+## Run record — driven session 2026-08-28: **emitted**
+
+Session file: `../appspec-wizard/sessions/22-if-you-like.json` — 317 transcript entries:
+313 questions, 4 user events (three new-line-of-thought, one request-generation),
+**0 rejected payloads**, no wall. Emitted document:
+`../appspec-wizard/sessions/22-if-you-like.appspec.json`. The walled 2026-08-27 session was
+archived to `../appspec-wizard/sessions/archive/22-if-you-like.2026-08-27-dq67-wall.json`.
+
+**What this run was.** After the user ruled DQ-67 as option 1 — a caller-relative `scope`
+slot on aggregation methods ("keep only records whose author is in one of the caller's own
+collections"; ruling at the bottom of `notes/decisions.md`, 2026-08-28) — the option-1
+trial's engine changes were lifted onto the engine repo's main (`src/types/appspec.ts`,
+`src/templates/t16-method.ts`, `src/engine/engine.test.ts`, `docs/replay-authoring.md`;
+typecheck clean, 169 tests pass, replays included). #22 was then re-driven to emission on
+main by replaying the option-1 trial's full 317-step transcript
+(`../appspec-wizard-trials/dq67-opt1/sessions/trial-22.json`) into a fresh session, with
+the floor asserted to match the trial at every question step. **This was a mechanical
+replay of the already-agreed trial path, not a fresh interview — no new product decisions
+were made.** Zero floor mismatches; the transcript and the emitted document are
+byte-identical to the trial's (`trial-22.appspec.json`).
+
+**Outcome.** Emitted: 4 answers, 28 requirements, 13 data types, 12 methods, 28
+components, 13 views. All four co-spec rounds expressed. Pressure point 1 — the
+follows-filtered lens, where the 2026-08-27 run walled — is expressed as six scoped
+aggregation methods (steps 274–279): each `served: appview` with the kind's thing as
+`input` and `scope: { by: "author", in: { dt-follow, person } }`, encoding co-spec
+decisions 8–10 (direct follows only; the app's own Follow records; the only lens — no
+unscoped recommendations method exists). Steps 280–316 formed the twelve recommendation
+components (list + form per kind), their realizations, drill-downs, and placements; no
+page was added, so the menu question did not re-fire. The generation gate
+(request-generation, step 317) surfaced **no** items — nothing unbound, nothing unplaced,
+no unreachable page — and finish emitted. Full detail: `notes/trials/dq-67/option-1.md`
+§ 4.
+
+**Carried over from the trial, noted-not-invented** (the DQ-67 ruling's "left open" list
+carries them for the user): (1) the co-spec never says what selecting a recommendation
+does — the drill-down question on each recommendations list was answered `nothing` rather
+than invent a navigation; (2) no component shows a thing's own fields (title, year,
+director…) on its detail page — implied by the co-spec's view sketch but asked for by no
+requirement, and emission accepted the page as complete. Also carried: the scoped method's
+`input` (the movie on the page) reaches the page only by sitting on it — co-location, the
+same shape as #6's reviews-on-a-place page, precedent rather than a finding.
+
+**Consultation log:** the trial's (`notes/trials/dq-67/option-1.md` § 6). This replay
+consulted nothing new — every answer was the trial's, delivered against an asserted
+matching floor.

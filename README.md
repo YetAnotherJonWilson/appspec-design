@@ -10,62 +10,61 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-27._
+_Updated 2026-08-28._
 
-**DQ-66 ruled and propagated; #22 re-driven to its next wall, DQ-67, trialed and prepared.** The navigation question (T10) used to fire the moment two views existed —
-in #22 that was six drill-down detail views, before the placement pass had made the catalog
-pages a menu needs — and it was asked once, ever. The ruling (`decisions.md` 2026-08-27):
-the menu question waits for placement (ordering invariant 7); it re-fires whenever a
-top-level page is added, proposing the current menu plus the new page; declining leaves the
-menu untouched; no forward references; the generation gate reports an unreachable page;
-detail pages are excluded from the default proposal. Propagated into `notes/wizard-flow.md`
-(T10, T19, T20, T11, the invariant list; log entry in `archive/wizard-flow-updates.md`) and
-the engine (`../appspec-wizard`, **uncommitted on `main`**: 168 tests, all 19 replays
-green). The four DQ-66 trial worktrees were retired; their branches `trial/dq66-opt1..4`
-remain. Evidence: `notes/trials/dq-66/`.
+**DQ-67 ruled; #22 emitted and `complete`; C4 step 4's done-gate is closed.** The ruling
+(`decisions.md` 2026-08-28, option 1 of five trialed): a follows-filtered feed is an
+**aggregation with a declared scope**, not a derivation and not prose — `methods[]` gains an
+optional caller-relative **`scope`** slot (`{by: "author" | {field}, in: {dataTypeId,
+field}}`), legal only with `served:"appview"`, edge-less and static like `derivesFrom`,
+minimal grammar grown per forcing example under the DQ-44 client-floor test. **OQ9 opened**
+(scope-grammar stopping point; the caller-kept-vs-communal collection distinction the trial's
+choice-list wart exposed). Propagated into `schema/v0.md`, `notes/wizard-flow.md` § T16, and
+the engine (`../appspec-wizard`, **uncommitted on `main`**: 169 tests, replays green — the
+option-1 trial's four files lifted).
 
-**#22 re-driven 2026-08-27** (`../appspec-wizard/sessions/22-if-you-like.json`; the walled
-2026-08-24 transcript is under `sessions/archive/`): the menu re-offer fired as ruled when
-the follows page was added and read clearly; all four co-spec rounds opened; **walled at the
-round-4 method question (T16)** — "recommendations from people I follow" is an aggregation
-scoped to the caller's own Follow records, and the method vocabulary has no slot for a
-caller-relative corpus scope. Queued as **DQ-67** (five options, `notes/decisions-queue.md`);
-the user settled the intent (direct follows only; the app's own Follow records; the only
-lens — co-spec decisions 8–10). Five option trials ran in
-`../appspec-wizard-trials/dq67-opt1..5` (four emitted; only option 1 puts the relation in
-the document); `notes/trials/dq-67/comparison.md` and the entry's *Prepared for ruling*
-block (14 precedents, seven user-only questions) are written. **Next action: the user rules on DQ-67.**
+**#22 re-driven to emission 2026-08-28** by replaying the option-1 trial's 317-step
+transcript with the floor asserted at every step — zero mismatches, zero rejections, the
+document byte-identical to the trial's. Session + document:
+`../appspec-wizard/sessions/22-if-you-like.json` / `.appspec.json` (4 answers, 28
+requirements, 13 data types, 12 methods — six carrying the scope — 28 components, 13 views);
+run record in `apps/22-if-you-like.md`; coverage entered (first `scope` exercise; A7 NB).
+All nine trial worktrees/branches (DQ-66's and DQ-67's) are retired; trial evidence stays in
+`notes/trials/`. **Next action: the user picks the next direction** — bring a first tranche
+of the app-idea list (roadmap **B**, now ungated on the engine side), react to the C6 Spaces
+co-spec draft (`examples/apps/23-private-theme-preference.md`), or open a roadmap item with
+an empty *Blocked on:* line (D, the lexicon audit, is the ready one).
 
 **Process (since 2026-08-26): runnable-when-unblocked.** `notes/roadmap.md` items carry
 **Blocked on:** lines (none = runnable now); a queued Red spawns option trials and ruling
 preparation instead of only stopping work. Agents in `.claude/agents/`: `option-trialist`,
-`run-summarizer`, `red-preparer` (roadmap A `active`). Awaiting the user's reaction: the C6
-Spaces co-spec draft, `examples/apps/23-private-theme-preference.md`.
+`run-summarizer`, `red-preparer` (roadmap A `active`).
 
-- **Examples:** #1–#18, #20, and #21 `complete`; #19 retired `out-of-scope` (DQ-44);
-  **#22 `blocked`** (the first driven app — DQ-66 ruled; re-driven; walled at T16, DQ-67, trials running). **#23 `draft proposal`** (C6 Spaces slice, awaiting reaction; not queued). The frozen
-  Slate's history rows live in `archive/slate-history.md`.
-- **Coverage:** `notes/coverage-matrix.md` at **zero open debt**.
-- **Open questions:** OQ1–OQ8 all resolved. Of OQ-flow-4 (evolution): field-addition
+- **Examples:** #1–#18 and #20–#22 `complete` (#22 — the first driven app — emitted
+  2026-08-28); #19 retired `out-of-scope` (DQ-44). **#23 `draft proposal`** (C6 Spaces
+  slice, awaiting reaction; not queued). The frozen Slate's history rows live in
+  `archive/slate-history.md`.
+- **Coverage:** `notes/coverage-matrix.md` at **zero open debt** (#22 entered as a
+  no-target-coverage row; first `methods[].scope` exercise noted).
+- **Open questions:** OQ1–OQ8 resolved; **OQ9 open** (scope grammar / caller-kept
+  collections — waits for a forcing example). Of OQ-flow-4 (evolution): field-addition
   (DQ-52), component-join (DQ-53), component-merge (DQ-57), provenance-attach (DQ-59),
   and method-input-fill (DQ-60) ratified; still stubbed: split/un-join, view revision,
   field edit/removal, the wholly-covered answer.
-- **Decisions queue:** **one open — DQ-67** (caller-relative scope on aggregation methods);
-  DQ-1..66 ruled (`notes/decisions.md`, index at top).
+- **Decisions queue:** **empty** — DQ-1..67 ruled (`notes/decisions.md`, index at top).
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20),
-  **in sync with the decisions as of 2026-08-27** (DQ-66 propagated); DQ-67's ruling
-  will touch T16 and the `methods[]` schema. The flow doc's dated update log lives in
-  `archive/wizard-flow-updates.md` (new entries append there).
+  **in sync with the decisions as of 2026-08-28** (DQ-67 propagated). The flow doc's dated
+  update log lives in `archive/wizard-flow-updates.md` (new entries append there).
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
-`../appspec-wizard`. Steps 1–3 **done**: the replay suite is complete — replays #1–#3,
-#5, #6, #8–#18, #20, and #21 all green (there is no #4, #7, or #19 fixture). Step 4's
-machinery landed 2026-08-22: the headless driver with structured outcomes (emitted /
-wall / abandoned), the `npm run wizard` CLI, `../appspec-wizard/docs/driving.md` —
-which now carries the **allowed-but-logged** consultation rule (2026-08-24); 156
-tests across 24 files, 0 skipped. Known driver gap: the CLI accepts wrong-shaped
-payloads (robustness note in #22's run record). The **`replay-author` subagent**
-(`.claude/agents/replay-author.md`) stays available for any future fixture.
+`../appspec-wizard`. Steps 1–4 **done**: the replay suite is complete (replays #1–#3,
+#5, #6, #8–#18, #20, #21 green; no #4, #7, or #19 fixture), and step 4's done-gate closed
+2026-08-28 — #22, the first never-before-run app, went intent → emitted AppSpec entirely
+through the headless driver (`docs/driving.md`; the allowed-but-logged consultation rule),
+across two cleanly reported walls (DQ-66, DQ-67), each queued, trialed, ruled, and
+propagated. 169 tests across 24 files, 0 skipped. Known driver gap: the CLI accepts
+wrong-shaped payloads (robustness note in #22's run record). Step 5 (the browser UI) is
+the remaining step; the **`replay-author` subagent** stays available for any future fixture.
 
 Optional doors, user-directed and not queued: a second composite (an accordion would run
 Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant

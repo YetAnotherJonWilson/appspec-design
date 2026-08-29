@@ -1,8 +1,8 @@
 # builder — C4: building the new wizard (plan + findings)
 
 _Created 2026-07-05 as `impl/`. Status: **active** (roadmap item C4) — steps 1 (types),
-2 (the template catalog), and 3 (engine + replay harness, closed 2026-08-21) are done;
-step 4 (headless driver) is in progress (see its section below). Step 5 (UI) is still
+2 (the template catalog), 3 (engine + replay harness, closed 2026-08-21), and 4 (headless
+driver — done-gate closed 2026-08-28 with #22's emission) are done. Step 5 (UI) is still
 proposed, not existing._
 
 _**The code lives in the sibling repo `../appspec-wizard`** (moved 2026-07-11 — the product
@@ -189,7 +189,7 @@ fixtures. This step forces the **worklist-ordering decision** (the flow says ord
 "determined at runtime" and states no rule) — expect it queued early.
 *Done when:* #1 replays to its committed AppSpec; stretch: all 17 fixtures replay.
 
-### Step 4 — Headless driver for new apps — **in progress (started 2026-08-22)**
+### Step 4 — Headless driver for new apps — **done (2026-08-28)**
 
 _The machinery landed 2026-08-22 (code in `../appspec-wizard/src/driver/`): the
 `DriverSession` — the engine with structured outcomes (**emitted / wall / abandoned**;
@@ -198,12 +198,13 @@ transcript, restore-on-refusal (a rejected answer or event leaves the session in
 and whole-session JSON round-trip — plus the file-backed session CLI (`npm run wizard`,
 one invocation per step, so an agent or a person can drive across processes) and the
 driving how-to (`../appspec-wizard/docs/driving.md`, the step-4 counterpart to the
-replay-authoring how-to). Typecheck clean; 156 tests across 24 files (the driver suite
-exercises a full never-fixtured mini app — a reading log — end to end, every wall kind,
-and the CLI). **Remaining: the first real never-before-run app end-to-end** — needs a
-co-specified app (product intent is the user's; the co-spec rule carries over), then a
-driven session under block-on-Red. That run is the step's done-gate and the door into
-roadmap B._
+replay-authoring how-to). The done-gate closed 2026-08-28: **#22 ("If you like…"), the
+first never-before-run app, went intent → emitted AppSpec entirely through the engine**
+(`../appspec-wizard/sessions/22-if-you-like.json`, 317 steps), across three sessions and
+two cleanly reported walls — DQ-66 (navigation-before-placement, ruled 2026-08-27) and
+DQ-67 (the caller-relative aggregation scope, ruled 2026-08-28) — each queued, trialed,
+ruled, and propagated under block-on-Red. Typecheck clean; 169 tests across 24 files.
+The door into roadmap B is open._
 
 *What:* the same engine driven by a *new* app's session rather than a reconstruction — a
 script, or the `wizard-interviewer` agent driving the real engine instead of acting the flow

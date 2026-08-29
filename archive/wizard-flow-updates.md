@@ -545,3 +545,27 @@ sliver. Rejected: a separate "revisit navigation" user event (the re-ask plus th
 every case), forward references in navigation answers (reverses DQ-52/DQ-60; a broken promise
 dead-ends at finish), automatic change of the menu (the wizard proposes, the builder answers),
 and "decline now, come back later" as the remedy (fair, but no longer needed).
+
+## 2026-08-28 — T16 gains the caller-relative `scope` sub-question (DQ-67)
+
+Forced by #22 ("If you like…"): its defining read — "on a movie's page, the recommendations
+written by people I follow" — is an appview aggregation of existing records restricted by the
+caller's own `Follow.person` values, and no T16 slot could express the restriction
+(`no-legal-answer` at step 273 of the re-driven session; the co-spec's pressure point 1).
+Ratified (decisions.md 2026-08-28, DQ-67, option 1 of five trialed): an aggregation may be
+**scoped to the caller's own records** and remains an aggregation — the records come back as
+their authors wrote them, just fewer of them — so the appview/computed line (DQ-21/DQ-26)
+stands. T16's Step 1 gains a **scope** bullet (`select-from-prior`, optional, appview-only):
+`{ by: "author" | { field }, in: { dataTypeId, field } }`, asked as the aggregation's one
+extra sub-question, unset meaning "from everyone"; like `derivesFrom` it is a pure static
+declaration — no `parameterizes` edge, distinct from `input`. Refusals: non-appview `served`;
+a forward-referenced, non-caller-owned, or field-less `in`; a `by:{field}` naming no field of
+the returned type. The Queues line, the engine-is-implementation line, the `served` bullet,
+the intro, and the heading parenthetical were extended to match; the revisit-a-method
+paragraph records that the fill stays `input`-only (a scope has no late door until a forcing
+example widens it). Rejected: widening `derivesFrom` to appview methods (one slot, two
+meanings by species — with or without a rename, the relation would live in prose), calling
+the scoped read `computed` (contradicts DQ-26 and empties the A7 axis), prose-only (DQ-44's
+dishonest-map rejection applies), and the client-side wire (breaks DQ-23, DQ-46/47, DQ-62,
+and the co-spec's only-lens decision). Grammar widenings (negation, several scopes, time
+windows) and the caller-kept-vs-communal collection distinction are OQ9.

@@ -313,3 +313,16 @@ ticked the **per-record provenance / fork attribution** axis. **Sliver 2 (refres
 **`origin-resync:recurring`** + **`conflict-review`**. **Sliver 3 (subscriptions/notifications):** #19 blocked on
 **DQ-44**, **ratified 2026-07-03 as a boundary ruling** — out of declarative scope (client-realizable-floor
 test), #19 `out-of-scope`, **no axis opened**. OQ7 is closed end to end.
+
+**#22's two-wall arc closed (retired 2026-08-28).** DQ-66 (the navigation question firing
+before its pages existed) was ruled 2026-08-27: placement before navigation (invariant 7),
+re-ask on top-level growth, decline leaves the menu untouched, an unreachable-view gate item;
+propagated to flow + engine, and #22 re-driven the same day — the menu re-offer behaved as
+ruled, all four rounds opened, and the run walled at the round-4 method question (T16): the
+follows-filtered lens, queued as DQ-67 (five options, all five trialed in
+`../appspec-wizard-trials/dq67-opt1..5`, comparison + *Prepared for ruling* block written
+2026-08-27). DQ-67 was ruled 2026-08-28 for option 1 — the caller-relative `scope` slot on
+aggregation methods — promoted, propagated (schema, flow, engine lift of `trial/dq67-opt1`),
+and #22 re-driven to **emission** by replaying the option-1 trial path (317 steps, floor
+matched throughout, document identical to the trial's). #22 `complete`; C4 step 4's done-gate
+closed; roadmap B ungated on its engine side.

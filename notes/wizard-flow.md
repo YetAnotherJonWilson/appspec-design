@@ -1093,13 +1093,17 @@ generated picker could never show one).
 - **Status:** authored-ahead 2026-07-03; the `realization:"implicit"` slot is **un-exercised** by any
   example (small coverage debt until a forcing example legitimately claims it).
 
-### T16 — Author an appview-aggregation or computed-derivation query method and bind it to its read  *(grounded — decisions.md 2026-06-08 / DQ-21 + DQ-23; extended 2026-06-13 / DQ-26 + DQ-28 for the computed case)*
+### T16 — Author an appview-aggregation or computed-derivation query method and bind it to its read  *(grounded — decisions.md 2026-06-08 / DQ-21 + DQ-23; extended 2026-06-13 / DQ-26 + DQ-28 for the computed case; extended 2026-08-28 / DQ-67 for the caller-scoped aggregation)*
 
 Fires when a `read` is served by a **server-side method** rather than a direct read of an
 owned/external type — two species: an **appview aggregation** (#6: "all reviews of a given place,
 aggregated across everyone" — collect/merge existing records) and a **computed derivation** (#9: "match
 my interests with similar users" — derive values present in no source record). The first template to
-author a `methods[]` node.
+author a `methods[]` node. An aggregation may additionally be **scoped to the caller's own records**
+(#22: "the recommendations for this movie written by people I follow" — every Recommendation record
+across everyone's repos, kept only where the record's author is one of the caller's own
+`Follow.person` values). Scoping is still *collecting*: the records come back as their authors wrote
+them, just fewer of them — so it stays the appview species, not a derivation.
 
 - **Trigger:** a `read` requirement whose data arrives via a server-side method, reached from **T6's
   read-serving follow-up** (finding 13, 2026-07-26): *gathered across everyone* routes here as the
@@ -1117,7 +1121,9 @@ author a `methods[]` node.
   - **served** (`closed-choice` — `appview` / `computed` / unset): `served:"appview"` when answered by
     a server-side cross-repo **aggregation** (owned-appview infra, DQ-21); `served:"computed"` when the
     query **derives** values present in no source record (DQ-26 — recommendations, rankings, digests).
-    The line: *aggregation collects/merges, computation derives.* **Only `appview` ticks the
+    The line: *aggregation collects/merges, computation derives.* A follows-scoped, blocks-scoped, or
+    list-scoped feed — existing records, fewer of them — is an **aggregation with a `scope`**, not a
+    derivation (DQ-67). **Only `appview` ticks the
     `topology:appview` axis** — `computed` does not. A purely local computed field leaves it unset.
   - **returns** (`select-from-prior` over data types + a list yes/no): e.g.
     `{ dataTypeId: dt-review, list: true }` / `{ dataTypeId: dt-media, list: true }`.
@@ -1132,6 +1138,27 @@ author a `methods[]` node.
     `getRecommendations.derivesFrom = [dt-follow, dt-rating]`. A **pure static declaration** — the
     corpus is read server-side by the engine (access is implementation), so it needs **no**
     `parameterizes` edge. Keeps the read-appview + appview → computed data-flow visible.
+  - **scope** (`select-from-prior`, optional, **only when `served:"appview"`** — DQ-67): the
+    aggregation's **caller-relative corpus scope** — "keep only the aggregated records whose
+    *\<by\>* is a value of the *caller's own* *\<in.dataTypeId\>.\<in.field\>*". Two parts:
+    **by** — which property of each aggregated record is matched: `"author"` (the repo that
+    wrote it — the record's owner DID) or `{ field }` (a named field of the returned type);
+    **in** — which of the caller's own collections holds the allowed values, as
+    `{ dataTypeId, field }`. #22's follows lens: `getMovieRecommendations.scope = { by:
+    "author", in: { dataTypeId: dt-follow, field: person } }`. The wizard asks it as the
+    aggregation's one extra sub-question — *does this gather from everyone, or only from
+    records whose author (or a field) is in one of your own collections — which collection,
+    which field?* — and offers the caller-owned collections' fields as the select-from-prior
+    set; leaving it unset means "from everyone" (the #6 / round-1 catalogs). Like
+    `derivesFrom`, a **pure static declaration**: the caller's collection is read server-side
+    by the engine for whoever is asking, so it needs **no** `parameterizes` edge and is
+    distinct from `input` (the one per-call parameter, DQ-23 — #22's scoped queries still take
+    the movie as `input`). Refused when `served` is not `appview` (the slot pairs with the
+    aggregation marker as `derivesFrom` pairs with `computed`), when `in` names a type not yet
+    modeled (the DQ-60 no-forward-reference rule — model the collection first, or author the
+    method later), when `in.dataTypeId` is not a collection the caller owns (single-writer), or
+    when either side names a field the type does not carry. The matching *algorithm* (DID
+    comparison, handle resolution, case) is implementation, like the merge itself.
   - **engine location** (`select-from-prior`/`closed-choice` — DQ-26, **re-resolved 2026-06-22**): a
     computed engine is a **callable service**, not a fetched template. Default = the app's **own
     appview/engine** — leave `servedBy` **unset** (`first-party`; the algorithm is implementation,
@@ -1163,14 +1190,17 @@ author a `methods[]` node.
   fills the empty `input` once its data type exists — #6 authors `getReviewsForPlace` inputless
   during a2's chain and fires the event after `dt-place` is modeled. **Fill-empty-only** is the
   stated boundary (T16 lacks the append-only-by-construction shape that made T9's revisit safe
-  for free); wider fills and edits await forcing examples.
+  for free); wider fills and edits await forcing examples. The fill sets `input` only; a `scope`
+  is authored with the method or not at all (a scope forgotten at authoring has no late door
+  until a forcing example widens the fill).
 - **Queues:** T11 (parameter edge) when the query's `input` value comes from a selection affordance
   (a drill-down detail, or a search input — DQ-24) — whether declared at authoring or supplied by
-  the revisit fill. **Not** queued for `derivesFrom` corpora (no edge).
+  the revisit fill. **Not** queued for `derivesFrom` corpora or a `scope`'s caller collection (no edge).
 - **Engine is implementation (OQ5 CLOSED 2026-06-13; engine-location re-closed 2026-06-22):** T16 declares
-  the I/O **shape**, the **corpus** (`derivesFrom`), and the **engine location** (`servedBy` — own appview
-  by default, or a DID-referenced external service) — but the aggregation-merge or derivation **algorithm**
-  stays out of declarative scope (meta-pattern).
+  the I/O **shape**, the **corpus** (`derivesFrom`), the **caller scope** (`scope`, DQ-67), and the **engine
+  location** (`servedBy` — own appview by default, or a DID-referenced external service) — but the
+  aggregation-merge, the scope's matching, or the derivation **algorithm** stays out of declarative scope
+  (meta-pattern).
 
 ## Onboarding sub-flow (sequential — Mermaid)
 

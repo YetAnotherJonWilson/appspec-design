@@ -90,6 +90,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-20 — DQ-64: one requirement may span several data types — T6 gains an attach loop ("does this involve another thing?", declined to exit; the read-serving follow-up fires once, after the loop), and a T15 group may narrow its copied types (subset-only, non-empty); fan-out is the composition — a requirement may appear in several groups whose subsets partition its type set (options 1+2; no first-class fan-out construct; unblocks replay #8)
 - 2026-08-20 — DQ-65 (DQ-64 addendum): a repeat `new` on the same requirement re-runs the full modeling sub-flow — T6's `new` arm re-opens T7/T8 past their per-requirement ledger keys (the DQ-53 reopens mechanism, option 2); the ledger keys themselves keep finding 20's target-=-requirement shape
 - 2026-08-27 — DQ-66: navigation waits for placement and re-asks on growth — seventh ordering invariant (a queued T10 waits while any T20 is pending); T10 loses its once-ever key and re-fires when the set of top-level views grows, proposing the current menu plus the new page (a re-answer supersedes the menu whole; declining leaves it untouched; drill-down detail views excluded from the default proposal and the growth trigger); no forward references; T19 gains an unreachable-view gate item; no separate revisit event
+- 2026-08-28 — DQ-67: a scoped feed is an aggregation, and the scope is declared shape — `methods[]` gains an optional caller-relative `scope` slot (`by` author-or-field, `in` a caller-owned collection's field), legal only with `served:"appview"`, edge-less and static like `derivesFrom`; minimal grammar now (one scope, positive, exercised for `by:"author"` only), grown per forcing example under the DQ-44 client-floor test; DQ-21/DQ-26's collect-vs-derive line reaffirmed against accepted industry usage (option 1)
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -4802,3 +4803,94 @@ T10's own rule).
   ruling* block) moved verbatim to `archive/decisions-queue-resolved.md`.
 - Re-drive #22 from the co-spec to its next wall (expected: the round-4 method question,
   T16 — pressure point 1, not yet queued).
+
+## 2026-08-28 — DQ-67: a scoped feed is an aggregation, and the scope is declared shape — the caller-relative `scope` slot (option 1)
+
+**Context.** Example #22 ("If you like…", the first driven app) walled at the method
+question (T16) on its defining read: "on a movie's page, see the recommendations for it
+written by people I follow" — an aggregation of existing Recommendation records across
+everyone's repos, restricted to records whose author appears in the caller's own
+`Follow.person` values. No slot could express the restriction; queued as DQ-67 with five
+options, all five trialed (`notes/trials/dq-67/`, worktrees `dq67-opt1..5`), prepared for
+ruling 2026-08-27. Ruled 2026-08-28 for **option 1**, informed by the option-1 trial
+(emitted; 169 tests; the relation stated in the slot itself).
+
+**The ruling, and the two questions it answers:**
+
+1. **Which records the reader is served is part of the app's declared shape, not
+   implementation beneath the spec.** The follows lens is the product's identity (co-spec
+   decisions 8–10: no everyone's view exists, "hidden or otherwise"); a spec that cannot
+   state it describes a different app — DQ-44's "honest plumbing, dishonest map" rejection
+   applies to prose as it did to a facet, and DQ-28's visibility payoff applies a fortiori.
+   The distinguishing line against round 1's folded-in catalog search (kept beneath the
+   spec): a search box refines how the reader looks through the same records and is a
+   control the reader operates; the scope changes which records exist for the reader at
+   all and is ambient, never operated. Options 4 (prose) and 5 (client-side wire) rejected.
+2. **A query that returns existing records unchanged but fewer of them is still an
+   aggregation.** The DQ-21/DQ-26 line — aggregation collects/merges, computation derives —
+   holds, and accepted usage agrees: atproto's own sense of aggregation (an AppView
+   collecting records across repos, the ecosystem this schema lives in) and relational
+   algebra's (a caller-relative restriction is a selection/semi-join over existing data,
+   categorically distinct from computing new values). A future developer reading
+   `computed` on a method that returns records verbatim would be misled. Option 3 rejected;
+   `derivesFrom` keeps its single DQ-28 meaning (option 2 rejected — one slot may not mean
+   two things by species; a rename of option 2's semantics, e.g. `selectedFrom`, was
+   considered and set aside because naming only the collection leaves the relation in
+   prose: `filteredBy: [dt-follow]` could mean follows-only, follows-excluded, or
+   follows-ranked, and a generator could not build the lens from it).
+
+**The slot** (`schema/v0.md`, between `derivesFrom` and `servedBy`):
+`scope?: { by: "author" | { field }, in: { dataTypeId, field } }` — keep only the
+aggregated records whose `by` (the record's author DID, or a named field of the returned
+type) is one of the caller's own `in.dataTypeId`.`in.field` values. Properties:
+
+1. **Appview-only**: the slot pairs with `served:"appview"` as `derivesFrom` pairs with
+   `computed`; refused otherwise.
+2. **Pure static declaration, edge-less**: the caller's collection is read server-side for
+   whoever is asking — no `parameterizes` edge, distinct from `input` (DQ-23), which stays
+   the one per-call parameter (#22's scoped queries still take the movie as `input`).
+3. **No forward references** (the DQ-60 rule): `in` must name an already-modeled,
+   caller-owned (single-writer) collection whose named field exists; a `by:{field}` must
+   name a field of the returned type.
+4. **Asked as one clause of T16's method question** when the builder says aggregation;
+   leaving it unset means "from everyone" (#6's and round 1's catalogs).
+5. **The matching algorithm** (DID vs handle, case, resolution) **is implementation**
+   (meta-pattern); generators must honor the declaration.
+6. **Minimal grammar now, grown per forcing example**: one scope, positive form only;
+   `by:{field}` is typed and refusal-tested but unexercised. Any widening (negation /
+   block lists, several scopes, time windows) waits for its forcing example and must pass
+   the DQ-44 client-realizable-floor test — a scope must be honestly enforceable by a
+   client that fetched the records — before entering the vocabulary.
+
+**Rejected:** option 2 (`derivesFrom` on appview methods) and its rename variant — see 2
+above; option 3 (`computed` + `derivesFrom`) — see 2 above, and it takes the app's
+defining read off the A7 aggregation axis; option 4 (description prose) and option 5
+(aggregate-everything + client filter) — see 1 above; option 5 additionally breaks DQ-23
+(a second runtime producer on a one-input method), DQ-46/47 (one realizing component), and
+DQ-62 (the wire's input end is a `do-ui` input).
+
+**Left open, to be forced by an example:** the scope-grammar widenings in 6; a revisit
+door for a scope forgotten at authoring (the fill stays `input`-only — the trial's
+ordering-trap finding); whether the vocabulary should distinguish a collection the caller
+keeps for themself (Follow) from one everyone contributes to (Movie) — topology cannot,
+which made 37 of the trial's 38 offered `scope in:` choices wrong (a presentation problem
+with a structural root; goes to `notes/open-questions.md`); and the co-spec gaps the trial
+recorded without inventing (what selecting a recommendation does; where a thing's own
+fields show on its detail page).
+
+### To apply
+
+- `../appspec-wizard` — lift `trial/dq67-opt1` commit `c5f7ce9`'s engine files
+  (`src/types/appspec.ts`, `src/templates/t16-method.ts`, `src/engine/engine.test.ts`,
+  `docs/replay-authoring.md`); typecheck + tests + replays green; the five trial
+  worktrees/branches retired after lifting.
+- `notes/wizard-flow.md` § T16 — heading parenthetical, intro sentence, `scope` bullet,
+  `served` clause, Queues line, engine-is-implementation line, revisit sentence (the
+  trial's drafted wording); update-log entry in `archive/wizard-flow-updates.md`.
+- `schema/v0.md` — the `scope` entry; the P7 DQ-21 line; the T16 coverage row.
+- `notes/open-questions.md` — new question: the scope grammar's stopping point and the
+  caller-kept vs communal collection distinction.
+- `notes/decisions-queue.md` — DQ-67 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`.
+- Re-drive #22 from the saved session past T16 to emission (the option-1 trial's
+  `trial-22.json` is the expected path); coverage entry; queue row `complete`.

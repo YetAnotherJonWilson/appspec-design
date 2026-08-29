@@ -11,8 +11,22 @@ This file holds questions without a natural home elsewhere.
 
 ## Open
 
-*(None — OQ1–OQ8 are all resolved. OQ8, composite components, was the last; resolved by
-DQ-49, 2026-07-04.)*
+- **OQ9 — Where does the aggregation-scope grammar stop, and can the vocabulary tell a
+  caller-kept collection from a communal one?** (opened 2026-08-28 by the DQ-67 ruling.)
+  DQ-67 added `methods[].scope` — a caller-relative corpus scope on an appview aggregation
+  ("only records whose author is in my own Follow list") — at its minimal grammar: one
+  scope, positive form, `by` author-or-field with only `author` exercised. Two slivers
+  stay open. **(a) Grammar widenings:** negation / block lists ("not from people I
+  block"), several scopes AND-ed, time windows, non-author `by` in practice — each waits
+  for a forcing example and must pass the DQ-44 client-realizable-floor test (honestly
+  enforceable by a client that fetched the records) before entering the vocabulary.
+  **(b) The caller-kept vs communal distinction:** in this framework "everyone's records"
+  are single-writer records a method aggregates, so topology cannot distinguish a
+  collection the caller keeps for themself (Follow) from one everyone contributes to
+  (Movie) — which made 37 of the option-1 trial's 38 offered `scope in:` choices wrong.
+  Any construct that names "the caller's own collections" (a scope picker, a future
+  block-list slot) hits this; presentation on today's placeholder UI, structural
+  underneath. No slot is proposed; a forcing example decides whether it needs one.
 
 ## Resolved (index)
 
