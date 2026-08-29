@@ -56,6 +56,27 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-08-29 (second session) — roadmap B opened: `examples/ideas/`, the idea→co-spec loop, #24 agreed, parallel-session rules
+
+Created `examples/ideas/` with `TEMPLATE.md` (product-language headings; "Who can see it" as
+public / private to the person / shared with a limited group, the private kinds marking a Spaces
+test app; original note kept verbatim; an ownership/control prompt under "Already decided") and
+`README.md` (the loop: clean up → thin co-spec draft in #23's proposal-with-alternative style →
+one corrective reply → queue row; idea files never edited after the co-spec exists). Ran the loop
+on the first raw note — three lines, "Demand sites: request comedian / app / product" — through
+five questions and one correction round to `examples/apps/24-demand-sites.md`, `pre-spec`: one
+app, three kinds (performer(s) with comedian / musician-band / magician / other sub-types, app,
+product) as one Request type with a `kind` field (chosen knowing the value-list edit is a stubbed
+evolution step); public board, poster owns updates; bare-count joins (Support records) with
+location on performer requests only; merge = the absorbed owner's `mergedInto` link plus an Ask
+record; ownership = an OwnershipGrant, never a move; four views; a default-kind Settings
+singleton (DQ-32). Two driven sessions planned — emit, then add a fourth kind and expect the wall.
+Agreed the parallel-session process (intake + driving roles, per-app files the only session
+writes, `/wrap-up` the sole shared-surface writer) and added `scripts/check-queue-status.sh`
+(status token in each co-spec vs its queue row; unqueued idea files listed). README fixed to say
+the OQ9 engine change is committed (`0ca910a`). Nothing queued, ruled, or propagated; schema and
+flow untouched.
+
 ### 2026-08-29 — OQ9 worked: DQ-44 not a gate on scope widenings; over-inclusive lean; T16 scope choices sorted under two headers
 
 A discussion session on OQ9, no Reds. **(a)** The user questioned the DQ-44 citation in the

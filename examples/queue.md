@@ -58,23 +58,24 @@ example for the merge sliver of OQ-flow-4.
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
 | 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` |
 | 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `complete` (emitted 2026-08-28 on the post-DQ-67 engine; coverage entered) |
+| 24 | "Demand" board — the first idea-list app (roadmap B); two driven sessions, the second expected to wall on a value-list edit | `apps/24-demand-sites.md` (idea: `ideas/24-demand-sites.md`) | `pre-spec` (agreed 2026-08-29; not yet run) |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No Red is open — the queue is empty and #22 is `complete`.** This session (2026-08-29)
-worked OQ9 only: the scope-grammar widenings wait on a forcing example alone (DQ-44 is met by
-construction), the scope choice list stays over-inclusive (a lean, never a filter), and T16
-now sorts its `scope in:` choices under *Your own collections* / *Shared collections*
-(engine `../appspec-wizard`, **uncommitted on `main`**, 171 tests; #22 re-driven from its
-saved transcript, document byte-identical). **Next action: the user picks the next
-direction** — the leading candidates: bring a first tranche of the app-idea list (roadmap B,
-ungated on the engine side), react to the **C6 Spaces co-spec draft**
-(`apps/23-private-theme-preference.md`, draft proposal — not queued until agreed), or open
-any `notes/roadmap.md` item whose *Blocked on:* line is empty (D, the lexicon audit, is the
-ready one). OQ9's remaining slivers wait for a forcing example, not a session.
+**No Red is open; the queue is empty; #24 is `pre-spec` and ready to drive.** Roadmap B (the
+app-idea list) opened 2026-08-29: `ideas/` holds `TEMPLATE.md` and the idea→co-spec loop plus the
+parallel-session rules (`ideas/README.md`); the loop ran once end-to-end on **#24** (a three-line
+raw note → idea file → agreed co-spec, same day). **Next action: drive #24, session one** (aim:
+emit) in a **driving session**; in parallel, an **intake session** takes the next raw notes from
+the user's list. #24's session two then re-enters the emitted spec to add a fourth kind and is
+expected to wall on the value-list edit (co-spec decision 9). Shared surfaces (this file, the
+README, the decisions queue) are written only at `/wrap-up`, gated by
+`scripts/check-queue-status.sh`. Still on the table: the C6 Spaces co-spec draft
+(`apps/23-private-theme-preference.md`, not queued until agreed) and roadmap D. OQ9's remaining
+slivers wait for a forcing example.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant
@@ -136,8 +137,10 @@ is the ratifier.
    `archive/status-log.md`'s Session entries. The README never accretes dated entries; the status
    log is the history.
 5. **Final gate.** Run `scripts/check-accretion.sh` — a FAIL means history is re-accreting on a
-   resume surface; move the flagged content to `archive/` per its message before stopping. Then
-   confirm the README resume path + *Next up* alone reconstruct what a handoff note would say.
+   resume surface; move the flagged content to `archive/` per its message before stopping. Run
+   `scripts/check-queue-status.sh` — a DRIFT means a working session advanced an app whose Slate
+   row is stale; fix the row (this step is the shared surfaces' only writer, `ideas/README.md`).
+   Then confirm the README resume path + *Next up* alone reconstruct what a handoff note would say.
    If either fails, a step above is unfinished — complete it, or record the gap knowingly,
    before stopping.
 

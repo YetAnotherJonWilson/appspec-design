@@ -42,7 +42,10 @@ Work through these, reporting what you find and what you change:
 
 **Final gate — report this explicitly, every run:** first run **`scripts/check-accretion.sh`**
 and include its output — any FAIL is history re-accreting on a resume surface; fix it (move the
-flagged content to `archive/` per the message) before continuing. Then: can a fresh session
+flagged content to `archive/` per the message) before continuing. Next run
+**`scripts/check-queue-status.sh`** and include its output — any DRIFT is an app file whose status
+moved in a working session while its Slate row did not; fix the row here (wrap-up is the shared
+surfaces' only writer, per `examples/ideas/README.md`). Then: can a fresh session
 reconstruct the immediate next action from `README.md` + `examples/queue.md` *Next up* with no
 chat note? Walk it once and say yes/no. List anything that fails either test as still-open so
 the user can fix it or stop knowingly — never report "ready" while a gap remains.

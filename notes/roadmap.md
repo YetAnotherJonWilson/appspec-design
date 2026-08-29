@@ -30,7 +30,10 @@ output lives under `notes/trials/dq-N/`; nothing speculative lands on `main` or 
 
 ## A. Process: an agent pipeline for example runs — `active` (three agents built 2026-08-26)
 
-**Blocked on:** nothing. Built so far, in `.claude/agents/`: **`run-summarizer`** (role 5 —
+**Blocked on:** nothing. **Parallel sessions (2026-08-29):** the app-list phase runs as two session roles —
+intake (idea files + co-spec drafts, batched) and driving — under a one-writer rule for the shared
+surfaces enforced at `/wrap-up` by `scripts/check-queue-status.sh`; see `examples/ideas/README.md`.
+Built so far, in `.claude/agents/`: **`run-summarizer`** (role 5 —
 digests one run into a fixed-format page, or merges several trial reports into one comparison
 table), **`red-preparer`** (role 4 — appends a *Prepared for ruling* block to a queued DQ:
 story, precedents, per-option costs, the user-only questions, propagation map), and a role the
@@ -64,7 +67,7 @@ summarizer (lowest risk — purely additive, reads only).
 
 ## B. The app-list phase: from gap-filling to field-testing — `idea` (leading candidate for the next major phase)
 
-**Blocked on:** the user's app-idea list (or a first tranche) landing in the repo. (#22 completed 2026-08-28 — the driver gate is open.)
+**Blocked on:** the first idea files landing in `examples/ideas/` (folder + `TEMPLATE.md` + process note created 2026-08-29; #22 completed 2026-08-28 — the driver gate is open).
 
 The example slate so far was **coverage-driven**: each app was designed to force a known gap.
 That method is essentially spent — the axes are covered and even the unexercised-schema tail
@@ -82,7 +85,10 @@ run them through the system as found, to:
    is "this app doesn't fit" (the T0 fit test getting real exercise).
 
 Input needed before this can start: **the list itself** — bring it (or a first tranche of it)
-into the repo. Expect a different rhythm from the slate: many apps, shallower per-app ceremony,
+into the repo. **Where and how (agreed 2026-08-29):** one file per idea in `examples/ideas/`, cleaned
+up under `TEMPLATE.md`'s product-language headings with the raw note pasted verbatim at the bottom;
+the session drafts a thin co-spec from it (proposal-with-alternative style, as #23), the user
+corrects in one reply, and it runs — see `examples/ideas/README.md`. Expect a different rhythm from the slate: many apps, shallower per-app ceremony,
 and the pipeline agents from item A are what would make the volume tractable — A and B fit
 together.
 

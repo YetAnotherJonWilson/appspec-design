@@ -12,27 +12,25 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-29._
 
-**Quiet session on OQ9; #22 still `complete`; the decisions queue is empty.** Two leans
-landed on OQ9 (`notes/open-questions.md`): **(a)** the scope-grammar widenings (negation /
-block lists, several scopes, time windows, non-author `by`) wait for a forcing example
-*only* — a scope is a request-time restriction over records the client fetches anyway, so
-the DQ-44 client-floor test is met by construction and is not a gate; **(b)** the scope
-choice list stays **over-inclusive** — never filtered by a derived communal-vs-caller-kept
-test, since a public-block-list app makes one type both. Following (b), T16's `scope in:`
-choices are now **sorted under two headers** — *Your own collections* (lists each person
-keeps for themself) and *Shared collections* (an appview method returns the type, or a read
-over it was declared aggregated and its method question is on the floor or pending) — a
-sort, never a filter. Engine (`../appspec-wizard`, **uncommitted on `main`**, five files):
-`groups` on the presented question beside the unchanged flat `choices`; computed option sets
-receive the pending worklist; **171 tests**, replays green. **#22 re-driven** from its saved
-317-step transcript on the changed engine: floor matched throughout, zero rejections,
-document byte-identical. Flow doc § T16 updated (log entry 2026-08-29 in
-`archive/wizard-flow-updates.md`); the schema needed no change. Nothing queued or trialed.
+**Roadmap B — the app-idea list — is open, and its first app (#24) is agreed and ready to
+drive.** `examples/ideas/` holds `TEMPLATE.md` (product-language headings, a three-way
+"who can see it" — public / private to the person / shared with a limited group, the latter two
+marking a Spaces test app — and the raw note kept verbatim) and `README.md` (the idea→co-spec
+loop: clean up → the session drafts a thin proposal-with-alternative co-spec → one corrective reply
+→ queue row; and the parallel-session rules — an **intake** role and a **driving** role on one
+working tree, per-app files the only thing a working session writes, `/wrap-up` the sole writer
+of the shared surfaces, gated by `scripts/check-queue-status.sh`). The loop ran once end to end
+on **#24, the "Demand" board** (`examples/apps/24-demand-sites.md`, `pre-spec`): one Request
+type with a `kind` field, bare-count joins with location on performer requests, merge-as-link and
+grant-not-transfer ownership, four views, a default-kind singleton; two driven sessions planned,
+the second expected to wall on editing a field's value list (a stubbed OQ-flow-4 sliver). OQ9's
+2026-08-29 leans (scope widenings wait for a forcing example; the scope choice list is
+over-inclusive and sorted, never filtered) are in `notes/open-questions.md`; engine at `0ca910a`,
+171 tests; the decisions queue is empty.
 
-**Next action: the user picks the next direction** — bring a first tranche of the app-idea
-list (roadmap **B**, ungated on the engine side), react to the C6 Spaces co-spec draft
-(`examples/apps/23-private-theme-preference.md`), or open a roadmap item with an empty
-*Blocked on:* line (D, the lexicon audit, is the ready one).
+**Next action: drive #24, session one** (aim: emit) in a driving session, while an intake session
+takes the next raw notes from the list. Still on the table: the C6 Spaces co-spec draft
+(`examples/apps/23-private-theme-preference.md`) and roadmap D.
 
 **Process (since 2026-08-26): runnable-when-unblocked.** `notes/roadmap.md` items carry
 **Blocked on:** lines (none = runnable now); a queued Red spawns option trials and ruling
@@ -41,7 +39,7 @@ preparation instead of only stopping work. Agents in `.claude/agents/`: `option-
 
 - **Examples:** #1–#18 and #20–#22 `complete` (#22 — the first driven app — emitted
   2026-08-28); #19 retired `out-of-scope` (DQ-44). **#23 `draft proposal`** (C6 Spaces
-  slice, awaiting reaction; not queued). The frozen Slate's history rows live in
+  slice, awaiting reaction; not queued). **#24 `pre-spec`** (first idea-list app; queued). The frozen Slate's history rows live in
   `archive/slate-history.md`.
 - **Coverage:** `notes/coverage-matrix.md` at **zero open debt** (#22 entered as a
   no-target-coverage row; first `methods[].scope` exercise noted).
@@ -119,6 +117,8 @@ private, and leaves open the option of a private remote (`gh repo create --priva
 - `builder/` — the C4 build process: the five-step plan + the findings log (`builder/README.md`); the code itself lives in the sibling `../appspec-wizard` repo
 - `archive/` — history, moved verbatim when an item closes: `status-log.md` (session entries), `decisions-queue-resolved.md`, `open-questions-resolved.md`, `queue-history.md` (retired *Next up* progress notes), `wizard-flow-updates.md` (the flow doc's dated update log — new entries append there, not to the flow doc)
 - `scripts/check-accretion.sh` — mechanical accretion check on the resume surfaces; run by `/wrap-up`'s final gate
+- `scripts/check-queue-status.sh` — every co-spec's status token against its queue row, plus idea files with no co-spec; the coordinator step for parallel sessions (`examples/ideas/README.md`)
+- `examples/ideas/` — the app-idea list (roadmap B): one cleaned-up idea per file under `TEMPLATE.md`; `README.md` there holds the idea→co-spec loop and the parallel-session rules
 - `.claude/agents/` — the `wizard-interviewer` subagent (runs an example under block-on-Red) and the `replay-author` subagent (authors one replay script in `../appspec-wizard`, stops-and-queues on unreachable fixture states)
 - `mockups/` — column-view and dialog mockups
 
