@@ -10,30 +10,29 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-28._
+_Updated 2026-08-29._
 
-**DQ-67 ruled; #22 emitted and `complete`; C4 step 4's done-gate is closed.** The ruling
-(`decisions.md` 2026-08-28, option 1 of five trialed): a follows-filtered feed is an
-**aggregation with a declared scope**, not a derivation and not prose — `methods[]` gains an
-optional caller-relative **`scope`** slot (`{by: "author" | {field}, in: {dataTypeId,
-field}}`), legal only with `served:"appview"`, edge-less and static like `derivesFrom`,
-minimal grammar grown per forcing example under the DQ-44 client-floor test. **OQ9 opened**
-(scope-grammar stopping point; the caller-kept-vs-communal collection distinction the trial's
-choice-list wart exposed). Propagated into `schema/v0.md`, `notes/wizard-flow.md` § T16, and
-the engine (`../appspec-wizard`, **uncommitted on `main`**: 169 tests, replays green — the
-option-1 trial's four files lifted).
+**Quiet session on OQ9; #22 still `complete`; the decisions queue is empty.** Two leans
+landed on OQ9 (`notes/open-questions.md`): **(a)** the scope-grammar widenings (negation /
+block lists, several scopes, time windows, non-author `by`) wait for a forcing example
+*only* — a scope is a request-time restriction over records the client fetches anyway, so
+the DQ-44 client-floor test is met by construction and is not a gate; **(b)** the scope
+choice list stays **over-inclusive** — never filtered by a derived communal-vs-caller-kept
+test, since a public-block-list app makes one type both. Following (b), T16's `scope in:`
+choices are now **sorted under two headers** — *Your own collections* (lists each person
+keeps for themself) and *Shared collections* (an appview method returns the type, or a read
+over it was declared aggregated and its method question is on the floor or pending) — a
+sort, never a filter. Engine (`../appspec-wizard`, **uncommitted on `main`**, five files):
+`groups` on the presented question beside the unchanged flat `choices`; computed option sets
+receive the pending worklist; **171 tests**, replays green. **#22 re-driven** from its saved
+317-step transcript on the changed engine: floor matched throughout, zero rejections,
+document byte-identical. Flow doc § T16 updated (log entry 2026-08-29 in
+`archive/wizard-flow-updates.md`); the schema needed no change. Nothing queued or trialed.
 
-**#22 re-driven to emission 2026-08-28** by replaying the option-1 trial's 317-step
-transcript with the floor asserted at every step — zero mismatches, zero rejections, the
-document byte-identical to the trial's. Session + document:
-`../appspec-wizard/sessions/22-if-you-like.json` / `.appspec.json` (4 answers, 28
-requirements, 13 data types, 12 methods — six carrying the scope — 28 components, 13 views);
-run record in `apps/22-if-you-like.md`; coverage entered (first `scope` exercise; A7 NB).
-All nine trial worktrees/branches (DQ-66's and DQ-67's) are retired; trial evidence stays in
-`notes/trials/`. **Next action: the user picks the next direction** — bring a first tranche
-of the app-idea list (roadmap **B**, now ungated on the engine side), react to the C6 Spaces
-co-spec draft (`examples/apps/23-private-theme-preference.md`), or open a roadmap item with
-an empty *Blocked on:* line (D, the lexicon audit, is the ready one).
+**Next action: the user picks the next direction** — bring a first tranche of the app-idea
+list (roadmap **B**, ungated on the engine side), react to the C6 Spaces co-spec draft
+(`examples/apps/23-private-theme-preference.md`), or open a roadmap item with an empty
+*Blocked on:* line (D, the lexicon audit, is the ready one).
 
 **Process (since 2026-08-26): runnable-when-unblocked.** `notes/roadmap.md` items carry
 **Blocked on:** lines (none = runnable now); a queued Red spawns option trials and ruling
@@ -46,15 +45,15 @@ preparation instead of only stopping work. Agents in `.claude/agents/`: `option-
   `archive/slate-history.md`.
 - **Coverage:** `notes/coverage-matrix.md` at **zero open debt** (#22 entered as a
   no-target-coverage row; first `methods[].scope` exercise noted).
-- **Open questions:** OQ1–OQ8 resolved; **OQ9 open** (scope grammar / caller-kept
-  collections — waits for a forcing example). Of OQ-flow-4 (evolution): field-addition
-  (DQ-52), component-join (DQ-53), component-merge (DQ-57), provenance-attach (DQ-59),
-  and method-input-fill (DQ-60) ratified; still stubbed: split/un-join, view revision,
-  field edit/removal, the wholly-covered answer.
+- **Open questions:** OQ1–OQ8 resolved; **OQ9 open** — grammar widenings wait for a forcing
+  example; the choice-list sliver carries the over-inclusive lean (2026-08-29). Of
+  OQ-flow-4 (evolution): field-addition (DQ-52), component-join (DQ-53), component-merge
+  (DQ-57), provenance-attach (DQ-59), and method-input-fill (DQ-60) ratified; still stubbed:
+  split/un-join, view revision, field edit/removal, the wholly-covered answer.
 - **Decisions queue:** **empty** — DQ-1..67 ruled (`notes/decisions.md`, index at top).
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20),
-  **in sync with the decisions as of 2026-08-28** (DQ-67 propagated). The flow doc's dated
-  update log lives in `archive/wizard-flow-updates.md` (new entries append there).
+  **in sync with the decisions as of 2026-08-29**. The flow doc's dated update log lives in
+  `archive/wizard-flow-updates.md` (new entries append there).
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–4 **done**: the replay suite is complete (replays #1–#3,
@@ -62,7 +61,7 @@ preparation instead of only stopping work. Agents in `.claude/agents/`: `option-
 2026-08-28 — #22, the first never-before-run app, went intent → emitted AppSpec entirely
 through the headless driver (`docs/driving.md`; the allowed-but-logged consultation rule),
 across two cleanly reported walls (DQ-66, DQ-67), each queued, trialed, ruled, and
-propagated. 169 tests across 24 files, 0 skipped. Known driver gap: the CLI accepts
+propagated. 171 tests across 24 files, 0 skipped. Known driver gap: the CLI accepts
 wrong-shaped payloads (robustness note in #22's run record). Step 5 (the browser UI) is
 the remaining step; the **`replay-author` subagent** stays available for any future fixture.
 

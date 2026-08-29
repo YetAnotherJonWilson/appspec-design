@@ -64,18 +64,17 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No Red is open — the queue is empty and #22 is `complete` (2026-08-28).** DQ-67 was ruled
-for option 1 (the caller-relative `scope` slot on aggregation methods; `decisions.md`
-2026-08-28), promoted, and propagated into the schema, the flow doc, and the engine
-(`../appspec-wizard`, **uncommitted on `main`**, 169 tests); #22 was re-driven to emission
-(`sessions/22-if-you-like.json` + `.appspec.json`) and its coverage entered. C4 step 4's
-done-gate is closed; **roadmap B is ungated on the engine side** and now waits only on the
-user's app-idea list landing in the repo. **Next action: the user picks the next direction** —
-the leading candidates: bring a first tranche of the app-idea list (roadmap B), react to the
-**C6 Spaces co-spec draft** (`apps/23-private-theme-preference.md`, draft proposal — not
-queued until agreed), or open any `notes/roadmap.md` item whose *Blocked on:* line is empty
-(D, the lexicon audit, is the ready one). The new open question OQ9 (scope grammar; caller-kept
-vs communal collections) waits for a forcing example, not a session.
+**No Red is open — the queue is empty and #22 is `complete`.** This session (2026-08-29)
+worked OQ9 only: the scope-grammar widenings wait on a forcing example alone (DQ-44 is met by
+construction), the scope choice list stays over-inclusive (a lean, never a filter), and T16
+now sorts its `scope in:` choices under *Your own collections* / *Shared collections*
+(engine `../appspec-wizard`, **uncommitted on `main`**, 171 tests; #22 re-driven from its
+saved transcript, document byte-identical). **Next action: the user picks the next
+direction** — the leading candidates: bring a first tranche of the app-idea list (roadmap B,
+ungated on the engine side), react to the **C6 Spaces co-spec draft**
+(`apps/23-private-theme-preference.md`, draft proposal — not queued until agreed), or open
+any `notes/roadmap.md` item whose *Blocked on:* line is empty (D, the lexicon audit, is the
+ready one). OQ9's remaining slivers wait for a forcing example, not a session.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

@@ -1149,7 +1149,12 @@ them, just fewer of them — so it stays the appview species, not a derivation.
     aggregation's one extra sub-question — *does this gather from everyone, or only from
     records whose author (or a field) is in one of your own collections — which collection,
     which field?* — and offers the caller-owned collections' fields as the select-from-prior
-    set; leaving it unset means "from everyone" (the #6 / round-1 catalogs). Like
+    set, sorted under two headers — *Your own collections* and *Shared collections* (an
+    appview method returns the type, or a read over it was declared aggregated and its
+    method question is on the floor or pending). A sort, never a filter (the OQ9(b) lean):
+    topology alone cannot tell Follow from Movie, and one type can be both, so every entry
+    stays offered. Leaving the scope unset means "from everyone"
+    (the #6 / round-1 catalogs). Like
     `derivesFrom`, a **pure static declaration**: the caller's collection is read server-side
     by the engine for whoever is asking, so it needs **no** `parameterizes` edge and is
     distinct from `input` (the one per-call parameter, DQ-23 — #22's scoped queries still take

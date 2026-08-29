@@ -56,6 +56,30 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-08-29 — OQ9 worked: DQ-44 not a gate on scope widenings; over-inclusive lean; T16 scope choices sorted under two headers
+
+A discussion session on OQ9, no Reds. **(a)** The user questioned the DQ-44 citation in the
+grammar-widenings sliver; on re-reading the ruling (request-time vs. spontaneous, not local
+vs. remote — a labeler or Bluesky's appview called at request time passes as any appview
+does), no scope widening can fail the floor: a scope is a request-time restriction over
+records the client fetches anyway. OQ9(a) rewritten — widenings wait for a forcing example
+only; DQ-44 met by construction. **(b)** The user ruled the derived communal-vs-caller-kept
+filter out (a public-block-list app makes one type both; a long list containing the right
+entry beats a short one that might exclude it) — recorded as a dated lean under OQ9(b). The
+user then proposed **headers** over the scope choice list: T16's `scope in:` entries now
+sort under *Your own collections* / *Shared collections* (an appview method returns the type,
+or a read over it was declared aggregated and its method question is on the floor or
+pending — the second clause added after the first re-drive showed #22's catalogs sorting
+one by one as their methods landed). A sort, never a filter. Engine (`../appspec-wizard`,
+uncommitted): `ChoiceGroup` + `groups` on the presented question beside the unchanged flat
+`choices`; computed option sets receive the pending worklist as a fourth argument; T16's
+`scopeChoiceGroups`; two tests (**171**); `docs/driving.md` notes `groups`. **#22 re-driven**
+twice from its saved 317-step transcript (in-process script, scratchpad only): floor matched
+at every step, zero rejections, document byte-identical; final headers — first six method
+questions all 19 catalog entries *Shared*; the six recommendation lenses `Follow.person`
+alone under *Your own*, 37 under *Shared*. Flow doc § T16 scope bullet updated; log entry
+2026-08-29 in `archive/wizard-flow-updates.md`; schema unchanged (presentation only).
+
 ### 2026-08-28 — DQ-67 ruled (the `scope` slot); #22 emitted and `complete`; C4 step 4 done
 
 The user ruled **DQ-67 for option 1**: a scoped feed is an aggregation, and the scope is

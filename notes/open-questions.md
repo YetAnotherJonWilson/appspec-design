@@ -18,8 +18,9 @@ This file holds questions without a natural home elsewhere.
   scope, positive form, `by` author-or-field with only `author` exercised. Two slivers
   stay open. **(a) Grammar widenings:** negation / block lists ("not from people I
   block"), several scopes AND-ed, time windows, non-author `by` in practice — each waits
-  for a forcing example and must pass the DQ-44 client-realizable-floor test (honestly
-  enforceable by a client that fetched the records) before entering the vocabulary.
+  for a forcing example. (A scope is a request-time restriction over records the client
+  fetches anyway, so the DQ-44 client-realizable-floor test is met by construction; it is
+  not a gate here.)
   **(b) The caller-kept vs communal distinction:** in this framework "everyone's records"
   are single-writer records a method aggregates, so topology cannot distinguish a
   collection the caller keeps for themself (Follow) from one everyone contributes to
@@ -27,6 +28,10 @@ This file holds questions without a natural home elsewhere.
   Any construct that names "the caller's own collections" (a scope picker, a future
   block-list slot) hits this; presentation on today's placeholder UI, structural
   underneath. No slot is proposed; a forcing example decides whether it needs one.
+  **Lean (2026-08-29):** leave the choice list over-inclusive — do not filter it by a
+  derived communal-vs-caller-kept test (e.g. "no appview method returns this type"), since
+  a public-block-list app makes one type both; a long list containing the right entry beats
+  a short one that might exclude it.
 
 ## Resolved (index)
 

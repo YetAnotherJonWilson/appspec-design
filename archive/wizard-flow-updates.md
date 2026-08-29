@@ -569,3 +569,17 @@ the scoped read `computed` (contradicts DQ-26 and empties the A7 axis), prose-on
 dishonest-map rejection applies), and the client-side wire (breaks DQ-23, DQ-46/47, DQ-62,
 and the co-spec's only-lens decision). Grammar widenings (negation, several scopes, time
 windows) and the caller-kept-vs-communal collection distinction are OQ9.
+
+## 2026-08-29 — T16's scope choices sort under two headers (OQ9(b) lean)
+
+The `scope in: <type>.<field>` select-from-prior set is now offered under two headers —
+*Your own collections* (lists each person keeps for themself) and *Shared collections* (an
+appview method returns the type, or a read over it was declared aggregated and its method
+question is on the floor or still pending — so the six catalogs of #22 sort as shared from
+the first method question, not one by one as their methods land). A sort, never a filter: topology alone cannot tell Follow from
+Movie (both single-writer), and a public-block-list app makes one type both, so every entry
+stays offered — the OQ9(b) lean recorded the same day. Engine: `groups` on the presented
+question beside the unchanged flat `choices`; computed option sets now also receive the
+pending worklist; T16's `scopeChoiceGroups`; tests. #22 re-driven from its saved 317-step
+transcript: floor matched throughout, document byte-identical.
+
