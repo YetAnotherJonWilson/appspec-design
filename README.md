@@ -12,25 +12,34 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-29._
 
-**Roadmap B — the app-idea list — is open, and its first app (#24) is agreed and ready to
-drive.** `examples/ideas/` holds `TEMPLATE.md` (product-language headings, a three-way
-"who can see it" — public / private to the person / shared with a limited group, the latter two
-marking a Spaces test app — and the raw note kept verbatim) and `README.md` (the idea→co-spec
-loop: clean up → the session drafts a thin proposal-with-alternative co-spec → one corrective reply
-→ queue row; and the parallel-session rules — an **intake** role and a **driving** role on one
-working tree, per-app files the only thing a working session writes, `/wrap-up` the sole writer
-of the shared surfaces, gated by `scripts/check-queue-status.sh`). The loop ran once end to end
-on **#24, the "Demand" board** (`examples/apps/24-demand-sites.md`, `pre-spec`): one Request
-type with a `kind` field, bare-count joins with location on performer requests, merge-as-link and
-grant-not-transfer ownership, four views, a default-kind singleton; two driven sessions planned,
-the second expected to wall on editing a field's value list (a stubbed OQ-flow-4 sliver). OQ9's
-2026-08-29 leans (scope widenings wait for a forcing example; the scope choice list is
-over-inclusive and sorted, never filtered) are in `notes/open-questions.md`; engine at `0ca910a`,
-171 tests; the decisions queue is empty.
+**Roadmap B is running in both roles, and its first two apps have each produced a Red.** The
+driving role took **#24, the "Demand" board**, through session one on 2026-08-29: rounds 1–2 placed,
+round 3 **walled** on *the asks aimed at my requests* → **DQ-68** (DQ-67's caller-relative `scope`
+matches a *field's values*; this read needs the caller's own *records themselves*). The
+runnable-when-unblocked loop ran end to end the same day: three option trials (1: widen the scope —
+builds, clears the wall in one answer, then meets a **second wall**, the supporter count following a
+merge, which is parameter-relative; 2: `computed` — emits, contradicts DQ-67 point 2; 3: prose —
+emits, the asks query shape-identical to the board query), a comparison, and a prepared ruling with
+five user-only questions — **DQ-68 is `under-review`**. The intake role split one raw note into
+**#25** (public mental-health community) and **#26** (private micro-communities, the first *group*
+Spaces app) and drafted **#27** (tech ↔ sites table); #25 was settled guess by guess (fixed
+divisions; Resource + Idea; a "this helped me" mark, no comments; no invites — moved to #26; no
+moderation; divisions → division page → my posts + settings; a `type` on resources) and **driven
+the same day — walled at step 47 → DQ-69**: an aggregation's return names one record type, and the
+division feed needs two interleaved, a per-row helped count, and a division-value parameter. Its
+loop also ran to the end: three trials (1: union return + per-row facet + field-value parameter —
+emitted, 172/172; 2: one read per type, no engine change — walled at placement, the flow has no
+per-row spot; 3: two queries merged by a widened union render — emitted, 177/177, and found the
+engine never enforced DQ-31's own-collections clause), comparison, and a prepared ruling with eight
+user-only questions — **DQ-69 is `under-review`**. All trials met three #25 co-spec gaps (no "pick a
+division" sentence; no shared time field for "newest first"; the mark button's per-row placement). One
+incidental finding queued as **DQ-70** (the engine accepts a `do-data` settings form as a
+`parameterizes` wire input; the prose says `do-ui`).
 
-**Next action: drive #24, session one** (aim: emit) in a driving session, while an intake session
-takes the next raw notes from the list. Still on the table: the C6 Spaces co-spec draft
-(`examples/apps/23-private-theme-preference.md`) and roadmap D.
+**Next action: rule DQ-68, then DQ-69 (and DQ-70), from the prepared blocks**; propagate; re-drive
+#24 from step 129 and #25 from step 46. In parallel: walk through #26 and #27 (and react to #23).
+Engine at `0ca910a`, 171 tests; trial worktrees under `../appspec-wizard-trials/` (dq68-opt1..3,
+dq69-opt1..3) stay until the rulings lift a winner. Roadmap D stays on the table.
 
 **Process (since 2026-08-26): runnable-when-unblocked.** `notes/roadmap.md` items carry
 **Blocked on:** lines (none = runnable now); a queued Red spawns option trials and ruling
@@ -39,16 +48,18 @@ preparation instead of only stopping work. Agents in `.claude/agents/`: `option-
 
 - **Examples:** #1–#18 and #20–#22 `complete` (#22 — the first driven app — emitted
   2026-08-28); #19 retired `out-of-scope` (DQ-44). **#23 `draft proposal`** (C6 Spaces
-  slice, awaiting reaction; not queued). **#24 `pre-spec`** (first idea-list app; queued). The frozen Slate's history rows live in
-  `archive/slate-history.md`.
+  slice, awaiting reaction; not queued). **#24 `blocked`** (DQ-68) and **#25 `blocked`** (DQ-69) — the first two idea-list apps.
+  **#26–#27 `draft proposal`** (intake 2026-08-29; not queued). The frozen Slate's history rows live in `archive/slate-history.md`.
 - **Coverage:** `notes/coverage-matrix.md` at **zero open debt** (#22 entered as a
   no-target-coverage row; first `methods[].scope` exercise noted).
 - **Open questions:** OQ1–OQ8 resolved; **OQ9 open** — grammar widenings wait for a forcing
-  example; the choice-list sliver carries the over-inclusive lean (2026-08-29). Of
+  example, and DQ-68 is the first one; the choice-list sliver carries the over-inclusive lean
+  (2026-08-29). Of
   OQ-flow-4 (evolution): field-addition (DQ-52), component-join (DQ-53), component-merge
   (DQ-57), provenance-attach (DQ-59), and method-input-fill (DQ-60) ratified; still stubbed:
   split/un-join, view revision, field edit/removal, the wholly-covered answer.
-- **Decisions queue:** **empty** — DQ-1..67 ruled (`notes/decisions.md`, index at top).
+- **Decisions queue:** **DQ-68 and DQ-69 `under-review`** (both prepared), **DQ-70 queued** (wire-input discrepancy); DQ-1..67 ruled (`notes/decisions.md`, index
+  at top).
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20),
   **in sync with the decisions as of 2026-08-29**. The flow doc's dated update log lives in
   `archive/wizard-flow-updates.md` (new entries append there).

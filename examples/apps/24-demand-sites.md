@@ -1,9 +1,9 @@
 # Example #24 — "Demand" board (people register what they want; makers see the demand)
 
-**Status: `pre-spec` — agreed 2026-08-29.** Drafted from `examples/ideas/24-demand-sites.md` (the
+**Status: `blocked` — wall (no-legal-answer) in driven session one, 2026-08-29 → DQ-68 (co-spec agreed 2026-08-29).** Drafted from `examples/ideas/24-demand-sites.md` (the
 first idea-list app, roadmap B) and corrected by the user in one reply; the alternatives each
-decision did not pick are kept so the reasoning stays visible. Queued in `examples/queue.md`; not
-yet run.
+decision did not pick are kept so the reasoning stays visible. Queued in `examples/queue.md`; run record below.
+
 
 Like #22 and #23 this is a **driven** example: it goes through the real engine in `../appspec-wizard`
 via the headless driver, under **block-on-Red** (a wall stops the run and goes to
@@ -170,3 +170,159 @@ a request (the title carries them); no accept/decline record for an ask — acti
 As #22: driven through the headless driver (`../appspec-wizard/docs/driving.md`), block-on-Red,
 consultation allowed-but-logged. Session one aims to emit; session two re-enters to add a kind and
 aims to wall. Run records append below this line.
+
+## Run record — driven session 2026-08-29: **wall** (pressure point 2 → **DQ-68**, promoted 2026-08-29)
+
+Session file (full transcript + structured wall outcome):
+`../appspec-wizard/sessions/24-demand-sites.json` — 129 transcript entries: 126 questions, 2 user
+events (both `new-line-of-thought`), **0 rejected payloads**, 1 wall (step 129). No document was
+emitted. A first attempt, abandoned at step 52 after a mis-shaped placement answer corrupted the
+document (finding 2 below), is kept as evidence at
+`../appspec-wizard/sessions/24-demand-sites.attempt1-t20-shape.json`; the clean session replayed its
+first 51 answers against an asserted matching floor, then continued fresh.
+
+**What this run was.** The first driven session of the first idea-list app (roadmap B): a fresh
+interview through the real engine on `main`, block-on-Red, answering only from the co-spec above, with
+intent entered in the four "Stated to the wizard" rounds. The engine led; nothing was pre-planned. Three
+of the four rounds were entered; the fourth (the remembered default kind) was never reached.
+
+**Outcome.** Walled at the **method question (T16)** for *see the asks aimed at my requests* — the
+caller-scoped read the co-spec flagged as pressure point 2 — with `no-legal-answer` declared verbatim
+(below). The document at the wall: **3 answers, 13 requirements, 5 data types (Request, Support, Update,
+OwnershipGrant, Ask), 3 methods (getBoard, getSupporters, getUpdates), 9 components, 3 views** (board,
+request page, my requests) plus a two-item menu. Rounds 1 and 2 are complete and were placed; round 3's
+four requirements are all data-bound but none has a component — their formation was queued behind the
+method questions.
+
+How the six anticipated pressure points played out:
+
+1. **Counting across a merge — not reached.** The read *the supporter count and list include the
+   supporters of any request merged into it* (r12) was declared, bound to Support **and** Request (it
+   follows `mergedInto`), and marked gathered-across-everyone; its method question was queued behind
+   the asks read's and never fired. Whether it has an honest slot is still open. (A driving note: r12
+   was listed before r13 in the break-down, but method questions fire in the order the attach loops
+   *close*, and r12's second attachment pushed its close after r13's.)
+2. **Asks aimed at my requests — walled**, as expected territory. See the wall below.
+3. **Filtering the board by a field value — expressed as description, not a slot.** The board's method
+   (`getBoard`) is a plain everyone's aggregation returning Request; the one-kind-at-a-time filter, the
+   open-only filter, and the exclusion of merged requests are sentences in its description. The method's
+   `input` takes a record type ("a movie, a place"), not an enum value, and `scope` is about the caller's
+   own collections — so nothing on the screen takes "kind". The default-kind preference driving it (the
+   DQ-32 `parameterizes` edge) was in round 4, not reached. The location filter for performers was
+   never asked about — supporters carry `location` as a plain optional field.
+4. **Cross-record conditional fields — nothing said, as hoped.** `performerType` (only when kind is
+   performer) and `location` (only on performer requests) were authored as plain optional fields; no
+   question asked about the condition, which lives only in the requirement text.
+5. **Co-ownership by reference — fit finding, no wall.** The grant's *purpose* ("the app treats the
+   grantee's updates and status changes as official") has two homes, both free text: the grant
+   requirement's description (r8) and `getUpdates`'s description. The type itself has none — the naming
+   question takes only an id and a name.
+6. **Session two — not started**; it needs an emitted document to re-enter.
+
+### The wall (verbatim)
+
+Floor, as presented (transcript step 129; target `r13`, answer `a3`):
+
+> **Author an appview/computed query method and bind it to its read** (T16)
+> Is this an existing query of this app, or a new one? If new: name it, its kind, how it is served (an aggregation across everyone, or a derivation), what it returns, and its caller parameter if any. If it is an aggregation: does it gather from everyone, or only from records whose author (or one of their fields) is in one of YOUR OWN collections — and if so, which collection and which field of it holds the allowed values? Default engine: the app's own — or pick a published engine by DID.
+> Guidance: An aggregation's scope (only from people in my Follow list, only things in my Blocked list, …) is a declaration, not a filter you build: name the caller-owned collection and its field, and the engine keeps only records whose author (or named field) is one of that field's values for whoever is asking. The parameter (a movie, a place) is still the one caller parameter; the scope is about the caller's own records, not a parameter. Leave it out to gather from everyone.
+> Choices: getBoard, getSupporters, getUpdates, new, query, procedure, served: appview / computed / unset, scope in: dt-ownership-grant.request, scope in: dt-ownership-grant.grantee, scope in: dt-request.title, scope in: dt-request.description, scope in: dt-request.kind, scope in: dt-request.performerType, scope in: dt-request.status, scope in: dt-request.mergedInto, scope in: dt-support.request, scope in: dt-support.location, scope in: dt-update.request, scope in: dt-update.body, scope in: dt-ask.request, scope in: dt-ask.kind, scope in: dt-ask.fromRequest, scope in: dt-ask.note
+> Groups: Your own collections (lists each person keeps for themself — e.g. who you follow): dt-ownership-grant.request, dt-ownership-grant.grantee; Shared collections (everyone contributes; gathered from everyone): dt-request.title, dt-request.description, dt-request.kind, dt-request.performerType, dt-request.status, dt-request.mergedInto, dt-support.request, dt-support.location, dt-update.request, dt-update.body, dt-ask.request, dt-ask.kind, dt-ask.fromRequest, dt-ask.note
+
+`need`, as declared:
+
+> The read on the floor is 'see the asks aimed at my requests (merge asks and ownership asks), so I can act on them by hand' — an aggregation of EXISTING Ask records across everyone's repos, kept only where the Ask's 'request' field points at one of the CALLER's own Request records (the caller's Request collection, matched by record identity). The co-spec (decision 6) makes this the owner's only way to see asks; there is no everyone's-asks read. No presented option expresses it. served:appview gathers from everyone; its scope slot is the DQ-67 grammar — by:'author' or by:{field}, in:{dataTypeId, field} — which keeps records whose author or named field is a VALUE OF A FIELD of one of the caller's own records; the screen says so ('which collection and which field of it holds the allowed values') and lists every field of every type as a 'scope in:' choice. by:{field:'request'} is fine for the Ask side, but no field of Request holds a Request record's own identity (there is no id/uri field; the reference points at the record, not at a field), so no in.field is honest — every listed field (title, description, kind, performerType, status, mergedInto) would mis-declare the match. scope in dt-ownership-grant.request (the only collection the screen labels 'your own') is a different set: requests I was granted, not requests I posted. served:computed + derivesFrom would mis-declare a plain collect as a derivation (nothing is derived; the records are returned as they are). Binding an existing query (getBoard/getSupporters/getUpdates) is the wrong return type. Writing 'aimed at my requests' into the free-text description carries the read's defining lens outside the vocabulary, the reading DQ-67 declined. The need: a way for an aggregation's caller-relative scope to name the caller's own COLLECTION AS A SET OF RECORDS (match by record identity/reference) rather than a field's values — e.g. in:{dataTypeId} with field absent meaning 'the records themselves' — or a ruling that the 'in' scope stays field-only and this read lives elsewhere. First exercise of DQ-67's in-scope on a field-to-record match; #22's follows lens matched author DIDs against a text field, so no fixture covers it. A second read queued behind this one (r12, the supporter count following mergedInto) has not yet reached its method question.
+
+### Interpretive readings (the co-spec does not settle these; recorded, not invented)
+
+1. **The post-a-request form sits on the board page**, beside the list (#22's create-form precedent);
+   the co-spec's view list names no page for it.
+2. **The post-an-update form sits on the request page**, beside the updates list — the owner visits
+   their request's page to write there; the co-spec names no page for it either.
+3. **`OwnershipGrant.grantee` is a plain `text` field** (the sketch says `<identity>`; the field-type
+   list has no identity type — #22's `Follow.person` reading).
+4. **Mark-fulfilled lives on the my-requests list**: one list component binds *see my own requests*
+   (r5, read straight from my own records) and *mark fulfilled* (r7) — #22's follow-list shape.
+5. **The board is the landing page** and the menu (Board, My requests) sits on every page including
+   the request page.
+6. **Every type is a single-writer collection with manual origin** — the topology question's
+   "single-writer (just me, in my own repo)" plus an everyone's aggregation on the method is the
+   #6/#22 shape for "a public board"; no consultation was needed this time because #22's run record
+   (free) already carried that reading.
+7. **Not invented:** no dedupe of supports (app-level rule), no detail block for a request's own
+   fields (finding 6), no landing page other than the board, no acting on an ask beyond the owner's
+   own do-data requirements.
+
+### Consultation log (the allowed-but-logged rule, `driving.md`)
+
+Free and unlogged: `driving.md`, the answer-shape catalog, this session's file, #22's run records and
+its `drive.sh` harness (both named free by the run brief).
+
+1. **At the placement question (T20, `c-supporters`), after the first attempt's answer had corrupted
+   the document** — read #22's session transcript (`sessions/22-if-you-like.json`) to learn the shape
+   of a `views[]` entry (`{id, name, componentIds}`). **Legibility finding (driver-side):** the
+   catalog's T20 line says the last placement "supplies all views with full, ordered `componentIds`"
+   but never names the entry's keys; a real builder has a form here, so the gap is in the driver's
+   stand-in for the UI, not the question — but the *silent acceptance* of the wrong shape is an engine
+   robustness gap (finding 2).
+
+No engine or template source, no fixture, and no design-repo note beyond this co-spec was read. The wall
+was declared from the question's own presentation alone.
+
+### Findings
+
+1. **The wall is the DQ-67 grammar's `in` half meeting a record-identity match.** Plain story: the
+   owner of a request needs to see the asks other people aimed at it. An ask is a record in the asker's
+   repo pointing at the request. So the read is "all asks, kept only where the pointed-at request is one
+   of *mine*". The engine's scope feature (from #22, DQ-67) can say "keep records whose author, or some
+   field, is one of the values of a *field* in one of my own collections" — it matched people's DIDs
+   against a `person` text field. Here the thing to match is the *request record itself*, and a record
+   has no field holding its own identity; every field the screen offered (title, kind, status, …) would
+   be a lie. The minimal extension is obvious (let `in` name a collection with no field, meaning "the
+   records themselves"); whether that is the ruling is the user's. Decision 6's stated fallback — no
+   ask record, people ask out of band — would also have avoided the read entirely.
+2. **The driver still accepts a payload of the wrong shape, and this time it corrupted the document.**
+   The first attempt's final placement answer used `viewId`/`name` for each view instead of `id`/`name`.
+   The engine accepted it, created a view with **no id** holding the request page's components, left the
+   real request page empty, and never created the board page; the menu question then proposed a menu
+   with one empty item and named the detail page in its prompt. #22 reported this class of gap
+   (2026-08-24); it is now reproduced with a different question. The fix is the same: validate the
+   payload against the floor's answer shape and refuse. The session was restarted clean by replaying
+   the 51 good answers (each floor asserted) — the same recovery #22 used.
+3. **The field loop is interrupted after the first field.** After a new type's first field, the
+   engine asks "who writes this data?" (topology) and "where do records come from?" (origin), *then*
+   returns to "add a field" — for every one of the five types. A builder mid-way through listing a
+   thing's fields is pulled off to two unrelated questions and back. Not wrong, but the seams show; a
+   real user would likely wonder whether the field list had closed.
+4. **"A reference to another of this app's things" is not among the field-type choices.** The
+   add-a-field question lists text, number, yes-no, date, enum, file/media, a list, and "a reference
+   to an external catalog" — nothing for pointing at one of the app's own types — yet the engine
+   accepts `reference` with a target. Six of this app's fields are such references (every Support,
+   Update, Ask and OwnershipGrant points at a Request; a Request may point at the one it merged into).
+   A builder reading the choices would not find the option.
+5. **The scope choices are grouped by a heuristic that mislabels the collection this app needed.**
+   At the first method question every field sat under "Shared collections (everyone contributes)". By
+   the third, OwnershipGrant had moved to "Your own collections" while Request, Support, Update and Ask
+   stayed "shared" — apparently a type becomes "shared" once some aggregation method returns it. For
+   the wall, the caller's *own Request records* are exactly the own-collection wanted, and the screen
+   says they are shared. The header is a sort, not a filter, so it did not block anything, but it
+   points a builder away from the right collection.
+6. **A request's page shows nothing of the request itself** — again. Selecting a board item opens a
+   "request page" that holds the supporters list, the join form, the updates list, the update form
+   and the menu, but no block with the request's title, description, kind, or status. The co-spec's
+   view list says "detail", but none of the four intent statements asks for it, and the drill-down
+   question only asks *whether* a page opens, never *what of the item it shows*. #22 carried the same
+   note; two apps in a row makes it a flow finding rather than a co-spec omission.
+7. **The board's defining filter lives in free text** (pressure point 3). Not a wall — the co-spec
+   said either outcome is a finding — but worth holding beside finding 1: the method vocabulary has
+   `input` (one record-typed parameter), `returns`, and a caller-relative `scope`; a filter on a plain
+   field value has no slot, so "one kind at a time" and "open only" are description sentences no
+   generator will read.
+8. **Driver note: the printed `pending` list is not the dispatch order.** The drill-down question for
+   a list fired before the placement questions listed ahead of it, and the topology/origin questions
+   fired before the field re-offer listed ahead of them. Chaining answers by the pending list would
+   have mis-delivered; the floor-check-before-answer discipline (#22's `drive.sh`) caught every case.
+
+**Never reached:** round 4 (the Settings singleton and the default-kind `parameterizes` edge, DQ-32);
+round 3's components (the ask form, the merged marking, the asks list on the my-requests page); the
+merge-count method (pressure point 1); the generation gate; session two (pressure point 6).

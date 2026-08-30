@@ -58,24 +58,30 @@ example for the merge sliver of OQ-flow-4.
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
 | 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` |
 | 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `complete` (emitted 2026-08-28 on the post-DQ-67 engine; coverage entered) |
-| 24 | "Demand" board — the first idea-list app (roadmap B); two driven sessions, the second expected to wall on a value-list edit | `apps/24-demand-sites.md` (idea: `ideas/24-demand-sites.md`) | `pre-spec` (agreed 2026-08-29; not yet run) |
+| 24 | "Demand" board — the first idea-list app (roadmap B); two driven sessions, the second expected to wall on a value-list edit | `apps/24-demand-sites.md` (idea: `ideas/24-demand-sites.md`) | `blocked` (session one walled 2026-08-29 at round 3 → **DQ-68**; rounds 1–2 placed) |
+| 25 | Mental-health community — public, divisions by concern, resources + ideas + "this helped me", default division (roadmap B; from the split of one raw note with #26) | `apps/25-mental-health-community.md` (idea: `ideas/25-mental-health-community.md`) | `blocked` (agreed and driven 2026-08-29; walled at step 47 on the two-type feed → **DQ-69**) |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No Red is open; the queue is empty; #24 is `pre-spec` and ready to drive.** Roadmap B (the
-app-idea list) opened 2026-08-29: `ideas/` holds `TEMPLATE.md` and the idea→co-spec loop plus the
-parallel-session rules (`ideas/README.md`); the loop ran once end-to-end on **#24** (a three-line
-raw note → idea file → agreed co-spec, same day). **Next action: drive #24, session one** (aim:
-emit) in a **driving session**; in parallel, an **intake session** takes the next raw notes from
-the user's list. #24's session two then re-enters the emitted spec to add a fourth kind and is
-expected to wall on the value-list edit (co-spec decision 9). Shared surfaces (this file, the
-README, the decisions queue) are written only at `/wrap-up`, gated by
-`scripts/check-queue-status.sh`. Still on the table: the C6 Spaces co-spec draft
-(`apps/23-private-theme-preference.md`, not queued until agreed) and roadmap D. OQ9's remaining
-slivers wait for a forcing example.
+**Two Reds are open, both prepared; one small one queued — nothing runs until the user
+rules.** **DQ-68** (#24's "asks aimed at my requests": the caller-relative scope
+matches a field's values, this read needs the caller's own records themselves) is `under-review`:
+three options trialed, compared, and prepared with five user-only questions (block in
+`notes/decisions-queue.md`; `notes/trials/dq-68/`). **DQ-69** (#25's division feed: an aggregation
+returns one record type; this page needs two interleaved, a per-row count, and a field-value
+parameter) is `under-review`: three options trialed (1 and 3 emitted; 2 walled at placement
+on the per-row count), compared, and prepared with eight user-only questions (`notes/trials/dq-69/`).
+**DQ-70** (the engine accepts a `do-data` settings form as a `parameterizes` wire input; the prose
+says `do-ui`) is queued, small, no trials. **Next action: the user rules DQ-68 then DQ-69** (and
+DQ-70) from the prepared blocks; each ruling propagates into schema + flow, then #24 re-drives from
+step 129 and #25 from step 46. Both apps are `blocked`. **Intake:** #26 (`apps/26-private-micro-communities.md`,
+the first *group* Spaces app — now also carrying invites, moved out of #25; sequenced behind #23 or
+in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting the one-guess-at-a-time
+walkthrough that settled #25; #23 still awaits reaction. Shared surfaces are written only at
+`/wrap-up`, gated by `scripts/check-queue-status.sh`. Roadmap D stays on the table.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant

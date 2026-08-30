@@ -56,6 +56,58 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-08-29 (third session) — #24 walled → DQ-68 trialed and prepared; #25 settled, driven, walled → DQ-69; DQ-70 queued; #26–#27 drafted
+
+The first session run in both roadmap-B roles at once. **Driving:** #24 (the "Demand" board) went
+through the headless driver on `main` (`0ca910a`), block-on-Red, intent in the co-spec's four
+rounds. Rounds 1–2 expressed and placed (board + post form; request page with supporters, join,
+updates; my-requests with mark-fulfilled and grant form; two-item menu, board landing). Round 3
+walled at step 129, the T16 method question for *the asks aimed at my requests* (pressure point 2):
+DQ-67's `scope` keeps records whose author or field is one of the *values of a field* in a
+caller-owned collection, but the Ask's `request` reference points at the caller's Request
+*record itself*, and no field of Request holds a record's own identity — every offered `scope in:`
+choice was a false match. Declared `no-legal-answer`; recorded verbatim in the app file (status
+`blocked`); promoted here as **DQ-68** with four options (1: `in` names a collection with no field —
+"the records themselves"; 2: `computed` + `derivesFrom`; 3: prose; 4: co-spec fallback, drop the
+Ask record). Document at the wall: 3 answers, 13 requirements, 5 types, 3 methods, 9 components,
+3 views; 126 questions, 0 rejected payloads. Pressure point 1 (count across a merge) queued behind
+the wall; 3 (filter by kind) expressed as description; 4 silent; 5 a fit finding; round 4 and
+session two not reached. Findings: the driver accepted a wrong-shaped T20 placement payload
+(`viewId` for `id`) and corrupted the document — first attempt kept at
+`sessions/24-demand-sites.attempt1-t20-shape.json`, the clean session replayed 51 answers with
+floor checks; the field loop is interrupted after each type's first field by topology/origin; the
+"reference to another of this app's things" choice is missing from the add-a-field list though the
+engine accepts it; the OQ9(b) headers put the caller's own Request collection under *Shared*; detail
+pages show nothing of the item itself (second app running). Digest by `run-summarizer` requested.
+**Intake:** one raw line ("a mental health micro-community for sharing resources and ideas") split
+by the user into **#25** (public, large, divisions by concern, invites to private groups; text
+pointer to a Space, admin/owner taken on the poster's word) and **#26** (private micro-communities
+anyone starts — the first *group* Spaces app; founder-owned Space, membership = the member list,
+admins a grant, existence private; sequenced behind #23 or in its place); a second note became
+**#27** (tech ↔ sites table; community catalogs for Technology and Site, Usage rows with how +
+evidence, distinct-site counts). Idea files + co-spec drafts written. Later in the same session: the DQ-68 loop ran end to end —
+three option trials in worktrees `dq68-opt1..3` (1: `in.field` optional = "the records themselves",
+172/172, wall cleared at step 129, walled at step 130 on the merge-following supporter count —
+parameter-relative, outside any scope; 2: `computed` + `derivesFrom`, emitted at step 160, Ask
+re-sorted under *Your own*, and a `do-data` settings form accepted as a `parameterizes` wire input;
+3: prose, zero change, emitted at step 159, the asks query shape-identical to the board query),
+`notes/trials/dq-68/comparison.md`, and the *Prepared for ruling* block (eleven precedents, five
+user-only questions incl. whether the second wall is ruled with DQ-68 or queued alone) — DQ-68
+`under-review`. #25 was settled with the user one guess at a time (fixed placeholder divisions; two
+types; "this helped me" mark instead of comments; invites removed — a private user-to-user invite has
+no honest home in a public app and a Bluesky DM would be an unexercised external-engine procedure —
+moved to #26; no moderation; pages divisions → division page → my posts + settings, no post page; a
+`type` on resources; why: such boards exist centrally and should exist on a decentralized protocol)
+and driven at once: **walled at step 47** at the method question for the division feed — the
+return slot names one record type, the page needs Resource and Idea interleaved, a per-row Helped
+count, and a division-value parameter; DQ-31's union render is own-records-only. Promoted as
+**DQ-69** (four options: union return + per-row facet + field-value parameter; one read per type;
+component-side union over two methods; one Post type). The wire finding promoted as **DQ-70**. #25's
+run also recorded that "reference to <type>" *does* appear in the field choices at `0ca910a` (#24's
+finding 4 did not reproduce) and that the field-loop interruption and pending-order findings did.
+DQ-69's loop then ran to the end (worktrees `dq69-opt1..3`: 1 emitted, 2 walled at placement on the per-row count, 3 emitted with the union render widened; comparison; prepared block with eight user-only questions) — `under-review`.
+Nothing ruled or propagated; schema and flow untouched.
+
 ### 2026-08-29 (second session) — roadmap B opened: `examples/ideas/`, the idea→co-spec loop, #24 agreed, parallel-session rules
 
 Created `examples/ideas/` with `TEMPLATE.md` (product-language headings; "Who can see it" as
