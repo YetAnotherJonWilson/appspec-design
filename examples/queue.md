@@ -71,7 +71,7 @@ items.** **DQ-68** (#24's "asks aimed at my requests") was ruled 2026-08-30, opt
 `in` may name a collection with **no field**, meaning the caller's *records themselves* (absence
 is the marker), with the reference-typing refusal on `by`. Propagated in full: `decisions.md`
 entry; OQ9(a)'s first widening + OQ9(b)'s lean confirmed; T16 flow prose + update-log entry;
-`schema/v0.md`; engine lift from `trial/dq68-opt1` (`129f93b`'s four files, typecheck clean,
+`schema/v0.md`; the four engine files copied from `trial/dq68-opt1` (`129f93b`; typecheck clean,
 172/172 — uncommitted in `../appspec-wizard`, awaiting the user's commit); queue entry archived.
 #24 re-drove the same day (old session → `sessions/archive/…dq68-wall.json`; 128 answers
 replayed, floor-checked): the ratified scope answer accepted at step 129, then **walled at step
@@ -82,7 +82,7 @@ record type; this page needs two interleaved, a per-row count, and a field-value
 `under-review`: three options trialed (1 and 3 emitted; 2 walled at placement on the per-row
 count), compared, and prepared with eight user-only questions (`notes/trials/dq-69/`) — then
 DQ-70 (the `do-data` wire input; small, no trials) and DQ-71 (fresh; option trials wait until
-the engine lift is committed, since any #24 re-drive replays the ratified step-129 scope
+the copied engine change is committed, since any #24 re-drive replays the ratified step-129 scope
 answer — the dq68 trial worktrees also retire after that commit). Both apps stay `blocked`.
 **Intake:** #26 (`apps/26-private-micro-communities.md`,
 the first *group* Spaces app — now also carrying invites, moved out of #25; sequenced behind #23 or

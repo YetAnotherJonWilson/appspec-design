@@ -330,9 +330,9 @@ merge-count method (pressure point 1); the generation gate; session two (pressur
 ## Run record — re-drive 2026-08-30: **wall** (pressure point 1 → **DQ-71**, queued 2026-08-30)
 
 The DQ-68 ruling (option 1, ratified 2026-08-30: a scope's `in` may name a collection with no
-field, meaning the caller's records themselves, with the reference-typing refusal) was lifted
-onto the engine (`trial/dq68-opt1` commit `129f93b`'s four engine files; typecheck clean,
-172/172). The walled 2026-08-29 session moved to
+field, meaning the caller's records themselves, with the reference-typing refusal) was applied
+to the engine: `trial/dq68-opt1` commit `129f93b`'s four engine files copied onto the
+working tree (typecheck clean, 172/172). The walled 2026-08-29 session moved to
 `sessions/archive/24-demand-sites.2026-08-29-dq68-wall.json`; its 128 accepted answers were
 replayed into a fresh canonical `sessions/24-demand-sites.json`
 (`sessions/replay-from-transcript.ts`, the option-1 trial's floor-check harness, now generic)

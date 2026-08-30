@@ -20,7 +20,7 @@ reference-typing refusal (`by` must be a `reference` field targeting `in.dataTyp
 `by:"author"` refused). The second wall was deliberately **not folded in** (ruling point 3).
 Propagation is complete: `decisions.md` entry; OQ9(a)'s first widening recorded and OQ9(b)'s
 over-inclusive sort confirmed; T16's heading/intro/scope bullet reworded (+ update-log entry);
-`schema/v0.md`; the engine lift from `trial/dq68-opt1` commit `129f93b` (four files — typecheck
+`schema/v0.md`; the engine change copied from `trial/dq68-opt1` commit `129f93b` (four files — typecheck
 clean, **172/172** — sitting **uncommitted** in `../appspec-wizard` for the user's commit); the
 queue entry archived. **#24 re-drove the same day**: the old session archived
 (`sessions/archive/24-demand-sites.2026-08-29-dq68-wall.json`), 128 answers replayed
@@ -31,11 +31,11 @@ request on the page) and outside any caller-relative scope → **DQ-71**, queued
 and four options. **DQ-69** (#25's two-type division feed) stays `under-review` with its
 prepared block and eight user-only questions; **DQ-70** (the `do-data` wire input) stays queued.
 
-**Next action: rule DQ-69 (then DQ-70, DQ-71) from the prepared blocks**; commit the engine lift
-in `../appspec-wizard` (DQ-71 option trials and dq68-worktree retirement both wait on it); then
+**Next action: rule DQ-69 (then DQ-70, DQ-71) from the prepared blocks**; commit the copied engine change
+in `../appspec-wizard` (DQ-71 option trials wait on it, and the dq68 worktrees retire after it); then
 #25 re-drives from step 46 and #24 from step 130. In parallel: walk through #26 and #27 (and
-react to #23). Engine working tree = `804ee8e` + the uncommitted DQ-68 lift, 172 tests; trial
-worktrees under `../appspec-wizard-trials/` (dq68-opt1..3 retire once the lift is committed;
+react to #23). Engine working tree = `804ee8e` + the uncommitted DQ-68 change, 172 tests; trial
+worktrees under `../appspec-wizard-trials/` (dq68-opt1..3 retire once that commit is made;
 dq69-opt1..3 stay until DQ-69 is ruled). Roadmap D stays on the table.
 
 **Process (since 2026-08-26): runnable-when-unblocked.** `notes/roadmap.md` items carry

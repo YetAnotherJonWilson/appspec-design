@@ -4962,10 +4962,10 @@ the right call once).
 
 ### To apply
 
-- `../appspec-wizard` — lift `trial/dq68-opt1` commit `129f93b`'s four engine files
+- `../appspec-wizard` — copy `trial/dq68-opt1` commit `129f93b`'s four engine files into the engine repo
   (`src/types/appspec.ts`, `src/templates/t16-method.ts`, `src/engine/engine.test.ts`,
   `docs/replay-authoring.md`); typecheck + tests + replays green; the dq68 trial
-  worktrees/branches retired after lifting.
+  worktrees/branches retired once that change is committed.
 - `notes/wizard-flow.md` § T16 — heading tag, intro sentence, the whole scope bullet (the
   trial's drafted wording, with the second-wall pointer now naming DQ-71); update-log entry
   in `archive/wizard-flow-updates.md`.

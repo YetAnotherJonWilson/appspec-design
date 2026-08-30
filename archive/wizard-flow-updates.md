@@ -600,6 +600,6 @@ fields under the unchanged OQ9(b) two-header sort (confirmed over-inclusive by t
 The heading tag, the intro's scoped-records sentence, and the whole scope bullet were reworded;
 the revisit bullet is unchanged (a scope still has no late door). What a scope does **not** say
 is now stated in the bullet: nothing relative to the `input` parameter — #24's
-supporters-across-a-merge count is not a scope and queued as its own decision (DQ-71). Engine:
-lifted from `trial/dq68-opt1` commit `129f93b` (`src/types/appspec.ts`,
+supporters-across-a-merge count is not a scope and queued as its own decision (DQ-71). Engine: the
+four files copied from `trial/dq68-opt1` commit `129f93b` (`src/types/appspec.ts`,
 `src/templates/t16-method.ts`, `src/engine/engine.test.ts`, `docs/replay-authoring.md`).
