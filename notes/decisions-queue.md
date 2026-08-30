@@ -385,7 +385,21 @@ linked OQ/P, without replaying the run.
   Anticipated as the co-spec's pressure point 1; first seen in every DQ-68 option trial
   (each reached this question next), named in the DQ-68 prepared block as "the second
   wall", and ruled there (point 3) to be queued on its own rather than folded in.
-- **Status:** queued
+- **Status:** under-review — **partially ruled 2026-08-30, then paused for a co-spec amendment.**
+  The user answered prepared question 1: the rule belongs in a form a machine can read, when
+  that is what lets a generator build a working app unaided (a general principle, to be stated
+  in the `decisions.md` entry when the full ruling lands). The user then amended the co-spec
+  (decision 6): merges are now recorded in **both** records — the absorbed request's
+  `mergedInto` plus a `mergedFrom` list on the absorbing request — so the count can follow the
+  absorbing record's **own** links forward instead of searching everyone's records for claims
+  pointing at it. That supersedes the shape all three trials built against (option 1's slot
+  follows links backward); **a re-trial of the slot in forward form is the next step**, after
+  the co-spec's two open points (chains; whether the count requires both sides to agree) are
+  settled. The trial reports and comparison in `notes/trials/dq-71/` predate the amendment —
+  their surviving findings (the two-supporter-methods problem, the missing
+  revise-or-retire-a-method door, the DQ-70 reproduction, the screen-legibility readings) carry
+  over; their built shapes do not. The dq71 trial worktrees/branches are removed (2026-08-30).
+  Prepared questions 2, 4, 5, 6 remain open; question 3 is now the co-spec's open point (a).
 - **Maps to:** OQ9(a)'s boundary — this is *not* a scope widening: a scope is caller-relative
   ("one of YOUR OWN collections") and this lens is **parameter-relative** (relative to the
   record the query's `input` selected). Touches DQ-67 (points 1 and 2 — declared shape vs
@@ -443,6 +457,203 @@ linked OQ/P, without replaying the run.
   depends on it. (#25's DQ-69 per-row helped-count is a *different* shape — a count on each
   row of a feed, not a link-following join from a parameter — but a DQ-69 ruling may want
   to know this entry exists.)
+- **Prepared for ruling (2026-08-30):**
+  - *The story, from scratch:* App #24 is a **demand board**: people post requests ("comedian X
+    should come to Minneapolis"; "someone should build this app"), and others **join** a request to
+    show demand — each join is a small Support record in the joiner's own data store, pointing at
+    the request. Two similar requests can be **merged**: the smaller request's owner points a
+    `mergedInto` link on their own record at the surviving one. The co-spec says the surviving
+    request's page then counts the merged request's supporters too — demand does not vanish when
+    duplicates consolidate. Because every record lives in its author's own repo, that count comes
+    from a server-side query gathered across everyone, which the flow calls a **method** and asks
+    about at the **method question** (T16): its name, how it is served, what it returns, its one
+    caller parameter (`input` — here the request whose page is open), and, since DQ-67/68, an
+    optional **scope** — a restriction relative to the *caller's own records* ("only from people I
+    follow"; "only asks pointing at my own requests"). The merge-crossing count is relative to
+    something else: the **parameter** — supports of the selected request, plus of any request whose
+    merge link points at *that request*, whoever wrote it. No slot says "follow a reference link
+    from the selected record"; binding the existing `getSupporters` contradicts that method's own
+    description ("pointing at the given request"); a new method would carry the rule only in free
+    text; and `computed` would declare a derivation where existing records are merely collected.
+    The driven session — one step after the ratified DQ-68 answer cleared the asks read — declared
+    a wall here (step 130) rather than pick a misleading answer. Three trials then re-drove the app
+    from the saved session, one per engine-side option; **all three emitted — the first emissions
+    #24 has ever produced** — completing the last two rounds (the ask and merge components; the
+    remembered default kind) with no new wall anywhere.
+  - *Precedents:*
+    - 2026-06-08 DQ-21 — the aggregation marker lives per query on the method; collecting existing
+      records is the aggregation axis. Every option keeps this count an aggregation; option 1's
+      framing ("following is still collecting — more of them") leans on it.
+    - 2026-06-08 DQ-23 — `input` is the one per-call caller parameter. Option 1 hangs its new slot
+      off `input` (refused without one); under options 2 and 3 the `input` is the only structural
+      hint that the query is about the page's request.
+    - 2026-06-13 DQ-26 with 2026-08-28 DQ-67 point 2 — aggregation collects, computation derives;
+      returning existing records unchanged (fewer *or more* of them) is never `computed`. All four
+      options respect this; it is why the wall could not take the computed path.
+    - 2026-06-13 DQ-28 — a new dependency got its own slot (`derivesFrom`) rather than overloading
+      an existing one, because one slot may not mean two things and a dependency should be visible
+      in the document. Supports option 1's separate slot (and its refusal to fold the follow into
+      `scope`); cuts against leaving a defining dependency in prose (options 2 and 3).
+    - 2026-07-03 DQ-44 — the client-realizable-floor test, and the "honest plumbing, dishonest map"
+      rejection of intent that lives outside the graph. Option 1 passes the floor test (a client
+      that fetched the records can verify the join); option 2 understates the map; option 3 makes
+      the map *misstate* it. Whether a count on a page is inside the honest-map rule's reach is the
+      open boundary.
+    - 2026-08-19 DQ-60 — T16's bind-existing arm writes edges only, and the revisit door fills an
+      empty `input` only. This is why option 3's stale description cannot be fixed and why no
+      option can retire the superseded method — the residue every trial found traces here.
+    - 2026-08-28 DQ-67 point 1 — which records the reader is served is declared shape, not
+      implementation; prose was rejected for the caller-relative lens. Cuts against options 2 and
+      3, *unless* the entry's own distinction (a count beside a plain list, versus the product's
+      only door to a record class) draws a boundary DQ-67 never had to draw.
+    - 2026-08-28 DQ-67 property 6 — the method grammar is minimal, grown per forcing example under
+      the DQ-44 floor test. Supports option 1 as that mechanism working as designed; it is also the
+      source of the "second growth in two days" hesitation the entry names.
+    - 2026-08-30 DQ-68 — the scope grammar's first widening (the records-themselves form, absence
+      as the marker, the reference-typing refusal); its point 3 deliberately queued this entry
+      rather than fold it in, precisely because parameter-relative is *not* a scope. Option 1's
+      typing rules copy DQ-68's model; DQ-68's rejection of prose for the asks read repeats DQ-67
+      point 1's pull against options 2 and 3.
+    - OQ9 (open) — anything parameter-relative is explicitly outside the scope grammar, so no
+      option reverses OQ9; its part (b) lean — an over-inclusive choice list beats one that might
+      hide the right entry — is what option 1's third choice group extends (six link entries
+      offered, one true).
+    - DQ-69 and DQ-70 (open queue items, not rulings) — DQ-69's helped-count is a different shape:
+      a derived number on *each row* of a feed, following no link from a single selected record;
+      this count is one number for the one record the page is about, made of ordinary existing
+      Support records. DQ-70 (the engine accepts a stored-settings form as a `parameterizes` wire's
+      input end, against DQ-62's prose) reproduced in all three trials' round 4; every emitted
+      document embeds the engine's side of it.
+    Pulls in different directions: DQ-67 point 1 and DQ-68 (defining lenses go in the vocabulary;
+    prose rejected twice) against the entry's count-versus-only-door distinction and the pace
+    caution in DQ-67 property 6. The precedents do not settle where the prose boundary sits — that
+    is the heart of this ruling.
+  - *Per option:*
+    1. **A parameter-relative slot (`inputFollows`).** A method may declare one extra fact: records
+       of a named type whose named reference field points at the selected `input` record count with
+       it — one link, backward, one hop, appview-only, `input` required, six typed refusals (the
+       DQ-68 model). *Cost:* the second grammar growth in two days; the shape was fixed by fiat of
+       the minimal reading (direction, hop count, one link) with only this example behind it; a
+       third over-inclusive choice group at the method question; no late-fill door. *Trial*
+       (`notes/trials/dq-71/option-1.md`): 87 source-and-doc lines in 3 files, 172/172 tests, the
+       wall cleared in one answer, **emitted** at step 160, ripple list empty; all six refusals
+       exercised against the real document; `scope` and `inputFollows` together untested.
+       *Consistent with* DQ-21/23/26, DQ-28's separate-slot pattern, DQ-44's floor test, DQ-67
+       property 6, DQ-68's typing model; *strains* nothing ratified — the hesitation is pace, not
+       precedent. *At the screen:* one added prompt sentence and a choice header worded in product
+       terms ("records pointing at the selected one count with it"); a builder could plausibly pick
+       `input follows: dt-request.mergedInto` from the wording alone, though all six offered links
+       typecheck and only one is the product's truth; afterwards the supporters list still binds
+       both supporter methods with no door to retire the plain one.
+    2. **Link-following stays prose.** A fresh appview method with `input: dt-request` and no
+       scope; the follow-the-link rule lives only in its `description`; one guidance sentence makes
+       the license visible at the screen. *Cost:* the map understates the query — a generator could
+       build the join only by reading English; the narrow `getSupporters`'s description becomes
+       false at the product level with no revision door; every later bind-existing list offers two
+       same-signature supporter methods forever. *Trial* (`notes/trials/dq-71/option-2.md`): 3
+       lines in one file, 172/172, **emitted** at step 160; the two methods are of identical
+       declared signature — appview, `input: dt-request`, returning a Support list — told apart
+       only by prose (verified in the document). *Consistent with* keeping the grammar minimal and
+       with DQ-21/23/26; *strains* DQ-44's honest-map rejection and the twice-repeated refusal of
+       prose in DQ-67 point 1 and DQ-68 — unless the count-versus-only-door distinction is ruled to
+       hold. *At the screen:* almost nothing changes; the builder finishes happy; the whole cost
+       lands on whoever later reads or implements the document.
+    3. **Bind the existing `getSupporters` as-is.** One click on the bind-existing arm; no new
+       method; the count silently means more than the description says. *Cost:* the emitted
+       document contains a method whose description ("pointing at the given request") contradicts
+       its bound requirement ("include supporters of any request merged into it"), with nothing
+       linking or flagging the tension; a generator building from the description would satisfy the
+       requirement with nothing, silently. *Trial* (`notes/trials/dq-71/option-3.md`): zero source
+       changes, 172/172, **emitted** at step 163 (the three extra steps are answer-packing, not
+       behavior); the choice list shows method *names* only, so the sentence being contradicted is
+       invisible at the moment of contradiction — the misleading answer is also the easiest one on
+       the screen. *Consistent with* the engine exactly as it stands (the trial's finding: option 3
+       is a description of what the system already permits — the wall was the driving discipline,
+       not an engine stop); *strains* DQ-44 in its purest form. *At the screen:* one click, zero
+       friction, no warning; the person best placed to catch the problem is shown nothing.
+    4. **Change the product: the count does not cross merges.** A merged request's supporters stay
+       on its own page, reachable through the merge link; the query becomes the plain
+       `getSupporters`, whose description is then true. Not trialed (it needs the co-spec edit
+       first); the co-spec chose the crossing count knowing it was pressure point 1, and this
+       option gives up the "demand does not vanish" behavior. *Consistent with* every ratified
+       rule (nothing new is said); the loss is entirely product-side.
+  - *What the evidence settles / does not settle:*
+    - Settles: all three engine-side options carry #24 from the wall to its first emission —
+      rounds 3 and 4 complete, the generation gate clean, no new wall. The wall is a discipline
+      artifact, not an engine stop: the engine accepts options 2 and 3 today. Option 1 is buildable
+      small (87 lines, empty ripple, six working refusals). The three emitted documents are
+      near-identical except at the option's spot: a declared join, a prose-only join on a
+      shape-identical twin method, or a description contradicting its requirement. Joining the
+      crossing count into the existing supporters list leaves a residue under *every* option —
+      twin methods with nothing saying which one the list calls (options 1 and 2), or a false
+      description (option 3) — and no door exists to revise or retire a method. DQ-70 reproduced
+      identically in all three round-4 stretches. The co-spec nowhere says whether merge *chains*
+      count (A merged into B, B merged into C).
+    - Does not settle: whether the follow deserves vocabulary or prose (the product judgment);
+      whether the count-versus-only-door boundary is real; whether option 3's failure is an
+      honesty failure or a missing revision door (a separate decision no option provides); whether
+      one-backward-hop survives the entry's other candidates (quote-replies, sub-events, reposts'
+      likes) or transitive chains; whether the crossing count should join the supporters list or be
+      its own component (the co-spec does not quite settle it, and the choice shaped each option's
+      visible cost); what any generator would actually build (none ran).
+  - *The questions only the user can answer:*
+    1. Should the document be able to state, in a slot a machine can read, "this count also
+       includes records that point at the selected one through a named link" — or may that rule
+       live as a sentence in the method's description?
+    2. Twice now (the follows lens, the asks read) prose was rejected because a read's defining
+       lens must be in the vocabulary. This count sits beside a plain supporters list; it is not
+       the product's only way to see supports. Does that difference license prose here, or does
+       the no-prose rule cover every corpus rule?
+    3. A product question before any grammar question: when request A was merged into B and B into
+       C, should C's page count A's supporters (chains follow through), or only B's (one hop)? The
+       co-spec does not say; option 1's slot as built says one hop.
+    4. Under options 1 and 2 the supporters list ends up bound to both the plain method and the
+       crossing one, with nothing saying which the list calls and no way to retire or reword the
+       superseded one. Should the crossing count have joined the existing list at all (or be its
+       own component) — and does the flow need a revise-or-retire-a-method door as its own queued
+       decision?
+    5. If the slot enters: is a third all-links choice group at the method question (six entries
+       here, all type-legal, one true) acceptable under the standing over-inclusive lean?
+    6. Or is option 4 right — the count stops at the merge boundary, and a merged request's
+       supporters stay on its own page?
+  - *Propagation, per option:*
+    - **Option 1:** `decisions.md` entry (the slot's shape — one link, backward, one hop — named
+      as fixed by this forcing example under DQ-67 property 6); `open-questions.md` — extend OQ9's
+      note or open a new question for the follow grammar's stopping point (forward follows,
+      several links, chains); `wizard-flow.md` § T16 (heading line, the "following is still
+      collecting" intro, a new `inputFollows` bullet after scope, the scope bullet's closing, the
+      Queues and declared-facts bullets) — drafted at
+      `../appspec-wizard-trials/dq71-opt1/docs/proposed-flow-DQ-71-option-1.md` (branch
+      `trial/dq71-opt1`, commits `c2d3dc8` + `22d2517`); `schema/v0.md` — `methods[].inputFollows`
+      beside `scope`, with the typing rules; engine — lift `src/types/appspec.ts`,
+      `src/templates/t16-method.ts`, and the `docs/replay-authoring.md` paragraph (de-TRIAL-ed)
+      from the branch; re-drive #24 to emission (the trial session `trial-24-dq71-opt1.json` is
+      the expected path), after which session two (the add-a-kind wall) becomes runnable.
+    - **Option 2:** `decisions.md` entry that must state DQ-44's boundary (a count on a page
+      versus a record class's only door — stated, or explicitly left per-case); no `schema/v0.md`
+      change; `wizard-flow.md` § T16 (the `description` bullet as the declared home of
+      parameter-relative rules; the scope bullet's closing) — drafted at
+      `../appspec-wizard-trials/dq71-opt2/docs/proposed-flow-DQ-71-option-2.md` (branch
+      `trial/dq71-opt2`, commit `55b8fb1`); engine — the one guidance sentence in
+      `src/templates/t16-method.ts`; somewhere to record the twin-method and stale-description
+      residue (a new open question or queued decision for the revision door); re-drive #24 (the
+      trial's `trial-24.json` is the expected path).
+    - **Option 3:** `decisions.md` entry citing DQ-44 as knowingly traded away for this whole read
+      class; no schema or engine change (one optional catalog sentence in the wizard repo);
+      `wizard-flow.md` § T16 (an intro naming the lens onto the bind-existing arm; the rewritten
+      bind-existing paragraph) — drafted at
+      `../appspec-wizard-trials/dq71-opt3/docs/proposed-flow-DQ-71-option-3.md` (branch
+      `trial/dq71-opt3`, commit `da9a8b2`); re-drive #24 (`trial-24-opt3.json` is the expected
+      path).
+    - **Option 4:** no engine, flow, or schema change; `examples/apps/24-demand-sites.md` —
+      decision 6's counting clause and pressure point 1 rewritten; re-drive from step 130 binding
+      the plain `getSupporters` (its description then true); the merge link and the merged-marking
+      control stay as they are.
+    - **All options:** DQ-70 needs its own ruling before #24's round 4 is canonical (every emitted
+      document embeds the engine's side of it); the transitive-chains question wants a co-spec
+      sentence whichever way it goes; the unlabeled settings menu item is a small T10 wrinkle to
+      file with the run findings; a DQ-69 ruling may want to see this one's outcome — the shapes
+      differ, but both decide whether T16's vocabulary grows.
 
 ## Resolved (index)
 

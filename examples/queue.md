@@ -66,24 +66,18 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**DQ-68 is ruled and propagated; one prepared Red awaits ruling, plus two smaller queued
-items.** **DQ-68** (#24's "asks aimed at my requests") was ruled 2026-08-30, option 1: a scope's
-`in` may name a collection with **no field**, meaning the caller's *records themselves* (absence
-is the marker), with the reference-typing refusal on `by`. Propagated in full: `decisions.md`
-entry; OQ9(a)'s first widening + OQ9(b)'s lean confirmed; T16 flow prose + update-log entry;
-`schema/v0.md`; the four engine files copied from `trial/dq68-opt1` (`129f93b`; typecheck clean,
-172/172 — uncommitted in `../appspec-wizard`, awaiting the user's commit); queue entry archived.
-#24 re-drove the same day (old session → `sessions/archive/…dq68-wall.json`; 128 answers
-replayed, floor-checked): the ratified scope answer accepted at step 129, then **walled at step
-130 on the merge count** ("supporters of this request, plus of any request merged into it" —
-parameter-relative, which no caller-relative scope can say) → **DQ-71**, queued per the ruling's
-point 3. **Next action: the user rules DQ-69** (#25's division feed: an aggregation returns one
-record type; this page needs two interleaved, a per-row count, and a field-value parameter) —
-`under-review`: three options trialed (1 and 3 emitted; 2 walled at placement on the per-row
-count), compared, and prepared with eight user-only questions (`notes/trials/dq-69/`) — then
-DQ-70 (the `do-data` wire input; small, no trials) and DQ-71 (fresh; option trials wait until
-the copied engine change is committed, since any #24 re-drive replays the ratified step-129 scope
-answer — the dq68 trial worktrees also retire after that commit). Both apps stay `blocked`.
+**Three Reds are open; nothing runs until the user rules.** **Next action: settle DQ-71's two
+open co-spec points, then its re-trial.** The user partially ruled DQ-71 on 2026-08-30 —
+prepared question 1: a rule belongs in a form a machine can read when that lets a generator
+build a working app unaided — and amended #24's co-spec decision 6: merges are now recorded in
+**both** records (`mergedInto` on the absorbed request, a `mergedFrom` list on the absorbing
+one), superseding the shape all three DQ-71 trials built against. Open before the re-trial:
+chains (A merged into B, B into C — does C count A's supporters?) and whether the count needs
+both sides to agree (`notes/decisions-queue.md` § DQ-71 status; dq71 worktrees removed, reports
+kept in `notes/trials/dq-71/`). Then **rule DQ-69** (#25's division feed — `under-review`,
+three options trialed, compared, prepared with eight user-only questions,
+`notes/trials/dq-69/`) and **DQ-70** (the `do-data` wire input; small, no trials). After the
+rulings: #25 re-drives from step 46, #24 from step 130. Both apps stay `blocked`.
 **Intake:** #26 (`apps/26-private-micro-communities.md`,
 the first *group* Spaces app — now also carrying invites, moved out of #25; sequenced behind #23 or
 in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting the one-guess-at-a-time

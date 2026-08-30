@@ -12,31 +12,34 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-08-30._
 
-**DQ-68 is ruled (2026-08-30) and fully propagated; #24 re-drove and hit its anticipated
-second wall.** The ruling, option 1: an aggregation's caller-relative scope may name the caller's
-**records themselves** — `in` with **no field** (absence is the marker) means "keep the gathered
-records whose `by` field points at one of my own records of that collection", with a
-reference-typing refusal (`by` must be a `reference` field targeting `in.dataTypeId`;
-`by:"author"` refused). The second wall was deliberately **not folded in** (ruling point 3).
-Propagation is complete: `decisions.md` entry; OQ9(a)'s first widening recorded and OQ9(b)'s
-over-inclusive sort confirmed; T16's heading/intro/scope bullet reworded (+ update-log entry);
-`schema/v0.md`; the engine change copied from `trial/dq68-opt1` commit `129f93b` (four files — typecheck
-clean, **172/172** — sitting **uncommitted** in `../appspec-wizard` for the user's commit); the
-queue entry archived. **#24 re-drove the same day**: the old session archived
-(`sessions/archive/24-demand-sites.2026-08-29-dq68-wall.json`), 128 answers replayed
-floor-checked into a fresh canonical session, the ratified scope answer accepted at step 129 —
-then **walled at step 130 on the merge count** ("supporters of this request, plus of any request
-merged into it"), which is **parameter-relative** (follows `mergedInto` backwards from the
-request on the page) and outside any caller-relative scope → **DQ-71**, queued with full story
-and four options. **DQ-69** (#25's two-type division feed) stays `under-review` with its
-prepared block and eight user-only questions; **DQ-70** (the `do-data` wire input) stays queued.
+**DQ-68 is ruled and fully propagated; DQ-71 — the wall behind it — is mid-ruling.** DQ-68
+(ruled 2026-08-30, option 1): an aggregation's caller-relative scope may name the caller's
+**records themselves** — `in` with **no field** means "keep the gathered records whose named
+reference field points at one of my own records of that collection", with a typing refusal
+(the field must be a `reference` to the named collection; `by:"author"` refused). Propagated in
+full — `decisions.md`, OQ9(a)/(b), T16 flow prose, `schema/v0.md`, the four engine files copied
+from the winning trial and committed by the user as `84ed98a` — and #24 re-drove the same day:
+the ratified answer accepted at step 129, then **walled at step 130** on the merge-crossing
+supporter count ("supporters of this request, plus of any request merged into it" — relative to
+the page's request, which no caller-relative scope can say) → **DQ-71**. The loop then ran
+DQ-71 end to end: three option trials — **all three emitted, #24's first emissions** (a
+parameter-relative `inputFollows` slot; the rule in prose; binding the stale `getSupporters`) —
+a verified comparison, and a prepared block with six user-only questions.
 
-**Next action: rule DQ-69 (then DQ-70, DQ-71) from the prepared blocks**; commit the copied engine change
-in `../appspec-wizard` (DQ-71 option trials wait on it, and the dq68 worktrees retire after it); then
-#25 re-drives from step 46 and #24 from step 130. In parallel: walk through #26 and #27 (and
-react to #23). Engine working tree = `804ee8e` + the uncommitted DQ-68 change, 172 tests; trial
-worktrees under `../appspec-wizard-trials/` (dq68-opt1..3 retire once that commit is made;
-dq69-opt1..3 stay until DQ-69 is ruled). Roadmap D stays on the table.
+**DQ-71 is partially ruled and paused on a co-spec amendment.** The user answered prepared
+question 1 — a rule belongs in a form a machine can read when that is what lets a generator
+build a working app unaided (a principle to be stated in the eventual `decisions.md` entry) —
+then amended #24's decision 6: merges are recorded in **both** records (`mergedInto` on the
+absorbed request, a `mergedFrom` list on the absorbing one), for consent and so a page can
+follow the absorbing record's own links instead of searching everyone's records. That
+supersedes the trials' backward-searching shape.
+
+**Next action: settle the amendment's two open points** (chains; whether the count needs both
+sides to agree), **re-trial the slot in forward form, and finish DQ-71's questions; rule DQ-69**
+(prepared, eight questions) **and DQ-70**. Then #25 re-drives from step 46 and #24 from step
+130. In parallel: walk through #26 and #27 (and react to #23). Engine at `84ed98a`, 172 tests;
+dq69-opt1..3 worktrees stay until DQ-69's ruling; the dq68 and dq71 worktrees are removed
+(DQ-71's reports kept in `notes/trials/dq-71/`). Roadmap D stays on the table.
 
 **Process (since 2026-08-26): runnable-when-unblocked.** `notes/roadmap.md` items carry
 **Blocked on:** lines (none = runnable now); a queued Red spawns option trials and ruling

@@ -65,13 +65,24 @@ posted: I post updates on them, mark them fulfilled, and can hand them to someon
    into the original owner's record; separate records let the app show updates from the owner and
    from anyone the owner granted. Fulfilment is the owner flipping `status`, not an update.
 
-6. **Merging is a link, plus an ask.** The owner of the request being absorbed sets
-   `mergedInto` on their own request; the app then shows it as merged and counts its supporters
-   toward the absorbing request. The *ask* is an `Ask` record in the asker's repo pointing at the
-   target request (kind: merge, naming the asker's own request; or kind: ownership). The target's
-   owner sees asks aimed at any of their requests and acts by hand. *Alternative not picked:*
-   no ask record — people ask out of band and the owner just sets the link. That would also
-   run, and if the ask record proves to be a wall the fallback is exactly this alternative.
+6. **Merging is recorded in both records, plus an ask.** *(Amended 2026-08-30, mid-DQ-71;
+   originally a one-sided link, agreed 2026-08-29.)* The owner of the request being absorbed sets
+   `mergedInto` on their own request, and the absorbing request's owner accepts by adding that
+   request to a `mergedFrom` list on theirs — each owner writes only their own record, so a merge
+   appears in both. The app shows the absorbed request as merged and counts its supporters toward
+   the absorbing request. The user's two reasons for both sides (2026-08-30): a one-sided claim
+   lets anyone attach their request — and its supporters — to any target without the target
+   owner's consent, polluting the count; and the absorbing record's own `mergedFrom` list lets a
+   page (or a plain client) find the merged-in requests by following the record's own links,
+   instead of searching everyone's records for claims pointing at it. The *ask* is unchanged: an
+   `Ask` record in the asker's repo pointing at the target request (kind: merge, naming the
+   asker's own request; or kind: ownership); the target's owner sees asks aimed at any of their
+   requests and acts by hand. **Open, to settle before the DQ-71 re-trial:** (a) chains — when A
+   was merged into B and B into C, does C's count include A's supporters, or only B's? (b) does
+   the count require both sides to agree (B's `mergedFrom` lists A *and* A's `mergedInto` points
+   at B), or is B's own `mergedFrom` list authoritative for B's page? *Alternatives not picked:*
+   the one-sided link (superseded by this amendment); no ask record — people ask out of band —
+   which stays the fallback if the ask record proves to be a wall.
 
 7. **Ownership is granted, never moved.** A record cannot change repos, so "transfer" means the
    owner writes an `OwnershipGrant` naming the grantee, and the app treats the grantee's updates
@@ -99,8 +110,8 @@ posted: I post updates on them, mark them fulfilled, and can hand them to someon
     DQ-32, the same shape as #8's `defaultView`). Public in the user's repo; privacy does not
     matter for a category preference.
 
-How 6 and 7 fit together: 6 is about **two requests becoming one** (the absorbed request's owner
-sets a link on their own record); 7 is about **one request gaining a second official voice** (the
+How 6 and 7 fit together: 6 is about **two requests becoming one** (each owner records the merge
+on their own side); 7 is about **one request gaining a second official voice** (the
 owner writes a grant). They touch different records and never conflict; the single `Ask` type
 serves both, with its `kind` saying which is being asked for.
 
@@ -111,7 +122,9 @@ lexicon; nothing adopted from the network. Every record is written only by its o
 
 - **Request** — `title:text!`, `description:text?`, `kind:enum(performer | app | product)!`,
   `performerType:enum(comedian | musician-band | magician | other)?`,
-  `status:enum(open | fulfilled)!`, `mergedInto:reference(Request)?`. Collection; public.
+  `status:enum(open | fulfilled)!`, `mergedInto:reference(Request)?`,
+  `mergedFrom:list-of-reference(Request)?` (added 2026-08-30 with decision 6's amendment;
+  whether the field menu offers a list of references is a re-trial finding). Collection; public.
 - **Support** — `request:reference(Request)!` (cross-repo, as #6's Review→Place), `location:text?`
   (performer requests only — app-level rule). Collection in the supporter's repo; public.
 - **Update** — `request:reference(Request)!`, `body:text!`. Collection in the writer's repo.

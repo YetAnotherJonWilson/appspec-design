@@ -56,6 +56,28 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-08-30 — DQ-68 ruled and propagated; #24 re-driven to DQ-71; the DQ-71 loop run; DQ-71 partially ruled, co-spec amended
+
+Walked the user through DQ-68's prepared block; ruled **option 1** (the records-themselves
+scope; absence of `in.field` as the marker; the reference-typing refusal; the second wall
+deliberately queued on its own). Propagated in full: `decisions.md` entry + index, OQ9(a)'s
+first widening + OQ9(b)'s lean confirmed, T16 reworded (+ update-log entry), `schema/v0.md`,
+the four engine files copied from `trial/dq68-opt1` (user committed as `84ed98a`), queue entry
+archived. **#24 re-driven** the same day: old session archived, 128 answers replayed
+floor-checked, the ratified scope answer accepted at step 129, walled at step 130 on the
+merge-crossing count → **DQ-71** queued; re-drive digested
+(`notes/trials/24-demand-sites/digest-redrive-2026-08-30.md`). The loop then ran DQ-71 end to
+end: three option trials — **all three emitted, #24's first emissions** — verified comparison,
+prepared block with six user-only questions. The user answered question 1 (machine-readable
+over prose when it lets a generator build unaided — a principle for the eventual entry) and
+**amended co-spec decision 6**: merges recorded in both records (`mergedFrom` added), for
+consent and forward-link findability; the trials' backward shape is superseded, a forward-form
+re-trial is next, two co-spec points open (chains; both-sides agreement). Cleanup: dq68 and
+dq71 worktrees/branches removed. Process: two wording rules recorded in memory after user
+corrections — no repo-grown jargon (the noun/verb "lift" swapped for plain wording in the
+day's edits) and four new plain-language rules (concrete objects, parse-trap re-reads, no
+coined labels, translation-not-compression).
+
 ### 2026-08-29 (third session) — #24 walled → DQ-68 trialed and prepared; #25 settled, driven, walled → DQ-69; DQ-70 queued; #26–#27 drafted
 
 The first session run in both roadmap-B roles at once. **Driving:** #24 (the "Demand" board) went
