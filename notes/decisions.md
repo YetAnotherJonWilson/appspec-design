@@ -91,6 +91,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-20 — DQ-65 (DQ-64 addendum): a repeat `new` on the same requirement re-runs the full modeling sub-flow — T6's `new` arm re-opens T7/T8 past their per-requirement ledger keys (the DQ-53 reopens mechanism, option 2); the ledger keys themselves keep finding 20's target-=-requirement shape
 - 2026-08-27 — DQ-66: navigation waits for placement and re-asks on growth — seventh ordering invariant (a queued T10 waits while any T20 is pending); T10 loses its once-ever key and re-fires when the set of top-level views grows, proposing the current menu plus the new page (a re-answer supersedes the menu whole; declining leaves it untouched; drill-down detail views excluded from the default proposal and the growth trigger); no forward references; T19 gains an unreachable-view gate item; no separate revisit event
 - 2026-08-28 — DQ-67: a scoped feed is an aggregation, and the scope is declared shape — `methods[]` gains an optional caller-relative `scope` slot (`by` author-or-field, `in` a caller-owned collection's field), legal only with `served:"appview"`, edge-less and static like `derivesFrom`; minimal grammar now (one scope, positive, exercised for `by:"author"` only), grown per forcing example under the DQ-44 client-floor test; DQ-21/DQ-26's collect-vs-derive line reaffirmed against accepted industry usage (option 1)
+- 2026-08-30 — DQ-68: a scope may name the caller's records themselves — `scope.in.field` becomes optional, `{ dataTypeId }` alone meaning a match by record identity (absence is the marker), with a reference-typing refusal (`by` must be `{field}`, a `reference` targeting `in.dataTypeId`; `by:"author"` refused); OQ9(a)'s first widening (forced by #24's asks read), OQ9(b)'s over-inclusive sort confirmed; the parameter-relative second wall deliberately queued as its own decision (DQ-71) rather than folded in (option 1)
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -4894,3 +4895,86 @@ fields show on its detail page).
   `archive/decisions-queue-resolved.md`.
 - Re-drive #22 from the saved session past T16 to emission (the option-1 trial's
   `trial-22.json` is the expected path); coverage entry; queue row `complete`.
+
+## 2026-08-30 — DQ-68: a scope may name the caller's records themselves — `in` with no field is a match by record identity (option 1)
+
+Example #24 (the "Demand" board, the first idea-list app; driven session 2026-08-29) walled
+at its round-3 method question, step 129 (`no-legal-answer`). An *ask* — "merge your similar
+request into mine" / "hand over ownership" — is a small Ask record in the asker's repo
+pointing at the target request (co-spec decision 6), and the read "the asks aimed at my
+requests" is the owner's **only** way to see asks: every Ask across everyone's repos, kept
+only where its `request` reference points at one of the caller's own Request records. DQ-67's
+scope grammar could only match a *field's values* in a caller-owned collection; no field of
+Request holds a record's own identity, so every offered `scope in:` choice would have declared
+a false match (and the one entry labeled *Your own* — `OwnershipGrant.request` — is a
+different set). Queued as DQ-68 with four options; three trialed in parallel worktrees
+(option 1 built the widening, 172/172, and cleared the wall in one answer; option 2 declared
+the read `computed` and emitted; option 3 left the lens in prose and emitted, its query
+shape-identical to the public board query); prepared 2026-08-29 with five user-only
+questions; ruled 2026-08-30.
+
+**The ruling: option 1 — the scope grammar widens.**
+
+1. **"The records I own in this collection" is a thing an aggregation's scope may name.**
+   `in` may name a collection with **no field**: `{ dataTypeId }` alone means the caller's
+   own records of that type, matched by **record identity** — keep the aggregated records
+   whose `by` field points at one of them. **Absence is the marker** (no explicit token):
+   `{ by: { field: "request" }, in: { dataTypeId: "dt-request" } }` reads exactly as the
+   entry's example. The field form (`{ dataTypeId, field }` — that field's values) is
+   unchanged; #22's follows lens still means what it meant.
+2. **The reference-typing refusal is in** (the DQ-60 mirror for references): in the records
+   form `by` must be `{ field }`, and that field of the *returned* type must be a
+   `reference` whose `refTarget` is `in.dataTypeId`. `by: "author"` is refused (an author
+   is a DID, never one of the caller's records); a non-reference field, or a reference to a
+   different type, is refused. First exercise of `by:{field}`.
+3. **The second wall is not folded in.** The supporter count across a merge (#24 r12:
+   "supporters of this request, plus of any request merged into it") is relative to the
+   query's **parameter** (the request on the page), not the caller; no scope applies and
+   the vocabulary has no "follow a reference link from the parameter". Ruled: **queued as
+   its own decision (DQ-71)** when #24 re-drives, with its own options and (if wanted)
+   trials — not settled here by prose or a stale binding.
+
+The prepared block's remaining questions fell away with option 1: no prose exception to
+DQ-67 point 1 is opened (whether this lens is the app's identity never needed deciding),
+DQ-67 point 2 stands unreversed (record-identity selection is still collecting, not
+deriving), and the product keeps its in-app asking feature (option 4 untaken).
+
+**Precedent effects:** OQ9(a)'s "widenings wait for a forcing example" gets its first
+widening, with #24 as the forcing example — DQ-67 property 6's grown-per-forcing-example
+clause exercised as written. OQ9(b)'s over-inclusive sort is confirmed by the same run:
+Request is the board's communal pool *and* the records-themselves answer, so it sorts under
+*Shared* while being correct — a filter would have hidden the right entry. DQ-21/23/26/28
+and DQ-67 points 1–2 are upheld unchanged.
+
+**Rejected:** option 2 (`served:"computed"` + `derivesFrom` — declares a plain collect a
+derivation, reversing DQ-67 point 2 and leaving the A7 axis; its trial also mis-filed Ask
+under *Your own*); option 3 (the lens in description prose — DQ-67 point 1's rejection
+applies, and the trial found the emitted query shape-identical to the board query, the
+everyone's-asks feed the co-spec says does not exist); option 4 (drop the Ask record — the
+product keeps the in-app asking feature).
+
+**Left open, to be forced by an example:** the remaining OQ9(a) widenings (negation/block
+lists, AND-ed scopes, time windows); anything parameter-relative (DQ-71 — not a scope); the
+`by` half's absence from the choice list (free text a builder must know to supply — the
+option-1 trial's legibility finding); the scope-forgotten-at-authoring door (fill stays
+`input`-only); OQ9(b)'s caller-kept vs communal distinction (the sort mislabel has now been
+the right call once).
+
+### To apply
+
+- `../appspec-wizard` — lift `trial/dq68-opt1` commit `129f93b`'s four engine files
+  (`src/types/appspec.ts`, `src/templates/t16-method.ts`, `src/engine/engine.test.ts`,
+  `docs/replay-authoring.md`); typecheck + tests + replays green; the dq68 trial
+  worktrees/branches retired after lifting.
+- `notes/wizard-flow.md` § T16 — heading tag, intro sentence, the whole scope bullet (the
+  trial's drafted wording, with the second-wall pointer now naming DQ-71); update-log entry
+  in `archive/wizard-flow-updates.md`.
+- `schema/v0.md` — `methods[].scope.in.field` optional, the absent-field meaning, the
+  reference-typing rule.
+- `notes/open-questions.md` — OQ9(a) first widening recorded; OQ9(b) lean confirmed.
+- `notes/decisions-queue.md` — DQ-68 marked promoted, entry moved verbatim to
+  `archive/decisions-queue-resolved.md`; **DQ-71** (the parameter-relative second wall)
+  queued when the re-drive reaches it.
+- Re-drive #24 from step 129 (the option-1 trial session is the expected path): the scope
+  answer accepted, then the r12 method question walls → DQ-71; #24 stays `blocked` on
+  DQ-71; run record updated.

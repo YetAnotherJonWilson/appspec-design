@@ -10,36 +10,33 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-29._
+_Updated 2026-08-30._
 
-**Roadmap B is running in both roles, and its first two apps have each produced a Red.** The
-driving role took **#24, the "Demand" board**, through session one on 2026-08-29: rounds 1–2 placed,
-round 3 **walled** on *the asks aimed at my requests* → **DQ-68** (DQ-67's caller-relative `scope`
-matches a *field's values*; this read needs the caller's own *records themselves*). The
-runnable-when-unblocked loop ran end to end the same day: three option trials (1: widen the scope —
-builds, clears the wall in one answer, then meets a **second wall**, the supporter count following a
-merge, which is parameter-relative; 2: `computed` — emits, contradicts DQ-67 point 2; 3: prose —
-emits, the asks query shape-identical to the board query), a comparison, and a prepared ruling with
-five user-only questions — **DQ-68 is `under-review`**. The intake role split one raw note into
-**#25** (public mental-health community) and **#26** (private micro-communities, the first *group*
-Spaces app) and drafted **#27** (tech ↔ sites table); #25 was settled guess by guess (fixed
-divisions; Resource + Idea; a "this helped me" mark, no comments; no invites — moved to #26; no
-moderation; divisions → division page → my posts + settings; a `type` on resources) and **driven
-the same day — walled at step 47 → DQ-69**: an aggregation's return names one record type, and the
-division feed needs two interleaved, a per-row helped count, and a division-value parameter. Its
-loop also ran to the end: three trials (1: union return + per-row facet + field-value parameter —
-emitted, 172/172; 2: one read per type, no engine change — walled at placement, the flow has no
-per-row spot; 3: two queries merged by a widened union render — emitted, 177/177, and found the
-engine never enforced DQ-31's own-collections clause), comparison, and a prepared ruling with eight
-user-only questions — **DQ-69 is `under-review`**. All trials met three #25 co-spec gaps (no "pick a
-division" sentence; no shared time field for "newest first"; the mark button's per-row placement). One
-incidental finding queued as **DQ-70** (the engine accepts a `do-data` settings form as a
-`parameterizes` wire input; the prose says `do-ui`).
+**DQ-68 is ruled (2026-08-30) and fully propagated; #24 re-drove and hit its anticipated
+second wall.** The ruling, option 1: an aggregation's caller-relative scope may name the caller's
+**records themselves** — `in` with **no field** (absence is the marker) means "keep the gathered
+records whose `by` field points at one of my own records of that collection", with a
+reference-typing refusal (`by` must be a `reference` field targeting `in.dataTypeId`;
+`by:"author"` refused). The second wall was deliberately **not folded in** (ruling point 3).
+Propagation is complete: `decisions.md` entry; OQ9(a)'s first widening recorded and OQ9(b)'s
+over-inclusive sort confirmed; T16's heading/intro/scope bullet reworded (+ update-log entry);
+`schema/v0.md`; the engine lift from `trial/dq68-opt1` commit `129f93b` (four files — typecheck
+clean, **172/172** — sitting **uncommitted** in `../appspec-wizard` for the user's commit); the
+queue entry archived. **#24 re-drove the same day**: the old session archived
+(`sessions/archive/24-demand-sites.2026-08-29-dq68-wall.json`), 128 answers replayed
+floor-checked into a fresh canonical session, the ratified scope answer accepted at step 129 —
+then **walled at step 130 on the merge count** ("supporters of this request, plus of any request
+merged into it"), which is **parameter-relative** (follows `mergedInto` backwards from the
+request on the page) and outside any caller-relative scope → **DQ-71**, queued with full story
+and four options. **DQ-69** (#25's two-type division feed) stays `under-review` with its
+prepared block and eight user-only questions; **DQ-70** (the `do-data` wire input) stays queued.
 
-**Next action: rule DQ-68, then DQ-69 (and DQ-70), from the prepared blocks**; propagate; re-drive
-#24 from step 129 and #25 from step 46. In parallel: walk through #26 and #27 (and react to #23).
-Engine at `0ca910a`, 171 tests; trial worktrees under `../appspec-wizard-trials/` (dq68-opt1..3,
-dq69-opt1..3) stay until the rulings lift a winner. Roadmap D stays on the table.
+**Next action: rule DQ-69 (then DQ-70, DQ-71) from the prepared blocks**; commit the engine lift
+in `../appspec-wizard` (DQ-71 option trials and dq68-worktree retirement both wait on it); then
+#25 re-drives from step 46 and #24 from step 130. In parallel: walk through #26 and #27 (and
+react to #23). Engine working tree = `804ee8e` + the uncommitted DQ-68 lift, 172 tests; trial
+worktrees under `../appspec-wizard-trials/` (dq68-opt1..3 retire once the lift is committed;
+dq69-opt1..3 stay until DQ-69 is ruled). Roadmap D stays on the table.
 
 **Process (since 2026-08-26): runnable-when-unblocked.** `notes/roadmap.md` items carry
 **Blocked on:** lines (none = runnable now); a queued Red spawns option trials and ruling
@@ -48,13 +45,14 @@ preparation instead of only stopping work. Agents in `.claude/agents/`: `option-
 
 - **Examples:** #1–#18 and #20–#22 `complete` (#22 — the first driven app — emitted
   2026-08-28); #19 retired `out-of-scope` (DQ-44). **#23 `draft proposal`** (C6 Spaces
-  slice, awaiting reaction; not queued). **#24 `blocked`** (DQ-68) and **#25 `blocked`** (DQ-69) — the first two idea-list apps.
+  slice, awaiting reaction; not queued). **#24 `blocked`** (DQ-71, after the DQ-68 ruling cleared step 129) and **#25 `blocked`** (DQ-69) — the first two idea-list apps.
   **#26–#27 `draft proposal`** (intake 2026-08-29; not queued). The frozen Slate's history rows live in `archive/slate-history.md`.
 - **Coverage:** `notes/coverage-matrix.md` at **zero open debt** (#22 entered as a
   no-target-coverage row; first `methods[].scope` exercise noted).
-- **Open questions:** OQ1–OQ8 resolved; **OQ9 open** — grammar widenings wait for a forcing
-  example, and DQ-68 is the first one; the choice-list sliver carries the over-inclusive lean
-  (2026-08-29). Of
+- **Open questions:** OQ1–OQ8 resolved; **OQ9 open** — (a)'s first widening ratified
+  2026-08-30 (DQ-68: the records-themselves form; the rest still wait for forcing examples,
+  and parameter-relative reads are not scopes at all — DQ-71); (b)'s over-inclusive sort lean
+  confirmed by #24. Of
   OQ-flow-4 (evolution): field-addition (DQ-52), component-join (DQ-53), component-merge
   (DQ-57), provenance-attach (DQ-59), and method-input-fill (DQ-60) ratified; still stubbed:
   split/un-join, view revision, field edit/removal, the wholly-covered answer.

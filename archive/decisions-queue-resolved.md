@@ -4330,3 +4330,286 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
        one-to-many edge (a schema change) — not drafted.
     Any option: the co-spec's two gaps and the `input`-to-page-parameter observation are
     separate items; #22's completion, C4 step 4's done-gate, and roadmap B wait on this ruling.
+
+### DQ-68 — An aggregation's caller-relative scope can only match a *field's values*; "the asks aimed at my requests" needs to match the caller's own *records themselves*
+
+- **Raised by:** example #24 (the "Demand" board, the first idea-list app) — 2026-08-29, driven
+  session one. Session: `../appspec-wizard/sessions/24-demand-sites.json` (step 129,
+  `no-legal-answer`). The co-spec named this in advance as pressure point 2 ("DQ-67's `in` scope,
+  first exercise"). Run record and the floor verbatim: `examples/apps/24-demand-sites.md`
+  § *Run record — driven session 2026-08-29*.
+- **Status:** promoted → `decisions.md` 2026-08-30. **Resolution: option 1** — `in` may name a
+  collection with no field, meaning the caller's records themselves (match by record
+  identity); absence is the marker; the reference-typing refusal on `by` is in. The second
+  wall (the parameter-relative supporters-across-a-merge count) queued separately as DQ-71.
+- **Maps to:** **OQ9(a)** — the scope grammar's stopping point ("widenings wait for a forcing
+  example"; this is one) — and **OQ9(b)**, the caller-kept vs communal presentation of the
+  `scope in:` choices (the headers mislabeled the collection this read needed). Touches DQ-67
+  (the `scope` slot: `by` author-or-field, `in` a caller-owned collection's *field*), DQ-21/DQ-26
+  (collect vs derive), DQ-23 (`input`), DQ-60 (no forward references). No parked P-slot.
+- **What the run hit — the story from scratch.** The Demand board is a public board where
+  people post a **request** ("comedian X should come to Minneapolis", "someone should build this
+  app") and others **join** it to show demand. Each request is a record in its poster's own repo.
+  Two things can be *asked* of a request's owner: to **merge** a similar request into theirs, or
+  to **hand over ownership**. The co-spec (decision 6) makes an ask a small `Ask` record in the
+  *asker's* repo, pointing at the target request, and says the owner "sees asks aimed at any of
+  their requests and acts by hand." That read — *the asks aimed at my requests* — is the only way
+  an owner ever sees an ask; there is no everyone's-asks page.
+
+  So the read is: gather every `Ask` record across everyone's repos, and keep only the ones whose
+  `request` field points at **one of the caller's own Request records**. Rounds 1 and 2 of the
+  interview (the board, joining, updates, ownership grants, my-requests) were expressed and placed
+  cleanly. In round 3 the wizard reached the **method question** (T16) for this read — the step
+  where the builder describes the server-side query: name, kind, how it is served (an aggregation
+  across everyone, or a derivation), what it returns, its caller parameter, and — since DQ-67 —
+  its **scope**: "gather from everyone, or only from records whose author (or one of their fields)
+  is in one of YOUR OWN collections — and if so, which collection and which *field* of it holds the
+  allowed values?"
+
+  That last clause is the wall. DQ-67's scope grammar keeps records whose author or named field is
+  one of the **values of a field** in a collection the caller owns. #22's follows lens fit it
+  exactly: keep recommendations whose *author* is one of the values of my `Follow.person` field.
+  Here the thing to match is not a field's value but the **request record itself** — the Ask's
+  `request` reference points at a record, and no field of Request holds a record's own identity
+  (there is no id or uri field; the reference is to the record, not to a field). Every `scope in:`
+  choice the screen offered (`dt-request.title`, `.description`, `.kind`, `.status`,
+  `.mergedInto`, …) would have declared a false match. The one collection the screen labeled
+  *Your own* — `dt-ownership-grant.request` — is a different set (requests I was *granted*, not
+  requests I posted). The driver declared the wall rather than pick a lie.
+
+  The floor and the declared `need` are quoted verbatim in the run record. Round 4 (the remembered
+  default kind) was never entered; a second scoped-looking read — the supporter count following
+  `mergedInto` (pressure point 1) — was queued behind this one and has not reached its method
+  question.
+- **Options** (laid out, not recommended):
+  1. **Let `in` name a collection with no field — "the records themselves."**
+     `scope: { by: { field: "request" }, in: { dataTypeId: "dt-request" } }` (field absent) means:
+     keep Ask records whose `request` reference points at one of the caller's own Request
+     records — a match by record identity. A grammar widening of DQ-67's slot, exactly the kind
+     OQ9(a) says waits for a forcing example. First exercise of `by:{field}` too. Costs: the
+     schema entry (`in.field` becomes optional with a stated meaning), T16's clause and its choice
+     list (a per-collection "the records themselves" entry under each caller-owned type), engine
+     typing + refusal tests (the `by` side must then be a `reference` field to that same type — a
+     DQ-60-style rule), the flow prose. Ripple: OQ9(b)'s header sort put `dt-request` under *Shared*
+     because the board aggregates over it — the same type is both communal and caller-kept, the
+     case OQ9(b)'s lean already accepted; the presentation stays over-inclusive and sorted.
+  2. **Keep `in` field-only; serve the read as `computed` with `derivesFrom: [dt-ask, dt-request]`.**
+     No grammar change. Costs: it declares a plain collect as a derivation — the exact reading
+     DQ-67 rejected for #22 ("a query that returns existing records unchanged but fewer of them is
+     still an aggregation"); a future developer reading `computed` would be misled; the read leaves
+     the A7 aggregation axis. Ripple: reopens DQ-67's point 2.
+  3. **Keep `in` field-only; the lens goes into the method's description prose** ("returns the asks
+     aimed at the caller's own requests"), served `appview`, unscoped. No engine change; the run
+     would likely reach emission. Costs: the read's defining lens lives outside the vocabulary —
+     the reading DQ-67 declined for #22's follows lens (DQ-44's "honest plumbing, dishonest map").
+     Whether *this* lens is the app's identity the way #22's was (co-spec decision 6 makes it the
+     owner's only way to see asks) is the user's call. Ripple: a generator cannot build the read
+     from the document.
+  4. **Change the product, not the vocabulary: drop the Ask record** — co-spec decision 6's stated
+     fallback ("people ask out of band and the owner just sets the link"). The read disappears.
+     Costs: the merge/ownership *asking* feature; the user chose the ask record knowing this was
+     the fallback. Ripple: none in the schema; #24's co-spec changes; pressure point 1 (counting
+     across a merge) becomes the next method question on the floor. Not an engine option — a
+     co-spec edit, the user's alone.
+- **At stake.** Whether "the records the caller owns" is a first-class thing a scope can name.
+  Any app where someone owns a thing others point at, and needs to see what points at theirs —
+  replies to my posts, offers on my listing, RSVPs to my event, asks on my request — is this read.
+  Choosing 2 or 3 leaves every such app expressing its central read dishonestly or in prose;
+  choosing 1 widens a grammar that was deliberately kept minimal, on its first forcing example.
+  #25–#27 (drafted 2026-08-29) do not contain this read as drafted; a comments-on-my-posts view
+  would.
+- **What would resolve it.** A ruling on options 1–4. For 1: the exact grammar (field absent vs
+  an explicit marker), the `by`-side rule (must it be a `reference` to `in.dataTypeId`?), and the
+  T16 choice wording. Trials of 1–3 are runnable now (`option-trialist`, worktrees of
+  `../appspec-wizard`; re-drive from `sessions/24-demand-sites.json`); 4 is not trialable
+  without the user's co-spec change.
+- **Blocks:** #24 round 3 (asks, merge link, the merged-supporters count — pressure point 1 sits
+  behind it), round 4 (the default kind), and session two (the value-list edit) — the whole rest
+  of #24. Nothing else queued depends on it.
+- **Prepared for ruling (2026-08-29):**
+  - *The story, from scratch:* The Demand board (example #24) is a public notice board. Anyone
+    posts a **request** for something they want to exist ("comedian X should come to Minneapolis",
+    "someone should build this app"), and other people **join** it to show demand. Every request is
+    a record kept in its poster's own data store (their repo). Two things can be asked of a
+    request's owner: to **merge** a similar request into theirs, or to **hand over ownership**. The
+    product decision (co-spec decision 6) makes such an ask a small `Ask` record kept in the
+    *asker's* repo, pointing at the target request, and says the owner "sees asks aimed at any of
+    their requests and acts by hand". There is no everyone's-asks page, so that read is the only way
+    an owner ever sees an ask. The wizard had already expressed the board, joining, updates,
+    ownership grants and a my-requests page (rounds 1 and 2) and placed them on pages. In round 3 it
+    reached the **method question** (T16) for the read "see the asks aimed at my requests". That is
+    the step where the builder describes the server-side query behind a read that gathers records
+    from everyone's repos: its name; whether it is an **aggregation** (collect existing records
+    across everyone, `served:"appview"`) or a **derivation** (work out values present in no record,
+    `served:"computed"`); what it returns; its one caller parameter (`input`); and, since the ruling
+    on app #22 (DQ-67), its **scope**, a way to say "keep only the gathered records whose author, or
+    one named field, is one of the *values of a field* in a collection I own", as #22 kept
+    recommendations whose author was in the caller's own Follow list. Here the thing to match is
+    not a field's values but the caller's own Request **records themselves**: an Ask's `request`
+    field points at a whole record, and a record has no field holding its own identity. Every
+    "scope in:" choice on screen (Request.title, .kind, .status, .mergedInto, ...) would have
+    declared a false match, and the one collection the screen labelled "your own"
+    (OwnershipGrant.request) is a different set (requests granted to me, not posted by me). The
+    driver declared the wall at step 129 rather than pick a lie. Three option trials replayed the
+    128 accepted answers with the floor matching at every step and drove on from there.
+  - *Precedents:*
+    - 2026-06-08 DQ-21: the aggregation marker lives per query on the method (`served:"appview"`),
+      and the A7 coverage axis ticks on its presence. Options 1 and 3 keep the asks read on that
+      axis; option 2 takes it off.
+    - 2026-06-08 DQ-23: `input` is the one per-call caller parameter; static signature and runtime
+      data flow are separate things. All options leave this read's `input` absent (the subject is
+      whoever is asking); nothing in the vocabulary lets a query say "follow a link from the
+      parameter", which is the second wall below.
+    - 2026-06-13 DQ-26: `computed` marks a derivation that "derives values present in no source
+      record"; aggregation collects, computation derives. Option 2 contradicts the definition as
+      written.
+    - 2026-06-13 DQ-28: `derivesFrom` is a computed method's corpus, a static no-edge declaration
+      paired with `computed`, adopted to make a dependency visible. Option 2 borrows it for a read
+      that derives nothing; option 1 gives the widened scope the same static, no-edge properties
+      DQ-67 already gave it.
+    - 2026-07-03 DQ-44: the client-realizable-floor test, and the "honest plumbing, dishonest map"
+      rejection of a shape that left the app's core intent mapped to nothing in the graph. Bears on
+      option 1 (a record-identity match is checkable by a client that fetched the records; OQ9(a)
+      says the floor is met by construction) and against option 3 (the lens maps to prose).
+    - 2026-08-19 DQ-60: no forward references; `description` made authorable as content; the
+      revisit fill sets only an empty `input`. Option 1's proposed typing rule (the matching field
+      must be a reference to the named collection) is a DQ-60-style rule; under every option a scope
+      forgotten at authoring has no late door.
+    - 2026-08-28 DQ-67 point 1: which records the reader is served is declared shape, and prose was
+      rejected for #22 *because* the follows lens was the product's identity ("no everyone's view
+      exists"). Cuts against option 3 unless this lens is judged not the app's identity the way
+      #22's was; the co-spec's decision 6 makes it the owner's only way to see asks.
+    - 2026-08-28 DQ-67 point 2: records returned unchanged but fewer of them is still an
+      aggregation; `computed` was rejected as misleading a future reader. Option 2 reverses this
+      for the record-identity case.
+    - 2026-08-28 DQ-67 property 6: "minimal grammar now, grown per forcing example", each widening
+      passing the client-floor test. Pulls both ways on option 1: it is the widening the ruling
+      anticipated, and it is a widening of a grammar deliberately kept minimal.
+    - 2026-08-29 OQ9(a)/(b) leans (open, not ratified): widenings wait for a forcing example; the
+      scope choice list stays over-inclusive and sorted, never filtered. Option 1 is the first
+      forcing example; options 1 and 2 both show the sort mislabelling a collection (Request under
+      *Shared*; Ask re-filed under *Your own* once its read is `computed`).
+    - 2026-06-14 DQ-32 and 2026-08-17 DQ-62: a setting that drives a read uses the `parameterizes`
+      edge; the wire's input end is a `do-ui` input. Not about DQ-68's options; bears on the
+      incidental finding from option 2's trial (the engine accepted a `do-data` settings form as a
+      wire's input end and wrote the edge).
+    Two pulls in different directions: DQ-67's "minimal grammar" against its own "grown per
+    forcing example" clause, on option 1; and DQ-67's points 1 and 2 together close options 2 and
+    3 as they were framed for #22, so either depends on finding #24's read different from #22's.
+  - *Per option:*
+    1. **Widen the scope so `in` may name a collection with no field, meaning "the records
+       themselves"** (keep Ask records whose `request` points at one of the caller's own Request
+       records). Cost: `in.field` becomes optional with a stated meaning in the schema; a typing rule
+       (the `by` field must be a reference to `in.dataTypeId`; an author match is refused); one
+       "(the records themselves)" choice per caller-owned collection; flow prose; the first exercise
+       of `by:{field}`. Trial (`notes/trials/dq-68/option-1.md`): about 105 source and doc lines;
+       typecheck clean; 172 of 172 tests (two old header-sort expectations updated, one test
+       added); the wall clears in one accepted answer that reads exactly as the entry's example;
+       walled at the very next question (the second wall, below), so emission under option 1 was
+       never observed. Consistent with DQ-21/23/26/28, DQ-67 points 1 and 2 and its
+       grown-per-forcing-example clause; strains DQ-67's minimal-grammar line and the closed-top
+       growth discipline. At the screen: one more entry per collection ("Request (the records
+       themselves)") and a reworded clause; readable, but Request still sits under *Shared
+       collections*, and the `by` half (which field of Ask does the pointing) has never been a
+       choice on screen, only free text the builder must know to supply.
+    2. **Keep the grammar; declare the read a derivation** (`served:"computed"`,
+       `derivesFrom:["dt-ask","dt-request"]`, the rule in the description). Cost: a plain collect
+       declared as a derivation, the reading DQ-67 rejected for #22; reopens DQ-67 point 2; the
+       read leaves the A7 axis; `derivesFrom` is unvalidated (any strings accepted). Trial
+       (`option-2.md`): three lines of guidance text, no engine behaviour change (the payload was
+       always legal); 171 of 171; emitted at step 160 with 4 methods. Side effect: at the next
+       question Ask's fields re-sorted from *Shared* to *Your own* (a mislabel; the OQ9(b) sort
+       counts a type communal only when an `appview` method returns it). Consistent with DQ-28's
+       pairing; strains DQ-21, DQ-26 and DQ-67 point 2. At the screen: the same question with one
+       added sentence telling the builder to call it a derivation; the builder must hold two ideas
+       that pull against each other ("fewer records is a scope" and "fewer records by identity is a
+       derivation"); the relation is never captured as data.
+    3. **Keep the grammar; an unscoped `appview` query returning Ask, the rule in the
+       description.** Cost: the read's defining lens lives outside the vocabulary (DQ-67 point 1's
+       rejection, unless this lens is judged not the app's identity); a generator cannot build the
+       read from the document. Trial (`option-3.md`): zero source change; 171 of 171; emitted at
+       step 159 with 5 methods. Finding: stripped of descriptions the asks query is shape-identical
+       to the board query, so the shape alone reads as the everyone's-asks feed the co-spec says
+       does not exist. Consistent with DQ-21/26/28 and the closed-top line; strains DQ-67 point 1
+       and DQ-44's map test. At the screen: nothing changes; "gather from everyone" plus a sentence
+       is the obvious move, and nothing downstream signals that the sentence is now the only place
+       the rule lives. Legible at the moment of answering, illegible in its consequence.
+    4. **Drop the Ask record** (co-spec decision 6's stated fallback: people ask out of band and
+       the owner just sets the link). Cost: the in-app merge/ownership asking feature; the read
+       disappears; the user chose the Ask record knowing this fallback. Not trialed (it needs the
+       co-spec edit first). Touches no precedent; OQ9(a) keeps waiting for a forcing example. Round
+       3 would be re-entered with different intent, and the next method question is the second wall.
+    **The second wall, met under every option.** The supporter count that follows `mergedInto`
+    (r12, the co-spec's pressure point 1: "supporters of this request, plus of any request merged
+    into it") is relative to the **request on the page**, the query's parameter, not to the
+    caller's own records. No scope, widened or not, applies to it, and the vocabulary has no slot
+    for "follow a reference link from the parameter". Every trial reached this question next and
+    the outcome was purely driver judgment: option 1 walled; option 2 bound the existing
+    `getSupporters` (whose description still says "pointing at the given request", with no door to
+    revise it); option 3 authored a second `appview` query with the link-following in prose (the
+    supporters list then binds two methods and nothing asked which it renders). The entry's four
+    options do not address it, and a ruling on DQ-68 alone does not settle it; whether it is
+    folded into this ruling or queued on its own is the fifth question below.
+  - *What the evidence settles / does not settle:*
+    - Settles: option 1 is buildable at small size, typechecks, passes the suite, and clears this
+      wall in one answer; options 2 and 3 take #24 to an emitted document with a clean generation
+      gate (option 2 needs three lines of guidance for the route to be visible, option 3 nothing);
+      no option reaches the second wall with anything to offer; option 3's emitted method is
+      indistinguishable in shape from the board query; option 2 re-files Ask under *Your own*;
+      the engine accepts a `do-data` form as a wire's input end (incidental, independent of DQ-68).
+    - Does not settle: whether "the records the caller owns" belongs in the vocabulary; whether
+      this lens is the app's identity the way #22's was; whether record-identity matching is a
+      derivation; what a generator would build from any of the three documents (none was run);
+      whether the second wall needs a slot or stays prose; whether a `do-data` form may be a wire's
+      input end; the product question in option 4.
+  - *The questions only the user can answer:*
+    1. Is "the records I own in this collection" a thing an aggregation's scope may name, on the
+       first forcing example of a grammar kept minimal on purpose, or does the grammar stay put? If
+       it may: is a missing `field` the marker, and must the matching field be a reference to that
+       collection?
+    2. Is "the asks aimed at my requests" this app's identity the way "recommendations from people
+       I follow" was #22's (the co-spec makes it the owner's only way to see asks), so that prose
+       is the reading DQ-67 already declined, or is it a bounded read where a description sentence
+       is acceptable?
+    3. Does matching against records themselves differ from matching against a field's values
+       enough to call it a derivation here, reversing DQ-67's point 2 for this case?
+    4. Is losing the in-app asking feature (option 4) a product change you want?
+    5. The second wall: should "follow a link from the request on the page" be ruled now alongside
+       DQ-68 (link-following stays prose; or a parameter-relative slot is added; or binding the
+       existing query with a stale description is acceptable), or queued as its own decision when
+       #24 re-drives?
+  - *Propagation, per option:*
+    - **Option 1:** `notes/decisions.md` new entry (the DQ-68 ruling; OQ9(a)'s first widening with
+      #24 as the forcing example; OQ9(b)'s over-inclusive sort confirmed by a case where the
+      *Shared* entry was the right one); `notes/open-questions.md` OQ9(a) and (b) updated;
+      `notes/wizard-flow.md` § T16 (heading tag, intro, the whole scope bullet; draft at
+      `../appspec-wizard-trials/dq68-opt1/docs/proposed-flow-DQ-68-option-1.md`) plus an entry in
+      `archive/wizard-flow-updates.md`; `schema/v0.md` `methods[].scope` (`in.field` optional, its
+      meaning, the reference-typing rule); engine: lift `trial/dq68-opt1` commit `129f93b`
+      (`src/types/appspec.ts`, `src/templates/t16-method.ts`, `src/engine/engine.test.ts`,
+      `docs/replay-authoring.md`); all 18 fixture replays pass unchanged; re-drive #24 from step 129
+      (the trial session is the expected path to step 130, where the second wall needs an answer).
+    - **Option 2:** `notes/decisions.md` entry reopening DQ-67 point 2 (stating how record identity
+      differs from #22's case, or that the cost is taken); `notes/open-questions.md` OQ9(a) (the
+      grammar stays; the forcing example was routed around); `notes/wizard-flow.md` § T16
+      (`served`, `derivesFrom`, `scope` and engine bullets; draft at
+      `../appspec-wizard-trials/dq68-opt2/docs/proposed-flow-DQ-68-option-2.md`); `schema/v0.md`
+      comments on `served`, `derivesFrom` and `scope`; engine: `src/templates/t16-method.ts`
+      guidance from `trial/dq68-opt2` commit `88de1ce`, optionally `derivesFrom` validation and the
+      OQ9(b) sort rule; no replay breaks; #24's emitted document exists in that worktree
+      (`sessions/trial-24.appspec.json`) and would need a fixture and replay.
+    - **Option 3:** `notes/decisions.md` entry as a bounded exception to DQ-67 point 1;
+      `notes/open-questions.md` OQ9(a); `notes/wizard-flow.md` § T16 (the scope bullet's stopping
+      point and the engine bullet; draft at
+      `../appspec-wizard-trials/dq68-opt3/docs/proposed-flow-DQ-68-option-3.md`); `schema/v0.md`
+      `scope` comment ("`in` is field-only; a record-identity lens is description prose, which a
+      generator will not honor"); `docs/replay-authoring.md` T16 line; no engine, test or fixture
+      change; #24's emitted document exists in that worktree and would need a fixture and replay.
+    - **Option 4:** `examples/apps/24-demand-sites.md` co-spec (decision 6 flipped to its fallback;
+      the data sketch drops `Ask`; view 3 drops "asks aimed at them"); no `decisions.md`,
+      `open-questions.md`, flow, schema or engine change; DQ-68 marked dropped with the reason;
+      re-drive #24 from the round-3 "new line of thought" event, not from step 129.
+    - **Every option:** the second wall is the next question on the floor for #24 and needs either
+      a ruling here or its own queue entry; the `do-data` wire finding (DQ-62 / T11 species B say
+      `do-ui`; `src/templates/t15-group.ts` and `src/engine/engine.ts` accept `do-data`) is its own
+      queue item; `examples/queue.md` and `README.md` rows for #24.

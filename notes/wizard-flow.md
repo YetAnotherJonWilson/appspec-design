@@ -1093,17 +1093,20 @@ generated picker could never show one).
 - **Status:** authored-ahead 2026-07-03; the `realization:"implicit"` slot is **un-exercised** by any
   example (small coverage debt until a forcing example legitimately claims it).
 
-### T16 — Author an appview-aggregation or computed-derivation query method and bind it to its read  *(grounded — decisions.md 2026-06-08 / DQ-21 + DQ-23; extended 2026-06-13 / DQ-26 + DQ-28 for the computed case; extended 2026-08-28 / DQ-67 for the caller-scoped aggregation)*
+### T16 — Author an appview-aggregation or computed-derivation query method and bind it to its read  *(grounded — decisions.md 2026-06-08 / DQ-21 + DQ-23; extended 2026-06-13 / DQ-26 + DQ-28 for the computed case; extended 2026-08-28 / DQ-67 for the caller-scoped aggregation; widened 2026-08-30 / DQ-68 so the scope may name the caller's records themselves)*
 
 Fires when a `read` is served by a **server-side method** rather than a direct read of an
 owned/external type — two species: an **appview aggregation** (#6: "all reviews of a given place,
 aggregated across everyone" — collect/merge existing records) and a **computed derivation** (#9: "match
 my interests with similar users" — derive values present in no source record). The first template to
-author a `methods[]` node. An aggregation may additionally be **scoped to the caller's own records**
-(#22: "the recommendations for this movie written by people I follow" — every Recommendation record
-across everyone's repos, kept only where the record's author is one of the caller's own
-`Follow.person` values). Scoping is still *collecting*: the records come back as their authors wrote
-them, just fewer of them — so it stays the appview species, not a derivation.
+author a `methods[]` node. An aggregation may additionally be **scoped to the caller's own
+records** — either to the *values of a field* in one of the caller's collections (#22: "the
+recommendations for this movie written by people I follow" — every Recommendation record across
+everyone's repos, kept only where the record's author is one of the caller's own `Follow.person`
+values), or to the caller's *records themselves* (#24: "the asks aimed at my requests" — every
+Ask record across everyone's repos, kept only where its `request` reference points at one of the
+caller's own Request records). Scoping is still *collecting*: the records come back as their
+authors wrote them, just fewer of them — so it stays the appview species, not a derivation.
 
 - **Trigger:** a `read` requirement whose data arrives via a server-side method, reached from **T6's
   read-serving follow-up** (finding 13, 2026-07-26): *gathered across everyone* routes here as the
@@ -1138,32 +1141,47 @@ them, just fewer of them — so it stays the appview species, not a derivation.
     `getRecommendations.derivesFrom = [dt-follow, dt-rating]`. A **pure static declaration** — the
     corpus is read server-side by the engine (access is implementation), so it needs **no**
     `parameterizes` edge. Keeps the read-appview + appview → computed data-flow visible.
-  - **scope** (`select-from-prior`, optional, **only when `served:"appview"`** — DQ-67): the
-    aggregation's **caller-relative corpus scope** — "keep only the aggregated records whose
-    *\<by\>* is a value of the *caller's own* *\<in.dataTypeId\>.\<in.field\>*". Two parts:
+  - **scope** (`select-from-prior`, optional, **only when `served:"appview"`** — DQ-67, widened
+    2026-08-30 / DQ-68): the aggregation's **caller-relative corpus scope** — "keep only the
+    aggregated records whose *\<by\>* is in the *caller's own* *\<in\>*". Two parts:
     **by** — which property of each aggregated record is matched: `"author"` (the repo that
     wrote it — the record's owner DID) or `{ field }` (a named field of the returned type);
-    **in** — which of the caller's own collections holds the allowed values, as
-    `{ dataTypeId, field }`. #22's follows lens: `getMovieRecommendations.scope = { by:
-    "author", in: { dataTypeId: dt-follow, field: person } }`. The wizard asks it as the
-    aggregation's one extra sub-question — *does this gather from everyone, or only from
-    records whose author (or a field) is in one of your own collections — which collection,
-    which field?* — and offers the caller-owned collections' fields as the select-from-prior
-    set, sorted under two headers — *Your own collections* and *Shared collections* (an
-    appview method returns the type, or a read over it was declared aggregated and its
-    method question is on the floor or pending). A sort, never a filter (the OQ9(b) lean):
-    topology alone cannot tell Follow from Movie, and one type can be both, so every entry
-    stays offered. Leaving the scope unset means "from everyone"
-    (the #6 / round-1 catalogs). Like
-    `derivesFrom`, a **pure static declaration**: the caller's collection is read server-side
-    by the engine for whoever is asking, so it needs **no** `parameterizes` edge and is
-    distinct from `input` (the one per-call parameter, DQ-23 — #22's scoped queries still take
-    the movie as `input`). Refused when `served` is not `appview` (the slot pairs with the
-    aggregation marker as `derivesFrom` pairs with `computed`), when `in` names a type not yet
-    modeled (the DQ-60 no-forward-reference rule — model the collection first, or author the
-    method later), when `in.dataTypeId` is not a collection the caller owns (single-writer), or
-    when either side names a field the type does not carry. The matching *algorithm* (DID
-    comparison, handle resolution, case) is implementation, like the merge itself.
+    **in** — which of the caller's own collections holds the allowed set, in one of two forms:
+    `{ dataTypeId, field }` — the allowed set is that **field's values** across the caller's
+    records of that type — or `{ dataTypeId }` alone — the allowed set is the caller's **records
+    themselves**, matched by record identity. #22's follows lens is the field form:
+    `getMovieRecommendations.scope = { by: "author", in: { dataTypeId: dt-follow, field: person } }`.
+    #24's asks-aimed-at-my-requests lens is the records form: `getAsksForMyRequests.scope =
+    { by: { field: request }, in: { dataTypeId: dt-request } }` — keep Ask records whose
+    `request` reference points at one of the caller's own Request records. The records form has a
+    typing rule (the DQ-60 mirror for references): `by` must be `{ field }`, and that field of the
+    returned type must be a `reference` whose `refTarget` is `in.dataTypeId` — an author is a DID
+    and can never be one of the caller's records, and a non-reference field cannot point at one.
+    The wizard asks it as the aggregation's one extra sub-question — *does this gather from
+    everyone, or only from records whose author (or a field) is in one of your own collections —
+    which collection, and does the match run against one of its fields' values or against the
+    records themselves (a record that points at one of your own records)?* — and offers, per
+    caller-owned collection, one *the records themselves* entry followed by that collection's
+    fields as the select-from-prior set, sorted under two headers — *Your own collections* and
+    *Shared collections* (an appview method returns the type, or a read over it was declared
+    aggregated and its method question is on the floor or pending). A sort, never a filter (the
+    OQ9(b) lean): topology alone cannot tell Follow from Movie, and one type can be both — #24's
+    Request is the board's communal pool *and* the collection whose records-themselves the asks
+    read scopes to, so it sorts under *Shared* while being the right answer — so every entry stays
+    offered. Leaving the scope unset means "from everyone" (the #6 / round-1 catalogs). Like
+    `derivesFrom`, a **pure static declaration**: the caller's collection is read server-side by
+    the engine for whoever is asking, so it needs **no** `parameterizes` edge and is distinct from
+    `input` (the one per-call parameter, DQ-23 — #22's scoped queries still take the movie as
+    `input`; #24's asks read takes none, its subject being the ambient caller). Refused when
+    `served` is not `appview` (the slot pairs with the aggregation marker as `derivesFrom` pairs
+    with `computed`), when `in` names a type not yet modeled (the DQ-60 no-forward-reference rule —
+    model the collection first, or author the method later), when `in.dataTypeId` is not a
+    collection the caller owns (single-writer), when a named `in.field` or `by.field` is one the
+    type does not carry, or — records form — when `by` is `"author"` or names a field that is not a
+    `reference` to `in.dataTypeId`. What the scope does **not** say: anything relative to the
+    `input` parameter (a corpus that follows a link *from the selected record* — #24's supporters
+    across a merge — is not a scope; queued as DQ-71). The matching *algorithm* (DID comparison,
+    AT-URI comparison, handle resolution, case) is implementation, like the merge itself.
   - **engine location** (`select-from-prior`/`closed-choice` — DQ-26, **re-resolved 2026-06-22**): a
     computed engine is a **callable service**, not a fetched template. Default = the app's **own
     appview/engine** — leave `servedBy` **unset** (`first-party`; the algorithm is implementation,

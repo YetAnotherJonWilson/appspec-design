@@ -326,3 +326,30 @@ was declared from the question's own presentation alone.
 **Never reached:** round 4 (the Settings singleton and the default-kind `parameterizes` edge, DQ-32);
 round 3's components (the ask form, the merged marking, the asks list on the my-requests page); the
 merge-count method (pressure point 1); the generation gate; session two (pressure point 6).
+
+## Run record — re-drive 2026-08-30: **wall** (pressure point 1 → **DQ-71**, queued 2026-08-30)
+
+The DQ-68 ruling (option 1, ratified 2026-08-30: a scope's `in` may name a collection with no
+field, meaning the caller's records themselves, with the reference-typing refusal) was lifted
+onto the engine (`trial/dq68-opt1` commit `129f93b`'s four engine files; typecheck clean,
+172/172). The walled 2026-08-29 session moved to
+`sessions/archive/24-demand-sites.2026-08-29-dq68-wall.json`; its 128 accepted answers were
+replayed into a fresh canonical `sessions/24-demand-sites.json`
+(`sessions/replay-from-transcript.ts`, the option-1 trial's floor-check harness, now generic)
+— floor matched at every step.
+
+- **Step 129 (T16 / r13, the asks read):** the ratified records-themselves form accepted in one
+  answer — `getAsksForMyRequests`, `served:"appview"`, returns `dt-ask` list, no `input`,
+  `scope: { by: { field: "request" }, in: { dataTypeId: "dt-request" } }`. The wall DQ-68
+  cleared is cleared on main, exactly as the option-1 trial predicted.
+- **Step 130 (T16 / r12, the merge-count read):** **wall**, `no-legal-answer` — pressure
+  point 1, as every DQ-68 trial foresaw. "Supporters of this request, plus of any request
+  merged into it" is relative to the query's `input` parameter (the request on the page), not
+  to the caller's own records; no scope (the records-themselves form included) can say it, and
+  binding `getSupporters`, a new prose-described method, or `computed` each mis-declares. The
+  verbatim need is in the session's `wall` block. Queued as **DQ-71** per the DQ-68 ruling's
+  point 3 (its own decision, not folded in).
+
+**Still never reached:** round 4 (the Settings singleton and the default-kind `parameterizes`
+edge, DQ-32); round 3's components (the ask form, the merged marking, the asks list on the
+my-requests page); the generation gate; session two (pressure point 6).

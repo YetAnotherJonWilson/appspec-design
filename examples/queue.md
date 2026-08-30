@@ -58,7 +58,7 @@ example for the merge sliver of OQ-flow-4.
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
 | 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` |
 | 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `complete` (emitted 2026-08-28 on the post-DQ-67 engine; coverage entered) |
-| 24 | "Demand" board — the first idea-list app (roadmap B); two driven sessions, the second expected to wall on a value-list edit | `apps/24-demand-sites.md` (idea: `ideas/24-demand-sites.md`) | `blocked` (session one walled 2026-08-29 at round 3 → **DQ-68**; rounds 1–2 placed) |
+| 24 | "Demand" board — the first idea-list app (roadmap B); two driven sessions, the second expected to wall on a value-list edit | `apps/24-demand-sites.md` (idea: `ideas/24-demand-sites.md`) | `blocked` (DQ-68 ruled 2026-08-30; re-driven, walled at step 130 on the merge count → **DQ-71**) |
 | 25 | Mental-health community — public, divisions by concern, resources + ideas + "this helped me", default division (roadmap B; from the split of one raw note with #26) | `apps/25-mental-health-community.md` (idea: `ideas/25-mental-health-community.md`) | `blocked` (agreed and driven 2026-08-29; walled at step 47 on the two-type feed → **DQ-69**) |
 
 ## Next up
@@ -66,18 +66,25 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Two Reds are open, both prepared; one small one queued — nothing runs until the user
-rules.** **DQ-68** (#24's "asks aimed at my requests": the caller-relative scope
-matches a field's values, this read needs the caller's own records themselves) is `under-review`:
-three options trialed, compared, and prepared with five user-only questions (block in
-`notes/decisions-queue.md`; `notes/trials/dq-68/`). **DQ-69** (#25's division feed: an aggregation
-returns one record type; this page needs two interleaved, a per-row count, and a field-value
-parameter) is `under-review`: three options trialed (1 and 3 emitted; 2 walled at placement
-on the per-row count), compared, and prepared with eight user-only questions (`notes/trials/dq-69/`).
-**DQ-70** (the engine accepts a `do-data` settings form as a `parameterizes` wire input; the prose
-says `do-ui`) is queued, small, no trials. **Next action: the user rules DQ-68 then DQ-69** (and
-DQ-70) from the prepared blocks; each ruling propagates into schema + flow, then #24 re-drives from
-step 129 and #25 from step 46. Both apps are `blocked`. **Intake:** #26 (`apps/26-private-micro-communities.md`,
+**DQ-68 is ruled and propagated; one prepared Red awaits ruling, plus two smaller queued
+items.** **DQ-68** (#24's "asks aimed at my requests") was ruled 2026-08-30, option 1: a scope's
+`in` may name a collection with **no field**, meaning the caller's *records themselves* (absence
+is the marker), with the reference-typing refusal on `by`. Propagated in full: `decisions.md`
+entry; OQ9(a)'s first widening + OQ9(b)'s lean confirmed; T16 flow prose + update-log entry;
+`schema/v0.md`; engine lift from `trial/dq68-opt1` (`129f93b`'s four files, typecheck clean,
+172/172 — uncommitted in `../appspec-wizard`, awaiting the user's commit); queue entry archived.
+#24 re-drove the same day (old session → `sessions/archive/…dq68-wall.json`; 128 answers
+replayed, floor-checked): the ratified scope answer accepted at step 129, then **walled at step
+130 on the merge count** ("supporters of this request, plus of any request merged into it" —
+parameter-relative, which no caller-relative scope can say) → **DQ-71**, queued per the ruling's
+point 3. **Next action: the user rules DQ-69** (#25's division feed: an aggregation returns one
+record type; this page needs two interleaved, a per-row count, and a field-value parameter) —
+`under-review`: three options trialed (1 and 3 emitted; 2 walled at placement on the per-row
+count), compared, and prepared with eight user-only questions (`notes/trials/dq-69/`) — then
+DQ-70 (the `do-data` wire input; small, no trials) and DQ-71 (fresh; option trials wait until
+the engine lift is committed, since any #24 re-drive replays the ratified step-129 scope
+answer — the dq68 trial worktrees also retire after that commit). Both apps stay `blocked`.
+**Intake:** #26 (`apps/26-private-micro-communities.md`,
 the first *group* Spaces app — now also carrying invites, moved out of #25; sequenced behind #23 or
 in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting the one-guess-at-a-time
 walkthrough that settled #25; #23 still awaits reaction. Shared surfaces are written only at

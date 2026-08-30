@@ -18,7 +18,12 @@ This file holds questions without a natural home elsewhere.
   scope, positive form, `by` author-or-field with only `author` exercised. Two slivers
   stay open. **(a) Grammar widenings:** negation / block lists ("not from people I
   block"), several scopes AND-ed, time windows, non-author `by` in practice — each waits
-  for a forcing example. (A scope is a request-time restriction over records the client
+  for a forcing example. **First widening ruled in 2026-08-30 (DQ-68, forced by #24's
+  "asks aimed at my requests"):** `in` may name a collection with no field, meaning the
+  caller's *records themselves*, matched by record identity; `by:{field}` is now exercised,
+  with a reference-typing refusal. The remaining widenings (negation, AND-ed scopes, time
+  windows — and anything *parameter*-relative, which is not a scope at all: DQ-71) still
+  wait. (A scope is a request-time restriction over records the client
   fetches anyway, so the DQ-44 client-realizable-floor test is met by construction; it is
   not a gate here.)
   **(b) The caller-kept vs communal distinction:** in this framework "everyone's records"
@@ -31,7 +36,9 @@ This file holds questions without a natural home elsewhere.
   **Lean (2026-08-29):** leave the choice list over-inclusive — do not filter it by a
   derived communal-vs-caller-kept test (e.g. "no appview method returns this type"), since
   a public-block-list app makes one type both; a long list containing the right entry beats
-  a short one that might exclude it.
+  a short one that might exclude it. **Confirmed 2026-08-30 (DQ-68):** #24's Request is the
+  board's communal pool *and* the collection whose records-themselves the asks read scopes
+  to — it sorts under *Shared* while being the right answer; a filter would have hidden it.
 
 ## Resolved (index)
 

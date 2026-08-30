@@ -583,3 +583,23 @@ question beside the unchanged flat `choices`; computed option sets now also rece
 pending worklist; T16's `scopeChoiceGroups`; tests. #22 re-driven from its saved 317-step
 transcript: floor matched throughout, document byte-identical.
 
+
+## 2026-08-30 — T16's scope gains the records-themselves form (DQ-68)
+
+The caller-relative `scope` (DQ-67) could only match a *field's values* in a caller-owned
+collection; #24's "asks aimed at my requests" — keep Ask records whose `request` reference
+points at one of the caller's own Request records — forced OQ9(a)'s first widening. `in` may
+now name a collection with **no field**: `{ dataTypeId }` alone means the caller's **records
+themselves**, matched by record identity; absence is the marker, no explicit token. Typing rule
+(the DQ-60 mirror for references): `by` must then be `{ field }`, and that field of the returned
+type must be a `reference` whose `refTarget` is `in.dataTypeId` — `by:"author"` and
+non-reference fields are refused. First exercise of `by:{field}`. The choice list gains one
+*the records themselves* entry per caller-owned collection, placed before that collection's
+fields under the unchanged OQ9(b) two-header sort (confirmed over-inclusive by the same run:
+#24's Request sorts under *Shared* — the board's communal pool — while being the right answer).
+The heading tag, the intro's scoped-records sentence, and the whole scope bullet were reworded;
+the revisit bullet is unchanged (a scope still has no late door). What a scope does **not** say
+is now stated in the bullet: nothing relative to the `input` parameter — #24's
+supporters-across-a-merge count is not a scope and queued as its own decision (DQ-71). Engine:
+lifted from `trial/dq68-opt1` commit `129f93b` (`src/types/appspec.ts`,
+`src/templates/t16-method.ts`, `src/engine/engine.test.ts`, `docs/replay-authoring.md`).
