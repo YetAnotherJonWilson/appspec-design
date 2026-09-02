@@ -56,6 +56,30 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-01 — The reads refactor ratified from the AppView conversation; memorialized, implementation trial queued as roadmap F
+
+A design conversation (2026-08-30 → 09-01) that began as "what is the relationship between
+our aggregating examples and AppViews?" ended in a ratified schema direction. The path: the
+`served:"appview"` vs `read-appview` distinction re-derived (contract we publish vs contract
+we consume); a forcing thought experiment — a hypothetical **Bluesky composer** that both
+writes posts and reads the timeline — showed one `topology` value per type cannot describe
+write+read of the same type; a from-scratch factoring proposed (writes are uniform, reads
+declare **returns / from / answeredBy**); three full re-expressions as evidence — **#9** (all
+three service shapes survive; the follow list found misdescribed — honestly `from:"self"`),
+**#24** (DQ-68's scope transplants verbatim; the field-value filter and DQ-71 carry over
+untouched), **#2** (`multi-writer-merge` decomposes into `from:{set}` + `mergeIdentity`; the
+spec was found silent on whose repos the set is). The user corrected #2's membership to
+invite-based (data-derived, owner-consented — forcing the input-relative set grammar, the
+same shape DQ-71 needs) and then, on the set grammar, that literal and deploy-configured
+member sets stay legal alongside data-derived. **Ratified with three sequencing rulings:**
+ratify now and trial the implementation; DQ-71 stays queued; #2's successor example names
+both membership models. Memorialized: `notes/reads-refactor.md` (new — target shape, old→new
+map, evidence, ripple checklist), `decisions.md` § 2026-09-01 + index line, DQ-71 status
+note, OQ9 pointer, roadmap item **F** (`active`, runnable now). Deliberately NOT touched,
+per the ruling's own To-apply: `schema/v0.md`, `notes/wizard-flow.md`, fixtures, replays,
+engine — the recorded sync exception until the trial lands. No queued Red was ruled; no app
+status moved.
+
 ### 2026-08-30 — DQ-68 ruled and propagated; #24 re-driven to DQ-71; the DQ-71 loop run; DQ-71 partially ruled, co-spec amended
 
 Walked the user through DQ-68's prepared block; ruled **option 1** (the records-themselves

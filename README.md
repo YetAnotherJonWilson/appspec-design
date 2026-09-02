@@ -10,36 +10,37 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-08-30._
+_Updated 2026-09-01._
 
-**DQ-68 is ruled and fully propagated; DQ-71 — the wall behind it — is mid-ruling.** DQ-68
-(ruled 2026-08-30, option 1): an aggregation's caller-relative scope may name the caller's
-**records themselves** — `in` with **no field** means "keep the gathered records whose named
-reference field points at one of my own records of that collection", with a typing refusal
-(the field must be a `reference` to the named collection; `by:"author"` refused). Propagated in
-full — `decisions.md`, OQ9(a)/(b), T16 flow prose, `schema/v0.md`, the four engine files copied
-from the winning trial and committed by the user as `84ed98a` — and #24 re-drove the same day:
-the ratified answer accepted at step 129, then **walled at step 130** on the merge-crossing
-supporter count ("supporters of this request, plus of any request merged into it" — relative to
-the page's request, which no caller-relative scope can say) → **DQ-71**. The loop then ran
-DQ-71 end to end: three option trials — **all three emitted, #24's first emissions** (a
-parameter-relative `inputFollows` slot; the rule in prose; binding the stale `getSupporters`) —
-a verified comparison, and a prepared block with six user-only questions.
+**The reads refactor is ratified (2026-09-01) — the schema's next structural move, trial-first.**
+Out of a design conversation about AppViews, a forcing thought experiment — a hypothetical app
+that both **writes** Bluesky posts and **reads** the network timeline — showed that one
+`topology` value per data type cannot describe writing and reading the same type. Ratified:
+`topology` leaves the data type (types keep shape and identity only); **every read declares**
+what it returns, whose repos it draws from (`from`: self — the unmarked default — / a listable
+set / the whole network), and who answers it (`answeredBy`: the client, a contract declared in
+the spec, or an external API merely called); writes need no construct; `multi-writer-merge`
+decomposes into `from:{set}` + `mergeIdentity`; the member-set grammar admits literal /
+deploy-configured / data-derived forms, the last able to follow fields from the read's `input`
+record (the DQ-71 shape). Full target shape, old→new map, and the evidence (re-expressions of
+#9, #24, #2) live in **`notes/reads-refactor.md`**; the ruling is `decisions.md` § 2026-09-01.
+**Sequencing ruled by the user:** nothing lands on the schema/flow pair, fixtures, or engine
+until an implementation trial (roadmap **F**, runnable now) reports; **DQ-71 stays queued**
+(the refactor homes its construct but does not rule it); #2's successor example (invite-based
+membership) has both candidate models named, its co-spec to decide.
 
-**DQ-71 is partially ruled and paused on a co-spec amendment.** The user answered prepared
-question 1 — a rule belongs in a form a machine can read when that is what lets a generator
-build a working app unaided (a principle to be stated in the eventual `decisions.md` entry) —
-then amended #24's decision 6: merges are recorded in **both** records (`mergedInto` on the
-absorbed request, a `mergedFrom` list on the absorbing one), for consent and so a page can
-follow the absorbing record's own links instead of searching everyone's records. That
-supersedes the trials' backward-searching shape.
+**The three open Reds are unchanged.** DQ-71 remains partially ruled and paused on #24's
+co-spec amendment (merges recorded in both records; open points: chains, and whether the count
+needs both sides to agree) with a forward-form re-trial next; DQ-69 is prepared (eight
+user-only questions, three trials compared); DQ-70 is small, no trials needed. When ruling
+DQ-69, note its options grow T16's method vocabulary, which the refactor later re-homes into
+the read construct — the ruling transfers, but it is made in v0 terms.
 
-**Next action: settle the amendment's two open points** (chains; whether the count needs both
-sides to agree), **re-trial the slot in forward form, and finish DQ-71's questions; rule DQ-69**
-(prepared, eight questions) **and DQ-70**. Then #25 re-drives from step 46 and #24 from step
-130. In parallel: walk through #26 and #27 (and react to #23). Engine at `84ed98a`, 172 tests;
-dq69-opt1..3 worktrees stay until DQ-69's ruling; the dq68 and dq71 worktrees are removed
-(DQ-71's reports kept in `notes/trials/dq-71/`). Roadmap D stays on the table.
+**Next action: settle DQ-71's two open co-spec points, then its forward re-trial; rule DQ-69
+and DQ-70.** Then #25 re-drives from step 46 and #24 from step 130. Runnable in parallel: the
+reads-refactor implementation trial (roadmap F); intake walkthroughs for #26 and #27 (and
+reacting to #23). Engine at `84ed98a`, 172 tests; dq69-opt1..3 worktrees stay until DQ-69's
+ruling. Roadmap D stays on the table.
 
 **Process (since 2026-08-26): runnable-when-unblocked.** `notes/roadmap.md` items carry
 **Blocked on:** lines (none = runnable now); a queued Red spawns option trials and ruling
@@ -59,11 +60,14 @@ preparation instead of only stopping work. Agents in `.claude/agents/`: `option-
   OQ-flow-4 (evolution): field-addition (DQ-52), component-join (DQ-53), component-merge
   (DQ-57), provenance-attach (DQ-59), and method-input-fill (DQ-60) ratified; still stubbed:
   split/un-join, view revision, field edit/removal, the wholly-covered answer.
-- **Decisions queue:** **DQ-68 and DQ-69 `under-review`** (both prepared), **DQ-70 queued** (wire-input discrepancy); DQ-1..67 ruled (`notes/decisions.md`, index
-  at top).
+- **Decisions queue:** **DQ-69 and DQ-71 `under-review`** (both prepared; DQ-71 partially
+  ruled, paused on the co-spec amendment), **DQ-70 queued** (wire-input discrepancy);
+  DQ-1..68 ruled (`notes/decisions.md`, index at top).
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20),
-  **in sync with the decisions as of 2026-08-29**. The flow doc's dated update log lives in
-  `archive/wizard-flow-updates.md` (new entries append there).
+  **in sync with the decisions as of 2026-08-30, with one recorded exception:** the
+  2026-09-01 reads-refactor ruling deliberately leaves the pair untouched until its
+  implementation trial lands (its own To-apply clause; `notes/reads-refactor.md`). The flow
+  doc's dated update log lives in `archive/wizard-flow-updates.md` (new entries append there).
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–4 **done**: the replay suite is complete (replays #1–#3,

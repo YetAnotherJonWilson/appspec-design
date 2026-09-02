@@ -400,6 +400,11 @@ linked OQ/P, without replaying the run.
   revise-or-retire-a-method door, the DQ-70 reproduction, the screen-legibility readings) carry
   over; their built shapes do not. The dq71 trial worktrees/branches are removed (2026-08-30).
   Prepared questions 2, 4, 5, 6 remain open; question 3 is now the co-spec's open point (a).
+  **2026-09-01: stays queued through the reads refactor** (ratified that day — `decisions.md`
+  § 2026-09-01, `notes/reads-refactor.md`): the refactor's set grammar is required to support
+  corpus expressions that start at the `input` record and follow declared fields — the shape
+  option 1 needs — so the construct's future home moves, but nothing here is ruled; the user
+  explicitly declined to resolve this entry as a side effect.
 - **Maps to:** OQ9(a)'s boundary — this is *not* a scope widening: a scope is caller-relative
   ("one of YOUR OWN collections") and this lens is **parameter-relative** (relative to the
   record the query's `input` selected). Touches DQ-67 (points 1 and 2 — declared shape vs

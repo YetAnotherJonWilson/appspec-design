@@ -23,7 +23,10 @@ This file holds questions without a natural home elsewhere.
   caller's *records themselves*, matched by record identity; `by:{field}` is now exercised,
   with a reference-typing refusal. The remaining widenings (negation, AND-ed scopes, time
   windows — and anything *parameter*-relative, which is not a scope at all: DQ-71) still
-  wait. (A scope is a request-time restriction over records the client
+  wait. **Note (2026-09-01):** the ratified reads refactor (`decisions.md` § 2026-09-01,
+  `notes/reads-refactor.md`) gives parameter-relative corpus expressions a future home — its
+  set grammar must be able to start at a read's `input` record and follow declared fields —
+  but DQ-71 stays queued and owns that ruling. (A scope is a request-time restriction over records the client
   fetches anyway, so the DQ-44 client-realizable-floor test is met by construction; it is
   not a gate here.)
   **(b) The caller-kept vs communal distinction:** in this framework "everyone's records"

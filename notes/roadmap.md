@@ -329,3 +329,20 @@ data).
 The residual one-off items are already tracked in `examples/queue.md` (*Next up*: the optional
 accordion tick, dormant `widgets[]`, procedure `output`, the DQ-7 curated-promotion pathway).
 They stay tracked there; listed here only so this file's picture of "what's left" is complete.
+
+## F. The reads refactor — implementation trial — `active` (ratified 2026-09-01; trial unstarted)
+
+**Blocked on:** nothing — runnable now.
+
+The ratified schema direction (`decisions.md` § 2026-09-01; target shape, old→new map, and
+ripple checklist in **`notes/reads-refactor.md`**): `topology` leaves the data type and every
+read declares what it returns, whose repos it draws from, and who answers it. Ratify-then-
+trial was the user's explicit sequencing — the direction is decided, but nothing lands on
+main (schema, wizard-flow, fixtures, replays, engine) until an option-trial-style worktree of
+`../appspec-wizard` builds it, mechanically re-expresses the fixtures per the note's map, and
+drives one fresh probe app (the Bluesky composer — the one shape v0 cannot express at all).
+The trial's report is evidence for a final go/no-go on landing, per the standing
+nothing-speculative-on-main rule. Neighbors: DQ-71 (queued; its future home is this
+refactor's set grammar, its ruling its own), DQ-69 (the field-value filter is untouched by
+the refactor), the #2 successor example (invite-based membership; two candidate models named
+in the note, its co-spec decides).

@@ -66,18 +66,19 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Three Reds are open; nothing runs until the user rules.** **Next action: settle DQ-71's two
-open co-spec points, then its re-trial.** The user partially ruled DQ-71 on 2026-08-30 —
-prepared question 1: a rule belongs in a form a machine can read when that lets a generator
-build a working app unaided — and amended #24's co-spec decision 6: merges are now recorded in
-**both** records (`mergedInto` on the absorbed request, a `mergedFrom` list on the absorbing
-one), superseding the shape all three DQ-71 trials built against. Open before the re-trial:
-chains (A merged into B, B into C — does C count A's supporters?) and whether the count needs
-both sides to agree (`notes/decisions-queue.md` § DQ-71 status; dq71 worktrees removed, reports
-kept in `notes/trials/dq-71/`). Then **rule DQ-69** (#25's division feed — `under-review`,
-three options trialed, compared, prepared with eight user-only questions,
-`notes/trials/dq-69/`) and **DQ-70** (the `do-data` wire input; small, no trials). After the
-rulings: #25 re-drives from step 46, #24 from step 130. Both apps stay `blocked`.
+**Three Reds are open; no example runs until the user rules.** **Next action: settle DQ-71's
+two open co-spec points, then its forward-form re-trial.** DQ-71 is partially ruled
+(2026-08-30) and #24's co-spec decision 6 amended (merges recorded in both records); open:
+chains, and whether the count needs both sides to agree (`notes/decisions-queue.md` § DQ-71;
+reports in `notes/trials/dq-71/`). Then **rule DQ-69** (#25's division feed — prepared, eight
+user-only questions, `notes/trials/dq-69/`; note its options grow T16, which the ratified
+reads refactor later re-homes — the ruling transfers, but it is made in v0 terms) and
+**DQ-70** (the `do-data` wire input; small, no trials). After the rulings: #25 re-drives from
+step 46, #24 from step 130; both stay `blocked`. **Runnable now, in parallel:** the
+**reads-refactor implementation trial** — ratified 2026-09-01 (`decisions.md` § 2026-09-01;
+target shape, evidence, and ripple checklist in `notes/reads-refactor.md`), roadmap item
+**F**: build in a worktree of `../appspec-wizard`, re-express the fixtures per the note's
+map, drive the Bluesky-composer probe; nothing lands on main until the trial reports.
 **Intake:** #26 (`apps/26-private-micro-communities.md`,
 the first *group* Spaces app — now also carrying invites, moved out of #25; sequenced behind #23 or
 in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting the one-guess-at-a-time

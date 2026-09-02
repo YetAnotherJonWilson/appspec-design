@@ -92,6 +92,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-27 — DQ-66: navigation waits for placement and re-asks on growth — seventh ordering invariant (a queued T10 waits while any T20 is pending); T10 loses its once-ever key and re-fires when the set of top-level views grows, proposing the current menu plus the new page (a re-answer supersedes the menu whole; declining leaves it untouched; drill-down detail views excluded from the default proposal and the growth trigger); no forward references; T19 gains an unreachable-view gate item; no separate revisit event
 - 2026-08-28 — DQ-67: a scoped feed is an aggregation, and the scope is declared shape — `methods[]` gains an optional caller-relative `scope` slot (`by` author-or-field, `in` a caller-owned collection's field), legal only with `served:"appview"`, edge-less and static like `derivesFrom`; minimal grammar now (one scope, positive, exercised for `by:"author"` only), grown per forcing example under the DQ-44 client-floor test; DQ-21/DQ-26's collect-vs-derive line reaffirmed against accepted industry usage (option 1)
 - 2026-08-30 — DQ-68: a scope may name the caller's records themselves — `scope.in.field` becomes optional, `{ dataTypeId }` alone meaning a match by record identity (absence is the marker), with a reference-typing refusal (`by` must be `{field}`, a `reference` targeting `in.dataTypeId`; `by:"author"` refused); OQ9(a)'s first widening (forced by #24's asks read), OQ9(b)'s over-inclusive sort confirmed; the parameter-relative second wall deliberately queued as its own decision (DQ-71) rather than folded in (option 1)
+- 2026-09-01 — The reads refactor ratified: `topology` leaves the data type; every read declares what it returns, whose repos it draws from (`from`: self / set / network), and who answers it (`answeredBy`: client, a declared contract, or an external one); writes need no construct; `multi-writer-merge` decomposes into `from:{set}` + `mergeIdentity`; the set grammar admits literal / configured / data-derived members (the last able to follow fields from the `input` record); implementation to be trialed before anything lands; DQ-71 stays queued — full target shape and evidence in `notes/reads-refactor.md`
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -4978,3 +4979,74 @@ the right call once).
 - Re-drive #24 from step 129 (the option-1 trial session is the expected path): the scope
   answer accepted, then the r12 method question walls → DQ-71; #24 stays `blocked` on
   DQ-71; run record updated.
+
+## 2026-09-01 — The reads refactor ratified: topology leaves the data type; every read declares what it returns, whose repos it draws from, and who answers it
+
+Not a queued DQ — ratified directly from a design conversation (2026-08-30 → 09-01) that
+began as a question about AppViews and ended at a forcing thought experiment: a hypothetical
+**Bluesky composer** that both writes posts (records in the existing `app.bsky.feed.post`
+lexicon, into the user's own repo) and reads the network timeline (from Bluesky's AppView).
+Today's schema cannot describe it — `dataTypes[].topology` holds one value and Post needs
+`single-writer` and `read-appview` at once, `read-appview` being read-only by definition. The
+two available workarounds each lie: splitting Post into two types sharing one NSID erases the
+write/read overlap a generator needs for read-after-write freshness; dressing Bluesky's API
+up as an owned `served:"appview"` method triggers the runnable-default guarantee on a query
+only Bluesky can answer.
+
+**The diagnosis.** atproto is radically asymmetric: an app writes to exactly one place (the
+signed-in user's own repo), while all the variety lives in reads. The `topology` enum was a
+per-type summary of per-read facts, workable only while each type happened to be read one
+way. DQ-21 moved owned aggregation off the type onto the query in 2026-06-08; this ruling
+finishes that move.
+
+**The ruling — eight points** (target shape, old→new map, and the evidence in
+**`notes/reads-refactor.md`**, the working artifact):
+
+1. The refactor happens: types stop carrying data topology; reads become declarations.
+2. Types keep shape and identity only (`fields`, `cardinality`, `source`/`lexicon`,
+   `mergeIdentity`, `origin`); the `topology` slot is deleted.
+3. Writes get no new construct — do-data requirements already say everything.
+4. Every read declares: **returns** (+ `input`/`scope`), **from** (self — the unmarked
+   default — / a listable set / the whole network), and **answeredBy** (the client where
+   possible; for network reads a contract either *declared* here, `servedBy` optionally
+   naming an external fulfiller by DID with the runnable-default guarantee as today, or
+   *external* — someone else's API, only the call generated).
+5. `multi-writer-merge` decomposes into `from:{set}` on reads + `mergeIdentity` on the type;
+   the identity question's trigger becomes structural (a written type read beyond `self`).
+6. `derivesFrom` entries carry their own `from` (corpus location no longer rides on types).
+7. The DQ-67/68 scope grammar transplants unchanged onto network reads.
+8. The set grammar admits three forms, none prohibited: a literal DID list in the spec (the
+   `servedBy` in-spec-identity reasoning), configured at deploy (the bare-URL pattern), and
+   derived from data — the last **able to start at the read's `input` record and follow
+   declared fields** (the DQ-71 shape; forced independently by invite-based list membership,
+   per the #2 correction recorded in the note).
+
+**Evidence.** Three full re-expressions before ratifying: #9 (all three service shapes
+survive; the follow list was found misdescribed — the user's own follow records are honestly
+`from:"self"`, no external service), #24 (the DQ-68 scope transplants verbatim; the field-
+value filter and DQ-71 carry over unsolved and undisturbed), #2 (the decomposition is clean;
+the translation exposed that today's spec never says whose repos the merge set is — prose
+only, invisible to a generator; the explicit `from` slot surfaces the gap and homes the
+answer). Nothing ratified failed to translate.
+
+**Sequencing (the user's ruling, all three 2026-09-01):** ratify now, **trial the
+implementation** before it lands (option-trialist worktree; the note carries the ripple map —
+schema, T13/T14/T16, fixtures, replays, engine types; the Bluesky composer is the natural
+probe app). **DQ-71 stays queued** — the input-relative corpus grammar is shaped to answer it,
+but the ruling is DQ-71's own. **#2's successor example** (invite-based membership) names both
+membership models — owner-curated members field, or two-sided Invite/Accept records — as
+candidates; its co-spec decides.
+
+**Rejected:** keeping `topology` and splitting same-NSID types per read posture; modeling
+external APIs as owned methods; prohibiting literal or deploy-configured member sets (a
+hardcoded family app is the builder's legitimate choice).
+
+### To apply (after the implementation trial, not before)
+
+- `notes/reads-refactor.md` — the standing artifact; created with this entry.
+- `schema/v0.md`, `notes/wizard-flow.md`, fixtures, replays, `../appspec-wizard` engine —
+  untouched until the trial is evaluated; the note's implementation map is the checklist.
+- `notes/roadmap.md` — item F added (the trial, runnable now).
+- `notes/open-questions.md` — OQ9 gains a pointer (parameter-relative expressions have a
+  ratified future home; DQ-71 still owns the ruling).
+- `notes/decisions-queue.md` — DQ-71 status notes the reframe, stays queued.
