@@ -1,8 +1,10 @@
 # The reads refactor — topology leaves the data type; every read declares itself
 
-**Status: ratified 2026-09-01 (direction and constructs); implementation NOT started — the
-engine-side change is to be trialed (option-trialist worktree of `../appspec-wizard`) before
-anything lands on main.** `schema/v0.md` and `notes/wizard-flow.md` remain canonical and
+**Status: ratified 2026-09-01 (direction and constructs); implementation trial reported
+2026-09-02 (`notes/trials/reads-refactor/report.md`, branch `trial/reads-refactor` in
+`../appspec-wizard-trials/reads-refactor`, 171/171, composer probe emitted) and reviewed with the
+user 2026-09-03 — the riders for a landing are settled (§ "Trial review", below); the go/no-go
+itself is held until DQ-71 wraps, and nothing lands on engine main before it.** `schema/v0.md` and `notes/wizard-flow.md` remain canonical and
 unchanged until that trial is evaluated and applied. Every schema snippet in this note is the
 **proposed** shape — no `reads[]` construct exists anywhere yet. Ratified in
 `notes/decisions.md` § 2026-09-01, where the ruling and its index line live; this note is the
@@ -185,3 +187,65 @@ appspec.json; the replay suite; the engine's types and templates in `../appspec-
 `notes/coverage-matrix.md`'s topology axis vocabulary. `bindings.methodIds` renames. The
 trial should re-express the fixtures mechanically per the map above and drive one fresh app
 (the Bluesky composer is the natural probe — it is the one shape v0 cannot express at all).
+
+## Trial review (2026-09-03) — the riders a landing carries
+
+The user went over the trial report with the session on 2026-09-03. The trial is read as a go on
+expressiveness and safety (nothing regressed; the composer shape is expressed cleanly); the landing
+waits for DQ-71, whose forward-form re-trial maps its slot onto point 8 (`notes/trials/dq-71/
+forward-form.md` § 9) and may add a rider. What was ruled:
+
+**The three flagged wrinkles.**
+
+1. **The identity question (T14) is exempt for reads answered by an external contract.** The
+   structural trigger (a type the app writes, read beyond self) fired for the composer's Post even
+   though Bluesky answers the read and the client merges nothing. Ruled: a read with
+   `answeredBy.contract:"external"` does not count as "read beyond self" for T14's trigger. Merge
+   identity matters only where the client itself reconciles copies fetched from several repos.
+2. **The tombstone trap is recorded, not fixed here.** A lifecycle enum authored before the type's
+   first shared read is never offered the merge-wins removal value, and no late door exists. Ruled:
+   no new decision and no crafted app — this is one more value on an existing enum, the same door
+   as #24's session two (the value-list edit, pressure point 6). Record it under OQ-flow-4's
+   still-stubbed field-edit sliver at propagation, naming #24 session two as the forcing run; it
+   becomes a queued decision when that run walls.
+3. **Procedures stay a dormant door.** The rewritten T16 authors reads only; `kind:"procedure"`
+   survives in the types, unauthored. No example in the 22 complete apps ever needed one; the old
+   arm was never exercised. Ruled: no crafted app; record it in `open-questions.md` as a dormant
+   door (the `widgets[]` precedent), to be reopened by the first idea-list app that needs one (the
+   #26/#27 intake walkthroughs are the first place to look).
+
+**The trialist's choices where the note left room — all accepted, one refined.**
+
+4. **Silence has a defined meaning.** A read with no `reads[]` entry shows the **whole collection**
+   of the user's own records of the type, answered by the client. An entry appears the moment a
+   read declares anything beyond that — drawing from beyond self, an `input`, a scope, or (should
+   DQ-69 rule that a field-value filter gets a slot) a filter. Plain reads stay as light as today;
+   a generator reading no entry knows the type is shown whole. (The alternative — an explicit entry
+   for every read, always — was considered and not taken: uniform, but every single-user app would
+   grow a reads section repeating its requirement and component bindings.) *Context the user raised:*
+   "some, not all, of the user's own records" is expressed today by the whole collection, a
+   `parameterizes` selection (DQ-24), or a singleton; a filter by field value has no slot and lives
+   in prose — a gap that predates the refactor (#24 finding 7, DQ-69 need (c)) and is DQ-69's to rule.
+5. **`servedBy` and `method` are optional on an external contract** (the translated #5/#21 documents
+   carry no values for them; the slots exist for documents that do).
+6. **A derived read's `returns` does not count as "read beyond self"** for T14. A derivation's output
+   is minted by the deriving service, not copies the client fetched; #9's Media converges on its
+   `externalId` inside the derivation (DQ-25/26), and the old flow never asked #9 about Media either.
+   If a derived type is also returned by an ordinary network read, that read triggers the question.
+7. **Slot names as built:** the array is `reads[]`; `methodIds` → `readIds` on requirements and
+   bindings; the DQ-60 fill event "revisit a method" → **"revisit a read"** (a rename; the
+   fill-empty-`input`-only mechanics are unchanged).
+8. **The caller-owned scope check is structural:** a scope's `in` collection is refused as
+   "someone else's data" when the app **never writes** the type **and** some **network read returns**
+   it. Both conditions are required: a type the app writes can have caller-owned records; and
+   "never written" alone would wrongly refuse #22's follows lens, which scopes over the user's own
+   Bluesky follow records — records this app does not write but the user owns, read from the user's
+   own repo, not the network. The two-condition test is the stand-in for the deleted topology label;
+   state it in the decision entry.
+
+**Not yet ruled (the session's recommendation, from the report's § 8):** a scope on an external
+contract is permitted by the trial code but semantically dubious (someone else's API will not honor
+this spec's scope) — the session recommends refusing or warning on it until a forcing example says
+otherwise; the user has not ruled. Also unexercised in any full session: the data-derived set form
+and scopes on the new shape — trial-untested, carried as limits, not riders.
+

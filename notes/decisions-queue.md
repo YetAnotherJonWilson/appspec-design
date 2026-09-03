@@ -421,6 +421,20 @@ linked OQ/P, without replaying the run.
   re-trial** — the slot in forward, chained, handshake-checked, dedup-at-read form — with
   questions 4 (crossing count joins the list vs its own component; the revise-or-retire-a-method
   door) and 5 (the choice-group floor) to be ruled on its evidence.
+  **2026-09-03: the forward-form re-trial reported (`notes/trials/dq-71/forward-form.md`, digest
+  `forward-form-digest.md`; worktree `../appspec-wizard-trials/dq71-forward`, branch
+  `trial/dq71-forward`, commit `48c7546`): the slot built as `inputFollows: { field, transitive,
+  reciprocal?, dedupeBy? }`, 173/173 tests, #24 emitted (`sessions/trial-24-dq71-forward.json`).**
+  One ruling from it: the field menu offers no list-of-reference kind, so the trial authored
+  `mergedFrom` as an object-list with one reference sub-field and the slot's `field` took a
+  `list.sub` path to reach it. **The user ruled the wrapper a reading, not the shape: a
+  `list-of-reference` field kind is the honest fix** (the closed field-kind set grows, DQ-16's
+  precedent), which also lets the slot's `field` name `mergedFrom` directly and lets the T9 menu
+  offer a self-reference while a type is being edited. To propagate with the full ruling: `schema/v0.md`
+  (field kinds), `wizard-flow.md` § T9 (the field menu), the engine's field catalog and T9, and a
+  re-drive of #24 with the literal field before its emission is canonical. Questions 4 (two supporter
+  methods on one list; the revise-or-retire door) and 5 (the two-entry choice group, which cannot say
+  which entry is the followed link and which the back-pointer) stay open for discussion.
 - **Maps to:** OQ9(a)'s boundary — this is *not* a scope widening: a scope is caller-relative
   ("one of YOUR OWN collections") and this lens is **parameter-relative** (relative to the
   record the query's `input` selected). Touches DQ-67 (points 1 and 2 — declared shape vs
