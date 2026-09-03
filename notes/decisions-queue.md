@@ -405,6 +405,22 @@ linked OQ/P, without replaying the run.
   corpus expressions that start at the `input` record and follow declared fields — the shape
   option 1 needs — so the construct's future home moves, but nothing here is ruled; the user
   explicitly declined to resolve this entry as a side effect.
+  **2026-09-02: the co-spec's two open points are settled and the slot direction ratified.**
+  Co-spec decision 6 now reads: the count follows `mergedFrom` **through chains**; a link counts
+  only when **both sides recorded it** (the handshake — each chain link is a mutual, signed,
+  record-verifiable attestation); supporters **dedupe by identity**; computed **at read time**
+  (a fold-at-merge snapshot was considered and rejected — not recomputable from live records,
+  and it would need a new compute-and-write-on-action construct). The user also ratified the
+  direction on questions 1–2: the counting rule gets a **machine-readable slot** (a generic
+  construct in the schema; the app's own nouns — Support, Request, `mergedFrom` — stay in its
+  AppSpec), because every fact the rule needs is already declared, so the slot is exactly what
+  lets a generator build the working count unaided; prose behind a reference remains the honest
+  form for reads an external service answers (roadmap G notes XRPC lexicon queries as the
+  eventual reference machinery). Question 3 is settled (chains follow through) and question 6 is
+  thereby moot (the count does not stop at the merge boundary). **Next: the forward-form
+  re-trial** — the slot in forward, chained, handshake-checked, dedup-at-read form — with
+  questions 4 (crossing count joins the list vs its own component; the revise-or-retire-a-method
+  door) and 5 (the choice-group floor) to be ruled on its evidence.
 - **Maps to:** OQ9(a)'s boundary — this is *not* a scope widening: a scope is caller-relative
   ("one of YOUR OWN collections") and this lens is **parameter-relative** (relative to the
   record the query's `input` selected). Touches DQ-67 (points 1 and 2 — declared shape vs

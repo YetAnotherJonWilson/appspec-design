@@ -77,12 +77,20 @@ posted: I post updates on them, mark them fulfilled, and can hand them to someon
    instead of searching everyone's records for claims pointing at it. The *ask* is unchanged: an
    `Ask` record in the asker's repo pointing at the target request (kind: merge, naming the
    asker's own request; or kind: ownership); the target's owner sees asks aimed at any of their
-   requests and acts by hand. **Open, to settle before the DQ-71 re-trial:** (a) chains — when A
-   was merged into B and B into C, does C's count include A's supporters, or only B's? (b) does
-   the count require both sides to agree (B's `mergedFrom` lists A *and* A's `mergedInto` points
-   at B), or is B's own `mergedFrom` list authoritative for B's page? *Alternatives not picked:*
-   the one-sided link (superseded by this amendment); no ask record — people ask out of band —
-   which stays the fallback if the ask record proves to be a wall.
+   requests and acts by hand. **The counting rule (settled 2026-09-02):** the count follows
+   `mergedFrom` links **through chains** — when A was merged into B and B into C, C's count
+   includes A's supporters — and a link counts only when **both sides recorded it** (B's
+   `mergedFrom` lists A *and* A's `mergedInto` points at B), so extending a chain needs both
+   owners' consent and the whole chain is verifiable by reading the two signed records at each
+   link. Supporters are **deduplicated by identity** (someone who supported A and B counts once),
+   and the count is **computed at read time** from live records. *Alternatives not picked:* the
+   one-sided link (superseded by this amendment); one hop only (a person who supported A wanted
+   the same thing C now represents); `mergedFrom` alone as authoritative (an owner in the chain
+   could list requests that never consented, and later absorbers would inherit the inflation); a
+   snapshot folded in at merge time (the count would stop being recomputable from live records —
+   withdrawn supports would still count — and accepting a merge would need a new
+   compute-and-write-on-action construct); no ask record — people ask out of band — which stays
+   the fallback if the ask record proves to be a wall.
 
 7. **Ownership is granted, never moved.** A record cannot change repos, so "transfer" means the
    owner writes an `OwnershipGrant` naming the grantee, and the app treats the grantee's updates

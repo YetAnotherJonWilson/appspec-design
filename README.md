@@ -10,37 +10,38 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-01._
+_Updated 2026-09-02._
 
-**The reads refactor is ratified (2026-09-01) — the schema's next structural move, trial-first.**
-Out of a design conversation about AppViews, a forcing thought experiment — a hypothetical app
-that both **writes** Bluesky posts and **reads** the network timeline — showed that one
-`topology` value per data type cannot describe writing and reading the same type. Ratified:
-`topology` leaves the data type (types keep shape and identity only); **every read declares**
-what it returns, whose repos it draws from (`from`: self — the unmarked default — / a listable
-set / the whole network), and who answers it (`answeredBy`: the client, a contract declared in
-the spec, or an external API merely called); writes need no construct; `multi-writer-merge`
-decomposes into `from:{set}` + `mergeIdentity`; the member-set grammar admits literal /
-deploy-configured / data-derived forms, the last able to follow fields from the read's `input`
-record (the DQ-71 shape). Full target shape, old→new map, and the evidence (re-expressions of
-#9, #24, #2) live in **`notes/reads-refactor.md`**; the ruling is `decisions.md` § 2026-09-01.
-**Sequencing ruled by the user:** nothing lands on the schema/flow pair, fixtures, or engine
-until an implementation trial (roadmap **F**, runnable now) reports; **DQ-71 stays queued**
-(the refactor homes its construct but does not rule it); #2's successor example (invite-based
-membership) has both candidate models named, its co-spec to decide.
+**The reads-refactor implementation trial reported — green across the board; go/no-go held
+until DQ-71 wraps.** The 2026-09-01 ruling (`decisions.md` § 2026-09-01; target shape in
+`notes/reads-refactor.md`) was built in a worktree of `../appspec-wizard` (branch
+`trial/reads-refactor`, off engine main `84ed98a`): all 18 fixtures mechanically
+re-expressed and re-emitting identically, 171/171 tests green, and the
+Bluesky-composer probe — the one shape v0 provably cannot express — driven to emission with
+one Post type both written by the app and read from the network via an external contract.
+Report: **`notes/trials/reads-refactor/report.md`** (§5 and §8 are the go/no-go reading);
+three flagged wrinkles await the user: the merge-identity question firing on externally
+answered reads, a tombstone late-door gap, procedures losing their authoring arm. **Review
+held until DQ-71 wraps; nothing lands on main until the go/no-go.**
 
-**The three open Reds are unchanged.** DQ-71 remains partially ruled and paused on #24's
-co-spec amendment (merges recorded in both records; open points: chains, and whether the count
-needs both sides to agree) with a forward-form re-trial next; DQ-69 is prepared (eight
-user-only questions, three trials compared); DQ-70 is small, no trials needed. When ruling
-DQ-69, note its options grow T16's method vocabulary, which the refactor later re-homes into
-the read construct — the ruling transfers, but it is made in v0 terms.
+**DQ-71's counting rule is settled (2026-09-02) and the slot direction ratified.** Co-spec
+decision 6 now says: the count follows `mergedFrom` **through chains**; a link counts only
+when **both sides recorded it** (each link a mutual, signed, record-verifiable attestation);
+supporters **dedupe by identity**; computed **at read time**. The user also ratified that the
+rule gets a **machine-readable slot** (generic construct in the schema, the app's nouns in
+its AppSpec) — the slot lets a generator build the working count unaided, and the follow
+shape recurs across atproto reads; prose-behind-a-reference stays right for externally
+answered reads (new roadmap **G**: XRPC lexicon queries as the eventual method reference
+form). The queue entry's 2026-09-02 note has the full record; questions 4 and 5 are ruled on
+the re-trial's evidence. DQ-69 stays prepared (eight user-only questions, three
+trials compared; its options grow T16, which the refactor re-homes — the ruling transfers,
+but it is made in v0 terms); DQ-70 stays small, no trials.
 
-**Next action: settle DQ-71's two open co-spec points, then its forward re-trial; rule DQ-69
-and DQ-70.** Then #25 re-drives from step 46 and #24 from step 130. Runnable in parallel: the
-reads-refactor implementation trial (roadmap F); intake walkthroughs for #26 and #27 (and
-reacting to #23). Engine at `84ed98a`, 172 tests; dq69-opt1..3 worktrees stay until DQ-69's
-ruling. Roadmap D stays on the table.
+**Next action: launch DQ-71's forward-form re-trial (runnable now, in the background), and go
+over the reads-refactor report with the user for the go/no-go; then rule DQ-69 and DQ-70.**
+Then #25 re-drives from step 46 and #24 from step 130. Also runnable: intake walkthroughs for
+#26 and #27 (and reacting to #23). Engine main at `84ed98a`; worktrees: dq69-opt1..3 (stay
+until DQ-69's ruling) and reads-refactor. Roadmap D stays on the table.
 
 **Process (since 2026-08-26): runnable-when-unblocked.** `notes/roadmap.md` items carry
 **Blocked on:** lines (none = runnable now); a queued Red spawns option trials and ruling
@@ -60,9 +61,9 @@ preparation instead of only stopping work. Agents in `.claude/agents/`: `option-
   OQ-flow-4 (evolution): field-addition (DQ-52), component-join (DQ-53), component-merge
   (DQ-57), provenance-attach (DQ-59), and method-input-fill (DQ-60) ratified; still stubbed:
   split/un-join, view revision, field edit/removal, the wholly-covered answer.
-- **Decisions queue:** **DQ-69 and DQ-71 `under-review`** (both prepared; DQ-71 partially
-  ruled, paused on the co-spec amendment), **DQ-70 queued** (wire-input discrepancy);
-  DQ-1..68 ruled (`notes/decisions.md`, index at top).
+- **Decisions queue:** **DQ-69 and DQ-71 `under-review`** (both prepared; DQ-71's counting
+  rule and slot direction ratified 2026-09-02, forward-form re-trial next), **DQ-70 queued**
+  (wire-input discrepancy); DQ-1..68 ruled (`notes/decisions.md`, index at top).
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20),
   **in sync with the decisions as of 2026-08-30, with one recorded exception:** the
   2026-09-01 reads-refactor ruling deliberately leaves the pair untouched until its

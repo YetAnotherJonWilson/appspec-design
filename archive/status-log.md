@@ -56,6 +56,33 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-02 — The reads-refactor trial ran green; DQ-71's counting rule settled and slot direction ratified
+
+Two workstreams, deliberately split: the reads-refactor implementation trial (roadmap F) ran
+in a background agent with its own context and its own engine worktree
+(`../appspec-wizard-trials/reads-refactor`, branch `trial/reads-refactor`), while the session
+itself worked DQ-71's open co-spec points with the user. The trial reported fully green —
+the ratified read construct built, all 18 fixtures mechanically re-expressed and re-emitting
+identically, 171/171 tests, and the Bluesky-composer probe emitted the exact shape v0 cannot
+express (one Post type written by the app and read from the network under an external
+contract). Report at `notes/trials/reads-refactor/report.md`; three flagged wrinkles (the
+merge-identity question firing on externally answered reads, a tombstone late-door gap,
+procedures losing their authoring arm) held for the user's go/no-go, which the user chose to
+defer until DQ-71 wraps.
+
+On DQ-71, the conversation ran: chains ruled to count through; a fold-at-merge snapshot
+considered and rejected (not recomputable from live records; would need a
+compute-and-write-on-action construct); a "reference to an externally defined method" posture
+explored and connected to the refactor's `answeredBy` contract and to XRPC lexicon queries
+(noted as new roadmap **G**); and the slot-vs-prose question ruled — the counting rule gets a
+machine-readable slot (generic in the schema, app nouns in the AppSpec), since every fact the
+rule needs is already declared and the follow shape recurs across atproto reads; prose behind
+a reference stays right for externally answered reads. The handshake ruled required per link
+(mutual, signed, record-verifiable; blocks chain inflation by any single owner). Co-spec
+decision 6 rewritten with the settled rule (chains, handshake, dedupe-by-identity, read-time);
+the queue entry carries the 2026-09-02 record. Next: the forward-form re-trial in the
+background while the reads-refactor go/no-go review runs with the user.
+
 ### 2026-09-01 — The reads refactor ratified from the AppView conversation; memorialized, implementation trial queued as roadmap F
 
 A design conversation (2026-08-30 → 09-01) that began as "what is the relationship between

@@ -346,3 +346,20 @@ nothing-speculative-on-main rule. Neighbors: DQ-71 (queued; its future home is t
 refactor's set grammar, its ruling its own), DQ-69 (the field-value filter is untouched by
 the refactor), the #2 successor example (invite-based membership; two candidate models named
 in the note, its co-spec decides).
+
+## G. Methods fulfilled by XRPC lexicon queries — `idea` (noted 2026-09-02, out of the DQ-71 discussion)
+
+**Blocked on:** the reads refactor landing (its `answeredBy` contract is where a reference
+would sit).
+
+A read the spec does not author could eventually be *referenced* as an XRPC lexicon query —
+atproto's native "endpoint id + params + response schema" contract — the way a view
+references an Inlay component. The reads refactor's external contract already records a
+service and method name for someone-else's-API reads (the Bluesky composer probe recorded
+`app.bsky.feed.getTimeline`); the further step this item names is using lexicon queries as
+the general reference form for methods, including hypothetical published/library methods
+that don't exist yet (the placeholder posture components already have). A lexicon query is
+contract-only — the implementing service may compute anything (aggregation, ranking,
+chain-walking) so long as the response matches the declared shape — so this is the natural
+home for reads whose internal rule the schema chooses not to describe. Nothing here is
+designed; no method library exists.
