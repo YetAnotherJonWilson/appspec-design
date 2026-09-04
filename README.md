@@ -10,83 +10,71 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-02._
+_Updated 2026-09-03._
 
-**The reads-refactor implementation trial reported — green across the board; go/no-go held
-until DQ-71 wraps.** The 2026-09-01 ruling (`decisions.md` § 2026-09-01; target shape in
-`notes/reads-refactor.md`) was built in a worktree of `../appspec-wizard` (branch
-`trial/reads-refactor`, off engine main `84ed98a`): all 18 fixtures mechanically
-re-expressed and re-emitting identically, 171/171 tests green, and the
-Bluesky-composer probe — the one shape v0 provably cannot express — driven to emission with
-one Post type both written by the app and read from the network via an external contract.
-Report: **`notes/trials/reads-refactor/report.md`** (§5 and §8 are the go/no-go reading);
-three flagged wrinkles await the user: the merge-identity question firing on externally
-answered reads, a tombstone late-door gap, procedures losing their authoring arm. **Review
-held until DQ-71 wraps; nothing lands on main until the go/no-go.**
+**The reads refactor is a GO, and DQ-71 is ruled and landed on the refactor branch; both wait
+for the user's merge into engine main.** The implementation trial (reported 2026-09-02, all green)
+was reviewed 2026-09-03: eight riders ruled (`notes/reads-refactor.md` § "Trial review";
+`decisions.md` § 2026-09-03) — external contracts exempt from the merge-identity question and the
+tombstone gate; a read with no `reads[]` entry means the whole own collection, client-answered;
+derived output does not trigger the identity question; optional `servedBy`/`method` on external
+contracts; the built slot names; the structural caller-owned scope check; the tombstone late
+door and procedures recorded as open (OQ-flow-4; new **OQ10**), not fixed. **DQ-71 ruled the same
+day** (promoted; `decisions.md` § 2026-09-03): a forward, chained, handshake-checked,
+dedup-at-read `inputFollows` slot beside `scope`; a `list-of-reference` field kind; the revisit
+door widened to set the slot and reword a description (the existing query is revised, never
+twinned); self-links offered under two role headers. Applied **on the refactor branch**
+(`trial/reads-refactor` at `98ed803`, 178/178 tests, no replay changed; report
+`notes/trials/reads-refactor/dq71-landing.md`), and #24 re-driven on the new shape to emission
+with one supporters read carrying the slot.
 
-**DQ-71's counting rule is settled (2026-09-02) and the slot direction ratified.** Co-spec
-decision 6 now says: the count follows `mergedFrom` **through chains**; a link counts only
-when **both sides recorded it** (each link a mutual, signed, record-verifiable attestation);
-supporters **dedupe by identity**; computed **at read time**. The user also ratified that the
-rule gets a **machine-readable slot** (generic construct in the schema, the app's nouns in
-its AppSpec) — the slot lets a generator build the working count unaided, and the follow
-shape recurs across atproto reads; prose-behind-a-reference stays right for externally
-answered reads (new roadmap **G**: XRPC lexicon queries as the eventual method reference
-form). The queue entry's 2026-09-02 note has the full record; questions 4 and 5 are ruled on
-the re-trial's evidence. DQ-69 stays prepared (eight user-only questions, three
-trials compared; its options grow T16, which the refactor re-homes — the ruling transfers,
-but it is made in v0 terms); DQ-70 stays small, no trials.
-
-**Next action: launch DQ-71's forward-form re-trial (runnable now, in the background), and go
-over the reads-refactor report with the user for the go/no-go; then rule DQ-69 and DQ-70.**
-Then #25 re-drives from step 46 and #24 from step 130. Also runnable: intake walkthroughs for
-#26 and #27 (and reacting to #23). Engine main at `84ed98a`; worktrees: dq69-opt1..3 (stay
-until DQ-69's ruling) and reads-refactor. Roadmap D stays on the table.
+**Next action: the user reviews and merges `trial/reads-refactor` into engine main; then
+propagate the pair** — `schema/v0.md` and `notes/wizard-flow.md` from the branch's
+`docs/proposed-flow-reads-refactor.md`, plus fixtures and the coverage-matrix topology
+vocabulary. **Meanwhile rule DQ-70 (small) and DQ-69 (prepared, eight user-only questions).**
+After the merge, #24's emission is canonical and its session two (the value-list edit) is
+runnable; #25 re-drives from step 46 after DQ-69. Engine main is still at `84ed98a`; worktrees:
+reads-refactor (the landing), dq71-forward (evidence; removable), dq69-opt1..3 (until DQ-69).
 
 **Process (since 2026-08-26): runnable-when-unblocked.** `notes/roadmap.md` items carry
-**Blocked on:** lines (none = runnable now); a queued Red spawns option trials and ruling
-preparation instead of only stopping work. Agents in `.claude/agents/`: `option-trialist`,
-`run-summarizer`, `red-preparer` (roadmap A `active`).
+**Blocked on:** lines; a queued Red spawns option trials and ruling preparation instead of only
+stopping work. Agents in `.claude/agents/`: `option-trialist`, `run-summarizer`, `red-preparer`.
 
-- **Examples:** #1–#18 and #20–#22 `complete` (#22 — the first driven app — emitted
-  2026-08-28); #19 retired `out-of-scope` (DQ-44). **#23 `draft proposal`** (C6 Spaces
-  slice, awaiting reaction; not queued). **#24 `blocked`** (DQ-71, after the DQ-68 ruling cleared step 129) and **#25 `blocked`** (DQ-69) — the first two idea-list apps.
-  **#26–#27 `draft proposal`** (intake 2026-08-29; not queued). The frozen Slate's history rows live in `archive/slate-history.md`.
-- **Coverage:** `notes/coverage-matrix.md` at **zero open debt** (#22 entered as a
-  no-target-coverage row; first `methods[].scope` exercise noted).
-- **Open questions:** OQ1–OQ8 resolved; **OQ9 open** — (a)'s first widening ratified
-  2026-08-30 (DQ-68: the records-themselves form; the rest still wait for forcing examples,
-  and parameter-relative reads are not scopes at all — DQ-71); (b)'s over-inclusive sort lean
-  confirmed by #24. Of
-  OQ-flow-4 (evolution): field-addition (DQ-52), component-join (DQ-53), component-merge
-  (DQ-57), provenance-attach (DQ-59), and method-input-fill (DQ-60) ratified; still stubbed:
-  split/un-join, view revision, field edit/removal, the wholly-covered answer.
-- **Decisions queue:** **DQ-69 and DQ-71 `under-review`** (both prepared; DQ-71's counting
-  rule and slot direction ratified 2026-09-02, forward-form re-trial next), **DQ-70 queued**
-  (wire-input discrepancy); DQ-1..68 ruled (`notes/decisions.md`, index at top).
-- **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20),
-  **in sync with the decisions as of 2026-08-30, with one recorded exception:** the
-  2026-09-01 reads-refactor ruling deliberately leaves the pair untouched until its
-  implementation trial lands (its own To-apply clause; `notes/reads-refactor.md`). The flow
-  doc's dated update log lives in `archive/wizard-flow-updates.md` (new entries append there).
+- **Examples:** #1–#18 and #20–#22 `complete`; #19 retired `out-of-scope` (DQ-44). **#23 `draft
+  proposal`** (C6 Spaces slice, awaiting reaction). **#24 `in-progress`** (emitted on the refactor
+  branch 2026-09-03; canonical after the merge and DQ-70) and **#25 `blocked`** (DQ-69).
+  **#26–#27 `draft proposal`** (intake 2026-08-29). The frozen Slate's history rows live in
+  `archive/slate-history.md`.
+- **Coverage:** `notes/coverage-matrix.md` at **zero open debt**; its topology-axis vocabulary is
+  renamed at the pair propagation.
+- **Open questions:** OQ1–OQ8 resolved; **OQ9 open** (parameter-relative following is now its own
+  slot, not a scope — DQ-71; the remaining widenings wait for forcing examples); **OQ10 open**
+  (procedures, a dormant door). Of OQ-flow-4 (evolution): field-addition, component-join,
+  component-merge, provenance-attach, method-input-fill ratified, the fill door widened by DQ-71;
+  still stubbed: split/un-join, view revision, field edit/removal (the tombstone late door now
+  named there, forced by #24's session two), scope-edit and unbind/retire of a read, the
+  wholly-covered answer.
+- **Decisions queue:** **DQ-69 `under-review`** (prepared) and **DQ-70 `queued`**; DQ-1..68 and
+  DQ-71 ruled (`notes/decisions.md`, index at top).
+- **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20) are **in sync
+  with the decisions as of 2026-08-30, with one recorded exception, now covering two rulings:**
+  the reads refactor (2026-09-01, GO 2026-09-03) and DQ-71 (2026-09-03) deliberately leave the
+  pair untouched until the refactor branch lands on engine main; the paste-ready prose is the
+  branch's `docs/proposed-flow-reads-refactor.md`. The flow doc's dated update log lives in
+  `archive/wizard-flow-updates.md`.
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
-`../appspec-wizard`. Steps 1–4 **done**: the replay suite is complete (replays #1–#3,
-#5, #6, #8–#18, #20, #21 green; no #4, #7, or #19 fixture), and step 4's done-gate closed
-2026-08-28 — #22, the first never-before-run app, went intent → emitted AppSpec entirely
-through the headless driver (`docs/driving.md`; the allowed-but-logged consultation rule),
-across two cleanly reported walls (DQ-66, DQ-67), each queued, trialed, ruled, and
-propagated. 171 tests across 24 files, 0 skipped. Known driver gap: the CLI accepts
-wrong-shaped payloads (robustness note in #22's run record). Step 5 (the browser UI) is
-the remaining step; the **`replay-author` subagent** stays available for any future fixture.
+`../appspec-wizard`. Steps 1–4 **done** (replay suite complete; #22 emitted through the headless
+driver 2026-08-28). On the refactor branch: 178 tests, 0 skipped. Known driver gap: the CLI
+accepts wrong-shaped payloads. Step 5 (the browser UI) is the remaining step — DQ-71's chains flag
+and dedupe rule, and the role headers, are its first concrete controls.
 
-Optional doors, user-directed and not queued: a second composite (an accordion would run
-Green over the DQ-49 vocabulary — only worth running if the tick is wanted), the dormant
-`widgets[]` question, procedure `output`, and the DQ-7 curated-promotion pathway. The
-standing backlog of unstarted directions is `notes/roadmap.md` — newest entries **C7**
-(identity annotations on fields — agreed direction, awaiting a future session) and
-**C8** (capture-time lookup as a flow concept, low priority); **C6** remains the Spaces
-private-data slice, with protocol research in `notes/atproto-spaces.md`.
+Optional doors, user-directed and not queued: a second composite (an accordion over the DQ-49
+vocabulary), the dormant `widgets[]` question, procedure `output` (now OQ10), and the DQ-7
+curated-promotion pathway. The standing backlog is `notes/roadmap.md` — **F** (the refactor,
+blocked on the merge), **G** (XRPC lexicon queries as the reference form, blocked on F), **C7**
+(identity annotations on fields), **C8** (capture-time lookup), **C6** (the Spaces slice;
+research in `notes/atproto-spaces.md`).
 
 ## To resume
 

@@ -93,6 +93,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-08-28 — DQ-67: a scoped feed is an aggregation, and the scope is declared shape — `methods[]` gains an optional caller-relative `scope` slot (`by` author-or-field, `in` a caller-owned collection's field), legal only with `served:"appview"`, edge-less and static like `derivesFrom`; minimal grammar now (one scope, positive, exercised for `by:"author"` only), grown per forcing example under the DQ-44 client-floor test; DQ-21/DQ-26's collect-vs-derive line reaffirmed against accepted industry usage (option 1)
 - 2026-08-30 — DQ-68: a scope may name the caller's records themselves — `scope.in.field` becomes optional, `{ dataTypeId }` alone meaning a match by record identity (absence is the marker), with a reference-typing refusal (`by` must be `{field}`, a `reference` targeting `in.dataTypeId`; `by:"author"` refused); OQ9(a)'s first widening (forced by #24's asks read), OQ9(b)'s over-inclusive sort confirmed; the parameter-relative second wall deliberately queued as its own decision (DQ-71) rather than folded in (option 1)
 - 2026-09-01 — The reads refactor ratified: `topology` leaves the data type; every read declares what it returns, whose repos it draws from (`from`: self / set / network), and who answers it (`answeredBy`: client, a declared contract, or an external one); writes need no construct; `multi-writer-merge` decomposes into `from:{set}` + `mergeIdentity`; the set grammar admits literal / configured / data-derived members (the last able to follow fields from the `input` record); implementation to be trialed before anything lands; DQ-71 stays queued — full target shape and evidence in `notes/reads-refactor.md`
+- 2026-09-03 — DQ-71: a parameter-relative follow slot — `inputFollows: { field, transitive, reciprocal?, dedupeBy? }` on a read that takes an `input`: the corpus starts at the selected record and follows its own reference (or list-of-reference) field forward to records of its kind, through chains, a link counting only where the reached record points back, gathered records deduplicated at read time; the slot is machine-readable and generic (app nouns stay in the AppSpec), prose behind a reference is right only for externally answered reads; a `list-of-reference` field kind enters; the DQ-60 revisit door widens to set the slot and reword the description (the existing query is revised, never twinned); the choice list shows self-links under two role headers; lands on the reads-refactor branch, not v0 main
+- 2026-09-03 — The reads refactor: implementation trial reviewed and ruled a GO — the identity question and the tombstone gate exempt reads answered by an external contract; a read with no `reads[]` entry means the whole own collection, client-answered; derived output does not trigger the identity question; `servedBy`/`method` optional on an external contract; slot names `reads[]` / `readIds` / revisit-read; the caller-owned scope check is structural (never written AND network-returned = someone else's data); the tombstone late door and procedures recorded as open, not fixed; DQ-71 applied on the refactor branch so both land on engine main together
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5050,3 +5052,114 @@ hardcoded family app is the builder's legitimate choice).
 - `notes/open-questions.md` — OQ9 gains a pointer (parameter-relative expressions have a
   ratified future home; DQ-71 still owns the ruling).
 - `notes/decisions-queue.md` — DQ-71 status notes the reframe, stays queued.
+
+## 2026-09-03 — DQ-71: an aggregation may follow a reference link forward from its input parameter — the `inputFollows` slot (option 1, in forward form)
+
+**Context.** App #24 (the Demand board) walled at its merge-count read on 2026-08-30: "supporters
+of this request, plus of any request merged into it" is relative to the query's `input` (the
+request on the page), not to the caller's own records, so no scope could say it, and binding the
+plain `getSupporters`, a prose-described twin, or `computed` each mis-declared. Three option trials
+(2026-08-30, `notes/trials/dq-71/`) all emitted; the user then amended the co-spec so merges are
+recorded in **both** records (`mergedInto` on the absorbed request, a `mergedFrom` list on the
+absorbing one) and, on 2026-09-02, settled the counting rule (chains follow through; a link counts
+only when both sides recorded it; supporters dedupe by identity; computed at read time) and the
+direction (a machine-readable slot). The forward-form re-trial (`notes/trials/dq-71/forward-form.md`,
+2026-09-03) built the slot and emitted #24; the ruling was completed the same day. The queue entry's
+full record is archived verbatim in `archive/decisions-queue-resolved.md`.
+
+**Resolution — RESOLVED, seven points.**
+
+1. **A machine-readable slot, generic in the schema.** The counting rule lives in the document as a
+   construct a generator can build from unaided; the app's own nouns (Support, Request, `mergedFrom`)
+   appear only as its values. The general principle: when every fact a rule needs is already declared,
+   a slot — not prose — is what lets a generator build the working read.
+2. **Prose behind a reference stays right only for externally answered reads** (someone else's API
+   answers the read; the spec records the call). Roadmap G notes XRPC lexicon queries as the eventual
+   reference machinery.
+3. **The slot, in forward form:** `inputFollows: { field, transitive, reciprocal?, dedupeBy? }` on a
+   read that declares an `input` — the corpus starts at the selected record and follows its own
+   `field` (a reference or list-of-reference from the input's type back to the same type) to other
+   records of its kind, repeating when `transitive`; a link counts only where the reached record's
+   `reciprocal` field points back (the handshake — each link a mutual, signed, record-verifiable
+   attestation); gathered records dedupe by `dedupeBy`; read-time by construction. Typed refusals in
+   the DQ-68 model, including `field` ≠ `reciprocal`. Home: its own slot beside `scope` (scope is
+   caller-relative, this is parameter-relative — DQ-28's separate-slot pattern; the follow yields
+   records to join on, not repos, so it is not folded into the refactor's set grammar).
+4. **The crossing count belongs to the existing supporters list, and the existing query is revised,
+   never twinned.** The DQ-60 revisit door widens minimally: a revisit may set an absent
+   `inputFollows` and reword the `description` (which otherwise becomes false), besides filling an
+   empty `input`. Editing `scope`, unbinding, and retiring a read stay open slivers of OQ-flow-4.
+   The user declined a separate queued decision for the door.
+5. **The choice-group floor is acceptable** — in forward form the typing rule bounds the list to
+   self-referencing links (two here, both true) — and the self-links are offered under **two
+   role-labeled headers**, *the link to follow* and *the link they must point back with* (headers
+   sort, never filter: DQ-68). The chains flag and dedupe rule are parts of the same answer, rendered
+   as controls by the browser UI (build step 5).
+6. **The count does not stop at the merge boundary** (question 6 moot; option 4 not taken).
+7. **A `list-of-reference` field kind** joins the closed field-kind set (DQ-16's precedent), and the
+   field menu offers a reference to the type being edited (a self-link), so `mergedFrom` is declared
+   literally; the re-trial's one-reference-sub-object wrapper was a reading, not the shape.
+
+**Landing target.** Applied **on the reads-refactor branch** (`trial/reads-refactor`, commit
+`98ed803`, 2026-09-03), not on v0 main — the slot built once in its refactor home
+(`reads[].inputFollows`), 178/178 tests, #24 re-driven on the new shape to emission with one
+supporters read carrying the slot (`sessions/24-demand-sites.refactor.json`; report
+`notes/trials/reads-refactor/dq71-landing.md`). Under the refactor the "appview-only" refusal reads
+"declared-contract network reads only"; the revisit door is "revisit a read".
+
+**Rejected:** link-following in prose (option 2 — the map understates the query; DQ-44); binding the
+plain method as-is (option 3 — a description contradicting its requirement); the product change
+(option 4); the backward one-hop form (superseded by the co-spec amendment); a fold-at-merge
+snapshot (not recomputable from live records); `mergedFrom` alone as authoritative (chain inflation
+by one owner); a single choice header (roles unlabeled); two separate questions (an extra beat).
+
+### To apply
+
+- `schema/v0.md` and `notes/wizard-flow.md` §§ T9, T16 (and the revisit door) — **when the refactor
+  branch lands on engine main**, from the branch's `docs/proposed-flow-reads-refactor.md` (DQ-71
+  sections folded in) — the pair stays untouched until then, the 2026-09-01 exception extended.
+- `notes/open-questions.md` — OQ9's DQ-71 note closes (done 2026-09-03); OQ-flow-4 gains the door's
+  widening and lists scope-edit and unbind/retire as still open (with the flow doc).
+- `examples/apps/24-demand-sites.md` — run record for the 2026-09-03 re-drive (done); the canonical
+  emission is the refactor-branch session once the branch lands; session two (the value-list edit)
+  becomes runnable then.
+- `notes/decisions-queue.md` — DQ-70 still needs its own ruling before #24's round 4 is canonical.
+
+## 2026-09-03 — The reads refactor: implementation trial reviewed, GO ruled; the landing's riders
+
+**Context.** The 2026-09-01 ruling asked for an implementation trial before anything lands. The
+trial (`notes/trials/reads-refactor/report.md`, branch `trial/reads-refactor`) reported 2026-09-02:
+the read construct built, all 18 fixtures re-expressed and re-emitting identically, 171/171 tests,
+the Bluesky composer emitted with one Post type both written and read under an external contract.
+The user went over it on 2026-09-03 and ruled a **GO**, with these riders (recorded in
+`notes/reads-refactor.md` § "Trial review"):
+
+1. **External contracts are exempt from the identity question** (T14) and from emission's
+   merge-identity completeness check; the tombstone gate, which used the identical condition, moves
+   with it. Merge identity matters only where the client itself reconciles copies.
+2. **The tombstone trap is recorded, not fixed:** a lifecycle enum authored before a type's first
+   shared read is never offered merge-wins removal and no late door exists — one more value on an
+   existing enum, the same door as #24's session two; recorded under OQ-flow-4's field-edit sliver, a
+   queued decision when that run walls. No crafted app.
+3. **Procedures stay a dormant door** (the rewritten T16 authors reads only); recorded in
+   `open-questions.md`, reopened by the first idea-list app that needs one. No crafted app.
+4. **Silence has a defined meaning:** a read with no `reads[]` entry shows the whole collection of the
+   user's own records, client-answered; an entry appears the moment a read declares anything beyond
+   that (beyond self, a scope, a future filter slot — DQ-69's). A drill-down or search selection stays
+   on the component's `parameterizes` edge (DQ-24), not a read entry.
+5. **`servedBy` and `method` are optional on an external contract.**
+6. **A derived read's output does not count as "read beyond self"** for T14 (its records are minted by
+   the deriving service; #9's Media converges inside the derivation, DQ-25/26).
+7. **Slot names as built:** `reads[]`, `readIds`, the DQ-60 event renamed "revisit a read".
+8. **The caller-owned scope check is structural:** `scope.in` is refused as someone else's data when
+   the app never writes the type **and** a network read returns it — both conditions (the second
+   keeps #22's follows lens legal: own follow records this app does not write).
+
+**Not ruled:** a scope on an external-contract read (permitted by the code, semantically dubious) —
+the session recommends refusing or warning; left for a forcing example.
+
+**Landing.** DQ-71 applied on the same branch (commit `98ed803`, 178/178) so both land on engine
+main together; the user merges. The design-repo pair (`schema/v0.md`, `notes/wizard-flow.md`),
+fixtures, coverage-matrix vocabulary, and OQ-flow-4/open-questions notes propagate at that merge
+from the branch's `docs/proposed-flow-reads-refactor.md`.
+

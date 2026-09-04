@@ -58,7 +58,7 @@ example for the merge sliver of OQ-flow-4.
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
 | 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` |
 | 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `complete` (emitted 2026-08-28 on the post-DQ-67 engine; coverage entered) |
-| 24 | "Demand" board — the first idea-list app (roadmap B); two driven sessions, the second expected to wall on a value-list edit | `apps/24-demand-sites.md` (idea: `ideas/24-demand-sites.md`) | `blocked` (DQ-68 ruled 2026-08-30; re-driven, walled at step 130 on the merge count → **DQ-71**) |
+| 24 | "Demand" board — the first idea-list app (roadmap B); two driven sessions, the second expected to wall on a value-list edit | `apps/24-demand-sites.md` (idea: `ideas/24-demand-sites.md`) | `in-progress` (emitted on the refactor branch 2026-09-03; canonical after the engine merge) |
 | 25 | Mental-health community — public, divisions by concern, resources + ideas + "this helped me", default division (roadmap B; from the split of one raw note with #26) | `apps/25-mental-health-community.md` (idea: `ideas/25-mental-health-community.md`) | `blocked` (agreed and driven 2026-08-29; walled at step 47 on the two-type feed → **DQ-69**) |
 
 ## Next up
@@ -66,24 +66,24 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Three Reds are open; no example runs until the user rules.** **Next action: launch DQ-71's
-forward-form re-trial (runnable now, background), and go over the reads-refactor trial report
-with the user for its go/no-go.** DQ-71's counting rule was settled 2026-09-02 (co-spec
-decision 6: chains follow through, handshake required per link, dedupe by identity, computed
-at read time) and the slot direction ratified (machine-readable slot; see the queue entry's
-2026-09-02 note) — the re-trial builds the slot in forward form; questions 4 and 5 are ruled
-on its evidence. The **reads-refactor implementation trial reported** (2026-09-02,
-`notes/trials/reads-refactor/report.md`: all 171 tests green, composer probe emitted; branch
-`trial/reads-refactor` in `../appspec-wizard-trials/reads-refactor`); the user is holding the
-go/no-go until DQ-71 wraps — nothing lands on main until then. Then **rule DQ-69** (#25's
-division feed — prepared, eight user-only questions, `notes/trials/dq-69/`; its options grow
-T16, which the reads refactor re-homes — the ruling transfers, but it is made in v0 terms) and
-**DQ-70** (the `do-data` wire input; small, no trials). After the rulings: #25 re-drives from
-step 46, #24 from step 130; both stay `blocked`.
-**Intake:** #26 (`apps/26-private-micro-communities.md`,
-the first *group* Spaces app — now also carrying invites, moved out of #25; sequenced behind #23 or
-in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting the one-guess-at-a-time
-walkthrough that settled #25; #23 still awaits reaction. Shared surfaces are written only at
+**Two Reds are open (DQ-69, DQ-70); DQ-71 was ruled and promoted 2026-09-03.** **Next action: the
+user reviews and merges the reads-refactor branch into engine main** — `trial/reads-refactor` at
+commit `98ed803` in `../appspec-wizard-trials/reads-refactor` carries the refactor (GO ruled
+2026-09-03, riders in `notes/reads-refactor.md` § "Trial review") **plus DQ-71 landed on it**
+(178/178 tests; report `notes/trials/reads-refactor/dq71-landing.md`). **Then propagate the pair:**
+`schema/v0.md` and `notes/wizard-flow.md` from the branch's `docs/proposed-flow-reads-refactor.md`
+(T6/T9/T13/T14/T16, the revisit door, emission; the schema deltas section), the fixtures, the
+coverage-matrix topology vocabulary, and the OQ-flow-4 notes (the tombstone late door; the door's
+widening) — the pair deliberately lags two ratified decisions until that merge. Meanwhile **rule
+DQ-70** (the `do-data` wire input; small, no trials — #24's round 4 is not canonical until it is)
+and **DQ-69** (#25's division feed — prepared, eight user-only questions, `notes/trials/dq-69/`;
+made in v0 terms, transfers). After the merge: #24's refactor-branch emission
+(`sessions/24-demand-sites.refactor.json`) becomes canonical and its session two (the value-list
+edit, expected wall) becomes runnable; #25 re-drives from step 46 after DQ-69. The dq69-opt1..3
+and dq71-forward worktrees can be removed once DQ-69 is ruled and the merge is done.
+**Intake:** #26 (`apps/26-private-micro-communities.md`, the first *group* Spaces app; sequenced
+behind #23 or in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting
+the one-guess-at-a-time walkthrough; #23 still awaits reaction. Shared surfaces are written only at
 `/wrap-up`, gated by `scripts/check-queue-status.sh`. Roadmap D stays on the table.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —

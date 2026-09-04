@@ -56,6 +56,30 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-03 — DQ-71 fully ruled and promoted; the reads refactor reviewed and ruled a GO; DQ-71 landed on the refactor branch
+
+Three background agents and one long ruling conversation. The DQ-71 forward-form re-trial ran
+first (`notes/trials/dq-71/forward-form.md` + digest): the slot built as
+`inputFollows: { field, transitive, reciprocal?, dedupeBy? }`, 173/173, #24 emitted; its named
+finding — no list-of-reference field kind, so `mergedFrom` was authored as a one-reference
+sub-object wrapper — the user ruled a reading, not the shape: a `list-of-reference` kind is the
+honest fix. Then the reads-refactor trial report was walked through: the three wrinkles and five
+trialist choices were each explained and ruled (external-contract exemption for T14; the tombstone
+trap and procedures recorded as open, no crafted apps; silence in `reads[]` defined as the whole
+own collection — the user asked how "some, not all, of the user's own records" is expressed, which
+surfaced that field-value filters are DQ-69's gap, not the refactor's; derived output does not
+trigger T14; optional external `servedBy`/`method`; the slot names; the two-condition scope
+ownership test explained via #22's follows lens). DQ-71's questions 4 and 5 were then ruled: the
+crossing count belongs to the existing list and the existing query is revised through a widened
+revisit door (the user declined a separate decision for the door); the two-entry choice group is
+acceptable with two role-labeled headers. The user ruled the refactor a GO and chose to land DQ-71
+on the refactor branch rather than v0 main. A landing agent built it all on `trial/reads-refactor`
+(commit `98ed803`, 178/178, no replay changed; the composer re-emits without Post's merge
+identity; #24 re-driven on the new shape to emission with one supporters read carrying the slot,
+DQ-70 reproduced). Wrap-up: DQ-71 promoted and archived; two `decisions.md` entries (DQ-71; the
+refactor review); OQ9 note closed and OQ10 (procedures) opened; #24 → `in-progress` with a run
+record; the pair's recorded exception extended to cover DQ-71 until the merge.
+
 ### 2026-09-02 — The reads-refactor trial ran green; DQ-71's counting rule settled and slot direction ratified
 
 Two workstreams, deliberately split: the reads-refactor implementation trial (roadmap F) ran

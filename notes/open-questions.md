@@ -25,8 +25,10 @@ This file holds questions without a natural home elsewhere.
   windows — and anything *parameter*-relative, which is not a scope at all: DQ-71) still
   wait. **Note (2026-09-01):** the ratified reads refactor (`decisions.md` § 2026-09-01,
   `notes/reads-refactor.md`) gives parameter-relative corpus expressions a future home — its
-  set grammar must be able to start at a read's `input` record and follow declared fields —
-  but DQ-71 stays queued and owns that ruling. (A scope is a request-time restriction over records the client
+  set grammar must be able to start at a read's `input` record and follow declared fields.
+  **Ruled 2026-09-03 (DQ-71):** parameter-relative following is its **own slot**, `inputFollows`
+  beside `scope` (forward, chained, handshake-checked, dedup-at-read), on the refactor branch —
+  not a scope widening; OQ9(a)'s list is unchanged by it. (A scope is a request-time restriction over records the client
   fetches anyway, so the DQ-44 client-realizable-floor test is met by construction; it is
   not a gate here.)
   **(b) The caller-kept vs communal distinction:** in this framework "everyone's records"
@@ -42,6 +44,14 @@ This file holds questions without a natural home elsewhere.
   a short one that might exclude it. **Confirmed 2026-08-30 (DQ-68):** #24's Request is the
   board's communal pool *and* the collection whose records-themselves the asks read scopes
   to — it sorts under *Shared* while being the right answer; a filter would have hidden it.
+
+- **OQ10 — Procedure methods: a dormant authoring door.** (opened 2026-09-03 by the reads-refactor
+  review.) A procedure is a server-side method that *does* something rather than returns records.
+  The old T16 could author one on faith; no app in the 22 complete examples ever needed it, and the
+  refactor's read question authors reads only, so `kind:"procedure"` survives in the types
+  unauthored. Not a decision: the door reopens when an idea-list app needs a procedure (the #26/#27
+  intake walkthroughs are the first place to look); its shape — and whether it lives beside
+  `reads[]` — is decided on that forcing example. The user declined to craft an app for it.
 
 ## Resolved (index)
 

@@ -3,8 +3,11 @@
 **Status: ratified 2026-09-01 (direction and constructs); implementation trial reported
 2026-09-02 (`notes/trials/reads-refactor/report.md`, branch `trial/reads-refactor` in
 `../appspec-wizard-trials/reads-refactor`, 171/171, composer probe emitted) and reviewed with the
-user 2026-09-03 — the riders for a landing are settled (§ "Trial review", below); the go/no-go
-itself is held until DQ-71 wraps, and nothing lands on engine main before it.** `schema/v0.md` and `notes/wizard-flow.md` remain canonical and
+user 2026-09-03 — the riders for a landing are settled (§ "Trial review", below). **GO, ruled
+2026-09-03** after DQ-71 wrapped the same day: DQ-71's ruling (the follow slot, the
+`list-of-reference` field kind, the widened revisit door, the role headers) is applied **on the
+refactor branch** (`trial/reads-refactor`) rather than on v0 main, so the two land on engine main
+together; `schema/v0.md` and `notes/wizard-flow.md` are propagated when that lands.** `schema/v0.md` and `notes/wizard-flow.md` remain canonical and
 unchanged until that trial is evaluated and applied. Every schema snippet in this note is the
 **proposed** shape — no `reads[]` construct exists anywhere yet. Ratified in
 `notes/decisions.md` § 2026-09-01, where the ruling and its index line live; this note is the

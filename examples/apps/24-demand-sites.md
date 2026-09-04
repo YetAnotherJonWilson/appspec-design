@@ -1,6 +1,6 @@
 # Example #24 — "Demand" board (people register what they want; makers see the demand)
 
-**Status: `blocked` — wall (no-legal-answer) in driven session one, 2026-08-29 → DQ-68 (co-spec agreed 2026-08-29).** Drafted from `examples/ideas/24-demand-sites.md` (the
+**Status: `in-progress` — DQ-71 ruled 2026-09-03 and the app re-driven to emission on the reads-refactor branch the same day (`../appspec-wizard-trials/reads-refactor/sessions/24-demand-sites.refactor.json`); canonical once that branch lands on engine main and DQ-70 is ruled; session two (the value-list edit) next. Co-spec agreed 2026-08-29; walls: 2026-08-29 → DQ-68, 2026-08-30 → DQ-71.** Drafted from `examples/ideas/24-demand-sites.md` (the
 first idea-list app, roadmap B) and corrected by the user in one reply; the alternatives each
 decision did not pick are kept so the reasoning stays visible. Queued in `examples/queue.md`; run record below.
 
@@ -374,3 +374,32 @@ replayed into a fresh canonical `sessions/24-demand-sites.json`
 **Still never reached:** round 4 (the Settings singleton and the default-kind `parameterizes`
 edge, DQ-32); round 3's components (the ask form, the merged marking, the asks list on the
 my-requests page); the generation gate; session two (pressure point 6).
+
+## Run record — re-drive 2026-09-03 on the reads-refactor branch: **emitted** (DQ-71 applied)
+
+Branch `trial/reads-refactor` (worktree `../appspec-wizard-trials/reads-refactor`, commit
+`98ed803` — the reads refactor plus DQ-71's ruling: the `inputFollows` slot on the read
+declaration, the `list-of-reference` field kind, the widened revisit door, the two role headers;
+report `notes/trials/reads-refactor/dq71-landing.md`). Session
+`sessions/24-demand-sites.refactor.json` (+ `.appspec.json`): 161 entries, zero rejected
+answers, **no wall — emitted.**
+
+- **Re-expression.** The 2026-08-30 session's 129 accepted answers were re-expressed to the new
+  shape mechanically (`sessions/reexpress-transcript.ts`: per-type T13 steps dropped,
+  `readServing`→`readFrom`, method answers → read declarations, step 129's DQ-68 scope as a scoped
+  declared-contract network read), floor-checked at every step, with one content change:
+  Request's field set includes **`mergedFrom` as a `list-of-reference` to Request** (co-spec
+  decision 6, the literal field). Four structural merge-identity answers (`collaborate: false`)
+  were inserted where the refactor's trigger fires.
+- **The old step 130 (the merge-count read, r12):** the driver **bound the existing supporters
+  read** (no twin), then fired **revisit-read** on it and, at step 139, set
+  `inputFollows: { field: "mergedFrom", transitive: true, reciprocal: "mergedInto", dedupeBy: "author" }`
+  and reworded its description to state the crossing rule. The emitted document has **one**
+  supporters read carrying the slot; the supporters component binds r4 + r12 and that read only.
+- **Rounds 3 and 4 completed** (the ask form, the merged marking, the asks list on my requests;
+  the Settings singleton and the default-kind wire); **DQ-70 reproduced** (the settings form
+  accepted as the wire's input end — not fixed; round 4 is canonical only after DQ-70's ruling);
+  the unlabeled settings menu item recurred (T10 wrinkle). Generation gate clean.
+- **Canonical when:** the branch lands on engine main and the pair is propagated; then session
+  two (pressure point 6, the value-list edit — expected wall) is runnable against this emission.
+

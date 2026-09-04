@@ -330,9 +330,9 @@ The residual one-off items are already tracked in `examples/queue.md` (*Next up*
 accordion tick, dormant `widgets[]`, procedure `output`, the DQ-7 curated-promotion pathway).
 They stay tracked there; listed here only so this file's picture of "what's left" is complete.
 
-## F. The reads refactor — implementation trial — `active` (ratified 2026-09-01; trial unstarted)
+## F. The reads refactor — implementation trial — `active` (ratified 2026-09-01; trial reported 2026-09-02; **GO ruled 2026-09-03**, DQ-71 landed on the branch)
 
-**Blocked on:** nothing — runnable now.
+**Blocked on:** the user's merge of `trial/reads-refactor` (commit `98ed803`, 178/178) into engine main; then the pair propagation (`schema/v0.md`, `wizard-flow.md`, fixtures, coverage vocabulary) from the branch's `docs/proposed-flow-reads-refactor.md`. Riders in `notes/reads-refactor.md` § "Trial review"; landing report `notes/trials/reads-refactor/dq71-landing.md`.
 
 The ratified schema direction (`decisions.md` § 2026-09-01; target shape, old→new map, and
 ripple checklist in **`notes/reads-refactor.md`**): `topology` leaves the data type and every
