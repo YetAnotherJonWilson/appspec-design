@@ -53,8 +53,8 @@ stopping work. Agents in `.claude/agents/`: `option-trialist`, `run-summarizer`,
   still stubbed: split/un-join, view revision, field edit/removal (the tombstone late door now
   named there, forced by #24's session two), scope-edit and unbind/retire of a read, the
   wholly-covered answer.
-- **Decisions queue:** **DQ-69 `under-review`** (prepared) and **DQ-70 `queued`**; DQ-1..68 and
-  DQ-71 ruled (`notes/decisions.md`, index at top).
+- **Decisions queue:** **empty** (2026-09-04); DQ-1..71 all ruled (`notes/decisions.md`, index at
+  top).
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20) are **in sync
   with the decisions as of 2026-08-30, with one recorded exception, now covering two rulings:**
   the reads refactor (2026-09-01, GO 2026-09-03) and DQ-71 (2026-09-03) deliberately leave the
