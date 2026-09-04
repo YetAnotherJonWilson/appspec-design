@@ -6,6 +6,14 @@ one. Every step here must correspond to a legal schema mutation, and every schem
 construct must be reachable by some step (or composition of steps) — that mutual
 constraint is the point.
 
+**Lags three ratified decisions (as of 2026-09-04; remove this note at propagation):** the reads
+refactor (`decisions.md` § 2026-09-01, § 2026-09-03 — T6/T9/T13/T14/T16 and emission change; the method
+question becomes the read question), DQ-71 (§ 2026-09-03 — the follow slot, the widened revisit door, the
+role headers), and DQ-69/70 (§ 2026-09-04 — typed inputs with a live and a starting source; the read
+question's multi-type return, per-row facet, declared sort, fixed-value candidate rule). One propagation pass
+after the typed-inputs landing covers all three; until then run no example against these templates without
+checking the decision entries.
+
 **Status:** first cut, backfilled from existing decisions (chiefly `decisions.md`
 2026-05-18 "Wizard interaction model" and the `arch:*` axis of `coverage-matrix.md`).
 The templates below mix entries that are *directly grounded* in those decisions with

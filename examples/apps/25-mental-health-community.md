@@ -1,6 +1,6 @@
 # Example #25 — Mental health community (public, divided by concern; resources, ideas, "this helped me")
 
-**Status: `blocked` — wall (`no-legal-answer`, the method question for the division browse) in the driven session of 2026-08-29 → **DQ-69**; co-spec agreed 2026-08-29.** Drafted from `examples/ideas/25-mental-health-community.md`
+**Status: `blocked` — DQ-69 **ruled 2026-09-04** together with DQ-70 (`decisions.md` § 2026-09-04: typed inputs, multi-type return, per-row facet, declared sort); co-spec amended the same day (`createdAt` on both post types; a division picker on the division page); re-drive whole once the ruling lands in the engine (the typed-inputs landing). Walled 2026-08-29 at the method question for the division browse; co-spec agreed 2026-08-29.** Drafted from `examples/ideas/25-mental-health-community.md`
 and settled with the user in a one-guess-at-a-time walkthrough the same day; the alternatives each
 decision did not pick are kept so the reasoning stays visible. Not yet in `examples/queue.md`
 (row written at `/wrap-up` 2026-08-29).
@@ -77,10 +77,16 @@ kind of concern, and mark the ones that helped them."* — *"I can see what I ha
    and a line; there is nothing more to show on its own page (the user dropped it). Menu chrome
    (DQ-66): Divisions, My posts, Settings. *Alternative not picked:* one mixed feed across all
    divisions with a filter. Not picked because the divisions are the structure.
+   **Amended 2026-09-04 (DQ-69 question 6):** the division page also carries a **division picker**,
+   so the reader can switch division on the page; the page's *division* input then has both a
+   starting source (the remembered default) and a live source (the picker) — the same shape as
+   #24's switchable kind. The feed is declared **sorted by `createdAt`, newest first**, not in prose.
 
 8. **The default division is an ordinary per-user singleton `Settings` record** with one field
    (DQ-32, the same shape as #24's `defaultKind` and #8's `defaultView`), driving which division
-   the app opens on. Public in the user's repo.
+   the app opens on. Public in the user's repo. **Restated 2026-09-04:** the setting is the
+   *starting source* of the division page's typed `division` input — a declared fact on the input,
+   not a `parameterizes` connection from the settings form (that connection is the live, do-ui half).
 
 9. **Nothing already decided or explicitly unwanted** beyond the above (user, 2026-08-29).
 
@@ -92,9 +98,10 @@ Field types from the schema's closed set. `!` required, `?` optional. Every type
 lexicon; every record is written only by its owner.
 
 - **Resource** — `title:text!`, `type:enum(book | article | practice | person | service | app | other)!`,
-  `link:text?`, `why:text?`, `division:enum(anxiety | depression | grief | recovery | neurodivergence | relationships | general)!`.
-  Collection; public.
-- **Idea** — `body:text!`, `division:enum(…)!`. Collection; public.
+  `link:text?`, `why:text?`, `division:enum(anxiety | depression | grief | recovery | neurodivergence | relationships | general)!`,
+  `createdAt:datetime!` (added 2026-09-04 — the author-stated time "newest first" sorts by; atproto
+  records carry no timestamp of their own). Collection; public.
+- **Idea** — `body:text!`, `division:enum(…)!`, `createdAt:datetime!` (added 2026-09-04). Collection; public.
 - **Helped** — `resource:reference(Resource)?`, `idea:reference(Idea)?` (exactly one — app-level
   rule). Collection in the marker's repo; public.
 - **Settings** — `defaultDivision:enum(…)!`. Singleton; owner-only written.

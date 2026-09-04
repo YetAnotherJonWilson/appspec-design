@@ -332,7 +332,7 @@ They stay tracked there; listed here only so this file's picture of "what's left
 
 ## F. The reads refactor — implementation trial — `active` (ratified 2026-09-01; trial reported 2026-09-02; **GO ruled 2026-09-03**, DQ-71 landed on the branch)
 
-**Blocked on:** the user's merge of `trial/reads-refactor` (commit `98ed803`, 178/178) into engine main; then the pair propagation (`schema/v0.md`, `wizard-flow.md`, fixtures, coverage vocabulary) from the branch's `docs/proposed-flow-reads-refactor.md`. Riders in `notes/reads-refactor.md` § "Trial review"; landing report `notes/trials/reads-refactor/dq71-landing.md`.
+**Blocked on:** nothing for the engine — **merged to main 2026-09-04** (fast-forward to `98ed803`, 178/178). Remaining: the pair propagation (`schema/v0.md`, `wizard-flow.md`, fixtures, coverage vocabulary) from the now-merged `docs/proposed-flow-reads-refactor.md`, sequenced **after the typed-inputs landing** (DQ-69/70, `decisions.md` § 2026-09-04) so one pass covers both. Riders in `notes/reads-refactor.md` § "Trial review"; landing report `notes/trials/reads-refactor/dq71-landing.md`.
 
 The ratified schema direction (`decisions.md` § 2026-09-01; target shape, old→new map, and
 ripple checklist in **`notes/reads-refactor.md`**): `topology` leaves the data type and every
@@ -343,8 +343,8 @@ main (schema, wizard-flow, fixtures, replays, engine) until an option-trial-styl
 drives one fresh probe app (the Bluesky composer — the one shape v0 cannot express at all).
 The trial's report is evidence for a final go/no-go on landing, per the standing
 nothing-speculative-on-main rule. Neighbors: DQ-71 (queued; its future home is this
-refactor's set grammar, its ruling its own), DQ-69 (the field-value filter is untouched by
-the refactor), the #2 successor example (invite-based membership; two candidate models named
+refactor's set grammar, its ruling its own — ruled and landed with the refactor, merged 2026-09-04), DQ-69
+(ruled 2026-09-04 with DQ-70 as typed inputs; lands on post-refactor main), the #2 successor example (invite-based membership; two candidate models named
 in the note, its co-spec decides).
 
 ## G. Methods fulfilled by XRPC lexicon queries — `idea` (noted 2026-09-02, out of the DQ-71 discussion)

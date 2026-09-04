@@ -10,31 +10,30 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-03._
+_Updated 2026-09-04._
 
-**The reads refactor is a GO, and DQ-71 is ruled and landed on the refactor branch; both wait
-for the user's merge into engine main.** The implementation trial (reported 2026-09-02, all green)
-was reviewed 2026-09-03: eight riders ruled (`notes/reads-refactor.md` § "Trial review";
-`decisions.md` § 2026-09-03) — external contracts exempt from the merge-identity question and the
-tombstone gate; a read with no `reads[]` entry means the whole own collection, client-answered;
-derived output does not trigger the identity question; optional `servedBy`/`method` on external
-contracts; the built slot names; the structural caller-owned scope check; the tombstone late
-door and procedures recorded as open (OQ-flow-4; new **OQ10**), not fixed. **DQ-71 ruled the same
-day** (promoted; `decisions.md` § 2026-09-03): a forward, chained, handshake-checked,
-dedup-at-read `inputFollows` slot beside `scope`; a `list-of-reference` field kind; the revisit
-door widened to set the slot and reword a description (the existing query is revised, never
-twinned); self-links offered under two role headers. Applied **on the refactor branch**
-(`trial/reads-refactor` at `98ed803`, 178/178 tests, no replay changed; report
-`notes/trials/reads-refactor/dq71-landing.md`), and #24 re-driven on the new shape to emission
-with one supporters read carrying the slot.
+**The reads refactor and DQ-71 are on engine main** (the user fast-forwarded main to `98ed803` on
+2026-09-04). **DQ-69 and DQ-70 were ruled together the same day** (`decisions.md` § 2026-09-04) as one
+construct, **typed inputs**: a read, component, or view declares named, typed inputs (a record type,
+one value of a fixed-value field, or a fixed list), each with an optional *live source* (the existing
+do-ui `parameterizes` connection, now naming the input it fills) and an optional *starting source* (a
+saved record's field, or a constant) — a search box and a saved setting answer two different questions
+about the same input, which is why none of DQ-70's three options survived as framed. With it: a
+gathered read may return several types as one list, carry a per-row facet (count/authors of a second
+type pointing at the row), and declare its sort; field-value input candidates are narrowed to
+enum/reference fields. #25's co-spec gained `createdAt` on both post types and a division picker; #24's
+decision 10 is restated (the setting is the board read's `kind` input's starting source). The queue is
+empty.
 
-**Next action: the user reviews and merges `trial/reads-refactor` into engine main; then
-propagate the pair** — `schema/v0.md` and `notes/wizard-flow.md` from the branch's
-`docs/proposed-flow-reads-refactor.md`, plus fixtures and the coverage-matrix topology
-vocabulary. **Meanwhile rule DQ-70 (small) and DQ-69 (prepared, eight user-only questions).**
-After the merge, #24's emission is canonical and its session two (the value-list edit) is
-runnable; #25 re-drives from step 46 after DQ-69. Engine main is still at `84ed98a`; worktrees:
-reads-refactor (the landing), dq71-forward (evidence; removable), dq69-opt1..3 (until DQ-69).
+**Next action: the typed-inputs landing** — a worktree off engine main, starting from `trial/dq69-opt1`
+(`3c65964`; its three query slots are on v0 `methods[]` and must be re-homed onto `reads[]`), adding
+typed inputs, the two sources, `orderBy`, and the candidate rule; re-drive **#25 whole** and **#24 round
+4**; report under `notes/trials/typed-inputs/`; the user merges. **Then one propagation pass** into
+`schema/v0.md` and `notes/wizard-flow.md` for the refactor pair *and* this ruling together (plus
+fixtures, the coverage-matrix topology vocabulary, the OQ-flow-4 notes) — the pair deliberately lags
+three ratified decisions until then. After that: #24's emission is canonical and its session two (the
+value-list edit, expected wall) is runnable; #25 re-drives. Worktrees: only `dq69-opt1..3` remain
+(`reads-refactor` and `dq71-forward` removed 2026-09-04); remove them once the landing has taken what it needs.
 
 **Process (since 2026-08-26): runnable-when-unblocked.** `notes/roadmap.md` items carry
 **Blocked on:** lines; a queued Red spawns option trials and ruling preparation instead of only

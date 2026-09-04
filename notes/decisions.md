@@ -95,6 +95,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-01 — The reads refactor ratified: `topology` leaves the data type; every read declares what it returns, whose repos it draws from (`from`: self / set / network), and who answers it (`answeredBy`: client, a declared contract, or an external one); writes need no construct; `multi-writer-merge` decomposes into `from:{set}` + `mergeIdentity`; the set grammar admits literal / configured / data-derived members (the last able to follow fields from the `input` record); implementation to be trialed before anything lands; DQ-71 stays queued — full target shape and evidence in `notes/reads-refactor.md`
 - 2026-09-03 — DQ-71: a parameter-relative follow slot — `inputFollows: { field, transitive, reciprocal?, dedupeBy? }` on a read that takes an `input`: the corpus starts at the selected record and follows its own reference (or list-of-reference) field forward to records of its kind, through chains, a link counting only where the reached record points back, gathered records deduplicated at read time; the slot is machine-readable and generic (app nouns stay in the AppSpec), prose behind a reference is right only for externally answered reads; a `list-of-reference` field kind enters; the DQ-60 revisit door widens to set the slot and reword the description (the existing query is revised, never twinned); the choice list shows self-links under two role headers; lands on the reads-refactor branch, not v0 main
 - 2026-09-03 — The reads refactor: implementation trial reviewed and ruled a GO — the identity question and the tombstone gate exempt reads answered by an external contract; a read with no `reads[]` entry means the whole own collection, client-answered; derived output does not trigger the identity question; `servedBy`/`method` optional on an external contract; slot names `reads[]` / `readIds` / revisit-read; the caller-owned scope check is structural (never written AND network-returned = someone else's data); the tombstone late door and procedures recorded as open, not fixed; DQ-71 applied on the refactor branch so both land on engine main together
+- 2026-09-04 — DQ-69 + DQ-70 ruled together: **typed inputs** — a read, component, or view declares named, typed inputs (a record type, one value of a fixed-value field, or a fixed list), each with an optional **live source** (the existing `parameterizes` connection, do-ui only, now naming the input it fills) and an optional **starting source** (a saved record's field, or a constant); a gathered read may **return several types as one list**, carry a **per-row facet** (count/authors of a second type pointing at the row), and **declare its sort** (field + direction); #25 gains `createdAt` on both post types and a division picker; field-value input candidates narrowed to enum/reference fields; DQ-70's three options moot as framed; lands on engine main (post-refactor) via a worktree, then one propagation pass with the refactor pair
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5163,3 +5164,143 @@ main together; the user merges. The design-repo pair (`schema/v0.md`, `notes/wiz
 fixtures, coverage-matrix vocabulary, and OQ-flow-4/open-questions notes propagate at that merge
 from the branch's `docs/proposed-flow-reads-refactor.md`.
 
+
+## 2026-09-04 — DQ-69 + DQ-70, ruled together: typed inputs with a live source and a starting source; a gathered read may return several types as one list, carry a per-row facet, and declare its sort
+
+**Context.** Two queued decisions turned out to share a construct. **DQ-69** (#25, the mental-health
+community, walled 2026-08-29 at the read question for a division's feed): a gathered read could name
+only one returned type, said nothing about the "N people marked this helped me" beside each row, and
+could take only a record as its parameter — never a field value such as *which division*. **DQ-70**
+(#24, the Demand board, round 4): the engine accepted the settings *form* as the source of the
+"this piece's value drives that display" connection, while the flow prose (DQ-62) said the source
+must be a stores-nothing control; and the board's read declared no parameter for the connection to
+fill. Three DQ-69 option trials ran (`notes/trials/dq-69/`; option 1 built the three query slots and
+emitted #25); DQ-70 was prepared from a code reading (no trials). On 2026-09-03/04 the user worked
+through DQ-70 from the generator's side — what a generator would have to build, and whether the spec
+can tell it — and the reframing that came out covers DQ-69's part (c) exactly. Both were then ruled
+in one pass, question by question. The queue entries are archived verbatim in
+`archive/decisions-queue-resolved.md`.
+
+**The reframing (the user's, 2026-09-04).** A component, a view, or a read takes inputs, the way a UI
+component takes props, and the spec's job is to name where each input's value comes from — not how the
+code fetches it, but enough that a generator can build the fetch from the document alone. For any one
+input there are **two separate questions**, and the queued options conflated them: *what supplies its
+live value while the app runs* (a control the reader operates), and *what its starting value is before
+the reader does anything* (a saved field, or a constant). A search box and a saved setting are not two
+sources of one kind; they answer the two different questions about the same input. And an input must
+be **typed** for either source to be checkable — a read whose parameter is "one value of the kind
+field" says what a kind switcher may feed it and what a default-kind setting may start it with. The
+test that made this belong in the spec rather than in builder-written code: reading one field from
+the signed-in user's record and using it as a starting value is simpler than things the generator
+already builds (drill-down, the place-search connection); leaving it out would make every "opens on my
+preferred X" app carry the same hole.
+
+**Resolution — RESOLVED, eight points.**
+
+1. **Typed inputs (covers DQ-69 (c) and all of DQ-70).** A read, a component, or a view may declare
+   the values it needs beyond its data, each a named input with a type: a **record type** (today's
+   `input`, DQ-23 — unchanged in meaning, now one case), **one value of a fixed-value field** of a
+   modeled type (an enum, a reference, a list-of-reference — "which kind", "which division"), or a
+   **fixed list** of values declared in place ("sm | md | lg"). Applied: the Demand board's read
+   declares a *kind* input; #25's division page declares a *division* input; a profile-picture
+   component (the user's thought experiment) declares a *size* input.
+2. **Two sources per input, each optional, both allowed at once.** The **live source** is a control
+   the reader operates — the existing "keep it separate, and wire it" connection from the grouping
+   step (the `parameterizes` edge), unchanged except that it now **names the input it fills**; its
+   source stays a `do-ui` piece (DQ-62, DQ-58(b), DQ-24 stand — the engine's unchecked acceptance of
+   a form there was the bug DQ-70 reported, not a widening to keep). The **starting source** is a
+   field of a saved record (the reader's `Settings.defaultKind`) or a constant. An input with only a
+   starting source is a filter the reader cannot change on the page; with both, the page opens on
+   the saved default and changes when the reader uses the control; a control's *own* input may take
+   the same saved field as its starting value (setting → switcher's start → list's live value is
+   what "opens on my default kind, switchable" literally says). DQ-28's one-slot-one-meaning line is
+   honored by construction — two slots, two meanings. DQ-32's "where a setting drives a read the
+   existing edge covers it" is **restated**: the *starting source* covers it; the edge is the live
+   half only. DQ-20(b)'s "app-level wiring" disposition is superseded for settings.
+3. **The starting source is a declared fact, not prose.** "The board opens on my default kind" is
+   part of what the app is (DQ-44's honest-map test, as DQ-68 applied it to a description sentence).
+   The question that declares an input also asks its starting source; the grouping step's connection
+   choice keeps its do-ui recognition rule (DQ-70 question 4) and is not where a setting is attached.
+4. **A gathered read may return several record types as one list** (DQ-69 (a); option 1's shape:
+   `returns` names a list of types). The interleaving is the server's, where the records are
+   gathered; every timeline, notifications feed, and search result has this shape. DQ-31's
+   client-side union over the reader's *own* collections stands unchanged as the display-time
+   sibling; the multi-type return is its server-side twin.
+5. **A gathered read's rows may each carry a derived facet** (DQ-69 (b)): a count of, and/or the
+   authors of, records of a second type that point at the row ("N people marked this, and who").
+   Part of the same read, not a second one — the server gathering the feed has the marks in hand.
+   DQ-21/DQ-26's collect-versus-derive line is **redrawn at the row**: a collect may carry a per-row
+   derived value; a read that *returns* derived values is still `derived`. Known softness, carried
+   from the trial: a type with two reference fields at the same target gives the facet no way to say
+   which one counts; no example has met it.
+6. **Ordering: an author-stated creation time, and a declared sort.** atproto records carry no
+   guaranteed creation timestamp of their own — the record key's timestamp form is a convention and
+   `indexedAt` is the gatherer's clock — which is why Bluesky's post lexicon carries `createdAt`. So
+   (i) #25's Resource and Idea gain a `createdAt` field (co-spec amendment), and (ii) a read may
+   **declare its sort** — a field and a direction — rather than say "newest first" in prose; on a
+   multi-type return the sort field must exist on every returned type. An implicit "creation order"
+   facet was rejected as dishonest (nothing author-stated backs it); ordering-in-prose was rejected as
+   the same map/plumbing gap.
+7. **#25 gains a division picker** on the division page (co-spec amendment, DQ-69 question 6), so its
+   division input has both sources — the remembered default to start, the picker live — matching the
+   Demand board's "switchable" kind.
+8. **Field-value input candidates are narrowed to fixed-value fields** (DQ-69 question 7): the read
+   question offers as parameter candidates only enum, reference, and list-of-reference fields —
+   never free text ("which *why*" is not a parameter anyone asks for). In the trial this cuts #25's
+   nine field-value entries to five. This is a *typing* rule, not the communal-versus-caller-kept
+   test OQ9(b) declined; OQ9(b)'s over-inclusive lean is untouched for scope candidates.
+
+**Moot after the above:** whether #25's "one stream" is a hard requirement (point 4 gives it one
+query); DQ-69 option 4 (collapsing Resource and Idea into one type with a kind — the two-type shape
+works, and the #24-versus-#25 comparison is kept); DQ-70's three options as framed (all three assumed
+the question was about the connection's *source*).
+
+**The proposed shape (nothing here exists in the engine yet; the landing fixes the serialization):**
+
+```jsonc
+// on a read, a component, or a view
+"inputs": [
+  { "name": "kind",
+    "type": { "field": { "dataTypeId": "dt-request", "field": "kind" } },  // or { "dataTypeId": "dt-place" } (a record) or { "enum": ["sm","md","lg"] }
+    "startsFrom": { "dataTypeId": "dt-settings", "field": "defaultKind" } } // or { "constant": "md" }; optional
+]
+// the live source: the existing edge, now naming the input it fills
+"parameterizes": { "target": "c-board", "input": "kind" }
+// on a gathered read (reads[] under the refactor)
+"returns": { "dataTypeIds": ["dt-resource", "dt-idea"], "list": true },
+"rowFacet": { "dataTypeId": "dt-helped", "count": true, "authors": true },   // records of dt-helped pointing at the row
+"orderBy":  { "field": "createdAt", "direction": "desc" }
+```
+
+`input` (DQ-23) becomes the record-typed entry of `inputs[]`; `inputFollows` (DQ-71) applies to a
+record-typed input and, where a read has several, names it — the landing decides. `scope` (DQ-67/68)
+is untouched: caller-relative, not an input.
+
+**Precedents walked (per the user's rule: find the best answer for the case, then say of each
+precedent "still holds" or "superseded, and why"):** DQ-23 — *widened* (input is one case of a typed
+input). DQ-28 / DQ-68 one-slot-one-meaning — *holds*, satisfied by two slots. DQ-32 — *restated*
+(starting source, not the edge). DQ-62, DQ-58(b), DQ-24 — *hold* (the live source is do-ui). DQ-20(b) —
+*superseded* for settings. DQ-21/DQ-26 — *redrawn at the row*. DQ-31 — *holds*, gains a server-side
+twin. DQ-33 — *untouched* (a component's own-data derivation is still rendering). DQ-44 — the motive.
+DQ-60/DQ-71 revisit door — the landing says whether a revisit may set a starting source.
+
+**Rejected:** DQ-70 option 1 (a form as the connection's source — points at the wrong thing; the
+generator reads the record's field, not the form); option 2 (refuse and leave the default in prose —
+the honest-map failure); option 3 (document the gap). DQ-69 option 2 (one read per type, the count its
+own read — gives up the stream and leaves the count nowhere to land); option 3 (display-side mixing of
+gathered reads — the sort rule would live in the display, away from where the records are gathered);
+option 4 (product change). The implicit creation-order facet; ordering in prose; the 27-entry list as
+is.
+
+**Landing target and sequencing.** Engine **main**, which now carries the reads refactor (merged
+2026-09-04 by fast-forward to `98ed803`). Same pattern as the DQ-71 landing: build in a worktree,
+starting from the DQ-69 option-1 branch's (a)/(b)/(c) work (`trial/dq69-opt1`, `3c65964` — written
+against v0 `methods[]`, so re-homed onto `reads[]`), add typed inputs / the two sources / `orderBy` /
+the candidate narrowing; re-drive **#25 whole** (from `sessions/25-mental-health-community.json`
+steps 1–46, then the amended co-spec) and **#24 round 4** (the settings→board edge becomes the kind
+input's starting source; the `parameterizes` edge leaves the document unless a kind switcher is
+authored); report under `notes/trials/typed-inputs/`; the user merges. **Then one propagation pass**
+into `schema/v0.md` and `notes/wizard-flow.md` covering the refactor pair (already pending) and this
+ruling together. Co-spec edits (#25 `createdAt`, division picker; #24 decision 10 restated) are made
+now. The three `dq69-opt*` worktrees can be removed once the landing worktree has taken what it needs
+from `dq69-opt1`.

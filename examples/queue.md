@@ -58,29 +58,28 @@ example for the merge sliver of OQ-flow-4.
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
 | 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` |
 | 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `complete` (emitted 2026-08-28 on the post-DQ-67 engine; coverage entered) |
-| 24 | "Demand" board — the first idea-list app (roadmap B); two driven sessions, the second expected to wall on a value-list edit | `apps/24-demand-sites.md` (idea: `ideas/24-demand-sites.md`) | `in-progress` (emitted on the refactor branch 2026-09-03; canonical after the engine merge) |
-| 25 | Mental-health community — public, divisions by concern, resources + ideas + "this helped me", default division (roadmap B; from the split of one raw note with #26) | `apps/25-mental-health-community.md` (idea: `ideas/25-mental-health-community.md`) | `blocked` (agreed and driven 2026-08-29; walled at step 47 on the two-type feed → **DQ-69**) |
+| 24 | "Demand" board — the first idea-list app (roadmap B); two driven sessions, the second expected to wall on a value-list edit | `apps/24-demand-sites.md` (idea: `ideas/24-demand-sites.md`) | `in-progress` (emitted 2026-09-03; DQ-70 ruled 2026-09-04; round 4 redone when typed inputs land) |
+| 25 | Mental-health community — public, divisions by concern, resources + ideas + "this helped me", default division (roadmap B; from the split of one raw note with #26) | `apps/25-mental-health-community.md` (idea: `ideas/25-mental-health-community.md`) | `blocked` (DQ-69 ruled 2026-09-04; co-spec amended; re-drive whole when typed inputs land) |
 
 ## Next up
 
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**Two Reds are open (DQ-69, DQ-70); DQ-71 was ruled and promoted 2026-09-03.** **Next action: the
-user reviews and merges the reads-refactor branch into engine main** — `trial/reads-refactor` at
-commit `98ed803` in `../appspec-wizard-trials/reads-refactor` carries the refactor (GO ruled
-2026-09-03, riders in `notes/reads-refactor.md` § "Trial review") **plus DQ-71 landed on it**
-(178/178 tests; report `notes/trials/reads-refactor/dq71-landing.md`). **Then propagate the pair:**
-`schema/v0.md` and `notes/wizard-flow.md` from the branch's `docs/proposed-flow-reads-refactor.md`
-(T6/T9/T13/T14/T16, the revisit door, emission; the schema deltas section), the fixtures, the
-coverage-matrix topology vocabulary, and the OQ-flow-4 notes (the tombstone late door; the door's
-widening) — the pair deliberately lags two ratified decisions until that merge. Meanwhile **rule
-DQ-70** (the `do-data` wire input; small, no trials — #24's round 4 is not canonical until it is)
-and **DQ-69** (#25's division feed — prepared, eight user-only questions, `notes/trials/dq-69/`;
-made in v0 terms, transfers). After the merge: #24's refactor-branch emission
-(`sessions/24-demand-sites.refactor.json`) becomes canonical and its session two (the value-list
-edit, expected wall) becomes runnable; #25 re-drives from step 46 after DQ-69. The dq69-opt1..3
-and dq71-forward worktrees can be removed once DQ-69 is ruled and the merge is done.
+**No Red is queued.** DQ-69 and DQ-70 were ruled together 2026-09-04 (`decisions.md` § 2026-09-04:
+**typed inputs** with a live source and a starting source; a gathered read may return several types as
+one list, carry a per-row facet, and declare its sort; #25's co-spec amended). The reads refactor and
+DQ-71 are **merged to engine main** (fast-forward to `98ed803`, 2026-09-04). **Next action: the
+typed-inputs landing** — a worktree off engine main, per the decision's "Landing target": start from
+`trial/dq69-opt1` (`3c65964`, the (a)/(b)/(c) slots on v0 `methods[]`, to be re-homed onto `reads[]`),
+add typed inputs / the two sources / `orderBy` / the fixed-value candidate rule, re-drive **#25 whole**
+(steps 1–46 then the amended co-spec) and **#24 round 4**, report under `notes/trials/typed-inputs/`;
+the user merges. **Then one propagation pass** into `schema/v0.md` and `notes/wizard-flow.md` for the
+refactor pair (T6/T9/T13/T14/T16, the revisit door, emission; from the merged
+`docs/proposed-flow-reads-refactor.md`) **and** this ruling together, plus fixtures, the coverage-matrix
+topology vocabulary, and the OQ-flow-4 notes. After that: #24's emission is canonical and its session
+two (the value-list edit, expected wall) is runnable; #25 emits or walls afresh. Worktrees: only
+`dq69-opt1..3` remain; remove them once the landing has taken what it needs from `dq69-opt1`.
 **Intake:** #26 (`apps/26-private-micro-communities.md`, the first *group* Spaces app; sequenced
 behind #23 or in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting
 the one-guess-at-a-time walkthrough; #23 still awaits reaction. Shared surfaces are written only at

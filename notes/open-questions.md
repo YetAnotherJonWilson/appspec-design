@@ -44,6 +44,9 @@ This file holds questions without a natural home elsewhere.
   a short one that might exclude it. **Confirmed 2026-08-30 (DQ-68):** #24's Request is the
   board's communal pool *and* the collection whose records-themselves the asks read scopes
   to — it sorts under *Shared* while being the right answer; a filter would have hidden it.
+  **Note (2026-09-04, DQ-69/70):** the read question's *field-value input* candidates are narrowed to
+  fixed-value fields (enum, reference, list-of-reference) — a typing rule, not a communal-vs-caller
+  test; the scope candidate list and this lean are untouched by it.
 
 - **OQ10 — Procedure methods: a dormant authoring door.** (opened 2026-09-03 by the reads-refactor
   review.) A procedure is a server-side method that *does* something rather than returns records.

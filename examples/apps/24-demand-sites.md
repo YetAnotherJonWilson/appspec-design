@@ -1,6 +1,6 @@
 # Example #24 — "Demand" board (people register what they want; makers see the demand)
 
-**Status: `in-progress` — DQ-71 ruled 2026-09-03 and the app re-driven to emission on the reads-refactor branch the same day (`../appspec-wizard-trials/reads-refactor/sessions/24-demand-sites.refactor.json`); canonical once that branch lands on engine main and DQ-70 is ruled; session two (the value-list edit) next. Co-spec agreed 2026-08-29; walls: 2026-08-29 → DQ-68, 2026-08-30 → DQ-71.** Drafted from `examples/ideas/24-demand-sites.md` (the
+**Status: `in-progress` — DQ-71 ruled 2026-09-03 and the app re-driven to emission on the reads-refactor branch the same day (`../appspec-wizard-trials/reads-refactor/sessions/24-demand-sites.refactor.json`); the branch **merged to engine main 2026-09-04**; **DQ-70 ruled 2026-09-04** with DQ-69 (`decisions.md` § 2026-09-04) — round 4 is re-expressed when typed inputs land (the settings→board connection becomes the board read's `kind` input with the setting as its starting source); canonical after that landing; session two (the value-list edit) next. Co-spec agreed 2026-08-29; walls: 2026-08-29 → DQ-68, 2026-08-30 → DQ-71.** Drafted from `examples/ideas/24-demand-sites.md` (the
 first idea-list app, roadmap B) and corrected by the user in one reply; the alternatives each
 decision did not pick are kept so the reasoning stays visible. Queued in `examples/queue.md`; run record below.
 
@@ -116,7 +116,11 @@ posted: I post updates on them, mark them fulfilled, and can hand them to someon
 
 10. **Default kind is an ordinary per-user singleton `Settings` record** with one field (agreed;
     DQ-32, the same shape as #8's `defaultView`). Public in the user's repo; privacy does not
-    matter for a category preference.
+    matter for a category preference. **Restated 2026-09-04 (DQ-70):** the board's read declares a
+    typed `kind` input (one value of `Request.kind`); the setting's `defaultKind` is that input's
+    *starting source*; the board's kind switch, if authored as a do-ui control, is its *live source*
+    via the existing `parameterizes` connection. The 2026-09-03 emission's form→board edge is the
+    shape this replaces.
 
 How 6 and 7 fit together: 6 is about **two requests becoming one** (each owner records the merge
 on their own side); 7 is about **one request gaining a second official voice** (the

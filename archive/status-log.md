@@ -56,6 +56,24 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-04 — The reads refactor merged to engine main; DQ-69 and DQ-70 ruled together as typed inputs
+
+The user fast-forwarded engine main to `98ed803` (the refactor + the DQ-71 landing). DQ-70 was prepared
+from a code reading (no trials): the engine checks nothing at the connection's source when the "keep it
+separate, and wire it" choice is taken; #8's fixture never drew the edge and its setting picks a display
+mode, not a read's records; #24's wired board read declares no input at all. Working through it from the
+generator's side, the user reframed the question: an input has a *live* source (an operated control)
+and a *starting* source (a saved field or constant) — two slots, not two kinds of one connection — and
+inputs must be typed for either to be checkable. That covers DQ-69's part (c) exactly, so both were
+ruled in one pass: typed inputs on reads/components/views; a gathered read may return several types as
+one list (DQ-69 (a)), carry a per-row facet (b), and declare its sort by a field; #25 gains `createdAt`
+on Resource and Idea (atproto records have no author-stated time otherwise) and a division picker;
+field-value input candidates narrowed to fixed-value fields (27 → 23 entries on #25's screen). All
+three DQ-70 options and DQ-69 options 2–4 rejected as framed. Promoted to `decisions.md` § 2026-09-04;
+both queue entries archived; the queue is empty. Next: the typed-inputs landing on post-refactor main
+(from `trial/dq69-opt1`), re-driving #25 whole and #24 round 4; then one propagation pass for the
+refactor pair and this ruling together.
+
 ### 2026-09-03 — DQ-71 fully ruled and promoted; the reads refactor reviewed and ruled a GO; DQ-71 landed on the refactor branch
 
 Three background agents and one long ruling conversation. The DQ-71 forward-form re-trial ran

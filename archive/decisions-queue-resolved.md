@@ -4975,3 +4975,478 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
       sentence whichever way it goes; the unlabeled settings menu item is a small T10 wrinkle to
       file with the run findings; a DQ-69 ruling may want to see this one's outcome — the shapes
       differ, but both decide whether T16's vocabulary grows.
+
+### DQ-69 — An aggregation returns exactly one record type: a page that lists two types in one stream, with a per-row count, filtered by a field value, has no method vocabulary
+
+- **Raised by:** example #25 (the mental-health community, the second idea-list app) — 2026-08-29,
+  its first driven session. Session: `../appspec-wizard/sessions/25-mental-health-community.json`
+  (step 47, `no-legal-answer`). The co-spec named pressure points 2 and 4 in advance; both landed
+  on this one floor. Run record and the floor verbatim: `examples/apps/25-mental-health-community.md`
+  § *Run record — driven session 2026-08-29*.
+- **Status:** promoted → `decisions.md` 2026-09-04 (§ 2026-09-04, ruled together with DQ-70 as **typed inputs** + multi-type return + per-row facet + declared sort). Earlier: under-review
+- **Maps to:** a new question (no open OQ; no parked P-slot). Touches DQ-21/DQ-26 (aggregation
+  collects, computation derives), DQ-23 (`input` = the one caller parameter, a record type), DQ-28
+  (`derivesFrom`), **DQ-31** (the component-side `union` render — one list over several member
+  types — which the schema restricts to the reader's own single-writer collections), DQ-46/47 (one
+  realizing component per read), and #24's finding that a filter by field value has no slot.
+- **What the run hit — the story from scratch.** The mental-health community is a public board
+  divided into **divisions** (anxiety, grief, …). Its main page is one division's feed: **resources**
+  (a book, an article, a therapist — with a link and why it helped) and **ideas** (a thought, a
+  question) **interleaved newest first**, and beside each post **how many people marked it "this
+  helped me" and who they were**. Every post and every mark is a record in its author's own repo, so
+  the page is gathered across everyone — an appview query, which the flow models as a *method*.
+
+  The interview modeled the three record types (Resource, Idea, Helped — the mark, with two optional
+  references, one to each post type) exactly as agreed, then reached the **method question** (T16)
+  for the feed — the step where the builder describes the server-side query behind a read that
+  gathers from everyone: name, kind, how it is served, **what it returns**, and its one caller
+  parameter. Three things the page needs have no slot there: **(a)** the return names *one* record
+  type (`returns: {dataTypeId, list}`), and this page returns two — naming either misdescribes half
+  the rows; **(b)** the count beside each post is a value no record holds ("how many Helped records
+  point at this post"), and nothing says "each returned row also carries this"; **(c)** the page's
+  parameter — *which division* — is a value of a field, and `input` takes a record type (the same gap
+  #24's board reported). The flow's existing "one list over several types" idea (DQ-31's union
+  render) is, by the schema's own words, a display-time union over the reader's *own* records, not a
+  cross-repo gather. One method question fires per read, so "one method per type" was not reachable
+  from that floor either. The driver declared the wall rather than leave the return blank (legal, but
+  it carries the page's defining shape into free text).
+
+  Nothing after round 1 was reached: no components, views, the my-posts page, or the default
+  division (Settings singleton, the DQ-32 edge). Document at the wall: 1 answer, 4 requirements, 3
+  types, 0 methods/components/views; 46 questions, 0 rejected payloads.
+- **Options** (laid out, not recommended):
+  1. **Extend the method vocabulary to say what the page is** — three small additions, the
+     server-side counterparts of things the flow already has: **(a)** a union return
+     (`returns: {dataTypeIds: [...], list: true}` — the server-side twin of DQ-31's client-side
+     union); **(b)** a per-row aggregate facet (each returned row carries a count and/or the authors
+     of a second type's records pointing at it — a derived facet on a collect, not a second read);
+     **(c)** a field-value parameter (`input` may name a field of the returned type, not only a
+     record type). Costs: three schema entries, T16 wording and choices, engine typing + refusal
+     tests, the DQ-31 union's component render extended to an aggregated source (or a second union
+     species). Ripple: (b) blurs DQ-21/DQ-26's collect-vs-derive line on one method (a collect whose
+     rows carry a derived value); (c) also settles #24's board filter finding.
+  2. **Rule that a mixed feed is one read per type, and a count is its own read** — no grammar
+     change on the return. Round 1 re-entered with the alternative granularity: "resources in a
+     division" and "ideas in a division" as two reads (two methods, two list components side by side
+     on the division page), and "how many marked this helped" as a third read served `computed`
+     over Helped. Costs: the co-spec's *one stream* is given up (the page shows two lists, not one
+     interleaved feed); (c) the field-value parameter is still missing, so the division filter goes
+     to prose or needs (c) alone; the count's `returns` is a value, not a type — whether a
+     returns-less computed method binds to a per-row spot is itself unknown. Ripple: a ruling that
+     "one stream over two types" is out of the vocabulary's scope for aggregated reads; every
+     mixed-type feed (a timeline of posts and reposts, a notifications list) is two lists.
+  3. **Keep single-type returns; move the mixing to the component** — two methods (one per type),
+     and DQ-31's `union` render widened to accept aggregated members (a union component bound to
+     two appview methods, interleaved by the render's `renderBy`). The count as in option 2 (its own
+     computed read), the filter needing (c) or prose. Costs: the schema's restriction of `union` to
+     single-writer own collections is lifted (that restriction was DQ-31's explicit choice); the
+     engine's T12/T15 grouping must allow one component over two methods; one read per type as in
+     option 2 (the co-spec's *one read* becomes two, but the page still shows one stream). Ripple:
+     DQ-46/47 (one realizing component per read) — two reads, one component.
+  4. **Change the product: one `Post` type with `kind: resource | idea`** (the #24 shape the user
+     declined in decision 2), making the return single-typed; the count (b) and the filter (c)
+     remain. Not an engine option — a co-spec edit, the user's alone; it also loses the deliberate
+     "two types vs one type with a kind" comparison between #24 and #25.
+- **At stake.** Whether the vocabulary can describe a page that shows more than one kind of thing
+  in one list, gathered from everyone — the most ordinary shape on the network (a timeline, a
+  notifications feed, a search result). Options 2 and 3 say "two reads, and the stream is a display
+  matter"; option 1 says the server-side query itself is polymorphic. Separately, whether a collect
+  may carry a per-row derived value (b) — every "N likes" beside a post is this.
+- **What would resolve it.** A ruling on 1–4; for 1, the shapes of (a), (b), (c); for 2/3, where
+  the count lives and whether the division filter gets (c) now. Trials of 1–3 are runnable
+  (`option-trialist`; re-drive from `sessions/25-mental-health-community.json`, steps 1–46).
+- **Blocks:** all of #25 (its main page is the wall); #24's board filter (c) shares the gap but is
+  not blocked by it (expressed as prose there). #27's technology page (sites using it, with a
+  count) will meet (b) and #26's community feed will meet (a).
+- **Prepared for ruling (2026-08-29):**
+  - *The story, from scratch:* App #25 is a public mental-health community board split into
+    **divisions** (anxiety, grief, and so on). In a division people post **resources** (a book, an
+    article, a therapist — with a link and a line on why it helped) and **ideas** (a thought, a
+    question). Anyone can mark a post "this helped me"; each mark is a small `Helped` record pointing
+    at one resource or one idea. Every post and every mark lives in its author's own data store (their
+    "repo"), so the division page — one list mixing resources and ideas newest first, with "N people
+    found this helpful, and who" beside each post — must be gathered across everyone's repos. The
+    flow's word for such a gathered read is a **method**: a server-side query the builder describes at
+    the **method question** (T16) by name, how it is served (an **aggregation**, which collects
+    existing records, or a **derivation**, which works out new values), **what it returns** (one record
+    type), and its one **caller parameter** (`input`, a record type). The interview modeled Resource,
+    Idea and Helped exactly as agreed, then reached the method question for the division page and
+    found three things it could not say: the return names one type and the page returns two; nothing
+    says "each returned row also carries a count of the marks pointing at it and their authors"; and
+    the page's parameter, which division, is one value of a field, not a record. The flow's existing
+    "one list over several kinds" idea — the **union render** the calendar app uses (DQ-31), where one
+    component merges several of the reader's *own* collections ordered by a shared field
+    (`renderBy`) — is, by the schema's words, not for gathered data. The driver declared the wall rather
+    than leave the return blank (legal, but it puts the page's whole shape into free text). Nothing
+    after that question was reached: no components, no pages, no my-posts page, no default-division
+    setting. Three trials (`notes/trials/dq-69/`) then re-drove the app from the saved session:
+    option 1 emitted; option 2 walled one screen later, at the **placement question** (T20, the step
+    that puts each component on a page); option 3 emitted with one refused probe. Both emitted runs
+    also reproduced the finding queued as **DQ-70** (the engine accepted a stored-settings form as the
+    input end of the wire that drives the feed) — referenced here, not prepared.
+  - *Precedents:*
+    - Inherited wizard (`../atproto-app-builder/src/types/wizard.ts`, `QueryMethod`) — a query has
+      exactly one `returnsRecordType`; the single-type return is inherited, not a v0 invention.
+      Option 1(a) departs from the inherited shape; options 2–4 keep it.
+    - 2026-06-08 DQ-21 — the aggregation marker lives per query on the method; the A7 axis ticks
+      on an appview-served method. Every option keeps the feed on that axis; options 2 and 3 add a
+      `computed` count method beside it.
+    - 2026-06-08 DQ-23 — the component binds the method and "the render derives from `returns`";
+      `input` is the one per-call caller parameter, a record type. Option 1(a) makes `returns`
+      plural; 1(c) widens `input` to a field value; options 2/3 leave a returns-less count whose
+      render derives from nothing.
+    - 2026-06-13 DQ-26 — "aggregation collects/merges, computation derives"; `computed` is for
+      values present in no record. Option 1(b) puts a derived value on a collect (the entry's own
+      ripple note); options 2/3 keep the line by making the count its own `computed` method.
+    - 2026-06-13 DQ-28 — `derivesFrom` was added rather than broadening `input`, because one slot
+      may not mean two things and a dependency should be visible. Cuts against 1(c) (`input` as a
+      record *or* a field); supports naming the count's dependence on Helped somewhere visible.
+    - 2026-06-14 DQ-31 — the union render is a display-time merge of the reader's own single-writer
+      collections, "NOT a served:appview aggregation"; `renderBy` must exist on every member; one
+      `DatedItem`-with-a-kind was rejected because the kinds' fields diverge, kept only "as the
+      fallback if kinds prove structurally uniform". Option 3 reverses the own-collections clause;
+      1(a) adds a server-side twin and leaves DQ-31 intact; option 4 is DQ-31's rejected (b). The
+      option-3 trial found the engine had never enforced either DQ-31 clause.
+    - 2026-06-14 DQ-32 — a stored setting that drives a read uses the existing `parameterizes`
+      wire. Under option 2 that wire (a single string) can reach only one of two lists; under 1/3 it
+      reaches the one feed. DQ-70 sits on top of this.
+    - 2026-06-16 DQ-33 — a value derived over a component's *own bound data* (a streak) is
+      component-internal rendering: no method, `served` unset; `computed` is for cross-repo
+      derivations. A count over everyone's marks is cross-repo, so this does not plainly cover (b) —
+      but it is the nearest ruling on "a number beside a display", and no trial used it.
+    - 2026-07-03 DQ-44 — "honest plumbing, dishonest map": the app's defining intent must map to
+      the graph, not prose; also the client-realizable-floor test. Bears on leaving the feed's
+      shape, the count, or the filter in description text (every option leaves "newest first"
+      there; options 2/3 also leave the filter there).
+    - 2026-07-03 DQ-46 / DQ-47 — one realizing component per requirement; every requirement bound
+      or disposed before generation. Option 3's one component over three reads is the reverse
+      direction, already legal; option 2's separate count component has nowhere to land.
+    - 2026-08-19 DQ-60 — no forward references; the revisit fill sets `input` only. Option 1's new
+      slots have no late-fill door (the gap DQ-67 accepted for `scope`).
+    - 2026-08-20 DQ-64 — one requirement may span several types, and "one component over all of
+      them" is "exactly what a union read wants". Supports the original one-read-over-three-types
+      break-down; options 2/3 instead split the read per kind at the break-down question (T3.5).
+    - 2026-08-28 DQ-67 — which records the reader is served is declared shape; the `scope` slot
+      entered at minimal grammar, grown "per forcing example"; its `by:{field}` check reads the
+      returned type. Supports (c) as shape rather than prose, and names #24/#25 as the forcing
+      examples a filter grammar was waiting for. Under 1(a) that check and the OQ9(b) header sort
+      must read every returned type (the trial did so).
+    - OQ9 (open) — where the scope grammar stops; the lean that an over-inclusive choice list beats
+      one that might exclude the right entry. Bears on option 1's 27-entry screen.
+    - #24 finding 7 (2026-08-29, not a ruling) — a filter on a plain field value has no slot. Need
+      (c) is that finding's second sighting.
+    Pulls: DQ-67 (declare what shapes the read) against DQ-23/DQ-28 (one slot, one meaning; `input`
+    is a record). DQ-31 (a union is own-data, display-time) against DQ-64's "one component over all
+    of them" applied to a gathered read.
+  - *Per option:*
+    1. **Extend the method vocabulary** — `returns` may list several types; a `rowFacet` says each
+       row carries a count and/or the authors of a second type's records pointing at it; `input`
+       may name a field. *Cost:* three schema entries and T16 wording; the collect-vs-derive line
+       blurred on one method; `input` with two meanings (DQ-28's objection); a generator that must
+       render a union return and a per-row facet with no `renderBy`. *Trial* (`option-1.md`):
+       +367/−26 in 5 files, 172 tests, **emitted**, all three rounds expressed, no new wall; each
+       addition holds a fact nothing else in the document holds; the DQ-67 field check and OQ9(b)
+       sort went plural; procedures refuse a field input. *Consistent with* DQ-21, DQ-67, DQ-31
+       untouched; *strains* DQ-23, DQ-26, DQ-28. *At the screen:* the same question with two more
+       sentences and three more choice headers; the facet entry reads naturally ("Helped pointing at
+       Resource / Idea (count / authors)"); the union return needs the builder to know a JSON key; the
+       field-parameter list is long, unsorted by fitness, and includes fields that make no sense as a
+       parameter (`dt-helped.resource`); the choice list grew from 13 to 27 entries.
+    2. **No vocabulary change; one read per type, the count its own read** — the page becomes two
+       side-by-side lists. *Cost:* the co-spec's "one stream" is given up (a co-spec edit); the
+       division filter stays prose (or needs (c) alone); the settings wire drives one list of two.
+       *Trial* (`option-2.md`): two guidance sentences only, 171 tests unchanged, **walled at the
+       placement question, step 69**: the count was authorable (a `computed` method with no `returns`
+       and no `input`, accepted without warning), bindable, realized only as `open` ("beside each
+       post" in free text), then had **no place to land** — a page's component list is flat, nothing
+       puts a component inside another list's rows, a composite takes whole components, and placing
+       it as a sibling block describes a different product. *Consistent with* DQ-23, DQ-26, DQ-28,
+       DQ-31 as ratified; *strains* DQ-44 (shape, filter and per-row spot all in prose) and DQ-32
+       (one wire, two consumers). *At the screen:* the rule appears as guidance at the break-down
+       question; the method question fires three times and is answerable each time; the `scope in:
+       dt-resource.division` choice is a trap (it means "divisions I have posted in"); the cost shows
+       only at placement — legibly, but with no warning before.
+    3. **Single-type returns; mix at the component** — two methods, one feed component binding both
+       (and the count method), the DQ-31 union widened so a member may be the type an appview method
+       returns. *Cost:* DQ-31's own-collections clause reversed and its `renderBy` rule enforced for
+       the first time; the count sits on the feed with nothing in the document saying it attaches to
+       rows (option 2's wall, silent here); the filter in prose; two `parameterizes` edges land on a
+       feed whose methods declare no `input`. *Trial* (`option-3.md`): a T12 validator, +284/−4 in 4
+       files, 177 tests, **emitted**, one refused probe (`renderBy:"createdAt"` — no such field);
+       the union's ordering field was `division`, identical on every row of a one-division page, so
+       the interleaving was never really exercised. *Consistent with* DQ-23, DQ-26, DQ-46/47;
+       *strains* DQ-31 and DQ-44. *At the screen:* nothing new is asked — the knowledge moves to the
+       break-down question, which gives no hint; the union and its facet are invisible on the
+       realization screen until a refusal names a field the types lack; a builder who breaks the
+       intent down as the original driver did walls exactly as before.
+    4. **Change the product: one `Post` type with `kind: resource | idea`** — reverses co-spec
+       decision 2; the return becomes single-typed. Not trialed. *Cost:* Resource's fields (title,
+       type, link, why) become optional-on-all — DQ-31's reason for rejecting this shape; (b) and
+       (c) remain exactly as they are; the deliberate #24-versus-#25 comparison is lost. *Consistent
+       with* DQ-23 and DQ-31's fallback clause. *At the screen:* "returns Post" is answerable; the
+       count and the filter still have no slot.
+  - *What the evidence settles / does not settle:*
+    - Settles: option 1 clears the wall in one answer and emits with no new wall. Option 2 needs no
+      engine change and its first half works, but its second half meets a gap the flow has nowhere:
+      **no per-row spot exists** — not at realization (no building block), not at placement (flat
+      list), not in a composite (whole components only). Option 3 carries the same gap silently.
+      Every option leaves "newest first" in prose. The engine never enforced DQ-31's own-collections
+      clause or its `renderBy` rule. DQ-70 reproduced in both emitted runs; under option 2 the
+      settings wire can reach only one list (read from source, not driven). Option 1's screen grows
+      from 13 to 27 choices.
+    - Does not settle: whether a server-side query may return several kinds, or one stream is a
+      display matter; whether a collect may carry a per-row derived value, and if not where "N people
+      found this helpful" lives; whether a field-value parameter enters now (for #25 and #24's board)
+      or stays prose; whether any generator could render the emitted shapes (none exists — a union
+      return without `renderBy`, a facet, or two methods under one union are all untested renders);
+      whether the co-spec gaps below are the user's to fill before any re-drive.
+    - Co-spec gaps every trial met (recorded, not invented): (i) none of the three sentences stated
+      to the wizard introduces "pick a division", though decision 7 names a Divisions page — option 3
+      added a `do-ui` picker requirement, option 1 did not, so the two emitted documents differ;
+      (ii) Resource and Idea share no time field, so "newest first" has no field to name (the union
+      render needs one); (iii) the mark button sits "beside each post" but the mark-helped form is
+      its own placed component — the count's per-row gap, one notch milder. Whether these are co-spec
+      edits made before re-driving (a picker sentence; a `createdAt` on both post types; a decision
+      on the button) or flow findings left standing is the user's call.
+  - *The questions only the user can answer:*
+    1. May the server-side query itself say "I return resources and ideas as one list", or is one
+       stream over two kinds a display matter that two single-kind queries feed?
+    2. Is "N people marked this, and who" part of the feed query's declared shape (a value each row
+       carries), or its own read — and if its own read, does the flow need a way to say "render this
+       inside another list's rows", or is that placement implementation?
+    3. Should a query's parameter be allowed to be one value of a field (which division, which kind)
+       now, for #25 and #24's board, or does that filter stay in description text until another
+       example forces it?
+    4. Is #25's "one stream" a requirement of the app, or may the division page be two lists?
+    5. Do you want a `createdAt` on Resource and Idea so "newest first" has a field, or should the
+       flow gain an implicit creation-order facet, or does ordering stay prose?
+    6. Does #25 have a "pick a division" requirement? If so the co-spec needs the sentence; if not,
+       the feed's only parameter supplier is the remembered default.
+    7. Is a 27-entry choice list at the method question (nine of them field-value parameters, some
+       nonsensical) acceptable as is, or must a field-value parameter come with a narrower offer —
+       and does OQ9(b)'s "over-inclusive beats exclusive" lean extend to it?
+    8. Is option 4 — one Post type with a kind — worth losing the #24-versus-#25 comparison and
+       making Resource's fields optional-on-all?
+  - *Propagation, per option:*
+    - **Option 1:** `decisions.md` entry (the three shapes; DQ-21/26 restated as drawn at the row;
+      DQ-23's `input` widened; DQ-31 confirmed with its server-side twin; #24 finding 7 closed by
+      (c)); `open-questions.md` OQ9 or a new OQ for the field-parameter list size;
+      `wizard-flow.md` § T16 (returns, input, new rowFacet bullet, Mutation / Queues /
+      engine-is-implementation clauses) and § T12's union bullet, one sentence — drafted at
+      `../appspec-wizard-trials/dq69-opt1/docs/proposed-flow-DQ-69-option-1.md` (branch
+      `trial/dq69-opt1`, commit `3c65964`); `schema/v0.md` `methods[].returns`, `.input`, new
+      `.rowFacet`, a sentence on `bindings.union`; engine `src/types/appspec.ts`,
+      `src/templates/t16-method.ts`, `src/engine/engine.test.ts`, `docs/replay-authoring.md` (lift
+      from the branch); all 18 fixture replays pass; re-drive #25 (the trial's `trial-25.json` is the
+      expected path); #24's board filter may be re-expressed with (c).
+    - **Option 2:** `decisions.md` entry (one read per kind; the count its own read; the per-row
+      placement gap ruled or left open); `open-questions.md` new OQ for the per-row spot if open;
+      `wizard-flow.md` § T3.5, T16, T6, T15, T12, T20 — drafted at
+      `../appspec-wizard-trials/dq69-opt2/docs/proposed-flow-DQ-69-option-2.md` (branch
+      `trial/dq69-opt2`, `e3f9b17`) with bracketed variants for the per-row ruling; `schema/v0.md`
+      comments only; engine: two guidance sentences (`t16-method.ts`, `t3-5-granularity.ts`) plus
+      whatever the per-row ruling adds (undrafted); co-spec edit to #25 decision 7 (two lists), and
+      the same modeling for #26/#27; #25 cannot emit until the per-row question is answered.
+    - **Option 3:** `decisions.md` entry (union membership widened; DQ-31's clause noted as never
+      enforced; the count's home; (c) left open; edges onto input-less methods; the DQ-70 side
+      taken); `open-questions.md` new OQs for the field-value parameter and the per-row spot;
+      `wizard-flow.md` § T12 union bullet, new § T15 bullet, § T16 paragraph — drafted at
+      `../appspec-wizard-trials/dq69-opt3/docs/proposed-flow-DQ-69-option-3.md` (branch
+      `trial/dq69-opt3`, `8d94d9f`); `schema/v0.md` `bindings.union` comment replaces "NOT a
+      served:appview aggregation"; engine `src/templates/t12-realization.ts` (`validateUnion`),
+      `src/templates/t12-union.test.ts`, `src/types/appspec.ts`; fixture #8 passes; coverage
+      `display:union` gains an aggregated-members sub-value; a co-spec ruling on a shared ordering
+      field before re-drive.
+    - **Option 4:** no engine or flow change; `examples/apps/25-mental-health-community.md`
+      decision 2 and the data sketch rewritten around `Post`; `decisions.md` a note that (b) and
+      (c) stay open (or a DQ each); re-drive #25 from step 1 (the type modeling changes), expecting
+      (b) and (c) at the method question.
+    - **All options:** DQ-70 needs its own ruling before #25's round 3 is re-driven; #26's
+      community feed will meet (a) and #27's technology page (b), as the entry notes.
+
+### DQ-70 — The engine accepts a `do-data` form as the input end of a `parameterizes` wire; the flow prose (DQ-62, T11 species B) says the input end is a `do-ui` input
+
+- **Raised by:** the DQ-68 option-2 trial (`notes/trials/dq-68/option-2.md`) — 2026-08-29, while
+  re-driving #24's round 4 (the remembered default kind). Incidental to DQ-68; queued on its own so
+  it is not lost.
+- **Status:** promoted → `decisions.md` 2026-09-04 (§ 2026-09-04, ruled together with DQ-69 — reframed: a typed input with a *live* source (the do-ui connection) and a *starting* source (a saved field); none of the three options as framed). Earlier: under-review
+- **Maps to:** DQ-32 (a setting that drives a read uses the `parameterizes` edge), DQ-62 / T11
+  species B (the wire's input end is a `do-ui` input). No open OQ.
+- **What the run hit — the story from scratch.** The Demand board remembers which *kind* of request
+  you want to see first, in a one-record-per-person `Settings` record, and the board opens on that
+  kind. The flow's name for "a value the reader supplies drives what a page shows" is the
+  `parameterizes` wire, and the prose says the value comes from a `do-ui` input — a control the
+  reader operates that stores nothing (a picker, a search box). Here the value comes from a
+  **stored setting** written through a `do-data` form. The option-2 trial's driver offered the
+  settings form as the wire's input end at the grouping step and the engine **accepted it and wrote
+  the edge**; the option-3 trial's driver, reading the prose, found no door and did not draw it. Same
+  flow, two documents. #8's `defaultView` (the DQ-32 example) is the same shape — how it was drawn
+  there is the precedent to check.
+- **Options:** (1) the engine is right — a stored setting is a legitimate wire input, and DQ-62's
+  prose widens to say so (the wire's input end is a `do-ui` input *or* a `do-data` singleton form);
+  (2) the prose is right — the engine refuses `do-data` at the wire, and a setting drives a page some
+  other way (a read of the setting feeding the view; the DQ-32 mechanism restated); (3) both stay,
+  and the discrepancy is documented as a known gap. No trials needed; a reading of #8's fixture and
+  `src/templates/t15-group.ts` / `src/engine/engine.ts` settles what each side currently does.
+- **At stake.** Every "the app opens where I left it / on my preferred X" app (#8, #24, #25's
+  default division) draws this wire; two drivers took two paths.
+- **What would resolve it.** A ruling on 1–3 and the one-line propagation (prose or engine).
+- **Blocks:** nothing directly; #24's and #25's round-4 equivalents will hit it when re-driven.
+- **Prepared for ruling (2026-09-03):**
+  - *The story, from scratch:* Example #24 is the Demand board: people post requests ("I want a
+    performer / an app / a product like this") and others join them; the board shows open
+    requests one kind at a time. The co-spec lets each person save a **default kind** so the
+    board opens on the kind they care about. The flow's standing rule for a saved preference
+    (the settings ruling, DQ-32) is that it is ordinary data: a one-record-per-person
+    `Settings` record with one field, `defaultKind`, edited through a form. In the run's fourth
+    round the builder said "the app remembers which kind I want to see first"; the wizard typed
+    it as a **do-data** requirement (an action that writes a record), authored the `Settings`
+    record, and reached the **grouping question** (the step that decides which requirements
+    become which on-screen pieces, called components). That question always shows four
+    choices; the fourth, "keep it separate, and wire it," was added by the late-arrival ruling
+    (DQ-62) for one situation: an **input control** (a **do-ui** requirement, something the
+    reader operates that stores nothing, like a search box) and the display it feeds arrived
+    at different times, and the builder wants them connected. The connection is the
+    **parameterizes wire**: "this piece's value drives that piece's read." The driver took the
+    wire arm naming the settings form as the input end; the next question, "which read does it
+    drive?", was answered with the board; the engine wrote `c-settings.parameterizes = c-board`
+    (re-drive session `../appspec-wizard-trials/reads-refactor/sessions/24-demand-sites.refactor.json`,
+    steps 156 and 158: answer `{"groups":[{"componentId":"c-settings",…,"requirementIds":["r14"]}],
+    "wire":{"inputComponentId":"c-settings"}}`, then `{"species":"input-to-read","readComponentId":"c-board"}`).
+    The flow prose says the wire's input end is a do-ui input; the settings form is a do-data
+    form. A second driver (the DQ-68 option-3 trial), reading the prose, found no door and drew
+    nothing; there the default lives only in the board read's description sentence. Same
+    flow, two documents.
+  - *What the code does today (engine main `84ed98a`):* the grouping step
+    (`src/templates/t15-group.ts`) accepts `wire: { inputComponentId }` with **no check** on
+    what that component binds, and queues the wire question whenever `wire` is present; its four
+    choices are a static list, shown every time, so the prose's offer condition ("an unwired
+    pure-do-ui component" exists) is not computed anywhere. The engine's route
+    (`src/engine/engine.ts`, `T15→T11`) returns `wire.inputComponentId` as-is. The wire question
+    (`src/templates/t11-parameterizes.ts`) writes `parameterizes` on whatever it was aimed at.
+    No validator anywhere reads the edge's ends (`support.ts` uses it only for reachability).
+    The **on-time** path, by contrast, does carry the restriction: without a `wire` answer the
+    route derives its target from a group whose requirements are *all* do-ui. So the do-ui
+    bound lives in one code path and the wire arm bypasses it. The emitted #24 document has
+    `c-settings` (a `form` over `dt-settings`, requirement r14 do-data) with
+    `parameterizes: "c-board"` (a `list`, requirement r1 read). The board's read
+    (`m-get-board`) declares **no input parameter**; its description says "the viewer's chosen
+    kind, starting from their remembered default … the by-kind filtering is done by the app over
+    what this returns." So the wire says the setting drives the board while the read declares
+    no slot to receive a value. **#8's fixture** (`fixtures/08-interests-calendar.appspec.json`)
+    has `c-settings` as a `form` with **no** `parameterizes`; its comment says the drive is "left
+    to app-level wiring here (no calendar filter modeled)," and `replay-08.test.ts` asks no wire
+    question at the settings form. Note the shapes differ: #8's `defaultView` picks a display
+    mode of the calendar (DQ-32's "configures a component, implementation"), while #24's
+    `defaultKind` picks which records the board shows (DQ-32's "drives a read"). #8 is therefore
+    a weaker precedent than the entry assumes: it never faced the drive-a-read case.
+    **#25** (`examples/apps/25-mental-health-community.md`) expects "set the default division
+    (do-data, singleton), which drives the division page (the DQ-32 `parameterizes` edge)," and
+    lists the division page as a **view** "parameterized by the chosen division; opens on the
+    default" — so its wire would run from a settings form to a page, not to a read component;
+    pressure point 3 flags DQ-70. **The reads refactor** (branch `trial/reads-refactor` at
+    `98ed803`) does not touch the wire: `t11-parameterizes.ts` is unchanged; the branch's edits
+    to `t15-group.ts` and `engine.ts` are the `methodIds`→`readIds` rename and unrelated routes.
+    Both of those files are modified by the refactor, so an engine change for this ruling made on
+    main before the merge would conflict there; after the merge it lands on main. The inherited
+    ground truth (`../atproto-app-builder/src/types/wizard.ts`, the declarative-framework plan)
+    has no parameter edge and no settings concept; the wire is entirely this redesign's.
+  - *Precedents:*
+    - 2026-06-04, DQ-20(b): a picker's value reaching a read was "app-level wiring, no schema
+      edge." Superseded for two separate components; option 2's "the setting drives the page
+      some other way" is this disposition kept alive for settings.
+    - 2026-06-07 (the T15 / parameter-edge generalization): a tie that crosses a component
+      boundary is modeled structure, and drill-down and "supply a value" are one edge with two
+      targets. Its reasoning (crossing a boundary is structure) reads for option 1; its wording
+      ("a do-ui input feeds a sibling read") reads for option 2.
+    - 2026-06-08, DQ-24: #6's place search is the only exercised input-to-read wire, and its
+      input is a do-ui control. Every ratified instance of the wire's input end is do-ui.
+    - 2026-06-08, DQ-23: a read's `input` slot is the static per-call parameter; the runtime
+      value rides `parameterizes`. Bears on all options: #24's wired read declares no input.
+    - 2026-06-13, DQ-28 and 2026-08-30, DQ-68: `parameterizes` stays the one-producer,
+      one-consumer UI case; "one slot may not mean two things." Constrains option 1 if a stored
+      record and an operated control count as two things at the wire's input end.
+    - 2026-06-14, DQ-32: settings are ordinary singleton data, and "where a setting actually
+      drives a read, the existing `parameterizes` edge covers it. No new edge." Supports option
+      1's legitimacy of the edge; but it named no question that draws it, and #8 then left the
+      drive to implementation. The same ruling also says a component reading a value and
+      adjusting itself is implementation. DQ-32 and DQ-62 pull in different directions here.
+    - 2026-07-03, DQ-44 (restated by DQ-68 for prose): a spec that cannot state what the app
+      does is "honest plumbing, dishonest map." Bears on option 2 if the default-kind opening is
+      part of what the app is rather than a convenience.
+    - 2026-08-16, DQ-58(b): the wire question has no trigger of its own; the on-time route
+      targets the pure-do-ui group's component. Option 1 leaves a same-intent setting with no
+      door unless that route widens too.
+    - 2026-08-17, DQ-62: the wire arm; the pair is recognized "structurally: the late
+      requirement's classified kind + an unwired pure-do-ui component, no inference." Option 1
+      widens this rule; option 2 makes the engine enforce it; today the engine applies none of it.
+  - *Per option:*
+    - **Option 1 (engine right; prose widens).** The wire's input end becomes "a do-ui input or a
+      do-data singleton form." Costs: the input end means two things a generator handles
+      differently (a control's submitted value versus a stored record's current value read at
+      open), which strains the one-slot-one-meaning line (DQ-28, DQ-68) unless the user rules
+      they are one thing ("a value the reader supplied"); the wire still points at a read with
+      no declared parameter (DQ-23) unless the read's `input` is also set; the on-time route
+      (DQ-58(b)) and the offer rule (DQ-62) each need a matching widening or stay do-ui-only.
+      Consistent with DQ-32's "the edge covers it" and the 2026-06-07 boundary reasoning;
+      strains DQ-62's recognition rule and DQ-24's exercised shape. At the screen: "keep it
+      separate, and wire it" and "which read does it drive?" both read naturally for a setting;
+      the document then shows a form driving a list whose read says it takes nothing.
+    - **Option 2 (prose right; engine refuses).** The engine rejects a `wire.inputComponentId`
+      whose component binds no do-ui requirement (and the wire question refuses a non-do-ui
+      target); a setting's drive is stated some other way. Costs: the "other way" is not
+      specified by DQ-32 (it says the edge covers it) and today is a description sentence,
+      which DQ-68 rejected for app identity; #24's co-spec decision 10 and #25's requirements
+      and views lines both name "the DQ-32 `parameterizes` edge" and would be revised; #24's
+      round 4 re-driven. Consistent with DQ-62, DQ-58(b), DQ-24; strains DQ-32's "covers it."
+      At the screen: no question ever mentions that the board opens on the default; the builder
+      writes it into the read's description or nowhere.
+    - **Option 3 (both stay; gap documented).** No engine or prose change; the discrepancy is
+      recorded. Costs: two drivers keep producing two documents; #25 meets it at its round 3; the
+      emitted edge has no ratified meaning for a generator. Consistent with nothing in
+      particular; defers the DQ-32 versus DQ-62 tension.
+  - *What the evidence settles / does not settle:* **Settles:** the engine checks nothing at the
+    wire's input end on either path except the on-time all-do-ui derivation; the prose says
+    do-ui in three places (T11 species B, T15's wire arm, DQ-62); #8 drew no edge and never
+    faced the drive-a-read shape; the wired read in #24 declares no input; the refactor changes
+    nothing here; no open OQ maps. **Does not settle:** whether a saved preference is "a value
+    the reader supplies" in the sense the wire was built for; whether a form-to-read edge means
+    one buildable thing to a generator; whether "opens on my default" is app identity or a
+    convenience; whether #25's form-to-page variant is the same question.
+  - *The questions only the user can answer:*
+    1. Is a saved preference the same kind of thing as a control the reader operates, for the
+       purpose of "this piece's value drives that read" — one wire with two possible sources, or
+       two different things that should not share a slot?
+    2. When the spec says the board opens on my default kind, is that part of what the app is
+       and must be stated in the document, or a convenience the generated app may handle beneath
+       the spec, in prose?
+    3. If a setting drives a read, should the read declare the setting as its parameter (the
+       `input` slot) so the wire points at something that can receive a value, or is the edge
+       alone the statement?
+    4. Should the "keep it separate, and wire it" choice be offered only when the flow's
+       recognition rule holds (a do-ui half exists), as DQ-62 wrote, or offered always, as the
+       engine does today?
+    5. For #25, where the default drives a page rather than a read component, does the same
+       ruling apply?
+  - *Propagation, per option:*
+    - **Option 1:** `decisions.md` entry widening DQ-62 sub-ruling 1 and T11 species B;
+      `wizard-flow.md` § T11 species B (trigger, prompt wording, mutation), § T15 wire arm (the
+      recognition rule), § T12's Settings note (name the question that draws the edge);
+      `schema/v0.md` `parameterizes` comment ("a do-ui input (e.g. a handle-picker)"); engine
+      `src/templates/t15-group.ts` (notes, guidance, and the two-linked `queues` rule if the
+      on-time path widens), `src/engine/engine.ts` (`T15→T11` if the on-time path widens),
+      `docs/replay-authoring.md`; no replay changes; #24 round 4 becomes canonical as emitted;
+      #25 co-spec stands; whether `m-get-board` gains an `input` is a co-spec follow-up.
+    - **Option 2:** `decisions.md` entry; `wizard-flow.md` § T15 wire arm (the refusal), § T12
+      Settings note (what "covers it" means without a form-sourced edge); `schema/v0.md`
+      `parameterizes` comment (state the do-ui bound); engine `t15-group.ts` (validate
+      `wire.inputComponentId`), `t11-parameterizes.ts` (guard the input-to-read mutate), unit
+      tests; re-drive #24 round 4 (step 156's answer changes; the edge leaves the document);
+      `examples/apps/24-demand-sites.md` decision 10 and pressure point 3, and
+      `examples/apps/25-mental-health-community.md` decision 8, requirements and views lines,
+      pressure point 3.
+    - **Option 3:** `decisions.md` entry recording the gap; a one-line note at
+      `wizard-flow.md` § T11 species B; no engine change; #24 round 4 canonical as emitted;
+      #25's round 3 proceeds under the note.
+    - **All options:** engine edits land on `trial/reads-refactor` (`98ed803`) if made before
+      the merge, on main after; `t15-group.ts` and `engine.ts` are refactor-touched files.
