@@ -26,7 +26,7 @@
       "answerIds": ["a2", "a3"],
       "description": "show all reviews of a given place, aggregated across everyone",
       "dataTypeIds": ["dt-review"],
-      "methodIds": ["m-get-reviews-for-place"]
+      "readIds": ["m-get-reviews-for-place"]
     },
     {
       "id": "r3",
@@ -34,7 +34,7 @@
       "answerIds": ["a3"],
       "description": "browse the list of places (aggregated across repos)",
       "dataTypeIds": ["dt-place"],
-      "methodIds": ["m-get-places"]
+      "readIds": ["m-get-places"]
     },
     {
       "id": "r4",
@@ -55,7 +55,7 @@
       "answerIds": ["a4"],
       "description": "see the places matching the search (in-place results)",
       "dataTypeIds": ["dt-place"],
-      "methodIds": ["m-get-places"]
+      "readIds": ["m-get-places"]
     },
     {
       "id": "r7",
@@ -71,8 +71,8 @@
       "name": "Review",
       "cardinality": "collection",
       "source": "new",
-      "//topology": "single-writer (DQ-21): each author owns their review in their own repo; nobody co-edits it. The cross-repo aggregation is NOT a topology value — it lives on the getReviewsForPlace method as served:\"appview\". So no mergeIdentity here (no merge, no collaboration on one logical record).",
-      "topology": "single-writer",
+      "//mergeIdentity": "Reads-refactor addition (2026-09-01): the structural identity question now fires for every written type read beyond self — reviews answer 'each record distinct' (the note's own point-5 parenthetical), so per-record. The old flow never asked.",
+      "mergeIdentity": "per-record",
       "fields": [
         { "name": "score", "type": "number", "required": true },
         { "name": "comment", "type": "text", "required": true },
@@ -90,8 +90,7 @@
       "name": "Place",
       "cardinality": "collection",
       "source": "new",
-      "//topology": "single-writer (DQ-22): a Place is OWNED data, created once by whoever adds it; referenced cross-repo by reviews, never co-edited. No mergeIdentity (single-writer). Duplicate places (A and B both add 'Blue Bottle') are handled by search-before-create app-UX (the component-target parameterizes edge below), not by framework-level merge.",
-      "topology": "single-writer",
+      "mergeIdentity": "per-record",
       "fields": [
         {
           "name": "name",
@@ -102,30 +101,33 @@
       ]
     }
   ],
-  "methods": [
+  "reads": [
     {
       "id": "m-get-reviews-for-place",
       "name": "getReviewsForPlace",
-      "kind": "query",
-      "served": "appview",
+      "//": "Reads-refactor translation of served:appview (2026-09-01, mechanical): a network read whose contract is DECLARED in this spec — answered by the app's own deployment (servedBy absent; the runnable-default guarantee applies as before). Ids kept from the old methods[] node.",
       "description": "Aggregate all reviews of a given place, across every user's repo. The cross-repo merge is implementation (meta-pattern); the method declares only the I/O shape.",
-      "input": { "dataTypeId": "dt-place" },
-      "returns": { "dataTypeId": "dt-review", "list": true }
+      "inputs": [
+        { "name": "place", "type": { "dataTypeId": "dt-place" } }
+      ],
+      "returns": { "dataTypeId": "dt-review", "list": true },
+      "from": "network",
+      "answeredBy": { "contract": "declared" }
     },
     {
       "id": "m-get-places",
       "name": "getPlaces",
-      "kind": "query",
-      "served": "appview",
       "description": "Aggregate every user's Place records into one browsable list, across repos. Also the source for the in-place place-search results.",
-      "returns": { "dataTypeId": "dt-place", "list": true }
+      "returns": { "dataTypeId": "dt-place", "list": true },
+      "from": "network",
+      "answeredBy": { "contract": "declared" }
     }
   ],
   "components": [
     {
       "id": "c-place-list",
       "name": "place list — the home view's browsable list of all places, served by the getPlaces appview aggregation",
-      "bindings": { "requirementIds": ["r3"], "dataTypeIds": ["dt-place"], "methodIds": ["m-get-places"] },
+      "bindings": { "requirementIds": ["r3"], "dataTypeIds": ["dt-place"], "readIds": ["m-get-places"] },
       "componentType": "list",
       "origin": "first-party",
       "//parameterizes": "DRILL-DOWN (view-target species, DQ-24): selecting a place opens its detail view (v-place-detail), parameterized by the selected Place. Already-covered species (#1/#2) — included because owned-Place makes the read path a drill-down.",
@@ -136,7 +138,7 @@
       "name": "place detail",
       "openDescription": "a place's info plus all its reviews (an info header atop a reviews list)",
       "//bindings": "card:req-fanin — fulfills r4 (see the place's info) AND r2 (show all its reviews, aggregated). card:multi-datatype — binds Place (info) AND Review (via the bound method). The reviews arrive via the getReviewsForPlace method (DQ-23/P7: the read BINDS the method; render derives from returns = list of Review). Parameterized BY the selected place (the runtime place value rides the inbound drill-down from c-place-list; the method's static input slot is dt-place).",
-      "bindings": { "requirementIds": ["r4", "r2"], "dataTypeIds": ["dt-place", "dt-review"], "methodIds": ["m-get-reviews-for-place"] },
+      "bindings": { "requirementIds": ["r4", "r2"], "dataTypeIds": ["dt-place", "dt-review"], "readIds": ["m-get-reviews-for-place"] },
       "componentType": "open",
       "acceptedAsTerminal": true,
       "//realization": "open, accepted as terminal (acceptedAsTerminal + openDescription, finding 11): a place-info header atop a reviews list is a compound the closed componentType set has no single primitive for (it is two data renders fused, like #5's input-atop-list). Completion predicate permits a MARKED open component (DQ-15/16/17). No origin (open carries none)."
@@ -165,7 +167,7 @@
       "id": "c-place-results",
       "name": "place results — the in-place list of places matching the search; if none match, the user adds a new place",
       "//bindings": "read (r6) over Place, served by the getPlaces aggregation, filtered in-place by the c-place-search input value. Parameterized BY c-place-search (component-target). The 'add a new place' affordance (r7) when nothing matches.",
-      "bindings": { "requirementIds": ["r6", "r7"], "dataTypeIds": ["dt-place"], "methodIds": ["m-get-places"] },
+      "bindings": { "requirementIds": ["r6", "r7"], "dataTypeIds": ["dt-place"], "readIds": ["m-get-places"] },
       "componentType": "list",
       "origin": "first-party"
     }

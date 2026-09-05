@@ -35,7 +35,7 @@
       "answerIds": ["a1"],
       "description": "see ratings of a given media, aggregated across everyone",
       "dataTypeIds": ["dt-media", "dt-rating"],
-      "methodIds": ["m-get-ratings-for-media"]
+      "readIds": ["m-get-ratings-for-media"]
     },
     {
       "id": "r3",
@@ -50,7 +50,7 @@
       "answerIds": ["a2", "a3"],
       "description": "see recommendations — media compiled/matched from followed users' ratings",
       "dataTypeIds": ["dt-media"],
-      "methodIds": ["m-get-recommendations"]
+      "readIds": ["m-get-recommendations"]
     },
     {
       "id": "r5",
@@ -81,8 +81,8 @@
       "name": "Rating",
       "cardinality": "collection",
       "source": "new",
-      "//topology": "single-writer (DQ-21 precedent, #6 Review): each user owns their ratings in their own repo; nobody co-edits another's rating. The cross-everyone aggregation is per-query (m-get-ratings-for-media, served:\"appview\"), NOT a topology value. No mergeIdentity (no co-editing of one logical rating).",
-      "topology": "single-writer",
+      "//mergeIdentity": "Reads-refactor addition (2026-09-01): the structural identity question fires for every written type read beyond self — ratings answer 'each record distinct' (the note's point-5 parenthetical), so per-record. The old flow never asked.",
+      "mergeIdentity": "per-record",
       "fields": [
         { "name": "score", "type": "number", "required": true },
         {
@@ -105,8 +105,6 @@
       "name": "Media",
       "cardinality": "collection",
       "source": "new",
-      "//topology": "single-writer (DQ-25 / DQ-22 precedent): a Media is OWNED data — created-or-found once by whoever first rates a work, referenced cross-repo by ratings, never co-edited. No mergeIdentity (single-writer). Convergence is NOT framework merge: it is by equal externalId {authority,value} pairs (DQ-25); duplicate owned Media records citing the same external id reconcile at the appview, and the create-or-find is app-level UX (meta-pattern).",
-      "topology": "single-writer",
       "fields": [
         {
           "name": "kind",
@@ -137,8 +135,6 @@
       "source": "existing-lexicon",
       "lexicon": { "nsid": "app.bsky.graph.follow" },
       "//lexicon": "NSID-only (DQ-19 / #5 precedent): a lexicon has no per-schema content version; the NSID is the shape contract (compatible-only evolution within it). app.bsky.graph.follow is the Bluesky follow record.",
-      "topology": "read-appview",
-      "//topology": "DQ-27 RESOLVED LIVE: the app reads the current follows LIVE from the public Bluesky appview (the #5/DQ-19 read-appview model) — owns nothing, no seeding. 'Pre-seeded from my Bluesky follows' is read as 'the app uses your follows as the recommendation cohort,' a live default. The seed-into-owned (OQ6 / data-origin A8) facet is deferred to #8, not modeled here.",
       "//fields": "Declared projection (DQ-19): only the field a component binds, snapshotted from the consulted lexicon. The follow read and the recommendation corpus need the followed account's identity only.",
       "fields": [
         {
@@ -150,31 +146,35 @@
       ]
     }
   ],
-  "methods": [
+  "reads": [
     {
       "id": "m-get-ratings-for-media",
       "name": "getRatingsForMedia",
-      "kind": "query",
-      "served": "appview",
-      "//served": "AGGREGATION marker (DQ-21 / #6 getReviewsForPlace precedent): collect all ratings of a given media across every user's repo. Ticks topology:appview. The cross-repo merge is implementation (meta-pattern); the method declares only the I/O shape.",
+      "from": "network",
+      "answeredBy": { "contract": "declared" },
+      "//answeredBy": "Reads-refactor translation of served:appview (2026-09-01, mechanical): a network read whose contract is DECLARED in this spec — answered by the app's own deployment (servedBy absent; runnable-default guarantee as before). The cross-repo merge is implementation (meta-pattern); the read declares only the I/O shape.",
       "description": "Aggregate all ratings of a given media, across every user's repo, grouped by the media's externalId. The cross-repo merge is implementation; the method declares only the I/O shape.",
-      "input": { "dataTypeId": "dt-media" },
+      "inputs": [
+        { "name": "media", "type": { "dataTypeId": "dt-media" } }
+      ],
       "//input": "DQ-29: the per-call caller parameter is the selected media; the RUNTIME media value rides the inbound drill-down parameterizes edge (c-media-results -> v-media-detail). The static signature is dt-media.",
       "returns": { "dataTypeId": "dt-rating", "list": true }
     },
     {
       "id": "m-get-recommendations",
       "name": "getRecommendations",
-      "kind": "query",
-      "served": "computed",
-      "//served": "DERIVATION marker (DQ-26, the slate's FIRST served:\"computed\"): collaborative filtering that derives recommended media present in no single source record. Distinct from aggregation — aggregation collects/merges, computation derives. Does NOT tick topology:appview (only served:\"appview\" does).",
+      "derived": true,
+      "//derived": "Reads-refactor translation of served:computed (2026-09-01, mechanical): DQ-26's collect-vs-derive line survives as the read's derived flag — collaborative filtering that derives recommended media present in no single source record. A derived read carries no from; its corpus locations ride the derivesFrom entries.",
       "description": "Derive recommended media for the current user by matching their interests against similar users among those they follow. The matching algorithm is implementation (meta-pattern); the method declares only the I/O shape, the corpus, and the engine location.",
-      "derivesFrom": ["dt-follow", "dt-rating"],
-      "//derivesFrom": "DQ-28: the multi-type DATA CORPUS the derivation reads over — the live follow list (dt-follow, read-appview) AND the followed users' aggregated ratings (dt-rating, the appview). Distinct from input: these are not per-call caller parameters, they are the corpus, both derived from the ambient current user. A pure static declaration — read server-side by the engine (access is implementation), so NO parameterizes edge. Keeps the read-appview + appview -> computed architecture (the capstone's headline structure) visible.",
+      "derivesFrom": [
+        { "dataTypeId": "dt-follow", "from": "self" },
+        { "dataTypeId": "dt-rating", "from": "network" }
+      ],
+      "//derivesFrom": "DQ-28's corpus, each entry now carrying its own from (reads-refactor point 6 — types no longer say where their records live). The follow-list correction rides here: app.bsky.graph.follow records are the USER'S OWN, written to their own repo, so the corpus entry is honestly from:self — the old read-appview label entangled someone-else's-format with someone-else's-service. The ratings corpus is the whole network's. Distinct from input; a pure static declaration — no parameterizes edge.",
       "returns": { "dataTypeId": "dt-media", "list": true },
       "//returns": "DQ-28 (co-spec extension fixed the output): a list of owned Media — the recommendations resolve to Media records the user can then drill into.",
       "//input-absent": "No input (DQ-28): the subject is the ambient current user, not a selected per-call parameter, so there is no parameterizes edge feeding this method.",
-      "servedBy": "did:plc:recommendengine0000000000000",
+      "answeredBy": { "contract": "declared", "servedBy": "did:plc:recommendengine0000000000000" },
       "//servedBy": "DQ-26 (re-resolved 2026-06-22, superseding the 2026-06-13 origin/provenance model): the recommendation ENGINE is a CALLABLE SERVICE referenced by DID — a third-party ATProto service that serves this XRPC method (the appview / feed-generator pattern: the generated app resolves the DID -> service endpoint and calls {endpoint}/xrpc/getRecommendations with the corpus, getting a list of Media). NOT a fetched template (the old Inlay analogy was wrong — you can't fetch-and-run code). The DID is the provenance: portable, verifiable, lexicon-typed/reusable (moat #4). Absent servedBy would mean the app's own appview/engine (first-party). servedBy is DID-only — a bare URL would be deploy config behind a first-party engine. The algorithm itself stays implementation (meta-pattern); the method declares only I/O shape + corpus + this engine location. No methods[].origin field (dropped — derivable from servedBy presence). Generation ships a runnable default so the app works out of the box; this DID is the chosen published engine."
     }
   ],
@@ -216,7 +216,7 @@
       "name": "media detail",
       "openDescription": "a selected media's info (kind, title) atop its ratings aggregated across everyone",
       "//bindings": "card:req-fanin — fulfills the media info display AND r2 (show all its ratings, aggregated). card:multi-datatype — binds Media (info) AND Rating (via the bound method). The ratings arrive via getRatingsForMedia (DQ-23/P7: the read BINDS the method; render derives from returns = list of Rating). Parameterized BY the selected media — the runtime media value rides the inbound drill-down from c-media-results; the method's static input slot is dt-media. Mirrors #6's c-place-detail.",
-      "bindings": { "requirementIds": ["r2"], "dataTypeIds": ["dt-media", "dt-rating"], "methodIds": ["m-get-ratings-for-media"] },
+      "bindings": { "requirementIds": ["r2"], "dataTypeIds": ["dt-media", "dt-rating"], "readIds": ["m-get-ratings-for-media"] },
       "componentType": "open",
       "acceptedAsTerminal": true,
       "//realization": "open, accepted as terminal (acceptedAsTerminal + openDescription, finding 11): a media-info header atop an aggregated-ratings list is a compound the closed componentType set has no single primitive for (two data renders fused, like #6's c-place-detail). No origin (open carries none)."
@@ -233,7 +233,7 @@
       "id": "c-recommendations",
       "name": "recommendations — the media matched from followed users' ratings; a normal first-party UI read binding the computed recommendation method",
       "//bindings": "read (r4) over Media, served by the COMPUTED getRecommendations method (DQ-23/P7: the read BINDS the method; render derives from returns = list of Media). The engine location (servedBy:<DID>) lives on the METHOD, not here — c-recommendations is a normal first-party read (DQ-26, re-resolved 2026-06-22). Selecting a recommended Media drills into its detail (the same v-media-detail aggregated-ratings view).",
-      "bindings": { "requirementIds": ["r4"], "dataTypeIds": ["dt-media"], "methodIds": ["m-get-recommendations"] },
+      "bindings": { "requirementIds": ["r4"], "dataTypeIds": ["dt-media"], "readIds": ["m-get-recommendations"] },
       "componentType": "list",
       "origin": "first-party",
       "//parameterizes": "VIEW-TARGET species (drill-down): a recommended Media opens its detail view, parameterized by the selected Media — reusing the same v-media-detail / getRatingsForMedia path as the search results. Lets the user inspect why a recommendation surfaced (its aggregated ratings).",

@@ -47,8 +47,6 @@
       "cardinality": "collection",
       "//cardinality": "T7 'a thing you keep several of?' yes -> collection (a cookbook of many recipes).",
       "source": "new",
-      "topology": "single-writer",
-      "//topology": "T13 'Who writes this data?' single-writer (just me, in my own repo). The records are OWNED and editable; the community origin only POPULATES them (forks copies in), and manual additions (from-scratch recipes) remain allowed alongside (mixed origin). NOT topology:read-appview (that would be a live read of unowned external data — these are materialized owned copies). No mergeIdentity (T14 not fired — single-writer doesn't merge).",
       "origin": {
         "kind": "community",
         "source": { "name": "community recipes" }

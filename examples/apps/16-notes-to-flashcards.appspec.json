@@ -55,8 +55,6 @@
       "cardinality": "collection",
       "//cardinality": "T7 'a thing you keep several of?' yes -> collection (many study notes).",
       "source": "new",
-      "topology": "single-writer",
-      "//topology": "T13 'Who writes this data?' single-writer (just me, in my own repo). No mergeIdentity (T14 not fired — single-writer doesn't merge).",
       "//origin": "T17 NOT fired — manual is the unmarked default (no origin sub-object). The user AUTHORS these notes by hand (the #1/#8 manual-owned base). dt-note is incidental corpus machinery, NOT a new factor — it exists solely to BE the corpus that dt-card.origin.derivesFrom points at.",
       "fields": [
         { "name": "text", "type": "text", "required": true,
@@ -71,8 +69,6 @@
       "cardinality": "collection",
       "//cardinality": "T7 'a thing you keep several of?' yes -> collection (a deck of many cards).",
       "source": "new",
-      "topology": "single-writer",
-      "//topology": "T13 'Who writes this data?' single-writer (just me, in my own repo). The records are OWNED and editable; the generated origin only POPULATES them, and manual additions remain allowed alongside (mixed origin). No mergeIdentity (T14 not fired — single-writer doesn't merge).",
       "origin": {
         "kind": "generated",
         "source": { "name": "AI flashcard generator" },

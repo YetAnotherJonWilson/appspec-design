@@ -5304,3 +5304,15 @@ into `schema/v0.md` and `notes/wizard-flow.md` covering the refactor pair (alrea
 ruling together. Co-spec edits (#25 `createdAt`, division picker; #24 decision 10 restated) are made
 now. The three `dq69-opt*` worktrees can be removed once the landing worktree has taken what it needs
 from `dq69-opt1`.
+
+**Landed and accepted (2026-09-05).** The landing merged to engine main (`86886dd`, 187 tests) and the
+pair was propagated the same day (`archive/wizard-flow-updates.md` § 2026-09-04). The user accepted the
+landing's readings as ratified: the old single `input` slot is gone (inputs are always the named list);
+a saved starting source must be a field of a **singleton** type; the `parameterizes` edge must name its
+input exactly when the target declares one and stays a bare id where it declares none (a component-side
+filter over records already fetched — rendering, DQ-33 — not a change to the read); the revisit door may
+set a starting source; a per-row facet's type does not trigger T14 and a `list-of-reference` counts as a
+pointing field. Also accepted: the coverage axis A7 renamed to the read vocabulary, under which #9's
+Bluesky follows tick `reads:self`. Known door, unforced: a free-text value cannot be a typed input
+(point 8), so a server-side search term has no expression; a component-side search keeps the bare edge.
+#25 re-driven whole and #24 round 4 to emission (`notes/trials/typed-inputs/landing.md`).

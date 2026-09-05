@@ -19,7 +19,6 @@
       "name": "Profile",
       "cardinality": "singleton",
       "source": "new",
-      "topology": "single-writer",
       "fields": [
         { "name": "displayName", "type": "text", "required": true },
         { "name": "bio", "type": "text", "required": true },

@@ -603,3 +603,44 @@ is now stated in the bullet: nothing relative to the `input` parameter — #24's
 supporters-across-a-merge count is not a scope and queued as its own decision (DQ-71). Engine: the
 four files copied from `trial/dq68-opt1` commit `129f93b` (`src/types/appspec.ts`,
 `src/templates/t16-method.ts`, `src/engine/engine.test.ts`, `docs/replay-authoring.md`).
+
+## 2026-09-04 — The reads refactor, DQ-71 and typed inputs (DQ-69 + DQ-70) propagated together
+
+Three rulings that had deliberately waited for the engine to land all three are now in the
+schema and the flow doc. **What forced them.** (1) The reads refactor (ratified 2026-09-01, GO
+2026-09-03): a hypothetical Bluesky composer both writes posts into the user's own repo and reads
+the timeline from Bluesky's own service — the per-type `topology` value could not say both, and
+each workaround lied. (2) DQ-71 (2026-09-03): #24's "supporters of this request, plus of every
+request merged into it" is relative to the read's parameter, not to the caller, so no scope could
+say it. (3) DQ-69 + DQ-70 (2026-09-04): #25's division feed needed several kinds as one list, a
+per-row count, and a *value* ("which division") as its parameter; #24's board accepted the
+settings *form* as what drives it and declared no parameter for anything to fill. **What
+changed.** Types carry shape and identity only — `topology` is gone. Every read beyond a plain
+read of the user's own records is a `reads[]` node: `returns` (one type, or several as one list),
+typed `inputs[]` (a record, one value of a fixed-value field, or a fixed list — each with an
+optional starting source, `startsFrom`: a singleton's field or a constant), `rowFacet`, `orderBy`,
+`from` (self / a set in three forms / the network), `answeredBy` (the client, a contract this spec
+declares, or someone else's API), `derived` + `derivesFrom` with a `from` per entry, `scope`
+(transplanted unchanged), and `inputFollows` (the parameter-relative follow). `methods[]` keeps
+only the procedure door; `methodIds` became `readIds`. The `parameterizes` edge may be
+`{ target, input }` — the live source of a typed input, from a do-ui piece only, now enforced;
+components and views may declare their own `inputs[]`. The field kinds gain `list-of-reference`,
+and T9 offers a reference to the type being edited. In the flow: T6's loop-end follow-up asks
+whose records a read shows (self / a set / the network / derived), and silence means the whole
+own collection, client-answered; T13 is the set question — a read question, no longer
+data-modeling family (the T13-before-T9-enum invariant is retired; six remain, renumbered); T14's
+trigger is structural (a written type read beyond self, external contracts exempt, derived returns
+and facet types not counting) and emission enforces it; T16 is the read declaration, with four
+typed headers, the scope's two and the follow's two role headers; T11 species B names the input it
+fills; T15's wire arm refuses a form; T12 and T20 take inputs; the revisit-read door does four
+set-when-absent things (add an input, set a starting source, set a follow, reword). Landing
+readings propagated as facts: the single `input` slot removed rather than kept as a second
+spelling; the object-form edge required wherever the target declares an input; `startsFrom`
+singleton-only; the door may set a starting source; a facet's type does not trigger T14. The 18
+fixture copies were re-copied from the engine (`../appspec-wizard` main `86886dd`); the
+coverage matrix's A7 axis was renamed to the read vocabulary. **Rejected:** keeping `topology`
+and splitting same-NSID types per read posture; modeling external APIs as owned methods;
+prohibiting literal or deploy-configured member sets; link-following in prose, a twin read, the
+backward one-hop form, a fold-at-merge snapshot, a single unlabeled header; a form as a live
+source; leaving a default in prose; one read per type; display-side mixing of gathered reads; an
+implicit creation-order facet; ordering in prose; the 27-entry candidate list as it was.

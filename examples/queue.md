@@ -58,8 +58,8 @@ example for the merge sliver of OQ-flow-4.
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
 | 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` |
 | 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `complete` (emitted 2026-08-28 on the post-DQ-67 engine; coverage entered) |
-| 24 | "Demand" board — the first idea-list app (roadmap B); two driven sessions, the second expected to wall on a value-list edit | `apps/24-demand-sites.md` (idea: `ideas/24-demand-sites.md`) | `in-progress` (round 4 emitted 2026-09-04 on the typed-inputs landing; canonical at the merge + propagation; session two next) |
-| 25 | Mental-health community — public, divisions by concern, resources + ideas + "this helped me", default division (roadmap B; from the split of one raw note with #26) | `apps/25-mental-health-community.md` (idea: `ideas/25-mental-health-community.md`) | `in-progress` (emitted whole 2026-09-04 on the typed-inputs landing; `complete` at the merge + propagation) |
+| 24 | "Demand" board — the first idea-list app (roadmap B); two driven sessions, the second expected to wall on a value-list edit | `apps/24-demand-sites.md` (idea: `ideas/24-demand-sites.md`) | `in-progress` (round 4 emitted 2026-09-04; session two next) |
+| 25 | Mental-health community — public, divisions by concern, resources + ideas + "this helped me", default division (roadmap B; from the split of one raw note with #26) | `apps/25-mental-health-community.md` (idea: `ideas/25-mental-health-community.md`) | `complete` (emitted whole 2026-09-04; landing merged; matrix row 2026-09-05) |
 
 ## Next up
 

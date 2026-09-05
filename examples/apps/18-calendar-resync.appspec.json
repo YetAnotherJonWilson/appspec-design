@@ -43,7 +43,7 @@
       "id": "r4",
       "type": "read",
       "answerIds": ["a1"],
-      "//desc": "Layer 2 (DQ-43). T3.5 break-down of a1 (the review-inbox half). T3: data=yes, actor=app (display) -> read. See the source changes waiting on events I've edited — the inbox of persisted proposed-update records (dt-pending-update). A direct read of the owned proposed-update collection; the inbox drills down into the resolver (parameterizes -> v-resolve).",
+      "//desc": "Layer 2 (DQ-43). Derived by T18, user-confirmed (finding 18 ruling, 2026-07-30) — nothing upstream authors it; the ask-user choice at T17 declares the intent, so answerIds point at a1 (the answers behind the re-syncing dt-event). The inbox read: see the source changes waiting on events I've edited — the persisted proposed-update records (dt-pending-update). A direct read of the owned proposed-update collection; the inbox drills down into the resolver (parameterizes -> v-resolve).",
       "description": "see the source changes waiting on events I've edited",
       "dataTypeIds": ["dt-pending-update"]
     },
@@ -51,7 +51,7 @@
       "id": "r5",
       "type": "do-data",
       "answerIds": ["a1"],
-      "//desc": "Layer 2 (DQ-43). T3.5 break-down of a1 (the resolve half). T3: data=yes (it applies chosen values to the Event and clears the proposal), actor=user (the user picks per field) -> do-data. Resolve a proposed update: per field, keep mine or take theirs. Realized as the reconcile-form resolver (c-conflict-resolver). The per-field choice is declared on the graph (componentConfig.mode:'reconcile'), not a silent auto-merge (honesty line 4); the apply-on-submit + the field-diff are implementation (honesty line 3).",
+      "//desc": "Layer 2 (DQ-43). Derived by T18, user-confirmed (finding 18 ruling, 2026-07-30) — nothing upstream authors it; the ask-user choice at T17 declares the intent, so answerIds point at a1 (the answers behind the re-syncing dt-event). The resolver do-data: resolve a proposed update — per field, keep mine or take theirs. Realized as the reconcile-form resolver (c-conflict-resolver). The per-field choice is declared on the graph (componentConfig.mode:'reconcile'), not a silent auto-merge (honesty line 4); the apply-on-submit + the field-diff are implementation (honesty line 3).",
       "description": "resolve a proposed update: per field, keep mine or take theirs",
       "dataTypeIds": ["dt-pending-update"]
     }
@@ -63,8 +63,6 @@
       "cardinality": "collection",
       "//cardinality": "T7 'a thing you keep several of?' yes -> collection (a calendar of many events).",
       "source": "new",
-      "topology": "single-writer",
-      "//topology": "T13 'Who writes this data?' single-writer (just me, in my own repo). The records are OWNED and editable; the seeded origin only POPULATES them (re-pulls copies in), and manual additions remain allowed alongside (mixed origin). NOT topology:multi-writer-merge — the re-sync dedup's 'other writer' is the SOURCE OVER TIME (temporal), not a concurrent cross-user peer (honesty line 2); the dedup shape rhymes with merge (a key field, here _source) but does not reuse multi-writer-merge. NOT topology:read-appview (these are materialized owned copies, not a live read). No mergeIdentity (T14 not fired — single-writer doesn't merge).",
       "origin": {
         "kind": "seeded",
         "source": { "name": "external event source" },
@@ -92,8 +90,6 @@
       "cardinality": "collection",
       "//cardinality": "T7 'a thing you keep several of?' yes -> collection. A single refresh can surface MANY conflicts at once, resolved one at a time, so proposed changes ACCUMULATE and persist between the refresh that found them and the moment each is dealt with.",
       "source": "new",
-      "topology": "single-writer",
-      "//topology": "T13 single-writer. Persisted app state is ORDINARY owned data — the #8 settings precedent (a conflict is a small record the app holds: which event, and what the source now says). No origin (ABSENT ⇒ the unmarked default: the runtime creates/clears these on re-pull + resolve; not a non-manual ORIGIN in the A8 sense — T17 not fired). The runtime's create-on-conflict / clear-on-resolve is implementation (meta-pattern). No mergeIdentity.",
       "fields": [
         { "name": "event", "type": "reference", "refTarget": "dt-event", "required": true,
           "//event": "FUNCTIONAL reference (DQ-22) to the user-edited event this proposal is a change to. The resolver reaches the EDIT TARGET (the current values) THROUGH this reference. T9: reference, refTarget dt-event. Distinct from _source's ATTRIBUTIONAL provenance — this is the pointer the proposal IS ABOUT, resolved to show + apply to the target." },

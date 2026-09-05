@@ -47,8 +47,6 @@
       "cardinality": "collection",
       "//cardinality": "T7 'a thing you keep several of?' yes → collection (a deck of many cards).",
       "source": "new",
-      "topology": "single-writer",
-      "//topology": "T13 'Who writes this data?' single-writer (just me, in my own repo). The records are OWNED and editable; the generated origin only POPULATES them, and manual additions remain allowed alongside (mixed origin). No mergeIdentity (T14 not fired — single-writer doesn't merge).",
       "origin": {
         "kind": "generated",
         "source": { "name": "AI flashcard generator" }

@@ -12,7 +12,7 @@
   ],
   "requirements": [
     { "id": "r1", "type": "do-ui", "answerIds": ["a1"], "description": "pick a handle/feed to view" },
-    { "id": "r2", "type": "read",  "answerIds": ["a2"], "description": "see the posts from the chosen account", "dataTypeIds": ["dt-post"] }
+    { "id": "r2", "type": "read",  "answerIds": ["a2"], "description": "see the posts from the chosen account", "dataTypeIds": ["dt-post"], "readIds": ["read-posts"] }
   ],
   "dataTypes": [
     {
@@ -22,12 +22,20 @@
       "source": "existing-lexicon",
       "lexicon": { "nsid": "app.bsky.feed.post" },
       "//lexicon": "NSID-only (the #5-established contract, verified at atproto.com/specs/lexicon): a lexicon has NO per-schema content version — `lexicon: 1` is the Lexicon LANGUAGE version, uniform and uninformative, so not carried. The NSID is the shape contract: evolution within an NSID must stay backwards-compatible, and a breaking change requires a new NSID — so the projected required fields text/createdAt cannot break under this NSID. No version pin invented.",
-      "topology": "read-appview",
       "//fields": "Declared projection (DQ-19): only the fields the feed component binds, snapshotted from the live-consulted lexicon at c-feed's T12 list realization, which also snapshotted the cardinality (finding 15: record-key scheme not literal:self ⇒ collection). Author identity is appview-ambient (not a post-record field); embed (a lexicon union) is not bound so not projected. The phase-2 combine event fired NO re-ask, so nothing was left to author type-side (write-once union — the DQ-56 interplay moot by construction).",
       "fields": [
         { "name": "text", "type": "text", "required": true },
         { "name": "createdAt", "type": "date", "required": true }
       ]
+    }
+  ],
+  "reads": [
+    {
+      "id": "read-posts",
+      "//": "Reads-refactor translation of topology:read-appview (2026-09-01, mechanical; the #5 rule): the external-read fact moves onto the READ — from the whole network, answered by someone else's API (the public Bluesky appview). The old shape never named the service or method; the slots exist now, unfilled by translation.",
+      "returns": { "dataTypeId": "dt-post", "list": true },
+      "from": "network",
+      "answeredBy": { "contract": "external" }
     }
   ],
   "components": [
@@ -45,7 +53,7 @@
       "id": "c-feed",
       "name": "feed",
       "//realization": "A plain list over dt-post — the render derives (no componentConfig; the #1 precedent). This derived rendering is exactly what the DQ-57 composition preserves and #5's fused open compound gives up.",
-      "bindings": { "requirementIds": ["r2"], "dataTypeIds": ["dt-post"] },
+      "bindings": { "requirementIds": ["r2"], "dataTypeIds": ["dt-post"], "readIds": ["read-posts"] },
       "componentType": "list",
       "origin": "first-party"
     },

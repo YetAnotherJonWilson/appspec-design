@@ -6,14 +6,6 @@ one. Every step here must correspond to a legal schema mutation, and every schem
 construct must be reachable by some step (or composition of steps) — that mutual
 constraint is the point.
 
-**Lags three ratified decisions (as of 2026-09-04; remove this note at propagation):** the reads
-refactor (`decisions.md` § 2026-09-01, § 2026-09-03 — T6/T9/T13/T14/T16 and emission change; the method
-question becomes the read question), DQ-71 (§ 2026-09-03 — the follow slot, the widened revisit door, the
-role headers), and DQ-69/70 (§ 2026-09-04 — typed inputs with a live and a starting source; the read
-question's multi-type return, per-row facet, declared sort, fixed-value candidate rule). One propagation pass
-after the typed-inputs landing covers all three; until then run no example against these templates without
-checking the decision entries.
-
 **Status:** first cut, backfilled from existing decisions (chiefly `decisions.md`
 2026-05-18 "Wizard interaction model" and the `arch:*` axis of `coverage-matrix.md`).
 The templates below mix entries that are *directly grounded* in those decisions with
@@ -66,23 +58,21 @@ invocation carries a provenance tag naming the answer it descends from (transiti
 T9 queued by a T8 queued by a T4 belongs to that T4's answer). The engine finishes one
 answer's chain — classify, break down, define, attach, model data — before dispatching
 another answer's pending items, so the user's train of thought is followed, not
-interleaved. Seven ordering invariants bind dispatch *within* a chain (at intake, and — the
-seventh — across chains), whatever else is pending:
+interleaved. Six ordering invariants bind dispatch *within* a chain (at intake, and — the
+sixth — across chains), whatever else is pending:
 
 - **T0 before T1** — both trigger on the empty document; T0 fires first.
 - **T7 then T8, sequential** — the draft type's cardinality precedes node creation.
-- **T13 before T9-enum's second beat** — the tombstoneValue question is gated on
-  `topology:"multi-writer-merge"`, so topology must be set before an enum field's values
-  are finished.
 - **T15 after its requirements' T6 attachments** — component formation materializes the
   requirement→dataType edges into `bindings` (finding 9); a sibling requirement's pending
   T6 defers T15.
 - **The data-modeling sub-flow holds the floor within its chain** (addendum 2, decisions.md
   2026-08-01 — finding 19): while any invocation from the data-modeling family — T7, T8,
-  T9 (+ its four sub-templates), T13, T14, T17, T18 — is pending in a chain, every
-  non-family invocation of that same chain defers. The family's interior keeps queued
-  order (with invariants 2 and 3 as its overrides — topology landing inside the field loop
-  stays sanctioned); chainless items and other chains are untouched. This is the
+  T9 (+ its four sub-templates), T14, T17, T18 — is pending in a chain, every
+  non-family invocation of that same chain defers (T13 is a read question, T16's peer, not
+  family — the reads refactor moved the sharing question from the type to the read). The
+  family's interior keeps queued order (with invariant 2 as its override); chainless items
+  and other chains are untouched. This is the
   "sequential enough to draw as a flowchart" line below made into dispatch law, and it
   makes a sibling T6 unable to overwrite the one-at-a-time draft slot.
 - **T15 waits while any T2 is pending** (DQ-58(a), decisions.md 2026-08-16 — the mirror of
@@ -345,7 +335,7 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   blocks (heading / paragraph / infoBox / …) as `contentNodes` on the fulfilling component
   (DQ-5 / DQ-7). Under A′, content lives on the component, **not** on this requirement.
 
-### T6 — Attach a data type to a data-bound requirement (`do-data` or `read`)  *(extrapolated; generalized 2026-05-31)*
+### T6 — Attach a data type to a data-bound requirement (`do-data` or `read`)  *(extrapolated; generalized 2026-05-31; already-on-network branch DQ-48, 2026-07-03; attach loop DQ-64, 2026-08-20; whose-records follow-up — reads refactor 2026-09-01 / GO 2026-09-03; its silence note — DQ-69 + DQ-70, 2026-09-04)*
 
 - **Trigger:** a `do-data` or `read` Requirement exists with no data type bound. **And the
   attach loop (DQ-64, 2026-08-20):** after any attaching arm finishes — an existing-in-spec
@@ -370,23 +360,36 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   `source:"existing-lexicon"` + `lexicon.nsid` and **empty `fields[]`**, and write the same
   requirement edge — the data-modeling sub-flow (T7/T8/T9) does **not** run; the field projection
   accretes at T12 (DQ-19), `cardinality` is likewise **not asked** — T12 snapshots it from the
-  consulted lexicon's record-key scheme (finding 15, 2026-07-27) — and topology follows the read
-  (`read-appview` for the typical live external read, T13). A `skip for now` writes nothing
-  (session ledger).
-- **Read-serving follow-up (finding 13, 2026-07-26 — asked for every `read`):** after the
-  attach loop concludes (the `nothing else` decline — **once per read, not per attach**,
-  DQ-64: the follow-up is about how the read is served, not about any one type; a
-  `skip for now` defers this too), a `read` requirement gets one more `closed-choice` question: is this read **direct** (read straight from
-  the records — the common case; proceed as usual), **gathered across everyone** (the app must
-  assemble it cross-repo → queue **T16**, appview species), or **worked out by the app** (the app
-  derives values present in no source record → queue **T16**, computed species)? *(phrasing TBD)*
-  This is T16's elicited routing — its trigger deferred to T6, but no option expressed it, so T16
-  was unreachable except by driver routing. The follow-up composes with (never replaces) the type
-  question: the method-served read keeps its `dataTypeIds` edge, and T16 adds the `methodIds` edge
-  (the #6/#9 shape — both fixtures carry both). NB a read served by an external publisher's own
-  infrastructure (#5's Bluesky feed) is **direct** here — T16 authors *this app's* method; the
-  external service's aggregation is its business (topology `read-appview` via T13, no `methods[]`
-  node).
+  consulted lexicon's record-key scheme (finding 15, 2026-07-27) — and where the records come
+  from is the read's own declaration at the loop's end (the whose-records follow-up below); no
+  type-level question follows. A `skip for now` writes nothing (session ledger).
+- **Whose-records follow-up (reads refactor, 2026-09-01 — re-shapes finding 13's read-serving
+  follow-up):** asked for EVERY read, once, on the answer that concludes the attach loop (the
+  `nothing else` decline — once per read, not per attach, DQ-64; a `skip for now` defers this
+  too): *whose records does this show — just this user's own, a set of people you can list,
+  everyone on the network, or something worked out from other data?* `closed-choice`:
+  - **self** — the signed-in user's own repo. The unmarked default: nothing is written, no
+    further question; a plain read stays exactly as light as before. **Silence has a defined
+    meaning** (trial-review rider 4, 2026-09-03): a read with no `reads[]` entry shows the
+    **whole collection** of the user's own records of the type, answered by the client. A
+    drill-down or search selection narrows it through the component's `parameterizes` edge
+    (DQ-24), never through an entry; an entry appears the moment a read declares anything
+    beyond that — beyond-self repos, a typed input, a scope, a sort. A filter by a field value
+    is a **typed input** of the read (DQ-69 + DQ-70, 2026-09-04): one value of a fixed-value
+    field, declared at the read question with its starting source, and filled live by a do-ui
+    piece's `parameterizes` edge. It is never silence and never prose.
+  - **a set** — a listable set of people. Routes **T13** (the set question).
+  - **the network** — repos that cannot be enumerated. Routes **T16** (who answers it).
+  - **worked out (derived)** — values present in no source record. Routes **T16** (the
+    derivation declaration).
+
+  The follow-up composes with (never replaces) the type question: a declared read keeps its
+  `dataTypeIds` edge, and T13/T16 add the `readIds` edge (the #6/#9 shape — both fixtures carry
+  both). An external publisher's own gathering (#5's Bluesky feed) answers **network** — T16
+  then records the external contract. Records the user writes to their own repo in someone
+  else's lexicon (#9's follows) answer **self** — someone else's format is not the same thing as
+  someone else's service. The `already-on-network` arm queues no type-level question: where the
+  records come from is the read's own declaration at the loop's end. *(phrasing TBD)*
 
 ### T7 — Is this a thing you keep several of?  *(directly grounded — verbatim in decisions.md)*
 
@@ -407,7 +410,7 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   requirement's `dataTypeIds` edge (finding 9, 2026-07-22).
 - **Queues:** T9.
 
-### T9 — Add a field  *(extrapolated for the slot; field-type list and the reference framing are grounded — verbatim in decisions.md; enum branch grounded — decisions.md 2026-05-30 / DQ-10)*
+### T9 — Add a field  *(extrapolated for the slot; field-type list and the reference framing are grounded — verbatim in decisions.md; enum branch grounded — decisions.md 2026-05-30 / DQ-10; `list-of-reference` and the self-reference entries — DQ-71, 2026-09-03)*
 
 - **Trigger:** a DataType node exists but has no fields, or the user opts to add
   another, or the user **revisits an existing type's fields** (the DQ-52 evolution
@@ -421,11 +424,16 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   - Field type: `closed-choice` over `text` / `number` / `yes-no` / `date` / `enum` /
     **`file / media`** (a *router*, DQ-16) / **`a list of …`** (the `object-list` router, DQ-15) /
     **`a reference to an external catalog`** (the `external-id` router, DQ-25),
-    plus `reference to <existing type>` for **each existing DataType in the spec** —
-    these reference options only appear when ≥1 other type exists. (See OQ-flow-2
-    for the field-type list.) The decisions.md prompt "does it relate to something
-    you already have?" is shown as in-line help / section header above the
-    reference options, not as a separate question.
+    plus `reference to <type>` and **`a list of references to <type>`** for **every modeled
+    type — the one being edited included** (DQ-71, 2026-09-03: shown as *reference to Request
+    (another one of these)* while Request is on the floor, so a record may link to others of
+    its own kind — #24's `mergedInto` and `mergedFrom`). `list-of-reference` is `reference`'s
+    list-valued sibling on the menu, not a sub-flow: an array of references, each possibly to
+    a record in another user's repo, authored in one beat (typed like `reference`, with
+    `refTarget`). It is **not** an object-list wrapping one reference sub-field — that reading
+    was ruled a reading, not the shape. (See OQ-flow-2 for the field-type list.) The
+    decisions.md prompt "does it relate to something you already have?" is shown as in-line
+    help / section header above the reference options, not as a separate question.
 - **Mutation:** adds a field to the type. If a reference option is chosen, adds a
   typed edge to that DataType. If `enum` is chosen, sub-flows into T9-enum; if
   `file / media`, into **T9-media**; if `a list of …`, into **T9-object**; if
@@ -446,7 +454,9 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   - **Prompt:** "What are the possible states? Add as many as you need."
   - **Response mode:** `free-text`, one entry at a time; user can keep adding until done.
   - **Mutation:** appends each entry to `fields[].values[]`.
-- **Step 2 — tombstoneValue (`closed-choice`, only when the type's `topology = "multi-writer-merge"`):**
+- **Step 2 — tombstoneValue (`closed-choice`, only when the type merges — written by the app
+  and read beyond self under no external contract, the structural condition read at ANSWER
+  time; the reads refactor, 2026-09-01, and trial-review rider 1, 2026-09-03):**
   - **Prompt:** "Does one of these values mean 'this record is removed' under merge? Removing in
     a shared app needs to survive merge so it can't be silently un-removed by another user."
   - **Options:** each value from step 1 + "none."
@@ -456,9 +466,14 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 - **Transparency note:** when a tombstoneValue is set, the wizard surfaces the merge consequence
   ("a record with `<fieldName> = <tombstoneValue>` will win over any other write in its identity
   group across users — by design"). Disclosure, not gated.
-- **Skipped on `single-writer` and `per-record` types** for now — `per-record` could carry a
+- **Skipped on self-only and `per-record` types** for now — `per-record` could carry a
   tombstoneValue but the merge is trivial (each repo owns its rkey); deferred until an example
-  demands a uniform lifecycle treatment across topologies.
+  demands a uniform lifecycle treatment across read postures. **Known gap (trial-review rider
+  2, 2026-09-03):** the flow learns a type merges only when its first beyond-self read is
+  declared, so an enum authored before that moment is never offered the value at authoring,
+  and no late door exists yet — one more value on an existing enum, the same door as #24's
+  session two (OQ-flow-4's field-edit sliver). #2's status enum happens to arrive after the
+  shared reads.
 
 #### T9-media — Choose how a media/file field is stored: upload (blob) or external link (URL)  *(grounded — decisions.md 2026-06-01 / DQ-16)*
 
@@ -485,8 +500,9 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   record about each one?" → then author the sub-object's fields by a **one-level T9 recursion**.
 - **Response mode:** the sub-object's field-set is authored by re-entering T9 (field name → field
   type) over **T9's own menu minus `a list of …`** (2026-07-12 ruling): text / number / yes-no /
-  date / `enum` / `file / media` / `reference to <type>` / `a reference to an external catalog` —
-  the recursion offers whatever T9 offers, so a future user-selectable kind joins automatically.
+  date / `enum` / `file / media` / `reference to <type>` / `a list of references to <type>` /
+  `a reference to an external catalog` — the recursion offers whatever T9 offers, so a future
+  user-selectable kind joins automatically (`list-of-reference` joined this way, DQ-71).
   **`a list of …` is NOT offered inside the recursion** — v0 caps nesting at one level. (The
   reserved/derived kinds — `id` / `provenance` / `record-snapshot` — are not T9-selectable
   anywhere, so they are excluded here by construction; they are record-level machinery.)
@@ -516,31 +532,60 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   implementation.
 - **Queues:** back to T9 (offer another field) or exit sub-flow.
 
-### T13 — Set the data type's topology  *(grounded — decisions.md 2026-05-28 / DQ-8 + DQ-12)*
+### T13 — Declare whose records a shared read shows (the set question)  *(reads refactor, ratified 2026-09-01 / GO 2026-09-03 — replaces the DQ-8/DQ-12 per-type topology question; typed inputs — DQ-69 + DQ-70, 2026-09-04)*
 
-- **Trigger:** a new DataType node exists; topology not yet set. Fires inside the data-modeling
-  sub-flow as a peer of T7 (cardinality) — both are closed structural attributes of the type.
-  Required & explicit; no silent default.
-- **Prompt:** "Who writes this data?" *(phrasing TBD — OQ-flow-3)*
-- **Response mode:** `closed-choice`.
-- **Options:** `single-writer` ("just me / just this user, in my own repo") / `multi-writer-merge`
-  ("a known set of people, each in their own repo — merged client-side") / `read-appview` ("read
-  from someone else's appview"). *(Label phrasing TBD.)*
-- **NB (DQ-21, 2026-06-08):** owned **appview aggregation is NOT a topology option here** — an appview
-  is read-side infra, orthogonal to write ownership. Records aggregated by an owned appview (e.g. #6's
-  `Review`) are `single-writer`; the aggregation is authored as a query method in **T16**
-  (`methods[].served:"appview"`). `read-appview` (reading someone *else's* appview, #5) stays — it is
-  external-read provenance, a different thing.
-- **Mutation:** sets `dataTypes[].topology` on the type.
-- **Queues:** T9 (add fields) if not yet entered; **T17 (record origin)** for every owned type —
-  the manual default answers it away in one step (finding 14). Mixed-topology apps (e.g. shared lists +
-  per-user settings) are the normal case — each type's topology is set independently.
+- **Trigger:** queued-only — reached from T6's whose-records follow-up when the builder answers
+  *a set of people you can list*. Target = the read requirement. A read of the user's own records
+  never costs this question; the network and derived cases are T16's.
+- **Prompt:** "Which set of people does this read draw from? Specific people you name now (their
+  identities go into the spec) — decided at setup (whoever deploys the app configures the
+  members) — or the app manages membership itself (the members are derived from the app's own
+  records, starting from the record this read is given and following one of its fields)?"
+  *(phrasing polishable — OQ-flow-3)*
+- **Guidance:** all three are legitimate: naming people hardcodes the set into the spec (fine for
+  a personal or family app); deciding at setup keeps the spec portable and leaves the roster to
+  deployment; app-managed membership makes the roster data the app writes (invites, a members
+  field) — the read's corpus follows it, so removing a member drops their records on the next
+  merge.
+- **Response mode:** `closed-choice` + the form's own follow-through (`free-text` /
+  `select-from-prior`).
+- **Options — the three ratified set forms (point 8, none prohibited):**
+  - **specific people I'll name** → `set: ["did:…", …]` — a literal, non-empty list of
+    identities, DID-only (the `servedBy` reasoning: portable, verifiable). An instance-specific
+    spec is the builder's legitimate choice (a hardcoded family app).
+  - **decided at setup** → `set: "configured"` — whoever deploys the app configures the roster
+    (#2's shared lists; the sibling of the bare-URL-behind-`servedBy` pattern).
+  - **the app manages membership itself** → `set: { of: "input", input?, field }` — the members
+    are derived from the app's own records: start at the read's **record-typed** input
+    (`set.input` names which when several are declared; the input's type must already be
+    modeled — the DQ-60 no-forward-reference mirror) and follow the named declared field. Only
+    the single-field follow is admitted. Removal falls out free: the corpus is the membership as
+    it stands, so a removed member's records drop out of scope on the next merge.
+- **Mutation:** creates the `reads[]` node — `{ id, returns, inputs?, from: { set } }` —
+  `returns` and `inputs` exactly as T16's (a multi-type return is legal; the same input typing
+  and starting-source checks apply; a per-row facet and a declared sort are not offered on a
+  set read — no example has needed them) — and writes both edges (the requirement's own
+  `readIds` always; the consuming component's `bindings.readIds` when already formed — T15's
+  copy rule lands it pre-formation). No `answeredBy` is authored: a set is enumerable (after at
+  most one extra read for the data-derived form), so the client answers — the DQ-44 floor holds.
+- **Queues:** T11 when `inputs` is non-empty (an input's live value comes from a selection
+  affordance, as for T16). Nothing else — but note the sweep: the moment this node lands, a
+  written returned type meets T14's structural condition and the identity question dispatches
+  next (it is family).
+- **Not exercised end-to-end:** no session has chosen the literal or data-derived form, or
+  declared a typed input or a multi-type return on a set read (#2 carries `configured`).
 
-### T14 — Set the data type's merge identity (only for multi-writer-merge)  *(grounded — decisions.md 2026-05-28 / DQ-9; collapsed to one step per the subtractive identity ratification, 2026-05-30, which supersedes DQ-13)*
+### T14 — Set the data type's merge identity  *(grounded — decisions.md 2026-05-28 / DQ-9; collapsed to one step per the subtractive identity ratification, 2026-05-30, which supersedes DQ-13; trigger made structural by the reads refactor, 2026-09-01 point 5, with the external-contract exemption ruled 2026-09-03)*
 
-- **Trigger:** a DataType node exists with `topology: "multi-writer-merge"` set (queued by T13).
-  Not queued for any other topology — `single-writer` doesn't merge; `read-appview` reads external
-  data; owned appview identity is a cross-repo `Place`-style reference (DQ-22), not a merge.
+- **Trigger:** structural, no longer an enum value — a type the app WRITES (some `do-data`
+  requirement carries it) that some read draws from BEYOND the user's own repo (a `reads[]` node
+  with `from` set or network returning it, or a derivation's corpus entry naming it beyond self)
+  under no external contract, with `mergeIdentity` still unset. Fires the moment both halves
+  first hold — typically right after the T13/T16 that declares the beyond-self read, which may
+  be rounds after the type was modeled (the deliberate re-seating: the sharing question follows
+  the READ that shares the type, not the type's creation). It is data-modeling family, so it
+  defers pending T6 re-offers in its chain. On a multi-type return, every returned type is
+  checked.
 - **One-step closed template** (no step 2, no live consequence rendering, no field selection —
   the subtractive identity ratification eliminated the content-keyed shape).
 
@@ -559,6 +604,22 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   - **"No — each user's *<Type Name>* stays separate"** → sets `mergeIdentity: "per-record"`;
     no field auto-added.
 
+- **Reach under the structural trigger:** every written type some read gathers from other
+  people's repos answers it — #6's reviews and places and #9's ratings answer *no* ("each record
+  distinct"), #2's grocery items and lists answer *yes* ("same logical thing"). Emission
+  enforces the answer as a hole: a written type read beyond self under no external contract
+  with no `mergeIdentity` blocks generation (required & explicit — the DQ-9 posture under the
+  structural condition).
+- **Not asked** for unwritten types (someone else's network data has someone else's identity
+  semantics), for self-only types (nothing merges), or — ruled 2026-09-03 (trial-review rider
+  1) — for a written type whose only beyond-self reads are answered by an **external contract**
+  (`answeredBy.contract:"external"`): the client fetches no copies to reconcile, so merge
+  identity has nothing to say; a hypothetical Bluesky composer's `app.bsky.feed.post` (written
+  to the user's repo, read back from Bluesky's own service) is never asked and carries no
+  `mergeIdentity`. The same exemption governs emission's hole and T9-enum's tombstone gate (a
+  tombstone means nothing where nothing merges). A **derived** read's `returns` does not count
+  either (rider 6) — its corpus entries do; nor does a per-row facet's type (no copies reach the
+  client).
 - **Transparency note (wizard helper, system-id case):** the wizard surfaces the collaboration
   semantic plainly ("two users can update the same *<Type Name>* — when one marks it done or
   removes it, that's what both see"). Plus a note about same-name distinctness ("two users
@@ -568,20 +629,23 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   (`{ sharedKey: [field, ...] }` from the now-superseded DQ-13). The "same-name = same thing"
   semantic is moved to app-level UX (component behavior — first-party or community Inlay), per the
   meta-pattern — framework provides identity + lifecycle, app provides duplicate-detection UX.
-- **Appview identity (DQ-22, 2026-06-08 — was "Future"):** #6 surfaced it and it needed **no** new
-  merge mechanism — an aggregated entity is owned data (a `Place` type, `single-writer`) referenced
-  **cross-repo** by AT-URI; the appview groups reviews by that reference. No `mergeIdentity` on
-  appview types. If #9 surfaces a genuinely new identity need, extend additively as before.
+- **Cross-repo identity (DQ-22, 2026-06-08):** #6 surfaced it and it needed **no** new merge
+  mechanism — a gathered entity is owned data (a `Place` type) referenced **cross-repo** by
+  AT-URI; the gathering service groups reviews by that reference. Place still answers this
+  question (*no*, per-record) because the app writes it and a network read returns it; the
+  reference itself adds nothing to merge.
 
 ### T17 — Declare a data type's record origin (non-manual: seeded / generated / community) + its corpus + per-record provenance  *(grounded — decisions.md 2026-06-14 / DQ-30 + 2026-06-26 / DQ-38 + 2026-06-26 / DQ-40 + 2026-06-27 / DQ-41; resolves OQ6, discharges DQ-27)*
 
-- **Trigger:** an **owned** DataType node (`source:"new"`). Queued by T13 for **every** owned type
-  (finding 14, 2026-07-27 — the trigger was previously co-spec-driven, a signal a product run doesn't
-  have); a peer of T13/T14 in the data-modeling sub-flow. The common case (groceries, reviews, ratings)
+- **Trigger:** an **owned** DataType node (`source:"new"`) with no origin, asked once for **every**
+  owned type after its field loop (finding 14, 2026-07-27 — the trigger was previously
+  co-spec-driven, a signal a product run doesn't have); a peer of T14 in the data-modeling
+  sub-flow, whose sequence is T7 → T8 → T9 → T17. The common case (groceries, reviews, ratings)
   answers the manual default **"I add them myself"** and moves on — one question, no `origin` written,
   the outcome held in the session ledger (finding 10). A non-manual answer means the records are
   **materialized into this editable collection** from somewhere. **Not fired for live-external reads** —
-  those are `topology:"read-appview"` (T13), read-only and not materialized, a different thing.
+  those are network reads under an external contract (T16), read-only and not materialized, a
+  different thing.
 - **Prompt:** "Where do this type's records come from?" → default **"I add them myself"** (manual; leave
   `origin` absent) vs three non-manual origins (DQ-38):
   - **"seeded from an external source"** — one external feed/source streams records in (#8). (DQ-30)
@@ -591,7 +655,7 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 - **Response mode:** `closed-choice` (manual / seeded / generated / community), then `free-text` for the
   source label + (kind-dependent) reference.
 - **Mutation (non-manual cases):** sets `dataTypes[].origin = { kind, source:{ name, ref? } }`. The type
-  stays `source:"new"` + its T13 topology (single-writer) — records are **owned and editable**; the origin
+  stays `source:"new"` — records are **owned and editable**, written only by their owner; the origin
   only *populates* them, and manual additions remain allowed (mixed origin needs no per-record mark). `name` =
   the human label; **`ref` is read per kind** (DQ-38):
   - `seeded` → `ref` = a feed/URI/NSID (opaque pointer; may be absent if the co-spec names no concrete
@@ -603,7 +667,7 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 - **Corpus follow-up (any non-manual kind — DQ-40, 2026-06-26):** then ask **"does this ingestion read any of
   the app's own data types to produce its records?"** If yes, set **`origin.derivesFrom = [dataTypeId, …]`**
   (the owned dataType ids the ingestion reads). #16's `dt-card.origin.derivesFrom = ["dt-note"]` — flashcards
-  generated **from** the user's own notes. This is the **write-side analog of `methods[].derivesFrom`** (DQ-28):
+  generated **from** the user's own notes. This is the **write-side analog of `reads[].derivesFrom`** (DQ-28):
   a **static corpus** declaration, **not** a per-call `input`, with **no `parameterizes` edge** (the engine
   reads the corpus server-side; access is implementation). It is **type-level** (the collection derives from
   the collection), **not** a per-record back-link. Default **absent** (most origins read no app data — #14's
@@ -636,16 +700,16 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   **enforced per-record** (DQ-42 ruling — per-record over per-origin): it **auto-adds a reserved `_userEdited`
   `yes-no` field** (framework-owned, not T9-selectable, `required:false` — the id/_source pattern) so only
   records the user has edited are protected; untouched records take source updates silently. **Honesty lines
-  hold:** the **cadence** (interval/schedule/fetch) is never asked (implementation, line 1); the type stays
-  **single-writer** — the "other writer" is the source over time, not a concurrent peer, so **not**
-  multi-writer-merge (line 2); the **which-fields-differ** diff is implementation (line 3). General to all
+  hold:** the **cadence** (interval/schedule/fetch) is never asked (implementation, line 1); the type still
+  has **one writer, its owner** — the "other writer" is the source over time, not a concurrent peer, so
+  **no merge identity** is involved (line 2); the **which-fields-differ** diff is implementation (line 3). General to all
   non-manual kinds; #18 exercises `seeded`. Default **absent/`once`** (every prior origin was one-time).
 - **Scope (guardrail):** T17 declares the **origin** (kind, source, the static `derivesFrom` corpus — DQ-40,
   and the `provenance` facet — DQ-41) **only**. The fetch/parse/match/**generate** logic is **implementation**
   (meta-pattern); the generation **input** (a topic/prompt) and the community **browse** surface are runtime (a
   prompt is a runtime parameter, **distinct from the `derivesFrom` corpus** — the prompt is a runtime string,
   the corpus is a structural edge between declared nodes; the browse is the fork picker, consulted at adoption
-  time — *not* a standing `read-appview` requirement). **Refresh / re-sync / dedup-on-edit is now resolved
+  time — *not* a standing external read). **Refresh / re-sync / dedup-on-edit is now resolved
   (DQ-42, #18)** — set `origin.refresh`/`onConflict` per the re-sync follow-up above; **per-record provenance /
   attribution is resolved (DQ-41)** — set `origin.provenance` when attribution is wanted. **Subscriptions /
   notifications are resolved OUT OF DECLARATIVE SCOPE (DQ-44, 2026-07-03** — the client-realizable-floor
@@ -654,16 +718,18 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   per-record `reference`), the **sync cadence** (interval/schedule/fetch — implementation), or the **field-diff**
   computation (implementation).
 - **Honesty lines (keep each origin distinct from its read-side sibling — DQ-38):**
-  - `generated` ≠ `served:"computed"` — generated records are **owned/editable, materialized**; a computed
-    method **derives on read** and stores nothing the user edits. Test: *after it lands, is the record
-    owned-and-editable or recomputed-on-read?* No `methods[]` node for a generated origin.
-  - `community` ≠ `served:"appview"` — forked records are **owned editable copies in the user's repo**; an
-    appview **live-aggregates** peers' records, owning nothing. No `served:"appview"` for a community origin.
+  - `generated` ≠ a **derived read** (`derived:true`) — generated records are **owned/editable,
+    materialized**; a derived read **derives on read** and stores nothing the user edits. Test: *after it
+    lands, is the record owned-and-editable or recomputed-on-read?* No `reads[]` node for a generated origin.
+  - `community` ≠ a **network read** under a declared contract — forked records are **owned editable copies
+    in the user's repo**; a network read **live-gathers** peers' records, owning nothing. No `reads[]` node
+    for a community origin.
   - `community` ≠ `seeded` — `community` is **selective per-record fork from many peers**; `seeded` is a
     **stream from one source**. Distinct `kind`, not a `seeded` flavor.
 - **Relationship:** each non-manual origin is the **materialized-into-owned sibling** of a read-side
-  construct — `seeded`:`read-appview`, `generated`:`served:"computed"`, `community`:`served:"appview"` (the
-  last being the data analog of the `inlay` open-community component register, DQ-7). Discharges **DQ-27**
+  construct — `seeded`: a network read under an external contract, `generated`: a derived read,
+  `community`: a network read under a declared contract (the last being the data analog of the `inlay`
+  open-community component register, DQ-7). Discharges **DQ-27**
   (#9's deferred seed-into-owned); #9 stays `complete` on its live branch and may optionally adopt `seeded`.
   With #14/#15 run, A8's open bottom is **closed** (DQ-38 closed it at the schema level).
 
@@ -678,8 +744,9 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 - **Purpose:** model the **machine-proposes / user-reviews** loop as **data + UI + action** — never the field-diff
   computation (implementation, meta-pattern, like the merge engine and the sync cadence).
 - **Derives three things:**
-  1. **A proposed-update data type** — ordinary owned **single-writer collection** (the #8 settings precedent:
-     persisted app state is ordinary data). Fields: a **`reference`** to the edited target record + a
+  1. **A proposed-update data type** — an ordinary owned collection, written only by its owner and read
+     only from the user's own repo, so it needs no `reads[]` entry (the #8 settings precedent: persisted
+     app state is ordinary data). Fields: a **`reference`** to the edited target record + a
      **`record-snapshot`** field (`snapshotOf` = the target type) holding the source's incoming differing values.
      The user confirms/names it (or it is framework-derived, like #2's auto-added `id`). A single re-pull can
      surface many conflicts, resolved one at a time, so they persist as records between the re-pull and resolution.
@@ -706,10 +773,10 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   detected which fields differ, *how* the chosen values are applied to the target, or *how* the proposal is cleared
   on submit (all implementation, meta-pattern). The incoming values are a **stored snapshot** captured at re-pull
   time — **never a live re-fetch** (the #17 line). Resolution is **manual per-field**, distinct from
-  multi-writer-merge's automatic tombstone rule (#2 — single-writer here; the "other writer" is the *source over
-  time*, temporal, not a concurrent peer).
+  the automatic tombstone rule of a client-merged shared type (#2 — one writer here; the "other writer" is
+  the *source over time*, temporal, not a concurrent peer).
 
-### T20 — Form views: name views and place components on them  *(grounded — decisions.md 2026-07-03 / DQ-48; the inherited ViewsPanel: "+ New View" + name input + component chips + the unassigned tracker)*
+### T20 — Form views: name views and place components on them  *(grounded — decisions.md 2026-07-03 / DQ-48; the inherited ViewsPanel: "+ New View" + name input + component chips + the unassigned tracker; a view's own inputs — DQ-69 + DQ-70, 2026-09-04)*
 
 The step that **forms view nodes from realized components** — the view-layer parallel of T15 (which
 forms components from requirements). Previously implicit: every example's `views[]` was authored
@@ -722,13 +789,15 @@ drill-down detail views, as a side effect).
   `view:single` outcome, the slate's commonest shape. The user keeps it, renames it, or splits.
 - **Elective split:** create a view (`free-text` name — "Home", "Settings", …), place components on
   it (`select-from-prior` over components; array order = render order), repeat. A component may sit
-  on **several** views (`card:component-reuse` — #7's `c-header`, #10's `c-profile-display`).
+  on **several** views (`card:component-reuse` — #7's `c-header`, #10's `c-profile-display`). A view
+  entry may carry **`inputs: [{ name, type, startsFrom? }]`** — the view's own typed inputs, with the
+  same checks as a read's (DQ-69 + DQ-70, 2026-09-04); no example declares one yet.
 - **Response mode:** `closed-choice` (keep the one-view default / split) → `free-text` (view name) +
   `select-from-prior` (placement).
 - **Mutation:** creates/updates `views[]` (`id`, `name`, ordered `componentIds`).
 - **Interplay:** T11 (species A) may still create a detail view directly — it lands in `views[]` and
   is renameable here. T10 (chrome nav) unlocks at ≥2 top-level views and dispatches only once every
-  pending placement here has drained (invariant 7, DQ-66) — and a placement that mints a new top-level
+  pending placement here has drained (invariant 6, DQ-66) — and a placement that mints a new top-level
   view after a menu exists re-fires T10 over the current menu plus that page. T19's gate (the DQ-48
   clause) catches any component left unplaced at generation — place it / remove it. **Composites (DQ-49, 2026-07-04):** a
   view's `componentIds` is the page's **top level** only — when T12's slot-filling puts a component
@@ -745,7 +814,7 @@ drill-down detail views, as a side effect).
   disabled until views exist — narrowed by DQ-66, decisions.md 2026-08-27: a view reached only by a
   `parameterizes` edge, a drill-down's detail view, is **not top-level**). Worklist-queued, not
   user-initiated, and **dispatched only after placement** — a queued T10 is ineligible while any T20
-  is pending (invariant 7), so the menu is always proposed over pages that exist. **Re-fires on
+  is pending (invariant 6), so the menu is always proposed over pages that exist. **Re-fires on
   growth:** whenever the top-level view set has grown since T10 last fired (a later round's page,
   minted by its placement pass), T10 is queued again and dispatches after that placement drains.
   There is no once-ever ledger key: the session remembers the top-level view set T10 last fired
@@ -765,8 +834,8 @@ drill-down detail views, as a side effect).
   re-ask plus the gate cover every case).
 - **NB — view audience is NOT elicited here (DQ-36, 2026-06-22):** an **audience-split** `view:multi`
   (an owner-view vs a visitor-view of the same data, e.g. #10's profile) is **not** chrome nav and needs
-  **no** audience/visibility field. Which view a viewer gets is **implied** by topology + requirement-actor
-  (a view holding an owner-only `do-data` write affordance over single-writer data is the owner-view; a
+  **no** audience/visibility field. Which view a viewer gets is **implied** by the write affordance +
+  requirement-actor (a view holding an owner-only `do-data` write affordance over the user's own data is the owner-view; a
   read-only view is public) and routed by the runtime (meta-pattern). Do **not** queue a Red asking how to
   mark a view's audience — there is no such construct, by ruling. (Owner-only *readable* private fields are
   a separate, still-open question, unforced by the slate.)
@@ -801,7 +870,7 @@ drill-down detail views, as a side effect).
 - **Future (caveat, DQ-6):** "control the look and feel of a nav component" = pointing its T12
   realization at an authored component — a future UI feature, **no schema change**.
 
-### T11 — Parameter edge: a component's output parameterizes a read  *(grounded — decisions.md 2026-05-27 / DQ-6; GENERALIZED 2026-06-07 from drill-down to the parameter edge)*
+### T11 — Parameter edge: a component's output parameterizes a read  *(grounded — decisions.md 2026-05-27 / DQ-6; GENERALIZED 2026-06-07 from drill-down to the parameter edge; species B typed — DQ-69 + DQ-70, 2026-09-04)*
 
 Draws the **`parameterizes`** edge — a component's output supplies a parameter to a read. It has
 **two species**, by two triggers; drill-down is the first, the do-ui-input-to-read the second.
@@ -826,15 +895,30 @@ Draws the **`parameterizes`** edge — a component's output supplies a parameter
   - **Prompt:** "When someone supplies a value in *<this input>*, which read does it drive?"
     *(phrasing TBD)*
   - **Response mode:** `select-from-prior` — pick the consuming read component.
-  - **Mutation:** sets the input component's **`parameterizes`** to the **read component** it feeds —
-    the component-target species. The consumer stays on screen; nothing navigates.
+  - **Mutation — the live source of a typed input (DQ-69 + DQ-70, 2026-09-04):** the answer
+    `{ species:"input-to-read", readComponentId, input? }` sets the input component's
+    **`parameterizes`**. Where the target component declares typed inputs (its own, or those of the
+    reads it binds), the answer **must name the input it fills** and the edge is `{ target, input }`;
+    where the target declares none, `input` is left out and the edge is the bare component id — the
+    control's value narrows what the component shows over records it has already fetched (a search box
+    over a list: #6, #9, #21). That narrowing is the component's own rendering (DQ-33; DQ-24), not a
+    change to the read, so the spec says no more about it. A value that must change what the read
+    *fetches* is a typed input; a free-text value cannot be one under DQ-69 point 8, so a server-side
+    search term has no expression yet (a known door, unforced). The consumer stays on screen; nothing
+    navigates. **The
+    source must be a do-ui piece** (DQ-62, DQ-58(b), DQ-24 stand): a component realizing a `do-data`
+    requirement — a form that stores something — is refused by name (the engine's unchecked
+    acceptance of the settings form there was the bug DQ-70 reported, not a widening to keep; a
+    generator reads the saved record's field, which is the input's *starting* source, not the
+    form). A source that declares its own typed inputs must hold one of the same type as the input
+    it fills (#25's picker: one value of `Resource.division`, filling the feed's `division`).
 - **Both species:** the target id resolves by namespace (a view vs. a component), and that determines
   whether the edge navigates — not stored separately. The edge is **not a requirement, not chrome**.
   Species B replaces the former "app-level wiring, no schema edge" disposition (DQ-20b), now superseded
   (`decisions.md` 2026-06-07): the input-to-read tie that crosses a component boundary is modeled
   structure, not implementation.
 
-### T15 — Group requirements into components  *(grounded — decisions.md 2026-06-07; fills the long-missing component-formation step)*
+### T15 — Group requirements into components  *(grounded — decisions.md 2026-06-07; fills the long-missing component-formation step; the wire arm's do-ui rule — DQ-70, 2026-09-04)*
 
 The step that **forms component nodes from requirements** — previously implicit (the flow silently
 defaulted to one component per requirement, which is what gave #5 two components without ever asking).
@@ -864,7 +948,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
   so the no-AI line holds.
 - **Response mode:** `closed-choice` — **one integrated component** / **two linked components**.
 - **Mutation:** creates the component node(s) and their `bindings.requirementIds`, copying the grouped
-  requirements' own `dataTypeIds`/`methodIds` edges (T6/T8/T16, finding 9) onto the component's
+  requirements' own `dataTypeIds`/`readIds` edges (T6/T8/T13/T16, finding 9) onto the component's
   `bindings` — the realized landing spot. **A group may narrow the copy (DQ-64, 2026-08-20):**
   an optional per-group `dataTypeIds` subsets what the copy rule would produce — the
   validator's bound is **subset-only, non-empty** (a component's `bindings.dataTypeIds` must
@@ -890,7 +974,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
   T12's `bindings.slots`, not by requirement grouping. Every requirement keeps exactly one realizing
   component (the DQ-46/DQ-47 honesty).
 - **Join (DQ-53, 2026-08-03):** instead of forming a new component, the answer may name an **existing**
-  one — the requirement joins its `bindings.requirementIds`, the requirement's dataType/method edges
+  one — the requirement joins its `bindings.requirementIds`, the requirement's data-type/read edges
   union into the bindings (the formation copy rule), and the component's chosen realization is
   **cleared** (every T12-authored slot), so T12's standing trigger re-fires and the user re-chooses how
   the enlarged component renders. Placement stands (T20 triggers only for unplaced components). Whether
@@ -909,14 +993,21 @@ It runs after a view's requirements are defined and before T12 realizes each com
   `componentType` set in practice (the T12 open-realization placeholder, #5's accepted shape) —
   against the wire's payoff (both halves stay ready-made building blocks; the connection is
   modeled). A wire offered and *declined* is not re-offered — that repair, like un-joining, waits
-  for OQ-flow-4's editing machinery.
+  for OQ-flow-4's editing machinery. **The wire's input end must be a do-ui piece** (DQ-70,
+  2026-09-04): a component realizing a `do-data` requirement is refused here by name, before
+  anything lands. The grouping step's connection choice keeps its do-ui recognition rule and **is
+  not where a setting is attached** (ruling point 3): a saved value a display should start from is
+  the read input's `startsFrom`, declared at the read question or through the revisit door; the
+  settings form is a plain group. DQ-32's "where a setting drives a read the existing edge covers
+  it" is restated — the starting source covers it; the edge is the live half only. DQ-20(b)'s
+  "app-level wiring" disposition is superseded for settings.
 - **Revisable:** joining a later requirement is ratified (DQ-53, above). **Merging two formed
   components is NOT a T15 move** — it is the "combine components" user event (DQ-57, 2026-08-15),
   which wraps them in a `group` component without touching their realizations; T15's trigger cannot
   fire on two already-grouped requirements. Splitting/un-joining — pulling a requirement back out
   into its own component — stays an unspecified evolution event (OQ-flow-4).
 
-### T12 — Choose a component's realization  *(grounded — decisions.md 2026-05-27 / DQ-7; fills the #4 component-content gap; open option added 2026-05-31; union render added 2026-06-14 / DQ-31)*
+### T12 — Choose a component's realization  *(grounded — decisions.md 2026-05-27 / DQ-7; fills the #4 component-content gap; open option added 2026-05-31; union render added 2026-06-14 / DQ-31; a component's own inputs — DQ-69 + DQ-70, 2026-09-04)*
 
 - **Trigger:** a component exists with bindings but no realization.
 - **Elicitation:** the realization is **chosen**, not authored as raw markup — exactly one of
@@ -1007,12 +1098,21 @@ It runs after a view's requirements are defined and before T12 realizes each com
   sitting in a slot counts as placement for T19's gate. **Linkage:** the composite binds only its own
   requirement (T15 note). A supplied slot value is a **contract fill** — distinct in kind from DQ-46's
   freestanding content; the dormant `widgets[]` question stays unopened (adjacency noted only).
-- **NB — a local display derivation needs no method (DQ-33's surviving half):** a `read`
+- **inputs (DQ-69 + DQ-70, 2026-09-04):** a component may declare its own typed inputs here, with its
+  realization — `inputs: [{ name, type, startsFrom? }]`, the same three types and the same starting-source
+  checks as a read's (T16), on any realization but composed content. A **control's own input** may take
+  the same saved field as its starting value (#25's division picker: one value of `Resource.division`,
+  starting from `Settings.defaultDivision` — so setting → picker's start → feed's live value is what
+  "opens on my default division, switchable" literally says); a display's parameter (a profile picture's
+  `size`, a fixed list). A name may not collide with an input of a read the component binds — the
+  parameter edge resolves names across both. No later door edits a component's inputs (an honest limit:
+  a control modeled before its singleton cannot take the saved field later).
+- **NB — a local display derivation needs no read (DQ-33's surviving half):** a `read`
   component that derives a value over its **own bound data** (e.g. a streak-calendar deriving a streak count
-  over the user's `CheckIn`s) computes it **internally for display** — no data type, no `methods[]` node,
-  **`served` unset** (component-internal rendering = implementation, meta-pattern 2026-05-24). This is the
-  display-side complement of T16's `served:"computed"` (DQ-26), which is reserved for **server-side /
-  cross-repo** derivations: *aggregation collects across repos, computation derives server-side and is
+  over the user's `CheckIn`s) computes it **internally for display** — no data type, no `reads[]` node
+  (component-internal rendering = implementation, meta-pattern 2026-05-24). This is the
+  display-side complement of T16's derived read (`derived:true`, DQ-26), which is reserved for **server-side /
+  cross-repo** derivations: *a network read collects across repos, a derived read derives server-side and is
   declared; a local read deriving from its own bound data is just rendering.*
 - **Existing-lexicon field projection (DQ-19, 2026-06-04):** when the component binds a data type
   whose `source: "existing-lexicon"`, T12 **also populates that type's `fields[]`**. The wizard
@@ -1049,16 +1149,20 @@ It runs after a view's requirements are defined and before T12 realizes each com
   (a `Note`/`CustomItem` with only the shared fields) as the open-ended relief valve — closure is the
   price of typed per-kind fields, so open-endedness lives in the tag taxonomy + the catch-all, not in
   unbounded typed kinds. The render is a **display-time** merge of the user's own collections — distinct
-  from T16's `served:"appview"` aggregation and `served:"computed"` derivation. The field-level `union`
-  type (wizard.ts) stays parked; a reusable top-level `unions[]` is deferred (block-on-Red).
+  from a network read gathered across repos and from a derived read. Its server-side twin is a read's
+  **multi-type return** (`returns.dataTypeIds`, DQ-69 point 4 — interleaved where the records are
+  gathered; that component is a plain `list` with no union). The field-level `union` type (wizard.ts)
+  stays parked; a reusable top-level `unions[]` is deferred (block-on-Red).
 - **Settings / customizable UI (DQ-32, 2026-06-14):** a "customizable" or preferences requirement needs
   **no special construct.** Two readings: *ephemeral* view state (collapse/expand, week-vs-month that
   resets) is **out of declarative scope** — app-level UI behavior (meta-pattern), nothing authored;
   *persisted* preferences (a remembered default view, which interests to show) are **ordinary
-  single-writer SINGLETON data** authored through the normal flow (T7 `cardinality:"singleton"` + T13
-  `single-writer` + a `form` realization here). A setting that *configures* another component is
-  meta-pattern (behavior-by-reference); where it *drives* a read, the existing **`parameterizes`** edge
-  (T11) carries it. #8's `Settings` is the slate's first `singleton`.
+  SINGLETON data** authored through the normal flow (T7 `cardinality:"singleton"` + a `form`
+  realization here). A setting that *configures* another component is meta-pattern
+  (behavior-by-reference); a setting a display *opens on* is the read input's **starting source**
+  (`startsFrom`, declared at T16 or through the revisit door — DQ-69 + DQ-70, 2026-09-04, restating
+  DQ-32); the **`parameterizes`** edge (T11) is only the live half, from a control the reader operates.
+  #8's `Settings` is the slate's first `singleton`.
 
 ### T19 — Generation gate: resolve unbound requirements + unplaced components + unreachable views  *(grounded — decisions.md 2026-07-03 / DQ-47; extended same day / DQ-48; extended 2026-08-27 / DQ-66)*
 
@@ -1101,137 +1205,234 @@ generated picker could never show one).
 - **Status:** authored-ahead 2026-07-03; the `realization:"implicit"` slot is **un-exercised** by any
   example (small coverage debt until a forcing example legitimately claims it).
 
-### T16 — Author an appview-aggregation or computed-derivation query method and bind it to its read  *(grounded — decisions.md 2026-06-08 / DQ-21 + DQ-23; extended 2026-06-13 / DQ-26 + DQ-28 for the computed case; extended 2026-08-28 / DQ-67 for the caller-scoped aggregation; widened 2026-08-30 / DQ-68 so the scope may name the caller's records themselves)*
+### T16 — Declare a network or derived read and bind it  *(reads refactor, ratified 2026-09-01 / GO 2026-09-03 — absorbs the old query-method template; mechanics inherited from DQ-21/23/26/28/60 and DQ-67/68; the parameter-relative follow, its two role headers and the widened revisit door — DQ-71, 2026-09-03; typed inputs with two sources, the multi-type return, the per-row facet, the declared sort and the fixed-value candidate rule — DQ-69 + DQ-70, ruled together 2026-09-04)*
 
-Fires when a `read` is served by a **server-side method** rather than a direct read of an
-owned/external type — two species: an **appview aggregation** (#6: "all reviews of a given place,
-aggregated across everyone" — collect/merge existing records) and a **computed derivation** (#9: "match
-my interests with similar users" — derive values present in no source record). The first template to
-author a `methods[]` node. An aggregation may additionally be **scoped to the caller's own
-records** — either to the *values of a field* in one of the caller's collections (#22: "the
-recommendations for this movie written by people I follow" — every Recommendation record across
-everyone's repos, kept only where the record's author is one of the caller's own `Follow.person`
-values), or to the caller's *records themselves* (#24: "the asks aimed at my requests" — every
-Ask record across everyone's repos, kept only where its `request` reference points at one of the
-caller's own Request records). Scoping is still *collecting*: the records come back as their
-authors wrote them, just fewer of them — so it stays the appview species, not a derivation.
+Fires when a read's records come from the whole **network** — repos that cannot be listed, the
+point where a standing service becomes physically unavoidable (#6: "all reviews of a given place,
+gathered across everyone") — or are **derived** — values present in no source record (#9: "match
+my interests with similar users"; DQ-26's collect-versus-derive line, surviving as the read's
+`derived:true`). The template that authors a `reads[]` node for these two cases; a read of the
+user's own records never reaches it, and a read over a listable set of people is T13's.
+Queued-only: reached from T6's whose-records follow-up (`network` / `derived`), or from the
+**revisit-read** user event (target = the read; its widened door is described below). A network
+read may be narrowed in two separate ways, both declarations rather than filters the builder
+writes: a **scope** relative to the *caller's* own records (#22: "recommendations written by
+people I follow"; #24: "the asks aimed at my requests"), and a **follow** relative to the
+*parameter* the read was given (#24: "supporters of this request, plus of every request merged
+into it"). Both are still collecting — existing records, more or fewer of them — so the read
+stays a collect, not a derivation.
 
-- **Trigger:** a `read` requirement whose data arrives via a server-side method, reached from **T6's
-  read-serving follow-up** (finding 13, 2026-07-26): *gathered across everyone* routes here as the
-  appview species, *worked out by the app* as the computed species. A **direct** read of a
-  single-writer / external type does **not** fire T16 — it binds the data type as usual.
-- **Bind-existing arm (DQ-60, 2026-08-19):** when prior `methods[]` exist, the ask offers them
-  (enumerated, mirroring T6's existing-type choices) alongside **new**. Picking a prior method
+A read, like a UI component, takes **inputs** — the values it needs beyond its data — and the
+spec's job is to say where each input's value comes from: not how the code fetches it, but
+enough that a generator can build the fetch from the document alone. For any one input there
+are two separate questions: what supplies its **live** value while the app runs (a control the
+reader operates), and what its **starting** value is before the reader does anything (a saved
+field, or a constant). An input must be **typed** for either source to be checkable. The Demand
+board's read declares a *kind* input; #25's division page a *division* input; a profile
+picture's component a *size* input.
+
+- **Trigger:** a `read` requirement whose whose-records answer was `network` or `derived` (T6's
+  follow-up). A read the client answers from the user's own repo does not fire T16 — it binds
+  the data type as usual and needs no `reads[]` entry.
+- **Bind-existing arm (DQ-60, 2026-08-19):** when prior `reads[]` exist, the question offers
+  them (enumerated, mirroring T6's existing-type choices) alongside **new**. Picking a prior read
   writes only the edges (step 2) — no node is created. Forced by #6: the browse list and the
-  in-place search results are both served by `m-get-places`.
-- **Step 1 — declare the method** (the `new` arm)**:**
-  - **name** (`free-text`, re-supplied — `getReviewsForPlace` / `getRecommendations`) + **kind**
-    (`closed-choice` `query`/`procedure`; both species here are `query`).
-  - **description** (`free-text`, optional — DQ-60): re-supplied prose, like T4/T5 descriptions;
-    fills the schema's existing `methods[].description?` slot.
-  - **served** (`closed-choice` — `appview` / `computed` / unset): `served:"appview"` when answered by
-    a server-side cross-repo **aggregation** (owned-appview infra, DQ-21); `served:"computed"` when the
-    query **derives** values present in no source record (DQ-26 — recommendations, rankings, digests).
-    The line: *aggregation collects/merges, computation derives.* A follows-scoped, blocks-scoped, or
-    list-scoped feed — existing records, fewer of them — is an **aggregation with a `scope`**, not a
-    derivation (DQ-67). **Only `appview` ticks the
-    `topology:appview` axis** — `computed` does not. A purely local computed field leaves it unset.
-  - **returns** (`select-from-prior` over data types + a list yes/no): e.g.
-    `{ dataTypeId: dt-review, list: true }` / `{ dataTypeId: dt-media, list: true }`.
-  - **input** (`select-from-prior`, optional — DQ-23): the per-call **caller parameter**, e.g.
-    `getReviewsForPlace` → `{ dataTypeId: dt-place }`. The *static signature*; runtime value wired by
-    `parameterizes` (T11). May be **absent** (e.g. `getRecommendations` — subject is the ambient
-    current user, not a selected parameter). **May not forward-reference** a type that does not
-    yet exist (DQ-60, 2026-08-19 — the DQ-52 mirror; select-from-prior stays honest): a late
-    input is filled by the **"revisit a method" user event** (below).
-  - **derivesFrom** (`select-from-prior`, multi, **only when `served:"computed"`** — DQ-28): the
-    dataType ids the derivation reads **over** (its corpus) — distinct from `input`. E.g.
-    `getRecommendations.derivesFrom = [dt-follow, dt-rating]`. A **pure static declaration** — the
-    corpus is read server-side by the engine (access is implementation), so it needs **no**
-    `parameterizes` edge. Keeps the read-appview + appview → computed data-flow visible.
-  - **scope** (`select-from-prior`, optional, **only when `served:"appview"`** — DQ-67, widened
-    2026-08-30 / DQ-68): the aggregation's **caller-relative corpus scope** — "keep only the
-    aggregated records whose *\<by\>* is in the *caller's own* *\<in\>*". Two parts:
-    **by** — which property of each aggregated record is matched: `"author"` (the repo that
-    wrote it — the record's owner DID) or `{ field }` (a named field of the returned type);
-    **in** — which of the caller's own collections holds the allowed set, in one of two forms:
-    `{ dataTypeId, field }` — the allowed set is that **field's values** across the caller's
-    records of that type — or `{ dataTypeId }` alone — the allowed set is the caller's **records
-    themselves**, matched by record identity. #22's follows lens is the field form:
-    `getMovieRecommendations.scope = { by: "author", in: { dataTypeId: dt-follow, field: person } }`.
-    #24's asks-aimed-at-my-requests lens is the records form: `getAsksForMyRequests.scope =
-    { by: { field: request }, in: { dataTypeId: dt-request } }` — keep Ask records whose
-    `request` reference points at one of the caller's own Request records. The records form has a
-    typing rule (the DQ-60 mirror for references): `by` must be `{ field }`, and that field of the
-    returned type must be a `reference` whose `refTarget` is `in.dataTypeId` — an author is a DID
-    and can never be one of the caller's records, and a non-reference field cannot point at one.
-    The wizard asks it as the aggregation's one extra sub-question — *does this gather from
-    everyone, or only from records whose author (or a field) is in one of your own collections —
-    which collection, and does the match run against one of its fields' values or against the
-    records themselves (a record that points at one of your own records)?* — and offers, per
-    caller-owned collection, one *the records themselves* entry followed by that collection's
-    fields as the select-from-prior set, sorted under two headers — *Your own collections* and
-    *Shared collections* (an appview method returns the type, or a read over it was declared
-    aggregated and its method question is on the floor or pending). A sort, never a filter (the
-    OQ9(b) lean): topology alone cannot tell Follow from Movie, and one type can be both — #24's
-    Request is the board's communal pool *and* the collection whose records-themselves the asks
-    read scopes to, so it sorts under *Shared* while being the right answer — so every entry stays
-    offered. Leaving the scope unset means "from everyone" (the #6 / round-1 catalogs). Like
-    `derivesFrom`, a **pure static declaration**: the caller's collection is read server-side by
-    the engine for whoever is asking, so it needs **no** `parameterizes` edge and is distinct from
-    `input` (the one per-call parameter, DQ-23 — #22's scoped queries still take the movie as
-    `input`; #24's asks read takes none, its subject being the ambient caller). Refused when
-    `served` is not `appview` (the slot pairs with the aggregation marker as `derivesFrom` pairs
-    with `computed`), when `in` names a type not yet modeled (the DQ-60 no-forward-reference rule —
-    model the collection first, or author the method later), when `in.dataTypeId` is not a
-    collection the caller owns (single-writer), when a named `in.field` or `by.field` is one the
-    type does not carry, or — records form — when `by` is `"author"` or names a field that is not a
-    `reference` to `in.dataTypeId`. What the scope does **not** say: anything relative to the
-    `input` parameter (a corpus that follows a link *from the selected record* — #24's supporters
-    across a merge — is not a scope; queued as DQ-71). The matching *algorithm* (DID comparison,
-    AT-URI comparison, handle resolution, case) is implementation, like the merge itself.
-  - **engine location** (`select-from-prior`/`closed-choice` — DQ-26, **re-resolved 2026-06-22**): a
-    computed engine is a **callable service**, not a fetched template. Default = the app's **own
-    appview/engine** — leave `servedBy` **unset** (`first-party`; the algorithm is implementation,
-    meta-pattern). Or **pick a published engine** — set **`servedBy: <DID>`** (an external ATProto
-    service; the app resolves the DID → endpoint and calls `{endpoint}/xrpc/{method-nsid}`). The
-    foregrounded path is the **pick**: choosing an existing engine by DID is a no-code selection, like
-    picking an Inlay component (T12). **`servedBy` is DID-only** — a bare URL endpoint/microservice
-    (yours, or a third-party SaaS) is **deploy config behind a `first-party` engine** (leave `servedBy`
-    unset; wire the URL at deploy), because a DID is portable/verifiable/lexicon-typed and a URL is not.
-    Supersedes the old `origin`/`provenance` model (the Inlay fetch-and-run analogy was wrong; the right
-    one is the appview/feed-generator — a service you CALL). **Runnable-default guarantee:** the engine
-    gets a runnable default (framework engine or marked stub) so the app always works post-generation; a
-    custom engine is a scaffolded stub + one config value (only the algorithm is the builder's). The
-    **algorithm itself is implementation**.
-- **Step 2 — bind it, both edges (DQ-60 2b, 2026-08-19):** the component binds the **method**
-  (DQ-23 / P7 — render derived from `returns`), rather than the raw output data type (reachable
-  via `returns.dataTypeId`). T16 maintains the two-sided symmetry itself, order-independently:
-  it writes the target requirement's **own `methodIds` edge always** (finding 9, 2026-07-22),
-  *and* the consuming component's `bindings.methodIds` **when that component is already formed**
-  (derived from `bindings.requirementIds`, never answered). Pre-formation, T15's copy rule lands
-  the component side as before. (The rejected alternative — completing invariant 4's blocker
-  list so T16 outranks T15 — fixes only today's ordering and re-breaks on any late-authored
-  method.)
-- **Mutation:** `new` arm — creates the `methods[]` node and writes both edges. `existing` arm —
-  writes both edges only. `fill` arm (revisit, below) — sets the method's **empty** `input`
-  slot, nothing else.
-- **Revisit a method — the fifth user event (DQ-60, 2026-08-19; the DQ-52 mirror):** re-enqueues
-  T16 targeted at the *method* (elsewhere the target is the read requirement), so the builder
-  fills the empty `input` once its data type exists — #6 authors `getReviewsForPlace` inputless
-  during a2's chain and fires the event after `dt-place` is modeled. **Fill-empty-only** is the
-  stated boundary (T16 lacks the append-only-by-construction shape that made T9's revisit safe
-  for free); wider fills and edits await forcing examples. The fill sets `input` only; a `scope`
-  is authored with the method or not at all (a scope forgotten at authoring has no late door
-  until a forcing example widens the fill).
-- **Queues:** T11 (parameter edge) when the query's `input` value comes from a selection affordance
-  (a drill-down detail, or a search input — DQ-24) — whether declared at authoring or supplied by
-  the revisit fill. **Not** queued for `derivesFrom` corpora or a `scope`'s caller collection (no edge).
-- **Engine is implementation (OQ5 CLOSED 2026-06-13; engine-location re-closed 2026-06-22):** T16 declares
-  the I/O **shape**, the **corpus** (`derivesFrom`), the **caller scope** (`scope`, DQ-67), and the **engine
-  location** (`servedBy` — own appview by default, or a DID-referenced external service) — but the
-  aggregation-merge, the scope's matching, or the derivation **algorithm** stays out of declarative scope
-  (meta-pattern).
+  in-place search results are both served by `m-get-places`. When a later requirement's read is
+  an existing read whose meaning must grow (#24's crossing count), the honest path is **bind it
+  here, then revise it through the revisit door** — never author a twin (DQ-71).
+- **Step 1 — declare the read** (the `new` arm): `{ readId, name?, description?, returns?,
+  inputs?, rowFacet?, orderBy?, derived?, derivesFrom?, answeredBy, scope?, inputFollows? }`,
+  creating the `reads[]` node:
+  - **name** (`free-text`, optional, re-supplied — `getReviewsForPlace`) and **description**
+    (`free-text`, optional — DQ-60): re-supplied prose, like T4/T5 descriptions.
+  - **returns** (`select-from-prior` over data types + a list yes/no — DQ-23): the output shape
+    the component's render derives from — one record type `{ dataTypeId, list }`, or, on a
+    gathered read, **several record types as one list** `{ dataTypeIds: [...], list: true }`
+    (DQ-69 point 4): at least two distinct modeled types, always a list. The interleaving is
+    done where the records are gathered; every timeline, notifications feed and search result
+    has this shape (#25's division feed: Resource and Idea, newest first). DQ-31's client-side
+    union over the reader's *own* collections is the display-time sibling — a multi-type
+    return's component is a plain `list` with **no** `bindings.union`. Every rule below that
+    says "the returned type" applies to *every* returned type: `scope.by`, the follow's
+    `dedupeBy`, `orderBy`, the facet's pointing rule, T14's trigger and the scope headers' sort.
+  - **inputs** (DQ-69 + DQ-70): the read's typed inputs, `[{ name, type, startsFrom? }]`.
+    DQ-23's single record-typed `input` is now one case of this list and the old slot is gone
+    (a landing reading: one fact, one spelling). `type` is one of: a **record** of a modeled
+    type `{ dataTypeId }` ("a place"); **one value of a fixed-value field**
+    `{ field: { dataTypeId, field } }` — an enum, a reference, or a list of references ("which
+    kind", "which division"; free text is refused — "which *why*" is not a parameter anyone
+    asks for); or a **fixed list** declared in place `{ enum: [...] }` ("sm | md | lg"). Names
+    are unique on the read; several inputs are legal. **The question that declares an input
+    also asks its starting source** (ruling point 3 — a declared fact, not prose: "the board
+    opens on my default kind" is part of what the app is, DQ-44's honest-map test):
+    `startsFrom` is `{ dataTypeId, field }` — a field of a **singleton** type, the reader's one
+    saved record (`Settings.defaultKind`), whose kind and value set fit the input's type — or
+    `{ constant }`, a legal value of a closed-list input (a record is never a constant). The
+    singleton rule was the landing's reading of "a saved record's field": a collection would
+    leave a generator asking which record. The **live** source is not declared here: it is the
+    existing "keep it separate, and wire it" connection — a do-ui piece's `parameterizes`
+    edge, drawn at T11/T15 and now naming the input it fills. Both sources are optional and
+    both are allowed at once: with only a starting source the input is a filter the reader
+    cannot change on the page; with both, the page opens on the saved default and changes when
+    the reader uses the control. An input may not forward-reference an unmodeled type, and a
+    starting source may not name a singleton that does not exist yet (DQ-60): the revisit door
+    adds them later.
+  - **rowFacet** — a **per-row derived facet** on a gathered collect (DQ-69 point 5):
+    `{ dataTypeId, count?, authors? }` — each returned row also carries the count and/or the
+    authors of the records of that type that point at it ("N people marked this helped me, and
+    who"). Part of the same read, not a second one — the server gathering the rows has the
+    pointing records in hand. DQ-21/DQ-26's collect-versus-derive line is redrawn at the row: a
+    collect may carry a per-row derived value; a read that *returns* derived values is still
+    `derived`. **Refused:** on a derived read; without a `returns`; on a singleton; on a type
+    with no reference (or list of references) at *every* returned type; carrying neither count
+    nor authors. The facet's type is not itself "read beyond self" — no copies reach the client
+    — so it does not trigger T14 (a landing reading). Known softness: a type with two reference
+    fields at the same target gives the facet no way to say which one counts.
+  - **orderBy** — the **declared sort** (DQ-69 point 6): `{ field, direction: "asc" | "desc" }`
+    rather than "newest first" in prose; the field must exist on every returned type; refused
+    on a derived read. atproto records carry no guaranteed creation time of their own — the
+    record key's timestamp is a convention and `indexedAt` is the gatherer's clock — so a sort
+    by time needs an author-stated field (#25's `createdAt`). An implicit "creation order"
+    facet was rejected as dishonest.
+  - **from** — written by the template, never asked: `"network"` for a non-derived
+    declaration; a derived read carries **no** `from` — its corpus locations ride the
+    `derivesFrom` entries.
+  - **derived / derivesFrom** (`select-from-prior`, multi, only when `derived:true` — DQ-28):
+    the corpus the derivation reads **over**, as `[{ dataTypeId, from: "self" | "network" |
+    {set} }]` — each entry carrying its own `from`, since types no longer say where their
+    records live (point 6). #9: `getRecommendations.derivesFrom = [{ dt-follow, self },
+    { dt-rating, network }]`. A **pure static declaration** — the corpus is read server-side by
+    the engine, so it needs **no** `parameterizes` edge. Distinct from `inputs`.
+  - **answeredBy** — REQUIRED here (point 4); the template's central question, *who answers
+    this read?*:
+    - `{ contract: "declared", servedBy? }` — the contract is authored in THIS spec. `servedBy`
+      absent = the app's own deployment, with the **runnable-default guarantee** (DQ-26):
+      generation always ships a working default (a framework engine or a marked stub); a custom
+      engine is swapped in later, never a prerequisite. `servedBy: <DID>` names a published
+      external fulfiller — the foregrounded no-code path, like picking an Inlay component (T12):
+      the app resolves the DID to its endpoint and calls `{endpoint}/xrpc/{method}`.
+      **DID-only** — a bare URL endpoint (yours, or a third-party SaaS) is deploy config behind
+      the declared contract, because a DID is portable, verifiable and discoverable and a URL is
+      none of these.
+    - `{ contract: "external", servedBy?, method? }` — someone else's **existing** API (#5's
+      Bluesky feed): the spec records the service DID and the callable method name (both
+      optional) and generates only the call; **nothing is authored** — the external service's
+      gathering is its business (the DQ-19/#5 posture). A derived read refuses an external
+      contract (an external API's derivation is likewise its own business — record it as a
+      plain external network read instead). Not yet ruled: a `scope` on an external-contract
+      read is permitted by the engine but semantically dubious (someone else's API will not
+      honor this spec's scope); a forcing example decides.
+  - **scope** (`select-from-prior`, optional, network reads only — DQ-67, widened 2026-08-30 /
+    DQ-68; transplanted unchanged by the refactor, point 7): the read's **caller-relative
+    corpus scope** — "keep only the gathered records whose *\<by\>* is in the *caller's own*
+    *\<in\>*". Two parts: **by** — which property of each gathered record is matched:
+    `"author"` (the repo that wrote it — the record's owner DID) or `{ field }` (a named field
+    of the returned type); **in** — which of the caller's own collections holds the allowed
+    set, in one of two forms: `{ dataTypeId, field }` — the allowed set is that **field's
+    values** across the caller's records of that type — or `{ dataTypeId }` alone — the allowed
+    set is the caller's **records themselves**, matched by record identity. #22's follows lens
+    is the field form: `getMovieRecommendations.scope = { by: "author", in: { dataTypeId:
+    dt-follow, field: person } }`. #24's asks-aimed-at-my-requests lens is the records form:
+    `getAsksForMyRequests.scope = { by: { field: request }, in: { dataTypeId: dt-request } }` —
+    keep Ask records whose `request` reference points at one of the caller's own Request
+    records. The records form has a typing rule (the DQ-60 mirror for references): `by` must be
+    `{ field }`, and that field of the returned type must be a `reference` whose `refTarget` is
+    `in.dataTypeId` — an author is a DID and can never be one of the caller's records. Leaving
+    the scope unset means "from everyone" (#6). Like `derivesFrom`, a **pure static
+    declaration**: the caller's collection is read server-side for whoever is asking, so it
+    needs **no** `parameterizes` edge and is distinct from `inputs`. The **caller-owned check is
+    structural** (rider 8): `in` may not name a type that is someone else's network data —
+    never written by the app **and** returned by a network read (both conditions, so #22's
+    follows lens over the user's own Bluesky follow records — records this app does not write
+    but the user owns — stays legal). Also refused: on a derived read; when `in` names a type
+    not yet modeled (DQ-60 — model the collection first, or author the read later); when a
+    named `in.field` or `by.field` is one the type does not carry; or — records form — when
+    `by` is `"author"` or names a field that is not a `reference` to `in.dataTypeId`. Anything
+    relative to the parameter is **not** a scope — it is the next slot.
+  - **inputFollows** (DQ-71, ruled 2026-09-03) — the **parameter-relative follow**, its own
+    slot beside `scope` (DQ-28's separate-slot precedent: one slot never means two things; and
+    the follow yields *records to join on*, not *repos to fetch*, so it is not a form of the
+    `from` set grammar either): `{ input?, field, transitive, reciprocal?, dedupeBy? }`. Legal
+    only on a `from:"network"` read with `answeredBy.contract:"declared"` that declares a
+    **record-typed** input (`input` names which, when several are declared). The corpus starts
+    at the selected input record and follows its own `field` — a `reference` or
+    `list-of-reference` from the input's type back to that **same** type, so chains are
+    well-defined — to other records of that type, repeating when `transitive`; a link counts
+    only where the reached record's `reciprocal` field (a reference or list of references of
+    the same type, **different from `field`**) points back at the record it was reached from —
+    both signed records say so; the gathered records dedupe by `dedupeBy` (`"author"`, one per
+    writer identity, or a field every returned type carries). Computed at read time by
+    construction — the slot rides a read whose gathering is evaluated per call over live
+    records. Static like `scope`: no extra `parameterizes` edge. #24: supporters of this
+    request plus of every request it absorbed — `{ field:"mergedFrom", transitive:true,
+    reciprocal:"mergedInto", dedupeBy:"author" }` on the `request` record input. **Refused,
+    naming the fix:** on a derived read; on an external contract (someone else's API will not
+    follow this spec's links — prose behind a reference stays the honest form there, DQ-71
+    point 2); on a set read; without a record-typed input; on an unmodeled input type; on a
+    field the input's type lacks; on a followed or reciprocal field that is not a (list of)
+    reference back to the input's own type; when the followed link and the back-pointer are
+    the same field; on a dedupe field some returned type lacks.
+  - **Presentation — the choice lists, as labeled headers, each a sort and never a filter (the
+    OQ9(b) lean; DQ-68's device).** Before the scope's headers the screen offers four (DQ-69/70,
+    with one typing rule applied to the candidate list itself — ruling point 8): *Returns*
+    (every modeled type, plus "several types as one list"); *Per-row facets* (every collection
+    with a reference at some modeled type, as `row facet: <type> pointing at <T1> / <T2> (count
+    / authors)`); *Caller parameters — typed inputs* (`input record: <type>` for each type, and
+    `input field: <type>.<field>` for **fixed-value fields only** — enum, reference, list of
+    references; never free text — which cuts #25's nine field-value entries to five); *Starting
+    sources* (`starts from: <singleton>.<field>` for every fixed-value field of every singleton
+    type). A fixed list, a constant, the chains flag, the dedupe rule and the sort ride the
+    answer as keys (a form UI would carry them as controls). This is a *typing* rule, not the
+    communal-versus-caller-kept test OQ9(b) declined. Then the scope's two headers — *Your own
+    collections* and *Shared collections* (a network read returns the type, or a read over it
+    was declared network/derived and its declaration is on the floor or pending) — offering,
+    per caller-owned collection, one *the records themselves* entry followed by that
+    collection's fields; every entry stays offered (#24's Request sorts under *Shared* while
+    being the right answer). Then the follow's two **role-labeled headers** (DQ-71 question 5):
+    every self-referencing link of every modeled type is offered under **The link to follow**
+    and again under **The link they must point back with** — the same links under each header,
+    so the screen says which role a pick fills. The typing rule bounds the list exactly (only
+    links from a type back to itself), so nothing acceptable is hidden and nothing unacceptable
+    is shown; #24 sees `mergedInto` and `mergedFrom` under each header, both true — one per
+    role.
+- **Step 2 — bind it, both edges (DQ-60 2b, 2026-08-19):** the component binds the **read**
+  (DQ-23 / P7 — render derived from `returns`), rather than the raw output data type. T16
+  maintains the two-sided symmetry itself, order-independently: it writes the target
+  requirement's **own `readIds` edge always** (finding 9, 2026-07-22), *and* the consuming
+  component's `bindings.readIds` **when that component is already formed** (derived from
+  `bindings.requirementIds`, never answered). Pre-formation, T15's copy rule lands the
+  component side as before.
+- **Mutation:** `new` arm — creates the `reads[]` node and writes both edges. `existing` arm —
+  writes both edges only. `fill` arm (revisit, below) — the four set-when-absent changes,
+  nothing else.
+- **Revisit a read — the fifth user event (DQ-60, 2026-08-19, the DQ-52 mirror; widened by
+  DQ-71 on 2026-09-03 and by the typed-inputs ruling on 2026-09-04):** re-enqueues T16 targeted
+  at the *read* (elsewhere the target is the read requirement). Its screen says what it can do
+  instead of re-asking the whole declaration. The fill answer `{ arm:"fill", inputs?, starts?,
+  inputFollows?, description? }` does exactly **four** things, each **set-when-absent**, never
+  an edit: `inputs` **adds** inputs the read does not yet declare, each with its starting
+  source (the original door, per named input — #6 authors `getReviewsForPlace` inputless
+  during a2's chain and adds `place` after `dt-place` is modeled; an input already declared is
+  refused, never overwritten); `starts: [{ input, startsFrom }]` **sets** a starting source on
+  a declared input that has none (#24's default kind: the board read's `kind` input exists
+  from round 1, its Settings singleton from round 4 — the forcing case, since DQ-60's
+  no-forward-reference rule means the starting source can only arrive through the door; #25's
+  `division` the same way); `inputFollows` **sets** an absent follow (the existing read is
+  revised, never twinned — a follow already set is not edited); `description` **rewords** the
+  prose so it stays true once the follow is added ("pointing at the given request" becomes
+  false the moment the corpus crosses merges). `scope`, `returns`, `rowFacet` and `orderBy`
+  keys are refused; unbinding or retiring a read has no shape — those stay OQ-flow-4's open
+  slivers. A follow-only or starts-only fill queues nothing; a fill supplying `inputs` queues
+  T11 as before (it materializes only where a list/input seat exists).
+- **Queues:** T11 (parameter edge) when an input's value comes from a selection affordance —
+  its live source (a drill-down detail, or a search input — DQ-24) — whether declared at
+  authoring or added by the revisit fill. **Not** queued for `derivesFrom` corpora, a scope's
+  caller collection, a follow's links, or a starting source (a saved field draws no edge).
+- **Engine is implementation (OQ5 CLOSED 2026-06-13; engine-location re-closed 2026-06-22):**
+  T16 declares the I/O **shape**, the **corpus** (`derivesFrom`), the **caller scope** (`scope`),
+  the **parameter follow** (`inputFollows`) and **who answers** (`answeredBy`) — but the
+  gathering, the scope's matching, the follow's traversal, and a derivation's **algorithm**
+  stay out of declarative scope (meta-pattern).
 
 ## Onboarding sub-flow (sequential — Mermaid)
 
@@ -1265,17 +1466,20 @@ flowchart TD
   Worklist -. "≥2 top-level views, after placement" .-> T10["T10: navigation sub-flow (chrome)"]
   Worklist -. list component .-> T11["T11: parameter edge — drill-down / input→read"]
   Worklist -. input + separate read .-> T11
-  T6 -.->|"read follow-up: gathered / worked out"| T16["T16: author appview query method + bind"]
+  T6 -.->|"whose records: a set"| T13["T13: declare the set + bind"]
+  T6 -.->|"whose records: the network / derived"| T16["T16: declare the read + bind"]
   T10 --> Worklist
   T11 --> Worklist
+  T13 --> Worklist
   T16 --> Worklist
 ```
 
 Navigation and parameter wiring (T10/T11) are worklist-driven off graph state (≥2 top-level views,
 once placement has drained, and again whenever that set grows; a collection component; a `do-ui` input realized separately from the read it drives) — not part of the
-answer→requirement onboarding path, since they are view-level / cross-component structure. Method
-authoring (T16) is queued from **T6's read-serving follow-up** (finding 13, 2026-07-26) — its
-routing is an elicited answer, not graph state.
+answer→requirement onboarding path, since they are view-level / cross-component structure. The read
+declaration (T13 for a listable set, T16 for the network or a derivation) is queued from **T6's
+whose-records follow-up** (finding 13, 2026-07-26, re-shaped by the reads refactor) — its routing is an
+elicited answer, not graph state; a read of the user's own records queues nothing.
 
 ## Open questions specific to the flow
 
@@ -1334,6 +1538,13 @@ conflict-review resolver. Introduced by **T18** (the proposed-update's incoming 
 user-pick — a hand-author may use it directly. `datetime` stays the remaining deferred candidate; the
 accrete-from-examples rule holds.
 
+**Update 2026-09-03 (DQ-71):** `list-of-reference` added — the closed field-type set is now `text` /
+`number` / `yes-no` / `date` / `reference` / `list-of-reference` / `enum` / `id` / `blob` / `object-list` /
+`external-id` / `provenance` / `record-snapshot`. It is `reference`'s list-valued sibling (an array of
+strong references to `refTarget`, each possibly in another user's repo), a T9 menu entry authored in one
+beat, and the menu now offers a reference (single or list) to the type being edited. Forced by #24's
+`Request.mergedFrom`. `datetime` stays the remaining deferred candidate; the accrete-from-examples rule holds.
+
 ### OQ-flow-3 — Phrasing.
 
 All prompts above (and the guidance texts, whose *content* is ratified — 2026-08-14) are
@@ -1386,7 +1597,26 @@ every other sliver listed above, stays open.
 
 **Update 2026-08-27 (DQ-66):** the **navigation-revision sliver is ratified** — no user event
 this time: T10 re-fires whenever the top-level view set grows, proposing the current menu plus
-the new page, and a re-answer supersedes the nav component whole (see T10, T19, invariant 7,
+the new page, and a re-answer supersedes the nav component whole (see T10, T19, invariant 6,
 and the update log). Replacing a whole menu is ordinary forward motion under "evolved, not
 authored once," not a revision door. Revising views themselves — moving components, renaming,
 merging, splitting — and every other sliver listed above stay open.
+
+**Update 2026-09-03 (the reads refactor's GO and DQ-71):** the method-input-fill door is now the
+**revisit-read** door, and it is **widened**: besides adding a late input, a revisit may set an
+absent `inputFollows` (the follow from the parameter record's own links) and reword the read's
+`description` so it stays true (see T16). The existing read is revised, never twinned. Two new
+named slivers, each still open: **editing a read's other slots** (`scope`, `returns`), **unbinding
+or retiring** a read (DQ-60 left them open; DQ-71 ruled only this widening), and the **tombstone
+late door** — an enum authored before its type's first shared read is never offered the
+merge-wins removal value (trial-review rider 2; the same field-edit door as #24's session two,
+the forcing run — a queued decision when that run walls).
+
+**Update 2026-09-04 (DQ-69 + DQ-70, typed inputs):** the revisit-read door does **four**
+set-when-absent things — add an input (with its starting source), set a starting source on a
+declared input that has none, set an absent follow, reword the description (see T16). The
+starting-source arm is the forcing case: in both #24 and #25 the read is declared rounds before
+the Settings singleton exists, so the saved default can only arrive through the door. A
+**component's own inputs have no door** (a control modeled before its singleton cannot take the
+saved field later — an honest limit of the landing). `scope`, `returns`, `rowFacet` and `orderBy`
+stay uneditable after authoring; unbinding and retiring a read stay open.

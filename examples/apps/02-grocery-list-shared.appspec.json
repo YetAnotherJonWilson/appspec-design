@@ -51,14 +51,16 @@
       "type": "read",
       "answerIds": ["a3"],
       "description": "see my lists",
-      "dataTypeIds": ["dt-list"]
+      "dataTypeIds": ["dt-list"],
+      "readIds": ["read-r3"]
     },
     {
       "id": "r4",
       "type": "read",
       "answerIds": ["a4"],
       "description": "see the items on the opened list",
-      "dataTypeIds": ["dt-item"]
+      "dataTypeIds": ["dt-item"],
+      "readIds": ["read-r4"]
     },
     {
       "id": "r5",
@@ -87,7 +89,6 @@
       "name": "grocery-item",
       "cardinality": "collection",
       "source": "new",
-      "topology": "multi-writer-merge",
       "mergeIdentity": "system-id",
       "fields": [
         { "name": "id", "type": "id", "required": true },
@@ -107,12 +108,24 @@
       "name": "List",
       "cardinality": "collection",
       "source": "new",
-      "topology": "multi-writer-merge",
       "mergeIdentity": "system-id",
       "fields": [
         { "name": "id", "type": "id", "required": true },
         { "name": "name", "type": "text", "required": true }
       ]
+    }
+  ],
+  "reads": [
+    {
+      "id": "read-r3",
+      "//": "Reads-refactor translation of topology:multi-writer-merge (2026-09-01, mechanical): the sharing lives on the READ now — the lists shown are the whole set's, merged client-side. The old spec never said WHO the set is ('two known users' was prose only), so the faithful minimum is the deploy-configured form; the roster gap is now visible instead of silent.",
+      "returns": { "dataTypeId": "dt-list", "list": true },
+      "from": { "set": "configured" }
+    },
+    {
+      "id": "read-r4",
+      "returns": { "dataTypeId": "dt-item", "list": true },
+      "from": { "set": "configured" }
     }
   ],
   "components": [
@@ -134,7 +147,8 @@
       "origin": "first-party",
       "bindings": {
         "requirementIds": ["r3"],
-        "dataTypeIds": ["dt-list"]
+        "dataTypeIds": ["dt-list"],
+        "readIds": ["read-r3"]
       },
       "parameterizes": "v2"
     },
@@ -155,7 +169,8 @@
       "origin": "first-party",
       "bindings": {
         "requirementIds": ["r4", "r5", "r6"],
-        "dataTypeIds": ["dt-item"]
+        "dataTypeIds": ["dt-item"],
+        "readIds": ["read-r4"]
       },
       "componentConfig": {
         "labelField": "name",

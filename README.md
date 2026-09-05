@@ -56,11 +56,10 @@ stopping work. Agents in `.claude/agents/`: `option-trialist`, `run-summarizer`,
 - **Decisions queue:** **empty** (2026-09-04); DQ-1..71 all ruled (`notes/decisions.md`, index at
   top).
 - **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20) are **in sync
-  with the decisions as of 2026-08-30, with one recorded exception, now covering two rulings:**
-  the reads refactor (2026-09-01, GO 2026-09-03) and DQ-71 (2026-09-03) deliberately leave the
-  pair untouched until the refactor branch lands on engine main; the paste-ready prose is the
-  branch's `docs/proposed-flow-reads-refactor.md`. The flow doc's dated update log lives in
-  `archive/wizard-flow-updates.md`.
+  with the decisions as of 2026-09-04, no exception** — the reads refactor (2026-09-01, GO
+  2026-09-03), DQ-71 (2026-09-03) and DQ-69/70 (2026-09-04) were propagated together on
+  2026-09-04 from the engine's landing (`../appspec-wizard` main `86886dd`). The flow doc's dated
+  update log lives in `archive/wizard-flow-updates.md`.
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–4 **done** (replay suite complete; #22 emitted through the headless

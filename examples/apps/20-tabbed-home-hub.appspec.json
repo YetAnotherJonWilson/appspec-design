@@ -77,8 +77,6 @@
       "cardinality": "collection",
       "//cardinality": "T7 'a thing you keep several of?' yes -> collection.",
       "source": "new",
-      "topology": "single-writer",
-      "//topology": "T13 'Who writes this data?' single-writer (just me, in my own repo). No mergeIdentity (T14 not fired — single-writer doesn't merge). No origin (absent = the unmarked manual default; T17 not fired).",
       "fields": [
         { "name": "name", "type": "text", "required": true,
           "//name": "The chore's label. T9: text." },
@@ -92,8 +90,6 @@
       "cardinality": "collection",
       "//cardinality": "T7 yes -> collection.",
       "source": "new",
-      "topology": "single-writer",
-      "//topology": "T13 single-writer, as dt-chore. TWO DISTINCT COLLECTIONS by construction — the structural separation r6's implicit mark records (chores never mix into groceries; each component binds exactly one type).",
       "fields": [
         { "name": "name", "type": "text", "required": true,
           "//name": "The grocery item's label. T9: text." },

@@ -104,7 +104,6 @@
       "name": "Preset",
       "cardinality": "collection",
       "source": "new",
-      "topology": "single-writer",
       "fields": [
         { "name": "name", "type": "text", "required": true },
         {
@@ -123,7 +122,6 @@
       "name": "Sound",
       "cardinality": "collection",
       "source": "new",
-      "topology": "single-writer",
       "fields": [
         { "name": "name", "type": "text", "required": true },
         { "name": "audio", "type": "blob", "accept": ["audio/*"], "required": true }
@@ -134,7 +132,6 @@
       "name": "Video",
       "cardinality": "collection",
       "source": "new",
-      "topology": "single-writer",
       "fields": [
         { "name": "title", "type": "text", "required": true },
         { "name": "url", "type": "text", "required": true }

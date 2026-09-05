@@ -329,6 +329,10 @@ data).
 The residual one-off items are already tracked in `examples/queue.md` (*Next up*: the optional
 accordion tick, dormant `widgets[]`, procedure `output`, the DQ-7 curated-promotion pathway).
 They stay tracked there; listed here only so this file's picture of "what's left" is complete.
+One more, noted 2026-09-05 at the typed-inputs propagation: a **free-text value cannot be a typed
+input** (DQ-69 point 8), so a search term that must change what a read *fetches* (a server-side
+search across the network) has no expression; a search that narrows what a component already holds
+is rendering and keeps the bare `parameterizes` edge. Unforced — waits for an app that needs it.
 
 ## F. The reads refactor — implementation trial — `active` (ratified 2026-09-01; trial reported 2026-09-02; **GO ruled 2026-09-03**, DQ-71 landed on the branch)
 
