@@ -66,20 +66,15 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No Red is queued.** DQ-69 and DQ-70 were ruled together 2026-09-04 (`decisions.md` § 2026-09-04:
-**typed inputs** with a live source and a starting source; a gathered read may return several types as
-one list, carry a per-row facet, and declare its sort; #25's co-spec amended). The reads refactor and
-DQ-71 are **merged to engine main** (fast-forward to `98ed803`, 2026-09-04). **Next action: the
-typed-inputs landing** — a worktree off engine main, per the decision's "Landing target": start from
-`trial/dq69-opt1` (`3c65964`, the (a)/(b)/(c) slots on v0 `methods[]`, to be re-homed onto `reads[]`),
-add typed inputs / the two sources / `orderBy` / the fixed-value candidate rule, re-drive **#25 whole**
-(steps 1–46 then the amended co-spec) and **#24 round 4**, report under `notes/trials/typed-inputs/`;
-the user merges. **Then one propagation pass** into `schema/v0.md` and `notes/wizard-flow.md` for the
-refactor pair (T6/T9/T13/T14/T16, the revisit door, emission; from the merged
-`docs/proposed-flow-reads-refactor.md`) **and** this ruling together, plus fixtures, the coverage-matrix
-topology vocabulary, and the OQ-flow-4 notes. After that: #24's emission is canonical and its session
-two (the value-list edit, expected wall) is runnable; #25 emits or walls afresh. Worktrees: only
-`dq69-opt1..3` remain; remove them once the landing has taken what it needs from `dq69-opt1`.
+**No Red is queued.** The typed-inputs landing (DQ-69 + DQ-70) is **merged to engine main**
+(`86886dd`, 187 tests, 2026-09-04) and the **pair is propagated** for the reads refactor, DQ-71, and
+typed inputs together (2026-09-04/05); the landing's readings were accepted 2026-09-05
+(`decisions.md` § 2026-09-04, closing note). #25 is `complete`; #24's round-4 emission is canonical
+and its **session two** (the value-list edit, expected wall) is runnable. **Next action: resume the
+process-efficiency discussion from `notes/process-efficiency.md`** — the user opened it 2026-09-05
+(more background capacity, fewer words to rule on, audit the DQ agents), chose to clear context,
+and left two questions there unanswered; the roadmap is the starting point and is not edited until
+that discussion agrees a shape. Nothing else is blocked on a ruling.
 **Intake:** #26 (`apps/26-private-micro-communities.md`, the first *group* Spaces app; sequenced
 behind #23 or in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting
 the one-guess-at-a-time walkthrough; #23 still awaits reaction. Shared surfaces are written only at

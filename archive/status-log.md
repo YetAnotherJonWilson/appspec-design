@@ -56,6 +56,30 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-05 — Typed inputs landed and merged; the pair propagated for three rulings; the process-efficiency discussion opened
+
+Two background agents, both on post-refactor engine main. The typed-inputs landing agent built DQ-69 +
+DQ-70 in a worktree from main `98ed803`: `inputs[]` (record / field value / fixed list) on reads,
+components, and views; `parameterizes` as `{target, input}` with the do-ui rule enforced (the DQ-70
+answer now refused by name); `startsFrom` (a singleton's field or a constant); multi-type `returns`;
+`rowFacet`; `orderBy`; the fixed-value candidate rule; the revisit door's starting-source arm; the
+single `input` slot removed (fixtures #6/#9 translated). 187/187. #25 re-driven whole to emission
+(one read carrying all four new slots; the picker as a fourth round) and #24 round 4 to emission (the
+kind input starts from `Settings.defaultKind`; no live edge — no switcher in any intent sentence).
+The user fast-forwarded engine main to `86886dd`; the four `dq69-opt*`/`typed-inputs` worktrees were
+removed. The propagation agent then rewrote `schema/v0.md` (reads[] replaces methods[] and topology)
+and `notes/wizard-flow.md` (T6, T9, T13, T14, T16 rewritten; T11/T12/T15/T17/T18/T20/T10 touched;
+one worklist invariant removed), re-copied the 18 fixtures, renamed coverage A7 to the read vocabulary
+(#9's follows now `reads:self`; the external box carried by #5/#21), and appended one update-log
+entry — with a 30-line reply that led with what to check, the first use of the short-report brief.
+The user accepted all landing readings (recorded as a closing note under the 2026-09-04 ruling); the
+bare-edge rationale was reworded to "a component-side filter over records already fetched" (DQ-33),
+and the free-text-input door noted in roadmap E. #25 → `complete`, its matrix row entered.
+Then the user opened a process-efficiency discussion (more weekly capacity, more background work, fewer
+words to rule on, audit the DQ agents; reports must summarize): evidence gathered, a proposal drafted
+(card plus record; a four-field unit format; a run ledger), a first roadmap walk — all in
+`notes/process-efficiency.md`; the user chose to clear context and resume from that note.
+
 ### 2026-09-04 — The reads refactor merged to engine main; DQ-69 and DQ-70 ruled together as typed inputs
 
 The user fast-forwarded engine main to `98ed803` (the refactor + the DQ-71 landing). DQ-70 was prepared
