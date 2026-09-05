@@ -1,6 +1,6 @@
 # Example #24 — "Demand" board (people register what they want; makers see the demand)
 
-**Status: `in-progress` — DQ-71 ruled 2026-09-03 and the app re-driven to emission on the reads-refactor branch the same day (`../appspec-wizard-trials/reads-refactor/sessions/24-demand-sites.refactor.json`); the branch **merged to engine main 2026-09-04**; **DQ-70 ruled 2026-09-04** with DQ-69 (`decisions.md` § 2026-09-04) — round 4 is re-expressed when typed inputs land (the settings→board connection becomes the board read's `kind` input with the setting as its starting source); canonical after that landing; session two (the value-list edit) next. Co-spec agreed 2026-08-29; walls: 2026-08-29 → DQ-68, 2026-08-30 → DQ-71.** Drafted from `examples/ideas/24-demand-sites.md` (the
+**Status: `in-progress` — round 4 re-driven to emission 2026-09-04 on the typed-inputs landing branch (`../appspec-wizard-trials/typed-inputs/sessions/24-demand-sites.typed-inputs.json`; DQ-69/70 applied: the board read's `kind` input starts from `Settings.defaultKind`, no live wire — no switcher is in any intent sentence); canonical once the landing merges to engine main and the pair is propagated; session two (the value-list edit) next. Co-spec agreed 2026-08-29; walls: 2026-08-29 → DQ-68, 2026-08-30 → DQ-71; DQ-70 raised 2026-09-03, ruled 2026-09-04.** Drafted from `examples/ideas/24-demand-sites.md` (the
 first idea-list app, roadmap B) and corrected by the user in one reply; the alternatives each
 decision did not pick are kept so the reasoning stays visible. Queued in `examples/queue.md`; run record below.
 
@@ -407,3 +407,26 @@ answers, **no wall — emitted.**
 - **Canonical when:** the branch lands on engine main and the pair is propagated; then session
   two (pressure point 6, the value-list edit — expected wall) is runnable against this emission.
 
+## Run record — round 4 re-driven 2026-09-04 on the typed-inputs landing branch: **emitted** (DQ-69/70 applied)
+
+Branch `land/typed-inputs` (worktree `../appspec-wizard-trials/typed-inputs`, commit `86886dd` —
+typed inputs with a live source and a starting source, the multi-type return, the per-row facet,
+the declared sort, the fixed-value candidate rule; report `notes/trials/typed-inputs/landing.md`).
+Session `sessions/24-demand-sites.typed-inputs.json` (+ `.appspec.json`): 162 entries, zero
+rejected answers, **no wall — emitted.**
+
+- **Re-expression.** The 2026-09-03 session's rounds 1–3 (141 entries) re-expressed mechanically;
+  the two reads that took a record parameter (getSupporters, getUpdates) now carry it as a named
+  `request` input. Floor matched at every step.
+- **Round 4.** The Settings singleton as before; the moment it existed the engine offered to
+  revisit the board read, and the answer gave it a `kind` input (one value of Request.kind) with
+  `Settings.defaultKind` as its starting source. The settings form is a **plain group**; **no
+  `parameterizes` edge** is in the document. Decision 10 as restated is now what the document says.
+- **DQ-70 refused, not reproduced.** The 2026-09-03 answer that wired the settings form as the
+  live source now comes back refused, with a sentence naming the starting source as the fix.
+- **Co-spec gap.** Decisions 8 and 10 call the kind "switchable", but no intent sentence names a
+  switcher, so none was authored: the kind input has a starting source only. The open-only and
+  not-merged filters stay in the description (unruled). The settings menu item is again unlabeled
+  (the T10 wrinkle).
+- **Canonical when:** the landing merges to engine main and the pair is propagated; then session
+  two (pressure point 6, the value-list edit — expected wall) runs against this emission.

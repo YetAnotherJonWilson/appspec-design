@@ -1,6 +1,6 @@
 # Example #25 — Mental health community (public, divided by concern; resources, ideas, "this helped me")
 
-**Status: `blocked` — DQ-69 **ruled 2026-09-04** together with DQ-70 (`decisions.md` § 2026-09-04: typed inputs, multi-type return, per-row facet, declared sort); co-spec amended the same day (`createdAt` on both post types; a division picker on the division page); re-drive whole once the ruling lands in the engine (the typed-inputs landing). Walled 2026-08-29 at the method question for the division browse; co-spec agreed 2026-08-29.** Drafted from `examples/ideas/25-mental-health-community.md`
+**Status: `in-progress` — re-driven whole to emission 2026-09-04 on the typed-inputs landing branch (`../appspec-wizard-trials/typed-inputs/sessions/25-mental-health-community.typed-inputs.json`; DQ-69 ruled 2026-09-04 with DQ-70: the division feed is one read with a typed `division` input starting from the saved default and fed live by the picker, a two-type return, the helped-count facet, and a declared sort); `complete` once the landing merges to engine main and the pair is propagated, with the coverage-matrix entry made then. Walled 2026-08-29 at the read question → DQ-69; co-spec agreed 2026-08-29, amended 2026-09-04.** Drafted from `examples/ideas/25-mental-health-community.md`
 and settled with the user in a one-guess-at-a-time walkthrough the same day; the alternatives each
 decision did not pick are kept so the reasoning stays visible. Not yet in `examples/queue.md`
 (row written at `/wrap-up` 2026-08-29).
@@ -288,3 +288,31 @@ read. Everything before T16 was answered from the questions as presented plus th
 **Never reached:** the grouping (T15), realization (T12), drill-down (T11), placement (T20) and menu
 (T10) questions for round 1; rounds 2 (my posts) and 3 (the Settings singleton and the DQ-32
 `parameterizes` edge); the generation gate; emission.
+
+## Run record — re-drive whole 2026-09-04 on the typed-inputs landing branch: **emitted** (DQ-69/70 applied)
+
+Branch `land/typed-inputs` (worktree `../appspec-wizard-trials/typed-inputs`, commit `86886dd`;
+report `notes/trials/typed-inputs/landing.md`). Session
+`sessions/25-mental-health-community.typed-inputs.json` (+ `.appspec.json`): 105 entries, zero
+rejected answers, **no wall — emitted**: 4 types, **1 read**, 8 components, 3 views, a three-item
+menu.
+
+- **Re-expression.** The 2026-08-29 session's steps 1–46 re-expressed mechanically (the per-type
+  topology steps dropped; `readServing: aggregated` → `readFrom: network`), plus the co-spec
+  amendment: `createdAt` (a required date) on Resource and on Idea. Floor matched at all 45 answers.
+- **The old wall cleared in one answer.** The feed read returns Resource and Idea as one list,
+  takes a `division` input (one value of Resource.division), carries the "this helped me" facet
+  (count and authors of Helped records pointing at the row), and sorts by `createdAt` descending.
+- **Rounds.** Round 1 as the option-1 trial drove it (the feed a plain list, one Division view).
+  Round 2 (my posts): a self read over both types, union-rendered by `createdAt` (a reading; the
+  co-spec names no ordering). Round 3 (the remembered default): the Settings singleton, then the
+  revisit door set the feed input's starting source to `Settings.defaultDivision`; the settings
+  form is a plain group. Round 4 (the picker, from the amendment's sentence): a do-ui control
+  declaring its own `division` input from the same saved field, wired live into the feed.
+- **Co-spec gaps and readings.** The picker has no "stated to the wizard" sentence (driven from the
+  amendment's own words, as a fourth round); "my posts" names no ordering (`createdAt` taken); the
+  picker realized as `open` with the driver's description; the division input is typed on
+  Resource's field though Idea's has the same values (no rule ties a field-value input to the
+  returned types — see the report § 7).
+- **Pressure points.** 1 passed as before (the exactly-one-target rule still in prose); 2 → the
+  facet; 3 → the typed input with both sources; 4 → the multi-type return.
