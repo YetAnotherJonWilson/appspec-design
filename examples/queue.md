@@ -66,15 +66,13 @@ example for the merge sliver of OQ-flow-4.
 Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
 blocks is still useful.
 
-**No Red is queued.** The typed-inputs landing (DQ-69 + DQ-70) is **merged to engine main**
-(`86886dd`, 187 tests, 2026-09-04) and the **pair is propagated** for the reads refactor, DQ-71, and
-typed inputs together (2026-09-04/05); the landing's readings were accepted 2026-09-05
-(`decisions.md` § 2026-09-04, closing note). #25 is `complete`; #24's round-4 emission is canonical
-and its **session two** (the value-list edit, expected wall) is runnable. **Next action: resume the
-process-efficiency discussion from `notes/process-efficiency.md`** — the user opened it 2026-09-05
-(more background capacity, fewer words to rule on, audit the DQ agents), chose to clear context,
-and left two questions there unanswered; the roadmap is the starting point and is not edited until
-that discussion agrees a shape. Nothing else is blocked on a ruling.
+**No Red is queued.** Engine main is `86886dd` (187 tests); the pair is propagated through typed
+inputs; #25 is `complete`; #24's **session two** (the value-list edit, expected wall) is runnable.
+**Next action: continue the process redesign from `notes/process-efficiency.md` § "Agreed
+2026-09-06".** `notes/big-picture.md` is corrected (step 0 done). Now write down the task format
+and the ready rule (step 1), then build the task-preparer agent and run it on roadmap D. Until the task format exists, **nothing is delegated to
+an agent**: the browser UI and roadmap D are agreed to be too big to run as they stand. The roadmap
+is not edited until the task format is written. Nothing else is blocked on a ruling.
 **Intake:** #26 (`apps/26-private-micro-communities.md`, the first *group* Spaces app; sequenced
 behind #23 or in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting
 the one-guess-at-a-time walkthrough; #23 still awaits reaction. Shared surfaces are written only at

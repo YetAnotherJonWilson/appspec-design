@@ -90,14 +90,62 @@ What the walk showed: nearly every background-capable unit waits on one of three
 from the user — the UI go-ahead, a reaction to #23, the first co-spec correction. The nobody
 units that can start today are in A and D. Audit tooling comes before scaling.
 
-## Where the conversation stopped
+## Agreed 2026-09-06
 
-Two questions were put to the user and not yet answered:
+The two open questions were answered by reframing: the browser UI and the lexicon audit are *not*
+runnable as they stand — too big to finish without guessing at direction — and nothing is runnable
+until it has been broken down and explicitly marked ready. Agreements:
 
-1. Does the unit format carry what he needs to decide quickly?
-2. Does the C4 UI go-ahead belong on this session's plate or later?
+**Task.** The unit of background work is a *task*. It carries six fields: who it needs (nobody /
+the user alone / the user with the session); words the user must read to unblock or accept it;
+expected cost (agent minutes and tokens, estimated before, recorded after); a done check (the
+mechanical test that says it is finished); *scope* (the files or areas it may touch); and
+*must-not* (directions it is not allowed to take). A task is ready when all six are filled and the
+user has said so. Nobody else marks ready. **No task is delegated to an agent unless marked ready.**
 
-The user chose to clear context and resume the discussion fresh from this note.
+**Overlap rule.** Two tasks with overlapping scope never run at the same time. Breaking work down
+must aim for many *non-overlapping* ready tasks, not just many tasks.
+
+**Wall rule, all agents.** An agent that hits a wall stops, writes a report describing the wall,
+and flags it for review. It does not push through.
+
+**Agents and when they are called.**
+- *task-preparer* — takes one roadmap item, drafts candidate tasks with the six fields filled, for
+  the user to mark ready or send back. Built first; everything downstream starves without it.
+- *test-writer* — from a ready task's done check, writes what the reviewer will apply: real tests
+  (plus typecheck and the replay suite) for engine work in `../appspec-wizard`; a mechanical
+  checklist for prose work in this repo; Playwright tests for the browser UI once it exists.
+  Called before the worker starts.
+- *worker* — takes the task, opens a branch and worktree, does the described work, reports.
+- *task-review* — compares the task description to the worker's output, checks every condition
+  and that scope was not exceeded, runs all tests. Never fixes anything. Hands back to the worker
+  on any failure, at most twice; on the third failure writes a Red blocking report and flags it.
+- *pre-merge* — a **script**, not an agent: a trial merge against main. An agent is called only
+  when the script finds a conflict, to describe it.
+
+**Orchestration.** Agents cannot call each other, so the chain (test-writer → worker → review,
+loop ≤ 2, → pre-merge → merge) is a saved workflow script in this repo, launched per ready task.
+It runs only while a session is open; unattended scheduling is a later question.
+
+**Merge gate.** Moved from the back to the front: the user's ready mark is the intent check. A task
+that passes review and a clean trial merge merges automatically. The user remains the merge gate for
+(1) changes to standing rules — `notes/decisions.md`, `notes/wizard-flow.md`; (2) changes to the
+process itself — agent definitions, the workflow script, the task format; (3) any task the reviewer
+passed with reservations.
+
+**Reports.** Card plus record for every agent run (above). A ledger row per run. The full chain runs
+on every task for the first weeks; the ledger, not a guess, decides where it is waste.
+
+**Order.** (0) *First*, a big-picture document: what the wizard is, how it works, what it outputs,
+its parts (engine, dialogs, schema and AppSpecs, generator, component integration, external tools
+such as lexicon search, state/sync with the user's PDS), how it can fail and how failures are
+prevented — each part naming its precedent in `../atproto-app-builder`, what is decided here, and
+what is open; then every roadmap item says which part it serves. Claude drafts it from the repos,
+the user corrects it. (1) Write down the task format and ready rule. (2) Build the task-preparer;
+run it on the lexicon audit as the first case. (3) Write the four pipeline agents and the workflow
+script. (4) Ledger; backfill.
+
+**In progress:** step 0 done 2026-09-06 (`notes/big-picture.md` corrected). Next: step 1, the task format and ready rule.
 
 ## Standing feedback that applies to this work (from memory, restated)
 

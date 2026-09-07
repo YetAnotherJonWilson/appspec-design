@@ -10,68 +10,54 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-05._
+_Updated 2026-09-06._
 
-**Typed inputs are on engine main and the canonical pair is current.** DQ-69 and DQ-70 (ruled
-together 2026-09-04 as *typed inputs*: a read, component, or view declares named, typed inputs, each
-with an optional live source and an optional starting source; a gathered read may return several types
-as one list, carry a per-row facet, and declare its sort) landed via a worktree and merged to engine
-main at `86886dd` (187 tests, 0 skipped). #25 re-drove whole and #24 round 4 re-drove, both to emission
-(`notes/trials/typed-inputs/landing.md`). The one propagation pass then brought `schema/v0.md` and
-`notes/wizard-flow.md` in line with the reads refactor, DQ-71, and this ruling together, re-copied all
-18 fixtures, and renamed coverage axis A7 to the read vocabulary. The landing's readings (the single
-`input` slot gone; a starting source from a singleton only; the edge names its input exactly when the
-target declares one; the revisit door may set a starting source; a facet's type does not trigger T14)
-were accepted 2026-09-05 and recorded under the ruling. One known unforced door: a free-text value
-cannot be a typed input, so a server-side search term has no expression (roadmap E). The queue is empty;
-no trial worktrees remain.
+**The process is being redesigned; nothing is delegated to an agent until a task format exists.**
+Engine main is at `86886dd` (187 tests, 0 skipped); the canonical pair is in sync with the decisions
+as of 2026-09-05; the decisions queue is empty; no trial worktrees remain.
 
-**Next action: resume the process-efficiency discussion** from `notes/process-efficiency.md`. The user
-opened it 2026-09-05: we use far less weekly capacity than we have, usually one background task at a
-time, and he is the bottleneck because the DQ agents' reports are long and jargon-thick rather than
-summaries. The note holds his brief, the evidence (about 17,000 words handed over to rule on DQ-69;
-today's two agents at roughly 390k and 356k tokens), the proposal so far (card plus record; a four-field
-unit format for roadmap items; a run ledger and a kill rule), a first roadmap walk, and the two
-questions he has not yet answered. The roadmap is the starting point and is **not edited** until that
-discussion agrees a shape. Otherwise runnable: #24's session two (the value-list edit, expected wall);
+**What was agreed 2026-09-06** (`notes/process-efficiency.md` § "Agreed 2026-09-06"): the unit of
+background work is a *task* with six fields (who it needs, words the user must read, expected cost,
+done check, scope, must-not); a task is ready only when the user says so, and nothing unready is
+delegated. Tasks with overlapping scope never run together. Every agent stops at a wall and reports
+it. Five agents are to be built: task-preparer, test-writer, worker, task-review, and a pre-merge
+*script*; a saved workflow script chains them per task, since agents cannot call each other. The
+merge gate moves to the front: the user's ready mark is the intent check, and a task that passes
+review and a clean trial merge merges automatically, except changes to standing rules
+(`decisions.md`, `wizard-flow.md`), to the process itself, or passed with reservations. Playwright is
+the browser-UI test tool once the UI exists.
+
+**Next action:** (1) write the task format and ready rule (the six fields and who marks ready,
+agreed 2026-09-06). Then (2) build the task-preparer and run it on roadmap D; (3) the four pipeline
+agents and the workflow script; (4) the run ledger. Step (0), the big-picture document, is done:
+**`notes/big-picture.md`** is the corrected map of the whole product (twelve parts, each with
+precedent / decided / built / open; a failure table; every roadmap item placed under a part). Its
+corrections today settled: direct editing of the map is a path alongside the questions, from the
+start or afterwards; the library lists components and AppSpec documents only with consent, and
+private storage means a Space on the person's own PDS, free. The strategy note
+(`~/.claude/plans/wizard-strategy/app-wizard-positioning.md`) was updated to match. New open items:
+how a hand-made change feeds back into the dialog flow; lexicons at the person's own domain;
+whether a private app can avoid publishing lexicons; private app hosting.
+
+Otherwise runnable, once tasks exist: #24's session two (the value-list edit, expected wall);
 #23 awaits reaction; #26–#27 await the one-guess-at-a-time walkthrough.
 
-**Process (since 2026-08-26): runnable-when-unblocked.** `notes/roadmap.md` items carry
-**Blocked on:** lines; a queued Red spawns option trials and ruling preparation instead of only
-stopping work. Agents in `.claude/agents/`: `option-trialist`, `run-summarizer`, `red-preparer`.
-The efficiency discussion above is a review of exactly this machinery.
-
-- **Examples:** #1–#18, #20–#22, and **#25** `complete`; #19 retired `out-of-scope` (DQ-44). **#23
-  `draft proposal`** (C6 Spaces slice, awaiting reaction). **#24 `in-progress`** (round 4 emitted
-  2026-09-04, canonical; session two next). **#26–#27 `draft proposal`** (intake 2026-08-29). The
-  frozen Slate's history rows live in `archive/slate-history.md`.
-- **Coverage:** `notes/coverage-matrix.md` at **zero open debt**; A7 is now *where reads draw from*
-  (`reads:self / set / network-declared / network-external`); #25's row entered 2026-09-05.
-- **Open questions:** OQ1–OQ8 resolved; **OQ9 open** (parameter-relative following is its own
-  slot — DQ-71; remaining widenings wait for forcing examples); **OQ10 open** (procedures, a
-  dormant door). Of OQ-flow-4 (evolution): field-addition, component-join, component-merge,
-  provenance-attach, method-input-fill ratified, the fill door widened by DQ-71 and again by the
-  starting-source arm (DQ-69/70); still stubbed: split/un-join, view revision, field edit/removal
-  (the tombstone late door, forced by #24's session two), scope-edit and unbind/retire of a read,
-  the wholly-covered answer.
-- **Decisions queue:** **empty** (2026-09-04); DQ-1..71 all ruled (`notes/decisions.md`, index at
-  top).
-- **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` (templates T0–T20) are **in sync
-  with the decisions as of 2026-09-05, no recorded exception.** The flow doc's dated update log
-  lives in `archive/wizard-flow-updates.md`.
+- **Examples:** #1–#18, #20–#22, and #25 `complete`; #19 retired `out-of-scope` (DQ-44). #23
+  `draft proposal`. #24 `in-progress` (round 4 emitted 2026-09-04, canonical; session two next).
+  #26–#27 `draft proposal`. Frozen history in `archive/slate-history.md`.
+- **Coverage:** `notes/coverage-matrix.md` at zero open debt.
+- **Open questions:** OQ9 and OQ10 open; the rest resolved. Evolution (OQ-flow-4) partly ratified,
+  the editing doors still stubbed — listed in `notes/big-picture.md` § 4.1.
+- **Decisions queue:** empty; DQ-1..71 ruled (`notes/decisions.md`, index at top).
+- **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` in sync as of 2026-09-05. The flow
+  doc's dated update log lives in `archive/wizard-flow-updates.md`.
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
-`../appspec-wizard`. Steps 1–4 **done**; main at `86886dd`, 187 tests, 0 skipped. Known driver
-gap: the CLI accepts wrong-shaped payloads. Step 5 (the browser UI) is the remaining step — its
-start is the user's call, and is one of the two questions open in the efficiency note.
+`../appspec-wizard`. Steps 1–4 done. Step 5 (the browser UI) is next but is too big to delegate as
+it stands; it will be broken into tasks by the task-preparer. Known driver gap: the CLI accepts
+wrong-shaped payloads. The engine repo's own README is stale (still says step 4 in progress).
 
-Optional doors, user-directed and not queued: a second composite (an accordion over the DQ-49
-vocabulary), the dormant `widgets[]` question, procedure `output` (now OQ10), the DQ-7
-curated-promotion pathway, and the free-text input door. The standing backlog is `notes/roadmap.md` —
-**F** done (merged; propagated), **G** (XRPC lexicon queries as the reference form, now unblocked
-but needing a forcing app), **C7** (identity annotations on fields), **C8** (capture-time lookup),
-**C6** (the Spaces slice; research in `notes/atproto-spaces.md`), **D** (the lexicon-coverage audit,
-runnable now).
+The standing backlog is `notes/roadmap.md`; `notes/big-picture.md` § 7 places each item.
 
 ## To resume
 
@@ -107,13 +93,13 @@ private, and leaves open the option of a private remote (`gh repo create --priva
 
 ## Context
 
-- Design notes / strategy: `~/.claude/plans/wizard-strategy/declarative-framework.md` (canonical)
+- Design notes / strategy: `~/.claude/plans/wizard-strategy/` (canonical; its README indexes the files) — `declarative-framework.md` for the UI and format direction, `app-wizard-positioning.md` for positioning, free/paid, deploy, identity, and the library
 - Public product repo: `../atproto-app-builder`
 - New-wizard product repo (private/local-only, working title): `../appspec-wizard` — the C4 code; this repo stays the design source until parity
 
 ## Structure
 
-- `notes/` — design decisions and working docs: `decisions.md` (the ratified log, index at top), `open-questions.md` (unresolved questions + resolved index), `decisions-queue.md` (inbox for decisions a run surfaced, awaiting your ratification, + resolved index), `wizard-flow.md` (the dialog-side flow, the matched counterpart to the schema), `coverage-matrix.md` (the example-driven coverage ledger), `roadmap.md` (backlog of unstarted directions — for this process and the App Wizard product), `atproto-spaces.md` (reference note on atproto Spaces / permissioned data — sources, API shapes, live-verified facts; companion to roadmap C6)
+- `notes/` — design decisions and working docs: `decisions.md` (the ratified log, index at top), `open-questions.md` (unresolved questions + resolved index), `decisions-queue.md` (inbox for decisions a run surfaced, awaiting your ratification, + resolved index), `wizard-flow.md` (the dialog-side flow, the matched counterpart to the schema), `coverage-matrix.md` (the example-driven coverage ledger), `roadmap.md` (backlog of unstarted directions — for this process and the App Wizard product), `atproto-spaces.md` (reference note on atproto Spaces / permissioned data — sources, API shapes, live-verified facts; companion to roadmap C6), `big-picture.md` (the map of the whole product: parts, precedent / decided / built / open, failure table, roadmap placement), `process-efficiency.md` (the process redesign in progress: task format, agents, workflow, merge gate)
 - `schema/` — AppSpec schema drafts, versioned
 - `examples/` — worked examples (`apps/` driving the schema) plus `queue.md`, the live run-state for the slate
 - `builder/` — the C4 build process: the five-step plan + the findings log (`builder/README.md`); the code itself lives in the sibling `../appspec-wizard` repo
@@ -122,6 +108,6 @@ private, and leaves open the option of a private remote (`gh repo create --priva
 - `scripts/check-queue-status.sh` — every co-spec's status token against its queue row, plus idea files with no co-spec; the coordinator step for parallel sessions (`examples/ideas/README.md`)
 - `examples/ideas/` — the app-idea list (roadmap B): one cleaned-up idea per file under `TEMPLATE.md`; `README.md` there holds the idea→co-spec loop and the parallel-session rules
 - `.claude/agents/` — the `wizard-interviewer` subagent (runs an example under block-on-Red) and the `replay-author` subagent (authors one replay script in `../appspec-wizard`, stops-and-queues on unreachable fixture states)
-- `mockups/` — column-view and dialog mockups
+- `mockups/` — planned home for the new wizard's UI design; empty so far. The March-2026 column-layout mockups the design starts from are in `../atproto-app-builder/mockups/`
 
 Directories appear as artifacts land; the list above is the plan, not a constraint.

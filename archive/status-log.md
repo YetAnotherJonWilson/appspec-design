@@ -56,6 +56,43 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-06 (later) — The big-picture document corrected; library and privacy decisions revised
+
+The user read `notes/big-picture.md` and corrected it section by section. Section 1, 2, and 4.4 now
+say that editing the map directly (add, change, remove items in a column) is a path alongside
+answering questions, usable from the start or after the dialogs; how such an edit feeds back into
+the flow is open. The "designed only in outline" sentence was reworded to say what is sketched and
+what is built. Pointers added to the strategy folder for the free/paid, deploy, and cost decisions
+(README's strategy line widened too). The library entry was wrong on two counts and was revised in
+both this document and the strategy note: the library indexes wizard-published lexicons always, and
+components and AppSpec documents only with consent (declining is free; apps are not stored as apps);
+unlisted is not private, and true privacy is a Space on the person's own PDS, free; wizard-hosted
+private storage is not offered on its own but would come with the hosted-PDS deploy service if that
+ships. Listing default (on or off) is open. Lexicons are public wherever published (shape, not data);
+lexicons at the person's own domain and lexicon-free private apps recorded as open in 4.8.
+Private app hosting recorded as open in 4.10 and in the strategy note's deploy sub-decisions. Step 0 of the process plan is done.
+
+### 2026-09-06 — The process redesign agreed; the big-picture draft written
+
+Resumed the process-efficiency discussion from its note. The two open questions were answered by
+reframing: the browser UI and roadmap D are too big to run without guessing, so nothing is runnable
+until broken down and explicitly marked ready. Agreed: the *task* as the unit (six fields: who it
+needs, words to read, expected cost, done check, scope, must-not); ready only on the user's word;
+no unready task delegated; no overlapping-scope tasks together; a wall rule for all agents; five
+agents (task-preparer, test-writer, worker, task-review, pre-merge as a script) chained by a saved
+workflow script because agents cannot call each other; Playwright for UI tests later; the merge gate
+moved to the ready mark, with the user still merging rule and process changes and reservations. The
+user asked that a big-picture document come first so every roadmap item can be placed. Three surveys
+(the public builder, the engine, the design notes) fed `notes/big-picture.md`: twelve parts with
+precedent / decided / built / open, a system diagram, a failure table, a roadmap placement table,
+collected open items. Found: five product parts with no roadmap item (validator, save model, new
+generator, library, hosting/deploy); the engine README stale; this repo's `mockups/` never existed —
+the ten March-2026 mockups live in `../atproto-app-builder/mockups/`. The user's UI picture recorded:
+flexible-width columns as the base, five columns (answers, requirements, data + reads, components,
+views), dialogs on top, traced lines, an overview mode, later a views-and-components diagram.
+Memory updated for the merge-gate rule. Next: corrections, then the task format and ready rule, then
+the task-preparer.
+
 ### 2026-09-05 — Typed inputs landed and merged; the pair propagated for three rulings; the process-efficiency discussion opened
 
 Two background agents, both on post-refactor engine main. The typed-inputs landing agent built DQ-69 +
