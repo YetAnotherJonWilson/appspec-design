@@ -68,11 +68,11 @@ blocks is still useful.
 
 **No Red is queued.** Engine main is `86886dd` (187 tests); the pair is propagated through typed
 inputs; #25 is `complete`; #24's **session two** (the value-list edit, expected wall) is runnable.
-**Next action: continue the process redesign from `notes/process-efficiency.md` § "Agreed
-2026-09-06".** `notes/big-picture.md` is corrected (step 0 done). Now write down the task format
-and the ready rule (step 1), then build the task-preparer agent and run it on roadmap D. Until the task format exists, **nothing is delegated to
-an agent**: the browser UI and roadmap D are agreed to be too big to run as they stand. The roadmap
-is not edited until the task format is written. Nothing else is blocked on a ruling.
+**Next action: step 2 of the process redesign** (`notes/process-efficiency.md` § "Agreed
+2026-09-06"): build the task-preparer agent and run it on roadmap D. It waits on the user accepting
+the task format and ready rule drafted 2026-09-07 in `notes/task-format.md` (a process change, so
+the user merges it). Until then **nothing is delegated to an agent** and the roadmap is not edited.
+Nothing else is blocked on a ruling.
 **Intake:** #26 (`apps/26-private-micro-communities.md`, the first *group* Spaces app; sequenced
 behind #23 or in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting
 the one-guess-at-a-time walkthrough; #23 still awaits reaction. Shared surfaces are written only at

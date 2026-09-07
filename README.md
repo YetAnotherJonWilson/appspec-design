@@ -27,21 +27,18 @@ review and a clean trial merge merges automatically, except changes to standing 
 (`decisions.md`, `wizard-flow.md`), to the process itself, or passed with reservations. Playwright is
 the browser-UI test tool once the UI exists.
 
-**Next action:** (1) write the task format and ready rule (the six fields and who marks ready,
-agreed 2026-09-06). Then (2) build the task-preparer and run it on roadmap D; (3) the four pipeline
-agents and the workflow script; (4) the run ledger. Step (0), the big-picture document, is done:
-**`notes/big-picture.md`** is the corrected map of the whole product (twelve parts, each with
-precedent / decided / built / open; a failure table; every roadmap item placed under a part). Its
-corrections today settled: direct editing of the map is a path alongside the questions, from the
-start or afterwards; the library lists components and AppSpec documents only with consent, and
-private storage means a Space on the person's own PDS, free. The strategy note
-(`~/.claude/plans/wizard-strategy/app-wizard-positioning.md`) was updated to match. New open items:
-how a hand-made change feeds back into the dialog flow; lexicons at the person's own domain;
-whether a private app can avoid publishing lexicons; private app hosting.
+**Next action:** the user accepts, edits, or sends back **`notes/task-format.md`** (drafted
+2026-09-07: one file per task under `tasks/`, the six fields, a one-screen cap on what the user must
+read to accept, and the ready rule: only the user marks `ready`). Then (2) build the task-preparer
+and run it on roadmap D; (3) the four pipeline agents and the workflow script; (4) the run ledger.
+Step (0), **`notes/big-picture.md`**, is done (twelve parts, each with precedent / decided / built /
+open; a failure table; every roadmap item placed under a part). Its open items: how a hand-made
+change feeds back into the dialog flow; lexicons at the person's own domain; whether a private app
+can avoid publishing lexicons; private app hosting.
 
-**Session tooling (2026-09-07):** a Stop hook (`.claude/settings.json` running
-`.claude/hooks/check-reply.py`) now rejects any final message to the user that breaks the writing
-rules (length, headers, arrows, coined words in `.claude/hooks/jargon.txt`) and asks for a rewrite.
+**Session tooling:** `.claude/settings.json` runs `.claude/hooks/remind-succinct.py` before each
+answer, adding a one-line reminder to keep replies succinct. It never blocks. The earlier blocking
+Stop hook was removed 2026-09-07 at the user's request (rewrites cost time, tokens, and context).
 
 Otherwise runnable, once tasks exist: #24's session two (the value-list edit, expected wall);
 #23 awaits reaction; #26–#27 await the one-guess-at-a-time walkthrough.

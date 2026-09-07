@@ -1,13 +1,12 @@
 {
   "hooks": {
-    "Stop": [
+    "UserPromptSubmit": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-reply.py\"",
-            "timeout": 15,
-            "statusMessage": "Checking reply against writing rules"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/remind-succinct.py\"",
+            "timeout": 5
           }
         ]
       }

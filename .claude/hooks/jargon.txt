@@ -1,4 +1,0 @@
-# Repo-coined words to keep out of messages to the user. One per line: label <TAB> regex (case-insensitive).
-# Add a line whenever a new coined word shows up.
-"lift" as a noun	\b(?:the|a|an|this|that|its)\s+lift\b|\bengine lift\b
-"wire" without a gloss	\bwir(?:e|ed|ing)\b

@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-07 (second session) — Task format drafted; blocking reply hook replaced
+
+Resumed from the queue: step 1 of the process redesign. Drafted `notes/task-format.md`: one file
+per task under `tasks/`, a status line, the six agreed fields plus a plain description of the work,
+a one-screen cap on acceptance reading, the ready rule (only the user marks ready; a later edit
+drops the task back to draft), running rules (no overlapping scopes at once, walls stop the worker,
+only the reviewer sets done), and an illustration built on roadmap D. Awaits the user's acceptance.
+
+The Stop hook from the morning session rejected one answer five times (its loop guard reset every
+retry). The user asked for it to go: it forced rewrites, wasted time and tokens, cluttered the
+terminal and context, for a negligible difference. Replaced by a UserPromptSubmit hook
+(`.claude/hooks/remind-succinct.py`) that adds a one-line succinctness reminder before each answer
+and never blocks; `check-reply.py` and `jargon.txt` deleted. Memory updated so hard limits are not
+reintroduced. No design decisions; nothing delegated.
+
 ### 2026-09-07 — Reply-check hook added; no design work
 
 Short session. The user asked why answers were running long two replies into a fresh session
