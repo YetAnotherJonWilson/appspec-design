@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-06._
+_Updated 2026-09-07._
 
 **The process is being redesigned; nothing is delegated to an agent until a task format exists.**
 Engine main is at `86886dd` (187 tests, 0 skipped); the canonical pair is in sync with the decisions
@@ -38,6 +38,10 @@ private storage means a Space on the person's own PDS, free. The strategy note
 (`~/.claude/plans/wizard-strategy/app-wizard-positioning.md`) was updated to match. New open items:
 how a hand-made change feeds back into the dialog flow; lexicons at the person's own domain;
 whether a private app can avoid publishing lexicons; private app hosting.
+
+**Session tooling (2026-09-07):** a Stop hook (`.claude/settings.json` running
+`.claude/hooks/check-reply.py`) now rejects any final message to the user that breaks the writing
+rules (length, headers, arrows, coined words in `.claude/hooks/jargon.txt`) and asks for a rewrite.
 
 Otherwise runnable, once tasks exist: #24's session two (the value-list edit, expected wall);
 #23 awaits reaction; #26–#27 await the one-guess-at-a-time walkthrough.

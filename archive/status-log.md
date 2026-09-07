@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-07 — Reply-check hook added; no design work
+
+Short session. The user asked why answers were running long two replies into a fresh session
+despite the standing short-answers rule; the answer was that no check fires at the moment of
+sending. Built one: a Stop hook (`.claude/settings.json` → `.claude/hooks/check-reply.py`) reads the
+transcript after each turn and blocks the stop when the final message breaks a writing rule (over
+120 words unless the first line starts with "Long answer:", headers, bold lead-ins, arrows,
+em-dashes, "load-bearing", noun-"ask", a step or decision id with no plain name before it, and the
+coined-word list in `.claude/hooks/jargon.txt`). At most two rewrites per turn, then it lets the
+message through with a warning. It fired on its own first target. No change to the queue, the
+decisions, or the pair; the next action is still step 1 of the process redesign (the task format
+and ready rule).
+
+
 ### 2026-09-06 (later) — The big-picture document corrected; library and privacy decisions revised
 
 The user read `notes/big-picture.md` and corrected it section by section. Section 1, 2, and 4.4 now
