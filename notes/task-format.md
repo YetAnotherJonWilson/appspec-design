@@ -16,7 +16,8 @@ it, and so a reviewer can tell mechanically whether it is finished.
 One file per task under `tasks/`, named `NN-short-name.md` (numbers never reused). The roadmap
 item it serves gets a one-line pointer to the task file; the roadmap keeps its prose. Finished
 and dropped tasks move to `archive/tasks/` at `/wrap-up`. `tasks/README.md` holds the index:
-one line per task, its status, and its scope, so overlap can be checked at a glance.
+one line per task, its status, its scope, and what it comes after, so overlap and ordering can
+be checked at a glance.
 
 ## The file
 
@@ -31,6 +32,9 @@ Serves: roadmap <letter or letter.number>, big-picture part <name>
 
 ## Needs
 nobody | the user alone | the user with the session
+
+## After
+none | task NN, task MM
 
 ## Reading
 <What the user must read to unblock or accept it, and about how many words.>
@@ -48,10 +52,13 @@ Estimated: <minutes>, <tokens>.   Actual: <filled in after the run>.
 <Directions the task is not allowed to take, and questions it must stop on instead of answering.>
 ```
 
-The six fields, and what each is for:
+The seven fields, and what each is for:
 
-- **Needs.** Who has to be present. Only a task that needs *nobody* is given to an agent. A task
+- **Needs.** Who has to be present. Only a task that needs _nobody_ is given to an agent. A task
   that needs the user is still a task; it is scheduled around a session, not a background run.
+- **After.** The tasks that must be `done` before this one starts, or `none`. An independent
+  task says `none` and waits only until no running task is working in the same files. A task in a
+  chain names the one before it.
 - **Reading.** The words the user must read, counted. This is the number the whole redesign
   exists to drive down. A task whose acceptance needs more than one screen (about 300 words)
   is not ready; break it down or narrow it.
@@ -68,14 +75,25 @@ The six fields, and what each is for:
 
 ## The ready rule
 
-A task is ready when all six fields are filled and the user has written `ready` with the date on
+A task is ready when all seven fields are filled and the user has written `ready` with the date on
 its Status line. Nobody else marks ready. Claude, or the task-preparer agent, drafts; the user
 edits, marks ready, or sends the draft back with a note. **No task is delegated to an agent
 unless it is marked ready.** A task that is edited after being marked ready goes back to `draft`.
 
+### Ordering
+
+`ready` means the user approved the task; whether it may start now is a separate check. A ready
+task starts when every task in its `After` line is `done` and no running task's scope overlaps.
+So a chain of five can be marked ready in one sitting: task 2 waits until the reviewer sets
+task 1 to `done`, then starts on its own, with no Status line edited by anyone but the user.
+Two guards keep a chain honest. A task's Work refers to the done-check outputs of the tasks it
+comes after, not to how they get done. And when the reviewer marks a task `done`, they look at
+every task that names it in `After` and send back to `draft` any whose Work no longer holds.
+
 ## Running and finishing
 
-- Before a ready task starts, check `tasks/README.md`: if a running task's scope overlaps, wait.
+- Before a ready task starts, check `tasks/README.md`: if a task in its `After` line is not
+  `done`, or a running task's scope overlaps, wait.
 - The worker that hits a wall (cannot finish inside scope and must-not) stops, writes what the
   wall is, and sets the status to `walled`. It does not push through.
 - The reviewer checks the done check, the scope, and the must-nots, and hands back at most
@@ -99,6 +117,9 @@ out of scope. Cite the schema section for every "covered".
 
 ## Needs
 nobody
+
+## After
+none
 
 ## Reading
 The rows classed "candidate for out of scope", about 150 words. The user rules on those; the
