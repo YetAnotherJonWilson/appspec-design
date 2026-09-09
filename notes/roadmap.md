@@ -307,6 +307,8 @@ even expressible) is the in-catalog cousin of the same question.
 
 **Blocked on:** nothing; runnable now as a read-only ledger.
 
+**Tasks:** `tasks/01-lexicon-ledger-first-pass.md` (draft), `tasks/02-appspec-to-lexicon-soundness.md` (draft), `tasks/03-published-lexicons-sample.md` (draft), `tasks/04-rule-on-out-of-scope-candidates.md` (draft)
+
 Walk the official atproto Lexicon specification's **record-schema constructs** and classify each
 as **covered / not yet forced / deliberately out of scope**, kept as a standing ledger like
 `notes/coverage-matrix.md`. Why: the example-driven method guarantees everything the schema *has*

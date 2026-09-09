@@ -10,16 +10,17 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-07._
+_Updated 2026-09-08._
 
-**The process is being redesigned; nothing is delegated to an agent until a task format exists.**
+**The process is being redesigned; the task format and the task-preparer agent exist, four draft
+tasks await the user's review, and nothing is delegated to an agent until a task is marked ready.**
 Engine main is at `86886dd` (187 tests, 0 skipped); the canonical pair is in sync with the decisions
 as of 2026-09-05; the decisions queue is empty; no trial worktrees remain.
 
 **What was agreed 2026-09-06** (`notes/process-efficiency.md` § "Agreed 2026-09-06"): the unit of
-background work is a *task* with six fields (who it needs, words the user must read, expected cost,
-done check, scope, must-not); a task is ready only when the user says so, and nothing unready is
-delegated. Tasks with overlapping scope never run together. Every agent stops at a wall and reports
+background work is a *task* with seven fields (who it needs, what it comes after, words the user
+must read, expected cost, done check, scope, must-not); a task is ready only when the user says so,
+and nothing unready is delegated. Tasks with overlapping scope never run together. Every agent stops at a wall and reports
 it. Five agents are to be built: task-preparer, test-writer, worker, task-review, and a pre-merge
 *script*; a saved workflow script chains them per task, since agents cannot call each other. The
 merge gate moves to the front: the user's ready mark is the intent check, and a task that passes
@@ -27,10 +28,16 @@ review and a clean trial merge merges automatically, except changes to standing 
 (`decisions.md`, `wizard-flow.md`), to the process itself, or passed with reservations. Playwright is
 the browser-UI test tool once the UI exists.
 
-**Next action:** the user accepts, edits, or sends back **`notes/task-format.md`** (drafted
-2026-09-07: one file per task under `tasks/`, the six fields, a one-screen cap on what the user must
-read to accept, and the ready rule: only the user marks `ready`). Then (2) build the task-preparer
-and run it on roadmap D; (3) the four pipeline agents and the workflow script; (4) the run ledger.
+**Next action: the user reviews the first drafted tasks.** Step (2) ran 2026-09-08: the
+`task-preparer` agent (`.claude/agents/task-preparer.md`, a process change the user merges) broke
+roadmap D, the lexicon-coverage audit, into four draft tasks under `tasks/` (index `tasks/README.md`;
+one Tasks pointer line under D in the roadmap): the construct ledger; AppSpec-to-lexicon soundness
+checks; Bluesky's record lexicons measured against the ledger; and the user's ruling on out-of-scope
+candidates. No walls; product judgment is fenced into each task's Must-not. The user edits, marks
+`ready`, or sends back. Step (1), **`notes/task-format.md`**, was accepted 2026-09-07 (one file per
+task, seven fields, a one-screen reading cap, the ready rule, and the ordering rule: a ready task
+starts on its own once its `After` tasks are `done` and no running task shares its files). Then (3)
+the four pipeline agents and the workflow script; (4) the run ledger.
 Step (0), **`notes/big-picture.md`**, is done (twelve parts, each with precedent / decided / built /
 open; a failure table; every roadmap item placed under a part). Its open items: how a hand-made
 change feeds back into the dialog flow; lexicons at the person's own domain; whether a private app

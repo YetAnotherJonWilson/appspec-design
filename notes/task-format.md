@@ -1,7 +1,7 @@
 # The task format and the ready rule
 
 _Drafted 2026-09-07 (process redesign step 1, `notes/process-efficiency.md` § "Agreed
-2026-09-06"). Awaits the user's acceptance. Changing this file is a change to the process
+2026-09-06"); accepted by the user 2026-09-07. Changing this file is a change to the process
 itself, so the user merges it._
 
 ## What a task is

@@ -56,6 +56,31 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-08 — Task-preparer agent built and run on roadmap D
+
+Step 2 of the process redesign. Drafted `.claude/agents/task-preparer.md`: takes one roadmap item,
+reads the task format, the item, its big-picture part, the decisions and open questions it touches,
+and the existing tasks; writes draft task files with all seven fields, non-overlapping scopes, and
+judgment fenced into Must-not; reports a one-screen card; never marks ready or does the work. Ran it
+(as a general-purpose agent, since new agent files register only at session start) on roadmap D.
+Result: `tasks/01`–`04` (ledger first pass; soundness samples validated with the sibling repo's
+installed `@atproto/lexicon`; Bluesky's 17 record lexicons counted against the ledger; the user's
+ruling on out-of-scope candidates), `tasks/README.md`, and one Tasks line under D in the roadmap.
+No walls reported. Cost of the run: about 93k tokens, 7 minutes, 18 tool calls. Nothing marked
+ready; nothing committed; last session's wrap-up edits also remain uncommitted for the user.
+
+### 2026-09-07 (third session) — Task format accepted with an ordering field
+
+Short session. The user asked how tasks under one roadmap item can be ordered (task 2 after
+task 1) while independent tasks under the same item wait on nothing. Added a seventh field,
+`After`, to `notes/task-format.md`, and an "Ordering" rule under the ready rule: `ready` stays
+the user's approval; a ready task starts once every task in its `After` line is `done` and no
+running task shares its files, so a whole chain can be marked ready at once with no Status line
+edited by anyone but the user. Two guards: a task's Work refers to earlier tasks' done-check
+outputs, not to how they get done; and when the reviewer marks a task done, dependents whose Work
+no longer holds go back to draft. The user merged the file (`1479b7f`, "finalizing task format"),
+which closes step 1 of the process redesign. No design decisions; nothing delegated.
+
 ### 2026-09-07 (second session) — Task format drafted; blocking reply hook replaced
 
 Resumed from the queue: step 1 of the process redesign. Drafted `notes/task-format.md`: one file

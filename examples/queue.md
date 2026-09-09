@@ -68,11 +68,14 @@ blocks is still useful.
 
 **No Red is queued.** Engine main is `86886dd` (187 tests); the pair is propagated through typed
 inputs; #25 is `complete`; #24's **session two** (the value-list edit, expected wall) is runnable.
-**Next action: step 2 of the process redesign** (`notes/process-efficiency.md` § "Agreed
-2026-09-06"): build the task-preparer agent and run it on roadmap D. It waits on the user accepting
-the task format and ready rule drafted 2026-09-07 in `notes/task-format.md` (a process change, so
-the user merges it). Until then **nothing is delegated to an agent** and the roadmap is not edited.
-Nothing else is blocked on a ruling.
+**Next action: the user reviews the four draft tasks for roadmap D** (`tasks/01`–`04`, index at
+`tasks/README.md`, drafted 2026-09-08 by the new `task-preparer` agent per `notes/task-format.md`):
+edit, mark `ready` with the date, or send back with a note. Until a task is ready **nothing is
+delegated to an agent**. One point to settle first: task 02 reads the lexicon validator in place
+from `../atproto-app-builder/node_modules`; if that is unwanted it needs a different done check.
+The agent definition (`.claude/agents/task-preparer.md`) is a process change the user merges.
+After the review: **step 3** of the redesign (`notes/process-efficiency.md` § "Agreed
+2026-09-06"), the four pipeline agents and the workflow script; then (4) the run ledger.
 **Intake:** #26 (`apps/26-private-micro-communities.md`, the first *group* Spaces app; sequenced
 behind #23 or in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting
 the one-guess-at-a-time walkthrough; #23 still awaits reaction. Shared surfaces are written only at
