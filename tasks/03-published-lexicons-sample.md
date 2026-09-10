@@ -1,6 +1,6 @@
 # Task 03 — Bluesky's record lexicons, measured against the ledger
 
-Status: draft
+Status: ready 2026-09-09, by the user
 Serves: roadmap D, big-picture part 4.8 "Data types and lexicons"
 
 ## Work

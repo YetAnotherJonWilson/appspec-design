@@ -13,7 +13,7 @@ public repo until it is deliberately promoted.
 _Updated 2026-09-09._
 
 **Task 01 is `done`: the first task through the new process, run, reviewed, and its four
-reservations ruled. Tasks 02 and 03 wait only on the user's `ready` mark.** Engine main is at
+reservations ruled. Tasks 02 and 03 are `ready` and can run in parallel.** Engine main is at
 `86886dd` (187 tests, 0 skipped); the canonical pair is in sync with the decisions as of
 2026-09-05; the decisions queue is empty; no trial worktrees remain.
 
@@ -33,8 +33,8 @@ judgment call set the status `review (with reservations)` and add one line each 
 closed while that section is non-empty. Rule: `notes/task-format.md` § "Running and finishing",
 Reservations; gate: `examples/queue.md` exit checklist step 5 and `.claude/commands/wrap-up.md`.
 
-**Next action: the user commits, then marks tasks 02 and 03 `ready`** (both wait on 01 only;
-their scopes do not overlap, so they can run together). Task 02 inherits two
+**Next action: the user commits, then tasks 02 and 03 run** (both marked `ready` 2026-09-09;
+their scopes do not overlap, so they run together). Task 02 inherits two
 soundness questions from the ledger: the schema maps `number` to "integer/number" but the spec
 has no `number` type, and AppSpec's `enum` emits `knownValues` rather than the spec's closed
 `enum`; task 02 records a failure as a finding, never fixes it. After that, **step 3** of the

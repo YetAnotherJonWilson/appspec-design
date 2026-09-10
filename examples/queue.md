@@ -68,11 +68,11 @@ blocks is still useful.
 
 **No Red is queued.** Engine main is `86886dd` (187 tests); the pair is propagated through typed
 inputs; #25 is `complete`; #24's **session two** (the value-list edit, expected wall) is runnable.
-**Next action: the user commits, then marks tasks 02 and 03 `ready`** (index `tasks/README.md`).
+**Next action: the user commits, then tasks 02 and 03 run** (index `tasks/README.md`).
 Task 01 is `done` (reviewed 2026-09-09; its four reservations ruled, *Needs your eye* empty):
 `notes/lexicon-ledger.md` has 59 rows (18 covered, 35 not yet forced, 6 candidate) and
-`scripts/check-lexicon-ledger.sh` exits 0. Tasks 02 and 03 wait on 01 only and are `draft`;
-marking them `ready` lets both run in parallel (their scopes do not overlap). Task 02's flagged
+`scripts/check-lexicon-ledger.sh` exits 0. Tasks 02 and 03 were marked `ready` 2026-09-09 and
+run in parallel (their scopes do not overlap). Task 02's flagged
 inputs: the schema maps `number` to "integer/number" but the spec has no `number` type, and
 AppSpec's `enum` emits `knownValues`, not the spec's closed `enum`. Then **step 3** of the redesign (`notes/process-efficiency.md` § "Agreed
 2026-09-06"): the pipeline agents, of which the reviewer is the one that removes the user as the

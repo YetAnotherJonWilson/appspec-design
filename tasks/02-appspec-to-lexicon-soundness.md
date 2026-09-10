@@ -1,6 +1,6 @@
 # Task 02 — Every AppSpec field kind compiles to a valid lexicon
 
-Status: draft
+Status: ready 2026-09-09, by the user
 Serves: roadmap D, big-picture part 4.8 "Data types and lexicons"
 
 ## Work
