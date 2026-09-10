@@ -24,7 +24,7 @@ be checked at a glance.
 ```
 # Task NN — <title>
 
-Status: draft | ready <date, by the user> | running | review | walled | done | dropped
+Status: draft | ready <date, by the user> | running | review | review (with reservations) | walled | done | dropped
 Serves: roadmap <letter or letter.number>, big-picture part <name>
 
 ## Work
@@ -100,6 +100,14 @@ every task that names it in `After` and send back to `draft` any whose Work no l
   twice. The third failure is a wall.
 - `done` is set only by the reviewer, after the trial merge passes. The actual cost is filled in
   at the same time.
+- **Reservations.** A worker or reviewer that finishes with a judgment call the user should see
+  (a classification it was unsure of, a choice the task left open, a finding that touches a later
+  task) does two things: sets the status to `review (with reservations)` instead of `review`, and
+  adds one line per item to the *Needs your eye* section at the top of `tasks/README.md`: task
+  number, the question in plain words, and the file and line it concerns. Nothing else records
+  these; a report in chat does not count. The user clears a line by deleting it, after ruling or
+  deciding it needs no ruling. `/wrap-up` refuses to call the session closed while the section is
+  non-empty, and names it in the resume text, so the lines are seen before anything is committed.
 
 ## Illustration (not a real task file)
 

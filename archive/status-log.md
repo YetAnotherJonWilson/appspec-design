@@ -56,6 +56,34 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-09 — Task 01 reviewed and done; four reservations ruled
+
+The user reviewed task 01 with Claude: ran `scripts/check-lexicon-ledger.sh` (exit 0) and ruled
+on the four *Needs your eye* lines. (1) The `union open` row: first collapsed into one `union`
+row, then restored once it was clear a ruling against open unions needs its own row so it can be
+made without ruling out unions as a whole; the split stands, with the note now saying what such a
+ruling would and would not affect. (2) The `bytes` size-limit rows fall with `bytes`; accepted.
+(3) `at-uri` and `did` formats reclassed from covered to not yet forced: only the framework's
+`provenance` field emits them, no user-pickable field kind does, so "covered" hid a gap. (4)
+Record keys stay covered via `cardinality`; the generation direction is task 02's. Ledger now 18
+covered / 35 not yet forced / 6 candidate. Task 01 set `done`, actual cost 20 min / 95k tokens.
+Tasks 02–04 checked; none of their Work depends on what changed. Nothing committed at wrap-up.
+
+### 2026-09-08/09 — First task run end to end; reservations rule added
+
+Task 01 (lexicon construct ledger, roadmap D) was marked `ready` by the user 2026-09-08 and run
+by a worker agent: `notes/lexicon-ledger.md` (59 rows: 20 covered, 33 not yet forced, 6 candidate
+for out of scope) and `scripts/check-lexicon-ledger.sh` (exits 0; verified to fail on a broken
+copy). Cost about 20 min / 95k tokens against an estimate of 25 / 250k. Status set to
+`review (with reservations)`; the worker's four judgment calls (the `union open` row, the `bytes`
+constraint rows, `at-uri`/`did` covered only via `provenance`, record keys covered via
+`cardinality`) are listed under *Needs your eye* in `tasks/README.md`. Two soundness questions
+(`number` has no spec type; `enum` emits `knownValues`) pass to task 02 as inputs, not blockers.
+The user observed that with no review agent they are the bottleneck on every chain, and that
+flagged items had no standing home. 2026-09-09: the Reservations rule was added to
+`notes/task-format.md`, the *Needs your eye* section to `tasks/README.md`, and the non-empty
+gate to the exit checklist and `/wrap-up`. Nothing committed; the user merges the process change.
+
 ### 2026-09-08 — Task-preparer agent built and run on roadmap D
 
 Step 2 of the process redesign. Drafted `.claude/agents/task-preparer.md`: takes one roadmap item,

@@ -145,7 +145,7 @@ the user corrects it. (1) Write down the task format and ready rule. (2) Build t
 run it on the lexicon audit as the first case. (3) Write the four pipeline agents and the workflow
 script. (4) Ledger; backfill.
 
-**In progress:** step 0 done 2026-09-06 (`notes/big-picture.md` corrected). Next: step 1, the task format and ready rule.
+**In progress:** steps 0–2 done (big picture 2026-09-06; task format 2026-09-07; task-preparer built and run 2026-09-08). Task 01 ran end to end 2026-09-08. Next: step 3, the pipeline agents, starting with task-review.
 
 ## Standing feedback that applies to this work (from memory, restated)
 

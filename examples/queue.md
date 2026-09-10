@@ -68,18 +68,19 @@ blocks is still useful.
 
 **No Red is queued.** Engine main is `86886dd` (187 tests); the pair is propagated through typed
 inputs; #25 is `complete`; #24's **session two** (the value-list edit, expected wall) is runnable.
-**Next action: the user reviews the four draft tasks for roadmap D** (`tasks/01`–`04`, index at
-`tasks/README.md`, drafted 2026-09-08 by the new `task-preparer` agent per `notes/task-format.md`):
-edit, mark `ready` with the date, or send back with a note. Until a task is ready **nothing is
-delegated to an agent**. One point to settle first: task 02 reads the lexicon validator in place
-from `../atproto-app-builder/node_modules`; if that is unwanted it needs a different done check.
-The agent definition (`.claude/agents/task-preparer.md`) is a process change the user merges.
-After the review: **step 3** of the redesign (`notes/process-efficiency.md` § "Agreed
-2026-09-06"), the four pipeline agents and the workflow script; then (4) the run ledger.
+**Next action: the user commits, then marks tasks 02 and 03 `ready`** (index `tasks/README.md`).
+Task 01 is `done` (reviewed 2026-09-09; its four reservations ruled, *Needs your eye* empty):
+`notes/lexicon-ledger.md` has 59 rows (18 covered, 35 not yet forced, 6 candidate) and
+`scripts/check-lexicon-ledger.sh` exits 0. Tasks 02 and 03 wait on 01 only and are `draft`;
+marking them `ready` lets both run in parallel (their scopes do not overlap). Task 02's flagged
+inputs: the schema maps `number` to "integer/number" but the spec has no `number` type, and
+AppSpec's `enum` emits `knownValues`, not the spec's closed `enum`. Then **step 3** of the redesign (`notes/process-efficiency.md` § "Agreed
+2026-09-06"): the pipeline agents, of which the reviewer is the one that removes the user as the
+bottleneck on chains; then (4) the run ledger.
 **Intake:** #26 (`apps/26-private-micro-communities.md`, the first *group* Spaces app; sequenced
 behind #23 or in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting
 the one-guess-at-a-time walkthrough; #23 still awaits reaction. Shared surfaces are written only at
-`/wrap-up`, gated by `scripts/check-queue-status.sh`. Roadmap D stays on the table.
+`/wrap-up`, gated by `scripts/check-queue-status.sh`.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question —
 e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant
@@ -145,8 +146,10 @@ is the ratifier.
    `scripts/check-queue-status.sh` — a DRIFT means a working session advanced an app whose Slate
    row is stale; fix the row (this step is the shared surfaces' only writer, `ideas/README.md`).
    Then confirm the README resume path + *Next up* alone reconstruct what a handoff note would say.
-   If either fails, a step above is unfinished — complete it, or record the gap knowingly,
-   before stopping.
+   Then read *Needs your eye* at the top of `tasks/README.md`: if it holds any line, the session
+   is **not closed** — say so, name the section in the README's next action, and stop there; only
+   the user clears lines. If any check fails, a step above is unfinished — complete it, or record
+   the gap knowingly, before stopping.
 
 ## Coverage debt (what the slate must still demonstrate)
 

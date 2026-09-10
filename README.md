@@ -10,45 +10,50 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-08._
+_Updated 2026-09-09._
 
-**The process is being redesigned; the task format and the task-preparer agent exist, four draft
-tasks await the user's review, and nothing is delegated to an agent until a task is marked ready.**
-Engine main is at `86886dd` (187 tests, 0 skipped); the canonical pair is in sync with the decisions
-as of 2026-09-05; the decisions queue is empty; no trial worktrees remain.
+**Task 01 is `done`: the first task through the new process, run, reviewed, and its four
+reservations ruled. Tasks 02 and 03 wait only on the user's `ready` mark.** Engine main is at
+`86886dd` (187 tests, 0 skipped); the canonical pair is in sync with the decisions as of
+2026-09-05; the decisions queue is empty; no trial worktrees remain.
+
+**Where task 01 stands (reviewed 2026-09-09).** `notes/lexicon-ledger.md` holds 59 rows (18
+covered, 35 not yet forced, 6 candidate for out of scope); `scripts/check-lexicon-ledger.sh` exits
+0. The user ruled on the four reservations: the `union open` row stays as a separate candidate so
+open unions can be ruled on without touching unions as a whole; the `bytes` size-limit rows fall
+with `bytes`; the `at-uri` and `did` formats were reclassed from covered to not yet forced, since
+no user-pickable field kind produces them (only the framework's `provenance` field does); the
+record-key rows stay covered, with the generation direction left to task 02. Actual cost 20 min /
+95k tokens. Nothing is committed. The review took a working session with the user; the missing
+`task-review` agent is the piece that removes the user as the bottleneck on task chains.
+
+**Process change made 2026-09-09 (the user merges).** Workers and reviewers that finish with a
+judgment call set the status `review (with reservations)` and add one line each to a new
+*Needs your eye* section at the top of `tasks/README.md`; `/wrap-up` will not call a session
+closed while that section is non-empty. Rule: `notes/task-format.md` § "Running and finishing",
+Reservations; gate: `examples/queue.md` exit checklist step 5 and `.claude/commands/wrap-up.md`.
+
+**Next action: the user commits, then marks tasks 02 and 03 `ready`** (both wait on 01 only;
+their scopes do not overlap, so they can run together). Task 02 inherits two
+soundness questions from the ledger: the schema maps `number` to "integer/number" but the spec
+has no `number` type, and AppSpec's `enum` emits `knownValues` rather than the spec's closed
+`enum`; task 02 records a failure as a finding, never fixes it. After that, **step 3** of the
+redesign (`notes/process-efficiency.md` § "Agreed 2026-09-06"): the test-writer, worker,
+task-review and pre-merge pieces plus the workflow script; then (4) the run ledger.
 
 **What was agreed 2026-09-06** (`notes/process-efficiency.md` § "Agreed 2026-09-06"): the unit of
-background work is a *task* with seven fields (who it needs, what it comes after, words the user
-must read, expected cost, done check, scope, must-not); a task is ready only when the user says so,
-and nothing unready is delegated. Tasks with overlapping scope never run together. Every agent stops at a wall and reports
-it. Five agents are to be built: task-preparer, test-writer, worker, task-review, and a pre-merge
-*script*; a saved workflow script chains them per task, since agents cannot call each other. The
-merge gate moves to the front: the user's ready mark is the intent check, and a task that passes
-review and a clean trial merge merges automatically, except changes to standing rules
-(`decisions.md`, `wizard-flow.md`), to the process itself, or passed with reservations. Playwright is
-the browser-UI test tool once the UI exists.
-
-**Next action: the user reviews the first drafted tasks.** Step (2) ran 2026-09-08: the
-`task-preparer` agent (`.claude/agents/task-preparer.md`, a process change the user merges) broke
-roadmap D, the lexicon-coverage audit, into four draft tasks under `tasks/` (index `tasks/README.md`;
-one Tasks pointer line under D in the roadmap): the construct ledger; AppSpec-to-lexicon soundness
-checks; Bluesky's record lexicons measured against the ledger; and the user's ruling on out-of-scope
-candidates. No walls; product judgment is fenced into each task's Must-not. The user edits, marks
-`ready`, or sends back. Step (1), **`notes/task-format.md`**, was accepted 2026-09-07 (one file per
-task, seven fields, a one-screen reading cap, the ready rule, and the ordering rule: a ready task
-starts on its own once its `After` tasks are `done` and no running task shares its files). Then (3)
-the four pipeline agents and the workflow script; (4) the run ledger.
-Step (0), **`notes/big-picture.md`**, is done (twelve parts, each with precedent / decided / built /
-open; a failure table; every roadmap item placed under a part). Its open items: how a hand-made
-change feeds back into the dialog flow; lexicons at the person's own domain; whether a private app
-can avoid publishing lexicons; private app hosting.
+background work is a *task* with seven fields; a task is ready only when the user says so, and
+nothing unready is delegated; tasks with overlapping scope never run together; every agent stops
+at a wall. The merge gate is at the front: the user's ready mark is the intent check, and a task
+that passes review and a clean trial merge merges automatically, except changes to standing rules,
+to the process itself, or passed with reservations. Step (0) `notes/big-picture.md` and step (1)
+`notes/task-format.md` are done; step (2) the `task-preparer` agent is built and has run once.
 
 **Session tooling:** `.claude/settings.json` runs `.claude/hooks/remind-succinct.py` before each
-answer, adding a one-line reminder to keep replies succinct. It never blocks. The earlier blocking
-Stop hook was removed 2026-09-07 at the user's request (rewrites cost time, tokens, and context).
+answer, adding a one-line reminder to keep replies succinct. It never blocks.
 
-Otherwise runnable, once tasks exist: #24's session two (the value-list edit, expected wall);
-#23 awaits reaction; #26–#27 await the one-guess-at-a-time walkthrough.
+Otherwise runnable: #24's session two (the value-list edit, expected wall); #23 awaits reaction;
+#26–#27 await the one-guess-at-a-time walkthrough.
 
 - **Examples:** #1–#18, #20–#22, and #25 `complete`; #19 retired `out-of-scope` (DQ-44). #23
   `draft proposal`. #24 `in-progress` (round 4 emitted 2026-09-04, canonical; session two next).

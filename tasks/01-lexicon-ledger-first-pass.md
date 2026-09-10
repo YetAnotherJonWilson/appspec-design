@@ -1,6 +1,6 @@
 # Task 01 — Lexicon construct ledger, first pass
 
-Status: draft
+Status: done — marked ready 2026-09-08 by the user; worker finished 2026-09-08; reviewed 2026-09-09, four reservations ruled (union split kept; byte limits fall with bytes; at-uri and did reclassed not yet forced; record keys stay covered)
 Serves: roadmap D, big-picture part 4.8 "Data types and lexicons"
 
 ## Work
@@ -62,7 +62,7 @@ The rows classed "candidate for out of scope", with their Note column: about 150
 rest of the ledger is reference.
 
 ## Cost
-Estimated: 25 minutes, 250k tokens.   Actual: —
+Estimated: 25 minutes, 250k tokens.   Actual: 20 minutes, 95k tokens.
 
 ## Done check
 `sh scripts/check-lexicon-ledger.sh` exits 0. In addition, a reviewer checks yes/no: does the
