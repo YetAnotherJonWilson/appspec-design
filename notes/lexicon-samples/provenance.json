@@ -3,7 +3,7 @@
     {
       "lexicon": 1,
       "id": "place.starting.sample.provenance",
-      "description": "AppSpec kind provenance: object {sourceUri: string (at-uri), author: string (did)}, written inline, on the reserved _source field.",
+      "description": "AppSpec kind provenance: ref to #_source, the object {sourceUri: string (at-uri), author: string (did)} as a named definition in the same document, on the reserved _source field (task 06).",
       "defs": {
         "main": {
           "type": "record",
@@ -15,22 +15,26 @@
             ],
             "properties": {
               "_source": {
-                "type": "object",
-                "required": [
-                  "sourceUri",
-                  "author"
-                ],
-                "properties": {
-                  "sourceUri": {
-                    "type": "string",
-                    "format": "at-uri"
-                  },
-                  "author": {
-                    "type": "string",
-                    "format": "did"
-                  }
-                }
+                "type": "ref",
+                "ref": "#_source"
               }
+            }
+          }
+        },
+        "_source": {
+          "type": "object",
+          "required": [
+            "sourceUri",
+            "author"
+          ],
+          "properties": {
+            "sourceUri": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "author": {
+              "type": "string",
+              "format": "did"
             }
           }
         }

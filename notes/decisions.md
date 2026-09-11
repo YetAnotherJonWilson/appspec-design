@@ -96,6 +96,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-03 — DQ-71: a parameter-relative follow slot — `inputFollows: { field, transitive, reciprocal?, dedupeBy? }` on a read that takes an `input`: the corpus starts at the selected record and follows its own reference (or list-of-reference) field forward to records of its kind, through chains, a link counting only where the reached record points back, gathered records deduplicated at read time; the slot is machine-readable and generic (app nouns stay in the AppSpec), prose behind a reference is right only for externally answered reads; a `list-of-reference` field kind enters; the DQ-60 revisit door widens to set the slot and reword the description (the existing query is revised, never twinned); the choice list shows self-links under two role headers; lands on the reads-refactor branch, not v0 main
 - 2026-09-03 — The reads refactor: implementation trial reviewed and ruled a GO — the identity question and the tombstone gate exempt reads answered by an external contract; a read with no `reads[]` entry means the whole own collection, client-answered; derived output does not trigger the identity question; `servedBy`/`method` optional on an external contract; slot names `reads[]` / `readIds` / revisit-read; the caller-owned scope check is structural (never written AND network-returned = someone else's data); the tombstone late door and procedures recorded as open, not fixed; DQ-71 applied on the refactor branch so both land on engine main together
 - 2026-09-04 — DQ-69 + DQ-70 ruled together: **typed inputs** — a read, component, or view declares named, typed inputs (a record type, one value of a fixed-value field, or a fixed list), each with an optional **live source** (the existing `parameterizes` connection, do-ui only, now naming the input it fills) and an optional **starting source** (a saved record's field, or a constant); a gathered read may **return several types as one list**, carry a **per-row facet** (count/authors of a second type pointing at the row), and **declare its sort** (field + direction); #25 gains `createdAt` on both post types and a division picker; field-value input candidates narrowed to enum/reference fields; DQ-70's three options moot as framed; lands on engine main (post-refactor) via a worktree, then one propagation pass with the refactor pair
+- 2026-09-11 — Lexicon audit rulings (task 04): `bytes` (with its size limits), `cid-link`, and `unknown` ruled **out of scope** (the DQ-44 boundary posture applied to data); `union open` ruled **not yet forced**, with the emit-vs-consume split noted for the example that forces it; `date` keeps `string`+`format: datetime` (a full timestamp), a calendar date with no time is a plain `string` with no format, and whether that deserves its own kind waits for an example; to apply: the `date` sample and ledger row, one clause in the mapping comment, the seven published-field class cells and their counts
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5316,3 +5317,82 @@ pointing field. Also accepted: the coverage axis A7 renamed to the read vocabula
 Bluesky follows tick `reads:self`. Known door, unforced: a free-text value cannot be a typed input
 (point 8), so a server-side search term has no expression; a component-side search keeps the bare edge.
 #25 re-driven whole and #24 round 4 to emission (`notes/trials/typed-inputs/landing.md`).
+
+## 2026-09-11 — Lexicon audit rulings (task 04): bytes, cid-link, and unknown are out of scope; open union is not yet forced; a date is a datetime, and a calendar-only date is a plain string
+
+**Context.** Task 04 (`archive/tasks/04-rule-on-out-of-scope-candidates.md`) is the ruling step of
+the lexicon-coverage audit (roadmap D). Tasks 01 to 03 and 05 built `notes/lexicon-ledger.md`: every
+record-schema construct in the atproto Lexicon specification classed against AppSpec's vocabulary,
+whether each AppSpec field kind compiles to a valid lexicon, and how often Bluesky's nineteen
+published record lexicons use each construct. Four constructs were classed *candidate for out of
+scope* — the ledger's author thought the user might rule them out for good rather than wait for an
+example to force them — and the soundness check left one failure not covered by the 2026-09-10
+rulings (task 02's review): a date-only value. The user ruled on 2026-09-11, one construct at a time,
+under one question: *would keeping the construct let a wizard user build something they could not
+build otherwise?*
+
+**Resolution — RESOLVED.**
+
+1. **`unknown` — out of scope.** A field that may hold any object. Keeping it would let a record
+   carry a slot that accepts anything — an extension point for other apps or future versions — but
+   the wizard could neither build a form over it nor render it beyond raw JSON, so the generated app
+   could store the slot and hand it back, never let its own users enter or see it. Everything a user
+   can name in words already gets a typed field. Used by 0 of Bluesky's 83 sampled record fields.
+2. **`cid-link` — out of scope.** A pointer to content by hash alone, with no address. The two
+   things a user can point at are records and uploaded files, and AppSpec already covers both with
+   pointers that carry the hash *and* what the hash lacks: `reference` (a strong ref: address plus
+   hash) and `blob` (hash plus media type and size, which is also what keeps the file alive on its
+   server). A bare hash to a file would dangle; a bare hash to off-network content (IPFS) is
+   nothing the generated app could fetch. No input path exists either — a user obtains a hash only
+   from a record or file the wizard already handles. Used by 0 of 83 (it appears only inside blob
+   refs, which `blob` covers).
+3. **`bytes` — out of scope**, and its `minLength` / `maxLength` bounds fall with it. Binary data
+   inside the record rather than as an uploaded file: it travels with the record, under its
+   signature, through sync and the firehose, with no separate upload — and pays for it in record
+   size, which hosting servers cap. Anything a user picks with a file chooser is a `blob`; what is
+   left (signatures, keys, compact encodings) is nothing a user would type into a form or the app
+   would display. Used by 0 of 83.
+4. **`union open` — not yet forced.** A union whose member list may grow after publication, so a
+   reader must skip a tag it has never seen (a closed union rejects it). For what the wizard *emits*
+   the open flag buys little, since the wizard generates both writer and reader and a later version
+   can regenerate a longer closed list — at the cost, noted and accepted as a question for later,
+   that copies of the old version then reject the new records rather than skipping them, and that
+   adding to a closed union is a breaking schema change under the lexicon evolution rules. For what
+   the wizard *consumes* (the `existing-lexicon` path, DQ-19) the construct matters now: seven of
+   Bluesky's 83 fields are open unions — the self-labels field on profile, feed generator, post,
+   list, and labeler service, and the embed field on post (six members: images, video, gallery,
+   link card, quoted post, quote with media) and on status. Ruled out, a wizard-built Bluesky client
+   could show a post's text but never its images, links, or quotes. Reading an open union does not
+   require authoring one (a reader treats it as the closed set it knows and ignores the rest, as
+   every Bluesky client does), so the ruling that forces it may split emit from consume; nothing is
+   split today. The `union` and `union closed` rows are unaffected (also not yet forced).
+5. **`date` — the mapping stands; a calendar-only date is a plain string.** The `datetime` format
+   demands a full timestamp with a timezone, and no lexicon string format means a calendar date.
+   So: the `date` kind keeps `string` + `format: datetime` and stores a full timestamp (a user
+   picking a day gets midnight in their timezone or UTC); the soundness sample failed only because
+   its example value was a bare date, and the fix is to change that value. A calendar date with no
+   time is stored as a plain `string` with no format — ISO dates sort correctly as strings, so lists
+   and ordering behave; the cost is that nothing validates the value at the repository. Whether a
+   calendar-only date deserves its own field kind, or is the `text` kind with guidance in the
+   wizard, waits for an example app that needs one (the accrete-from-examples rule). The long-deferred
+   separate `datetime` kind (OQ-flow-2) is moot: the `date` kind now stores a full timestamp, so
+   the schema comment's deferral note is removed.
+
+**Posture.** Points 1 to 3 apply the DQ-44 boundary posture to data: the construct stays outside
+the wizard's vocabulary for good, not until an example asks. Reopening one takes a new ruling, not
+an example.
+
+### To apply
+
+- `notes/lexicon-ledger.md` § "Lexicon to AppSpec" — the six ruled rows' Class and Note cells
+  (done 2026-09-11, this task).
+- `notes/lexicon-samples/date.json` — example value to a full timestamp; then
+  `notes/lexicon-ledger.md` § "AppSpec to lexicon", the `date` row (Passes, Finding) and the
+  section intro's failure count (stale since task 06 as well). One small task, needs nobody.
+- `schema/v0.md`, the "Maps to lexicon at generation" comment — one added clause: a calendar date
+  with no time is a plain `string` with no format, no kind of its own until an example forces one.
+  Same task; the user merges (canonical pair).
+- `notes/lexicon-published-fields.md` — the seven `union open` Class cells from *candidate for out
+  of scope* to *not yet forced*, and the counts table in `notes/lexicon-ledger.md` § "Published
+  lexicons sampled" (Candidate 7 → 0, Not yet forced 42 → 49). Same task or its own.
+- `notes/roadmap.md` D — the audit's ruling step is done; at wrap-up.

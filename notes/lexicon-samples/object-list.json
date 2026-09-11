@@ -3,7 +3,7 @@
     {
       "lexicon": 1,
       "id": "place.starting.sample.objectList",
-      "description": "AppSpec kind object-list: array of object, the one-level item object written inline.",
+      "description": "AppSpec kind object-list: array of ref to #stepsItem, the one-level item object as a named definition in the same document (task 06).",
       "defs": {
         "main": {
           "type": "record",
@@ -17,20 +17,24 @@
               "steps": {
                 "type": "array",
                 "items": {
-                  "type": "object",
-                  "required": [
-                    "text"
-                  ],
-                  "properties": {
-                    "text": {
-                      "type": "string"
-                    },
-                    "done": {
-                      "type": "boolean"
-                    }
-                  }
+                  "type": "ref",
+                  "ref": "#stepsItem"
                 }
               }
+            }
+          }
+        },
+        "stepsItem": {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "done": {
+              "type": "boolean"
             }
           }
         }

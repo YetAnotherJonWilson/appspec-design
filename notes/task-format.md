@@ -1,7 +1,7 @@
 # The task format and the ready rule
 
 _Drafted 2026-09-07 (process redesign step 1, `notes/process-efficiency.md` § "Agreed
-2026-09-06"); accepted by the user 2026-09-07. Changing this file is a change to the process
+2026-09-06"); accepted by the user 2026-09-07; reservation tags added 2026-09-11 from the 2026-09-10 process finding. Changing this file is a change to the process
 itself, so the user merges it._
 
 ## What a task is
@@ -100,14 +100,35 @@ every task that names it in `After` and send back to `draft` any whose Work no l
   twice. The third failure is a wall.
 - `done` is set only by the reviewer, after the trial merge passes. The actual cost is filled in
   at the same time.
-- **Reservations.** A worker or reviewer that finishes with a judgment call the user should see
-  (a classification it was unsure of, a choice the task left open, a finding that touches a later
-  task) does two things: sets the status to `review (with reservations)` instead of `review`, and
-  adds one line per item to the *Needs your eye* section at the top of `tasks/README.md`: task
-  number, the question in plain words, and the file and line it concerns. Nothing else records
-  these; a report in chat does not count. The user clears a line by deleting it, after ruling or
-  deciding it needs no ruling. `/wrap-up` refuses to call the session closed while the section is
-  non-empty, and names it in the resume text, so the lines are seen before anything is committed.
+- **Reservations.** A worker or reviewer that finishes with something the user should see does
+  two things: sets the status to `review (with reservations)` instead of `review`, and adds one
+  line per item to the _Needs your eye_ section at the top of `tasks/README.md`: task number, a
+  tag, the question in plain words, and the file and line it concerns. Nothing else records
+  these; a report in chat does not count, and neither does a note left in an output file (task
+  02's decimal and date-only findings sat in the ledger's Finding column and surfaced only when
+  the user read the ledger; this rule exists to close that gap). Every line carries one of two
+  tags, and the reviewer treats them differently:
+  - _task defect_ — the task's own wording was wrong or short (a step that could not be done as
+    written, an estimate that missed, a sentence outside scope that the work left stale) and the
+    worker resolved it inside scope: did what the task allowed and flagged what it could not.
+    Scope is never widened by the worker — the no-overlap rule depends on that — so a task that
+    cannot be finished without an edit outside its Scope is a wall, not a reservation. The
+    reviewer clears task-defect lines itself: checks the resolution stayed inside scope, deletes
+    the line, and hands the defect to the task-preparer so the next task of that kind does not
+    repeat it. A task-defect reservation never blocks `done`.
+  - _needs a ruling_ — a design question the task cannot answer: a classification the worker was
+    unsure of, a choice the task left open, a finding that changes what a later task should do.
+    Before the task can be `done`, the reviewer queues it as a decision in
+    `notes/decisions-queue.md` (a DQ entry with the context, options, and no lean, per that
+    file's rules) and the _Needs your eye_ line points at the DQ. The user rules there, and the
+    ruling is promoted as any decision is. A downstream task whose Scope or Work names anything
+    the decision touches waits until the ruling is promoted, even if its `After` line is
+    satisfied.
+
+  The user clears a line by deleting it, after ruling or deciding it needs no ruling. `/wrap-up`
+  refuses to call the session closed while the section is non-empty, and names it in the resume
+  text, so the lines are seen before anything is committed. A task that passed with either kind
+  of reservation is still one the user merges (`notes/process-efficiency.md` § "Merge gate").
 
 ## Illustration (not a real task file)
 

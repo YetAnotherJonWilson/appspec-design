@@ -26,6 +26,6 @@
   ],
   "record": {
     "$type": "place.starting.sample.date",
-    "visitedOn": "2026-09-10"
+    "visitedOn": "2026-09-10T00:00:00Z"
   }
 }

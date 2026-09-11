@@ -3,7 +3,7 @@
     {
       "lexicon": 1,
       "id": "place.starting.sample.externalId",
-      "description": "AppSpec kind external-id: object {authority: string, value: string}, written inline.",
+      "description": "AppSpec kind external-id: ref to #externalId, the object {authority: string, value: string} as a named definition in the same document (task 06).",
       "defs": {
         "main": {
           "type": "record",
@@ -15,20 +15,24 @@
             ],
             "properties": {
               "externalId": {
-                "type": "object",
-                "required": [
-                  "authority",
-                  "value"
-                ],
-                "properties": {
-                  "authority": {
-                    "type": "string"
-                  },
-                  "value": {
-                    "type": "string"
-                  }
-                }
+                "type": "ref",
+                "ref": "#externalId"
               }
+            }
+          }
+        },
+        "externalId": {
+          "type": "object",
+          "required": [
+            "authority",
+            "value"
+          ],
+          "properties": {
+            "authority": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
             }
           }
         }

@@ -56,6 +56,24 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-11 — Tasks 04, 06, 07 done; the lexicon audit closes; reservation tags become a rule
+
+Task 06 ran (general-purpose worker; 2.5 min, ~62k tokens): the four object kinds map to named
+definitions reached by `ref`, `number` to `integer`, `strongRef` shipped; reviewed by the session
+(done check, scope, must-nots), two reservations. Task 04, the ruling session, ran over 2026-09-10/11:
+the user ruled `unknown`, `cid-link`, `bytes` out of scope and `union open` not yet forced (one at a
+time, under "would keeping it let a wizard user build something they could not otherwise?"), and
+ruled `date` keeps the full-timestamp mapping with a calendar-only date a plain string; entry
+`decisions.md` § 2026-09-11; six ledger cells reclassed. Task 07 drafted, marked ready, run (6 min,
+~60k): date sample passes (all 13 do), one clause added to the mapping comment, seven published
+open-union fields reclassed, counts 34/49/0. Task 06's reservations: the stale intro went to task 07;
+the 190-word comment led the user to cut the whole comment block to ~140 words (per-kind history and
+the four object shapes removed, both recorded elsewhere). The `datetime` deferral (OQ-flow-2) ruled
+moot and removed from the schema comment, the ledger's format-datetime row, and the flow doc (inline
+update note). The reservation-tag rule written into `notes/task-format.md` and corrected the same
+day: a worker never widens scope; an out-of-scope need is a wall. Roadmap D marked a standing ledger.
+Finished tasks moved to `archive/tasks/`. Nothing committed at wrap-up.
+
 ### 2026-09-10 — Tasks 02, 03, 05 run and reviewed; tasks 04 and 06 drafted
 
 Tasks 02 and 03 ran in parallel (general-purpose workers; 6 and 5 minutes, ~100k and ~80k

@@ -3,7 +3,7 @@
     {
       "lexicon": 1,
       "id": "place.starting.sample.number",
-      "description": "AppSpec kind number: integer (the first option the mapping comment names).",
+      "description": "AppSpec kind number: integer, whole numbers only; the data model has no float (task 06).",
       "defs": {
         "main": {
           "type": "record",
@@ -25,6 +25,6 @@
   ],
   "record": {
     "$type": "place.starting.sample.number",
-    "rating": 4.5
+    "rating": 4
   }
 }

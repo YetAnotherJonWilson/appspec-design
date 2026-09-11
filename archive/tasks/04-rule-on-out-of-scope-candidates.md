@@ -1,6 +1,6 @@
 # Task 04 — The user rules on the out-of-scope candidates
 
-Status: draft (sent back 2026-09-10: task 05 added to After)
+Status: done 2026-09-11, reviewed by the user with the session (done check passes; scope: six ledger cells + one decisions entry)
 Serves: roadmap D, big-picture part 4.8 "Data types and lexicons"
 
 ## Work
@@ -42,7 +42,7 @@ soundness rows: about 250 words.
 
 ## Cost
 
-Estimated: 20 minutes of conversation, 80k tokens. Actual: —
+Estimated: 20 minutes of conversation, 80k tokens. Actual: about 25 minutes of conversation across 2026-09-10/11, about 60k tokens.
 
 ## Done check
 

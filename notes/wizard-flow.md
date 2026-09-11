@@ -1545,6 +1545,8 @@ strong references to `refTarget`, each possibly in another user's repo), a T9 me
 beat, and the menu now offers a reference (single or list) to the type being edited. Forced by #24's
 `Request.mergedFrom`. `datetime` stays the remaining deferred candidate; the accrete-from-examples rule holds.
 
+**Update 2026-09-11 (lexicon audit, task 04):** the separate `datetime` candidate is moot — the `date` kind stores a full timestamp (`string` + `format: datetime`); a calendar date with no time is a plain `string` with no format, and gets no kind of its own until an example forces one. OQ-flow-2 has no deferred candidate left; the accrete-from-examples rule holds (`decisions.md` § 2026-09-11).
+
 ### OQ-flow-3 — Phrasing.
 
 All prompts above (and the guidance texts, whose *content* is ratified — 2026-08-14) are

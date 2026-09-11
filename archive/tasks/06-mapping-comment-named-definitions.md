@@ -1,6 +1,6 @@
 # Task 06 — Fix the schema's lexicon mapping for the four object kinds, number, and references
 
-Status: draft
+Status: done 2026-09-11, reviewed by the user with the session (both reservations ruled; the comment block shortened at the user's direction)
 Serves: roadmap D, big-picture part 4.8 "Data types and lexicons"
 
 ## Work
@@ -53,7 +53,7 @@ rows (about 100 words). The user merges this task because it edits `schema/v0.md
 canonical pair.
 
 ## Cost
-Estimated: 20 minutes, 150k tokens.   Actual: —
+Estimated: 20 minutes, 150k tokens.   Actual: about 8 minutes, about 70k tokens (2026-09-10).
 
 ## Done check
 `sh scripts/check-lexicon-samples.sh` reports exactly one failing sample, `date`, and no other.

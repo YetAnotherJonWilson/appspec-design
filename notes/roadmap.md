@@ -303,11 +303,11 @@ can elicit and the spec declare, or implementation detail beneath the spec (gene
 polish)? Depends on C7 existing first; #22's pressure point 3 (whether "searchable list" is
 even expressible) is the in-catalog cousin of the same question.
 
-## D. Lexicon-coverage audit — `idea` (agreed 2026-07-12)
+## D. Lexicon-coverage audit — `standing ledger` (agreed 2026-07-12; built 2026-09-08..11, tasks 01–07)
 
-**Blocked on:** nothing; runnable now as a read-only ledger.
+**Blocked on:** nothing. The ledger (`notes/lexicon-ledger.md`, three sections, three check scripts) is built and every candidate is ruled (`decisions.md` § 2026-09-11); it now grows only when a forcing example adds a kind or a ruling reopens a construct.
 
-**Tasks:** `archive/tasks/01-lexicon-ledger-first-pass.md` (done), `archive/tasks/02-appspec-to-lexicon-soundness.md` (done), `archive/tasks/03-published-lexicons-sample.md` (done), `tasks/04-rule-on-out-of-scope-candidates.md` (draft), `archive/tasks/05-split-ledger-rows-by-qualifier.md` (done), `tasks/06-mapping-comment-named-definitions.md` (draft)
+**Tasks:** `archive/tasks/01-lexicon-ledger-first-pass.md` (done), `archive/tasks/02-appspec-to-lexicon-soundness.md` (done), `archive/tasks/03-published-lexicons-sample.md` (done), `archive/tasks/04-rule-on-out-of-scope-candidates.md` (done), `archive/tasks/05-split-ledger-rows-by-qualifier.md` (done), `archive/tasks/06-mapping-comment-named-definitions.md` (done), `archive/tasks/07-apply-date-ruling-and-union-reclass.md` (done)
 
 Walk the official atproto Lexicon specification's **record-schema constructs** and classify each
 as **covered / not yet forced / deliberately out of scope**, kept as a standing ledger like

@@ -10,41 +10,42 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-10._
+_Updated 2026-09-11._
 
-**Tasks 02, 03 and 05 ran and were reviewed today; four tasks are `done`, two are drafted, and
-*Needs your eye* is empty.** Engine main is at `86886dd` (187 tests, 0 skipped); the canonical
-pair is in sync with the decisions as of 2026-09-05; the decisions queue is empty; no trial
-worktrees remain. Nothing is committed.
+**The lexicon audit (roadmap D) is complete: tasks 04, 06 and 07 finished today; all seven tasks
+are `done` and *Needs your eye* is empty.** Engine main is at `86886dd` (187 tests, 0 skipped);
+the canonical pair reflects the decisions through 2026-09-11; the decisions queue is empty; no
+trial worktrees remain. Nothing is committed.
 
-**What the ledger now says** (`notes/lexicon-ledger.md`, three sections, three check scripts).
-Soundness (task 02): 7 of the 13 AppSpec field kinds compile to a valid lexicon. The four
-object-carrying kinds fail because the schema's mapping comment writes the object inline and the
-lexicon document schema demands a named definition reached by `ref`; `number` fails on a
-fractional value because the data model has no float (published apps store decimals as strings);
-`date` fails because the `datetime` format demands a full timestamp and no format means a date
-alone. Adoption (tasks 03 and 05): of the 83 top-level fields in Bluesky's 19 published record
-lexicons, the wizard could author 34; 42 are not yet forced (length limits, string formats, lists
-of plain strings, refs to named definitions) and 7 are open unions, a candidate for out of scope.
-Task 05 split the ledger's `array` and `ref` rows by what qualifies them and classes a field by
-its least-covered construct, which is what brought the honest count down from 63.
+**What was ruled today** (`notes/decisions.md` § 2026-09-11, task 04, one construct at a time
+under the question *would keeping it let a wizard user build something they could not
+otherwise?*): `unknown`, `cid-link`, and `bytes` (with its size limits) are **out of scope** — the
+DQ-44 boundary posture applied to data; `union open` is **not yet forced**, because it matters
+first for consuming published lexicons (seven Bluesky fields, post's embed among them) and the
+forcing example may split emit from consume; the `date` kind keeps its full-timestamp mapping, a
+calendar date with no time is a plain string with no format, and the long-deferred separate
+`datetime` kind is moot. Task 06 rewrote the schema's mapping comment (named definitions reached
+by `ref` for the four object kinds, `integer` for `number`, shipping `com.atproto.repo.strongRef`)
+and the user then cut the whole comment block from about 330 words to about 140. Task 07 applied
+the date ruling and reclassed the seven open-union fields. The ledger now reads: all 13 AppSpec
+field kinds compile to a valid lexicon; of Bluesky's 83 record fields the wizard could author 34,
+49 are not yet forced, 0 are candidates.
 
-**Next action: the user commits, then marks task 06 `ready` and re-marks task 04 `ready`.** Task
-06 (`tasks/06-mapping-comment-named-definitions.md`, needs nobody) applies today's rulings to the
-schema's mapping comment: named definitions for the four object kinds, `integer` for `number`,
-and shipping `com.atproto.repo.strongRef`; the user merges it. Task 04 (needs the user) rules on
-the out-of-scope candidates and on what a date-only value becomes; it was sent back to draft
-because task 05 was added to its After line. After those, **step 3** of the redesign.
+**Next action: the user commits, then step 3 of the redesign** (`notes/process-efficiency.md`
+§ "Agreed 2026-09-06"): the pipeline agents — test-writer, worker, task-review, and the pre-merge
+script — with the reviewer built to the reservation-tag rule; then (4) the run ledger. Tasks so
+far ran as general-purpose workers delegated by the session, with the session applying the
+reviewer's checks by hand; both today's worker runs came in well under estimate (costs in the
+archived task files).
 
-**Process finding 2026-09-10, not yet a rule change.** Reservations do not block `done`, only the
-merge and the session close. Of today's seven reservations, four were task-writing defects the
-worker resolved the only legal way, and the real design questions (decimals, date-only values,
-named definitions) never appeared as reservations at all; they sat in the ledger's Finding column.
-Proposed: a worker tags each reservation *task defect* or *needs a ruling*; the reviewer clears
-the first kind itself and feeds it to the task-preparer; the second kind must be queued as a
-decision before `done`, and a downstream task waits if its Scope or Work names anything that
-decision touches. To be written into `notes/task-format.md` (the user merges) before the reviewer
-agent is built.
+**Reservation tags, written 2026-09-11 (the user merges).** The 2026-09-10 finding — four of
+seven reservations were task-writing defects, and the real design questions never appeared as
+reservations at all — is now a rule in `notes/task-format.md` § "Running and finishing": a worker
+tags each reservation *task defect* (resolved inside scope; the reviewer clears it and feeds it to
+the task-preparer; never blocks `done`) or *needs a ruling* (queued as a DQ before `done`; a
+downstream task whose Scope or Work touches it waits). Scope is never widened by a worker — a
+task that cannot finish inside its Scope is a wall — so the no-overlap rule holds. The reviewer
+agent (step 3) is built to this rule.
 
 **What was agreed 2026-09-06** (`notes/process-efficiency.md` § "Agreed 2026-09-06"): the unit of
 background work is a *task* with seven fields; a task is ready only when the user says so, and

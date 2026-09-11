@@ -29,12 +29,12 @@ in the construct cell and do not move the row. A construct with no ledger row ge
 | app.bsky.actor.profile | website | string, format uri | format uri | not yet forced |
 | app.bsky.actor.profile | avatar | blob, accept [image/png, image/jpeg], maxSize 1000000 | blob | covered |
 | app.bsky.actor.profile | banner | blob, accept [image/png, image/jpeg], maxSize 1000000 | blob | covered |
-| app.bsky.actor.profile | labels | union, open, 1 member: com.atproto.label.defs#selfLabels | union open | candidate for out of scope |
+| app.bsky.actor.profile | labels | union, open, 1 member: com.atproto.label.defs#selfLabels | union open | not yet forced |
 | app.bsky.actor.profile | joinedViaStarterPack | ref → com.atproto.repo.strongRef | ref to com.atproto.repo.strongRef | covered |
 | app.bsky.actor.profile | pinnedPost | ref → com.atproto.repo.strongRef | ref to com.atproto.repo.strongRef | covered |
 | app.bsky.actor.profile | createdAt | string, format datetime | format datetime | covered |
 | app.bsky.actor.status | status | string, knownValues [app.bsky.actor.status#live] | string knownValues | covered |
-| app.bsky.actor.status | embed | union, open, 1 member: app.bsky.embed.external | union open | candidate for out of scope |
+| app.bsky.actor.status | embed | union, open, 1 member: app.bsky.embed.external | union open | not yet forced |
 | app.bsky.actor.status | durationMinutes | integer, minimum 1 | integer minimum | not yet forced |
 | app.bsky.actor.status | createdAt | string, format datetime | format datetime | covered |
 | app.bsky.feed.generator | did | string, format did | format did | not yet forced |
@@ -43,7 +43,7 @@ in the construct cell and do not move the row. A construct with no ledger row ge
 | app.bsky.feed.generator | descriptionFacets | array of ref → app.bsky.richtext.facet | array of ref to a named definition | not yet forced |
 | app.bsky.feed.generator | avatar | blob, accept [image/png, image/jpeg], maxSize 1000000 | blob | covered |
 | app.bsky.feed.generator | acceptsInteractions | boolean | boolean | covered |
-| app.bsky.feed.generator | labels | union, open, 1 member: com.atproto.label.defs#selfLabels | union open | candidate for out of scope |
+| app.bsky.feed.generator | labels | union, open, 1 member: com.atproto.label.defs#selfLabels | union open | not yet forced |
 | app.bsky.feed.generator | contentMode | string, knownValues [app.bsky.feed.defs#contentModeUnspecified, app.bsky.feed.defs#contentModeVideo] | string knownValues | covered |
 | app.bsky.feed.generator | createdAt | string, format datetime | format datetime | covered |
 | app.bsky.feed.like | subject | ref → com.atproto.repo.strongRef | ref to com.atproto.repo.strongRef | covered |
@@ -53,9 +53,9 @@ in the construct cell and do not move the row. A construct with no ledger row ge
 | app.bsky.feed.post | entities | array of ref → #entity | array of ref to a named definition | not yet forced |
 | app.bsky.feed.post | facets | array of ref → app.bsky.richtext.facet | array of ref to a named definition | not yet forced |
 | app.bsky.feed.post | reply | ref → #replyRef | ref to a named definition | not yet forced |
-| app.bsky.feed.post | embed | union, open, 6 members: app.bsky.embed.images, app.bsky.embed.video, app.bsky.embed.gallery, app.bsky.embed.external, app.bsky.embed.record, app.bsky.embed.recordWithMedia | union open | candidate for out of scope |
+| app.bsky.feed.post | embed | union, open, 6 members: app.bsky.embed.images, app.bsky.embed.video, app.bsky.embed.gallery, app.bsky.embed.external, app.bsky.embed.record, app.bsky.embed.recordWithMedia | union open | not yet forced |
 | app.bsky.feed.post | langs | array of string (format language), maxLength 3 | array of string | not yet forced |
-| app.bsky.feed.post | labels | union, open, 1 member: com.atproto.label.defs#selfLabels | union open | candidate for out of scope |
+| app.bsky.feed.post | labels | union, open, 1 member: com.atproto.label.defs#selfLabels | union open | not yet forced |
 | app.bsky.feed.post | tags | array of string (maxLength 640, maxGraphemes 64), maxLength 8 | array of string | not yet forced |
 | app.bsky.feed.post | createdAt | string, format datetime | format datetime | covered |
 | app.bsky.feed.postgate | createdAt | string, format datetime | format datetime | covered |
@@ -79,7 +79,7 @@ in the construct cell and do not move the row. A construct with no ledger row ge
 | app.bsky.graph.list | description | string, maxLength 3000, maxGraphemes 300 | string maxLength | not yet forced |
 | app.bsky.graph.list | descriptionFacets | array of ref → app.bsky.richtext.facet | array of ref to a named definition | not yet forced |
 | app.bsky.graph.list | avatar | blob, accept [image/png, image/jpeg], maxSize 1000000 | blob | covered |
-| app.bsky.graph.list | labels | union, open, 1 member: com.atproto.label.defs#selfLabels | union open | candidate for out of scope |
+| app.bsky.graph.list | labels | union, open, 1 member: com.atproto.label.defs#selfLabels | union open | not yet forced |
 | app.bsky.graph.list | createdAt | string, format datetime | format datetime | covered |
 | app.bsky.graph.listblock | subject | string, format at-uri | format at-uri | not yet forced |
 | app.bsky.graph.listblock | createdAt | string, format datetime | format datetime | covered |
@@ -99,7 +99,7 @@ in the construct cell and do not move the row. A construct with no ledger row ge
 | app.bsky.graph.verification | displayName | string | string | covered |
 | app.bsky.graph.verification | createdAt | string, format datetime | format datetime | covered |
 | app.bsky.labeler.service | policies | ref → app.bsky.labeler.defs#labelerPolicies | ref to a named definition | not yet forced |
-| app.bsky.labeler.service | labels | union, open, 1 member: com.atproto.label.defs#selfLabels | union open | candidate for out of scope |
+| app.bsky.labeler.service | labels | union, open, 1 member: com.atproto.label.defs#selfLabels | union open | not yet forced |
 | app.bsky.labeler.service | createdAt | string, format datetime | format datetime | covered |
 | app.bsky.labeler.service | reasonTypes | array of ref → com.atproto.moderation.defs#reasonType | array of ref to a named definition | not yet forced |
 | app.bsky.labeler.service | subjectTypes | array of ref → com.atproto.moderation.defs#subjectType | array of ref to a named definition | not yet forced |

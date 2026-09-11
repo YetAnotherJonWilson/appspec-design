@@ -33,8 +33,8 @@ Where the AppSpec column names a kind, the mapping comes from the `schema/v0.md`
 | boolean | Overview of Types; Field Type Definitions › boolean | `yes-no` | covered | `yes-no` maps to `boolean`. The reserved `_userEdited` field is also a `yes-no`. |
 | integer | Overview of Types; Field Type Definitions › integer | `number` | covered | The schema comment says `number` maps to "integer/number"; the spec has no `number` type, only `integer`. Whether a non-whole `number` compiles to a valid lexicon is a task 02 (soundness) question; recorded, not resolved. |
 | string | Overview of Types; Field Type Definitions › string | `text` | covered | `text` maps to a plain `string` with no format or length bounds. Also the emitted form of `date` (with a format), `enum` (with `knownValues`), and `id`. |
-| bytes | Overview of Types; Field Type Definitions › bytes | — | candidate for out of scope | Raw binary inside the record body. Uploaded files are `blob`; nothing a wizard user would name is an inline byte string. Named by roadmap D. |
-| cid-link | Overview of Types; Field Type Definitions › cid-link | — | candidate for out of scope | A bare content-hash link with no repository address. AppSpec points at records with `reference` (a strong ref carrying both address and hash); a hash alone is plumbing below the wizard's altitude. Named by roadmap D. |
+| bytes | Overview of Types; Field Type Definitions › bytes | — | out of scope | Out of scope, ruled 2026-09-11 (`notes/decisions.md` § 2026-09-11, task 04). Raw binary inside the record body. Uploaded files are `blob`; nothing a wizard user would name is an inline byte string. Named by roadmap D. |
+| cid-link | Overview of Types; Field Type Definitions › cid-link | — | out of scope | Out of scope, ruled 2026-09-11 (`notes/decisions.md` § 2026-09-11, task 04). A bare content-hash link with no repository address. AppSpec points at records with `reference` (a strong ref carrying both address and hash); a hash alone is plumbing below the wizard's altitude. Named by roadmap D. |
 | blob | Overview of Types; Field Type Definitions › blob | `blob` | covered | `blob` maps to a blob ref, reached through the T9-media upload branch. |
 | array of object | Overview of Types; Field Type Definitions › array | `object-list` | covered | An array whose items are one-level objects. The item shape is emitted inline as the array's `items`; task 02 found the lexicon document schema rejects that (see `object-list` under "AppSpec to lexicon"). |
 | array of ref to com.atproto.repo.strongRef | Overview of Types; Field Type Definitions › array | `list-of-reference` | covered | An array of strong refs. `refTarget` names the intended data type on the AppSpec side, but the lexicon carries no typed target: a strong ref may point at any record. |
@@ -49,11 +49,11 @@ Where the AppSpec column names a kind, the mapping comes from the `schema/v0.md`
 | ref to com.atproto.repo.strongRef | Overview of Types; Field Type Definitions › ref | `reference` | covered | `reference` emits a `ref` to `com.atproto.repo.strongRef`. `refTarget` names the intended data type on the AppSpec side, but the lexicon carries no typed target: a strong ref may point at any record. |
 | ref to a named definition | Overview of Types; Field Type Definitions › ref | — | not yet forced | Embedding a locally defined object by name (`#replyRef`, `app.bsky.graph.defs#listPurpose`); AppSpec emits sub-objects inline, and task 02's four failing kinds show the lexicon document schema rejects that, so this row and `named definitions other than main` will be forced together. |
 | union | Overview of Types; Field Type Definitions › union | — | not yet forced | A field holding one of several object shapes, listed in `refs`. No field kind expresses it; `schema/v0.md` notes unions are never projected from an existing lexicon unless a component binds one, and none has. (`bindings.union` on a component is a display-time merge of whole data types, not a lexicon union.) See `union open` and `union closed`. |
-| unknown | Overview of Types; Field Type Definitions › unknown | — | candidate for out of scope | Any object may appear here. There is nothing typed to author a form over or render a list from, so the wizard could neither ask about it nor show it. Named by roadmap D. |
+| unknown | Overview of Types; Field Type Definitions › unknown | — | out of scope | Out of scope, ruled 2026-09-11 (`notes/decisions.md` § 2026-09-11, task 04). Any object may appear here. There is nothing typed to author a form over or render a list from, so the wizard could neither ask about it nor show it. Named by roadmap D. |
 | format at-identifier | String Formats › at-identifier | — | not yet forced | A handle or a DID. No field kind carries it. |
 | format at-uri | String Formats › at-uri | — | not yet forced | No user-authorable field kind carries the format, so a user cannot make a field that holds a record address. Generation already emits it inside the reserved `provenance` composite (`sourceUri` is an `at-uri` string). The address inside a `reference`'s strong ref belongs to `com.atproto.repo.strongRef`, not to AppSpec's emission. |
 | format cid | String Formats › cid | — | not yet forced | No field kind carries it. The hash inside a `reference`'s strong ref belongs to `com.atproto.repo.strongRef`. |
-| format datetime | String Formats › datetime | `date` | covered | `schema/v0.md` maps the `date` kind to `string` + `format: datetime` today (full-precision timestamp with timezone, per the spec). A separate `datetime` field kind is deferred under `notes/wizard-flow.md` § "OQ-flow-2"; that deferral stands and is not resolved here. |
+| format datetime | String Formats › datetime | `date` | covered | `schema/v0.md` maps the `date` kind to `string` + `format: datetime` (full-precision timestamp with timezone, per the spec). Ruled 2026-09-11 (`notes/decisions.md` § 2026-09-11, task 04): the mapping stands; a calendar date with no time is a plain `string` with no format; the once-deferred separate `datetime` kind is moot. |
 | format did | String Formats › did | — | not yet forced | No user-authorable field kind carries the format, so a user cannot make a field that holds an account identifier. Generation already emits it inside the reserved `provenance` composite (`author` is a `did` string). |
 | format handle | String Formats › handle | — | not yet forced | No field kind carries it. |
 | format nsid | String Formats › nsid | — | not yet forced | No field kind carries it. (`lexicon.nsid` on a data type holds an NSID, but that is a document key naming the adopted lexicon, not a record field.) |
@@ -77,8 +77,8 @@ Where the AppSpec column names a kind, the mapping comes from the `schema/v0.md`
 | string enum | Field Type Definitions › string | — | not yet forced | The spec's `enum` is a closed set; its `knownValues` is a suggestion that does not restrict. AppSpec's closed `enum` kind emits `knownValues`, not `enum`, so the closedness is not carried into the lexicon. Whether that is the intended mapping is a task 02 (soundness) question; recorded, not resolved. |
 | string default | Field Type Definitions › string | — | not yet forced | The wizard authors no default values. |
 | string const | Field Type Definitions › string | — | not yet forced | The wizard authors no constant values. |
-| bytes minLength | Field Type Definitions › bytes | — | candidate for out of scope | Falls with `bytes`: a size bound on a construct with no equivalent. |
-| bytes maxLength | Field Type Definitions › bytes | — | candidate for out of scope | Falls with `bytes`: a size bound on a construct with no equivalent. |
+| bytes minLength | Field Type Definitions › bytes | — | out of scope | Out of scope, ruled 2026-09-11 (`notes/decisions.md` § 2026-09-11, task 04). Falls with `bytes`: a size bound on a construct with no equivalent. |
+| bytes maxLength | Field Type Definitions › bytes | — | out of scope | Out of scope, ruled 2026-09-11 (`notes/decisions.md` § 2026-09-11, task 04). Falls with `bytes`: a size bound on a construct with no equivalent. |
 | blob accept | Field Type Definitions › blob | `accept` | covered | The optional MIME-glob list on a `blob` field. |
 | blob maxSize | Field Type Definitions › blob | `maxSize` | covered | The optional byte ceiling on a `blob` field. |
 | array minLength | Field Type Definitions › array | — | not yet forced | No element-count bounds on either array kind. |
@@ -88,7 +88,7 @@ Where the AppSpec column names a kind, the mapping comes from the `schema/v0.md`
 | object nullable | Field Type Definitions › object | — | not yet forced | A property that may hold `null`. AppSpec expresses absence only by `required: false`. |
 | union refs | Field Type Definitions › union | — | not yet forced | The member list of a union. No union is emitted; see the `union` row. |
 | union closed | Field Type Definitions › union | — | not yet forced | Marks the member list as final. No union is emitted; a closed union is the form an example would most plausibly force first, since every member is a known shape. |
-| union open | Field Type Definitions › union (default: `closed` absent or `false`) | — | candidate for out of scope | A union whose members may grow in later schema revisions, so a reader must accept shapes it has never seen. The wizard's data model is a closed set of typed kinds; an open union has no shape to author against. Named by roadmap D. A ruling against it would mean any union AppSpec emits is written `closed: true`; the `union` and `union closed` rows are unaffected. |
+| union open | Field Type Definitions › union (default: `closed` absent or `false`) | — | not yet forced | Ruled not yet forced 2026-09-11 (`notes/decisions.md` § 2026-09-11, task 04): it matters first for consuming published lexicons (seven Bluesky fields), and the forcing example may split emit from consume. A union whose members may grow in later schema revisions, so a reader must accept shapes it has never seen. The wizard's data model is a closed set of typed kinds; an open union has no shape to author against. Named by roadmap D. A ruling against it would mean any union AppSpec emits is written `closed: true`; the `union` and `union closed` rows are unaffected. |
 | record key tid | record › key (record-key spec) | `cardinality` | covered | `cardinality: "collection"` corresponds to the ordinary `tid` key (one record per write, timestamp-ordered). For an existing lexicon, a `tid` key is read as `collection` at T12. |
 | record key nsid | record › key (record-key spec) | — | not yet forced | A record keyed by an NSID. No example has needed it. |
 | record key literal | record › key (record-key spec) | `cardinality` | covered | `cardinality: "singleton"` corresponds to `literal:self` (one record per user). Only the `self` value is expressed; other literals have no equivalent. |
@@ -108,30 +108,32 @@ the tree at this commit holds nineteen (`app.bsky.actor.contentVisibilityDeclara
 `app.bsky.graph.referencelistoptout` in addition), and all nineteen are sampled.
 
 The counts below were recomputed on 2026-09-10 on the split `array of …` and `ref to …` rows and the
-least-covered rule (task 05): the "Covered" total was 63 and is now 34.
+least-covered rule (task 05): the "Covered" total was 63 and is now 34. The Candidate column reads 0
+since the 2026-09-11 ruling (`notes/decisions.md` § 2026-09-11, task 04) reclassed `union open` as
+not yet forced.
 
 | NSID | Fields | Covered | Not yet forced | Candidate | No row |
 |---|---|---|---|---|---|
 | app.bsky.actor.contentVisibilityDeclaration | 1 | 1 | 0 | 0 | 0 |
-| app.bsky.actor.profile | 10 | 5 | 4 | 1 | 0 |
-| app.bsky.actor.status | 4 | 2 | 1 | 1 | 0 |
-| app.bsky.feed.generator | 9 | 4 | 4 | 1 | 0 |
+| app.bsky.actor.profile | 10 | 5 | 5 | 0 | 0 |
+| app.bsky.actor.status | 4 | 2 | 2 | 0 | 0 |
+| app.bsky.feed.generator | 9 | 4 | 5 | 0 | 0 |
 | app.bsky.feed.like | 3 | 3 | 0 | 0 | 0 |
-| app.bsky.feed.post | 9 | 1 | 6 | 2 | 0 |
+| app.bsky.feed.post | 9 | 1 | 8 | 0 | 0 |
 | app.bsky.feed.postgate | 4 | 1 | 3 | 0 | 0 |
 | app.bsky.feed.repost | 3 | 3 | 0 | 0 | 0 |
 | app.bsky.feed.threadgate | 4 | 1 | 3 | 0 | 0 |
 | app.bsky.graph.block | 2 | 1 | 1 | 0 | 0 |
 | app.bsky.graph.follow | 3 | 2 | 1 | 0 | 0 |
-| app.bsky.graph.list | 7 | 2 | 4 | 1 | 0 |
+| app.bsky.graph.list | 7 | 2 | 5 | 0 | 0 |
 | app.bsky.graph.listblock | 2 | 1 | 1 | 0 | 0 |
 | app.bsky.graph.listitem | 3 | 1 | 2 | 0 | 0 |
 | app.bsky.graph.referencelistoptout | 2 | 1 | 1 | 0 | 0 |
 | app.bsky.graph.starterpack | 6 | 1 | 5 | 0 | 0 |
 | app.bsky.graph.verification | 4 | 2 | 2 | 0 | 0 |
-| app.bsky.labeler.service | 6 | 1 | 4 | 1 | 0 |
+| app.bsky.labeler.service | 6 | 1 | 5 | 0 | 0 |
 | app.bsky.notification.declaration | 1 | 1 | 0 | 0 | 0 |
-| _all nineteen_ | 83 | 34 | 42 | 7 | 0 |
+| _all nineteen_ | 83 | 34 | 49 | 0 | 0 |
 
 Constructs with no ledger row, once each:
 - none
@@ -141,8 +143,8 @@ Constructs with no ledger row, once each:
 The soundness direction (task 02): every field kind in the `"type"` union of `schema/v0.md`'s
 `dataTypes[].fields[]`, built as the "Maps to lexicon at generation" comment says, checked against
 `@atproto/lexicon` 0.6.2 (read in place from `../atproto-app-builder/node_modules`). One sample per
-kind under `notes/lexicon-samples/<kind>.json`; checked by `scripts/check-lexicon-samples.sh`, run
-2026-09-10, which reported 6 of 13 samples failed.
+kind under `notes/lexicon-samples/<kind>.json`; checked by `scripts/check-lexicon-samples.sh`, first
+run 2026-09-10 and re-run 2026-09-11 after tasks 06 and 07: all 13 pass.
 
 **What the script checks.** Two steps per sample, both always run. (1) Every lexicon document in
 the file must parse as a valid lexicon document (`parseLexiconDoc`, the library's own document
@@ -163,15 +165,15 @@ resolves only when that document is loaded. `record-snapshot` carries its target
 | Kind | Lexicon shape used | Sample file | Passes | Finding |
 |---|---|---|---|---|
 | text | `string` | `notes/lexicon-samples/text.json` | yes | |
-| number | `integer` | `notes/lexicon-samples/number.json` | no | Choice: the comment says "integer/number"; `integer` is the option named first, and the spec has no `number` type at all. The example value `4.5` fails: "Record/rating must be an integer". A number with a fractional part cannot be stored under this mapping. |
+| number | `integer` | `notes/lexicon-samples/number.json` | yes | Task 06: the comment's "integer/number" became `integer` (the spec has no `number` type) and the example value became the whole number `4`. Limitation: the atproto data model bans floating-point values, so a value with a fractional part (the earlier `4.5`) cannot be stored under this kind; a decimal kind, stored as a string, is added only when an example forces it. |
 | yes-no | `boolean` | `notes/lexicon-samples/yes-no.json` | yes | Id is `place.starting.sample.yesNo`; see Naming above. |
-| date | `string` + `format: datetime` | `notes/lexicon-samples/date.json` | no | The calendar date `2026-09-10` fails: "Record/visitedOn must be an valid atproto datetime (both RFC-3339 and ISO-8601)". The `datetime` format demands a full timestamp with a timezone; the same field passes with `2026-09-10T00:00:00Z`. No lexicon string format means a date alone. |
-| reference | `ref` to `com.atproto.repo.strongRef` | `notes/lexicon-samples/reference.json` | yes | Passes only with the published `com.atproto.repo.strongRef` document loaded alongside the sample; without it the validator reports "Lexicon not found: lex:com.atproto.repo.strongRef". Generation has to ship or resolve that document. |
-| list-of-reference | `array` of `ref` to `com.atproto.repo.strongRef` | `notes/lexicon-samples/list-of-reference.json` | yes | Same `strongRef` dependency as `reference`. Id is `place.starting.sample.listOfReference`. |
+| date | `string` + `format: datetime` | `notes/lexicon-samples/date.json` | yes | The bare date `2026-09-10` failed under the `datetime` format, which demands a full timestamp with a timezone; ruled 2026-09-11 (`notes/decisions.md` § 2026-09-11, task 04): the full-timestamp mapping stands (the sample value is now `2026-09-10T00:00:00Z`), and a calendar-only date is a plain `string` with no format. |
+| reference | `ref` to `com.atproto.repo.strongRef` | `notes/lexicon-samples/reference.json` | yes | Task 06: the mapping comment now says generation ships or resolves the published `com.atproto.repo.strongRef` document alongside the app's lexicons, because the sample passes only with that document loaded (without it: "Lexicon not found: lex:com.atproto.repo.strongRef"). Sample unchanged. |
+| list-of-reference | `array` of `ref` to `com.atproto.repo.strongRef` | `notes/lexicon-samples/list-of-reference.json` | yes | Task 06: same `strongRef` shipping clause as `reference`, stated once in the comment. Sample unchanged. Id is `place.starting.sample.listOfReference`. |
 | enum | `string` + `knownValues` | `notes/lexicon-samples/enum.json` | yes | Passes, but the validator does not enforce `knownValues`: a value outside the list (`banana`, tried separately) also passes. The closed set the wizard authors is not carried into the lexicon; see the `string enum` row above. |
 | id | `string` | `notes/lexicon-samples/id.json` | yes | |
 | blob | `blob` with `accept` and `maxSize` | `notes/lexicon-samples/blob.json` | yes | The JSON form `{"$type":"blob","ref":{"$link":…},"mimeType","size"}` validates only after `jsonToLex` conversion (the script does this); the raw JSON object fails "should be a blob ref". This validator checks neither `accept` nor `maxSize`. |
-| object-list | `array` whose `items` is an inline `object` | `notes/lexicon-samples/object-list.json` | no | Document rejected: array `items` may not be an inline `object` (the document schema allows primitives, `bytes`, `cid-link`, `ref`, `union`, `blob`). The example record itself validates at runtime. The same item object as a `#`-named definition referenced by `ref` passes (checked separately, not changed here). Id is `place.starting.sample.objectList`. |
-| external-id | inline `object` {`authority`: string, `value`: string} | `notes/lexicon-samples/external-id.json` | no | Document rejected: an object property may not be an inline `object` (same allowed list as `object-list`). The record validates at runtime. As a `#`-named definition plus `ref` it passes (checked separately). Id is `place.starting.sample.externalId`. |
-| provenance | inline `object` {`sourceUri`: string at-uri, `author`: string did} | `notes/lexicon-samples/provenance.json` | no | Document rejected for the same reason as `external-id`. The record, with a real at-uri and did, validates at runtime; as a `#`-named definition plus `ref` it passes (checked separately). |
-| record-snapshot | inline `object` of the target's editable fields, all optional | `notes/lexicon-samples/record-snapshot.json` | no | Document rejected for the same reason as `external-id`. The record validates at runtime; as a `#`-named definition plus `ref` it passes (checked separately). Answers the `named definitions other than main` row above: generation needs them for every kind that emits an object. Id is `place.starting.sample.recordSnapshot`. |
+| object-list | `array` of `ref` to `#<field>Item`, a named definition (`defs.stepsItem`, type `object`) in the same document | `notes/lexicon-samples/object-list.json` | yes | Task 06: the inline item object was rejected by the document schema (array `items` may not be an inline `object`), so the comment and sample now put the item object in a named definition reached by `ref`. Id is `place.starting.sample.objectList`. |
+| external-id | `ref` to `#<field>`, a named definition (`defs.externalId`, type `object` {`authority`: string, `value`: string}) in the same document | `notes/lexicon-samples/external-id.json` | yes | Task 06: the inline object was rejected by the document schema (a property may not be an inline `object`), so the comment and sample now put it in a named definition reached by `ref`. Id is `place.starting.sample.externalId`. |
+| provenance | `ref` to `#<field>`, a named definition (`defs._source`, type `object` {`sourceUri`: string at-uri, `author`: string did}) in the same document | `notes/lexicon-samples/provenance.json` | yes | Task 06: same fix as `external-id`; the definition is named after the reserved field, `#_source`, which the validator accepts. |
+| record-snapshot | `ref` to `#<field>`, a named definition (`defs.snapshot`, type `object` of the target's editable fields, all optional) in the same document | `notes/lexicon-samples/record-snapshot.json` | yes | Task 06: same fix as `external-id`. Confirms the `named definitions other than main` row above: generation emits one for every kind that carries an object. Id is `place.starting.sample.recordSnapshot`. |
