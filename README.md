@@ -10,36 +10,41 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-09._
+_Updated 2026-09-10._
 
-**Task 01 is `done`: the first task through the new process, run, reviewed, and its four
-reservations ruled. Tasks 02 and 03 are `ready` and can run in parallel.** Engine main is at
-`86886dd` (187 tests, 0 skipped); the canonical pair is in sync with the decisions as of
-2026-09-05; the decisions queue is empty; no trial worktrees remain.
+**Tasks 02, 03 and 05 ran and were reviewed today; four tasks are `done`, two are drafted, and
+*Needs your eye* is empty.** Engine main is at `86886dd` (187 tests, 0 skipped); the canonical
+pair is in sync with the decisions as of 2026-09-05; the decisions queue is empty; no trial
+worktrees remain. Nothing is committed.
 
-**Where task 01 stands (reviewed 2026-09-09).** `notes/lexicon-ledger.md` holds 59 rows (18
-covered, 35 not yet forced, 6 candidate for out of scope); `scripts/check-lexicon-ledger.sh` exits
-0. The user ruled on the four reservations: the `union open` row stays as a separate candidate so
-open unions can be ruled on without touching unions as a whole; the `bytes` size-limit rows fall
-with `bytes`; the `at-uri` and `did` formats were reclassed from covered to not yet forced, since
-no user-pickable field kind produces them (only the framework's `provenance` field does); the
-record-key rows stay covered, with the generation direction left to task 02. Actual cost 20 min /
-95k tokens. Nothing is committed. The review took a working session with the user; the missing
-`task-review` agent is the piece that removes the user as the bottleneck on task chains.
+**What the ledger now says** (`notes/lexicon-ledger.md`, three sections, three check scripts).
+Soundness (task 02): 7 of the 13 AppSpec field kinds compile to a valid lexicon. The four
+object-carrying kinds fail because the schema's mapping comment writes the object inline and the
+lexicon document schema demands a named definition reached by `ref`; `number` fails on a
+fractional value because the data model has no float (published apps store decimals as strings);
+`date` fails because the `datetime` format demands a full timestamp and no format means a date
+alone. Adoption (tasks 03 and 05): of the 83 top-level fields in Bluesky's 19 published record
+lexicons, the wizard could author 34; 42 are not yet forced (length limits, string formats, lists
+of plain strings, refs to named definitions) and 7 are open unions, a candidate for out of scope.
+Task 05 split the ledger's `array` and `ref` rows by what qualifies them and classes a field by
+its least-covered construct, which is what brought the honest count down from 63.
 
-**Process change made 2026-09-09 (the user merges).** Workers and reviewers that finish with a
-judgment call set the status `review (with reservations)` and add one line each to a new
-*Needs your eye* section at the top of `tasks/README.md`; `/wrap-up` will not call a session
-closed while that section is non-empty. Rule: `notes/task-format.md` § "Running and finishing",
-Reservations; gate: `examples/queue.md` exit checklist step 5 and `.claude/commands/wrap-up.md`.
+**Next action: the user commits, then marks task 06 `ready` and re-marks task 04 `ready`.** Task
+06 (`tasks/06-mapping-comment-named-definitions.md`, needs nobody) applies today's rulings to the
+schema's mapping comment: named definitions for the four object kinds, `integer` for `number`,
+and shipping `com.atproto.repo.strongRef`; the user merges it. Task 04 (needs the user) rules on
+the out-of-scope candidates and on what a date-only value becomes; it was sent back to draft
+because task 05 was added to its After line. After those, **step 3** of the redesign.
 
-**Next action: the user commits, then tasks 02 and 03 run** (both marked `ready` 2026-09-09;
-their scopes do not overlap, so they run together). Task 02 inherits two
-soundness questions from the ledger: the schema maps `number` to "integer/number" but the spec
-has no `number` type, and AppSpec's `enum` emits `knownValues` rather than the spec's closed
-`enum`; task 02 records a failure as a finding, never fixes it. After that, **step 3** of the
-redesign (`notes/process-efficiency.md` § "Agreed 2026-09-06"): the test-writer, worker,
-task-review and pre-merge pieces plus the workflow script; then (4) the run ledger.
+**Process finding 2026-09-10, not yet a rule change.** Reservations do not block `done`, only the
+merge and the session close. Of today's seven reservations, four were task-writing defects the
+worker resolved the only legal way, and the real design questions (decimals, date-only values,
+named definitions) never appeared as reservations at all; they sat in the ledger's Finding column.
+Proposed: a worker tags each reservation *task defect* or *needs a ruling*; the reviewer clears
+the first kind itself and feeds it to the task-preparer; the second kind must be queued as a
+decision before `done`, and a downstream task waits if its Scope or Work names anything that
+decision touches. To be written into `notes/task-format.md` (the user merges) before the reviewer
+agent is built.
 
 **What was agreed 2026-09-06** (`notes/process-efficiency.md` § "Agreed 2026-09-06"): the unit of
 background work is a *task* with seven fields; a task is ready only when the user says so, and

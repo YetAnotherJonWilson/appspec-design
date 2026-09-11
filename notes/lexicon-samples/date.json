@@ -1,0 +1,31 @@
+{
+  "lexicons": [
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.date",
+      "description": "AppSpec kind date: string with format datetime.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "visitedOn"
+            ],
+            "properties": {
+              "visitedOn": {
+                "type": "string",
+                "format": "datetime"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "$type": "place.starting.sample.date",
+    "visitedOn": "2026-09-10"
+  }
+}

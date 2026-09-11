@@ -1,0 +1,30 @@
+{
+  "lexicons": [
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.text",
+      "description": "AppSpec kind text: string.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "title"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "$type": "place.starting.sample.text",
+    "title": "Tuesday market"
+  }
+}

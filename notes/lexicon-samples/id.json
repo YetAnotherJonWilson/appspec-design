@@ -1,0 +1,30 @@
+{
+  "lexicons": [
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.id",
+      "description": "AppSpec kind id: string, framework-supplied, sourced from the record key on the originating write.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "$type": "place.starting.sample.id",
+    "id": "3jui7kd54zh2y"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "lexicons": [
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.enum",
+      "description": "AppSpec kind enum: string with knownValues from the user-supplied values list.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "knownValues": [
+                  "open",
+                  "closed",
+                  "merged"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "$type": "place.starting.sample.enum",
+    "status": "open"
+  }
+}

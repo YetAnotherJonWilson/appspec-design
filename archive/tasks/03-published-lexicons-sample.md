@@ -1,6 +1,6 @@
 # Task 03 — Bluesky's record lexicons, measured against the ledger
 
-Status: ready 2026-09-09, by the user
+Status: done 2026-09-10, reviewed by the user with the session
 Serves: roadmap D, big-picture part 4.8 "Data types and lexicons"
 
 ## Work
@@ -52,7 +52,7 @@ The summary table and the closing "no row" list, about 150 words. The per-field 
 reference.
 
 ## Cost
-Estimated: 30 minutes, 300k tokens.   Actual: —
+Estimated: 30 minutes, 300k tokens.   Actual: 5 minutes, about 80k tokens.
 
 ## Done check
 `sh scripts/check-lexicon-published.sh` exits 0. `sh scripts/check-lexicon-ledger.sh` still exits

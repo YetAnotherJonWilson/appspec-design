@@ -1,0 +1,53 @@
+{
+  "lexicons": [
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.objectList",
+      "description": "AppSpec kind object-list: array of object, the one-level item object written inline.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "text"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    },
+                    "done": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "$type": "place.starting.sample.objectList",
+    "steps": [
+      {
+        "text": "Preheat the oven",
+        "done": true
+      },
+      {
+        "text": "Mix the batter",
+        "done": false
+      }
+    ]
+  }
+}

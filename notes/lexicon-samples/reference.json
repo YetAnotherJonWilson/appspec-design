@@ -1,0 +1,83 @@
+{
+  "lexicons": [
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.reference",
+      "description": "AppSpec kind reference: a strong ref (com.atproto.repo.strongRef) to a place record.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "place"
+            ],
+            "properties": {
+              "place": {
+                "type": "ref",
+                "ref": "com.atproto.repo.strongRef"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.place",
+      "description": "Target type for the sample: a place with a name and a note.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "lexicon": 1,
+      "id": "com.atproto.repo.strongRef",
+      "description": "A URI with a content-hash fingerprint. Copied verbatim from the published lexicon; a strong ref resolves only when this document is loaded alongside the sample.",
+      "defs": {
+        "main": {
+          "type": "object",
+          "required": [
+            "uri",
+            "cid"
+          ],
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "cid": {
+              "type": "string",
+              "format": "cid"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "$type": "place.starting.sample.reference",
+    "place": {
+      "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/place.starting.sample.place/3jui7kd54zh2y",
+      "cid": "bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "lexicons": [
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.listOfReference",
+      "description": "AppSpec kind list-of-reference: an array of strong refs (com.atproto.repo.strongRef) to request records.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "mergedFrom"
+            ],
+            "properties": {
+              "mergedFrom": {
+                "type": "array",
+                "items": {
+                  "type": "ref",
+                  "ref": "com.atproto.repo.strongRef"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.request",
+      "description": "Target type for the sample: a request with a title.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "title"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "lexicon": 1,
+      "id": "com.atproto.repo.strongRef",
+      "description": "A URI with a content-hash fingerprint. Copied verbatim from the published lexicon; a strong ref resolves only when this document is loaded alongside the sample.",
+      "defs": {
+        "main": {
+          "type": "object",
+          "required": [
+            "uri",
+            "cid"
+          ],
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "cid": {
+              "type": "string",
+              "format": "cid"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "$type": "place.starting.sample.listOfReference",
+    "mergedFrom": [
+      {
+        "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/place.starting.sample.request/3jui7kd54zh2y",
+        "cid": "bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku"
+      },
+      {
+        "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/place.starting.sample.request/3jui7kd6bzq2a",
+        "cid": "bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku"
+      }
+    ]
+  }
+}

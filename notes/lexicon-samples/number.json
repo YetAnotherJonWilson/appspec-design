@@ -1,0 +1,30 @@
+{
+  "lexicons": [
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.number",
+      "description": "AppSpec kind number: integer (the first option the mapping comment names).",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "rating"
+            ],
+            "properties": {
+              "rating": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "$type": "place.starting.sample.number",
+    "rating": 4.5
+  }
+}

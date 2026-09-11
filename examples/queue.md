@@ -68,15 +68,16 @@ blocks is still useful.
 
 **No Red is queued.** Engine main is `86886dd` (187 tests); the pair is propagated through typed
 inputs; #25 is `complete`; #24's **session two** (the value-list edit, expected wall) is runnable.
-**Next action: the user commits, then tasks 02 and 03 run** (index `tasks/README.md`).
-Task 01 is `done` (reviewed 2026-09-09; its four reservations ruled, *Needs your eye* empty):
-`notes/lexicon-ledger.md` has 59 rows (18 covered, 35 not yet forced, 6 candidate) and
-`scripts/check-lexicon-ledger.sh` exits 0. Tasks 02 and 03 were marked `ready` 2026-09-09 and
-run in parallel (their scopes do not overlap). Task 02's flagged
-inputs: the schema maps `number` to "integer/number" but the spec has no `number` type, and
-AppSpec's `enum` emits `knownValues`, not the spec's closed `enum`. Then **step 3** of the redesign (`notes/process-efficiency.md` § "Agreed
-2026-09-06"): the pipeline agents, of which the reviewer is the one that removes the user as the
-bottleneck on chains; then (4) the run ledger.
+**Next action: the user commits, marks task 06 `ready` so it runs, and re-marks task 04 `ready`
+for a ruling session** (index `tasks/README.md`; *Needs your eye* is empty). Tasks 01, 02, 03 and
+05 are `done` (archived under `archive/tasks/`). The ledger now says: 7 of 13 AppSpec field kinds
+compile to a valid lexicon (the four object kinds, `number`, and `date` fail; § "AppSpec to
+lexicon"), and the wizard could author 34 of the 83 fields in Bluesky's 19 published record
+lexicons (§ "Published lexicons sampled"). Task 06 fixes the schema's mapping comment for the
+ruled failures; task 04 is the user's ruling on the out-of-scope candidates and on `date`. Then
+**step 3** of the redesign (`notes/process-efficiency.md` § "Agreed 2026-09-06"): the pipeline
+agents, with the reviewer built to the reservation-tagging rule proposed 2026-09-10 (see the
+README); then (4) the run ledger.
 **Intake:** #26 (`apps/26-private-micro-communities.md`, the first *group* Spaces app; sequenced
 behind #23 or in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting
 the one-guess-at-a-time walkthrough; #23 still awaits reaction. Shared surfaces are written only at

@@ -23,10 +23,18 @@ string
 bytes
 cid-link
 blob
-array
+array of object
+array of ref to com.atproto.repo.strongRef
+array of string
+array of integer
+array of boolean
+array of blob
+array of union
+array of ref to a named definition
 object
 token
-ref
+ref to com.atproto.repo.strongRef
+ref to a named definition
 union
 unknown
 format at-identifier
@@ -60,13 +68,11 @@ bytes minLength
 bytes maxLength
 blob accept
 blob maxSize
-array items
 array minLength
 array maxLength
 object properties
 object required
 object nullable
-ref ref
 union refs
 union closed
 union open

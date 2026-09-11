@@ -1,6 +1,6 @@
 # Task 04 — The user rules on the out-of-scope candidates
 
-Status: ready Sep 10, 2026
+Status: draft (sent back 2026-09-10: task 05 added to After)
 Serves: roadmap D, big-picture part 4.8 "Data types and lexicons"
 
 ## Work
@@ -33,7 +33,7 @@ the user with the session
 
 ## After
 
-task 01, task 02, task 03
+task 01, task 02, task 03, task 05
 
 ## Reading
 

@@ -1,6 +1,6 @@
 # Task 02 — Every AppSpec field kind compiles to a valid lexicon
 
-Status: ready 2026-09-09, by the user
+Status: done 2026-09-10, reviewed by the user with the session
 Serves: roadmap D, big-picture part 4.8 "Data types and lexicons"
 
 ## Work
@@ -48,7 +48,7 @@ The rows whose Passes column is "no" and every non-empty Finding, about 100 word
 the single OK line.
 
 ## Cost
-Estimated: 25 minutes, 250k tokens.   Actual: —
+Estimated: 25 minutes, 250k tokens.   Actual: 6 minutes, about 100k tokens (2026-09-10).
 
 ## Done check
 `sh scripts/check-lexicon-samples.sh` runs to completion (its exit code is the result, recorded in

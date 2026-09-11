@@ -1,0 +1,47 @@
+{
+  "lexicons": [
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.provenance",
+      "description": "AppSpec kind provenance: object {sourceUri: string (at-uri), author: string (did)}, written inline, on the reserved _source field.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "_source"
+            ],
+            "properties": {
+              "_source": {
+                "type": "object",
+                "required": [
+                  "sourceUri",
+                  "author"
+                ],
+                "properties": {
+                  "sourceUri": {
+                    "type": "string",
+                    "format": "at-uri"
+                  },
+                  "author": {
+                    "type": "string",
+                    "format": "did"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "$type": "place.starting.sample.provenance",
+    "_source": {
+      "sourceUri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/place.starting.sample.place/3jui7kd54zh2y",
+      "author": "did:plc:ewvi7nxzyoun6zhxrhs64oiz"
+    }
+  }
+}

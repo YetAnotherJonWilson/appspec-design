@@ -1,0 +1,45 @@
+{
+  "lexicons": [
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.externalId",
+      "description": "AppSpec kind external-id: object {authority: string, value: string}, written inline.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "externalId"
+            ],
+            "properties": {
+              "externalId": {
+                "type": "object",
+                "required": [
+                  "authority",
+                  "value"
+                ],
+                "properties": {
+                  "authority": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "$type": "place.starting.sample.externalId",
+    "externalId": {
+      "authority": "imdb",
+      "value": "tt0111161"
+    }
+  }
+}

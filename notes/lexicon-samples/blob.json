@@ -1,0 +1,41 @@
+{
+  "lexicons": [
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.blob",
+      "description": "AppSpec kind blob: blob ref, with the optional accept and maxSize constraints.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "photo"
+            ],
+            "properties": {
+              "photo": {
+                "type": "blob",
+                "accept": [
+                  "image/*"
+                ],
+                "maxSize": 1000000
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "$type": "place.starting.sample.blob",
+    "photo": {
+      "$type": "blob",
+      "ref": {
+        "$link": "bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku"
+      },
+      "mimeType": "image/jpeg",
+      "size": 48213
+    }
+  }
+}

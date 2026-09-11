@@ -1,0 +1,30 @@
+{
+  "lexicons": [
+    {
+      "lexicon": 1,
+      "id": "place.starting.sample.yesNo",
+      "description": "AppSpec kind yes-no: boolean.",
+      "defs": {
+        "main": {
+          "type": "record",
+          "key": "tid",
+          "record": {
+            "type": "object",
+            "required": [
+              "isOpen"
+            ],
+            "properties": {
+              "isOpen": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "$type": "place.starting.sample.yesNo",
+    "isOpen": true
+  }
+}

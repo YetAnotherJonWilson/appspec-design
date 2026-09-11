@@ -13,9 +13,13 @@ ruled on it or decided it needs no ruling. `/wrap-up` will not call the session 
 list is non-empty.
 
 
+
+
 | # | Title | Status | After | Scope |
 |---|---|---|---|---|
 | 01 | Lexicon construct ledger, first pass | done | none | `notes/lexicon-ledger.md` (new), `scripts/check-lexicon-ledger.sh` (new) |
-| 02 | Every AppSpec field kind compiles to a valid lexicon | ready | 01 | `notes/lexicon-samples/` (new), `scripts/check-lexicon-samples.sh` (new), ledger § "AppSpec to lexicon" |
-| 03 | Bluesky's record lexicons, measured against the ledger | ready | 01 | `notes/lexicon-published-fields.md` (new), `scripts/check-lexicon-published.sh` (new), ledger § "Published lexicons sampled" |
-| 04 | The user rules on the out-of-scope candidates | draft | 01, 02, 03 | ledger § "Lexicon to AppSpec" class cells, one entry in `notes/decisions.md` |
+| 02 | Every AppSpec field kind compiles to a valid lexicon | done | 01 | `notes/lexicon-samples/` (new), `scripts/check-lexicon-samples.sh` (new), ledger § "AppSpec to lexicon" |
+| 03 | Bluesky's record lexicons, measured against the ledger | done | 01 | `notes/lexicon-published-fields.md` (new), `scripts/check-lexicon-published.sh` (new), ledger § "Published lexicons sampled" |
+| 04 | The user rules on the out-of-scope candidates | draft | 01, 02, 03, 05 | ledger § "Lexicon to AppSpec" class cells, one entry in `notes/decisions.md` |
+| 05 | Split the ledger rows whose class depends on what qualifies the construct | done | 03 | ledger § "Lexicon to AppSpec" `array`/`array items`/`ref`/`ref ref` rows, `scripts/check-lexicon-ledger.sh` constructs list, `notes/lexicon-published-fields.md` Ledger row + Class cells, ledger § "Published lexicons sampled" counts |
+| 06 | Fix the schema's lexicon mapping for the four object kinds, number, and references | draft | 05 | the "Maps to lexicon at generation" comment in `schema/v0.md`, five files under `notes/lexicon-samples/`, seven rows of ledger § "AppSpec to lexicon" |

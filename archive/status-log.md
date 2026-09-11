@@ -56,6 +56,22 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-10 — Tasks 02, 03, 05 run and reviewed; tasks 04 and 06 drafted
+
+Tasks 02 and 03 ran in parallel (general-purpose workers; 6 and 5 minutes, ~100k and ~80k
+tokens). Task 02: 7 of 13 field kinds pass the real validator; the four object kinds, `number`
+(fraction) and `date` (date-only) fail. Task 03: 19 `app.bsky` record lexicons at commit
+`7277010…`, 83 fields, every one matched a ledger row. Review with the user, one issue at a time,
+under the reviewer's rules (done check, scope, must-nots): both passed. Task 02's three
+reservations ruled (keep the document-shape check; camel-case ids; yes to a follow-up task).
+Task 03's two reservations exposed a ledger flaw: one class per construct hid that `array` and
+`ref` are only partly covered, and a field with a length limit was filed under its type's row, so
+63 of 83 fields read as covered when 34 could be authored. Task 05 drafted, marked ready, run
+(5 min, ~100k), reviewed and done: `array` and `ref` split by qualifier, least-covered rule,
+counts recomputed. Task 06 drafted (the mapping-comment fix). Task 04 sent back to draft with
+task 05 added to its After line. Finished tasks moved to `archive/tasks/`. Process finding on
+reservations recorded in the README. Nothing committed at wrap-up.
+
 ### 2026-09-09 — Task 01 reviewed and done; four reservations ruled
 
 The user reviewed task 01 with Claude: ran `scripts/check-lexicon-ledger.sh` (exit 0) and ruled
