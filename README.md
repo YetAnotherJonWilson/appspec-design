@@ -10,50 +10,36 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-11._
+_Updated 2026-09-12._
 
-**The lexicon audit (roadmap D) is complete: tasks 04, 06 and 07 finished today; all seven tasks
-are `done` and *Needs your eye* is empty.** Engine main is at `86886dd` (187 tests, 0 skipped);
-the canonical pair reflects the decisions through 2026-09-11; the decisions queue is empty; no
-trial worktrees remain. Nothing is committed.
+**Step 3 of the process redesign is drafted and unrun** (`notes/process-efficiency.md` § "Agreed
+2026-09-06"): the three pipeline agents `test-writer`, `worker`, and `task-review` under
+`.claude/agents/`; two scripts, `scripts/task-worktree.sh` (branch `task/NN` plus a worktree at
+`../worktrees/task-NN-<repo>`) and `scripts/pre-merge.sh` (trial merge in a throwaway worktree,
+prints the files changed, clean or conflict, and the merge gate; `--apply` merges only when the gate
+is automatic); and the saved workflow `run-task` (`.claude/workflows/run-task.js`) that sequences
+test-writer, worker, review with at most two hand-backs, and the trial merge. Both scripts were
+smoke-tested on a throwaway branch; the workflow's dry run passed. The chain has not run on a real
+task. Engine main is at `86886dd` (187 tests); the canonical pair reflects the decisions through
+2026-09-11; the decisions queue is empty; *Needs your eye* is empty; no task is `walled`. Nothing
+is committed; every file touched today is a process file, so the user commits them.
 
-**What was ruled today** (`notes/decisions.md` § 2026-09-11, task 04, one construct at a time
-under the question *would keeping it let a wizard user build something they could not
-otherwise?*): `unknown`, `cid-link`, and `bytes` (with its size limits) are **out of scope** — the
-DQ-44 boundary posture applied to data; `union open` is **not yet forced**, because it matters
-first for consuming published lexicons (seven Bluesky fields, post's embed among them) and the
-forcing example may split emit from consume; the `date` kind keeps its full-timestamp mapping, a
-calendar date with no time is a plain string with no format, and the long-deferred separate
-`datetime` kind is moot. Task 06 rewrote the schema's mapping comment (named definitions reached
-by `ref` for the four object kinds, `integer` for `number`, shipping `com.atproto.repo.strongRef`)
-and the user then cut the whole comment block from about 330 words to about 140. Task 07 applied
-the date ruling and reclassed the seven open-union fields. The ledger now reads: all 13 AppSpec
-field kinds compile to a valid lexicon; of Bluesky's 83 record fields the wizard could author 34,
-49 are not yet forced, 0 are candidates.
+**Two words, two acts (ruled 2026-09-12).** *Merge* means a task branch into main, done by the
+pre-merge script or by the user. *Commit* means saving edits made directly in the main checkout:
+status lines, the task index, checklists, queue entries, new process files. Agents never commit
+there; the user does. Conventions the pipeline fixes: a branch carries only Scope files; the
+reviewer records each cleared task defect as one line under *Preparer notes* at the bottom of
+`tasks/README.md`, which the task-preparer reads before drafting.
 
-**Next action: the user commits, then step 3 of the redesign** (`notes/process-efficiency.md`
-§ "Agreed 2026-09-06"): the pipeline agents — test-writer, worker, task-review, and the pre-merge
-script — with the reviewer built to the reservation-tag rule; then (4) the run ledger. Tasks so
-far ran as general-purpose workers delegated by the session, with the session applying the
-reviewer's checks by hand; both today's worker runs came in well under estimate (costs in the
-archived task files).
+**Wrap-up no longer blocks on open lines (ruled 2026-09-12).** `/wrap-up` quotes any *Needs your
+eye* line and any `walled` task and puts them first in the next action; a session may end with
+them open. The old "not closed" wording is gone from the task format, the task index, the wrap-up
+command, and the exit checklist.
 
-**Reservation tags, written 2026-09-11 (the user merges).** The 2026-09-10 finding — four of
-seven reservations were task-writing defects, and the real design questions never appeared as
-reservations at all — is now a rule in `notes/task-format.md` § "Running and finishing": a worker
-tags each reservation *task defect* (resolved inside scope; the reviewer clears it and feeds it to
-the task-preparer; never blocks `done`) or *needs a ruling* (queued as a DQ before `done`; a
-downstream task whose Scope or Work touches it waits). Scope is never widened by a worker — a
-task that cannot finish inside its Scope is a wall — so the no-overlap rule holds. The reviewer
-agent (step 3) is built to this rule.
-
-**What was agreed 2026-09-06** (`notes/process-efficiency.md` § "Agreed 2026-09-06"): the unit of
-background work is a *task* with seven fields; a task is ready only when the user says so, and
-nothing unready is delegated; tasks with overlapping scope never run together; every agent stops
-at a wall. The merge gate is at the front: the user's ready mark is the intent check, and a task
-that passes review and a clean trial merge merges automatically, except changes to standing rules,
-to the process itself, or passed with reservations. Step (0) `notes/big-picture.md` and step (1)
-`notes/task-format.md` are done; step (2) the `task-preparer` agent is built and has run once.
+**Next action: the user commits, then the first ready task runs through the chain.** No task is
+drafted; the task-preparer breaks down the next roadmap item when the user names one (C4 step 5,
+the browser UI, is the largest pool of nobody-work and waits on his go-ahead). Then step 4, the
+run ledger, with today's and the seven audit runs backfilled from the archived task files.
 
 **Session tooling:** `.claude/settings.json` runs `.claude/hooks/remind-succinct.py` before each
 answer, adding a one-line reminder to keep replies succinct. It never blocks.
@@ -68,8 +54,10 @@ Otherwise runnable: #24's session two (the value-list edit, expected wall); #23 
 - **Open questions:** OQ9 and OQ10 open; the rest resolved. Evolution (OQ-flow-4) partly ratified,
   the editing doors still stubbed — listed in `notes/big-picture.md` § 4.1.
 - **Decisions queue:** empty; DQ-1..71 ruled (`notes/decisions.md`, index at top).
-- **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` in sync as of 2026-09-05. The flow
+- **Canonical pair:** `schema/v0.md` + `notes/wizard-flow.md` in sync as of 2026-09-11. The flow
   doc's dated update log lives in `archive/wizard-flow-updates.md`.
+- **Lexicon audit (roadmap D):** complete; the ledger is standing reference. Tasks 01–07 in
+  `archive/tasks/`.
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
 `../appspec-wizard`. Steps 1–4 done. Step 5 (the browser UI) is next but is too big to delegate as
@@ -126,7 +114,9 @@ private, and leaves open the option of a private remote (`gh repo create --priva
 - `scripts/check-accretion.sh` — mechanical accretion check on the resume surfaces; run by `/wrap-up`'s final gate
 - `scripts/check-queue-status.sh` — every co-spec's status token against its queue row, plus idea files with no co-spec; the coordinator step for parallel sessions (`examples/ideas/README.md`)
 - `examples/ideas/` — the app-idea list (roadmap B): one cleaned-up idea per file under `TEMPLATE.md`; `README.md` there holds the idea→co-spec loop and the parallel-session rules
-- `.claude/agents/` — the `wizard-interviewer` subagent (runs an example under block-on-Red) and the `replay-author` subagent (authors one replay script in `../appspec-wizard`, stops-and-queues on unreachable fixture states)
+- `.claude/agents/` — the `wizard-interviewer` subagent (runs an example under block-on-Red) and the `replay-author` subagent (authors one replay script in `../appspec-wizard`, stops-and-queues on unreachable fixture states); the task pipeline: `task-preparer` (drafts tasks from a roadmap item), `test-writer`, `worker`, `task-review`
+- `.claude/workflows/run-task.js` — the saved workflow that runs one ready task through test-writer, worker, review (at most three attempts), and the trial merge; launched by name `run-task`
+- `scripts/task-worktree.sh` — branch `task/NN` and its worktree; `scripts/pre-merge.sh` — trial merge of a task branch into main, the merge gate, and (`--apply`) the merge itself
 - `mockups/` — planned home for the new wizard's UI design; empty so far. The March-2026 column-layout mockups the design starts from are in `../atproto-app-builder/mockups/`
 
 Directories appear as artifacts land; the list above is the plan, not a constraint.

@@ -145,7 +145,7 @@ the user corrects it. (1) Write down the task format and ready rule. (2) Build t
 run it on the lexicon audit as the first case. (3) Write the four pipeline agents and the workflow
 script. (4) Ledger; backfill.
 
-**In progress:** steps 0–2 done (big picture 2026-09-06; task format 2026-09-07; task-preparer built and run 2026-09-08). Task 01 ran end to end 2026-09-08. Next: step 3, the pipeline agents, starting with task-review.
+**In progress:** steps 0–2 done (big picture 2026-09-06; task format 2026-09-07; task-preparer built and run 2026-09-08). Tasks 01–07 ran 2026-09-08 to 11 with ad-hoc workers and the session reviewing. Step 3 drafted 2026-09-12: the test-writer, worker, and task-review agents, `scripts/pre-merge.sh` and `scripts/task-worktree.sh` (both smoke-tested), and the saved workflow `.claude/workflows/run-task.js` (not yet run). The chain has not run on a real task; the first ready task is its test. Then step 4, the ledger.
 
 ## Standing feedback that applies to this work (from memory, restated)
 

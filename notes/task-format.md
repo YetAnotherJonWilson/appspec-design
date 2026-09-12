@@ -126,8 +126,9 @@ every task that names it in `After` and send back to `draft` any whose Work no l
     satisfied.
 
   The user clears a line by deleting it, after ruling or deciding it needs no ruling. `/wrap-up`
-  refuses to call the session closed while the section is non-empty, and names it in the resume
-  text, so the lines are seen before anything is committed. A task that passed with either kind
+  quotes any open line and puts the section first in the next-action text, so the lines are seen
+  before anything is committed; a session may still end with lines open. Walled tasks are
+  surfaced the same way, by their `walled` row in the index. A task that passed with either kind
   of reservation is still one the user merges (`notes/process-efficiency.md` § "Merge gate").
 
 ## Illustration (not a real task file)

@@ -9,8 +9,8 @@ Finished and dropped tasks move to `archive/tasks/` at wrap-up.
 
 Judgment calls a worker or reviewer flagged (rule: `notes/task-format.md` § "Running and
 finishing", Reservations). Read these before committing anything. Delete a line once you have
-ruled on it or decided it needs no ruling. `/wrap-up` will not call the session closed while this
-list is non-empty.
+ruled on it or decided it needs no ruling. `/wrap-up` quotes any open line here and puts it first
+in the next action; a session may end with lines open.
 
 
 

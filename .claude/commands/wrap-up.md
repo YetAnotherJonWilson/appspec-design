@@ -48,7 +48,8 @@ moved in a working session while its Slate row did not; fix the row here (wrap-u
 surfaces' only writer, per `examples/ideas/README.md`). Then: can a fresh session
 reconstruct the immediate next action from `README.md` + `examples/queue.md` *Next up* with no
 chat note? Walk it once and say yes/no. Then read the *Needs your eye* section at the top of
-`tasks/README.md`: if it holds any line, report the session as **not closed**, quote the lines,
-and make sure the README's next action names the section — never clear a line yourself; only the
-user does. List anything that fails any test as still-open so the user can fix it or stop
+`tasks/README.md`: if it holds any line, quote the lines and make sure the README's next action
+names the section first, so the next session returns to them — the session may still end with
+them open; never clear a line yourself; only the user does. Do the same for any task whose index
+row reads `walled`. List anything that fails any test as still-open so the user can fix it or stop
 knowingly — never report "ready" while a gap remains.

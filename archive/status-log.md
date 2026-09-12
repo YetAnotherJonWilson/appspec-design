@@ -56,6 +56,24 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-12 — Step 3 drafted: the pipeline agents, two scripts, and the run-task workflow
+
+Drafted the three pipeline agents (`test-writer`, `worker`, `task-review`), `scripts/task-worktree.sh`
+(branch `task/NN`, worktree at `../worktrees/task-NN-<repo>`, node_modules linked for the engine) and
+`scripts/pre-merge.sh` (trial merge in a throwaway worktree; exit 0 clean and automatic, 3 clean but
+the user merges, 1 conflict, 2 error; `--apply` merges only on an automatic gate), and the saved
+workflow `.claude/workflows/run-task.js` (test-writer, then worker and review with at most two
+hand-backs, then the trial merge; the session creates the worktree before and applies the merge
+after). Scripts smoke-tested on a throwaway branch (clean, process-file gate, reservations gate,
+standing-rule gate, conflict, engine-repo worktree); the workflow's dry run passed with zero agents;
+the saved name resolved after the first run by path. Two rulings: *merge* means only a branch into
+main, edits in the main checkout are *committed* by the user (agent files and the script header
+reworded); wrap-up quotes open reservations and walled tasks and puts them first in the next action
+but no longer calls the session "not closed" (task format, task index, wrap-up command, exit
+checklist reworded). Reviewer hands cleared task defects to the preparer via a *Preparer notes*
+section at the bottom of `tasks/README.md`. The 2026-09-11 commit landed at the start of the
+session. Nothing committed at wrap-up.
+
 ### 2026-09-11 — Tasks 04, 06, 07 done; the lexicon audit closes; reservation tags become a rule
 
 Task 06 ran (general-purpose worker; 2.5 min, ~62k tokens): the four object kinds map to named

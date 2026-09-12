@@ -68,14 +68,17 @@ blocks is still useful.
 
 **No Red is queued.** Engine main is `86886dd` (187 tests); the pair is propagated through typed
 inputs and the 2026-09-11 lexicon rulings; #25 is `complete`; #24's **session two** (the value-list
-edit, expected wall) is runnable.
-**Next action: the user commits (the commit carries `schema/v0.md` and `notes/task-format.md`
-edits, both his to merge), then step 3 of the redesign** (`notes/process-efficiency.md` § "Agreed
-2026-09-06"): the pipeline agents — test-writer, worker, task-review, and the pre-merge script —
-with the reviewer built to the reservation-tag rule now in `notes/task-format.md` § "Running and
-finishing"; then (4) the run ledger. The lexicon audit (roadmap D) is complete: tasks 01–07 are
-`done` (archived under `archive/tasks/`), all 13 field-kind samples validate, every candidate is
-ruled, and *Needs your eye* is empty (`tasks/README.md`).
+edit, expected wall) is runnable. *Needs your eye* is empty and no task is `walled`.
+**Next action: the user commits (today's files are all process files, his to commit), then the
+first ready task goes through the new chain.** Step 3 of the redesign is drafted but unrun: the
+`test-writer`, `worker`, and `task-review` agents, `scripts/task-worktree.sh` and
+`scripts/pre-merge.sh`, and the saved workflow `run-task` (`.claude/workflows/run-task.js`; a dry
+run passed). To run it: mark a task `ready`, create its worktree with the helper script, launch
+`run-task` with the task number, file, worktree path, repo, and date; on a pass with the gate line
+`gate: automatic`, apply the merge with the pre-merge script's `--apply` flag. The lexicon audit
+(roadmap D) is complete and its tasks are archived; there is no task to run until the
+task-preparer drafts more (candidates: C4 step 5, the browser UI, once the user gives the
+go-ahead). Then step 4, the run ledger.
 **Intake:** #26 (`apps/26-private-micro-communities.md`, the first *group* Spaces app; sequenced
 behind #23 or in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting
 the one-guess-at-a-time walkthrough; #23 still awaits reaction. Shared surfaces are written only at
@@ -145,9 +148,10 @@ is the ratifier.
    `scripts/check-queue-status.sh` — a DRIFT means a working session advanced an app whose Slate
    row is stale; fix the row (this step is the shared surfaces' only writer, `ideas/README.md`).
    Then confirm the README resume path + *Next up* alone reconstruct what a handoff note would say.
-   Then read *Needs your eye* at the top of `tasks/README.md`: if it holds any line, the session
-   is **not closed** — say so, name the section in the README's next action, and stop there; only
-   the user clears lines. If any check fails, a step above is unfinished — complete it, or record
+   Then read *Needs your eye* at the top of `tasks/README.md` and the index for any `walled` row:
+   quote what is there and put it first in the README's next action, so the next session returns
+   to it; the session may still end with lines open, and only the user clears them. If any check
+   fails, a step above is unfinished — complete it, or record
    the gap knowingly, before stopping.
 
 ## Coverage debt (what the slate must still demonstrate)
