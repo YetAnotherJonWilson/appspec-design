@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-13 — UI spec round three: dialog style, Generate, menu, lines, re-entry
+
+Answered how answers are stored: straight into the working AppSpec (answers are nodes,
+2026-05-17; the ledger and worklist sit beside it, never in it); the UI spec already records
+"no intermediate answer document". Ruled on `mockups/ui-01-dialog-columns.html`: dialog style D
+(card beside the active column, right by default, left when the right lacks room — the mockup
+keeps all four styles for reference), Generate in the lower-right corner, the hamburger menu on
+the right. Fixed the mockup's lines to walk both directions (back to origins, forward to
+products) and added re-entry buttons in the header's workflow pill: Resume when paused, Switch
+to dialog workflow in manual; both recorded in the spec's round three. Still to confirm: the
+Answers column, the paused and manual modes. Nothing committed; the user commits.
+
 ### 2026-09-12 (second session) — The browser-UI spec begun; first mockup
 
 Agreed that C4 step 5 (the browser UI) is too thinly worded to break into tasks and is specified in

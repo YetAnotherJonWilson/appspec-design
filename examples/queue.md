@@ -70,13 +70,16 @@ blocks is still useful.
 inputs and the 2026-09-11 lexicon rulings; #25 is `complete`; #24's **session two** (the value-list
 edit, expected wall) is runnable. *Needs your eye* is empty and no task is `walled`.
 **Next action: continue the browser-UI spec, `builder/ui-spec.md`, with the user** — its
-"Where we are / Next" header names the topic. Started 2026-09-12: C4 step 5 (the browser UI) is
-being specified in conversation before any task is drafted from it; the task pipeline
+"Where we are / Next" header names the topic. C4 step 5 (the browser UI) is being specified in
+conversation before any task is drafted from it; the task pipeline
 (`.claude/workflows/run-task.js`, step 3 of the process redesign, drafted and dry-run but never run
-on a real task) takes over only once a spec section is settled. The user reacts to
-`mockups/ui-01-dialog-columns.html` first (four dialog styles, three Generate placements, menu
-side, paused and manual modes) and confirms the Answers column. Uncommitted: the spec and the
-mockup, his to commit. Then step 4 of the process redesign, the run ledger.
+on a real task) takes over only once a spec section is settled. Ruled 2026-09-13 on
+`mockups/ui-01-dialog-columns.html`: dialog style D (card beside the column, right unless there is
+no room), Generate in the lower-right corner, the menu on the right, lines both ways, and
+re-entry buttons (Resume when paused, Switch to dialog workflow in manual). Still to confirm from
+the mockup: the Answers column and the paused and manual modes; then topic-1 round four.
+Uncommitted: the spec and the mockup, his to commit. Then step 4 of the process redesign, the run
+ledger.
 **Intake:** #26 (`apps/26-private-micro-communities.md`, the first *group* Spaces app; sequenced
 behind #23 or in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting
 the one-guess-at-a-time walkthrough; #23 still awaits reaction. Shared surfaces are written only at

@@ -5,7 +5,7 @@ any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`)
 only once a section is **settled**; nothing here is a task yet._
 
 **Where we are:** topic 1 in progress — starting point agreed 2026-09-12, questions open below.
-**Next:** the user reacts to `mockups/ui-01-dialog-columns.html` (dialog styles A/B/C/D — D is the card beside the active column, left or right, overlapping its neighbour; three Generate placements, menu side, and the paused/manual modes) and confirms the Answers column; then topic-1 round three.
+**Next:** the user confirms the Answers column and the paused/manual modes in `mockups/ui-01-dialog-columns.html` (dialog style, Generate placement and menu side are ruled, round three); then topic-1 round four.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
@@ -50,7 +50,8 @@ not a peer column — `decisions.md`, "Node, not necessarily a column").
   deferred "peer column vs attached under the requirement" to this exact mock, with a lean to
   attached; with lines-on-select, a peer column shows the one-answer-to-many-requirements
   fan-out and gives zero-requirement answers a home. **User to confirm.**
-- Lines between related items: drawn only for the selected item (click or keyboard-select).
+- Lines between related items: drawn only for the selected item (click or keyboard-select), in
+  both directions — back to what it came from and forward to what it produced (user, 2026-09-13).
 - No sidebar, no visible worklist. Manual (or advanced) users may get a direct view of the
   AppSpec, possibly an editor for it.
 - First version includes login, project picker, export, and save to PDS.
@@ -76,6 +77,22 @@ not a peer column — `decisions.md`, "Node, not necessarily a column").
   is still incomplete** — otherwise a disabled button is a dead end.
 - Header: app name at the left, login button at the upper right; project picker and save-to-PDS
   inside a menu (side to be decided on sight).
+
+**Round three (user, 2026-09-13), ruled on `mockups/ui-01-dialog-columns.html`.**
+
+- The dialog is style D: a card beside the column it changes, overlapping the neighbouring
+  column, with an arrow pointing at the active column. It sits on the right of the active
+  column by default; when there is not enough room on the right it sits on the left. The
+  mockup keeps all four styles selectable for reference; it is not narrowed to D.
+- Generate is the lower-right corner button (the bar and header placements are rejected).
+- The hamburger menu (project picker, save to PDS, export) sits on the right of the header.
+- Re-entering the dialog workflow: the header shows the current workflow. When it is paused,
+  a "Resume" button sits beside the word and returns the dialog exactly where it was. When it
+  is manual, a "Switch to dialog workflow" button sits beside the word and the wizard picks up
+  from the AppSpec as it stands (the topic-3 requirement above). Wording of the second button
+  is provisional.
+- Still to confirm from the mockup: the Answers column as a peer column, and the paused and
+  manual modes.
 
 ## 2. What to carry over from the old builder — `not started`
 

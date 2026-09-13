@@ -36,6 +36,8 @@
   .burger { font-size: 1.1rem; padding: 0.2rem 0.55rem; }
   .hdr .mode { font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 99px; padding: 0.1rem 0.6rem; }
   .hdr .mode span { color: var(--accent); }
+  .hdr .mode .reenter { display: none; margin-left: 0.5rem; background: transparent; border: 1px solid var(--accent); color: var(--accent); border-radius: 99px; padding: 0 0.5rem; font-size: 0.68rem; cursor: pointer; }
+  body[data-flow="paused"] #resumeBtn, body[data-flow="manual"] #toDialogBtn { display: inline-block; }
   body[data-menu="left"] #burgerR { display: none; }
   body[data-menu="right"] #burgerL { display: none; }
 
@@ -150,7 +152,7 @@
 <header class="hdr">
   <button class="btn burger" id="burgerL" title="Project · Save to PDS · Export">&#9776;</button>
   <div class="name">Grocery List <small>grocery.appspec.json</small></div>
-  <span class="mode">workflow: <span id="modeLbl">dialog</span></span>
+  <span class="mode">workflow: <span id="modeLbl">dialog</span><button class="reenter" id="resumeBtn" title="Return to the dialog exactly where it was">Resume</button><button class="reenter" id="toDialogBtn" title="Let the wizard pick up from the AppSpec as it stands">Switch to dialog workflow</button></span>
   <div class="spacer"></div>
   <button class="btn primary gen-hdr" disabled title="2 things still incomplete">Generate</button>
   <button class="btn" title="signed in as jon.bsky.social">jon.bsky.social</button>
@@ -276,30 +278,48 @@
     if (k === 'dlg') body.dataset.dlg = v;
     if (k === 'gen') body.dataset.gen = v;
     if (k === 'menu') body.dataset.menu = v;
-    if (k === 'flow') { body.dataset.flow = v; document.getElementById('modeLbl').textContent = v; clearLines();
-      document.querySelectorAll('.col').forEach(c => c.classList.remove('wide')); }
+    if (k === 'flow') setFlow(v);
     placeDialog();
   }));
+  function setFlow(v) {
+    body.dataset.flow = v; document.getElementById('modeLbl').textContent = v; clearLines();
+    document.querySelectorAll('.col').forEach(c => c.classList.remove('wide'));
+    document.querySelector(`input[name="flow"][value="${v}"]`).checked = true;
+  }
+  // re-entering the dialog workflow from paused (resume) or manual (switch)
+  document.getElementById('resumeBtn').addEventListener('click', () => { setFlow('dialog'); placeDialog(); });
+  document.getElementById('toDialogBtn').addEventListener('click', () => { setFlow('dialog'); placeDialog(); });
 
   // lines on select (paused / manual)
   const svg = document.getElementById('lines');
   function clearLines() { svg.innerHTML = ''; document.querySelectorAll('.card').forEach(c => c.classList.remove('sel','lit')); }
   function centerRight(el){ const r=el.getBoundingClientRect(), s=svg.getBoundingClientRect(); return [r.right-s.left, r.top+r.height/2-s.top]; }
   function centerLeft(el){ const r=el.getBoundingClientRect(), s=svg.getBoundingClientRect(); return [r.left-s.left, r.top+r.height/2-s.top]; }
+  function link(from, to) {
+    const [x1,y1] = centerRight(from), [x2,y2] = centerLeft(to), dx = (x2-x1)/2;
+    const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d', `M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`);
+    svg.appendChild(p);
+  }
+  // forward: everything this item produced
   function drawFrom(card, visited) {
     (card.dataset.to || '').split(' ').filter(Boolean).forEach(id => {
       const t = document.querySelector(`.card[data-id="${id}"]`); if (!t) return;
-      t.classList.add('lit');
-      const [x1,y1] = centerRight(card), [x2,y2] = centerLeft(t), dx = (x2-x1)/2;
-      const p = document.createElementNS('http://www.w3.org/2000/svg','path');
-      p.setAttribute('d', `M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`);
-      svg.appendChild(p);
+      t.classList.add('lit'); link(card, t);
       if (!visited.has(id)) { visited.add(id); drawFrom(t, visited); }
+    });
+  }
+  // backward: everything this item came from
+  function drawBack(card, visited) {
+    document.querySelectorAll('.card[data-to]').forEach(s => {
+      if (!(s.dataset.to || '').split(' ').includes(card.dataset.id)) return;
+      s.classList.add('lit'); link(s, card);
+      if (!visited.has(s.dataset.id)) { visited.add(s.dataset.id); drawBack(s, visited); }
     });
   }
   document.querySelectorAll('.card').forEach(card => card.addEventListener('click', e => {
     if (body.dataset.flow === 'dialog') return;
-    clearLines(); card.classList.add('sel'); drawFrom(card, new Set([card.dataset.id]));
+    clearLines(); card.classList.add('sel'); drawFrom(card, new Set([card.dataset.id])); drawBack(card, new Set([card.dataset.id]));
     e.stopPropagation();
   }));
   // manual: click a column to widen it

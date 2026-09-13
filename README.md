@@ -10,24 +10,26 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-12._
+_Updated 2026-09-13._
 
 **The browser UI (C4 step 5) is being specified before it is built.** `builder/ui-spec.md` is the
 spec, written with the user over several sessions, one topic at a time: (1) what a user sees and
 does, (2) what to carry over from the old builder, (3) architecture, (4) design decisions, (5) the
 build process, (6) what is left open on purpose, plus an appendix on what exists today. Each
 section carries `not started` / `in progress` / `settled`; the task pipeline takes over only
-settled sections. Topic 1 is in progress: two workflows (dialog by default, manual by choice,
-switchable at any time on the same AppSpec — **new**, not yet in `decisions.md` or the flow);
+settled sections. Topic 1 is in progress, three rounds in. Agreed: two workflows (dialog by
+default, manual by choice, switchable at any time on the same AppSpec — **new**, not yet in
+`decisions.md` or the flow); no intermediate answer document — answers are nodes in the AppSpec;
 five equal columns leaning Answers · Requirements · Data · Components · Views (the Answers column
-awaits the user's confirmation; the 2026-05-17 ruling deferred it to exactly this mock); a dialog
-card beside the column it changes, holding focus, with pause and exit; lines drawn only for the
-selected item; no sidebar and no visible worklist; login, project picker, export, and save-to-PDS
-in the first version; Generate disabled until the AppSpec is finished, so the UI must show what is
-incomplete. `mockups/ui-01-dialog-columns.html` shows four dialog styles, three Generate
-placements, the header, and the paused and manual modes; the user picks from it next session.
-Requirement noted for the engine: what to ask next must be recomputable from the AppSpec as it
-stands, since a user may edit by hand between dialog stretches.
+awaits the user's confirmation); the dialog is style D from `mockups/ui-01-dialog-columns.html`
+— a card beside the column it changes, on the right unless there is no room, holding focus, with
+pause and exit; a Resume button when paused and a Switch-to-dialog button in manual; lines drawn
+only for the selected item, in both directions; no sidebar and no visible worklist; login,
+project picker, export, and save-to-PDS in the first version, the menu on the right; Generate as
+a lower-right corner button, disabled until the AppSpec is finished, so the UI must show what is
+incomplete. Requirement noted for the engine (topic 3, not started): what to ask next must be
+recomputable from the AppSpec as it stands, since a user may edit by hand between dialog
+stretches.
 
 **The process redesign** (`notes/process-efficiency.md`): step 3 — agents `test-writer`, `worker`,
 `task-review`; `scripts/task-worktree.sh`; `scripts/pre-merge.sh`; saved workflow `run-task` — is
@@ -37,7 +39,7 @@ reflects the decisions through 2026-09-11; the decisions queue is empty; *Needs 
 no task is `walled`. Uncommitted: the spec and the mockup, the user's to commit.
 
 **Next action: continue `builder/ui-spec.md` with the user** — its header names the topic; first
-his reaction to the mockup and the Answers-column call.
+the Answers-column call and the paused and manual modes in the mockup, then topic-1 round four.
 
 **Session tooling:** `.claude/settings.json` runs `.claude/hooks/remind-succinct.py` before each
 answer, adding a one-line reminder to keep replies succinct. It never blocks.
