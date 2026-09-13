@@ -69,16 +69,14 @@ blocks is still useful.
 **No Red is queued.** Engine main is `86886dd` (187 tests); the pair is propagated through typed
 inputs and the 2026-09-11 lexicon rulings; #25 is `complete`; #24's **session two** (the value-list
 edit, expected wall) is runnable. *Needs your eye* is empty and no task is `walled`.
-**Next action: the user commits (today's files are all process files, his to commit), then the
-first ready task goes through the new chain.** Step 3 of the redesign is drafted but unrun: the
-`test-writer`, `worker`, and `task-review` agents, `scripts/task-worktree.sh` and
-`scripts/pre-merge.sh`, and the saved workflow `run-task` (`.claude/workflows/run-task.js`; a dry
-run passed). To run it: mark a task `ready`, create its worktree with the helper script, launch
-`run-task` with the task number, file, worktree path, repo, and date; on a pass with the gate line
-`gate: automatic`, apply the merge with the pre-merge script's `--apply` flag. The lexicon audit
-(roadmap D) is complete and its tasks are archived; there is no task to run until the
-task-preparer drafts more (candidates: C4 step 5, the browser UI, once the user gives the
-go-ahead). Then step 4, the run ledger.
+**Next action: continue the browser-UI spec, `builder/ui-spec.md`, with the user** — its
+"Where we are / Next" header names the topic. Started 2026-09-12: C4 step 5 (the browser UI) is
+being specified in conversation before any task is drafted from it; the task pipeline
+(`.claude/workflows/run-task.js`, step 3 of the process redesign, drafted and dry-run but never run
+on a real task) takes over only once a spec section is settled. The user reacts to
+`mockups/ui-01-dialog-columns.html` first (four dialog styles, three Generate placements, menu
+side, paused and manual modes) and confirms the Answers column. Uncommitted: the spec and the
+mockup, his to commit. Then step 4 of the process redesign, the run ledger.
 **Intake:** #26 (`apps/26-private-micro-communities.md`, the first *group* Spaces app; sequenced
 behind #23 or in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting
 the one-guess-at-a-time walkthrough; #23 still awaits reaction. Shared surfaces are written only at

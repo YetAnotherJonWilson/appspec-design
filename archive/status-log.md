@@ -56,6 +56,28 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-12 (second session) — The browser-UI spec begun; first mockup
+
+Agreed that C4 step 5 (the browser UI) is too thinly worded to break into tasks and is specified in
+conversation first: `builder/ui-spec.md`, six topics plus an appendix, each with a status; the task
+pipeline takes over settled sections only. Topic 1 in progress. Agreed: two workflows (dialog by
+default; manual by choice; switchable any time on one AppSpec; possibly an advanced direct-edit
+option — all new to the design record); the conversation is the dialogs plus the AppSpec, answers
+being nodes in it (2026-05-17); equal columns in the dialog workflow, widening columns plus inline
+forms or a drawer in manual; columns leaning Answers · Requirements · Data · Components · Views
+(the Answers column deferred by the 2026-05-17 ruling to this mock; user to confirm); lines only
+for the selected item; no sidebar, no visible worklist; the dialog card beside the column it
+changes, holding focus, with pause (view restored on resume) and exit-to-manual; Generate leaning
+lower-right and disabled until finished, so incompleteness must be shown; app name left, login
+upper right, project picker and save-to-PDS in a menu; login, project picker, export, save-to-PDS
+in the first version; narrow screens probably an accordion; the dark cyan theme as the starting
+look. Rejected: re-hosting the old builder's logic on flexible columns as an intermediate step.
+Requirement on the engine noted: what to ask next must be recomputable from the AppSpec alone.
+Wrote `mockups/ui-01-dialog-columns.html`: five columns, dialog styles A (popover over the
+column), B (strip below), C (replaces the column body), D (beside the column, left or right,
+overlapping the neighbour), three Generate placements, menu side, and paused (lines on select)
+and manual (column widens, inline form) modes. Nothing committed; the user commits.
+
 ### 2026-09-12 — Step 3 drafted: the pipeline agents, two scripts, and the run-task workflow
 
 Drafted the three pipeline agents (`test-writer`, `worker`, `task-review`), `scripts/task-worktree.sh`

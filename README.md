@@ -12,34 +12,32 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-09-12._
 
-**Step 3 of the process redesign is drafted and unrun** (`notes/process-efficiency.md` § "Agreed
-2026-09-06"): the three pipeline agents `test-writer`, `worker`, and `task-review` under
-`.claude/agents/`; two scripts, `scripts/task-worktree.sh` (branch `task/NN` plus a worktree at
-`../worktrees/task-NN-<repo>`) and `scripts/pre-merge.sh` (trial merge in a throwaway worktree,
-prints the files changed, clean or conflict, and the merge gate; `--apply` merges only when the gate
-is automatic); and the saved workflow `run-task` (`.claude/workflows/run-task.js`) that sequences
-test-writer, worker, review with at most two hand-backs, and the trial merge. Both scripts were
-smoke-tested on a throwaway branch; the workflow's dry run passed. The chain has not run on a real
-task. Engine main is at `86886dd` (187 tests); the canonical pair reflects the decisions through
-2026-09-11; the decisions queue is empty; *Needs your eye* is empty; no task is `walled`. Nothing
-is committed; every file touched today is a process file, so the user commits them.
+**The browser UI (C4 step 5) is being specified before it is built.** `builder/ui-spec.md` is the
+spec, written with the user over several sessions, one topic at a time: (1) what a user sees and
+does, (2) what to carry over from the old builder, (3) architecture, (4) design decisions, (5) the
+build process, (6) what is left open on purpose, plus an appendix on what exists today. Each
+section carries `not started` / `in progress` / `settled`; the task pipeline takes over only
+settled sections. Topic 1 is in progress: two workflows (dialog by default, manual by choice,
+switchable at any time on the same AppSpec — **new**, not yet in `decisions.md` or the flow);
+five equal columns leaning Answers · Requirements · Data · Components · Views (the Answers column
+awaits the user's confirmation; the 2026-05-17 ruling deferred it to exactly this mock); a dialog
+card beside the column it changes, holding focus, with pause and exit; lines drawn only for the
+selected item; no sidebar and no visible worklist; login, project picker, export, and save-to-PDS
+in the first version; Generate disabled until the AppSpec is finished, so the UI must show what is
+incomplete. `mockups/ui-01-dialog-columns.html` shows four dialog styles, three Generate
+placements, the header, and the paused and manual modes; the user picks from it next session.
+Requirement noted for the engine: what to ask next must be recomputable from the AppSpec as it
+stands, since a user may edit by hand between dialog stretches.
 
-**Two words, two acts (ruled 2026-09-12).** *Merge* means a task branch into main, done by the
-pre-merge script or by the user. *Commit* means saving edits made directly in the main checkout:
-status lines, the task index, checklists, queue entries, new process files. Agents never commit
-there; the user does. Conventions the pipeline fixes: a branch carries only Scope files; the
-reviewer records each cleared task defect as one line under *Preparer notes* at the bottom of
-`tasks/README.md`, which the task-preparer reads before drafting.
+**The process redesign** (`notes/process-efficiency.md`): step 3 — agents `test-writer`, `worker`,
+`task-review`; `scripts/task-worktree.sh`; `scripts/pre-merge.sh`; saved workflow `run-task` — is
+drafted, smoke-tested, and dry-run, but has not run on a real task; the first UI task will be its
+first. Step 4, the run ledger, follows. Engine main is at `86886dd` (187 tests); the canonical pair
+reflects the decisions through 2026-09-11; the decisions queue is empty; *Needs your eye* is empty;
+no task is `walled`. Uncommitted: the spec and the mockup, the user's to commit.
 
-**Wrap-up no longer blocks on open lines (ruled 2026-09-12).** `/wrap-up` quotes any *Needs your
-eye* line and any `walled` task and puts them first in the next action; a session may end with
-them open. The old "not closed" wording is gone from the task format, the task index, the wrap-up
-command, and the exit checklist.
-
-**Next action: the user commits, then the first ready task runs through the chain.** No task is
-drafted; the task-preparer breaks down the next roadmap item when the user names one (C4 step 5,
-the browser UI, is the largest pool of nobody-work and waits on his go-ahead). Then step 4, the
-run ledger, with today's and the seven audit runs backfilled from the archived task files.
+**Next action: continue `builder/ui-spec.md` with the user** — its header names the topic; first
+his reaction to the mockup and the Answers-column call.
 
 **Session tooling:** `.claude/settings.json` runs `.claude/hooks/remind-succinct.py` before each
 answer, adding a one-line reminder to keep replies succinct. It never blocks.
@@ -60,9 +58,10 @@ Otherwise runnable: #24's session two (the value-list edit, expected wall); #23 
   `archive/tasks/`.
 
 **The build (C4).** `builder/README.md` holds the five-step plan; the code lives in
-`../appspec-wizard`. Steps 1–4 done. Step 5 (the browser UI) is next but is too big to delegate as
-it stands; it will be broken into tasks by the task-preparer. Known driver gap: the CLI accepts
-wrong-shaped payloads. The engine repo's own README is stale (still says step 4 in progress).
+`../appspec-wizard`. Steps 1–4 done. Step 5 (the browser UI) is being specified in
+`builder/ui-spec.md`; tasks are drafted from settled sections only. Known driver gap: the CLI
+accepts wrong-shaped payloads. The engine repo's own README is stale (still says step 4 in
+progress).
 
 The standing backlog is `notes/roadmap.md`; `notes/big-picture.md` § 7 places each item.
 

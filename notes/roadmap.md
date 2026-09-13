@@ -132,8 +132,9 @@ guided/incremental rebuild process; C4 is about getting a working implementation
 
 ### C4. Implement the new wizard from the current schema + templates, and close the loop — `active` (see `builder/README.md`; step 1/5 — types — done 2026-07-08; code in the sibling `../appspec-wizard` repo as of 2026-07-11)
 
-**Blocked on:** nothing — step 4 completed 2026-08-28 (#22 emitted through the driver); the
-remaining step is 5 (the browser UI), whose start is the user's call.
+**Blocked on:** nothing — step 4 completed 2026-08-28 (#22 emitted through the driver); step 5
+(the browser UI) is being specified with the user in `builder/ui-spec.md` (begun 2026-09-12);
+tasks are drafted from its settled sections only.
 
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
 redesigned App Wizard, then run **new** example apps through the real implementation and feed

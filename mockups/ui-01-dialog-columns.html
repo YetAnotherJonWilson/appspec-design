@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 01 — five columns, dialog card, Generate, header</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root {
+    --bg-primary: #08080f; --bg-surface: #14141f; --bg-surface-2: #1a1a28; --bg-elevated: #22222e;
+    --text-primary: #e8e8f0; --text-secondary: #b0b0c0; --text-muted: #8585a0;
+    --accent: #00e5ff; --accent-hover: #44f0ff; --accent-glow: rgba(0,229,255,0.15);
+    --accent-red: #ff3355; --border-subtle: rgba(255,255,255,0.08); --border-accent: rgba(0,229,255,0.25);
+  }
+  html, body { height: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg-primary);
+    color: var(--text-primary); font-size: 0.9rem; line-height: 1.5; display: flex; flex-direction: column; }
+
+  /* ---- mockup controls (not part of the design) ---- */
+  .knobs { background: #000; border-bottom: 1px dashed #333; padding: 0.4rem 1rem; font-size: 0.72rem;
+    color: #9a9; display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+  .knobs b { color: #cfc; font-weight: 600; margin-right: 0.3rem; }
+  .knobs label { margin-right: 0.5rem; cursor: pointer; }
+
+  /* ---- header ---- */
+  .hdr { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; background: var(--bg-surface-2);
+    border-bottom: 1px solid var(--border-subtle); }
+  .hdr .name { font-weight: 600; font-size: 0.95rem; }
+  .hdr .name small { color: var(--text-muted); font-weight: 400; margin-left: 0.5rem; }
+  .hdr .spacer { flex: 1; }
+  .btn { background: transparent; border: 1px solid var(--border-subtle); color: var(--text-secondary);
+    padding: 0.35rem 0.8rem; border-radius: 5px; font-size: 0.8rem; cursor: pointer; }
+  .btn:hover { background: var(--bg-elevated); }
+  .btn.primary { background: var(--accent); color: var(--bg-primary); border-color: var(--accent); font-weight: 600; }
+  .btn.primary:disabled { background: var(--bg-elevated); color: var(--text-muted); border-color: var(--border-subtle); cursor: not-allowed; }
+  .burger { font-size: 1.1rem; padding: 0.2rem 0.55rem; }
+  .hdr .mode { font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 99px; padding: 0.1rem 0.6rem; }
+  .hdr .mode span { color: var(--accent); }
+  body[data-menu="left"] #burgerR { display: none; }
+  body[data-menu="right"] #burgerL { display: none; }
+
+  /* ---- columns ---- */
+  .main { flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; }
+  .cols { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; padding: 0.75rem 1rem 1rem; min-height: 0; position: relative; }
+  .col { display: flex; flex-direction: column; background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    border-radius: 8px; overflow: hidden; transition: opacity 0.25s, border-color 0.25s; position: relative; }
+  .col-h { padding: 0.55rem 0.8rem; background: var(--bg-surface-2); border-bottom: 1px solid var(--border-subtle);
+    display: flex; justify-content: space-between; align-items: center; }
+  .col-h h3 { font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); }
+  .col-h .badge { background: var(--accent-glow); color: var(--accent); font-size: 0.65rem; padding: 0.05rem 0.45rem; border-radius: 99px; font-weight: 600; }
+  .col-b { flex: 1; overflow-y: auto; padding: 0.5rem; }
+  .card { background: var(--bg-surface-2); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 0.45rem 0.6rem;
+    margin-bottom: 0.35rem; font-size: 0.78rem; cursor: default; }
+  .card .t { font-size: 0.65rem; color: var(--text-muted); }
+  .card.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
+  .card.lit { border-color: var(--border-accent); }
+  .empty { font-size: 0.72rem; color: var(--text-muted); font-style: italic; padding: 0.5rem; opacity: 0.6; }
+
+  /* dialog workflow: mute the columns, highlight the active one */
+  body[data-flow="dialog"] .col { opacity: 0.45; pointer-events: none; }
+  body[data-flow="dialog"] .col.active { opacity: 1; border-color: var(--accent); }
+  body[data-flow="dialog"] .col.active .col-h { border-bottom-color: var(--accent); }
+  body[data-flow="dialog"] .col.active .col-h h3 { color: var(--accent); }
+  body[data-flow="paused"] .col.active { border-color: var(--border-accent); }
+  body[data-flow="paused"] .card, body[data-flow="manual"] .card { cursor: pointer; }
+  body[data-flow="manual"] .col.wide { grid-column: span 2; }
+
+  /* ---- the dialog card ---- */
+  .dlg { background: var(--bg-elevated); border: 1px solid var(--accent); border-radius: 8px; padding: 0.9rem 1rem;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6), 0 0 0 4px var(--accent-glow); width: 340px; max-width: 95vw; z-index: 5; font-size: 0.82rem; }
+  .dlg .q { font-weight: 600; margin-bottom: 0.5rem; }
+  .dlg .why { color: var(--text-muted); font-size: 0.72rem; margin-bottom: 0.7rem; line-height: 1.5; }
+  .dlg textarea { width: 100%; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary);
+    border-radius: 4px; padding: 0.45rem; font: inherit; font-size: 0.8rem; min-height: 56px; resize: vertical; }
+  .dlg .opts { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.6rem; }
+  .dlg .opt { border: 1px solid var(--border-subtle); border-radius: 5px; padding: 0.35rem 0.55rem; cursor: pointer; }
+  .dlg .opt:hover { border-color: var(--accent); background: var(--accent-glow); }
+  .dlg .row { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.6rem; }
+  .dlg .row .sp { flex: 1; }
+  .dlg .lnk { background: none; border: none; color: var(--text-muted); font-size: 0.72rem; cursor: pointer; text-decoration: underline; }
+  .dlg .lnk:hover { color: var(--text-secondary); }
+  .dlg .arrow { position: absolute; width: 12px; height: 12px; background: var(--bg-elevated); border-left: 1px solid var(--accent); border-top: 1px solid var(--accent); transform: rotate(45deg); }
+  body:not([data-flow="dialog"]) .dlg { display: none; }
+
+  /* style A: popover overlapping the active column, anchored under its header */
+  body[data-dlg="A"] .dlg { position: absolute; z-index: 6; }
+  body[data-dlg="A"] .dlg .arrow { top: -7px; left: 24px; }
+  /* style B: card in a strip below the columns, slid under the active column */
+  body[data-dlg="B"] .strip { display: block; }
+  .strip { display: none; padding: 0 1rem 0.75rem; position: relative; min-height: 0; }
+  body[data-dlg="B"] .dlg { position: relative; }
+  body[data-dlg="B"] .dlg .arrow { top: -7px; left: 24px; }
+  /* style D: card beside the active column, overlapping the neighbour */
+  body[data-dlg="D"] .dlg { position: absolute; z-index: 6; }
+  body[data-dlg="D"] .dlg .arrow { top: 22px; }
+  body[data-dlg="D"][data-side="right"] .dlg .arrow { left: -7px; transform: rotate(-45deg); }
+  body[data-dlg="D"][data-side="left"] .dlg .arrow { right: -7px; transform: rotate(135deg); }
+  /* style C: card replaces the active column's body */
+  body[data-dlg="C"] .col.active .col-b { display: none; }
+  body[data-dlg="C"] .dlg { position: absolute; inset: 2.6rem 0.3rem 0.3rem; width: auto; box-shadow: none; border: none; background: transparent; padding: 0.6rem 0.4rem; }
+  body[data-dlg="C"] .dlg .arrow { display: none; }
+  body[data-dlg="C"] .col.active { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+
+  /* ---- Generate placements ---- */
+  .gen-corner { position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 4; display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+  .gen-bar { display: none; padding: 0.5rem 1rem; border-top: 1px solid var(--border-subtle); background: var(--bg-surface-2); align-items: center; gap: 0.75rem; font-size: 0.75rem; color: var(--text-muted); }
+  .gen-bar .sp { flex: 1; }
+  .gen-hdr { display: none; }
+  body[data-gen="corner"] .gen-corner { display: flex; }
+  body[data-gen="bar"] .gen-corner { display: none; } body[data-gen="bar"] .gen-bar { display: flex; }
+  body[data-gen="header"] .gen-corner { display: none; } body[data-gen="header"] .gen-hdr { display: inline-block; }
+  .incomplete { font-size: 0.7rem; color: var(--text-muted); background: var(--bg-surface-2); border: 1px solid var(--border-subtle);
+    border-radius: 5px; padding: 0.3rem 0.6rem; }
+  .incomplete b { color: var(--accent-red); font-weight: 600; }
+  .incomplete a { color: var(--accent); cursor: pointer; }
+
+  /* lines on select */
+  svg.lines { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: visible; }
+  svg.lines path { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0.8; }
+
+  /* manual-mode inline form */
+  .form { display: none; margin-top: 0.4rem; border: 1px dashed var(--border-accent); border-radius: 6px; padding: 0.5rem; font-size: 0.75rem; }
+  body[data-flow="manual"] .col.wide .form { display: block; }
+  .form input { width: 100%; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 0.3rem; border-radius: 4px; font: inherit; font-size: 0.75rem; margin: 0.2rem 0 0.4rem; }
+</style>
+</head>
+<body data-flow="dialog" data-dlg="A" data-gen="corner" data-menu="right" data-side="right">
+
+<div class="knobs">
+  <span><b>Mockup knobs</b></span>
+  <span><b>Dialog style</b>
+    <label><input type="radio" name="dlg" value="A" checked> A popover over the column</label>
+    <label><input type="radio" name="dlg" value="B"> B card in a strip below</label>
+    <label><input type="radio" name="dlg" value="C"> C card replaces the column body</label>
+    <label><input type="radio" name="dlg" value="D"> D card beside the column</label>
+    <label style="margin-left:0.5rem">side: <select id="dside"><option value="right">right</option><option value="left">left</option></select></label></span>
+  <span><b>Generate</b>
+    <label><input type="radio" name="gen" value="corner" checked> lower-right corner</label>
+    <label><input type="radio" name="gen" value="bar"> bottom bar</label>
+    <label><input type="radio" name="gen" value="header"> in the header</label></span>
+  <span><b>Menu</b>
+    <label><input type="radio" name="menu" value="right" checked> right</label>
+    <label><input type="radio" name="menu" value="left"> left</label></span>
+  <span><b>Workflow</b>
+    <label><input type="radio" name="flow" value="dialog" checked> dialog</label>
+    <label><input type="radio" name="flow" value="paused"> paused (click an item → lines)</label>
+    <label><input type="radio" name="flow" value="manual"> manual (click a column → widens, form)</label></span>
+</div>
+
+<header class="hdr">
+  <button class="btn burger" id="burgerL" title="Project · Save to PDS · Export">&#9776;</button>
+  <div class="name">Grocery List <small>grocery.appspec.json</small></div>
+  <span class="mode">workflow: <span id="modeLbl">dialog</span></span>
+  <div class="spacer"></div>
+  <button class="btn primary gen-hdr" disabled title="2 things still incomplete">Generate</button>
+  <button class="btn" title="signed in as jon.bsky.social">jon.bsky.social</button>
+  <button class="btn burger" id="burgerR" title="Project · Save to PDS · Export">&#9776;</button>
+</header>
+
+<div class="main">
+  <div class="cols" id="cols">
+    <svg class="lines" id="lines"></svg>
+
+    <div class="col" data-col="answers">
+      <div class="col-h"><h3>Answers</h3><span class="badge">2</span></div>
+      <div class="col-b">
+        <div class="card" data-id="a1" data-to="r1 r2">I want to keep a grocery list I can add things to and tick off<div class="t">answer · 2 requirements</div></div>
+        <div class="card" data-id="a2" data-to="">Maybe later share it with my partner<div class="t">answer · not yet a requirement</div></div>
+        <div class="form">Add answer<input placeholder="What should the app let you do?"><button class="btn">Add</button></div>
+      </div>
+    </div>
+
+    <div class="col active" data-col="requirements">
+      <div class="col-h"><h3>Requirements</h3><span class="badge">2</span></div>
+      <div class="col-b">
+        <div class="card" data-id="r1" data-to="d1 c1">Add an item to my list<div class="t">write · from answer 1</div></div>
+        <div class="card" data-id="r2" data-to="d1 c2">See my list and tick items off<div class="t">read · from answer 1</div></div>
+        <div class="form">Add requirement<input placeholder="Name"><button class="btn">Add</button></div>
+      </div>
+      <!-- style A and C position the dialog inside the active column -->
+      <div class="dlg" id="dlgA">
+        <div class="arrow"></div>
+        <div class="q">"Add an item to my list" — is that one thing, or more than one?</div>
+        <div class="why">One sentence can hold several requirements. Each one becomes its own line in this column.</div>
+        <div class="opts">
+          <div class="opt">Keep it as one requirement</div>
+          <div class="opt">Split it into several</div>
+        </div>
+        <div class="row">
+          <button class="lnk">Pause</button><button class="lnk">Exit to manual</button>
+          <span class="sp"></span><button class="btn">Skip for now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col" data-col="data">
+      <div class="col-h"><h3>Data</h3><span class="badge">1</span></div>
+      <div class="col-b">
+        <div class="card" data-id="d1" data-to="c1 c2">Grocery item<div class="t">record · 3 fields · your own repo</div></div>
+        <div class="form">Add data type<input placeholder="Name"><button class="btn">Add</button></div>
+      </div>
+    </div>
+
+    <div class="col" data-col="components">
+      <div class="col-h"><h3>Components</h3><span class="badge">2</span></div>
+      <div class="col-b">
+        <div class="card" data-id="c1" data-to="v1">Add-item form<div class="t">form · Grocery item</div></div>
+        <div class="card" data-id="c2" data-to="v1">Item list<div class="t">list · Grocery item</div></div>
+        <div class="form">Add component<input placeholder="Name"><button class="btn">Add</button></div>
+      </div>
+    </div>
+
+    <div class="col" data-col="views">
+      <div class="col-h"><h3>Views</h3><span class="badge">1</span></div>
+      <div class="col-b">
+        <div class="card" data-id="v1" data-to="">My list<div class="t">page · 2 components</div></div>
+        <div class="empty">No navigation yet</div>
+        <div class="form">Add view<input placeholder="Name"><button class="btn">Add</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- style B: strip under the columns; the card slides under the active column -->
+  <div class="strip" id="strip"></div>
+
+  <div class="gen-corner">
+    <div class="incomplete"><b>2</b> things still incomplete · <a>show me</a></div>
+    <button class="btn primary" disabled>Generate</button>
+  </div>
+</div>
+
+<div class="gen-bar">
+  <span><b style="color:var(--accent-red)">2</b> things still incomplete: "Grocery item" has no identity; "Maybe later share it…" is not yet a requirement.</span>
+  <span class="sp"></span>
+  <button class="btn">Show me</button>
+  <button class="btn primary" disabled>Generate</button>
+</div>
+
+<script>
+  const body = document.body;
+  const dlg = document.getElementById('dlgA');
+  const activeCol = () => document.querySelector('.col.active');
+
+  function placeDialog() {
+    const style = body.dataset.dlg;
+    const col = activeCol();
+    if (style === 'B') {
+      const strip = document.getElementById('strip');
+      if (dlg.parentElement !== strip) strip.appendChild(dlg);
+      const cr = col.getBoundingClientRect(), sr = strip.getBoundingClientRect();
+      dlg.style.marginLeft = Math.max(0, cr.left - sr.left) + 'px';
+    } else if (style === 'D') {
+      const cols = document.getElementById('cols');
+      if (dlg.parentElement !== cols) cols.appendChild(dlg);
+      dlg.style.marginLeft = '';
+      const cr = col.getBoundingClientRect(), gr = cols.getBoundingClientRect();
+      const side = body.dataset.side || 'right';
+      dlg.style.top = (cr.top - gr.top + 36) + 'px';
+      const want = side === 'right' ? cr.right - gr.left + 6 : cr.left - gr.left - dlg.offsetWidth - 6;
+      dlg.style.left = Math.min(Math.max(0, want), gr.width - dlg.offsetWidth) + 'px';
+    } else if (style === 'A') {
+      const cols = document.getElementById('cols');
+      if (dlg.parentElement !== cols) cols.appendChild(dlg);
+      dlg.style.marginLeft = '';
+      const cr = col.getBoundingClientRect(), gr = cols.getBoundingClientRect();
+      dlg.style.left = (cr.left - gr.left + 8) + 'px';
+      dlg.style.top = (cr.top - gr.top + 44) + 'px';
+    } else {
+      if (dlg.parentElement !== col) col.appendChild(dlg);
+      dlg.style.marginLeft = ''; dlg.style.left = ''; dlg.style.top = '';
+    }
+  }
+
+  document.querySelectorAll('input[name]').forEach(r => r.addEventListener('change', e => {
+    const k = e.target.name, v = e.target.value;
+    if (k === 'dlg') body.dataset.dlg = v;
+    if (k === 'gen') body.dataset.gen = v;
+    if (k === 'menu') body.dataset.menu = v;
+    if (k === 'flow') { body.dataset.flow = v; document.getElementById('modeLbl').textContent = v; clearLines();
+      document.querySelectorAll('.col').forEach(c => c.classList.remove('wide')); }
+    placeDialog();
+  }));
+
+  // lines on select (paused / manual)
+  const svg = document.getElementById('lines');
+  function clearLines() { svg.innerHTML = ''; document.querySelectorAll('.card').forEach(c => c.classList.remove('sel','lit')); }
+  function centerRight(el){ const r=el.getBoundingClientRect(), s=svg.getBoundingClientRect(); return [r.right-s.left, r.top+r.height/2-s.top]; }
+  function centerLeft(el){ const r=el.getBoundingClientRect(), s=svg.getBoundingClientRect(); return [r.left-s.left, r.top+r.height/2-s.top]; }
+  function drawFrom(card, visited) {
+    (card.dataset.to || '').split(' ').filter(Boolean).forEach(id => {
+      const t = document.querySelector(`.card[data-id="${id}"]`); if (!t) return;
+      t.classList.add('lit');
+      const [x1,y1] = centerRight(card), [x2,y2] = centerLeft(t), dx = (x2-x1)/2;
+      const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+      p.setAttribute('d', `M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`);
+      svg.appendChild(p);
+      if (!visited.has(id)) { visited.add(id); drawFrom(t, visited); }
+    });
+  }
+  document.querySelectorAll('.card').forEach(card => card.addEventListener('click', e => {
+    if (body.dataset.flow === 'dialog') return;
+    clearLines(); card.classList.add('sel'); drawFrom(card, new Set([card.dataset.id]));
+    e.stopPropagation();
+  }));
+  // manual: click a column to widen it
+  document.querySelectorAll('.col').forEach(col => col.addEventListener('click', () => {
+    if (body.dataset.flow !== 'manual') return;
+    document.querySelectorAll('.col').forEach(c => c.classList.remove('wide'));
+    col.classList.add('wide'); clearLines();
+  }));
+
+  document.getElementById('dside').addEventListener('change', e => { body.dataset.side = e.target.value; placeDialog(); });
+  window.addEventListener('load', placeDialog);
+  window.addEventListener('resize', () => { placeDialog(); clearLines(); });
+</script>
+</body>
+</html>
