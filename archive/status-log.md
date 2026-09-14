@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+**2026-09-13 (later) — trimmed the resume surfaces.** Measured what a fresh session loads: the
+README status had grown into a summary of the UI spec, and it duplicated queue.md *Next up*;
+the decisions queue carried a 1,500-word index that `notes/decisions.md` and the archive already
+hold. Now: README Current status = next action + blockers + one pointer per thread (ceiling 180
+words); *Next up* = example-run state only (ceiling 140 words); the decisions queue holds only
+the entry template and the open items, with the triage bar's governing copy in the
+`wizard-interviewer` agent; `check-accretion.sh` enforces the ceilings; the wrap-up steps and the
+exit checklist say the same. Owned resume cost roughly halved. Branch `trim-resume-surfaces`,
+the user's to merge.
+
 ### 2026-09-13 (second session) — UI spec: Answers column in; paused and manual modes confirmed; round four posed
 
 Explained the 2026-05-17 deferral (answers as a note under each requirement versus a column of

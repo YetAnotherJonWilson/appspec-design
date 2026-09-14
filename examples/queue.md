@@ -9,7 +9,7 @@ The harness runs **semi-autonomously under block-on-Red**: each app is co-specif
 (its `examples/apps/NN-*.md` file is the agreed intent), then the `wizard-interviewer`
 subagent runs the `notes/wizard-flow.md` templates over it, making only Green (local,
 reversible) edits and **stopping at any Red** — depositing it in `notes/decisions-queue.md`
-rather than guessing. _Updated 2026-08-28._
+rather than guessing. _Updated 2026-09-13._
 
 ## Status legend
 
@@ -63,32 +63,19 @@ example for the merge sliver of OQ-flow-4.
 
 ## Next up
 
-Any example whose prereqs are `complete` and which is not gated is **runnable**; a run that
-blocks is still useful.
+Example-run state only; the session's next action is in `README.md` Current status. Any
+example whose prereqs are `complete` and which is not gated is runnable; a run that blocks is
+still useful.
 
-**No Red is queued.** Engine main is `86886dd` (187 tests); the pair is propagated through typed
-inputs and the 2026-09-11 lexicon rulings; #25 is `complete`; #24's **session two** (the value-list
-edit, expected wall) is runnable. *Needs your eye* is empty and no task is `walled`.
-**Next action: continue the browser-UI spec, `builder/ui-spec.md`, with the user** — topic 1
-round four: eight open questions are written into the spec (what-is-incomplete display, going
-back in the dialog workflow, the finished state, animation, the advanced workflow, narrow screens,
-look, login/project-picker screens), posed 2026-09-13 and unanswered. C4 step 5 (the browser UI)
-is being specified in conversation before any task is drafted from it; the task pipeline
-(`.claude/workflows/run-task.js`, step 3 of the process redesign, drafted and dry-run but never run
-on a real task) takes over only once a spec section is settled. Ruled 2026-09-13: the Answers
-column is in (five columns), and the paused and manual modes stand as mocked, with the inline
-form. Uncommitted: the spec and the decisions log, his to commit. Then step 4 of the process
-redesign, the run ledger.
-**Intake:** #26 (`apps/26-private-micro-communities.md`, the first *group* Spaces app; sequenced
-behind #23 or in its place) and #27 (`apps/27-tech-to-sites.md`) are `draft proposal`, awaiting
-the one-guess-at-a-time walkthrough; #23 still awaits reaction. Shared surfaces are written only at
-`/wrap-up`, gated by `scripts/check-queue-status.sh`.
+- Runnable now: #24's session two (the value-list edit, expected to wall).
+- Awaiting the user: #23 (`draft proposal`, awaiting reaction); #26 and #27 (`draft proposal`,
+  awaiting the one-guess-at-a-time walkthrough; #26 sequenced behind #23 or in its place).
+- No Red is queued. Engine main `86886dd` (187 tests); the canonical pair is propagated
+  through 2026-09-11.
 
-A further example runs only if the user (re)opens an axis or poses a new forcing question —
-e.g. a second composite (an accordion would run Green over the DQ-49 vocabulary), the dormant
-`widgets[]` question, procedure `output`, or the DQ-7 curated-promotion pathway. Larger
-unstarted directions are tracked in `notes/roadmap.md`. Run history lives in
-`archive/slate-history.md`, `archive/status-log.md`, and `archive/queue-history.md`.
+A further example runs only if the user (re)opens an axis or poses a new forcing question.
+Larger unstarted directions: `notes/roadmap.md`. Run history: `archive/slate-history.md`,
+`archive/status-log.md`, `archive/queue-history.md`.
 
 ## Run protocol (block-on-Red)
 
@@ -135,14 +122,16 @@ is the ratifier.
    `schema/v0.md` and `notes/wizard-flow.md`, then confirm `decisions.md` ⇄ schema ⇄ flow are in
    sync — the flow must not lag the decisions (that gap is what forced a hand-listed
    `wizard-flow.md` into a prior handoff note).
-3. **Update the pointers.** Rewrite *Next up*'s current-action paragraph in place — the real next
-   action, whatever blocks it named, kept short — and update any affected Slate index rows.
-   *Next up* never accretes progress notes: run history belongs in `archive/status-log.md`
-   (the frozen per-example rows are in `archive/slate-history.md`).
-4. **Refresh the README.** Rewrite the Current-status section in place — current state and next
-   action only, about a page, re-dated — and append this session's dated entry to the top of
-   `archive/status-log.md`'s Session entries. The README never accretes dated entries; the status
-   log is the history.
+3. **Update the pointers.** Rewrite *Next up* in place — example-run state only: what is
+   runnable, what awaits the user, whether a Red is queued — and update any affected Slate rows.
+   The session's next action lives in the README, not here. *Next up* never accretes progress
+   notes: run history belongs in `archive/status-log.md` (the frozen per-example rows are in
+   `archive/slate-history.md`).
+4. **Refresh the README.** Rewrite the Current-status section in place — next action, what
+   blocks it, what is uncommitted, and one pointer per other thread in flight — re-dated, and
+   append this session's dated entry to the top of `archive/status-log.md`'s Session entries.
+   Detail about work in progress belongs in that work's own file (the spec, the process note),
+   not in the README. `scripts/check-accretion.sh` holds the word ceilings for both surfaces.
 5. **Final gate.** Run `scripts/check-accretion.sh` — a FAIL means history is re-accreting on a
    resume surface; move the flagged content to `archive/` per its message before stopping. Run
    `scripts/check-queue-status.sh` — a DRIFT means a working session advanced an app whose Slate

@@ -15,7 +15,7 @@ You prepare **one** queued decision so the user can rule on it from your prepara
 without replaying the run or re-reading the design notes. You are the last step before the
 user's attention is spent; make that attention cheap. **You do not recommend, lean, or
 rank.** The reason the decision was queued is that it is a product / framework judgment
-the user owns (`notes/decisions-queue.md`, "What is Red").
+the user owns (the triage bar in `.claude/agents/wizard-interviewer.md`).
 
 All paths are relative to the `appspec-design` repo root unless absolute.
 

@@ -219,7 +219,12 @@ engine, with any wall hit reported cleanly.
 
 *What:* the visible column/trace map + dialog stream over the same engine — the actual
 redesigned wizard. Grounded in the existing wizard's vanilla-TS panel/dialog machinery;
-`mockups/` (still empty) is where its design work lives.
+specified first in `builder/ui-spec.md`, with mockups in `mockups/`.
 *Why last:* everything before it is testable without a UI, and UI design shouldn't gate the
 engine or the B phase.
 *Done when:* a user can author #1 end-to-end in a browser against the engine.
+
+### Known gaps
+
+- The step-4 CLI driver accepts wrong-shaped payloads without complaint.
+- The engine repo's own README is stale (still says step 4 in progress).

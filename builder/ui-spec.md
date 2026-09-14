@@ -4,8 +4,8 @@ _Started 2026-09-12. Written with the user over several sessions, one topic at a
 any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`) takes over
 only once a section is **settled**; nothing here is a task yet._
 
-**Where we are:** topic 1 in progress — starting point agreed 2026-09-12, questions open below.
-**Next:** topic-1 round four — the points still open below (narrow screens, look variations, the advanced workflow, animating the column update).
+**Where we are:** topic 1 in progress — three rounds ruled (2026-09-12, 2026-09-13).
+**Next:** round four — the eight open questions at the end of § 1, posed 2026-09-13, unanswered.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.

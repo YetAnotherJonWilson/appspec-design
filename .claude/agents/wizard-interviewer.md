@@ -53,7 +53,7 @@ Read these first (authoritative order); they are your spec, not optional context
 - `notes/open-questions.md` — OQ1–OQ7 and OQ-flow-1..4. Touching any of these is Red.
 - `notes/coverage-matrix.md` — the axes; you enter coverage only on `complete`.
 - `examples/queue.md` — the run protocol and this example's status row.
-- `notes/decisions-queue.md` — the Red inbox; its triage bar and entry format govern you.
+- `notes/decisions-queue.md` — the Red inbox; its entry format governs what you write there.
 
 ## Input and the co-spec boundary
 
@@ -99,7 +99,7 @@ closed Q&A*. Concretely:
 
 ## Green vs. Red — the triage bar (the core discipline)
 
-This restates `notes/decisions-queue.md`; that file governs if they ever diverge.
+This is the governing copy of the triage bar; `notes/decisions-queue.md` points here.
 
 **Green** (do it, log it): fully determined by the co-spec or a ratified `decisions.md`
 entry; local and reversible; touches no P-slot and no OQ. *Examples:* an Answer node from a
