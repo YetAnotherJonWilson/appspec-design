@@ -5,7 +5,7 @@ any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`)
 only once a section is **settled**; nothing here is a task yet._
 
 **Where we are:** topic 1 in progress — starting point agreed 2026-09-12, questions open below.
-**Next:** the user confirms the Answers column and the paused/manual modes in `mockups/ui-01-dialog-columns.html` (dialog style, Generate placement and menu side are ruled, round three); then topic-1 round four.
+**Next:** topic-1 round four — the points still open below (narrow screens, look variations, the advanced workflow, animating the column update).
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
@@ -27,8 +27,8 @@ usefulness undecided: the existing builder's logic re-hosted on the flexible col
 **What neither mockup shows yet, and the new design needs:** the dialog stream (questions,
 free-text answers, menus — the old builder is form-driven, the new wizard is conversational);
 the lines linking related items across columns (the trace chain); the worklist that makes the
-flow non-linear; and where free-text answers render (ruled: attached to their requirement,
-not a peer column — `decisions.md`, "Node, not necessarily a column").
+flow non-linear; and where free-text answers render (ruled 2026-09-13: their own column, see
+round three).
 
 **Agreed so far (user, 2026-09-12).**
 
@@ -44,12 +44,9 @@ not a peer column — `decisions.md`, "Node, not necessarily a column").
   answers it came from.
 - Dialog workflow: all columns stay equal width; each dialog appears next to the column it
   modifies. Maybe: animate the column update, then open the next dialog.
-- Manual workflow: the active column widens (mockup 1) and forms appear either under the items
-  in the active column or in a drawer (mockup 2) — one of those two, not yet chosen.
-- Columns, leaning: Answers · Requirements · Data · Components · Views. The 2026-05-17 ruling
-  deferred "peer column vs attached under the requirement" to this exact mock, with a lean to
-  attached; with lines-on-select, a peer column shows the one-answer-to-many-requirements
-  fan-out and gives zero-requirement answers a home. **User to confirm.**
+- Manual workflow: the active column widens (mockup 1) and the add/edit form appears inline
+  under the items in the active column (ruled, round three; the drawer is rejected).
+- Columns: Answers · Requirements · Data · Components · Views (ruled, round three).
 - Lines between related items: drawn only for the selected item (click or keyboard-select), in
   both directions — back to what it came from and forward to what it produced (user, 2026-09-13).
 - No sidebar, no visible worklist. Manual (or advanced) users may get a direct view of the
@@ -91,8 +88,30 @@ not a peer column — `decisions.md`, "Node, not necessarily a column").
   is manual, a "Switch to dialog workflow" button sits beside the word and the wizard picks up
   from the AppSpec as it stands (the topic-3 requirement above). Wording of the second button
   is provisional.
-- Still to confirm from the mockup: the Answers column as a peer column, and the paused and
-  manual modes.
+- Answers is a column of its own, the first of five, one item per free-text answer. This closes
+  the 2026-05-17 deferral ("Node, not necessarily a column"): the earlier lean to a note under
+  each requirement is dropped. With lines-on-select the column shows one answer feeding several
+  requirements, and an answer that produced no requirement still has a place.
+- Paused mode as mocked: the card closes, items become clickable and show their lines, the
+  header reads "workflow: paused" with the Resume button.
+- Manual mode as mocked: clicking a column widens it and shows the add/edit form inline under
+  its items; the header shows the Switch-to-dialog button.
+- The buttons, forms and their current styles in the mockup stand as the reference look.
+
+**Round four — open questions (posed 2026-09-13, not yet answered).**
+
+1. Showing what is incomplete: a count on each column header, a mark on each unfinished item,
+   a list that opens from the disabled Generate button, or a mix.
+2. Going back in the dialog workflow: can a person change an earlier answer, and how — pause,
+   edit the item, resume; or a "change this" path inside the card.
+3. The finished state: the card disappears and Generate lights up, or a last card says the
+   description is complete and points at Generate.
+4. Animating the column update before the next card opens: in or out for the first version.
+5. The advanced workflow (editing the AppSpec text directly): in, out, or read-only view.
+6. Narrow screens: an accordion like the old builder, or desktop only at first.
+7. Look: variations to mock up, or the current mockup's dark theme with cyan accent settled.
+8. Login and project picker: their own screens before the columns, or land on empty columns and
+   log in from the header.
 
 ## 2. What to carry over from the old builder — `not started`
 

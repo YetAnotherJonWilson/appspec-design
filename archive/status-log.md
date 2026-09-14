@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-13 (second session) — UI spec: Answers column in; paused and manual modes confirmed; round four posed
+
+Explained the 2026-05-17 deferral (answers as a note under each requirement versus a column of
+their own; no reason for the lean was recorded). Ruled on `mockups/ui-01-dialog-columns.html`:
+the Answers column is in, the first of five; paused and manual modes stand as mocked, the manual
+form inline (drawer rejected), the mockup's buttons, forms and styles the reference look.
+Recorded in the spec's round three and as a dated entry in `notes/decisions.md` closing the
+deferral; nothing to propagate to the schema or flow. Corrected the spec's line that overstated
+the old lean as a ruling. Posed round four as eight open questions, written into the spec so
+another topic could be discussed without losing them. Nothing committed; the user commits.
+
 ### 2026-09-13 — UI spec round three: dialog style, Generate, menu, lines, re-entry
 
 Answered how answers are stored: straight into the working AppSpec (answers are nodes,

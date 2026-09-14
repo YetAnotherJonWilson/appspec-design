@@ -97,6 +97,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-03 — The reads refactor: implementation trial reviewed and ruled a GO — the identity question and the tombstone gate exempt reads answered by an external contract; a read with no `reads[]` entry means the whole own collection, client-answered; derived output does not trigger the identity question; `servedBy`/`method` optional on an external contract; slot names `reads[]` / `readIds` / revisit-read; the caller-owned scope check is structural (never written AND network-returned = someone else's data); the tombstone late door and procedures recorded as open, not fixed; DQ-71 applied on the refactor branch so both land on engine main together
 - 2026-09-04 — DQ-69 + DQ-70 ruled together: **typed inputs** — a read, component, or view declares named, typed inputs (a record type, one value of a fixed-value field, or a fixed list), each with an optional **live source** (the existing `parameterizes` connection, do-ui only, now naming the input it fills) and an optional **starting source** (a saved record's field, or a constant); a gathered read may **return several types as one list**, carry a **per-row facet** (count/authors of a second type pointing at the row), and **declare its sort** (field + direction); #25 gains `createdAt` on both post types and a division picker; field-value input candidates narrowed to enum/reference fields; DQ-70's three options moot as framed; lands on engine main (post-refactor) via a worktree, then one propagation pass with the refactor pair
 - 2026-09-11 — Lexicon audit rulings (task 04): `bytes` (with its size limits), `cid-link`, and `unknown` ruled **out of scope** (the DQ-44 boundary posture applied to data); `union open` ruled **not yet forced**, with the emit-vs-consume split noted for the example that forces it; `date` keeps `string`+`format: datetime` (a full timestamp), a calendar date with no time is a plain `string` with no format, and whether that deserves its own kind waits for an example; to apply: the `date` sample and ledger row, one clause in the mapping comment, the seven published-field class cells and their counts
+- 2026-09-13 — Browser UI (C4 step 5): free-text answers get their own column, the first of five (closes the 2026-05-17 deferral); paused and manual modes as mocked in `mockups/ui-01-dialog-columns.html`, the manual add/edit form inline under the column's items
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5396,3 +5397,23 @@ an example.
   of scope* to *not yet forced*, and the counts table in `notes/lexicon-ledger.md` § "Published
   lexicons sampled" (Candidate 7 → 0, Not yet forced 42 → 49). Same task or its own.
 - `notes/roadmap.md` D — the audit's ruling step is done; at wrap-up.
+
+## 2026-09-13 — Browser UI: answers get their own column; paused and manual modes as mocked
+
+Ruled on `mockups/ui-01-dialog-columns.html` while writing `builder/ui-spec.md` topic 1.
+
+**Answers column.** Free-text answers are shown in a column of their own, the first of five:
+Answers · Requirements · Data · Components · Views, one item per answer. This closes the
+2026-05-17 deferral ("Node, not necessarily a column"): the lean to a note under each requirement
+is dropped. With lines drawn only for the selected item, the column shows one answer feeding
+several requirements, and an answer that produced no requirement still has a place.
+
+**Paused and manual modes.** As mocked: paused closes the dialog card, makes items clickable to
+show their lines, and offers Resume in the header; manual widens the clicked column and shows the
+add/edit form inline under its items (the drawer is rejected), with the Switch-to-dialog button
+in the header. The mockup's buttons, forms and styles stand as the reference look.
+
+### To apply
+
+- `builder/ui-spec.md` topic 1 — done 2026-09-13.
+- Nothing in `schema/v0.md` or `notes/wizard-flow.md`: a rendering call, not a schema or flow one.
