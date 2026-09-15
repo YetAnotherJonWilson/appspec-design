@@ -4,8 +4,8 @@ _Started 2026-09-12. Written with the user over several sessions, one topic at a
 any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`) takes over
 only once a section is **settled**; nothing here is a task yet._
 
-**Where we are:** topic 1 in progress — three rounds ruled (2026-09-12, 2026-09-13).
-**Next:** round four — the eight open questions at the end of § 1, posed 2026-09-13, unanswered.
+**Where we are:** topic 1 in progress — four rounds ruled (2026-09-12, 2026-09-13).
+**Next:** rule on `mockups/ui-02-incomplete.html` (marks vs counts, mark style, the empty-column note, the Generate modal) to close question 1; then decide whether § 1 is settled or needs a round five.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
@@ -98,18 +98,42 @@ round three).
   its items; the header shows the Switch-to-dialog button.
 - The buttons, forms and their current styles in the mockup stand as the reference look.
 
-**Round four — open questions (posed 2026-09-13, not yet answered).**
+**Round four (posed and ruled 2026-09-13).**
 
-1. Showing what is incomplete: a count on each column header, a mark on each unfinished item,
-   a list that opens from the disabled Generate button, or a mix.
-2. Going back in the dialog workflow: can a person change an earlier answer, and how — pause,
-   edit the item, resume; or a "change this" path inside the card.
-3. The finished state: the card disappears and Generate lights up, or a last card says the
-   description is complete and points at Generate.
-4. Animating the column update before the next card opens: in or out for the first version.
-5. The advanced workflow (editing the AppSpec text directly): in, out, or read-only view.
-6. Narrow screens: an accordion like the old builder, or desktop only at first.
-7. Look: variations to mock up, or the current mockup's dark theme with cyan accent settled.
+1. Showing what is incomplete — **ruled in part (user, 2026-09-13).** The disabled Generate
+   button opens a large modal listing what is incomplete, with some detail per item, and three
+   actions: close, continue in the dialog workflow, continue in the manual workflow. In the
+   columns, the lean is a mark on each unfinished item with a hover tooltip saying what is
+   missing (rather than a count on each column header with a hover list); `mockups/ui-02-incomplete.html`
+   shows marks, counts, both, and the Generate modal, for the user to rule on. Open: how an
+   empty column shows that it is incomplete (the same mockup proposes a dashed note in the
+   column body).
+2. Going back in the dialog workflow — **ruled (user, 2026-09-13).** Pause, edit, resume: the
+   person clicks the earlier item in its column, edits it with the manual form, and the dialog
+   resumes with whatever the engine asks next given the change. No "change this" path inside
+   the card. Open: what the engine does with items derived from the changed answer (re-ask,
+   re-derive, or mark them incomplete).
+3. The finished state — **ruled (user, 2026-09-13).** A final card says the description is
+   complete and offers three actions: change something (drops into the manual workflow),
+   save everything and close the dialogs (the columns stand alone), or generate. Generate is
+   enabled at the same time.
+4. Animating the column update — **ruled (user, 2026-09-13).** In for the first version, as a
+   simple, fast slide-in of the changed item (under one second); the next card opens as soon
+   as the animation completes.
+5. The advanced workflow — **ruled (user, 2026-09-13).** Read-only view of the AppSpec text
+   for the first version; no direct editing. An editor may come later as the same panel made
+   writable.
+6. Narrow screens — **ruled (user, 2026-09-13).** Reuse the old builder's mobile accordion
+   layout with dialog cards added to it, without the cross-column lines. Build the desktop
+   view first; the accordion follows as its own tasks. The column shell and the card are kept
+   independent of layout so the accordion is a layout swap. Whether it ships in the first
+   version is a release decision: it does if its tasks are done in time.
+7. Look — **ruled (user, 2026-09-13).** Build with the current dark theme with cyan accent,
+   as the first of swappable themes. All appearance is expressed as named design tokens (CSS
+   custom properties): colors, font families and sizes, spacing, corner radii, border and line
+   thickness, shadows, animation timing. Components refer only to tokens, never to raw values;
+   a theme is one file that sets every token. Structure (a card's layout, where its buttons
+   sit) is code, not theme. No variation mockups before the first tasks.
 8. Login and project picker: their own screens before the columns, or land on empty columns and
    log in from the header.
 

@@ -98,6 +98,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-04 — DQ-69 + DQ-70 ruled together: **typed inputs** — a read, component, or view declares named, typed inputs (a record type, one value of a fixed-value field, or a fixed list), each with an optional **live source** (the existing `parameterizes` connection, do-ui only, now naming the input it fills) and an optional **starting source** (a saved record's field, or a constant); a gathered read may **return several types as one list**, carry a **per-row facet** (count/authors of a second type pointing at the row), and **declare its sort** (field + direction); #25 gains `createdAt` on both post types and a division picker; field-value input candidates narrowed to enum/reference fields; DQ-70's three options moot as framed; lands on engine main (post-refactor) via a worktree, then one propagation pass with the refactor pair
 - 2026-09-11 — Lexicon audit rulings (task 04): `bytes` (with its size limits), `cid-link`, and `unknown` ruled **out of scope** (the DQ-44 boundary posture applied to data); `union open` ruled **not yet forced**, with the emit-vs-consume split noted for the example that forces it; `date` keeps `string`+`format: datetime` (a full timestamp), a calendar date with no time is a plain `string` with no format, and whether that deserves its own kind waits for an example; to apply: the `date` sample and ledger row, one clause in the mapping comment, the seven published-field class cells and their counts
 - 2026-09-13 — Browser UI (C4 step 5): free-text answers get their own column, the first of five (closes the 2026-05-17 deferral); paused and manual modes as mocked in `mockups/ui-01-dialog-columns.html`, the manual add/edit form inline under the column's items
+- 2026-09-13 (later) — Browser UI round four: the disabled Generate button opens a modal listing what is incomplete (close / continue in dialog / continue in manual); going back is pause, edit the item, resume; a final card offers change / save and close / generate; a fast slide-in before the next card; the AppSpec text read-only; desktop first, the old builder's accordion later; every appearance value a design token so themes swap without code; login and project picker as their own screens first; marks-vs-counts and the empty column await `mockups/ui-02-incomplete.html`
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5417,3 +5418,43 @@ in the header. The mockup's buttons, forms and styles stand as the reference loo
 
 - `builder/ui-spec.md` topic 1 — done 2026-09-13.
 - Nothing in `schema/v0.md` or `notes/wizard-flow.md`: a rendering call, not a schema or flow one.
+
+## 2026-09-13 (later) — Browser UI round four: incomplete state, going back, finishing, theming, first screens
+
+Ruled while writing `builder/ui-spec.md` topic 1, round four. Screen and build calls, not
+schema or flow ones.
+
+**Showing what is incomplete (in part).** The disabled Generate button opens a large modal that
+lists every incomplete item with some detail and offers close, continue in the dialog workflow,
+or continue in the manual workflow. In the columns the lean is a mark on each unfinished item
+with a hover tooltip saying what is missing; `mockups/ui-02-incomplete.html` shows marks,
+counts, both, the modal, and a dashed note for an empty column, and the ruling waits on it.
+
+**Going back.** Pause, edit the item with the manual form, resume; the dialog picks up with
+whatever the engine asks next. No "change this" path inside the card. What the engine does with
+items derived from a changed answer is open.
+
+**Finishing.** A final card says the description is complete and offers change something
+(manual workflow), save everything and close the dialogs, or generate. Generate lights at the
+same time.
+
+**Animation.** In for the first version: a fast slide-in of the changed item, under a second;
+the next card opens when it ends.
+
+**Advanced workflow.** A read-only view of the AppSpec text; no editor yet.
+
+**Narrow screens.** Desktop first. The old builder's accordion is reused later, with dialog
+cards and without cross-column lines, as its own tasks; the column shell and card stay
+layout-independent so it is a layout swap. Shipping it in the first version is a release call.
+
+**Look.** The dark theme with cyan accent, built as the first of swappable themes: every
+appearance value (colors, fonts, spacing, radii, line thickness, shadows, timing) is a named
+design token in CSS custom properties, components use only tokens, a theme is one file.
+Structure stays code. No variation mockups first.
+
+**First screens.** Login, then project picker, then the columns, as in the old builder.
+
+### To apply
+
+- `builder/ui-spec.md` topic 1 round four — done 2026-09-13.
+- Nothing in `schema/v0.md` or `notes/wizard-flow.md`.

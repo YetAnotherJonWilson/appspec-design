@@ -10,18 +10,22 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-13._
+_Updated 2026-09-13 (evening)._
 
-**Next action: continue `builder/ui-spec.md` with the user** — topic 1, round four: the eight
-open questions written into the spec on 2026-09-13. The spec's own header says where it stands.
+**Next action: rule on `mockups/ui-02-incomplete.html`** — marks or counts for unfinished items,
+the mark style, the dashed note for an empty column, the shape of the Generate modal. That closes
+round four of `builder/ui-spec.md` topic 1 (the other seven questions were ruled 2026-09-13 and
+are in the spec and `notes/decisions.md`); then decide whether topic 1 is settled or needs a
+round five, and move to topic 2.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Example-run state is in `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main: the spec, the decisions entry, the new mockup, this
+README and the status log. Example-run state: `examples/queue.md` *Next up*.
 
-Also in flight: the process redesign (`notes/process-efficiency.md`, its "In progress" line) —
-the task pipeline is drafted and dry-run but has not run on a real task; the first UI task will
-be its first. The build (`builder/README.md`): steps 1–4 done, step 5 is the UI being specified;
-code in `../appspec-wizard`, main at `86886dd` (187 tests).
+Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress") — the task
+pipeline is drafted and dry-run, not yet run on a real task; the first UI task will be its first.
+The build (`builder/README.md`): steps 1–4 done, step 5 is the UI being specified; code in
+`../appspec-wizard`, main at `86886dd` (187 tests).
 
 ## To resume
 

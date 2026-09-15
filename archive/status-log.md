@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-13 (evening) — UI spec round four ruled; incomplete-state mockup made
+
+Took the eight round-four questions one at a time. Ruled: the Generate modal (list of what is
+incomplete, with close / continue in dialog / continue in manual); going back is pause, edit the
+item, resume; a final card offers change / save and close / generate; a sub-second slide-in
+before the next card; read-only AppSpec view; desktop first, accordion later as its own tasks;
+design tokens so themes swap without code; login and project picker as screens before the
+columns. Question 1's column-side part (marks vs counts) leans marks pending a mockup, so made
+`mockups/ui-02-incomplete.html` (marks in three styles with tooltips, header counts with hover
+lists, an empty-column note, the modal). One engine question left open in the spec: what
+happens to items derived from a changed answer. Recorded in the spec and as a dated entry in
+`notes/decisions.md`; nothing for the schema or flow. Nothing committed; the user commits.
+
 **2026-09-13 (later) — trimmed the resume surfaces.** Measured what a fresh session loads: the
 README status had grown into a summary of the UI spec, and it duplicated queue.md *Next up*;
 the decisions queue carried a 1,500-word index that `notes/decisions.md` and the archive already
