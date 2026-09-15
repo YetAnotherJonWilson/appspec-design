@@ -4,8 +4,9 @@ _Started 2026-09-12. Written with the user over several sessions, one topic at a
 any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`) takes over
 only once a section is **settled**; nothing here is a task yet._
 
-**Where we are:** topic 1 in progress — four rounds ruled (2026-09-12, 2026-09-13).
-**Next:** rule on `mockups/ui-02-incomplete.html` (marks vs counts, mark style, the empty-column note, the Generate modal) to close question 1; then decide whether § 1 is settled or needs a round five.
+**Where we are:** topic 1 — round four closed (2026-09-15).
+**Next:** decide whether § 1 is settled or needs a round five; the user has new ideas to try on the
+mockups first.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
@@ -100,14 +101,15 @@ round three).
 
 **Round four (posed and ruled 2026-09-13).**
 
-1. Showing what is incomplete — **ruled in part (user, 2026-09-13).** The disabled Generate
+1. Showing what is incomplete — **ruled (user, 2026-09-13 and 2026-09-15).** The disabled Generate
    button opens a large modal listing what is incomplete, with some detail per item, and three
-   actions: close, continue in the dialog workflow, continue in the manual workflow. In the
-   columns, the lean is a mark on each unfinished item with a hover tooltip saying what is
-   missing (rather than a count on each column header with a hover list); `mockups/ui-02-incomplete.html`
-   shows marks, counts, both, and the Generate modal, for the user to rule on. Open: how an
-   empty column shows that it is incomplete (the same mockup proposes a dashed note in the
-   column body).
+   actions: close, continue in the dialog workflow, continue in the manual workflow. The modal
+   stands as mocked in `mockups/ui-02-incomplete.html`. In the columns, each unfinished item
+   carries a small dot in the warning colour and the item's border turns that colour; hovering
+   the item shows a tooltip saying what is missing and how to fix it. Counts on column headers
+   are rejected. An empty column shows a dashed note in the warning colour in its body saying
+   what the column needs; it may never apply to Views if a default view is created with the
+   project (undecided), but the note stays.
 2. Going back in the dialog workflow — **ruled (user, 2026-09-13).** Pause, edit, resume: the
    person clicks the earlier item in its column, edits it with the manual form, and the dialog
    resumes with whatever the engine asks next given the change. No "change this" path inside

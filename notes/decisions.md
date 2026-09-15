@@ -99,6 +99,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-11 — Lexicon audit rulings (task 04): `bytes` (with its size limits), `cid-link`, and `unknown` ruled **out of scope** (the DQ-44 boundary posture applied to data); `union open` ruled **not yet forced**, with the emit-vs-consume split noted for the example that forces it; `date` keeps `string`+`format: datetime` (a full timestamp), a calendar date with no time is a plain `string` with no format, and whether that deserves its own kind waits for an example; to apply: the `date` sample and ledger row, one clause in the mapping comment, the seven published-field class cells and their counts
 - 2026-09-13 — Browser UI (C4 step 5): free-text answers get their own column, the first of five (closes the 2026-05-17 deferral); paused and manual modes as mocked in `mockups/ui-01-dialog-columns.html`, the manual add/edit form inline under the column's items
 - 2026-09-13 (later) — Browser UI round four: the disabled Generate button opens a modal listing what is incomplete (close / continue in dialog / continue in manual); going back is pause, edit the item, resume; a final card offers change / save and close / generate; a fast slide-in before the next card; the AppSpec text read-only; desktop first, the old builder's accordion later; every appearance value a design token so themes swap without code; login and project picker as their own screens first; marks-vs-counts and the empty column await `mockups/ui-02-incomplete.html`
+- 2026-09-15 — Browser UI: incomplete items get a dot and a warning border; the dashed empty-column note and the Generate modal stand
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5457,4 +5458,27 @@ Structure stays code. No variation mockups first.
 ### To apply
 
 - `builder/ui-spec.md` topic 1 round four — done 2026-09-13.
+- Nothing in `schema/v0.md` or `notes/wizard-flow.md`.
+
+## 2026-09-15 — Browser UI: incomplete items get a dot and a warning border; the dashed empty-column note and the Generate modal stand
+
+Ruled on `mockups/ui-02-incomplete.html`; closes round four of `builder/ui-spec.md` topic 1.
+
+**Marks on items, not counts on headers.** Each unfinished item shows a small dot in the warning
+colour at its top right, and the item's border takes the same colour. Hovering the item shows a
+tooltip naming what is missing and how to fix it. Counts on column headers, with a hover list,
+are rejected; the "!" badge and the coloured left edge are rejected as mark styles.
+
+**Empty column.** A column with nothing in it shows a dashed note in the warning colour in its
+body, saying what the column needs and that the dialog will ask about it next. Open: whether
+a default view is created with the project, which would mean Views is never empty. The note
+stays either way.
+
+**Generate modal.** Stands as mocked: title, count, one group per column with an item card
+(mark, what is missing, "go to it"), and the row close · continue in manual · continue in dialog.
+
+### To apply
+
+- `builder/ui-spec.md` topic 1 round four item 1 — done 2026-09-15.
+- The mockup now defaults to the ruled options; the others stay selectable for reference.
 - Nothing in `schema/v0.md` or `notes/wizard-flow.md`.

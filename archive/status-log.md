@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-15 — UI spec round four closed on the incomplete-state mockup
+
+Ruled the last open item of round four on `mockups/ui-02-incomplete.html`: unfinished items get
+a dot in the warning colour plus a border in that colour, with a hover tooltip (counts on column
+headers rejected); the dashed empty-column note stays, noting it may never apply to Views if a
+default view is created with the project; the Generate modal stands as mocked. Spec item 1 and a
+dated entry in `notes/decisions.md`; the mockup defaults to the ruled options. Nothing for the
+schema or flow. The user has new ideas for the mockups, to be tried next session. Nothing
+committed; the user commits.
+
 ### 2026-09-13 (evening) — UI spec round four ruled; incomplete-state mockup made
 
 Took the eight round-four questions one at a time. Ruled: the Generate modal (list of what is
