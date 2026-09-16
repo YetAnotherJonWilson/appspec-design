@@ -4,9 +4,9 @@ _Started 2026-09-12. Written with the user over several sessions, one topic at a
 any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`) takes over
 only once a section is **settled**; nothing here is a task yet._
 
-**Where we are:** topic 1 — round four closed (2026-09-15).
-**Next:** decide whether § 1 is settled or needs a round five; the user has new ideas to try on the
-mockups first.
+**Where we are:** topic 1 — round five ruled (2026-09-15) on `mockups/ui-03-wireframes.html`.
+**Next:** a detailed mockup of layout D (a new file, not an edit of the earlier mockups), then
+decide whether § 1 is settled; then topic 2.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
@@ -138,6 +138,50 @@ round three).
    sit) is code, not theme. No variation mockups before the first tasks.
 8. Login and project picker: their own screens before the columns, or land on empty columns and
    log in from the header.
+
+**Round five (user, 2026-09-15), ruled on `mockups/ui-03-wireframes.html`.** The insight behind it:
+the old builder and the mockups so far are list-based — every panel, accordion or column is a
+list of short text cards, so nothing on screen looks like the app being built. A requirement is a
+sentence and a card suits it; a view is a rectangle with things inside it, and a card describing
+it makes the person imagine what a picture could show. The new design is split: text for the
+things that are ideas, a drawing for the things that have a shape.
+
+1. The split — **ruled.** Answers and requirements stay as text cards. Everything from data
+   rightward is one drawing, the app diagram: data types as text inside the containers they live
+   in (the app user's repo, an appview), components and views drawn as small pictures of
+   themselves. Data is the hinge: its schema is text, its flow is a picture.
+2. The left side — **ruled.** Answers and requirements share one box, answers stacked above
+   requirements, instead of two side-by-side columns, to give the diagram the width.
+3. Arrows — **ruled.** Inside the diagram, wide labelled arrows point the way a record moves: a
+   form pushes into the repo (`create`), a list pulls out (`list`, `get`). Outside it, the thin
+   trace lines of round three stay, meaning only "came from", and still show for the selected
+   item only. The two kinds are visibly different on purpose.
+4. Components and views, the lean — **ruled as the working layout (D in the wireframes).** A
+   column of drawn component tiles between the data and the view (layout A), one view at a time
+   with the other views as tabs above it (layout C's tabs), and a device toggle above the view:
+   desktop, tablet, mobile, with default breakpoints. Tablet is the default. Switching to desktop
+   collapses the components column to a strip of icon-sized tiles so the view can stretch.
+   Switching modes is a preview and changes nothing in the AppSpec. A component not yet in any
+   view stays in the column with the incomplete mark. Roadmap C10 holds what is left open.
+5. The dialog builds, the manual workflow edits — **ruled.** The dialog workflow stays the only
+   way to build. In the manual workflow the diagram is editable for components and views: drag a
+   tile into a view to place it, drag inside a view to reorder, drag across views to move.
+   Drawing an arrow from a data type to a component is rejected: it would need more than the
+   diagram shows (what the component accepts).
+6. View layout — **ruled.** A view is a tree of rows and columns, the way page builders such as
+   WordPress's Columns block or Notion store it, not a cell grid with spans. A row holds one slot
+   full-width until a column is added; a slot in a multi-column row is a container of its own
+   and can take rows; a full-width slot cannot be split, since that is the view's own "+ row".
+   Handles: "+ col" at the right of each row, "+ row" at the bottom of every container (the view,
+   or a slot in a multi-column row, where it appears on hover and smaller). A column spanning
+   several rows is wrapping in the tree, and the gesture is the spreadsheet one: "+ col" shows the
+   new column as a ghost with a handle at its bottom edge; dragging the handle down stretches it
+   over the rows below, snapping row by row; releasing commits; a click without a drag gives the
+   single-row column. The first version leaves layout to the manual workflow. Everything beneath
+   the look — how the AppSpec records the tree, the generator's CSS — is roadmap C9.
+7. Naming in the diagram — **ruled.** Containers are named for whose data they hold ("App
+   user's repo (PDS)", "Bluesky appview"), never in a way that reads as the wizard's own login.
+   The header's signed-in handle is the wizard user; nothing in the diagram needs it.
 
 ## 2. What to carry over from the old builder — `not started`
 

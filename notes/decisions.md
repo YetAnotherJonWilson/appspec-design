@@ -100,6 +100,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-13 — Browser UI (C4 step 5): free-text answers get their own column, the first of five (closes the 2026-05-17 deferral); paused and manual modes as mocked in `mockups/ui-01-dialog-columns.html`, the manual add/edit form inline under the column's items
 - 2026-09-13 (later) — Browser UI round four: the disabled Generate button opens a modal listing what is incomplete (close / continue in dialog / continue in manual); going back is pause, edit the item, resume; a final card offers change / save and close / generate; a fast slide-in before the next card; the AppSpec text read-only; desktop first, the old builder's accordion later; every appearance value a design token so themes swap without code; login and project picker as their own screens first; marks-vs-counts and the empty column await `mockups/ui-02-incomplete.html`
 - 2026-09-15 — Browser UI: incomplete items get a dot and a warning border; the dashed empty-column note and the Generate modal stand
+- 2026-09-15 (later) — Browser UI round five: the split design — text for answers and requirements, a drawing for data, components and views; one view at a time with tabs; a device toggle; views as a tree of rows and columns with ghost-column and "+ row" gestures
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5482,3 +5483,39 @@ stays either way.
 - `builder/ui-spec.md` topic 1 round four item 1 — done 2026-09-15.
 - The mockup now defaults to the ruled options; the others stay selectable for reference.
 - Nothing in `schema/v0.md` or `notes/wizard-flow.md`.
+
+## 2026-09-15 (later) — Browser UI round five: the split design, one view at a time, device modes, views as a tree of rows and columns
+
+Ruled on `mockups/ui-03-wireframes.html` (four wireframe layouts; D is the lean). Written out in
+`builder/ui-spec.md` topic 1, round five.
+
+**The split.** The old builder and the earlier mockups are list-based: every panel, accordion or
+column is a list of text cards. The new design keeps text for what is an idea (answers,
+requirements, stacked in one box on the left) and draws what has a shape: from data rightward the
+screen is one app diagram, with data types as text inside the containers they live in, and
+components and views drawn as small pictures of themselves. Wide labelled arrows inside the
+diagram point the way a record moves (create into the repo, list and get out of it); the thin
+trace lines outside it still mean only "came from" and show for the selected item.
+
+**The working layout.** A column of drawn component tiles between the data and the view; one view
+at a time, other views as tabs; a device toggle (desktop, tablet, mobile; tablet default; default
+breakpoints; a preview only, nothing in the AppSpec). Desktop collapses the components column to
+a strip of icon tiles so the view can stretch.
+
+**Dialog builds, manual edits.** The dialog workflow stays the only way to build. The manual
+workflow edits the diagram: drag a tile into a view, reorder inside it, move across views. Drawing
+an arrow from a data type to a component is rejected.
+
+**Views are a tree.** A view is a tree of rows and columns (the page-builder model), not a cell
+grid with spans. "+ col" on a row shows a ghost column with a handle at its bottom; dragging the
+handle down spans rows below, snapping row by row; a click alone gives one row. "+ row" sits at
+the bottom of every container, on hover inside a slot of a multi-column row. A full-width slot
+cannot be split. Layout is manual-workflow only in the first version.
+
+### To apply
+
+- `builder/ui-spec.md` topic 1 round five — done 2026-09-15.
+- `notes/roadmap.md` C9 (the AppSpec shape of the tree, the generator's CSS) and C10 (device
+  modes beyond a preview) — captured 2026-09-15.
+- Nothing yet in `schema/v0.md` (`views[]` still an ordered `componentIds`; the tree is C9's work)
+  or `notes/wizard-flow.md`.

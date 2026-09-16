@@ -10,17 +10,18 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-15._
+_Updated 2026-09-15 (evening)._
 
-**Next action: apply the user's new ideas to the UI mockups** (`mockups/ui-01-dialog-columns.html`,
-`mockups/ui-02-incomplete.html`) — the user brings the ideas; they are not written down yet. Then
-decide whether `builder/ui-spec.md` topic 1 is settled or needs a round five, and move to topic 2.
-Round four closed 2026-09-15 (marks, dot style, empty-column note, Generate modal ruled; in the spec
-and `notes/decisions.md`).
+**Next action: a detailed mockup of the split design, layout D** — a new file beside
+`mockups/ui-03-wireframes.html`, not an edit of the earlier mockups — then decide whether
+`builder/ui-spec.md` topic 1 is settled, then topic 2. Round five ruled 2026-09-15 (text on the
+left, an app diagram on the right; one view at a time with tabs; a device toggle; views as a tree
+of rows and columns); in the spec and `notes/decisions.md`.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main: the spec, the decisions entry, the mockup, this README
-and the status log. Example-run state: `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main: the wireframe page, the spec, the decisions entry,
+`notes/roadmap.md` (C9, C10 added), this README and the status log. Example-run state:
+`examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress") — the task
 pipeline is drafted and dry-run, not yet run on a real task; the first UI task will be its first.

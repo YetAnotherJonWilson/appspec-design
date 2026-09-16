@@ -304,6 +304,41 @@ can elicit and the spec declare, or implementation detail beneath the spec (gene
 polish)? Depends on C7 existing first; #22's pressure point 3 (whether "searchable list" is
 even expressible) is the in-catalog cousin of the same question.
 
+### C9. View layout: a tree of rows and columns — `idea` (captured 2026-09-15, out of the wireframe round)
+
+**Blocked on:** nothing for the AppSpec shape; the UI look is ruled (`builder/ui-spec.md` § 1 round
+five, item 6; drawn in `mockups/ui-03-wireframes.html` layout D).
+
+Today a view is an ordered list of components (`views[].componentIds`), which the generator can
+only stack top to bottom. The wireframes showed the gap at once: the drawn view needs rows and
+columns. Ruled 2026-09-15: a view is a **tree** — a container holds rows, a row holds columns, a
+column holds rows again — the model page builders (WordPress Columns, Notion, Elementor) use,
+not a cell grid with spans. Each leaf slot holds at most one component; a component sits in at
+most one slot per view. A column spanning several rows is expressed by wrapping those rows in a
+two-column row, so spans never need recording.
+
+What this needs, none of it in the mockups: (1) the AppSpec records the tree and which component
+fills which leaf, in a form that stays neutral about CSS grid versus flexbox versus anything else,
+so the generator may lay it out any legal way; (2) the manual workflow's editing — drag a
+component tile into a slot, reorder inside a view, move across views, the "+ col" ghost-and-drag
+and the "+ row" line (gestures ruled in the UI spec); (3) whether the dialog workflow ever asks
+about layout, or leaves every view stacked and layout to the manual workflow — ruled: the latter
+for the first version; (4) the generator's translation of the tree into markup and CSS, which is
+where C1 (CSS frameworks) meets it.
+
+### C10. Device modes when looking at a view — `idea` (captured 2026-09-15)
+
+**Blocked on:** C9 for anything beyond a fixed-width preview.
+
+The view lane shows one view at a time (ruled 2026-09-15, see the UI spec). A three-way toggle
+above it — desktop, tablet, mobile — previews the view at that width, with default breakpoints
+for the first version. Tablet is the default. Switching to desktop collapses the components
+column to a strip of small tiles so the view can stretch (wireframe layout D). Switching modes
+changes nothing in the AppSpec in the first version: it is a preview. Left open here: whether a
+slot grid can differ per mode later (a two-column row that stacks on mobile is the obvious
+first want), what the default breakpoints are, and whether the generated app's own breakpoints
+should follow the same defaults so the preview is honest.
+
 ## D. Lexicon-coverage audit — `standing ledger` (agreed 2026-07-12; built 2026-09-08..11, tasks 01–07)
 
 **Blocked on:** nothing. The ledger (`notes/lexicon-ledger.md`, three sections, three check scripts) is built and every candidate is ruled (`decisions.md` § 2026-09-11); it now grows only when a forcing example adds a kind or a ruling reopens a construct.

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI wireframes 03 — text on the left, a diagram on the right</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root {
+    --bg: #0c0c14; --paper: #16161f; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --warn: #ffb02e;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
+    font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro { color: var(--ink-2); font-size: 0.82rem; max-width: 70rem; margin-bottom: 1.5rem; }
+  .intro p { margin-bottom: 0.4rem; }
+  .key { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.75rem; color: var(--ink-2); margin: 0.6rem 0 0; }
+  .key span::before { content: ""; display: inline-block; width: 26px; height: 0; border-top: 2px solid var(--line-2); vertical-align: middle; margin-right: 0.4rem; }
+  .key .wide::before { border-top-width: 6px; border-color: var(--ink-2); }
+  .key .thin::before { border-top-style: dashed; border-top-width: 1px; }
+  .key .selk::before { border-top-width: 2px; border-color: var(--sel); }
+  section { margin-bottom: 2.5rem; }
+  section h2 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.2rem; }
+  section .sub { color: var(--ink-2); font-size: 0.8rem; margin-bottom: 0.6rem; max-width: 70rem; }
+  svg.screen { width: 100%; max-width: 1200px; display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+  .notes { max-width: 70rem; margin-top: 0.6rem; font-size: 0.8rem; color: var(--ink-2); }
+  .notes b { color: var(--ink); font-weight: 600; }
+  .notes ul { padding-left: 1.2rem; }
+  .notes li { margin-bottom: 0.15rem; }
+</style>
+</head>
+<body>
+<h1>Wireframes 03 — text on the left, a diagram on the right</h1>
+<div class="intro">
+  <p>Same app in all of them: the grocery list, plus a profile header (the app shows its own user's name and avatar) so the diagram has two places data comes from. The header's "jon.bsky.social" is the wizard's own login and has nothing to do with the diagram.
+  Answers and requirements stay as text, stacked in one box on the left. Everything from data rightward is one diagram:
+  data types sit inside the containers they live in, wide labelled arrows point the way the data moves (a form pushes a record into the repo; a list pulls records out),
+  and components and views are drawn, not described. In each wireframe the "Item list" component is selected, so its
+  thin trace lines back to a requirement and an answer are showing. Manual workflow is on; the dialog card is not drawn.</p>
+  <p>Grey boxes only: layout, not look. A, B and C differ in one thing — where a component lives when it is not being looked at inside a view. D is the lean after seeing them.</p>
+  <div class="key"><span class="wide">wide arrow: what a component does with a data type (labelled)</span><span class="thin">thin line: where an item came from (shown for the selected item only)</span><span class="selk">selected item</span></div>
+</div>
+
+<section>
+  <h2>Layout A — a column of drawn components beside the view</h2>
+  <div class="sub">Components are a column of small pictures between the data and the view. The view shows them placed. Arrows land on the column; a dotted tie links a tile to its place in the view.</div>
+  <svg class="screen" id="A" viewBox="0 0 1200 600"></svg>
+  <div class="notes"><b>What it costs:</b> the widest of the three (four lanes: containers, arrows, tiles, view). Every component is drawn twice.
+  <b>What it buys:</b> a component exists visibly before it is placed, and one that is used in two views has one home. Drag a tile into a view to place it; drag inside the view to reorder.</div>
+</section>
+
+<section>
+  <h2>Layout B — views only, components live inside them</h2>
+  <div class="sub">No component column. Arrows go straight from the data to the component where it sits inside the view. A second view is drawn beside the first. Components not yet in any view wait in a tray under the views.</div>
+  <svg class="screen" id="B" viewBox="0 0 1200 600"></svg>
+  <div class="notes"><b>What it costs:</b> a component is only findable through the view it is in; the tray is the only place an unplaced one shows. Two views side by side halves the room each gets.
+  <b>What it buys:</b> the narrowest diagram, and the picture is closest to the app itself. Reorder by dragging inside a view; move between views by dragging across.</div>
+</section>
+
+<section>
+  <h2>Layout C — one big view, components as a strip of small tiles</h2>
+  <div class="sub">A narrow strip of icon-sized tiles, one per component, stands at the diagram's edge; one view is shown at a time, large. Clicking a tile lights its place in the view and its arrows. Other views are tabs above the view.</div>
+  <svg class="screen" id="C" viewBox="0 0 1200 600"></svg>
+  <div class="notes"><b>What it costs:</b> only one view visible at a time, so a component shared across views is not seen in both at once. Tiles are too small to show much.
+  <b>What it buys:</b> the view gets the most room, and the components still have their own list without a second full drawing of each. Drag a tile into the view to place it.</div>
+</section>
+
+<section>
+  <h2>Layout D — the lean: A's column by default, C's strip when the view goes desktop-wide</h2>
+  <div class="sub">One view at a time with tabs (ruled). A device toggle above the view: tablet is the default; desktop shrinks the components column to C's strip so the view can stretch; mobile narrows it. The view is a tree of rows and columns: a row holds one slot full-width until a column is added; a slot in a multi-column row is a container of its own and can take rows. Two hover states are drawn: the "+ row" line inside the list slot (tablet), and a ghost column being dragged down to span two rows (desktop).</div>
+  <svg class="screen" id="D1" viewBox="0 0 1200 600"></svg>
+  <div class="notes"><b>Tablet (default).</b> The components column stays as in A. The view shows its slots: the profile header in a one-column row, the form and the list side by side in a two-column row, an empty row below. Faint slot borders and the "+ col" and "+ row" handles are the manual workflow's layout editing. Hovering a slot in a multi-column row shows the same "+ row" line the view has at its bottom, only smaller: the list slot shows it here.</div>
+  <svg class="screen" id="D2" viewBox="0 0 1200 600" style="margin-top:0.8rem"></svg>
+  <div class="notes"><b>Desktop.</b> Same view, wider: the components column collapses to the strip and the two-column row spreads out. "+ col" has just been clicked on the second row: the new column shows as a ghost with a handle at its bottom edge, and dragging the handle down stretches it over the rows below, snapping row by row (here it spans two). Releasing commits; a click without a drag gives the single-row column. Switching modes changes nothing in the AppSpec; it only previews the view at that width.</div>
+</section>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+function el(svg, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  svg.appendChild(e); return e;
+}
+const C = { ink: '#d8d8e4', ink2: '#9a9ab0', ink3: '#62627a', line: '#3a3a4c', line2: '#55556a', sel: '#00e5ff', fill: '#1d1d28', fill2: '#23232f', paper: '#16161f', warn: '#ffb02e' };
+
+function box(s, x, y, w, h, o = {}) {
+  el(s, 'rect', { x, y, width: w, height: h, rx: o.r ?? 5, fill: o.fill ?? C.fill, stroke: o.stroke ?? C.line,
+    'stroke-width': o.sw ?? 1, 'stroke-dasharray': o.dashed ? '4 3' : 'none' });
+  if (o.label) el(s, 'text', { x: x + 10, y: y + 16, fill: o.labelFill ?? C.ink2, 'font-size': 11, 'font-weight': 600 }, o.label);
+}
+function txt(s, x, y, str, o = {}) {
+  el(s, 'text', { x, y, fill: o.fill ?? C.ink, 'font-size': o.size ?? 11, 'text-anchor': o.anchor ?? 'start', 'font-weight': o.weight ?? 400, 'font-style': o.italic ? 'italic' : 'normal' }, str);
+}
+function card(s, x, y, w, h, title, sub, o = {}) {
+  box(s, x, y, w, h, { fill: C.fill2, stroke: o.sel ? C.sel : C.line, sw: o.sel ? 1.5 : 1, r: 4 });
+  txt(s, x + 8, y + 15, title, { size: 11 });
+  if (sub) txt(s, x + 8, y + 28, sub, { size: 9, fill: C.ink3 });
+  if (o.warn) el(s, 'circle', { cx: x + w - 9, cy: y + 9, r: 3, fill: C.warn });
+}
+function pill(s, x, y, str) {
+  const w = str.length * 5.6 + 12;
+  el(s, 'rect', { x: x - w / 2, y: y - 8, width: w, height: 15, rx: 7, fill: C.paper, stroke: C.line2 });
+  txt(s, x, y + 3, str, { size: 9, fill: C.ink2, anchor: 'middle' });
+}
+function wide(s, x1, y1, x2, y2, label, o = {}) {
+  const mx = (x1 + x2) / 2; const lx = mx + (o.lx ?? 0), ly = (y1 + y2) / 2 + (o.ly ?? 0);
+  const d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+  el(s, 'path', { d, fill: 'none', stroke: o.sel ? C.sel : C.ink2, 'stroke-width': 6, 'stroke-linecap': 'butt', opacity: o.sel ? 1 : 0.55, 'marker-end': o.sel ? 'url(#ahSel)' : 'url(#ah)' });
+  if (label) pill(s, lx, ly, label);
+}
+function thin(s, x1, y1, x2, y2, o = {}) {
+  const mx = (x1 + x2) / 2;
+  el(s, 'path', { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, fill: 'none', stroke: C.sel, 'stroke-width': 1.2, 'stroke-dasharray': o.dotted ? '2 3' : 'none', opacity: 0.9 });
+}
+function defs(s) {
+  const d = el(s, 'defs', {});
+  for (const [id, col] of [['ah', C.ink2], ['ahSel', C.sel]]) {
+    const m = document.createElementNS(NS, 'marker');
+    for (const [k, v] of Object.entries({ id, markerWidth: 3, markerHeight: 3, refX: 2, refY: 1.5, orient: 'auto', markerUnits: 'strokeWidth' })) m.setAttribute(k, v);
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M0,0 L3,1.5 L0,3 z'); p.setAttribute('fill', col);
+    m.appendChild(p); d.appendChild(m);
+  }
+}
+
+/* --- drawn components (the little pictures) --- */
+function drawForm(s, x, y, w, h, o = {}) {
+  box(s, x, y, w, h, { fill: C.paper, stroke: o.sel ? C.sel : C.line2, sw: o.sel ? 1.5 : 1, r: 3 });
+  txt(s, x + 6, y + 12, o.title ?? 'Add-item form', { size: 9, fill: C.ink2 });
+  el(s, 'rect', { x: x + 6, y: y + 18, width: w - 12, height: 12, rx: 2, fill: C.fill2, stroke: C.line });
+  if (h > 44) el(s, 'rect', { x: x + 6, y: y + 34, width: w - 12, height: 12, rx: 2, fill: C.fill2, stroke: C.line });
+  el(s, 'rect', { x: x + w - 34, y: y + h - 16, width: 28, height: 10, rx: 2, fill: C.line2 });
+}
+function drawList(s, x, y, w, h, o = {}) {
+  box(s, x, y, w, h, { fill: C.paper, stroke: o.sel ? C.sel : C.line2, sw: o.sel ? 1.5 : 1, r: 3 });
+  txt(s, x + 6, y + 12, o.title ?? 'Item list', { size: 9, fill: C.ink2 });
+  const rows = Math.max(1, Math.floor((h - 20) / 14));
+  for (let i = 0; i < rows; i++) {
+    const ry = y + 20 + i * 14;
+    el(s, 'rect', { x: x + 6, y: ry, width: 8, height: 8, rx: 1, fill: 'none', stroke: C.line2 });
+    el(s, 'rect', { x: x + 19, y: ry + 2, width: (w - 30) * (0.5 + ((i * 37) % 40) / 100), height: 4, rx: 2, fill: C.line2 });
+  }
+}
+function drawBadge(s, x, y, w, h, o = {}) {
+  box(s, x, y, w, h, { fill: C.paper, stroke: o.sel ? C.sel : C.line2, sw: o.sel ? 1.5 : 1, r: 3 });
+  txt(s, x + 6, y + 12, o.title ?? 'Profile header', { size: 9, fill: C.ink2 });
+  el(s, 'circle', { cx: x + 14, cy: y + h - 12, r: 6, fill: C.line2 });
+  el(s, 'rect', { x: x + 26, y: y + h - 15, width: w - 36, height: 5, rx: 2, fill: C.line2 });
+}
+function tinyTile(s, x, y, kind, o = {}) {
+  box(s, x, y, 44, 34, { fill: C.paper, stroke: o.sel ? C.sel : C.line2, sw: o.sel ? 1.5 : 1, r: 3 });
+  if (kind === 'form') { el(s, 'rect', { x: x + 6, y: y + 7, width: 32, height: 6, rx: 1, fill: C.fill2, stroke: C.line }); el(s, 'rect', { x: x + 22, y: y + 20, width: 16, height: 6, rx: 1, fill: C.line2 }); }
+  if (kind === 'list') for (let i = 0; i < 3; i++) { el(s, 'rect', { x: x + 6, y: y + 6 + i * 9, width: 5, height: 5, fill: 'none', stroke: C.line2 }); el(s, 'rect', { x: x + 14, y: y + 7 + i * 9, width: 22, height: 3, fill: C.line2 }); }
+  if (kind === 'badge') { el(s, 'circle', { cx: x + 12, cy: y + 17, r: 5, fill: C.line2 }); el(s, 'rect', { x: x + 20, y: y + 15, width: 18, height: 4, fill: C.line2 }); }
+}
+
+/* --- shared frame: header, left stack, diagram border, Generate --- */
+function frame(s, workflowLabel, diagX) {
+  defs(s);
+  el(s, 'rect', { x: 0, y: 0, width: 1200, height: 36, fill: C.fill2 });
+  el(s, 'line', { x1: 0, y1: 36, x2: 1200, y2: 36, stroke: C.line });
+  txt(s, 16, 23, 'Grocery List', { size: 13, weight: 600 });
+  txt(s, 106, 23, 'grocery.appspec.json', { size: 10, fill: C.ink3 });
+  el(s, 'rect', { x: 250, y: 10, width: 176, height: 17, rx: 8, fill: 'none', stroke: C.line });
+  txt(s, 260, 22, 'workflow: ' + workflowLabel, { size: 9, fill: C.ink2 });
+  el(s, 'rect', { x: 1040, y: 8, width: 100, height: 20, rx: 4, fill: 'none', stroke: C.line });
+  txt(s, 1090, 22, 'jon.bsky.social', { size: 9, fill: C.ink2, anchor: 'middle' });
+  el(s, 'rect', { x: 1152, y: 8, width: 30, height: 20, rx: 4, fill: 'none', stroke: C.line });
+  txt(s, 1167, 23, '☰', { size: 12, anchor: 'middle', fill: C.ink2 });
+
+  // left stack: Answers over Requirements, one box
+  box(s, 16, 52, 280, 528, { fill: C.fill, stroke: C.line, r: 6 });
+  box(s, 16, 52, 280, 22, { fill: C.fill2, stroke: C.line, r: 6, label: 'Answers' });
+  card(s, 26, 84, 260, 36, 'I want to keep a grocery list I can add', 'answer · 2 requirements');
+  txt(s, 34, 118, '', {});
+  card(s, 26, 126, 260, 36, 'Maybe later share it with my partner', 'answer · not yet a requirement', { warn: true });
+  card(s, 26, 168, 260, 36, 'Show the person their name and avatar', 'answer · 1 requirement');
+  el(s, 'line', { x1: 16, y1: 222, x2: 296, y2: 222, stroke: C.line });
+  box(s, 16, 222, 280, 22, { fill: C.fill2, stroke: C.line, r: 0, label: 'Requirements' });
+  card(s, 26, 254, 260, 36, 'Add an item to my list', 'write · from answer 1');
+  card(s, 26, 296, 260, 36, 'See my list and tick items off', 'read · from answer 1', { sel: true });
+  card(s, 26, 338, 260, 36, 'Show my name and avatar', 'read · from answer 3');
+  txt(s, 156, 400, 'answers and requirements stay as text;', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+  txt(s, 156, 412, 'one box, stacked, to give the diagram the width', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+
+  // diagram border
+  box(s, diagX, 52, 1184 - diagX, 528, { fill: 'none', stroke: C.line, dashed: true, r: 6 });
+  txt(s, diagX + 10, 68, 'App diagram', { size: 11, weight: 600, fill: C.ink2 });
+
+  // Generate
+  el(s, 'rect', { x: 1100, y: 546, width: 76, height: 24, rx: 4, fill: C.line2 });
+  txt(s, 1138, 562, 'Generate', { size: 10, anchor: 'middle', weight: 600, fill: C.paper });
+  txt(s, 1092, 562, '1 thing incomplete', { size: 8, fill: C.ink3, anchor: 'end' });
+}
+
+/* containers with data types inside, at the diagram's left */
+function containers(s, x, w) {
+  box(s, x, 84, w, 132, { fill: C.fill, stroke: C.line, label: 'App user\u2019s repo (PDS)' });
+  card(s, x + 10, 112, w - 20, 36, 'Grocery item', 'record · 3 fields', { warn: true });
+  txt(s, x + 10, 170, 'name, done, addedAt', { size: 9, fill: C.ink3 });
+  txt(s, x + 10, 184, 'no identity yet', { size: 9, fill: C.warn });
+  box(s, x, 236, w, 96, { fill: C.fill, stroke: C.line, label: 'Bluesky appview' });
+  card(s, x + 10, 264, w - 20, 36, 'Profile', 'app.bsky.actor.profile · read only');
+  txt(s, x + 10, 322, 'displayName, avatar', { size: 9, fill: C.ink3 });
+  txt(s, x + w / 2, 372, 'data types, still as text,', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+  txt(s, x + w / 2, 384, 'drawn inside the place they live', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+}
+
+/* ---------- Layout A ---------- */
+(function () {
+  const s = document.getElementById('A');
+  frame(s, 'manual', 316);
+  containers(s, 332, 180);
+  // components column of drawn tiles
+  box(s, 596, 84, 170, 400, { fill: C.fill, stroke: C.line, label: 'Components' });
+  drawForm(s, 606, 112, 150, 62);
+  drawList(s, 606, 188, 150, 76, { sel: true });
+  drawBadge(s, 606, 278, 150, 44);
+  txt(s, 681, 460, 'each component drawn once,', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+  txt(s, 681, 472, 'as a small picture of itself', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+  // view frame
+  box(s, 810, 84, 360, 400, { fill: C.fill, stroke: C.line, label: 'Views' });
+  box(s, 824, 112, 332, 340, { fill: C.paper, stroke: C.line2, r: 4 });
+  el(s, 'rect', { x: 824, y: 112, width: 332, height: 22, rx: 4, fill: C.fill2 });
+  txt(s, 834, 127, 'My list  · page', { size: 10, fill: C.ink2, weight: 600 });
+  drawBadge(s, 836, 146, 308, 36, { title: '' });
+  drawForm(s, 836, 190, 308, 62, { title: '' });
+  drawList(s, 836, 260, 308, 130, { title: '', sel: true });
+  txt(s, 990, 420, 'drop zone — drag a tile here to place it', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+  el(s, 'rect', { x: 836, y: 400, width: 308, height: 40, rx: 3, fill: 'none', stroke: C.line, 'stroke-dasharray': '4 3' });
+  txt(s, 990, 470, '+ add a view', { size: 9, fill: C.ink3, anchor: 'middle' });
+  // wide arrows: data -> component tiles
+  wide(s, 606, 143, 502, 130, 'create');
+  wide(s, 502, 130, 606, 226, 'list', { sel: true });
+  wide(s, 502, 282, 606, 300, 'get');
+  // dotted tie: tile -> placed instance (selected)
+  thin(s, 756, 226, 836, 325, { dotted: true });
+  // thin trace lines for the selected item: list <- Grocery item <- requirement 2 <- answer 1
+  thin(s, 286, 314, 332, 130);
+  el(s, 'path', { d: 'M26,102 C6,102 6,314 26,314', fill: 'none', stroke: C.sel, 'stroke-width': 1.2, opacity: 0.9 });
+})();
+
+/* ---------- Layout B ---------- */
+(function () {
+  const s = document.getElementById('B');
+  frame(s, 'manual', 316);
+  containers(s, 332, 180);
+  box(s, 596, 84, 574, 400, { fill: C.fill, stroke: C.line, label: 'Views  · components live inside them' });
+  // view 1
+  box(s, 610, 112, 330, 300, { fill: C.paper, stroke: C.line2, r: 4 });
+  el(s, 'rect', { x: 610, y: 112, width: 330, height: 22, rx: 4, fill: C.fill2 });
+  txt(s, 620, 127, 'My list  · page', { size: 10, fill: C.ink2, weight: 600 });
+  drawBadge(s, 622, 146, 306, 36);
+  drawForm(s, 622, 190, 306, 62);
+  drawList(s, 622, 260, 306, 120, { sel: true });
+  txt(s, 775, 398, 'drag inside to reorder · drag across to move', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+  // view 2
+  box(s, 956, 112, 200, 300, { fill: C.paper, stroke: C.line2, r: 4 });
+  el(s, 'rect', { x: 956, y: 112, width: 200, height: 22, rx: 4, fill: C.fill2 });
+  txt(s, 966, 127, 'Settings  · page', { size: 10, fill: C.ink2, weight: 600 });
+  el(s, 'rect', { x: 968, y: 146, width: 176, height: 250, rx: 3, fill: 'none', stroke: C.line, 'stroke-dasharray': '4 3' });
+  txt(s, 1056, 268, 'nothing placed yet', { size: 9, fill: C.warn, anchor: 'middle', italic: true });
+  txt(s, 1056, 282, 'drop a component here', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+  // tray
+  box(s, 610, 428, 546, 46, { fill: C.fill2, stroke: C.line, dashed: true, label: 'Not in any view yet' });
+  drawForm(s, 760, 434, 110, 34, { title: 'Share button' });
+  el(s, 'circle', { cx: 866, cy: 438, r: 3, fill: C.warn });
+  txt(s, 890, 456, 'the only place an unplaced component shows', { size: 9, fill: C.ink3, italic: true });
+  // arrows: data -> component inside the view
+  wide(s, 622, 221, 502, 130, 'create', { lx: -28, ly: -14 });
+  wide(s, 502, 130, 622, 320, 'list', { sel: true });
+  wide(s, 502, 282, 622, 164, 'get');
+  thin(s, 286, 314, 332, 130);
+  el(s, 'path', { d: 'M26,102 C6,102 6,314 26,314', fill: 'none', stroke: C.sel, 'stroke-width': 1.2, opacity: 0.9 });
+})();
+
+/* ---------- Layout C ---------- */
+(function () {
+  const s = document.getElementById('C');
+  frame(s, 'manual', 316);
+  containers(s, 332, 180);
+  // tile strip
+  box(s, 596, 84, 64, 400, { fill: C.fill, stroke: C.line });
+  txt(s, 628, 100, 'Comp.', { size: 9, fill: C.ink2, anchor: 'middle', weight: 600 });
+  tinyTile(s, 606, 112, 'badge');
+  tinyTile(s, 606, 156, 'form');
+  tinyTile(s, 606, 200, 'list', { sel: true });
+  tinyTile(s, 606, 244, 'form');
+  el(s, 'circle', { cx: 647, cy: 247, r: 3, fill: C.warn });
+  txt(s, 628, 300, '+', { size: 14, fill: C.ink3, anchor: 'middle' });
+  txt(s, 628, 440, 'one tile', { size: 8, fill: C.ink3, anchor: 'middle', italic: true });
+  txt(s, 628, 450, 'per', { size: 8, fill: C.ink3, anchor: 'middle', italic: true });
+  txt(s, 628, 460, 'component', { size: 8, fill: C.ink3, anchor: 'middle', italic: true });
+  // view tabs
+  el(s, 'rect', { x: 690, y: 84, width: 72, height: 20, rx: 4, fill: C.fill2, stroke: C.line2 });
+  txt(s, 726, 98, 'My list', { size: 10, fill: C.ink, anchor: 'middle', weight: 600 });
+  el(s, 'rect', { x: 768, y: 84, width: 72, height: 20, rx: 4, fill: 'none', stroke: C.line });
+  txt(s, 804, 98, 'Settings', { size: 10, fill: C.ink2, anchor: 'middle' });
+  el(s, 'circle', { cx: 835, cy: 88, r: 3, fill: C.warn });
+  txt(s, 862, 98, '+ view', { size: 9, fill: C.ink3 });
+  txt(s, 1160, 98, 'one view at a time, as big as it gets', { size: 9, fill: C.ink3, anchor: 'end', italic: true });
+  // one big view
+  box(s, 690, 110, 480, 374, { fill: C.paper, stroke: C.line2, r: 4 });
+  drawBadge(s, 704, 122, 452, 40);
+  drawForm(s, 704, 172, 452, 70);
+  drawList(s, 704, 252, 452, 170, { sel: true });
+  el(s, 'rect', { x: 704, y: 432, width: 452, height: 40, rx: 3, fill: 'none', stroke: C.line, 'stroke-dasharray': '4 3' });
+  txt(s, 930, 456, 'drop zone', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+  // arrows: data -> tiles; selected tile ties to its placed instance
+  wide(s, 606, 173, 502, 130, 'create', { lx: -24, ly: -10 });
+  wide(s, 502, 130, 606, 217, 'list', { sel: true });
+  wide(s, 502, 282, 606, 129, 'get');
+  thin(s, 650, 217, 704, 337, { dotted: true });
+  thin(s, 286, 314, 332, 130);
+  el(s, 'path', { d: 'M26,102 C6,102 6,314 26,314', fill: 'none', stroke: C.sel, 'stroke-width': 1.2, opacity: 0.9 });
+})();
+
+/* ---------- Layout D: the lean ---------- */
+function tabsAndToggle(s, x, w, mode) {
+  el(s, 'rect', { x, y: 84, width: 72, height: 20, rx: 4, fill: C.fill2, stroke: C.line2 });
+  txt(s, x + 36, 98, 'My list', { size: 10, fill: C.ink, anchor: 'middle', weight: 600 });
+  el(s, 'rect', { x: x + 78, y: 84, width: 72, height: 20, rx: 4, fill: 'none', stroke: C.line });
+  txt(s, x + 114, 98, 'Settings', { size: 10, fill: C.ink2, anchor: 'middle' });
+  el(s, 'circle', { cx: x + 145, cy: 88, r: 3, fill: C.warn });
+  txt(s, x + 160, 98, '+', { size: 11, fill: C.ink3 });
+  const modes = ['desktop', 'tablet', 'mobile']; let tx = x + w - 3 * 58;
+  modes.forEach(m => {
+    const on = m === mode;
+    el(s, 'rect', { x: tx, y: 84, width: 54, height: 20, rx: 4, fill: on ? C.line2 : 'none', stroke: on ? C.line2 : C.line });
+    txt(s, tx + 27, 98, m, { size: 9, fill: on ? C.paper : C.ink2, anchor: 'middle', weight: on ? 600 : 400 });
+    tx += 58;
+  });
+}
+function slot(s, x, y, w, h, o = {}) {
+  el(s, 'rect', { x, y, width: w, height: h, rx: 3, fill: 'none', stroke: o.empty ? C.line : C.line2, 'stroke-dasharray': '3 3', opacity: 0.8 });
+  if (o.hoverRow) {
+    const ly = y + h - 14;
+    el(s, 'line', { x1: x + 6, y1: ly, x2: x + w - 6, y2: ly, stroke: C.sel, 'stroke-dasharray': '3 3', opacity: 0.9 });
+    el(s, 'rect', { x: x + w / 2 - 22, y: ly - 7, width: 44, height: 14, rx: 7, fill: C.paper, stroke: C.sel });
+    txt(s, x + w / 2, ly + 4, '+ row', { size: 8, fill: C.sel, anchor: 'middle' });
+  }
+}
+function rowHandle(s, x, y, h) {
+  el(s, 'rect', { x, y: y + h / 2 - 8, width: 14, height: 16, rx: 2, fill: C.fill2, stroke: C.line });
+  txt(s, x + 7, y + h / 2 + 4, '+', { size: 10, fill: C.ink2, anchor: 'middle' });
+  txt(s, x + 7, y + h / 2 + 22, 'col', { size: 7, fill: C.ink3, anchor: 'middle' });
+}
+function slotView(s, x, y, w, h, gap, o = {}) {
+  box(s, x, y, w, h, { fill: C.paper, stroke: C.line2, r: 4 });
+  const ghostW = o.ghost ? 104 : 0;
+  const ix = x + 12, iw = w - 24 - 18 - ghostW;
+  slot(s, ix, y + 12, iw + ghostW, 40);
+  drawBadge(s, ix + 4, y + 16, iw + ghostW - 8, 32, { title: '' });
+  rowHandle(s, ix + iw + ghostW + 6, y + 12, 40);
+  const cw = (iw - gap) / 2, ry = y + 60, rh = h - 60 - 62;
+  slot(s, ix, ry, cw, rh);
+  drawForm(s, ix + 4, ry + 4, cw - 8, 66, { title: '' });
+  slot(s, ix + cw + gap, ry, cw, rh, { hoverRow: o.hoverRow });
+  drawList(s, ix + cw + gap + 4, ry + 4, cw - 8, rh - (o.hoverRow ? 26 : 8), { title: '', sel: true });
+  const ey = y + h - 50;
+  slot(s, ix, ey, iw, 36, { empty: true });
+  txt(s, ix + iw / 2, ey + 22, '+ row  \u00b7  drop a component here', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+  if (o.ghost) {
+    // ghost column just added to row 2, being dragged down over the empty row
+    const gx = ix + iw + gap, gw = ghostW - gap, gh = (ey + 36) - ry;
+    el(s, 'rect', { x: gx, y: ry, width: gw, height: gh, rx: 3, fill: C.sel, opacity: 0.08 });
+    el(s, 'rect', { x: gx, y: ry, width: gw, height: gh, rx: 3, fill: 'none', stroke: C.sel, 'stroke-dasharray': '4 3' });
+    txt(s, gx + gw / 2, ry + rh / 2 - 4, 'new', { size: 9, fill: C.sel, anchor: 'middle' });
+    txt(s, gx + gw / 2, ry + rh / 2 + 8, 'column', { size: 9, fill: C.sel, anchor: 'middle' });
+    // drag handle at the bottom edge
+    el(s, 'rect', { x: gx + gw / 2 - 16, y: ry + gh - 5, width: 32, height: 10, rx: 5, fill: C.sel });
+    txt(s, gx + gw / 2, ry + gh - 30, 'drag \u2193 to span', { size: 8, fill: C.sel, anchor: 'middle', italic: true });
+    txt(s, gx + gw / 2, ry + gh - 19, 'more rows', { size: 8, fill: C.sel, anchor: 'middle', italic: true });
+    // the row that just got the click
+    rowHandle(s, ix + iw + ghostW + 6, ry, rh);
+  } else {
+    rowHandle(s, ix + iw + 6, ry, rh);
+  }
+  return { listX: ix + cw + gap + 4, listY: ry + 4 + (rh - 8) / 2 };
+}
+(function () {
+  const s = document.getElementById('D1');
+  frame(s, 'manual', 316);
+  containers(s, 332, 180);
+  box(s, 596, 84, 170, 400, { fill: C.fill, stroke: C.line, label: 'Components' });
+  drawForm(s, 606, 112, 150, 62);
+  drawList(s, 606, 188, 150, 76, { sel: true });
+  drawBadge(s, 606, 278, 150, 44);
+  drawForm(s, 606, 336, 150, 40, { title: 'Share button' });
+  el(s, 'circle', { cx: 750, cy: 340, r: 3, fill: C.warn });
+  txt(s, 681, 400, 'not in any view yet', { size: 8, fill: C.warn, anchor: 'middle', italic: true });
+  tabsAndToggle(s, 810, 360, 'tablet');
+  const p = slotView(s, 850, 112, 300, 372, 8, { hoverRow: true });
+  txt(s, 1000, 500, 'tablet width, centred in the lane', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+  wide(s, 606, 143, 502, 130, 'create');
+  wide(s, 502, 130, 606, 226, 'list', { sel: true });
+  wide(s, 502, 282, 606, 300, 'get');
+  thin(s, 756, 226, p.listX, p.listY, { dotted: true });
+  el(s, 'path', { d: 'M26,102 C6,102 6,314 26,314', fill: 'none', stroke: C.sel, 'stroke-width': 1.2, opacity: 0.9 });
+  thin(s, 286, 314, 332, 130);
+})();
+(function () {
+  const s = document.getElementById('D2');
+  frame(s, 'manual', 316);
+  containers(s, 332, 180);
+  box(s, 596, 84, 64, 400, { fill: C.fill, stroke: C.line });
+  txt(s, 628, 100, 'Comp.', { size: 9, fill: C.ink2, anchor: 'middle', weight: 600 });
+  tinyTile(s, 606, 112, 'form');
+  tinyTile(s, 606, 156, 'list', { sel: true });
+  tinyTile(s, 606, 200, 'badge');
+  tinyTile(s, 606, 244, 'form');
+  el(s, 'circle', { cx: 647, cy: 247, r: 3, fill: C.warn });
+  txt(s, 628, 300, '+', { size: 14, fill: C.ink3, anchor: 'middle' });
+  tabsAndToggle(s, 690, 480, 'desktop');
+  const p = slotView(s, 690, 112, 480, 372, 12, { ghost: true });
+  wide(s, 606, 129, 502, 130, 'create');
+  wide(s, 502, 130, 606, 173, 'list', { sel: true });
+  wide(s, 502, 282, 606, 217, 'get');
+  thin(s, 650, 173, p.listX, p.listY, { dotted: true });
+  el(s, 'path', { d: 'M26,102 C6,102 6,314 26,314', fill: 'none', stroke: C.sel, 'stroke-width': 1.2, opacity: 0.9 });
+  thin(s, 286, 314, 332, 130);
+})();
+</script>
+</body>
+</html>

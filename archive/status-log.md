@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-15 (evening) — UI spec round five: the split design, wireframed and ruled
+
+The user's insight: the old builder and the mockups so far are list-based, but components and
+views are better shown than described. Made `mockups/ui-03-wireframes.html`: four grey-box
+layouts of the same app — answers and requirements stacked in one text box on the left, an app
+diagram on the right with data types inside their containers, wide labelled arrows pointing the
+way records move, and components and views drawn. A, B, C differ in where a component lives
+outside a view; D is the lean (A's tile column, C's tabs, a desktop/tablet/mobile toggle that
+collapses the column to a strip on desktop). Ruled: the split; one view at a time; the toggle as
+a preview; dialog builds, manual edits (drag to place, reorder, move; no arrow drawing); views as
+a tree of rows and columns with the ghost-column drag and the "+ row" line, both drawn in D.
+Round five in the spec and a dated entry in `notes/decisions.md`; roadmap C9 (the tree in the
+AppSpec and generator) and C10 (device modes) captured. Nothing for the schema or flow yet: the
+tree is C9's work. Nothing committed; the user commits.
+
 ### 2026-09-15 — UI spec round four closed on the incomplete-state mockup
 
 Ruled the last open item of round four on `mockups/ui-02-incomplete.html`: unfinished items get
