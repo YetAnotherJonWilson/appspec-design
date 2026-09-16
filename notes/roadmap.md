@@ -315,13 +315,18 @@ columns. Ruled 2026-09-15: a view is a **tree** — a container holds rows, a ro
 column holds rows again — the model page builders (WordPress Columns, Notion, Elementor) use,
 not a cell grid with spans. Each leaf slot holds at most one component; a component sits in at
 most one slot per view. A column spanning several rows is expressed by wrapping those rows in a
-two-column row, so spans never need recording.
+two-column row, so spans never need recording. Ruled 2026-09-16: a view holds **three trees, one
+per screen mode** (desktop, tablet, mobile), edited separately unless the UI's lock band ties
+sizes together; whether the AppSpec stores three full trees or one tree plus per-mode differences
+is open here, and the lock is UI state, not AppSpec.
 
 What this needs, none of it in the mockups: (1) the AppSpec records the tree and which component
 fills which leaf, in a form that stays neutral about CSS grid versus flexbox versus anything else,
 so the generator may lay it out any legal way; (2) the manual workflow's editing — drag a
 component tile into a slot, reorder inside a view, move across views, the "+ col" ghost-and-drag
-and the "+ row" line (gestures ruled in the UI spec); (3) whether the dialog workflow ever asks
+and the "+ row" line (gestures ruled in the UI spec), and removing a slot (ruled 2026-09-16, drawn in
+`mockups/ui-04-layout-d.html`: a hover ×, an inline confirm when the slot holds anything, rows
+normalised afterwards); (3) whether the dialog workflow ever asks
 about layout, or leaves every view stacked and layout to the manual workflow — ruled: the latter
 for the first version; (4) the generator's translation of the tree into markup and CSS, which is
 where C1 (CSS frameworks) meets it.
@@ -331,13 +336,16 @@ where C1 (CSS frameworks) meets it.
 **Blocked on:** C9 for anything beyond a fixed-width preview.
 
 The view lane shows one view at a time (ruled 2026-09-15, see the UI spec). A three-way toggle
-above it — desktop, tablet, mobile — previews the view at that width, with default breakpoints
-for the first version. Tablet is the default. Switching to desktop collapses the components
-column to a strip of small tiles so the view can stretch (wireframe layout D). Switching modes
-changes nothing in the AppSpec in the first version: it is a preview. Left open here: whether a
-slot grid can differ per mode later (a two-column row that stacks on mobile is the obvious
-first want), what the default breakpoints are, and whether the generated app's own breakpoints
-should follow the same defaults so the preview is honest.
+above it — desktop, tablet, mobile — shows the view at that width, with default breakpoints for
+the first version. Tablet is the default. The components column keeps its full width in every
+mode (ruled 2026-09-16; the earlier strip is dropped). Each view has its own layout per mode
+(ruled 2026-09-16; the trees are C9's), so the toggle also picks which layout the manual workflow
+edits. A lock icon beside the toggle draws a band around the three sizes and makes a layout edit
+at one size apply to the others in the band; the band's edges drag in to two sizes (desktop and
+tablet, or tablet and mobile) and back out, and the icon turns the lock off. Left open here: what
+the default breakpoints are, whether the generated app's own breakpoints should follow the same
+defaults so the preview is honest, whether the lock starts on or off for a new project, and
+whether the three layouts of a new view start identical (the mockup assumes off and identical).
 
 ## D. Lexicon-coverage audit — `standing ledger` (agreed 2026-07-12; built 2026-09-08..11, tasks 01–07)
 

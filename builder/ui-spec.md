@@ -4,9 +4,9 @@ _Started 2026-09-12. Written with the user over several sessions, one topic at a
 any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`) takes over
 only once a section is **settled**; nothing here is a task yet._
 
-**Where we are:** topic 1 — round five ruled (2026-09-15) on `mockups/ui-03-wireframes.html`.
-**Next:** a detailed mockup of layout D (a new file, not an edit of the earlier mockups), then
-decide whether § 1 is settled; then topic 2.
+**Where we are:** topic 1 — round six ruled (2026-09-16) on `mockups/ui-04-layout-d.html`, the
+detailed mockup of layout D, every item included.
+**Next:** decide whether § 1 is settled; then topic 2.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
@@ -182,6 +182,38 @@ things that are ideas, a drawing for the things that have a shape.
 7. Naming in the diagram — **ruled.** Containers are named for whose data they hold ("App
    user's repo (PDS)", "Bluesky appview"), never in a way that reads as the wizard's own login.
    The header's signed-in handle is the wizard user; nothing in the diagram needs it.
+
+**Round six (user, 2026-09-16), ruled on `mockups/ui-04-layout-d.html`,** the detailed mockup of
+layout D: a working page in the dark theme with every appearance value a token, the three
+workflows switchable, the dialog card placed beside the region it changes (flipping to the left
+when the right has no room), trace lines on select, and the manual workflow's drag-and-drop and
+layout editing live.
+
+1. Arrow direction — **ruled.** A wide arrow points the way the record moves. An action that
+   creates, updates or deletes points from the component to the data type. A read points from
+   the data type to the component it feeds, and its label is `list` for a list, otherwise the
+   thing being fed (`profile`), otherwise `get`.
+2. Removing a slot — **ruled (user, 2026-09-16, after trying it in the mockup).** In the manual
+   workflow, hovering a slot shows a small × at its top-right corner. An empty slot goes at
+   once. A slot holding components or nested rows asks first, inline in the slot: what will be
+   removed, a reminder that a component stays in the Components column and gets the incomplete
+   mark if it is left in no view, and Remove / Keep buttons. Removing the last slot of a row
+   removes the row; a two-column row left with one slot becomes a full-width row again, and any
+   rows nested in that slot move up beside it, since a full-width slot cannot hold rows.
+3. The components column — **ruled, overriding round five item 4.** The column of drawn tiles
+   stays at full width in every screen mode; it never collapses to a strip. The room comes from
+   the answers-and-requirements box, which narrows.
+4. One layout per screen mode, and the lock — **ruled.** Each view holds three layouts, one per
+   mode (desktop, tablet, mobile); switching the toggle switches which layout is shown and, in the
+   manual workflow, edited. A change made at one size does not touch the others unless they are
+   locked together. A lock icon beside the toggle turns the lock on: a border band then surrounds
+   all three buttons, and every layout edit at one size applies to the others in the band. The
+   band's edges drag: pull the right edge in to lock only desktop and tablet, the left edge in to
+   lock only tablet and mobile; drag the edge back out to widen it again; click the icon to turn
+   the lock off. Two sizes is the narrowest band. Assumed in the mockup, not ruled: the lock starts
+   off, and the three layouts start identical. How the AppSpec records three trees is roadmap C9;
+   the breakpoints stay C10.
+5. The ghost column's text ends "…click it for one row; esc to cancel" — **ruled.**
 
 ## 2. What to carry over from the old builder — `not started`
 

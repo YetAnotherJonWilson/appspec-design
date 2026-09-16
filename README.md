@@ -10,18 +10,18 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-15 (evening)._
+_Updated 2026-09-16._
 
-**Next action: a detailed mockup of the split design, layout D** — a new file beside
-`mockups/ui-03-wireframes.html`, not an edit of the earlier mockups — then decide whether
-`builder/ui-spec.md` topic 1 is settled, then topic 2. Round five ruled 2026-09-15 (text on the
-left, an app diagram on the right; one view at a time with tabs; a device toggle; views as a tree
-of rows and columns); in the spec and `notes/decisions.md`.
+**Next action: decide whether `builder/ui-spec.md` topic 1 is settled**, then topic 2. Round
+six ruled 2026-09-16 on `mockups/ui-04-layout-d.html`, the detailed layout D: arrows point the
+way the record moves; the components column never collapses; one layout per screen mode with a
+lock band that shares edits across sizes; a slot is removed by a hover × with an inline confirm;
+in the spec, `notes/decisions.md`, and roadmap C9 and C10.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main: the wireframe page, the spec, the decisions entry,
-`notes/roadmap.md` (C9, C10 added), this README and the status log. Example-run state:
-`examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main: the layout-D mockup, the spec, the decisions entry,
+`notes/roadmap.md` (C9, C10 updated), this README and the status log. Example-run state: `examples/queue.md`
+*Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress") — the task
 pipeline is drafted and dry-run, not yet run on a real task; the first UI task will be its first.
@@ -81,6 +81,6 @@ private, and leaves open the option of a private remote (`gh repo create --priva
 - `.claude/agents/` — the `wizard-interviewer` subagent (runs an example under block-on-Red) and the `replay-author` subagent (authors one replay script in `../appspec-wizard`, stops-and-queues on unreachable fixture states); the task pipeline: `task-preparer` (drafts tasks from a roadmap item), `test-writer`, `worker`, `task-review`
 - `.claude/workflows/run-task.js` — the saved workflow that runs one ready task through test-writer, worker, review (at most three attempts), and the trial merge; launched by name `run-task`
 - `scripts/task-worktree.sh` — branch `task/NN` and its worktree; `scripts/pre-merge.sh` — trial merge of a task branch into main, the merge gate, and (`--apply`) the merge itself
-- `mockups/` — planned home for the new wizard's UI design; empty so far. The March-2026 column-layout mockups the design starts from are in `../atproto-app-builder/mockups/`
+- `mockups/` — the new wizard's UI design as working HTML pages: `ui-01` the five columns and the dialog card, `ui-02` the incomplete marks and the Generate modal, `ui-03` the four wireframe layouts, `ui-04` the detailed layout D. The March-2026 column-layout mockups the design starts from are in `../atproto-app-builder/mockups/`
 
 Directories appear as artifacts land; the list above is the plan, not a constraint.

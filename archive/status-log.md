@@ -56,6 +56,24 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-16 — UI spec round six: the detailed layout-D mockup, ruled
+
+Made `mockups/ui-04-layout-d.html`, a working page of layout D in the dark theme with every
+appearance value a token: the three workflows switchable, the dialog card placed beside the region
+it changes and flipping left when the right has no room, trace lines both ways on select, the
+incomplete dot, border and tooltip, drag-and-drop of tiles and placed components, "+ row", the
+"+ col" ghost column with its span drag, and the Generate corner. Checked its states with headless
+Chrome in a throwaway profile (no browser extension; the user never wants one), which caught a boot
+crash from a shared class name. The user's five changes, all ruled: wide arrows point the way the
+record moves (writes at the data, reads at the component, labelled `list`, the thing fed, or
+`get`); a slot is removed by a hover × with an inline confirm when it holds anything, rows
+normalised afterwards (proposed, tried by the user, ruled); the components column keeps its full
+width in every mode and the answers-and-requirements box narrows; each view holds one layout per
+screen mode, with a lock icon and a draggable band that shares edits across two or three sizes; the
+ghost column's text ends "esc to cancel". Recorded in the spec (round six), `notes/decisions.md`,
+roadmap C9 and C10 (three trees per view; the lock; the strip dropped), and the README's mockups
+line. Nothing in `schema/v0.md` or `notes/wizard-flow.md`: the tree is C9's work.
+
 ### 2026-09-15 (evening) — UI spec round five: the split design, wireframed and ruled
 
 The user's insight: the old builder and the mockups so far are list-based, but components and

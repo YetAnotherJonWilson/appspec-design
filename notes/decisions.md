@@ -101,6 +101,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-13 (later) — Browser UI round four: the disabled Generate button opens a modal listing what is incomplete (close / continue in dialog / continue in manual); going back is pause, edit the item, resume; a final card offers change / save and close / generate; a fast slide-in before the next card; the AppSpec text read-only; desktop first, the old builder's accordion later; every appearance value a design token so themes swap without code; login and project picker as their own screens first; marks-vs-counts and the empty column await `mockups/ui-02-incomplete.html`
 - 2026-09-15 — Browser UI: incomplete items get a dot and a warning border; the dashed empty-column note and the Generate modal stand
 - 2026-09-15 (later) — Browser UI round five: the split design — text for answers and requirements, a drawing for data, components and views; one view at a time with tabs; a device toggle; views as a tree of rows and columns with ghost-column and "+ row" gestures
+- 2026-09-16 — Browser UI round six, on the detailed layout-D mockup: arrows point the way the record moves (writes at the data, reads at the component, labelled by what is fed); the components column never collapses; one layout per screen mode with a lock band that shares edits across sizes; removing a slot by a hover × with an inline confirm
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5519,3 +5520,36 @@ cannot be split. Layout is manual-workflow only in the first version.
   modes beyond a preview) — captured 2026-09-15.
 - Nothing yet in `schema/v0.md` (`views[]` still an ordered `componentIds`; the tree is C9's work)
   or `notes/wizard-flow.md`.
+
+## 2026-09-16 — Browser UI round six: arrows by direction, the components column stays, one layout per screen mode with a lock, removing a slot
+
+Ruled on `mockups/ui-04-layout-d.html`, the detailed mockup of layout D (a working page: the
+three workflows, the dialog card, trace lines, drag-and-drop, layout editing). Written out in
+`builder/ui-spec.md` topic 1, round six.
+
+**Arrows by direction.** A wide arrow points the way the record moves. A component that creates,
+updates or deletes points at the data type; a data type that feeds a component points at the
+component, labelled `list` for a list, otherwise the thing fed (`profile`), otherwise `get`.
+
+**The components column stays.** It never collapses to a strip, in any screen mode; the
+answers-and-requirements box narrows to make the room. Overrides round five's strip.
+
+**One layout per screen mode, with a lock.** Each view holds a desktop, a tablet and a mobile
+layout; the toggle picks which one is shown and edited, and an edit at one size leaves the others
+alone. A lock icon beside the toggle draws a band around the three sizes and makes an edit at one
+apply to the others in the band; the band's edges drag in to two sizes (desktop and tablet, or
+tablet and mobile) and back out; the icon turns it off. The mockup assumes the lock starts off
+and the three layouts start identical.
+
+**Removing a slot.** Ruled after the user tried it in the mockup. A hover × on the slot; an empty slot goes at once; a
+slot with content asks inline (what goes, that components stay in the column with the incomplete
+mark if left in no view, Remove / Keep). Rows and wrapping normalise afterwards: an emptied row
+goes, a two-column row left with one slot becomes full-width and its nested rows move up.
+
+### To apply
+
+- `builder/ui-spec.md` topic 1 round six — done 2026-09-16.
+- `notes/roadmap.md` C9 (three trees per view to record) and C10 (the lock, the components column
+  no longer collapsing) — done 2026-09-16.
+- Nothing yet in `schema/v0.md` or `notes/wizard-flow.md`; the tree and its three variants are
+  C9's work.

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 04 — layout D: text on the left, the app diagram on the right</title>
+<style>
+  /* ===== theme: one file of tokens; everything below refers only to these ===== */
+  :root {
+    --color-bg: #08080f; --color-surface: #14141f; --color-surface-2: #1a1a28; --color-elevated: #22222e;
+    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #8585a0;
+    --color-accent: #00e5ff; --color-accent-glow: rgba(0,229,255,0.15); --color-accent-line: rgba(0,229,255,0.3);
+    --color-warn: #ffb547; --color-warn-glow: rgba(255,181,71,0.15);
+    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.2);
+    --color-arrow: #8a8aa6;
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-size-base: 0.9rem; --font-size-sm: 0.78rem; --font-size-xs: 0.68rem; --font-size-2xs: 0.6rem;
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+    --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-pill: 99px;
+    --line-thin: 1px; --line-thick: 2px; --arrow-width: 6px; --trace-width: 1.5px;
+    --shadow-card: 0 12px 40px rgba(0,0,0,0.6);
+    --motion-fast: 150ms; --motion-slide: 320ms;
+    --width-left: 250px; --width-container: 180px; --width-arrows: 84px; --width-components: 186px;
+    --view-tablet: 480px; --view-mobile: 340px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { font-family: var(--font-ui); background: var(--color-bg); color: var(--color-text); font-size: var(--font-size-base);
+    line-height: 1.5; display: flex; flex-direction: column; min-width: 1200px; }
+  button { font: inherit; }
+
+  /* ---- mockup controls (not part of the design) ---- */
+  .knobs { background: #000; border-bottom: 1px dashed #333; padding: 0.4rem 1rem; font-size: 0.72rem; color: #9a9;
+    display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+  .knobs b { color: #cfc; font-weight: 600; margin-right: 0.3rem; }
+  .knobs label { margin-right: 0.5rem; cursor: pointer; }
+  .knobs small { color: #777; }
+
+  /* ---- header ---- */
+  .hdr { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); background: var(--color-surface-2);
+    border-bottom: var(--line-thin) solid var(--color-border); }
+  .hdr .name { font-weight: 600; font-size: 0.95rem; }
+  .hdr .name small { color: var(--color-text-3); font-weight: 400; margin-left: var(--space-2); }
+  .hdr .spacer { flex: 1; }
+  .btn { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2);
+    padding: 0.35rem 0.8rem; border-radius: 5px; font-size: var(--font-size-sm); cursor: pointer; }
+  .btn:hover { background: var(--color-elevated); }
+  .btn.primary { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); font-weight: 600; }
+  .btn.primary:disabled { background: var(--color-elevated); color: var(--color-text-3); border-color: var(--color-border); cursor: not-allowed; }
+  .burger { font-size: 1.1rem; padding: 0.2rem 0.55rem; }
+  .hdr .mode { font-size: 0.72rem; color: var(--color-text-3); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-pill); padding: 0.1rem 0.6rem; }
+  .hdr .mode span { color: var(--color-accent); }
+  .hdr .mode .reenter { display: none; margin-left: var(--space-2); background: transparent; border: var(--line-thin) solid var(--color-accent); color: var(--color-accent); border-radius: var(--radius-pill); padding: 0 0.5rem; font-size: 0.68rem; cursor: pointer; }
+  body[data-flow="paused"] #resumeBtn, body[data-flow="manual"] #toDialogBtn { display: inline-block; }
+
+  /* ---- main: left box + diagram ---- */
+  .main { flex: 1; display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); min-height: 0; position: relative; }
+  .region { transition: opacity var(--motion-fast), border-color var(--motion-fast); }
+  body[data-flow="dialog"] .region { opacity: 0.4; pointer-events: none; }
+  body[data-flow="dialog"] .region.active { opacity: 1; border-color: var(--color-accent) !important; }
+  body[data-flow="paused"] .region.active { border-color: var(--color-accent-line) !important; }
+
+  .left { width: var(--width-left); flex: none; font-size: var(--font-size-sm); display: flex; flex-direction: column; background: var(--color-surface);
+    border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+  .left .region { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; border: var(--line-thin) solid transparent; border-radius: var(--radius-lg); }
+  .left .region.answers { flex: 0 1 auto; }
+  .left .divider { height: var(--line-thin); background: var(--color-border); flex: none; }
+  .sec-h { padding: 0.45rem var(--space-3); background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border);
+    display: flex; align-items: center; justify-content: space-between; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .sec-h h3 { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-2); }
+  body[data-flow="dialog"] .region.active .sec-h h3 { color: var(--color-accent); }
+  .sec-b { padding: var(--space-2); overflow-y: auto; }
+  .card { position: relative; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md);
+    padding: 0.45rem 0.6rem; margin-bottom: 0.35rem; font-size: var(--font-size-sm); }
+  .card .t { font-size: var(--font-size-xs); color: var(--color-text-3); }
+  body:not([data-flow="dialog"]) .card, body:not([data-flow="dialog"]) .tile, body:not([data-flow="dialog"]) .inst, body:not([data-flow="dialog"]) .tab { cursor: pointer; }
+  .sel { border-color: var(--color-accent) !important; box-shadow: 0 0 0 2px var(--color-accent-glow); }
+  .lit { border-color: var(--color-accent-line) !important; }
+
+  /* incomplete: dot + warning border + tooltip on hover (ruled, round four) */
+  .inc { border-color: var(--color-warn) !important; }
+  .inc.sel { box-shadow: 0 0 0 2px var(--color-accent-glow); }
+  .mark { display: none; position: absolute; top: 5px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-warn); pointer-events: none; }
+  .inc > .mark { display: block; }
+  .tip { display: none; position: absolute; left: 0; width: 100%; min-width: 200px; top: calc(100% + 4px); z-index: 20; background: var(--color-elevated);
+    border: var(--line-thin) solid var(--color-warn); border-radius: var(--radius-md); padding: 0.45rem 0.6rem; font-size: var(--font-size-xs);
+    color: var(--color-text); box-shadow: var(--shadow-card); font-weight: 400; white-space: normal; line-height: 1.45; text-align: left; }
+  .tip b { color: var(--color-warn); display: block; text-transform: uppercase; letter-spacing: 0.04em; font-size: var(--font-size-2xs); }
+  .tip .fix { color: var(--color-text-3); margin-top: 0.2rem; }
+  body:not([data-flow="dialog"]) .inc:hover > .tip { display: block; }
+
+  /* manual: inline add form under the items of the clicked section */
+  .form { display: none; margin-top: 0.4rem; border: var(--line-thin) dashed var(--color-accent-line); border-radius: var(--radius-md); padding: var(--space-2); font-size: var(--font-size-xs); }
+  body[data-flow="manual"] .region.formon .form { display: block; }
+  .form input { width: 100%; background: var(--color-surface); border: var(--line-thin) solid var(--color-border); color: var(--color-text); padding: 0.3rem; border-radius: var(--radius-sm); font: inherit; font-size: var(--font-size-xs); margin: 0.2rem 0 0.4rem; }
+  .form .btn { padding: 0.2rem 0.6rem; font-size: var(--font-size-xs); }
+
+  /* ---- the diagram ---- */
+  .diagram { flex: 1; position: relative; border: var(--line-thin) dashed var(--color-border-2); border-radius: var(--radius-lg);
+    padding: 1.4rem var(--space-3) var(--space-3); min-width: 0; }
+  .diagram > .lbl { position: absolute; top: 6px; left: 12px; font-size: var(--font-size-2xs); color: var(--color-text-3); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .lanes { display: flex; height: 100%; }
+  .lane.containers { width: var(--width-container); flex: none; display: flex; flex-direction: column; gap: var(--space-3); }
+  .lane.arrows { width: var(--width-arrows); flex: none; }
+  .lane.components { width: var(--width-components); flex: none; }
+  .lane.views { flex: 1; min-width: 0; margin-left: var(--space-3); display: flex; flex-direction: column; border: var(--line-thin) solid transparent; border-radius: var(--radius-lg); padding: var(--space-1); }
+  .box { background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); display: flex; flex-direction: column; }
+  .box .bh { padding: 0.35rem 0.6rem; font-size: var(--font-size-xs); font-weight: 600; color: var(--color-text-2); border-bottom: var(--line-thin) solid var(--color-border);
+    background: var(--color-surface-2); border-radius: var(--radius-lg) var(--radius-lg) 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body[data-flow="dialog"] .region.active .bh { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+  .box .bb { padding: var(--space-2); }
+  .fields { font-size: var(--font-size-xs); color: var(--color-text-3); padding: 0 0.3rem; line-height: 1.4; }
+  .fields .w { color: var(--color-warn); }
+  .lane.components .box { height: 100%; }
+  .lane.components .note { margin-top: auto; padding: var(--space-2); font-size: var(--font-size-2xs); color: var(--color-text-3); font-style: italic; text-align: center; }
+
+  /* drawn components: the little pictures */
+  .tile { position: relative; margin-bottom: var(--space-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 3px; background: var(--color-surface-2); }
+  .pic { background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-sm); padding: 6px; min-height: 30px; }
+  .pic .ttl { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pic .in { height: 11px; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: 2px; margin-bottom: 4px; }
+  .pic .bt { width: 30px; height: 10px; background: var(--color-border-2); border-radius: 2px; margin-left: auto; }
+  .pic .li { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .pic .li i { width: 8px; height: 8px; border: var(--line-thin) solid var(--color-border-2); border-radius: 1px; flex: none; }
+  .pic .li b { height: 4px; background: var(--color-border-2); border-radius: 2px; }
+  .pic .who { display: flex; align-items: center; gap: 8px; }
+  .pic .av { width: 14px; height: 14px; border-radius: 50%; background: var(--color-border-2); flex: none; }
+  .pic .nm { height: 5px; background: var(--color-border-2); border-radius: 2px; flex: 1; max-width: 120px; }
+  .pic.p-button .bt { margin: 2px auto; width: 60%; height: 12px; }
+
+  /* the view lane: tabs, device toggle, one view at a time */
+  .viewbar { display: flex; align-items: center; gap: 6px; margin-bottom: var(--space-2); }
+  .tab { position: relative; font-size: var(--font-size-xs); padding: 0.2rem 0.7rem; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm);
+    color: var(--color-text-2); background: transparent; }
+  .tab.on { background: var(--color-surface-2); border-color: var(--color-border-2); color: var(--color-text); font-weight: 600; }
+  .tab .mark { top: -3px; right: -3px; }
+  .tab .tip { width: 230px; }
+  .addtab { font-size: var(--font-size-xs); color: var(--color-text-3); background: none; border: none; cursor: pointer; padding: 0 0.3rem; }
+  .viewbar .sp { flex: 1; }
+  .lockwrap { position: relative; display: flex; align-items: center; gap: 6px; padding: 4px 6px; }
+  body[data-flow="dialog"] .lockwrap { pointer-events: auto; }
+  .lockbtn { background: transparent; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-3); font-size: 0.75rem; padding: 0.1rem 0.4rem; cursor: pointer; }
+  .lockbtn.on { color: var(--color-accent); border-color: var(--color-accent); }
+  .band { display: none; position: absolute; top: 0; bottom: 0; border: var(--line-thick) solid var(--color-accent); border-radius: var(--radius-md); pointer-events: none; }
+  .band.on { display: block; }
+  .band .grip { position: absolute; top: 50%; width: 8px; height: 18px; margin-top: -9px; background: var(--color-accent); border-radius: 3px; cursor: ew-resize; pointer-events: auto; }
+  .band .grip.l { left: -5px; } .band .grip.r { right: -5px; }
+  .view .layouts > .rows { display: none; }
+  .diagram[data-device="desktop"] .layouts > .rows[data-for="desktop"], .diagram[data-device="tablet"] .layouts > .rows[data-for="tablet"], .diagram[data-device="mobile"] .layouts > .rows[data-for="mobile"] { display: flex; }
+  .devtoggle { display: flex; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; }
+  .devtoggle button { background: transparent; border: none; color: var(--color-text-2); font-size: var(--font-size-xs); padding: 0.2rem 0.6rem; cursor: pointer; }
+  .devtoggle button.on { background: var(--color-border-2); color: var(--color-text); font-weight: 600; }
+  .devtoggle button:hover:not(.on) { background: var(--color-surface-2); }
+  .viewport { flex: 1; display: flex; justify-content: center; align-items: flex-start; min-height: 0; overflow: auto; }
+  .view { display: none; flex-direction: column; width: 100%; background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2);
+    border-radius: var(--radius-md); padding: var(--space-2); transition: width var(--motion-slide); position: relative; }
+  .view.on { display: flex; }
+  .diagram[data-device="tablet"] .view { width: var(--view-tablet); }
+  .diagram[data-device="mobile"] .view { width: var(--view-mobile); }
+  .view .vh { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: var(--space-2); display: flex; justify-content: space-between; }
+  .view .vh .dev { font-style: italic; }
+
+  /* a view is a tree of rows and columns (ruled, round five) */
+  .rows { display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .row { display: flex; align-items: stretch; gap: 4px; }
+  .slots { flex: 1; display: flex; gap: 8px; min-width: 0; }
+  .slot { flex: 1; min-width: 0; min-height: 44px; padding: 4px; border-radius: var(--radius-sm); border: var(--line-thin) dashed transparent; position: relative;
+    display: flex; flex-direction: column; gap: 6px; }
+  body[data-flow="manual"] .slot { border-color: var(--color-border-2); }
+  body[data-flow="manual"] .slots.multi > .slot { padding-bottom: 12px; }
+  .slot > .rows { flex: 1; }
+  .slot .hint { display: none; font-size: var(--font-size-xs); color: var(--color-text-3); font-style: italic; text-align: center; padding: 10px 0; }
+  body[data-flow="manual"] .slot.empty > .hint { display: block; }
+  .slot.over { background: var(--color-accent-glow); border-color: var(--color-accent) !important; }
+  .colh, .rowh { display: none; font-size: var(--font-size-2xs); color: var(--color-text-2); background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border);
+    border-radius: 3px; cursor: pointer; padding: 0 3px; }
+  .colh:hover, .rowh:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  body[data-flow="manual"] .colh { display: block; width: 18px; flex: none; writing-mode: vertical-rl; padding: 6px 0; }
+  body[data-flow="manual"] .rowh { display: block; margin-top: 6px; padding: 3px; text-align: center; border-style: dashed; }
+  .slot > .rowh.small { position: absolute; left: 25%; right: 25%; bottom: -1px; margin: 0; padding: 0; font-size: 0.55rem; opacity: 0; line-height: 1.3; }
+  body[data-flow="manual"] .slots.multi > .slot:hover > .rowh.small { opacity: 1; }
+  .delh { display: none; position: absolute; top: -7px; right: -7px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border-2);
+    color: var(--color-text-2); font-size: 0.7rem; line-height: 13px; text-align: center; cursor: pointer; padding: 0; z-index: 2; }
+  .delh:hover { border-color: var(--color-warn); color: var(--color-warn); }
+  body[data-flow="manual"] .slot:hover > .delh { display: block; }
+  .confirm { border: var(--line-thin) solid var(--color-warn); background: var(--color-elevated); border-radius: var(--radius-sm); padding: 0.4rem 0.5rem; font-size: var(--font-size-xs); color: var(--color-text); }
+  .confirm .fix { color: var(--color-text-3); margin: 0.15rem 0 0.35rem; }
+  .confirm .btn { padding: 0.15rem 0.5rem; font-size: var(--font-size-xs); margin-right: 0.3rem; }
+  .confirm .btn.warn { border-color: var(--color-warn); color: var(--color-warn); }
+  .inst { position: relative; border: var(--line-thin) solid transparent; border-radius: var(--radius-sm); }
+  .inst .pic .ttl { display: none; }
+  body[data-flow="manual"] .inst { cursor: grab; }
+  .inst.new { animation: slidein var(--motion-slide) ease-out; }
+  @keyframes slidein { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .void { display: none; border: var(--line-thin) dashed var(--color-warn); border-radius: var(--radius-md); padding: 0.6rem; font-size: var(--font-size-xs); color: var(--color-text-2); margin-bottom: var(--space-2); }
+  .void b { display: block; color: var(--color-warn); text-transform: uppercase; font-size: var(--font-size-2xs); letter-spacing: 0.04em; }
+  .view.empty .void { display: block; }
+  /* the ghost column: "+ col" clicked, handle at its bottom edge drags down to span rows */
+  .slot.ghost { border: var(--line-thin) dashed var(--color-accent) !important; background: var(--color-accent-glow); flex: 0 0 96px; color: var(--color-accent);
+    font-size: var(--font-size-xs); text-align: center; justify-content: center; }
+  .slot.ghost small { display: block; font-size: 0.55rem; color: var(--color-accent); opacity: 0.8; font-style: italic; }
+  .spanh { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); width: 32px; height: 10px; border-radius: 5px; background: var(--color-accent); cursor: ns-resize; }
+  .ghostx { position: absolute; border: var(--line-thin) dashed var(--color-accent); background: var(--color-accent-glow); border-radius: var(--radius-sm); pointer-events: none; z-index: 2; }
+
+  /* ---- the dialog card (style D, ruled round three) ---- */
+  .dlg { position: absolute; z-index: 6; background: var(--color-elevated); border: var(--line-thin) solid var(--color-accent); border-radius: var(--radius-lg);
+    padding: 0.9rem var(--space-4); box-shadow: var(--shadow-card), 0 0 0 4px var(--color-accent-glow); width: 340px; font-size: 0.82rem; }
+  .dlg .q { font-weight: 600; margin-bottom: var(--space-2); }
+  .dlg .why { color: var(--color-text-3); font-size: 0.72rem; margin-bottom: 0.7rem; line-height: 1.5; }
+  .dlg .opts { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.6rem; }
+  .dlg .opt { border: var(--line-thin) solid var(--color-border); border-radius: 5px; padding: 0.35rem 0.55rem; cursor: pointer; }
+  .dlg .opt:hover { border-color: var(--color-accent); background: var(--color-accent-glow); }
+  .dlg .row { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.6rem; }
+  .dlg .row .sp { flex: 1; }
+  .dlg .lnk { background: none; border: none; color: var(--color-text-3); font-size: 0.72rem; cursor: pointer; text-decoration: underline; }
+  .dlg .lnk:hover { color: var(--color-text-2); }
+  .dlg .arrow { position: absolute; top: 22px; width: 12px; height: 12px; background: var(--color-elevated); border-left: var(--line-thin) solid var(--color-accent); border-top: var(--line-thin) solid var(--color-accent); }
+  .dlg[data-side="right"] .arrow { left: -7px; transform: rotate(-45deg); }
+  .dlg[data-side="left"] .arrow { right: -7px; transform: rotate(135deg); }
+  body:not([data-flow="dialog"]) .dlg { display: none; }
+
+  /* ---- overlay: wide arrows + thin trace lines ---- */
+  svg.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+  svg .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width); opacity: 0.55; stroke-linecap: butt; }
+  svg .wide.on { stroke: var(--color-accent); opacity: 1; }
+  svg .trace { fill: none; stroke: var(--color-accent); stroke-width: var(--trace-width); opacity: 0.85; }
+  svg .trace.dotted { stroke-dasharray: 2 3; }
+  svg .pill rect { fill: var(--color-elevated); stroke: var(--color-border-2); }
+  svg .pill text { fill: var(--color-text-2); font-size: 9px; font-family: var(--font-ui); text-anchor: middle; }
+  svg .pill.on rect { stroke: var(--color-accent); }
+  svg .pill.on text { fill: var(--color-accent); }
+
+  /* ---- Generate, lower-right corner (ruled) ---- */
+  .gen-corner { position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 4; display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+  .incomplete { font-size: 0.7rem; color: var(--color-text-3); background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border);
+    border-radius: 5px; padding: 0.3rem 0.6rem; cursor: help; }
+  .incomplete b { color: var(--color-warn); font-weight: 600; }
+</style>
+</head>
+<body data-flow="dialog">
+
+<div class="knobs">
+  <span><b>Mockup 04 — layout D, detailed.</b> <small>Round five ruled 2026-09-15. Same grocery-list app as the wireframes. The header's handle is the wizard user; the diagram's containers are named for whose data they hold.</small></span>
+  <span><b>Workflow</b>
+    <label><input type="radio" name="flow" value="dialog" checked> dialog</label>
+    <label><input type="radio" name="flow" value="paused"> paused (click an item → lines)</label>
+    <label><input type="radio" name="flow" value="manual"> manual (drag tiles, edit layout)</label></span>
+  <span><b>Dialog is about</b>
+    <label><input type="radio" name="dlg" value="requirements"> a requirement</label>
+    <label><input type="radio" name="dlg" value="components" checked> a component</label>
+    <label><input type="radio" name="dlg" value="view"> a view</label></span>
+  <span><small>Assumed, not ruled: the preview widths are placeholders (roadmap C10); the three layouts start identical with the lock open, so they drift apart only as you edit; the device toggle and the lock stay clickable during the dialog.</small></span>
+</div>
+
+<header class="hdr">
+  <div class="name">Grocery List <small>grocery.appspec.json</small></div>
+  <span class="mode">workflow: <span id="modeLbl">dialog</span><button class="reenter" id="resumeBtn" title="Return to the dialog exactly where it was">Resume</button><button class="reenter" id="toDialogBtn" title="Let the wizard pick up from the AppSpec as it stands">Switch to dialog workflow</button></span>
+  <div class="spacer"></div>
+  <button class="btn" title="signed in as jon.bsky.social">jon.bsky.social</button>
+  <button class="btn burger" title="Project · Save to PDS · Export">&#9776;</button>
+</header>
+
+<div class="main" id="main">
+  <svg class="overlay" id="overlay"></svg>
+
+  <!-- left: answers stacked over requirements, one box -->
+  <div class="left">
+    <div class="region answers" data-region="answers">
+      <div class="sec-h"><h3>Answers</h3></div>
+      <div class="sec-b">
+        <div class="card" data-id="a1" data-to="r1 r2">I want to keep a grocery list I can add things to and tick off<div class="t">answer · 2 requirements</div></div>
+        <div class="card inc" data-id="a2" data-to="">Maybe later share it with my partner<div class="t">answer · not yet a requirement</div><span class="mark"></span>
+          <div class="tip"><b>Incomplete</b>Not yet a requirement.<div class="fix">Decide whether this is something the app must do, or leave it as a note.</div></div></div>
+        <div class="card" data-id="a3" data-to="r3">Show the person their own name and avatar<div class="t">answer · 1 requirement</div></div>
+        <div class="form">Add answer<input placeholder="What should the app let you do?"><button class="btn">Add</button></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="region requirements" data-region="requirements">
+      <div class="sec-h"><h3>Requirements</h3></div>
+      <div class="sec-b">
+        <div class="card" data-id="r1" data-to="d1 c1">Add an item to my list<div class="t">write · from answer 1</div></div>
+        <div class="card" data-id="r2" data-to="d1 c2">See my list and tick items off<div class="t">read · from answer 1</div></div>
+        <div class="card" data-id="r3" data-to="d2 c3">Show my name and avatar<div class="t">read · from answer 3</div></div>
+        <div class="form">Add requirement<input placeholder="Name"><button class="btn">Add</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- right: the app diagram -->
+  <div class="diagram" id="diagram" data-device="tablet">
+    <div class="lbl">App diagram</div>
+    <div class="lanes">
+
+      <div class="lane containers">
+        <div class="box region" data-region="data">
+          <div class="bh">App user’s repo (PDS)</div>
+          <div class="bb">
+            <div class="card inc" data-id="d1" data-to="">Grocery item<div class="t">record · 3 fields</div><span class="mark"></span>
+              <div class="tip"><b>Incomplete</b>No identity chosen.<div class="fix">Pick which field tells one grocery item from another, or let the app number them.</div></div></div>
+            <div class="fields">name, done, addedAt<br><span class="w">no identity yet</span></div>
+          </div>
+        </div>
+        <div class="box region" data-region="data2">
+          <div class="bh">Bluesky appview</div>
+          <div class="bb">
+            <div class="card" data-id="d2" data-to="">Profile<div class="t">app.bsky.actor.profile · read only</div></div>
+            <div class="fields">displayName, avatar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lane arrows"></div>
+
+      <div class="lane components">
+        <div class="box region" data-region="components">
+          <div class="bh">Components</div>
+          <div class="bb">
+            <div class="tile" data-id="c1" data-to="v1" data-kind="form"><div class="pic p-form"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
+            <div class="tile" data-id="c2" data-to="v1" data-kind="list"><div class="pic p-list"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div><div class="li"><i></i><b style="width:45%"></b></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
+            <div class="tile" data-id="c3" data-to="v1" data-kind="badge"><div class="pic p-badge"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
+            <div class="tile inc" data-id="c4" data-to="" data-kind="button"><div class="pic p-button"><div class="ttl">Share button</div><div class="bt"></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
+          </div>
+          <div class="note">drag a tile into the view to place it</div>
+        </div>
+      </div>
+
+      <div class="lane views region" data-region="view">
+        <div class="viewbar">
+          <button class="tab on" data-id="v1" data-view="v1">My list</button>
+          <button class="tab inc" data-id="v2" data-view="v2">Settings<span class="mark"></span>
+            <div class="tip"><b>Incomplete</b>Nothing placed in this view.<div class="fix">Drag a component in, or delete the view.</div></div></button>
+          <button class="addtab" title="Add a view">+</button>
+          <span class="sp"></span>
+          <div class="lockwrap" id="lockwrap">
+            <button class="lockbtn" id="lockBtn" title="Lock the three layouts together: a layout change made at one screen size then applies to the others inside the band. Drag the band's edge to narrow it to two sizes.">&#128274;</button>
+            <div class="devtoggle" id="devtoggle">
+              <button data-device="desktop">desktop</button>
+              <button data-device="tablet" class="on">tablet</button>
+              <button data-device="mobile">mobile</button>
+            </div>
+            <div class="band" id="band"><div class="grip l" data-grip="l"></div><div class="grip r" data-grip="r"></div></div>
+          </div>
+        </div>
+        <div class="viewport">
+          <div class="view on" id="v1">
+            <div class="vh"><span>My list · page</span><span class="dev" id="devLbl"></span></div>
+            <div class="void"><b>Nothing here yet</b>Drop a component into this view, or continue the dialog.</div>
+            <div class="layouts"><div class="rows" data-for="tablet">
+              <div class="row"><div class="slots"><div class="slot"><div class="inst" data-c="c3"><div class="pic p-badge"><div class="who"><div class="av"></div><div class="nm"></div></div></div></div><button class="delh" title="Remove this slot">×</button><span class="hint">drop a component here</span><button class="rowh small">+ row</button></div></div><button class="colh">+ col</button></div>
+              <div class="row"><div class="slots multi">
+                <div class="slot"><div class="inst" data-c="c1"><div class="pic p-form"><div class="in"></div><div class="in"></div><div class="bt"></div></div></div><button class="delh" title="Remove this slot">×</button><span class="hint">drop a component here</span><button class="rowh small">+ row</button></div>
+                <div class="slot"><div class="inst" data-c="c2"><div class="pic p-list"><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div><div class="li"><i></i><b style="width:45%"></b></div><div class="li"><i></i><b style="width:60%"></b></div></div></div><button class="delh" title="Remove this slot">×</button><span class="hint">drop a component here</span><button class="rowh small">+ row</button></div>
+              </div><button class="colh">+ col</button></div>
+              <div class="row"><div class="slots"><div class="slot empty"><button class="delh" title="Remove this slot">×</button><span class="hint">drop a component here</span><button class="rowh small">+ row</button></div></div><button class="colh">+ col</button></div>
+            </div></div>
+            <button class="rowh">+ row</button>
+          </div>
+          <div class="view empty" id="v2">
+            <div class="vh"><span>Settings · page</span><span class="dev"></span></div>
+            <div class="void"><b>Nothing here yet</b>Drop a component into this view, or continue the dialog.</div>
+            <div class="layouts"><div class="rows" data-for="tablet">
+              <div class="row"><div class="slots"><div class="slot empty"><button class="delh" title="Remove this slot">×</button><span class="hint">drop a component here</span><button class="rowh small">+ row</button></div></div><button class="colh">+ col</button></div>
+            </div></div>
+            <button class="rowh">+ row</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- the dialog card -->
+  <div class="dlg" id="dlg" data-side="right">
+    <div class="arrow"></div>
+    <div class="q" id="dlgQ"></div>
+    <div class="why" id="dlgWhy"></div>
+    <div class="opts" id="dlgOpts"></div>
+    <div class="row">
+      <button class="lnk" id="pauseBtn">Pause</button><button class="lnk" id="exitBtn">Exit to manual</button>
+      <span class="sp"></span><button class="btn">Skip for now</button>
+    </div>
+  </div>
+
+  <div class="gen-corner">
+    <div class="incomplete" title="Opens the list of what is incomplete (mockup 02)"><b id="incCount">3 things</b> incomplete · click for the list</div>
+    <button class="btn primary" id="genBtn" disabled>Generate</button>
+  </div>
+</div>
+
+<script>
+const body = document.body, main = document.getElementById('main'), diagram = document.getElementById('diagram');
+const svg = document.getElementById('overlay'), dlg = document.getElementById('dlg');
+const NS = 'http://www.w3.org/2000/svg';
+
+/* what a component does with a data type: the wide arrows */
+/* push: the component writes into the data (create, update, delete), arrow points at the data.
+   pull: the data feeds the component, arrow points at the component; the label is "list" for a
+   list, else the thing fed ("profile"), else "get". */
+const ARROWS = [
+  { data: 'd1', comp: 'c1', label: 'create', dir: 'push' },
+  { data: 'd1', comp: 'c2', label: 'list', dir: 'pull' },
+  { data: 'd2', comp: 'c3', label: 'profile', dir: 'pull' },
+];
+const DLG = {
+  requirements: { q: '“Add an item to my list” — is that one thing, or more than one?', why: 'One sentence can hold several requirements. Each one becomes its own line in this box.', opts: ['Keep it as one requirement', 'Split it into several'] },
+  components: { q: 'What should “Item list” let the person do with each item?', why: 'This decides which of the grocery item’s fields the list can change. It shows as the arrow between the data and the component.', opts: ['Tick it off', 'Tick it off or delete it', 'Only read it'] },
+  view: { q: 'Where should “Share button” go?', why: 'A component is not finished until it sits in a view. Pick one and the wizard places it in the next free row.', opts: ['My list', 'Settings', 'A new view'] },
+};
+let selected = null;
+
+/* ---------- geometry ---------- */
+const byId = id => document.querySelector(`[data-id="${id}"]`);
+function rel(el) {
+  const r = el.getBoundingClientRect(), m = main.getBoundingClientRect();
+  return { l: r.left - m.left, r: r.right - m.left, t: r.top - m.top, b: r.bottom - m.top, cx: r.left + r.width / 2 - m.left, cy: r.top + r.height / 2 - m.top, w: r.width };
+}
+function mk(tag, attrs, parent = svg) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+const bez = (x1, y1, x2, y2) => { const dx = (x2 - x1) / 2; return `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`; };
+function visible(el) { return el && el.offsetParent !== null; }
+
+/* ---------- the overlay: wide arrows always, thin traces for the selected item ---------- */
+function defs() {
+  const d = mk('defs', {});
+  for (const [id, col] of [['ah', 'var(--color-arrow)'], ['ahOn', 'var(--color-accent)']]) {
+    const m = mk('marker', { id, markerWidth: 3, markerHeight: 3, refX: 2, refY: 1.5, orient: 'auto', markerUnits: 'strokeWidth' }, d);
+    mk('path', { d: 'M0,0 L3,1.5 L0,3 z', style: `fill:${col}` }, m);
+  }
+}
+function pill(x, y, str, on) {
+  const g = mk('g', { class: 'pill' + (on ? ' on' : '') }); const w = str.length * 5.6 + 12;
+  mk('rect', { x: x - w / 2, y: y - 8, width: w, height: 15, rx: 7 }, g);
+  const t = mk('text', { x, y: y + 3 }, g); t.textContent = str;
+}
+function link(from, to, cls = 'trace') {
+  const F = rel(from), T = rel(to);
+  const inLeft = from.closest('.left') && to.closest('.left');
+  const d = inLeft ? `M${F.l},${F.cy} C${F.l - 30},${F.cy} ${T.l - 30},${T.cy} ${T.l},${T.cy}` : bez(F.r, F.cy, T.l, T.cy);
+  mk('path', { d, class: cls });
+}
+function traceFrom(el, seen) {
+  (el.dataset.to || '').split(' ').filter(Boolean).forEach(id => {
+    const t = byId(id); if (!t || !visible(t)) return;
+    t.classList.add('lit'); link(el, t);
+    if (!seen.has(id)) { seen.add(id); traceFrom(t, seen); }
+  });
+}
+function traceBack(el, seen) {
+  document.querySelectorAll('[data-to]').forEach(s => {
+    if (!(s.dataset.to || '').split(' ').includes(el.dataset.id) || !visible(s)) return;
+    s.classList.add('lit'); link(s, el);
+    if (!seen.has(s.dataset.id)) { seen.add(s.dataset.id); traceBack(s, seen); }
+  });
+}
+function draw() {
+  svg.innerHTML = ''; defs();
+  for (const a of ARROWS) {
+    const d = byId(a.data), c = byId(a.comp); if (!d || !c) continue;
+    const D = rel(d), C = rel(c), on = selected && (selected === a.data || selected === a.comp);
+    const path = a.dir === 'push' ? bez(C.l, C.cy, D.r, D.cy) : bez(D.r, D.cy, C.l, C.cy);
+    mk('path', { d: path, class: 'wide' + (on ? ' on' : ''), 'marker-end': on ? 'url(#ahOn)' : 'url(#ah)' });
+    pill((D.r + C.l) / 2, (D.cy + C.cy) / 2, a.label, on);
+  }
+  if (!selected || body.dataset.flow === 'dialog') return;
+  const el = byId(selected); if (!el) return;
+  traceFrom(el, new Set([selected])); traceBack(el, new Set([selected]));
+  if (el.classList.contains('tile')) document.querySelectorAll(`.inst[data-c="${selected}"]`).forEach(i => { if (visible(i)) { i.classList.add('sel'); link(el, i, 'trace dotted'); } });
+}
+function clearSel() { selected = null; document.querySelectorAll('.sel, .lit').forEach(e => e.classList.remove('sel', 'lit')); }
+function select(id) { clearSel(); selected = id; byId(id).classList.add('sel'); draw(); }
+function settle() { const t0 = performance.now(); (function loop() { draw(); placeDialog(); if (performance.now() - t0 < 420) requestAnimationFrame(loop); })(); }
+
+/* ---------- workflows ---------- */
+function setFlow(v) {
+  body.dataset.flow = v; document.getElementById('modeLbl').textContent = v;
+  document.querySelector(`input[name="flow"][value="${v}"]`).checked = true;
+  clearSel(); cancelGhost(); document.querySelectorAll('.left .region').forEach(r => r.classList.remove('formon'));
+  document.querySelectorAll('.tile, .inst').forEach(e => e.draggable = v === 'manual');
+  settle();
+}
+function setDlg(target) {
+  document.querySelectorAll('.region').forEach(r => r.classList.toggle('active', r.dataset.region === target));
+  const d = DLG[target];
+  document.getElementById('dlgQ').textContent = d.q; document.getElementById('dlgWhy').textContent = d.why;
+  document.getElementById('dlgOpts').innerHTML = d.opts.map(o => `<div class="opt">${o}</div>`).join('');
+  placeDialog();
+}
+function placeDialog() {
+  if (body.dataset.flow !== 'dialog') return;
+  const region = document.querySelector('.region.active'); if (!region) return;
+  const R = rel(region), M = main.getBoundingClientRect(), w = dlg.offsetWidth;
+  const side = R.r + 8 + w <= M.width - 8 ? 'right' : 'left';
+  dlg.dataset.side = side;
+  dlg.style.left = Math.max(0, side === 'right' ? R.r + 8 : R.l - w - 8) + 'px';
+  dlg.style.top = Math.min(R.t + 40, M.height - dlg.offsetHeight - 8) + 'px';
+}
+document.querySelectorAll('input[name="flow"]').forEach(r => r.addEventListener('change', e => setFlow(e.target.value)));
+document.querySelectorAll('input[name="dlg"]').forEach(r => r.addEventListener('change', e => setDlg(e.target.value)));
+document.getElementById('resumeBtn').addEventListener('click', () => setFlow('dialog'));
+document.getElementById('toDialogBtn').addEventListener('click', () => setFlow('dialog'));
+document.getElementById('pauseBtn').addEventListener('click', () => setFlow('paused'));
+document.getElementById('exitBtn').addEventListener('click', () => setFlow('manual'));
+
+/* ---------- device modes: a preview, nothing in the AppSpec changes ---------- */
+document.getElementById('devtoggle').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  diagram.dataset.device = b.dataset.device;
+  document.querySelectorAll('#devtoggle button').forEach(x => x.classList.toggle('on', x === b));
+  devLabel(); settle();
+});
+/* one layout per screen size; the lock band says which sizes share their edits */
+const DEVICES = ['desktop', 'tablet', 'mobile'];
+let lock = null; // null, or { from, to } as indices into DEVICES, at least two wide
+const lockBtn = document.getElementById('lockBtn'), band = document.getElementById('band'), lockwrap = document.getElementById('lockwrap');
+const devBtn = i => document.querySelector(`#devtoggle [data-device="${DEVICES[i]}"]`);
+const lockedWith = dev => { const i = DEVICES.indexOf(dev); return lock && i >= lock.from && i <= lock.to ? DEVICES.slice(lock.from, lock.to + 1).filter(d => d !== dev) : []; };
+function devLabel() {
+  const dev = diagram.dataset.device, others = lockedWith(dev);
+  document.querySelectorAll('.view .dev').forEach(e => e.textContent = dev + (others.length ? ' · layout locked with ' + others.join(' and ') : ' · own layout'));
+}
+function renderBand() {
+  lockBtn.classList.toggle('on', !!lock); band.classList.toggle('on', !!lock);
+  if (!lock) { devLabel(); return; }
+  const W = lockwrap.getBoundingClientRect(), A = devBtn(lock.from).getBoundingClientRect(), B = devBtn(lock.to).getBoundingClientRect();
+  band.style.left = (A.left - W.left - 3) + 'px'; band.style.width = (B.right - A.left + 6) + 'px';
+  devLabel();
+}
+lockBtn.addEventListener('click', () => { lock = lock ? null : { from: 0, to: 2 }; renderBand(); });
+band.addEventListener('mousedown', e => {
+  const grip = e.target.dataset.grip; if (!grip || !lock) return; e.preventDefault();
+  const mid = i => { const a = devBtn(i).getBoundingClientRect(), b = devBtn(i + 1).getBoundingClientRect(); return (a.right + b.left) / 2; };
+  const move = ev => {
+    if (grip === 'r') lock.to = Math.max(lock.from + 1, ev.clientX < mid(1) ? 1 : 2);
+    else lock.from = Math.min(lock.to - 1, ev.clientX > mid(0) ? 1 : 0);
+    renderBand();
+  };
+  const up = () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
+  window.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+});
+const currentRoot = view => view.querySelector(`.layouts > .rows[data-for="${diagram.dataset.device}"]`);
+function syncLock(view) {
+  const src = currentRoot(view);
+  lockedWith(diagram.dataset.device).forEach(dev => {
+    const copy = src.cloneNode(true); copy.dataset.for = dev;
+    copy.querySelectorAll('.ghost, .ghostx, .confirm').forEach(x => x.remove());
+    copy.querySelectorAll('.new, .over').forEach(x => x.classList.remove('new', 'over'));
+    view.querySelector(`.layouts > .rows[data-for="${dev}"]`).replaceWith(copy);
+  });
+}
+function afterEdit(node) { const view = node.closest('.view'); syncLock(view); document.querySelectorAll('.slot').forEach(refreshSlot); refreshIncomplete(); settle(); }
+
+/* ---------- selecting (paused / manual): lines both ways ---------- */
+main.addEventListener('click', e => {
+  if (body.dataset.flow === 'dialog') return;
+  const tab = e.target.closest('.tab');
+  if (tab) { showView(tab.dataset.view); select(tab.dataset.id); return; }
+  const inst = e.target.closest('.inst');
+  if (inst) { select(inst.dataset.c); inst.classList.add('sel'); e.stopPropagation(); return; }
+  const item = e.target.closest('.card, .tile');
+  if (item && item.dataset.id) { select(item.dataset.id); }
+  const sec = e.target.closest('.left .region');
+  if (sec && body.dataset.flow === 'manual') { document.querySelectorAll('.left .region').forEach(r => r.classList.toggle('formon', r === sec)); settle(); }
+});
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === id));
+}
+
+/* ---------- manual workflow: drag a tile into a view, drag instances to reorder or move ---------- */
+let uid = 0;
+main.addEventListener('dragstart', e => {
+  if (body.dataset.flow !== 'manual') { e.preventDefault(); return; }
+  const inst = e.target.closest('.inst'), tile = e.target.closest('.tile');
+  if (inst) { if (!inst.dataset.uid) inst.dataset.uid = 'i' + (++uid); e.dataTransfer.setData('text/plain', 'inst:' + inst.dataset.uid); }
+  else if (tile) e.dataTransfer.setData('text/plain', 'tile:' + tile.dataset.id);
+  e.dataTransfer.effectAllowed = 'move';
+});
+main.addEventListener('dragover', e => { const s = e.target.closest('.slot'); if (s && !s.classList.contains('ghost') && body.dataset.flow === 'manual') { e.preventDefault(); s.classList.add('over'); } });
+main.addEventListener('dragleave', e => { const s = e.target.closest('.slot'); if (s) s.classList.remove('over'); });
+main.addEventListener('drop', e => {
+  const slot = e.target.closest('.slot'); if (!slot) return; e.preventDefault(); slot.classList.remove('over');
+  const [kind, id] = e.dataTransfer.getData('text/plain').split(':'); let node;
+  if (kind === 'tile') {
+    const tile = byId(id); node = document.createElement('div'); node.className = 'inst new'; node.dataset.c = id; node.draggable = true;
+    node.innerHTML = tile.querySelector('.pic').outerHTML;
+  } else { node = [...document.querySelectorAll(`.inst[data-uid="${id}"]`)].find(visible); if (!node) return; node.classList.add('new'); }
+  const before = e.target.closest('.inst');
+  if (before && before !== node && before.parentElement === slot) slot.insertBefore(node, before); else slot.insertBefore(node, slot.querySelector(':scope > .hint'));
+  afterEdit(slot);
+});
+function refreshSlot(s) { s.classList.toggle('empty', !s.querySelector(':scope > .inst') && !s.querySelector(':scope > .rows')); }
+function refreshIncomplete() {
+  let n = 2; // the answer with no requirement, the data type with no identity
+  document.querySelectorAll('.tile').forEach(t => { const placed = document.querySelector(`.inst[data-c="${t.dataset.id}"]`); t.classList.toggle('inc', !placed); if (!placed) n++; });
+  document.querySelectorAll('.view').forEach(v => { const empty = !v.querySelector('.inst'); v.classList.toggle('empty', empty); document.querySelector(`.tab[data-view="${v.id}"]`).classList.toggle('inc', empty); if (empty) n++; });
+  document.getElementById('incCount').textContent = n + (n === 1 ? ' thing' : ' things');
+}
+
+/* ---------- layout editing: rows and columns ---------- */
+const newSlot = () => { const s = document.createElement('div'); s.className = 'slot empty'; s.innerHTML = '<button class="delh" title="Remove this slot">×</button><span class="hint">drop a component here</span><button class="rowh small">+ row</button>'; return s; };
+const newRow = () => { const r = document.createElement('div'); r.className = 'row'; r.innerHTML = '<div class="slots"></div><button class="colh">+ col</button>'; r.querySelector('.slots').appendChild(newSlot()); return r; };
+const markMulti = slots => slots.classList.toggle('multi', slots.querySelectorAll(':scope > .slot:not(.ghost)').length > 1);
+let ghost = null;
+main.addEventListener('click', e => {
+  if (body.dataset.flow !== 'manual') return;
+  const rowh = e.target.closest('.rowh');
+  if (rowh) {
+    if (rowh.classList.contains('small')) { const slot = rowh.parentElement; let rows = slot.querySelector(':scope > .rows'); if (!rows) { rows = document.createElement('div'); rows.className = 'rows'; slot.insertBefore(rows, rowh); } rows.appendChild(newRow()); refreshSlot(slot); }
+    else currentRoot(rowh.parentElement).appendChild(newRow());
+    afterEdit(rowh); return;
+  }
+  const colh = e.target.closest('.colh'); if (colh) { addGhost(colh.parentElement); return; }
+  const delh = e.target.closest('.delh'); if (delh) { askRemove(delh.parentElement); return; }
+  const cb = e.target.closest('.confirm .btn'); if (cb) { const c = cb.closest('.confirm'), slot = c.parentElement; c.remove(); if (cb.dataset.act === 'remove') removeSlot(slot); else settle(); }
+});
+function askRemove(slot) {
+  const n = slot.querySelectorAll(':scope > .inst').length, nested = slot.querySelector(':scope > .rows');
+  if (!n && !nested) { removeSlot(slot); return; }
+  slot.querySelectorAll(':scope > .confirm').forEach(c => c.remove());
+  const c = document.createElement('div'); c.className = 'confirm';
+  const what = [n ? `${n} component${n > 1 ? 's' : ''}` : '', nested ? 'the rows inside it' : ''].filter(Boolean).join(' and ');
+  c.innerHTML = `Remove this slot and ${what}?<div class="fix">A component stays in the Components column; one left in no view gets the incomplete mark.</div><button class="btn warn" data-act="remove">Remove</button><button class="btn" data-act="keep">Keep</button>`;
+  slot.appendChild(c); settle();
+}
+function removeSlot(slot) {
+  const slots = slot.parentElement, row = slots.parentElement, rowsEl = row.parentElement;
+  slot.remove();
+  const left = slots.querySelectorAll(':scope > .slot:not(.ghost)');
+  if (left.length === 0) row.remove();
+  else if (left.length === 1) unwrap(row, left[0]);
+  markMulti(slots);
+  // an emptied nested container disappears; the view's own root may stay empty
+  if (!rowsEl.querySelector(':scope > .row') && !rowsEl.dataset.for) { const holder = rowsEl.parentElement; rowsEl.remove(); if (holder.classList.contains('slot')) refreshSlot(holder); }
+  afterEdit(rowsEl.isConnected ? rowsEl : document.querySelector('.view.on'));
+}
+/* a row left with one slot is a full-width row again; rows nested in that slot move up beside it */
+function unwrap(row, slot) {
+  const nested = slot.querySelector(':scope > .rows'); if (!nested) return;
+  const parent = row.parentElement; [...nested.querySelectorAll(':scope > .row')].forEach(r => parent.insertBefore(r, row.nextSibling));
+  nested.remove(); if (!slot.querySelector(':scope > .inst')) row.remove(); refreshSlot(slot);
+}
+function addGhost(row) {
+  cancelGhost();
+  const g = document.createElement('div'); g.className = 'slot ghost'; g.innerHTML = 'new column<small>drag the handle down to span more rows; click it for one row; esc to cancel</small><div class="spanh" title="drag down to span more rows"></div>';
+  row.querySelector(':scope > .slots').appendChild(g); ghost = { row, g };
+  g.querySelector('.spanh').addEventListener('mousedown', startSpan); settle();
+}
+function cancelGhost() { if (ghost) { ghost.g.remove(); ghost = null; } document.querySelectorAll('.ghostx').forEach(x => x.remove()); }
+function startSpan(e) {
+  e.preventDefault();
+  const rowsEl = ghost.row.parentElement, all = [...rowsEl.children].filter(r => r.classList.contains('row'));
+  const below = all.slice(all.indexOf(ghost.row) + 1);
+  const gx = document.createElement('div'); gx.className = 'ghostx'; rowsEl.appendChild(gx); let span = 0;
+  const paint = () => {
+    const R = rowsEl.getBoundingClientRect(), G = ghost.g.getBoundingClientRect(), T = ghost.row.getBoundingClientRect();
+    const bottom = span ? below[span - 1].getBoundingClientRect().bottom : T.bottom;
+    Object.assign(gx.style, { left: G.left - R.left + 'px', top: T.top - R.top + 'px', width: G.width + 'px', height: bottom - T.top + 'px' });
+  };
+  const move = ev => { span = below.filter(r => { const b = r.getBoundingClientRect(); return b.top + b.height / 2 < ev.clientY; }).length; paint(); };
+  const up = () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); commitColumn(span, below); };
+  window.addEventListener('mousemove', move); window.addEventListener('mouseup', up); paint();
+}
+function commitColumn(span, below) {
+  const row = ghost.row; cancelGhost();
+  if (span === 0) { const slots = row.querySelector(':scope > .slots'); slots.appendChild(newSlot()); markMulti(slots); }
+  else {
+    // wrapping in the tree: the spanned rows move into the left slot of a new two-column row
+    const group = [row, ...below.slice(0, span)], parent = row.parentElement, next = group[group.length - 1].nextSibling;
+    const nrow = newRow(), slots = nrow.querySelector('.slots'); slots.innerHTML = '';
+    const L = newSlot(); L.classList.remove('empty'); const inner = document.createElement('div'); inner.className = 'rows'; group.forEach(r => inner.appendChild(r)); L.insertBefore(inner, L.querySelector('.hint'));
+    slots.appendChild(L); slots.appendChild(newSlot()); markMulti(slots); parent.insertBefore(nrow, next);
+  }
+  afterEdit(row.isConnected ? row : document.querySelector('.view.on'));
+}
+window.addEventListener('keydown', e => { if (e.key === 'Escape') { cancelGhost(); settle(); } });
+
+/* ---------- boot ---------- */
+window.addEventListener('resize', () => { draw(); placeDialog(); renderBand(); });
+document.querySelectorAll('.view').forEach(el => el.addEventListener('transitionend', settle));
+document.querySelectorAll('.view .layouts').forEach(l => { const t = l.querySelector('.rows'); ['desktop', 'mobile'].forEach(d => { const c = t.cloneNode(true); c.dataset.for = d; l.appendChild(c); }); });
+setDlg('components'); setFlow('dialog'); refreshIncomplete(); renderBand();
+</script>
+</body>
+</html>
