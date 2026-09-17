@@ -165,6 +165,49 @@ mechanically what to feed it. For first-party primitives this makes today's impl
 explicit; for Inlay refs it extends DQ-49's self-declared-shape mechanism from slot fills to the
 component's whole interface.
 
+**Division of labor (agreed 2026-09-17): components render, the app fetches and acts.**
+
+The question this answers: when a component shows a list of records, who calls the data layer to
+get them? Today the answer differs by component kind. The inherited builder's checklist module
+makes its own calls — its generated code lists the records, loops over them, and adds or deletes
+through the app's API, with the collection name and store wiring baked in by the generator. An
+Inlay component does not: its body is a template that reads fields off a record by path, and the
+generator emits a per-component bind function that loads the records through the app's own
+API and store and hands them to the template. The checklist is the odd one out.
+
+The ruling makes the Inlay arrangement the rule for every component, from any source:
+
+- **A component receives records; it never fetches them.** The app knows from the spec which
+  read the component binds, runs that read, and hands over the loaded array. The component's job
+  starts at "here are the records, render them." Looping over records to make one row each is
+  rendering and stays inside the component; the call that obtained the records moves out.
+- **A component receives actions; it never writes for itself.** A form needs something to call on
+  submit; a list with delete buttons needs a delete. The component names the actions it needs
+  (`remove` taking one record, `submit` taking a draft, `query` taking parameters) and the app
+  supplies each as a function built from the spec (create a record of the bound type, delete
+  one, run this read with these parameters). A declarative Inlay-style component exposes the same
+  actions as named events, since a template cannot hold a function; the generator wires each to
+  the same app function. Inlay components are read-only today, so this part is our addition.
+- **Why: a component that makes its own calls can only come from this framework.** To fetch, its
+  code must contain the actual call — which client, which collection, how the session is
+  obtained, what the response looks like. Those details belong to the app, so a component written
+  elsewhere cannot contain them. A component that only receives records and action functions can
+  come from anywhere, and the wizard can check at adoption whether the app can supply what it
+  asks for.
+- **What the contract therefore declares:** beside data shape (b) and config (c), the actions the
+  component needs. Fit is checked like data fit: an action must map to something the spec
+  grants, so a `remove` on a type the app only reads is a mismatch. Inlay's `view.accepts`
+  already covers the data-shape half at the record-type level, because both sides speak
+  lexicon-typed records and no translation is needed.
+- **Refused: a component that asks for a raw method such as `fetch`.** The app cannot know what
+  it does with it, so it can neither check nor supply it honestly. The builder's only route is
+  the open realization, accepted explicitly.
+- **"The app fetches" does not mean every app gets the whole runtime.** The spec lists the reads,
+  writes, and realizations, so the generator hands over only the matching pieces: a read-only
+  app gets no write path, an app with no Inlay refs gets no hydration. Whether that is a
+  tree-shaken package import or modules emitted per app is a generator packaging choice,
+  deferred with the rest of the generator (out of C4's first version).
+
 **Sub-part — pluggable component sources:** beyond Inlay, let a builder add other component
 sources to search and adopt from. Tension to resolve when explored: DQ-35 ruled there is **no
 third register** — new sources either resolve into the open register's AT-URI reference as-is,

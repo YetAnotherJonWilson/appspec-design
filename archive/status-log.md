@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-17 — Detour: who fetches for a component (roadmap C5 ruling)
+
+A detour from the landing wireframes, which stay unruled. Walked how T15 forms components and T12
+realizes them, then how the inherited builder's checklist module fetches and loops for itself
+while an Inlay component is fed records by a generated bind function. Agreed and recorded in
+`notes/roadmap.md` C5: components render, the app fetches and acts; a component receives records
+and named actions and never a raw method like `fetch`; the component contract therefore declares
+actions beside data shape and config; each generated app carries only the runtime parts its spec
+needs, with packaging deferred to the generator. Nothing for `notes/decisions.md`, `schema/v0.md`,
+or `notes/wizard-flow.md`; no example run.
+
 ### 2026-09-16 (later) — UI spec round seven: topic 1 down to the landing ruling; landing and sign-in wireframes
 
 Closed the open points round six left in `builder/ui-spec.md` topic 1: the lock starts off; the

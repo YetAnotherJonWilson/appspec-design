@@ -10,17 +10,16 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-16._
+_Updated 2026-09-17._
 
 **Next action: pick a landing and sign-in wireframe** from `mockups/ui-05-landing-login.html` (A
 the opening question as the landing page, B pitch plus sign-in card, C land in the empty workspace,
-D one-field sign-in then a gallery).
-Round seven (2026-09-16) ruled the rest of topic 1 (spec round seven). With the landing ruling,
-`builder/ui-spec.md` § 1 is settled and topic 2 starts.
+D one-field sign-in then a gallery). With the landing ruling, `builder/ui-spec.md` § 1 is settled
+and topic 2 starts.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main: the new wireframes, the layout-D fixes, the spec, the
-decisions entry, roadmap C10, this README. Example-run state: `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main: roadmap C5's division-of-labor ruling and this README.
+Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress") — the task
 pipeline is drafted and dry-run, not yet run on a real task; the first UI task will be its first.
