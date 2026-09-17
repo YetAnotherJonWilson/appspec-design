@@ -20,7 +20,7 @@
     --line-thin: 1px; --line-thick: 2px; --arrow-width: 6px; --trace-width: 1.5px;
     --shadow-card: 0 12px 40px rgba(0,0,0,0.6);
     --motion-fast: 150ms; --motion-slide: 320ms;
-    --width-left: 250px; --width-container: 180px; --width-arrows: 84px; --width-components: 186px;
+    --width-left: 300px; --width-left-desktop: 250px; --trace-gutter: 16px; --width-container: 180px; --width-arrows: 84px; --width-components: 186px;
     --view-tablet: 480px; --view-mobile: 340px;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; }
@@ -60,8 +60,9 @@
   body[data-flow="dialog"] .region.active { opacity: 1; border-color: var(--color-accent) !important; }
   body[data-flow="paused"] .region.active { border-color: var(--color-accent-line) !important; }
 
-  .left { width: var(--width-left); flex: none; font-size: var(--font-size-sm); display: flex; flex-direction: column; background: var(--color-surface);
+  .left { width: var(--width-left); flex: none; transition: width var(--motion-slide); font-size: var(--font-size-sm); display: flex; flex-direction: column; background: var(--color-surface);
     border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+  .main[data-device="desktop"] .left { width: var(--width-left-desktop); }
   .left .region { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; border: var(--line-thin) solid transparent; border-radius: var(--radius-lg); }
   .left .region.answers { flex: 0 1 auto; }
   .left .divider { height: var(--line-thin); background: var(--color-border); flex: none; }
@@ -70,6 +71,7 @@
   .sec-h h3 { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-2); }
   body[data-flow="dialog"] .region.active .sec-h h3 { color: var(--color-accent); }
   .sec-b { padding: var(--space-2); overflow-y: auto; }
+  .left .sec-b { padding-left: calc(var(--space-2) + var(--trace-gutter)); } /* room for the answer-to-requirement trace lines */
   .card { position: relative; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md);
     padding: 0.45rem 0.6rem; margin-bottom: 0.35rem; font-size: var(--font-size-sm); }
   .card .t { font-size: var(--font-size-xs); color: var(--color-text-3); }
@@ -249,7 +251,7 @@
     <label><input type="radio" name="dlg" value="requirements"> a requirement</label>
     <label><input type="radio" name="dlg" value="components" checked> a component</label>
     <label><input type="radio" name="dlg" value="view"> a view</label></span>
-  <span><small>Assumed, not ruled: the preview widths are placeholders (roadmap C10); the three layouts start identical with the lock open, so they drift apart only as you edit; the device toggle and the lock stay clickable during the dialog.</small></span>
+  <span><small>Assumed, not ruled: the preview widths are placeholders (roadmap C10); the three layouts start identical (the lock starting off is ruled), so they drift apart only as you edit; the device toggle and the lock stay clickable during the dialog.</small></span>
 </div>
 
 <header class="hdr">
@@ -260,7 +262,7 @@
   <button class="btn burger" title="Project · Save to PDS · Export">&#9776;</button>
 </header>
 
-<div class="main" id="main">
+<div class="main" id="main" data-device="tablet">
   <svg class="overlay" id="overlay"></svg>
 
   <!-- left: answers stacked over requirements, one box -->
@@ -435,7 +437,9 @@ function pill(x, y, str, on) {
 function link(from, to, cls = 'trace') {
   const F = rel(from), T = rel(to);
   const inLeft = from.closest('.left') && to.closest('.left');
-  const d = inLeft ? `M${F.l},${F.cy} C${F.l - 30},${F.cy} ${T.l - 30},${T.cy} ${T.l},${T.cy}` : bez(F.r, F.cy, T.l, T.cy);
+  /* inside the left box the line loops through the gutter at the box's left edge, never past it */
+  const gx = inLeft ? rel(from.closest('.left')).l + 5 : 0;
+  const d = inLeft ? `M${F.l},${F.cy} C${gx},${F.cy} ${gx},${T.cy} ${T.l},${T.cy}` : bez(F.r, F.cy, T.l, T.cy);
   mk('path', { d, class: cls });
 }
 function traceFrom(el, seen) {
@@ -504,7 +508,7 @@ document.getElementById('exitBtn').addEventListener('click', () => setFlow('manu
 /* ---------- device modes: a preview, nothing in the AppSpec changes ---------- */
 document.getElementById('devtoggle').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  diagram.dataset.device = b.dataset.device;
+  diagram.dataset.device = b.dataset.device; main.dataset.device = b.dataset.device;
   document.querySelectorAll('#devtoggle button').forEach(x => x.classList.toggle('on', x === b));
   devLabel(); settle();
 });

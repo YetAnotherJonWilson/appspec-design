@@ -4,9 +4,10 @@ _Started 2026-09-12. Written with the user over several sessions, one topic at a
 any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`) takes over
 only once a section is **settled**; nothing here is a task yet._
 
-**Where we are:** topic 1 — round six ruled (2026-09-16) on `mockups/ui-04-layout-d.html`, the
-detailed mockup of layout D, every item included.
-**Next:** decide whether § 1 is settled; then topic 2.
+**Where we are:** topic 1 — round seven (2026-09-16) closed everything but one point: which of
+the four landing and sign-in wireframes in `mockups/ui-05-landing-login.html` to build.
+**Next:** the user picks (or combines) a landing wireframe; § 1 is settled with that ruling; then
+topic 2.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
@@ -137,7 +138,7 @@ round three).
    a theme is one file that sets every token. Structure (a card's layout, where its buttons
    sit) is code, not theme. No variation mockups before the first tasks.
 8. Login and project picker: their own screens before the columns, or land on empty columns and
-   log in from the header.
+   log in from the header. **Open — wireframes drawn, awaiting the ruling** (round seven, item 1).
 
 **Round five (user, 2026-09-15), ruled on `mockups/ui-03-wireframes.html`.** The insight behind it:
 the old builder and the mockups so far are list-based — every panel, accordion or column is a
@@ -210,10 +211,29 @@ layout editing live.
    all three buttons, and every layout edit at one size applies to the others in the band. The
    band's edges drag: pull the right edge in to lock only desktop and tablet, the left edge in to
    lock only tablet and mobile; drag the edge back out to widen it again; click the icon to turn
-   the lock off. Two sizes is the narrowest band. Assumed in the mockup, not ruled: the lock starts
-   off, and the three layouts start identical. How the AppSpec records three trees is roadmap C9;
-   the breakpoints stay C10.
+   the lock off. Two sizes is the narrowest band. The lock starts off (ruled, round seven). Assumed
+   in the mockup, not ruled: the three layouts start identical. How the AppSpec records three
+   trees is roadmap C9; the breakpoints stay C10.
 5. The ghost column's text ends "…click it for one row; esc to cancel" — **ruled.**
+
+**Round seven (user, 2026-09-16),** closing the open points of § 1 after round six.
+
+1. Landing and sign-in (round four, item 8) — **wireframes drawn, not yet ruled.** Four
+   from-scratch wireframes in `mockups/ui-05-landing-login.html`, none based on the old builder's
+   login page: A, the wizard's opening question is the landing page and sign-in is its second
+   step; B, a pitch on the left and a sign-in card on the right that turns into the project picker;
+   C, land in the empty workspace and sign in from the first dialog card; D, a one-field sign-in
+   and then a gallery of the person's apps with a diagram thumbnail per tile. Sign-in is the same
+   in all four: a handle or PDS address, then approval on the PDS.
+2. A default view created with the project (round four, item 1) — **stays open, moved to § 6.**
+3. The lock starts off — **ruled.** Whether the three layouts start identical stays assumed.
+4. "Switch to dialog workflow" — **ruled**, the wording stands.
+5. The answers-and-requirements box — **ruled, narrowing round six item 3.** The box keeps its full
+   width in tablet and mobile mode and narrows only when the desktop mode is chosen, since that is
+   when the view needs the room. The mockup animates the change.
+6. Trace lines between an answer and a requirement — **ruled (user, 2026-09-16, on the mockup).**
+   Narrowing the box had sent them off the left edge of the screen. The box's lists keep a gutter
+   at their left edge, and the line loops through the gutter, never past the box's own border.
 
 ## 2. What to carry over from the old builder — `not started`
 
@@ -235,10 +255,13 @@ builder goes) and which the session may make on its own.
 How the UI is tested without a human clicking, so the reviewer has something mechanical. The
 first slice, and what "done" means for each slice.
 
-## 6. Left open on purpose — `not started`
+## 6. Left open on purpose — `in progress`
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
+
+- Whether a project starts with a default view (from round four, item 1; held here 2026-09-16).
+  The empty-Views note stays in the design either way.
 
 ## Appendix A. What exists today — `not started`
 

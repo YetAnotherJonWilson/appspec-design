@@ -102,6 +102,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-15 — Browser UI: incomplete items get a dot and a warning border; the dashed empty-column note and the Generate modal stand
 - 2026-09-15 (later) — Browser UI round five: the split design — text for answers and requirements, a drawing for data, components and views; one view at a time with tabs; a device toggle; views as a tree of rows and columns with ghost-column and "+ row" gestures
 - 2026-09-16 — Browser UI round six, on the detailed layout-D mockup: arrows point the way the record moves (writes at the data, reads at the component, labelled by what is fed); the components column never collapses; one layout per screen mode with a lock band that shares edits across sizes; removing a slot by a hover × with an inline confirm
+- 2026-09-16 (later) — Browser UI round seven: the lock starts off; the button wording stands; the answers-and-requirements box narrows only in desktop mode; a default view stays open; landing and sign-in wireframes drawn, unruled
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5553,3 +5554,33 @@ goes, a two-column row left with one slot becomes full-width and its nested rows
   no longer collapsing) — done 2026-09-16.
 - Nothing yet in `schema/v0.md` or `notes/wizard-flow.md`; the tree and its three variants are
   C9's work.
+
+## 2026-09-16 (later) — Browser UI round seven: the last open points of topic 1
+
+Closing what round six left as questions or assumptions in `builder/ui-spec.md` topic 1. Written
+out there as round seven.
+
+**The lock starts off.** The three layouts of a view begin unlocked; the person turns the lock on.
+Whether the three start identical is still an assumption of the mockup.
+
+**The button wording stands.** "Switch to dialog workflow", provisional since round three, is
+final.
+
+**The answers-and-requirements box narrows only in desktop mode.** Round six had it narrow to give
+the components column its full width. Ruled now: the box keeps its full width in tablet and mobile
+mode and narrows only when the desktop mode is chosen, which is when the view needs the room. The
+trace lines between an answer and a requirement, which the narrowing had pushed off the left edge
+of the screen, now loop through a gutter inside the box (ruled on the mockup the same day).
+
+**A default view stays open.** Whether a project starts with one view is held in the spec's § 6
+rather than decided.
+
+**Landing and sign-in: wireframes, not a ruling.** Four from-scratch wireframes in
+`mockups/ui-05-landing-login.html`, none based on the old builder's login page. The ruling picks one
+or combines them; § 1 is settled with it.
+
+### To apply
+
+- `builder/ui-spec.md` topic 1 round seven and § 6 — done 2026-09-16.
+- `mockups/ui-04-layout-d.html` (the box's width per mode, the trace gutter) — done 2026-09-16.
+- `notes/roadmap.md` C10 (the lock starts off) — done 2026-09-16.

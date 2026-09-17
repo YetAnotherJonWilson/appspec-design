@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI wireframes 05 — landing and sign-in, from scratch</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root {
+    --bg: #0c0c14; --paper: #16161f; --fill: #1e1e2a; --fill-2: #262634; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --warn: #ffb02e;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
+    font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  h2 { font-size: 0.95rem; font-weight: 600; margin: 2.2rem 0 0.2rem; }
+  .intro, .sub, .notes { color: var(--ink-2); font-size: 0.82rem; max-width: 70rem; }
+  .intro { margin-bottom: 1rem; }
+  .sub { margin-bottom: 0.6rem; }
+  .notes { margin-top: 0.6rem; }
+  .notes b { color: var(--ink); font-weight: 600; }
+  .row { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: flex-start; }
+
+  /* ---- a screen: 1000 × 600, grey boxes only ---- */
+  .screen { width: 1000px; height: 600px; flex: none; background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+    position: relative; overflow: hidden; font-size: 0.8rem; color: var(--ink-2); }
+  .screen.tall { height: 640px; }
+  .cap { position: absolute; left: 0; bottom: 0; right: 0; padding: 0.25rem 0.6rem; font-size: 0.7rem; color: var(--ink-3); background: rgba(12,12,20,0.7); }
+  .hdr { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem; color: var(--ink); }
+  .hdr .name { font-weight: 600; }
+  .hdr .sp { flex: 1; }
+  .btn { display: inline-block; border: 1px solid var(--line-2); border-radius: 4px; padding: 0.3rem 0.8rem; color: var(--ink); background: var(--fill); font-size: 0.78rem; white-space: nowrap; }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+  .btn.ghost { background: none; color: var(--ink-2); }
+  .btn.sm { padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+  .field { border: 1px solid var(--line-2); border-radius: 4px; padding: 0.4rem 0.6rem; background: var(--bg); color: var(--ink-3); }
+  .field.big { min-height: 96px; font-size: 0.95rem; color: var(--ink-3); }
+  .lbl { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.3rem; }
+  .card { background: var(--fill); border: 1px solid var(--line); border-radius: 8px; padding: 1.2rem; }
+  .card h3 { color: var(--ink); font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .stack > * + * { margin-top: 0.6rem; }
+  .muted { color: var(--ink-3); font-size: 0.72rem; }
+  .fine { font-size: 0.72rem; color: var(--ink-3); }
+  .grey { background: var(--fill-2); border-radius: 3px; height: 8px; }
+
+  /* the ghosted workspace behind A and C */
+  .ws { position: absolute; inset: 44px 0 0 0; display: flex; gap: 0.8rem; padding: 0.8rem 1rem; }
+  .ws .box { border: 1px dashed var(--line); border-radius: 8px; padding: 0.5rem 0.7rem; color: var(--ink-3); font-size: 0.72rem; }
+  .ws .left { width: 220px; display: flex; flex-direction: column; gap: 0.6rem; }
+  .ws .left .box { flex: 1; }
+  .ws .diagram { flex: 1; display: flex; gap: 0.8rem; }
+  .ws .diagram .box { flex: 1; }
+  .ws .diagram .box.wide { flex: 2.2; }
+  .ws.dim { opacity: 0.35; }
+  .note { border: 1px dashed var(--warn); color: var(--warn); border-radius: 6px; padding: 0.4rem 0.5rem; font-size: 0.7rem; opacity: 0.85; margin-top: 0.5rem; }
+
+  /* centred sheet (A) */
+  .sheet { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 560px; }
+  .sheet .card { box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+
+  /* split page (B) */
+  .split { position: absolute; inset: 44px 0 0 0; display: flex; }
+  .split .pitch { flex: 1.1; padding: 2.4rem 2.6rem; border-right: 1px solid var(--line); }
+  .split .pitch h3 { color: var(--ink); font-size: 1.5rem; line-height: 1.25; font-weight: 600; margin-bottom: 0.8rem; max-width: 22rem; }
+  .split .door { flex: 0.9; padding: 2.4rem 2.6rem; display: flex; align-items: center; }
+  .steps { display: flex; gap: 0.6rem; margin: 1.2rem 0; }
+  .steps > div { flex: 1; border: 1px solid var(--line); border-radius: 6px; padding: 0.5rem 0.6rem; font-size: 0.72rem; }
+  .steps b { display: block; color: var(--ink); font-weight: 600; font-size: 0.78rem; }
+  .mini { border: 1px solid var(--line); border-radius: 6px; height: 120px; position: relative; margin-top: 1rem; background: var(--bg); }
+  .mini .b { position: absolute; border: 1px solid var(--line-2); border-radius: 4px; background: var(--fill); }
+  .mini .arrow { position: absolute; height: 0; border-top: 4px solid var(--line-2); }
+
+  /* dialog card (C) */
+  .dcard { position: absolute; width: 330px; background: var(--fill); border: 1px solid var(--sel); border-radius: 8px; padding: 1rem; color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+  .dcard::before { content: ""; position: absolute; top: -8px; left: 28px; border: 8px solid transparent; border-top: 0; border-bottom-color: var(--sel); }
+  .dcard h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .dcard p { font-size: 0.78rem; color: var(--ink-2); margin-bottom: 0.6rem; }
+  .dcard .acts { display: flex; gap: 0.4rem; justify-content: flex-end; margin-top: 0.6rem; }
+
+  /* gallery (D) */
+  .gal { position: absolute; inset: 44px 0 0 0; padding: 1.6rem 2rem; }
+  .gal .top { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+  .gal .top h3 { color: var(--ink); font-size: 1.1rem; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
+  .proj { border: 1px solid var(--line); border-radius: 8px; background: var(--fill); overflow: hidden; }
+  .proj .thumb { height: 110px; background: var(--bg); border-bottom: 1px solid var(--line); position: relative; }
+  .proj .thumb .b { position: absolute; border: 1px solid var(--line-2); border-radius: 2px; background: var(--fill); }
+  .proj .meta { padding: 0.5rem 0.7rem; }
+  .proj .meta b { display: block; color: var(--ink); font-weight: 600; }
+  .proj.new { border-style: dashed; display: flex; align-items: center; justify-content: center; color: var(--ink); min-height: 172px; font-size: 1rem; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); margin-left: 0.3rem; vertical-align: middle; }
+</style>
+</head>
+<body>
+<h1>Wireframes 05 — landing and sign-in, from scratch</h1>
+<div class="intro">
+  <p>Four ways into the wizard, none borrowed from the old builder's login page. The question they answer is round four's item 8:
+  do login and the project picker get their own screens before the columns, or does a person land on the empty workspace and sign in from the header?
+  Signing in is the same in all four: the person types a handle (or a PDS address) and is sent to their PDS to approve, the way atproto's OAuth works;
+  there is no password field here. Grey boxes only: layout, not look. The workspace behind A and C is the layout-D mockup, ghosted.</p>
+</div>
+
+<section>
+<h2>A — The first question is the landing page</h2>
+<div class="sub">No pitch and no login screen. The landing page is the wizard's opening question, centred over the ghosted, empty workspace. The person types what they want to build; sign-in is the second step of the same sheet, and the answer is kept through it. After approval the sheet lifts, the answer is the first card in Answers, and the dialog continues beside it.</div>
+<div class="row">
+  <div class="screen">
+    <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn ghost sm">Sign in</span></div>
+    <div class="ws dim">
+      <div class="left"><div class="box">Answers</div><div class="box">Requirements</div></div>
+      <div class="diagram"><div class="box">App user's repo</div><div class="box">Components</div><div class="box wide">View</div></div>
+    </div>
+    <div class="sheet">
+      <div class="card stack">
+        <div class="lbl">Question 1 of many</div>
+        <h3>What do you want to build?</h3>
+        <div class="muted">A sentence or two in your own words. You can change everything later.</div>
+        <div class="field big">A grocery list I can add things to and tick off…</div>
+        <div style="display:flex; gap:0.6rem; align-items:center; justify-content:flex-end;">
+          <span class="fine">Step 2 asks you to sign in, so the app is saved to your repo.</span>
+          <span class="btn primary">Next</span>
+        </div>
+      </div>
+    </div>
+    <div class="cap">A1 — before sign-in: the opening question is the page</div>
+  </div>
+  <div class="screen">
+    <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn ghost sm">Sign in</span></div>
+    <div class="ws dim">
+      <div class="left"><div class="box">Answers<div class="note">"A grocery list I can add things to and tick off" — held until you sign in</div></div><div class="box">Requirements</div></div>
+      <div class="diagram"><div class="box">App user's repo</div><div class="box">Components</div><div class="box wide">View</div></div>
+    </div>
+    <div class="sheet">
+      <div class="card stack">
+        <div class="lbl">Step 2 · sign in</div>
+        <h3>Where should this app live?</h3>
+        <div class="muted">Your handle, or the address of your PDS. You approve the wizard there and come back here; the answer you just gave is waiting.</div>
+        <div class="field">alice.bsky.social</div>
+        <div style="display:flex; gap:0.6rem; align-items:center; justify-content:space-between;">
+          <span class="fine">New to atproto? <u>Make an account first</u>.</span>
+          <span><span class="btn ghost">Back</span> <span class="btn primary">Continue</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="cap">A2 — the same sheet, second step: sign-in, with the answer held</div>
+  </div>
+</div>
+<div class="notes"><b>What it decides.</b> Sign-in comes after the first answer, so a person tries the wizard before committing an account. The project picker is not on the landing page at all: a returning person gets it from the header menu, and a returning person with unfinished projects lands on the most recent one. Cost: the opening question has to work before there is an AppSpec to save it in.</div>
+</section>
+
+<section>
+<h2>B — A pitch on the left, the door on the right</h2>
+<div class="sub">A conventional landing page: the left half says in one breath what the wizard does, with three steps and a thumbnail of the diagram; the right half is the door. After approval the same right-hand card turns into the project picker, so login and picker are one screen, not two.</div>
+<div class="row">
+  <div class="screen">
+    <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span></div>
+    <div class="split">
+      <div class="pitch">
+        <h3>Describe an app. Watch it take shape. Generate it.</h3>
+        <div class="fine" style="max-width:24rem;">You answer questions in plain words; the wizard turns them into data, components and views you can see and rearrange; then it writes the app, on atproto, for you to run.</div>
+        <div class="steps">
+          <div><b>1 · Describe</b>Answer a question at a time.</div>
+          <div><b>2 · Shape</b>Drag components into views.</div>
+          <div><b>3 · Generate</b>Get a working app on your repo.</div>
+        </div>
+        <div class="mini">
+          <div class="b" style="left:14px; top:30px; width:110px; height:60px;"></div>
+          <div class="arrow" style="left:130px; top:58px; width:60px;"></div>
+          <div class="b" style="left:196px; top:20px; width:90px; height:34px;"></div>
+          <div class="b" style="left:196px; top:66px; width:90px; height:34px;"></div>
+          <div class="b" style="left:320px; top:12px; width:150px; height:96px;"></div>
+        </div>
+      </div>
+      <div class="door">
+        <div class="card stack" style="width:100%;">
+          <h3>Sign in</h3>
+          <div class="muted">Your atproto handle, or the address of your PDS.</div>
+          <div class="field">alice.bsky.social</div>
+          <span class="btn primary" style="display:block; text-align:center;">Continue</span>
+          <div class="fine">You approve the wizard on your PDS and come straight back.</div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">B1 — before sign-in</div>
+  </div>
+  <div class="screen">
+    <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn ghost sm">alice.bsky.social</span></div>
+    <div class="split">
+      <div class="pitch">
+        <h3>Describe an app. Watch it take shape. Generate it.</h3>
+        <div class="fine" style="max-width:24rem;">You answer questions in plain words; the wizard turns them into data, components and views you can see and rearrange; then it writes the app, on atproto, for you to run.</div>
+        <div class="steps">
+          <div><b>1 · Describe</b>Answer a question at a time.</div>
+          <div><b>2 · Shape</b>Drag components into views.</div>
+          <div><b>3 · Generate</b>Get a working app on your repo.</div>
+        </div>
+        <div class="mini">
+          <div class="b" style="left:14px; top:30px; width:110px; height:60px;"></div>
+          <div class="arrow" style="left:130px; top:58px; width:60px;"></div>
+          <div class="b" style="left:196px; top:20px; width:90px; height:34px;"></div>
+          <div class="b" style="left:196px; top:66px; width:90px; height:34px;"></div>
+          <div class="b" style="left:320px; top:12px; width:150px; height:96px;"></div>
+        </div>
+      </div>
+      <div class="door">
+        <div class="card stack" style="width:100%;">
+          <h3>Your apps</h3>
+          <div class="field" style="color:var(--ink);">Grocery list <span class="dot"></span><div class="muted">edited yesterday · 4 things incomplete</div></div>
+          <div class="field" style="color:var(--ink);">Reading log<div class="muted">generated 2 Sep</div></div>
+          <span class="btn primary" style="display:block; text-align:center;">+ New app</span>
+          <div class="fine">Apps are saved as AppSpec records in your repo.</div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">B2 — after sign-in, the same card is the project picker</div>
+  </div>
+</div>
+<div class="notes"><b>What it decides.</b> Login and picker are their own screen, before the columns; the workspace is never seen before an app is chosen. The pitch stays on screen for a returning person, which is dead space after the first visit; a variant drops the pitch to a one-line header once signed in.</div>
+</section>
+
+<section>
+<h2>C — Land in the workspace; sign-in is the first dialog card</h2>
+<div class="sub">The other side of item 8. No landing page: the empty workspace is the first screen, every region showing its dashed note, and the first dialog card, placed beside the header's sign-in button, asks for the handle. A person can look around before signing in; nothing is editable until they do.</div>
+<div class="row">
+  <div class="screen">
+    <div class="hdr"><span class="name">Untitled app</span><span class="fine">workflow: dialog</span><span class="sp"></span><span class="btn sm" style="border-color:var(--sel); color:var(--sel);">Sign in</span><span class="btn ghost sm">≡</span></div>
+    <div class="ws">
+      <div class="left"><div class="box">Answers<div class="note">Nothing yet — the first question comes after sign-in</div></div><div class="box">Requirements<div class="note">Needs at least one answer</div></div></div>
+      <div class="diagram"><div class="box">App user's repo (PDS)<div class="note">No data types yet</div></div><div class="box">Components<div class="note">Nothing to draw yet</div></div><div class="box wide">View<div class="note">No view yet</div></div></div>
+    </div>
+    <div class="dcard" style="right:60px; top:60px;">
+      <h3>Sign in to start</h3>
+      <p>Your atproto handle, or your PDS address. The wizard saves each app to your repo, so it needs to know where that is.</p>
+      <div class="field">alice.bsky.social</div>
+      <div class="acts"><span class="btn ghost sm">Look around first</span><span class="btn primary sm">Continue</span></div>
+    </div>
+    <div class="cap">C — the workspace is the landing page; the first card is sign-in</div>
+  </div>
+</div>
+<div class="notes"><b>What it decides.</b> No screens before the columns. The project picker lives only in the header menu; after sign-in a returning person is asked, in the next card, whether to continue an existing app or start new. Cheapest to build, since it is the workspace with one extra card, and it shows the shape of the thing before asking for anything. Risk: an empty diagram with five warning notes is a cold first sight.</div>
+</section>
+
+<section>
+<h2>D — Sign in small, then a gallery of apps</h2>
+<div class="sub">Sign-in is as small as it can be: a single field on an otherwise empty page. After approval the page is a gallery, one tile per app, each tile a thumbnail of that app's diagram, so the picker shows the apps rather than listing their names. New app is the first tile.</div>
+<div class="row">
+  <div class="screen">
+    <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span></div>
+    <div class="sheet" style="width:380px;">
+      <div class="stack">
+        <div class="lbl">Sign in</div>
+        <div class="field">handle or PDS address</div>
+        <span class="btn primary" style="display:block; text-align:center;">Continue</span>
+        <div class="fine">You approve the wizard on your PDS and come straight back.</div>
+      </div>
+    </div>
+    <div class="cap">D1 — before sign-in: one field</div>
+  </div>
+  <div class="screen">
+    <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn ghost sm">alice.bsky.social</span><span class="btn ghost sm">≡</span></div>
+    <div class="gal">
+      <div class="top"><h3>Your apps</h3><span class="fine">saved in your repo · 3</span></div>
+      <div class="grid">
+        <div class="proj new">+ New app</div>
+        <div class="proj">
+          <div class="thumb">
+            <div class="b" style="left:8px; top:10px; width:40px; height:40px;"></div><div class="b" style="left:8px; top:58px; width:40px; height:40px;"></div>
+            <div class="b" style="left:64px; top:20px; width:34px; height:20px;"></div><div class="b" style="left:64px; top:50px; width:34px; height:20px;"></div>
+            <div class="b" style="left:112px; top:10px; width:100px; height:88px;"></div>
+          </div>
+          <div class="meta"><b>Grocery list <span class="dot"></span></b><span class="fine">edited yesterday · 4 things incomplete</span></div>
+        </div>
+        <div class="proj">
+          <div class="thumb">
+            <div class="b" style="left:8px; top:10px; width:40px; height:88px;"></div>
+            <div class="b" style="left:64px; top:14px; width:34px; height:18px;"></div><div class="b" style="left:64px; top:40px; width:34px; height:18px;"></div><div class="b" style="left:64px; top:66px; width:34px; height:18px;"></div>
+            <div class="b" style="left:112px; top:10px; width:100px; height:88px;"></div>
+          </div>
+          <div class="meta"><b>Reading log</b><span class="fine">generated 2 Sep</span></div>
+        </div>
+        <div class="proj">
+          <div class="thumb">
+            <div class="b" style="left:8px; top:30px; width:40px; height:40px;"></div>
+            <div class="b" style="left:112px; top:10px; width:100px; height:88px;"></div>
+          </div>
+          <div class="meta"><b>Untitled</b><span class="fine">started 14 Sep · 1 answer</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">D2 — after sign-in: the gallery is the project picker</div>
+  </div>
+</div>
+<div class="notes"><b>What it decides.</b> Two screens before the columns, both minimal; the picker is visual and doubles as the place to see which apps are unfinished. Cost: the thumbnail is a second renderer of the diagram, small; it can start as a plain list and grow the thumbnails later.</div>
+</section>
+
+<section>
+<h2>Side by side</h2>
+<div class="notes">
+  <p><b>Screens before the columns:</b> A none (the sheet floats over them) · B one · C none · D two.</p>
+  <p><b>Where the project picker is:</b> A header menu · B the login card, after approval · C header menu and a follow-up card · D the gallery page.</p>
+  <p><b>What a first-time visitor sees first:</b> A a question · B a pitch and a login field · C the empty workspace · D a login field.</p>
+  <p><b>Combinable:</b> A's held first answer works with any of the others' pickers; D's gallery can be the page behind B's card or the menu's picker in A and C.</p>
+</div>
+</section>
+</body>
+</html>

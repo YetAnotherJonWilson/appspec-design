@@ -342,10 +342,10 @@ mode (ruled 2026-09-16; the earlier strip is dropped). Each view has its own lay
 (ruled 2026-09-16; the trees are C9's), so the toggle also picks which layout the manual workflow
 edits. A lock icon beside the toggle draws a band around the three sizes and makes a layout edit
 at one size apply to the others in the band; the band's edges drag in to two sizes (desktop and
-tablet, or tablet and mobile) and back out, and the icon turns the lock off. Left open here: what
-the default breakpoints are, whether the generated app's own breakpoints should follow the same
-defaults so the preview is honest, whether the lock starts on or off for a new project, and
-whether the three layouts of a new view start identical (the mockup assumes off and identical).
+tablet, or tablet and mobile) and back out, and the icon turns the lock off; the lock starts off
+(ruled 2026-09-16). Left open here: what the default breakpoints are, whether the generated app's
+own breakpoints should follow the same defaults so the preview is honest, and whether the three
+layouts of a new view start identical (the mockup assumes so).
 
 ## D. Lexicon-coverage audit — `standing ledger` (agreed 2026-07-12; built 2026-09-08..11, tasks 01–07)
 

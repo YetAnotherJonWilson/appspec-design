@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-16 (later) — UI spec round seven: topic 1 down to the landing ruling; landing and sign-in wireframes
+
+Closed the open points round six left in `builder/ui-spec.md` topic 1: the lock starts off; the
+"Switch to dialog workflow" wording stands; a default view stays open, moved to § 6; the
+answers-and-requirements box keeps its full width and narrows only in desktop mode (the user had
+wanted its earlier width back); the trace lines between an answer and a requirement, which the
+narrowing had pushed off the left edge of the screen, now loop through a gutter inside the box.
+Both mockup changes made in `mockups/ui-04-layout-d.html`, checked in headless Chrome, and ruled
+by the user on sight. Made `mockups/ui-05-landing-login.html`: four from-scratch landing and
+sign-in wireframes (A the opening question as the landing page, B pitch plus sign-in card that
+becomes the picker, C land in the empty workspace with sign-in as the first card, D one-field
+sign-in then a gallery with diagram thumbnails) for round four's item 8, unruled; the user is
+looking at them and rules next session, which settles § 1. Recorded as round seven in the spec,
+`notes/decisions.md`, and roadmap C10. Nothing for `schema/v0.md` or `notes/wizard-flow.md`.
+
 ### 2026-09-16 — UI spec round six: the detailed layout-D mockup, ruled
 
 Made `mockups/ui-04-layout-d.html`, a working page of layout D in the dark theme with every
