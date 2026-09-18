@@ -12,13 +12,12 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-09-17._
 
-**Next action: pick a landing and sign-in wireframe** from `mockups/ui-05-landing-login.html` (A
-the opening question as the landing page, B pitch plus sign-in card, C land in the empty workspace,
-D one-field sign-in then a gallery). With the landing ruling, `builder/ui-spec.md` § 1 is settled
-and topic 2 starts.
+**Next action: start `builder/ui-spec.md` topic 2**, what to carry over from the old builder. § 1
+settled 2026-09-17 with the landing-page ruling (wireframes A and D combined, drawn in
+`mockups/ui-06-landing.html`); combining apps into a larger app captured as roadmap C11.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main: roadmap C5's division-of-labor ruling and this README.
+no task is `walled`. Uncommitted on main: the landing-page ruling (decisions, ui-spec, roadmap C11, mockup 06) and this README.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress") — the task

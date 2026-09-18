@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-17 (later) — UI spec round eight: the landing page ruled; § 1 settled
+
+The user ruled the landing page by combining wireframes A and D from
+`mockups/ui-05-landing-login.html`: the opening question ("What would you like to build?",
+labelled "Question 1") centred in a ring of small example-app pictures, the placeholder rotating
+one sentence per example and lighting the matching picture; sign-in as step 2 with the answer
+held, or at once for a returning person; D's gallery after sign-in and as the home of anyone
+arriving signed in. Drawn live in `mockups/ui-06-landing.html` (the rotation and highlight run in
+the page), checked in headless Chrome. Recorded in `notes/decisions.md` (round eight) and
+`builder/ui-spec.md` (round eight; § 1 `settled`); one point held in § 6 (gallery or straight
+into the new app after the question). Combining apps into a larger app, which one of the pictures
+shows, captured as `notes/roadmap.md` C11. Nothing for `schema/v0.md` or `notes/wizard-flow.md`;
+no example run.
+
 ### 2026-09-17 — Detour: who fetches for a component (roadmap C5 ruling)
 
 A detour from the landing wireframes, which stay unruled. Walked how T15 forms components and T12

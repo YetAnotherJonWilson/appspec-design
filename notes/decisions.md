@@ -103,6 +103,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-15 (later) — Browser UI round five: the split design — text for answers and requirements, a drawing for data, components and views; one view at a time with tabs; a device toggle; views as a tree of rows and columns with ghost-column and "+ row" gestures
 - 2026-09-16 — Browser UI round six, on the detailed layout-D mockup: arrows point the way the record moves (writes at the data, reads at the component, labelled by what is fed); the components column never collapses; one layout per screen mode with a lock band that shares edits across sizes; removing a slot by a hover × with an inline confirm
 - 2026-09-16 (later) — Browser UI round seven: the lock starts off; the button wording stands; the answers-and-requirements box narrows only in desktop mode; a default view stays open; landing and sign-in wireframes drawn, unruled
+- 2026-09-17 — Browser UI round eight: the landing page ruled — wireframes A and D combined: the opening question centred in a ring of example-app pictures with a rotating placeholder that lights the matching picture; sign-in as step 2 with the answer held, or at once for a returning person; the gallery after sign-in and as the home of a signed-in visitor; combining apps into a larger app captured as roadmap C11; § 1 settled
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5584,3 +5585,36 @@ or combines them; § 1 is settled with it.
 - `builder/ui-spec.md` topic 1 round seven and § 6 — done 2026-09-16.
 - `mockups/ui-04-layout-d.html` (the box's width per mode, the trace gutter) — done 2026-09-16.
 - `notes/roadmap.md` C10 (the lock starts off) — done 2026-09-16.
+
+## 2026-09-17 — Browser UI round eight: the landing page ruled; § 1 settled
+
+Ruled on `mockups/ui-05-landing-login.html`; drawn as `mockups/ui-06-landing.html`. Closes round
+four item 8 and round seven item 1 of `builder/ui-spec.md` topic 1, and with them § 1.
+
+**Wireframes A and D combined.** The first screen for anyone not signed in is the wizard's opening
+question, centred, worded "What would you like to build?" and labelled "Question 1" (not "Question
+1 of many"). In place of A's ghosted workspace, the question is surrounded by small pictures of
+example apps, one of them a desktop-shaped page holding three small apps side by side. The
+placeholder in the answer box rotates through one sentence per example, and as it rotates the
+picture that matches the sentence turns to colour while the others stay grey.
+
+**Two ways past the question.** Answering it leads to A's step 2, sign-in, with the answer held
+through the trip to the PDS and back. A returning person who is not signed in skips the question
+by signing in, from the header button or a link in the card.
+
+**After sign-in, the gallery.** D2 as drawn: one tile per app with a diagram thumbnail, New app the
+first tile. A person who arrives already signed in lands on the gallery at once, never on the
+question. This replaces wireframe A's note that a returning person lands on the most recent
+unfinished project.
+
+**Combining apps into a larger app** is a product direction the desktop picture stands for, not
+yet designed: captured as roadmap C11.
+
+Left open (§ 6): whether a person who came in through the question lands on the gallery with the
+new tile started, or goes straight into the new app.
+
+### To apply
+
+- `builder/ui-spec.md` topic 1 round eight; § 1 `settled` — done 2026-09-17.
+- `notes/roadmap.md` C11 — done 2026-09-17.
+- Nothing in `schema/v0.md` or `notes/wizard-flow.md`.

@@ -4,15 +4,13 @@ _Started 2026-09-12. Written with the user over several sessions, one topic at a
 any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`) takes over
 only once a section is **settled**; nothing here is a task yet._
 
-**Where we are:** topic 1 — round seven (2026-09-16) closed everything but one point: which of
-the four landing and sign-in wireframes in `mockups/ui-05-landing-login.html` to build.
-**Next:** the user picks (or combines) a landing wireframe; § 1 is settled with that ruling; then
-topic 2.
+**Where we are:** topic 1 settled — round eight (2026-09-17) ruled the landing page, the last
+open point. **Next:** topic 2, what to carry over from the old builder.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
 
-## 1. What a user sees and does — `in progress`
+## 1. What a user sees and does — `settled` (2026-09-17)
 
 The screens, the order of questions, how the map and the dialog relate to each other, what a
 user can go back and change.
@@ -138,7 +136,8 @@ round three).
    a theme is one file that sets every token. Structure (a card's layout, where its buttons
    sit) is code, not theme. No variation mockups before the first tasks.
 8. Login and project picker: their own screens before the columns, or land on empty columns and
-   log in from the header. **Open — wireframes drawn, awaiting the ruling** (round seven, item 1).
+   log in from the header. **Ruled, round eight:** the opening question is the landing page,
+   sign-in its second step, and the gallery of apps the screen after it.
 
 **Round five (user, 2026-09-15), ruled on `mockups/ui-03-wireframes.html`.** The insight behind it:
 the old builder and the mockups so far are list-based — every panel, accordion or column is a
@@ -218,7 +217,7 @@ layout editing live.
 
 **Round seven (user, 2026-09-16),** closing the open points of § 1 after round six.
 
-1. Landing and sign-in (round four, item 8) — **wireframes drawn, not yet ruled.** Four
+1. Landing and sign-in (round four, item 8) — **wireframes drawn; ruled in round eight.** Four
    from-scratch wireframes in `mockups/ui-05-landing-login.html`, none based on the old builder's
    login page: A, the wizard's opening question is the landing page and sign-in is its second
    step; B, a pitch on the left and a sign-in card on the right that turns into the project picker;
@@ -234,6 +233,23 @@ layout editing live.
 6. Trace lines between an answer and a requirement — **ruled (user, 2026-09-16, on the mockup).**
    Narrowing the box had sent them off the left edge of the screen. The box's lists keep a gutter
    at their left edge, and the line loops through the gutter, never past the box's own border.
+
+**Round eight (user, 2026-09-17), ruled on `mockups/ui-05-landing-login.html`, drawn in
+`mockups/ui-06-landing.html`.** Wireframes A and D combined; § 1 is settled with it.
+
+1. The first screen for anyone not signed in — **ruled.** The wizard's opening question, centred:
+   "What would you like to build?", labelled "Question 1". Around it, in place of A's ghosted
+   workspace, small pictures of example apps, one of them a desktop-shaped page holding three
+   small apps (roadmap C11). The placeholder in the answer box rotates through one sentence per
+   example; as it rotates, the picture that matches the sentence turns to colour and the others
+   stay grey.
+2. Past the question — **ruled.** Answering leads to A's step 2, sign-in, with the answer held
+   through the PDS approval. A returning person who is not signed in skips the question by signing
+   in, from the header button or a link in the card.
+3. After sign-in — **ruled.** D's gallery: one tile per app with a diagram thumbnail, New app the
+   first tile. A person who arrives already signed in lands on the gallery, never on the question.
+4. Left open, § 6: whether a person who came in through the question lands on the gallery with the
+   new tile started, or goes straight into the new app.
 
 ## 2. What to carry over from the old builder — `not started`
 
@@ -262,6 +278,9 @@ either.
 
 - Whether a project starts with a default view (from round four, item 1; held here 2026-09-16).
   The empty-Views note stays in the design either way.
+- Whether a person who came in through the opening question lands on the gallery with the new
+  app's tile started, or goes straight into the new app (from round eight; held here 2026-09-17).
+  The mockup shows the gallery.
 
 ## Appendix A. What exists today — `not started`
 

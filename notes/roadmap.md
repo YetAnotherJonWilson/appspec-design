@@ -390,6 +390,19 @@ tablet, or tablet and mobile) and back out, and the icon turns the lock off; the
 own breakpoints should follow the same defaults so the preview is honest, and whether the three
 layouts of a new view start identical (the mockup assumes so).
 
+### C11. Combining apps into a larger app — `idea` (captured 2026-09-17, out of the landing-page ruling)
+
+**Blocked on:** C4 step 5 (the browser UI) shipping single apps first; C9 for the layout of the
+combined page.
+
+A person who has built a grocery list, a habit tracker and a meetup calendar should be able to put
+them together into one larger app: a desktop-shaped page that shows two or three of their apps
+side by side, each in its own pane. The landing page's ring of example pictures already shows one
+(`mockups/ui-06-landing.html`), so the direction is promised before it is designed. Open, all of
+it: whether the combined app is a new AppSpec that references the others or one that copies them
+in; whether each pane is a whole app or one of its views; how the panes share sign-in and the
+person's repo; and what the wizard asks to make one.
+
 ## D. Lexicon-coverage audit — `standing ledger` (agreed 2026-07-12; built 2026-09-08..11, tasks 01–07)
 
 **Blocked on:** nothing. The ledger (`notes/lexicon-ledger.md`, three sections, three check scripts) is built and every candidate is ruled (`decisions.md` § 2026-09-11); it now grows only when a forcing example adds a kind or a ruling reopens a construct.
