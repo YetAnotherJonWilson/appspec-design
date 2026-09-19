@@ -20,8 +20,8 @@
     --line-thin: 1px; --line-thick: 2px; --arrow-width: 6px; --trace-width: 1.5px;
     --shadow-card: 0 12px 40px rgba(0,0,0,0.6);
     --motion-fast: 150ms; --motion-slide: 320ms;
-    --width-left: 300px; --width-left-desktop: 250px; --trace-gutter: 16px; --width-container: 180px; --width-arrows: 84px; --width-components: 186px;
-    --view-tablet: 480px; --view-mobile: 340px;
+    --width-left: 300px; --width-left-desktop: 250px; --width-left-tablet: 330px; --width-left-mobile: 360px; --trace-gutter: 16px; --width-container: 180px; --width-arrows: 84px; --width-components: 186px; --width-components-tablet: 206px; --width-components-mobile: 236px;
+    --view-tablet: 480px; --view-mobile: 340px; --view-tablet-h: 600px; --view-mobile-h: 640px;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; }
@@ -63,6 +63,8 @@
   .left { width: var(--width-left); flex: none; transition: width var(--motion-slide); font-size: var(--font-size-sm); display: flex; flex-direction: column; background: var(--color-surface);
     border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
   .main[data-device="desktop"] .left { width: var(--width-left-desktop); }
+  .main[data-device="tablet"] .left { width: var(--width-left-tablet); }
+  .main[data-device="mobile"] .left { width: var(--width-left-mobile); }
   .left .region { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; border: var(--line-thin) solid transparent; border-radius: var(--radius-lg); }
   .left .region.answers { flex: 0 1 auto; }
   .left .divider { height: var(--line-thin); background: var(--color-border); flex: none; }
@@ -104,10 +106,12 @@
   .lanes { display: flex; height: 100%; }
   .lane.containers { width: var(--width-container); flex: none; display: flex; flex-direction: column; gap: var(--space-3); }
   .lane.arrows { width: var(--width-arrows); flex: none; }
-  .lane.components { width: var(--width-components); flex: none; }
+  .lane.components { width: var(--width-components); flex: none; transition: width var(--motion-slide); }
+  .diagram[data-device="tablet"] .lane.components { width: var(--width-components-tablet); }
+  .diagram[data-device="mobile"] .lane.components { width: var(--width-components-mobile); }
   .lane.views { flex: 1; min-width: 0; margin-left: var(--space-3); display: flex; flex-direction: column; border: var(--line-thin) solid transparent; border-radius: var(--radius-lg); padding: var(--space-1); }
   .box { background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); display: flex; flex-direction: column; }
-  .box .bh { padding: 0.35rem 0.6rem; font-size: var(--font-size-xs); font-weight: 600; color: var(--color-text-2); border-bottom: var(--line-thin) solid var(--color-border);
+  .box .bh, .lane.views .bh { padding: 0.35rem 0.6rem; font-size: var(--font-size-xs); font-weight: 600; color: var(--color-text-2); border-bottom: var(--line-thin) solid var(--color-border);
     background: var(--color-surface-2); border-radius: var(--radius-lg) var(--radius-lg) 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body[data-flow="dialog"] .region.active .bh { color: var(--color-accent); border-bottom-color: var(--color-accent); }
   .box .bb { padding: var(--space-2); }
@@ -131,7 +135,8 @@
   .pic.p-button .bt { margin: 2px auto; width: 60%; height: 12px; }
 
   /* the view lane: tabs, device toggle, one view at a time */
-  .viewbar { display: flex; align-items: center; gap: 6px; margin-bottom: var(--space-2); }
+  .lane.views .bh { margin-bottom: var(--space-2); }
+  .viewbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: var(--space-2); }
   .tab { position: relative; font-size: var(--font-size-xs); padding: 0.2rem 0.7rem; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm);
     color: var(--color-text-2); background: transparent; }
   .tab.on { background: var(--color-surface-2); border-color: var(--color-border-2); color: var(--color-text); font-weight: 600; }
@@ -157,8 +162,9 @@
   .view { display: none; flex-direction: column; width: 100%; background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2);
     border-radius: var(--radius-md); padding: var(--space-2); transition: width var(--motion-slide); position: relative; }
   .view.on { display: flex; }
-  .diagram[data-device="tablet"] .view { width: var(--view-tablet); }
-  .diagram[data-device="mobile"] .view { width: var(--view-mobile); }
+  .diagram[data-device="desktop"] .view { align-self: stretch; }
+  .diagram[data-device="tablet"] .view { width: var(--view-tablet); min-height: var(--view-tablet-h); }
+  .diagram[data-device="mobile"] .view { width: var(--view-mobile); min-height: var(--view-mobile-h); }
   .view .vh { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: var(--space-2); display: flex; justify-content: space-between; }
   .view .vh .dev { font-style: italic; }
 
@@ -323,11 +329,12 @@
             <div class="tile" data-id="c3" data-to="v1" data-kind="badge"><div class="pic p-badge"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
             <div class="tile inc" data-id="c4" data-to="" data-kind="button"><div class="pic p-button"><div class="ttl">Share button</div><div class="bt"></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
           </div>
-          <div class="note">drag a tile into the view to place it</div>
+          <div class="note">drag a tile into the App Preview to place it</div>
         </div>
       </div>
 
       <div class="lane views region" data-region="view">
+        <div class="bh">App Preview</div>
         <div class="viewbar">
           <button class="tab on" data-id="v1" data-view="v1">My list</button>
           <button class="tab inc" data-id="v2" data-view="v2">Settings<span class="mark"></span>
@@ -680,7 +687,7 @@ window.addEventListener('keydown', e => { if (e.key === 'Escape') { cancelGhost(
 
 /* ---------- boot ---------- */
 window.addEventListener('resize', () => { draw(); placeDialog(); renderBand(); });
-document.querySelectorAll('.view').forEach(el => el.addEventListener('transitionend', settle));
+document.querySelectorAll('.view, .left, .lane.components').forEach(el => el.addEventListener('transitionend', settle));
 document.querySelectorAll('.view .layouts').forEach(l => { const t = l.querySelector('.rows'); ['desktop', 'mobile'].forEach(d => { const c = t.cloneNode(true); c.dataset.for = d; l.appendChild(c); }); });
 setDlg('components'); setFlow('dialog'); refreshIncomplete(); renderBand();
 </script>
