@@ -10,16 +10,16 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-18._
+_Updated 2026-09-19._
 
-**Next action, in order:** (1) discuss updates to the landing page (`builder/ui-spec.md` § 1
-item 1, `mockups/ui-06-landing.html`) that give a brand-new person a quick animated intro and
-orientation; (2) apply the scope-list rule to the other sections of the spec, topics 2 to 5,
-before any of them starts; (3) check the twenty-item list in § 1, then work through its open items. Topic 1 was reopened 2026-09-18, having been marked settled without an
-agreed list of contents; § 1 is now current-state statements against that list.
+**Next action, in order:** (1) finish discussing the landing-page tour (`mockups/ui-08-landing-tour.html`)
+and decide whether it replaces or precedes the ruled landing page (`builder/ui-spec.md` § 1 item 1) — if so,
+rewrite item 1 and record the ruling in `notes/decisions.md`; (2) apply the scope-list rule to spec topics
+2 to 5 before any of them starts; (3) check the twenty-item list in § 1, then work through its open items.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main: the topic 1 reopening (ui-spec, decisions, status log) and this README.
+no task is `walled`. Uncommitted on main: mockup 08's edits (the last one awaits keep-or-revert;
+see the status log), this README, and the status log.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress") — the task

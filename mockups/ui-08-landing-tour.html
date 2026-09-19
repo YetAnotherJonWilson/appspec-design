@@ -41,10 +41,20 @@
   .gen .inc { border: 1px solid var(--warn); color: var(--ink-2); border-radius: 4px; padding: 0.2rem 0.6rem; font-size: 0.7rem; }
 
   /* regions: muted by default while the tour plays, lit when in focus */
-  .rg { position: absolute; background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
-    transition: opacity var(--t-slow), filter var(--t-slow), border-color var(--t-slow), box-shadow var(--t-slow); }
+  .rg { position: absolute; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; --grow: 1.06;
+    transition: opacity var(--t-slow), filter var(--t-slow), border-color var(--t-slow), box-shadow var(--t-slow), transform var(--t-slow), background var(--t-slow); }
+  .rg.left { --grow: 1.03; } .rg#rg-view { --grow: 1.04; }   /* tall regions grow less so they stay clear of the header */
   .screen.tour .rg { opacity: 0.32; filter: grayscale(1); }
-  .screen.tour .rg.lit { opacity: 1; filter: none; border-color: var(--sel); box-shadow: 0 0 0 3px var(--sel-dim), 0 16px 40px rgba(0,0,0,0.45); }
+  /* the lit region lifts, grows and brightens as a whole, and every detail inside steps up a shade */
+  .screen.tour .rg.lit { opacity: 1; transform: scale(var(--grow)); z-index: 4; background: var(--fill); border-color: var(--sel); filter: brightness(1.18);
+    box-shadow: 0 0 0 3px var(--sel-dim), 0 0 40px rgba(0,229,255,0.25), 0 24px 60px rgba(0,0,0,0.6); }
+  .screen.tour .rg.lit .bh { color: var(--ink); background: var(--fill-2); }
+  .screen.tour .rg.lit .card { border-color: var(--line-2); }
+  .screen.tour .rg.lit .card .t, .screen.tour .rg.lit .fields, .screen.tour .rg.lit .note { color: var(--ink-2); }
+  .screen.tour .rg.lit .tile { background: var(--fill-2); border-color: var(--line-2); }
+  .screen.tour .rg.lit .pic { background: var(--fill); border-color: var(--ink-3); }
+  .screen.tour .rg.lit .pic .ttl { color: var(--ink); }
+  .screen.tour .rg.lit .tab, .screen.tour .rg.lit .dev { border-color: var(--line-2); }
   .rg .bh { padding: 0.35rem 0.6rem; font-size: 0.7rem; font-weight: 600; color: var(--ink-2); border-bottom: 1px solid var(--line); background: var(--fill); border-radius: 8px 8px 0 0; }
   .rg .bb { padding: 0.5rem; }
   .card { position: relative; background: var(--fill-2); border: 1px solid var(--line); border-radius: 6px; padding: 0.45rem 0.6rem; color: var(--ink); margin-bottom: 0.5rem; font-size: 0.76rem; line-height: 1.35;
@@ -111,12 +121,20 @@
   .pill { position: absolute; transform: translate(-50%, -50%); background: var(--fill-2); border: 1px solid var(--sel); color: var(--ink); font-size: 0.62rem; padding: 1px 7px; border-radius: 10px; animation: pop 300ms; }
   .fly { position: absolute; z-index: 8; opacity: 0; transition: transform 1000ms cubic-bezier(.5,0,.3,1), opacity 250ms; transform-origin: center; pointer-events: none; }
   .fly.show { opacity: 1; }
-  .cap { position: absolute; z-index: 7; font-size: 1.05rem; line-height: 1.4; color: var(--ink); opacity: 0; transform: translateY(8px);
+  /* captions: large, beside the region they describe, on a translucent backdrop over the muted picture */
+  .cap { position: absolute; z-index: 7; font-size: 1.35rem; line-height: 1.4; color: var(--ink); opacity: 0; transform: translateY(8px);
+    padding: 0.7rem 1rem 0.8rem; background: rgba(8,8,14,0.92); backdrop-filter: blur(6px); border-radius: 8px; border: 1px solid var(--line-2);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.7); color: #fff;
     transition: opacity 400ms, transform 400ms; text-shadow: 0 2px 12px rgba(0,0,0,0.8); }
   .cap.in { opacity: 1; transform: none; }
-  .cap::before { content: ''; display: block; width: 28px; height: 3px; background: var(--sel); margin: 0 0 6px; border-radius: 2px; }
-  .cap.center::before { margin: 0 auto 6px; }
-  .skip { position: absolute; right: 1rem; top: 54px; z-index: 9; font-size: 0.72rem; color: var(--ink-3); cursor: pointer; text-decoration: underline; transition: opacity var(--t-fast); }
+  .cap::before { content: ''; display: block; width: 32px; height: 3px; background: var(--sel); margin: 0 0 8px; border-radius: 2px; }
+  .cap.right { text-align: right; } .cap.right::before { margin-left: auto; }
+  /* scenes 6 to 8: a subtitle band along the bottom, since everything above is lit */
+  .cap.band { left: 280px; width: 720px; bottom: 44px; top: auto; text-align: center; padding: 0.9rem 2rem 1rem; }
+  .cap.band::before { margin: 0 auto 8px; }
+  .skip { font-size: 0.9rem; font-weight: 700; color: var(--bg); background: var(--sel); border: 1px solid var(--sel); border-radius: 6px;
+    padding: 0.35rem 1.1rem; cursor: pointer; box-shadow: 0 0 0 3px var(--sel-dim); transition: opacity var(--t-fast), filter var(--t-fast); }
+  .skip:hover { filter: brightness(1.15); }
   .skip.gone { opacity: 0; pointer-events: none; }
 
   /* the end: the question over a veil */
@@ -151,8 +169,7 @@
 <h2>The tour, then the opening question</h2>
 <div class="sub">Plays on load. Grey boxes and a cartoon phone: layout and motion, not look.</div>
 <div class="screen tour" id="s1">
-  <div class="hdr"><span class="name">AppSpec wizard</span><span class="happ" id="hdrapp">Grocery List · grocery.appspec.json · workflow: dialog</span><span class="sp"></span><span class="btn ghost sm">Sign in</span></div>
-  <span class="skip" id="skip">Skip the tour</span>
+  <div class="hdr"><span class="name">AppSpec wizard</span><span class="happ" id="hdrapp">Grocery List · grocery.appspec.json · workflow: dialog</span><span class="sp"></span><span class="btn ghost sm">Sign in</span><span class="skip" id="skip">Get started building</span></div>
 
   <!-- the muted workspace -->
   <div class="rg left" id="rg-left" style="left:16px; top:60px; width:284px; height:644px;">
@@ -262,10 +279,10 @@ function clearAll() { pending.forEach(clearTimeout); pending = []; rafs.forEach(
 function rect(el) { const r = el.getBoundingClientRect(), s = screen.getBoundingClientRect();
   return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height, cx: r.left - s.left + r.width / 2, cy: r.top - s.top + r.height / 2, r: r.right - s.left, b: r.bottom - s.top }; }
 function lit(ids) { ALL.forEach(id => $(id).classList.toggle('lit', ids.includes(id))); }
-function caption(t, x, y, w, center) {
+function caption(t, P) {
   cap.classList.remove('in');
-  at(180, () => { cap.textContent = t; cap.style.left = x + 'px'; cap.style.top = y + 'px'; cap.style.width = w + 'px';
-    cap.style.textAlign = center ? 'center' : 'left'; cap.classList.toggle('center', !!center); cap.classList.add('in'); });
+  at(180, () => { cap.textContent = t; cap.className = 'cap' + (P.band ? ' band' : '') + (P.right ? ' right' : '');
+    ['left','top','width'].forEach(k => cap.style[k] = P.band ? '' : P[k] + 'px'); cap.classList.add('in'); });
 }
 
 /* ---- overlay drawing ---- */
@@ -332,28 +349,39 @@ function rotStart() { if (rot) return; showPh(); rot = setInterval(() => { ri = 
 function rotStop() { clearInterval(rot); rot = null; ri = 0; ph.textContent = ''; }
 
 /* ---- scenes ---- */
-const CAP_PHONE = [796, 606, 452, true], CAP_FLOOR = [336, 440, 236, false];
+const GROW = 650;   // lines are drawn after regions finish growing
+/* where each caption sits: beside its region, over muted neighbours, clear of the arrows */
+const CAP = {
+  preview: { left: 340, top: 300, width: 436, right: true },   // left of the app preview
+  comps:   { left: 812, top: 520, width: 420 },                // right of the column, below the list the tile flies into
+  repo:    { left: 700, top: 100, width: 420 },                // level with the repo, over the components column's edge
+  av:      { left: 700, top: 320, width: 420 },                // level with the appview, same
+  answers: { left: 350, top: 200, width: 430 },                // right of the answers column
+  band:    { band: true },
+};
 const SCENES = [
-  { name: 'App Preview', dur: 5400, run() { lit(['rg-view']); caption('Watch your app take shape', ...CAP_PHONE); phone.classList.add('zoom'); phonePlay(800); } },
-  { name: 'Components', dur: 4400, run() { lit(['rg-comps']); caption('Here you will collect and shape the components you want to use.', ...CAP_FLOOR); at(1400, flyTile); } },
-  { name: 'Your repo', dur: 5000, run() { lit(['rg-pds']); caption('All your personal data belongs to you, stored in your Personal Data Server.', ...CAP_FLOOR);
+  { name: 'App Preview', dur: 5400, run() { lit(['rg-view']); caption('Watch your app take shape', CAP.preview); phone.classList.add('zoom'); phonePlay(800); } },
+  { name: 'Components', dur: 4400, run() { lit(['rg-comps']); caption('Here you will collect and shape the components you want to use.', CAP.comps); at(1400, flyTile); } },
+  { name: 'Your repo', dur: 5000, run() { lit(['rg-pds']); caption('All your personal data belongs to you, stored in your Personal Data Server.', CAP.repo);
       at(900, () => { const p = link($('d1'), $('c2'), 'ar lit', true); pill(p, 'list'); flow(p, 1100, 3); });
       at(1600, () => { const p = link($('c1'), $('d1'), 'ar lit', true); pill(p, 'create'); flow(p, 1100, 2); }); } },
-  { name: 'AppView', dur: 4400, run() { lit(['rg-av']); caption('Your app can grab other data from the ATProto network, using an AppView.', ...CAP_FLOOR);
+  { name: 'AppView', dur: 4400, run() { lit(['rg-av']); caption('Your app can grab other data from the ATProto network, using an AppView.', CAP.av);
       at(800, () => { const p = link($('d2'), $('c3'), 'ar lit', true); pill(p, 'profile'); flow(p, 1100, 3); }); } },
-  { name: 'Answers', dur: 5800, run() { lit(['rg-left']); caption('As you answer questions about what you want to build, your answers will be used to build requirements.', ...CAP_FLOOR);
+  { name: 'Answers', dur: 5800, run() { lit(['rg-left']); caption('As you answer questions about what you want to build, your answers will be used to build requirements.', CAP.answers);
       ['a1','a2','r1','r2','r3'].forEach(id => $(id).classList.add('hide'));
       at(500,  () => $('a1').classList.remove('hide'));
       at(1500, () => { $('r1').classList.remove('hide'); trace($('a1'), $('r1')); });
       at(2200, () => { $('r2').classList.remove('hide'); trace($('a1'), $('r2')); });
       at(3200, () => $('a2').classList.remove('hide'));
       at(4000, () => { $('r3').classList.remove('hide'); trace($('a2'), $('r3')); }); } },
-  { name: 'Left to right', dur: 5800, run() { lit(['rg-left']); caption('Requirements will help describe your data, and help select the right components.', ...CAP_FLOOR); traces(true);
-      at(700,  () => { lit(['rg-left','rg-pds','rg-av']); reqLinks(); $('d1').classList.add('hot'); $('d2').classList.add('hot'); });
-      at(2400, () => { lit(['rg-left','rg-pds','rg-av','rg-comps']); arrows(false, false); ['c1','c2','c3'].forEach(id => $(id).classList.add('hot')); }); } },
-  { name: 'Together', dur: 5600, run() { lit(ALL); caption('It will all come together in your working app. Your data, your app, you own it.', ...CAP_PHONE);
-      traces(true); reqLinks(true); arrows(true, true); phone.classList.add('zoom', 'glow'); plist.classList.add('glow'); phonePlay(900); } },
-  { name: 'Question', dur: 0, run() { lit(ALL); traces(true); reqLinks(true); arrows(true, false); veil.classList.add('in'); sheet.classList.add('in'); skip.classList.add('gone'); rotStart(); } },
+  { name: 'Left to right', dur: 5800, run() { lit(['rg-left']); caption('Requirements will help describe your data, and help select the right components.', CAP.band); at(GROW, () => traces(true));
+      at(700,  () => { lit(['rg-left','rg-pds','rg-av']); $('d1').classList.add('hot'); $('d2').classList.add('hot'); });
+      at(700 + GROW, reqLinks);
+      at(2400, () => { lit(['rg-left','rg-pds','rg-av','rg-comps']); ['c1','c2','c3'].forEach(id => $(id).classList.add('hot')); });
+      at(2400 + GROW, () => arrows(false, false)); } },
+  { name: 'Together', dur: 5600, run() { lit(ALL); caption('It will all come together in your working app. Your data, your app, you own it.', CAP.band);
+      at(GROW, () => { traces(true); reqLinks(true); arrows(true, true); }); phone.classList.add('zoom', 'glow'); plist.classList.add('glow'); phonePlay(900); } },
+  { name: 'Question', dur: 0, run() { lit(ALL); at(GROW, () => { traces(true); reqLinks(true); arrows(true, false); }); veil.classList.add('in'); sheet.classList.add('in'); skip.classList.add('gone'); rotStart(); } },
 ];
 
 function resetAll() {

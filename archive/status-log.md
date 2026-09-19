@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-19 — Landing-page tour (mockup 08) refined one change at a time
+
+Worked through `mockups/ui-08-landing-tour.html` with the user ruling keep or revert on each change.
+Kept: the skip link became a cyan "Get started building" button in the header's top-right corner
+after Sign in, fading out at the question card (a dim-and-brighten cycle was tried and removed as
+distracting); the lit region now lifts, grows and brightens as a whole with every inner detail a
+shade up, tall regions growing less to stay clear of the header, and lines drawn only after the
+grow finishes; captions are larger, on a near-black bordered backdrop, placed beside their region
+(preview's to its left, the components/repo/appview ones to the right over the muted neighbours,
+answers' to the right of the column), with scenes 6 to 8 sharing a centred box near the bottom.
+The last change (components caption lowered below the phone's list so the flying tile no longer
+crosses it) awaits the user's keep-or-revert. Nothing ruled for the spec; no decision, schema,
+flow or example-run change; nothing committed.
+
 ### 2026-09-18 — UI spec topic 1 reopened; scope list drafted; § 1 rewritten as current-state statements
 
 The user asked why topic 1 had been closed. It had been marked settled on the landing-page
