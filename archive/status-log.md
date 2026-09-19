@@ -56,6 +56,22 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-18 — UI spec topic 1 reopened; scope list drafted; § 1 rewritten as current-state statements
+
+The user asked why topic 1 had been closed. It had been marked settled on the landing-page
+ruling because round seven said it would be; no list of what the topic contains had ever been
+agreed, so "every open point closed" meant only "every question raised so far is answered", and
+the topic's own description (screens, order of questions, map and dialog, going back) had never
+been checked. The user reopened it. Ruled: a spec topic gets a scope list, with owners for what it
+excludes, before it is worked, and closes only when the list is checked off and the user says so;
+and the spec holds the design as it stands, not the path to it. § 1 was rewritten against a
+twenty-item list (each ruled, outline or not discussed), overrides between rounds resolved to the
+last word, the eight rounds dropped from the spec (their record is `notes/decisions.md` from
+2026-09-13 and this log's 2026-09-12 second-session entry). Two gaps surfaced: the accordion
+predates the diagram (item 12); whether the menu's project picker is the gallery (item 3).
+Recorded in `notes/decisions.md` 2026-09-18. Nothing for `schema/v0.md` or `notes/wizard-flow.md`;
+no example run; nothing committed.
+
 ### 2026-09-17 (later) — UI spec round eight: the landing page ruled; § 1 settled
 
 The user ruled the landing page by combining wireframes A and D from

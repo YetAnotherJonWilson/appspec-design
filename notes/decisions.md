@@ -104,6 +104,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-16 — Browser UI round six, on the detailed layout-D mockup: arrows point the way the record moves (writes at the data, reads at the component, labelled by what is fed); the components column never collapses; one layout per screen mode with a lock band that shares edits across sizes; removing a slot by a hover × with an inline confirm
 - 2026-09-16 (later) — Browser UI round seven: the lock starts off; the button wording stands; the answers-and-requirements box narrows only in desktop mode; a default view stays open; landing and sign-in wireframes drawn, unruled
 - 2026-09-17 — Browser UI round eight: the landing page ruled — wireframes A and D combined: the opening question centred in a ring of example-app pictures with a rotating placeholder that lights the matching picture; sign-in as step 2 with the answer held, or at once for a returning person; the gallery after sign-in and as the home of a signed-in visitor; combining apps into a larger app captured as roadmap C11; § 1 settled
+- 2026-09-18 — Browser UI: topic 1 of the spec reopened; it had been closed without an agreed list of what it contains; topics need a scope list before they can close; § 1 rewritten as current-state statements against its list, history left here
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5618,3 +5619,29 @@ new tile started, or goes straight into the new app.
 - `builder/ui-spec.md` topic 1 round eight; § 1 `settled` — done 2026-09-17.
 - `notes/roadmap.md` C11 — done 2026-09-17.
 - Nothing in `schema/v0.md` or `notes/wizard-flow.md`.
+
+## 2026-09-18 — Browser UI: topic 1 reopened; a topic needs a scope list before it can close
+
+The user reopened `builder/ui-spec.md` § 1. It had been marked settled on the landing-page
+ruling (round eight) because round seven had said it would be; nobody had listed what the topic
+contains, so "every open point is closed" meant only "every question raised so far is answered".
+Checked against the topic's own description, the order of questions was never discussed, the
+screens were never enumerated, and going back to change things was covered by one item.
+
+Ruled: a spec topic gets an explicit list of what it contains and what it excludes (with an
+owner for each exclusion) before it is worked, and closes only when every item on the list is
+ruled or moved to § 6 by the user, and the user says close.
+
+Ruled the same day: the spec holds the design as it stands, not the path to it. § 1 was rewritten
+as current-state statements against its list (twenty items, each ruled, outline or not
+discussed), with every override between rounds resolved to the last word. The eight rounds were
+dropped from the spec; their record is the Browser UI entries here from 2026-09-13 onward and
+the status log's 2026-09-12 second-session entry for rounds one and two. Two things surfaced by
+the rewrite and not previously written down: the narrow-screen accordion was ruled before the
+diagram existed and does not say how the diagram fits it (now open under item 12); and whether
+the header menu's project picker is the gallery (open under item 3).
+
+### To apply
+
+- `builder/ui-spec.md` § 1 `in progress`; scope list drafted and the section rewritten against it — done 2026-09-18.
+- `README.md` next action — done 2026-09-18.
