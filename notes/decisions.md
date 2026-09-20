@@ -106,6 +106,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-17 — Browser UI round eight: the landing page ruled — wireframes A and D combined: the opening question centred in a ring of example-app pictures with a rotating placeholder that lights the matching picture; sign-in as step 2 with the answer held, or at once for a returning person; the gallery after sign-in and as the home of a signed-in visitor; combining apps into a larger app captured as roadmap C11; § 1 settled
 - 2026-09-18 — Browser UI: topic 1 of the spec reopened; it had been closed without an agreed list of what it contains; topics need a scope list before they can close; § 1 rewritten as current-state statements against its list, history left here
 - 2026-09-19 — Browser UI: the landing page is a half-minute tour of the muted workspace ending on the opening question over it; replaces round eight's ring of example apps; a signed-in visitor still skips straight to the gallery
+- 2026-09-19 (later) — Browser UI: the manual workflow builds too; round six's "the dialog workflow stays the only way to build" was an over-reading of the rejected hand-drawn arrow
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5676,4 +5677,21 @@ captions' words are as drawn in the mockup.
 
 - `builder/ui-spec.md` § 1 items 1 and 3 — done 2026-09-19.
 - `README.md` next action — done 2026-09-19.
+- Nothing in `schema/v0.md` or `notes/wizard-flow.md`.
+
+## 2026-09-19 (later) — Browser UI: the manual workflow builds too
+
+Round six (2026-09-16) recorded "the dialog workflow stays the only way to build". The user
+corrected it: that sentence generalised from one narrow ruling, the rejection of drawing an
+arrow from a data type to a component by hand. The arrow was rejected because there is no strong
+use for it, it would confuse a person, and it is unclear how it would be used. Nothing wider was
+ruled. The manual workflow can create new items through the inline add/edit form, and creating
+is building.
+
+Ruled: the dialog workflow is the default; the manual workflow also builds. The only thing it
+does not do is draw a data connection by hand.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 16 — done 2026-09-19.
 - Nothing in `schema/v0.md` or `notes/wizard-flow.md`.

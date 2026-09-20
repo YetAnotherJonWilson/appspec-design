@@ -10,16 +10,16 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-19 (later)._
+_Updated 2026-09-19 (third session)._
 
-**Next action, in order:** (1) apply the scope-list rule to spec topics 2 to 5
-(`builder/ui-spec.md`) before any of them starts; (2) check the twenty-item list in § 1, then work
-through its open items. The landing page was re-ruled 2026-09-19 (`notes/decisions.md`): the tour
-mockup (`mockups/ui-08-landing-tour.html`) replaces the ring of example apps.
+**Next action:** check the five scope lists in `builder/ui-spec.md`: § 1's twenty items (drafted
+2026-09-18) and the lists drafted 2026-09-19 for §§ 2 to 5 (ten, nine, six and seven items). Add,
+strike or move items; then § 1's outline and not-discussed items are worked through in whatever
+order you pick. Nothing else in the spec starts until its list is checked.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main: the landing-page ruling (`notes/decisions.md`,
-`builder/ui-spec.md` § 1 items 1 and 3) and this README.
+no task is `walled`. Uncommitted on main: the four new scope lists (`builder/ui-spec.md`) and
+this README.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress") — the task

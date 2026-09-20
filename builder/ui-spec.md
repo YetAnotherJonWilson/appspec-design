@@ -4,12 +4,12 @@ _Started 2026-09-12. Written with the user over several sessions, one topic at a
 any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`) takes over
 only once a section is **settled**; nothing here is a task yet._
 
-**Where we are:** topic 1 reopened 2026-09-18. It had been marked settled on the landing-page
-ruling without an agreed list of what the topic contains. § 1 is now written as current-state
-statements against a twenty-item list, each item marked ruled, outline or not discussed; the
-round-by-round history lives in `notes/decisions.md`. **Next:** the user checks the list, then the
-outline and not-discussed items are worked through; a topic closes only when its list is checked
-off and the user says so.
+**Where we are:** every topic now has a scope list. § 1's twenty-item list was drafted
+2026-09-18 and is written as current-state statements, each item marked ruled, outline or not
+discussed; §§ 2 to 5 got their lists 2026-09-19. All five lists await the user's check. The
+round-by-round history lives in `notes/decisions.md`. **Next:** the user checks the lists, then
+§ 1's outline and not-discussed items are worked through; a topic closes only when its list is
+checked off and the user says so.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
@@ -172,16 +172,17 @@ question templates (`notes/wizard-flow.md`, T0 to T20). Open: which input each n
 (free text, one choice, several choices, a field list, a yes or no); where the card sits for a
 question that has no item yet, such as the archetype; how a long menu fits in a card.
 
-**16. The three workflows — ruled.** The dialog workflow is the default and the only way to
-build: the wizard asks, the person answers, the map fills. The manual workflow is opened by
-choice: clicking a column widens it and shows the add/edit form inline under its items; in the
-diagram a component tile can be dragged into a view, reordered inside it, or moved across views,
-and a view's layout edited (item 4). The advanced workflow is the panel of item 8. A person can
+**16. The three workflows — ruled.** The dialog workflow is the default: the wizard asks, the
+person answers, the map fills. The manual workflow is opened by choice and builds too: clicking
+a column widens it and shows the add/edit form inline under its items, where the person adds,
+edits or removes items directly; in the diagram a component tile can be dragged into a view,
+reordered inside it, or moved across views, and a view's layout edited (item 4). The one thing
+the manual workflow does not do is draw a data connection by hand (rejected below). The advanced workflow is the panel of item 8. A person can
 switch at any time on the same AppSpec; the header names the current workflow, with Resume beside
 it when paused and "Switch to dialog workflow" beside it when manual. Switching back to the
 dialog, the wizard picks up from the AppSpec as it stands. → The engine must be able to work out
-what to ask next from the AppSpec alone, since it may have been edited by hand; and it must
-expose what manual edits need: topic 3. Rejected: a drawer sliding in for forms; re-hosting the
+what to ask next from the AppSpec alone, since it may have been edited by hand. Open, for topic 3:
+whether the engine also has to tell the UI what a manual edit needs. Rejected: a drawer sliding in for forms; re-hosting the
 old builder's logic on the new columns as an intermediate step.
 
 ### Going back and changing
@@ -223,20 +224,110 @@ first tasks.
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
 
+**Scope list, drafted 2026-09-19, awaiting the user's check.** For each part of the old builder:
+carry the code, carry the idea only, or leave it. Every item is _not discussed_ unless marked.
+
+1. Sign-in and the signed-in header (`src/app/auth/`: the OAuth client for the browser, the
+   login dialog, the header's sign-in state).
+2. Project storage: the project record on the PDS, the local-storage copy, debounced auto-save,
+   dirty detection, the project list and picker (`src/app/services/ProjectService.ts`,
+   `PdsSaveController.ts`, `auth/ProjectPickerDialog.ts`).
+3. Export: the zip and GitHub exporters and the shell around them (`src/app/export/`), apart from
+   the output generator itself.
+4. The network services: lexicon discovery and publishing, lexicon statistics, the Inlay component
+   picker (`src/app/services/`, `dialogs/InlayComponentPickerDialog.ts`).
+5. The small dialogs: confirm, prompt, app name, and the helpers under them (`src/app/dialogs/`).
+6. The workspace shell and panels (`src/app/views/`): the column layout, the accordion under
+   768px, the five panels. _Outline_: re-hosting the old panel logic on the new columns is
+   rejected (§ 1 item 16); the accordion is carried as an idea (§ 1 item 12).
+7. The stack and tooling: vanilla TypeScript, Vite, Vitest, Playwright, the Cloudflare worker
+   and wrangler config. _Outline_: named as the natural default in `builder/README.md`.
+8. The stylesheet: `styles.css` and the dark theme. _Outline_: the theme's look is carried
+   (§ 1 item 20); whether its CSS is carried or rewritten as tokens is open.
+9. The old state model and step navigation (`src/app/state/`, `operations/`, `navigation/`,
+   `bootstrap/`): presumably replaced by the engine; to confirm.
+10. The old tests (`tests/`, `e2e/`): which carry over with their code.
+
+Excluded: the output generator (`export/OutputGenerator.ts`) — the generator, outside C4's
+first version; the March 2026 mockups — Appendix A.
+
 ## 3. Architecture — `not started`
 
 How thin the UI is over the engine (`../appspec-wizard`), what the engine exposes to it,
 whether the browser talks to a server or runs the engine locally, how sessions are saved.
+
+**Scope list, drafted 2026-09-19, awaiting the user's check.** Every item _not discussed_
+unless marked.
+
+1. Where the engine runs: in the browser, or on a server the browser talks to. (The engine is
+   plain TypeScript with no DOM and no network; the old builder ships as a Cloudflare worker.)
+2. What the engine exposes to the UI: the next question, an answer in, the snapshot, the
+   incomplete list behind the Generate gate, walls, the out-of-loop events. _Outline_: today's
+   interface is one question out, one answer in (`builder/README.md`); the snapshot is the
+   document plus the session ledger plus the worklist.
+3. Working from an AppSpec edited by hand: the engine must find the next question from the
+   document alone (§ 1 item 16). Open: whether it also has to tell the UI what a manual edit
+   needs; whether an edit counts as an answer; what happens to items derived from a changed one
+   — re-ask, re-derive, or mark incomplete (§ 1 item 17).
+4. How the UI holds state: whether the engine snapshot is the only source and the map is
+   drawn from the document each time, or the UI keeps its own copy.
+5. Sessions: what is saved (the AppSpec alone, or the snapshot with its ledger), where (local
+   storage, the PDS, both), when (automatic or on request), and how two open sessions on one app
+   are reconciled. § 1 item 10 owns what the person sees; this item owns the mechanism.
+6. The network services the UI needs and how it reaches them: PDS sign-in, lexicon lookup and
+   publishing, Inlay component lookup, composite definition fetching. _Outline_: all stubbed
+   with fixtures in the engine's first version.
+7. Generation: how the UI asks for it and receives the result. § 1 item 11 owns what is seen.
+8. Payload validation at the engine boundary: the driver accepts wrong-shaped answers silently
+   today (`notes/big-picture.md` § 4.3).
+9. Hosting and deployment of the wizard itself.
+
+Excluded: which question comes next — `notes/wizard-flow.md`; the generator's internals —
+roadmap C4, later; how the AppSpec records layouts — roadmap C9.
 
 ## 4. Design decisions — `not started`
 
 Which need the user's ruling (look and feel, framework or none, how far parity with the old
 builder goes) and which the session may make on its own.
 
+**Scope list, drafted 2026-09-19, awaiting the user's check.** Every item _not discussed_
+unless marked.
+
+1. Framework or none: vanilla TypeScript as the old builder, or a UI framework.
+2. Parity with the old builder: which of its features the first version must have (sign-in,
+   PDS projects, export, lexicon publishing, the Inlay picker), and which wait.
+3. Look and feel beyond the theme: icons, fonts, motion. _Outline_: the theme and its tokens
+   are ruled (§ 1 item 20).
+4. Keyboard use and accessibility: what the first version must support. (§ 1 item 14 assumes
+   keyboard selection.)
+5. Browser support: which browsers and sizes the first version targets.
+6. The dividing line for the pipeline: what a worker may decide alone within a ruled item
+   (naming, file layout, wording of a hover note, spacing) and what it must queue as a Red.
+
+Excluded: the theme — § 1 item 20; question wording — `notes/wizard-flow.md`.
+
 ## 5. The build process — `not started`
 
 How the UI is tested without a human clicking, so the reviewer has something mechanical. The
 first slice, and what "done" means for each slice.
+
+**Scope list, drafted 2026-09-19, awaiting the user's check.** Every item _not discussed_
+unless marked.
+
+1. Where the code lives: beside the engine in `../appspec-wizard`, or its own repo; and how the
+   task pipeline's worktree and pre-merge scripts apply there.
+2. How a UI task is tested without a human: Playwright is named in the process note
+   (`notes/process-efficiency.md`); what a test-writer produces for a UI task, and whether
+   checks are DOM assertions, screenshots, or both.
+3. What "done" means for a slice: the mechanical check the reviewer applies.
+4. The first slice: which screen or region, and its done check.
+5. The order of slices after the first (for example: workspace shell, dialog card, sign-in,
+   gallery, landing tour, incomplete list, the accordion last).
+6. How the mockups relate to the code: reference drawings only, or the starting markup.
+7. Running the engine in tests: real engine with a scripted session, or a stubbed one.
+
+Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
+workflow — `notes/process-efficiency.md`.
 
 ## 6. Left open on purpose — `in progress`
 
