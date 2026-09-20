@@ -37,16 +37,25 @@ holding the project picker, save to PDS and export.
 
 For each: what is on it, how you get there, what you can do there, how you leave.
 
-**1. Landing: the opening question — ruled.** Drawn in `mockups/ui-06-landing.html`. The first
-screen for anyone not signed in is the wizard's opening question, centred: "What would you like
-to build?", labelled "Question 1". Around it sit small pictures of example apps, one of them a
-desktop-shaped page holding three small apps side by side (roadmap C11). The placeholder in the
-answer box rotates through one sentence per example; the picture that matches the current
-sentence is in colour, the others grey. Answering leads to sign-in (item 2) with the answer held.
-A returning person skips the question by signing in from the header button or a link in the
-card. A person who arrives already signed in never sees this screen; they land on the gallery.
-Rejected: a pitch page with a sign-in card; landing in the empty workspace; landing on the most
-recent unfinished app.
+**1. Landing: a tour of the workspace, then the opening question — ruled.** Drawn in
+`mockups/ui-08-landing-tour.html`. The first screen for anyone not signed in is the workspace
+itself (item 4), muted, at desktop width, holding a small example app. The header shows the
+tool's name in place of an app name, with Sign in and a "Get started building" button at the
+right. A tour of about half a minute lights one part of the page at a time with a caption beside
+it, in this order: the app preview (a phone running the example app), the components column (a
+component slides into the preview), the person's repo (arrows carry data to the components),
+the appview, then answers and requirements (an answer appears and its requirements follow);
+then answers stay lit while the data and the components light again with their lines; then
+everything lights at once. The picture then dims and the opening question comes up centred over
+it: "What would you like to build?", labelled "Question 1", with a placeholder that rotates
+through example sentences. "Get started building" jumps to the question from any scene and fades
+out once the question shows. Answering leads to sign-in (item 2) with the answer held. A
+returning person skips the question by signing in from the header button or the link in the
+card. A person who arrives already signed in never sees this screen; they land on the gallery
+(item 3). The captions' words are as drawn. Assumed, not ruled: the tour plays every time a
+person who is not signed in arrives. Rejected: the question ringed by example-app pictures
+(`mockups/ui-06-landing.html` screen 1, the earlier ruling); a pitch page with a sign-in card;
+landing in the empty workspace; landing on the most recent unfinished app.
 
 **2. Sign-in — outline.** Reached as step 2 after the question, or at once from the landing
 header or card link. The person gives a handle or PDS address, then approves on their PDS. An
@@ -55,8 +64,9 @@ gallery opens. Open: what the screen itself looks like (wireframe A's second ste
 `mockups/ui-05-landing-login.html` is the only drawing); what happens on a handle that does not
 resolve, a refused approval, or a failed return from the PDS.
 
-**3. Gallery — outline.** Drawn as wireframe D2 in `mockups/ui-05-landing-login.html`. Shown
-after sign-in, and the home of anyone who arrives signed in. One tile per app, each with a
+**3. Gallery — outline.** Drawn as screen 3 of `mockups/ui-06-landing.html` (wireframe D2 of
+`mockups/ui-05-landing-login.html`). Shown after sign-in, and the home of anyone who arrives
+signed in; the landing tour is never shown to them. One tile per app, each with a
 thumbnail of its diagram; New app is the first tile. Clicking a tile opens the workspace for that
 app. Open: whether a person who came in through the opening question lands here with the new
 tile started or goes straight into the new app (§ 6); what a first-time person's empty gallery

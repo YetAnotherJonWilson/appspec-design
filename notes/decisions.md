@@ -105,6 +105,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-16 (later) — Browser UI round seven: the lock starts off; the button wording stands; the answers-and-requirements box narrows only in desktop mode; a default view stays open; landing and sign-in wireframes drawn, unruled
 - 2026-09-17 — Browser UI round eight: the landing page ruled — wireframes A and D combined: the opening question centred in a ring of example-app pictures with a rotating placeholder that lights the matching picture; sign-in as step 2 with the answer held, or at once for a returning person; the gallery after sign-in and as the home of a signed-in visitor; combining apps into a larger app captured as roadmap C11; § 1 settled
 - 2026-09-18 — Browser UI: topic 1 of the spec reopened; it had been closed without an agreed list of what it contains; topics need a scope list before they can close; § 1 rewritten as current-state statements against its list, history left here
+- 2026-09-19 — Browser UI: the landing page is a half-minute tour of the muted workspace ending on the opening question over it; replaces round eight's ring of example apps; a signed-in visitor still skips straight to the gallery
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5645,3 +5646,34 @@ the header menu's project picker is the gallery (open under item 3).
 
 - `builder/ui-spec.md` § 1 `in progress`; scope list drafted and the section rewritten against it — done 2026-09-18.
 - `README.md` next action — done 2026-09-18.
+
+## 2026-09-19 — Browser UI: the landing page is a tour of the workspace, then the opening question
+
+Ruled on `mockups/ui-08-landing-tour.html`, refined with the user one change at a time over the
+2026-09-19 session (status log). Replaces the landing page of round eight (2026-09-17).
+
+**The tour replaces the ring.** The first screen for anyone not signed in is the workspace
+itself, muted, at desktop width, holding a small example app. For about half a minute the tour
+lights one region at a time with a caption beside it: the app preview, the components column, the
+person's repo, the appview, then answers and requirements; then answers stay lit while data and
+components light again with their lines; then everything at once. The picture dims and the
+opening question comes up centred over it, unchanged in wording and label from round eight, with
+its rotating placeholder. A "Get started building" button in the header jumps to the question
+from any scene and fades out once it shows. Round eight's ring of example-app pictures, with the
+matching picture lit as the placeholder rotates, is dropped; the mockup's own alternative (the
+tour dissolving into the ring) was considered and not taken.
+
+**Unchanged from round eight.** Answering leads to sign-in with the answer held; a returning
+person who is not signed in skips the question by signing in from the header or the card link;
+a person who arrives already signed in never sees the landing page and lands on the gallery
+(screen 3 of `mockups/ui-06-landing.html`, wireframe D2). The user restated the last point when
+ruling; it stands as written.
+
+Assumed, not ruled: the tour plays on every arrival by a person who is not signed in. The
+captions' words are as drawn in the mockup.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 1 and 3 — done 2026-09-19.
+- `README.md` next action — done 2026-09-19.
+- Nothing in `schema/v0.md` or `notes/wizard-flow.md`.

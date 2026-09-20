@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-19 (later) — Landing page re-ruled: the tour replaces the ring
+
+The user kept mockup 08's last change (the components caption lowered below the phone's list; committed
+as "adding animation to landing page") and ruled that the tour replaces the ruled landing page: the
+first screen for anyone not signed in is the muted workspace, the half-minute tour plays, and the
+opening question comes up over the picture. A person who arrives signed in still skips to the gallery
+(mockup 06, screen 3). Recorded in `notes/decisions.md` (2026-09-19); `builder/ui-spec.md` § 1 items
+1 and 3 rewritten; the mockup's note updated. Assumed, not ruled: the tour plays on every arrival by a
+person not signed in. No schema, flow or example-run change. Uncommitted.
+
 ### 2026-09-19 — Landing-page tour (mockup 08) refined one change at a time
 
 Worked through `mockups/ui-08-landing-tour.html` with the user ruling keep or revert on each change.
