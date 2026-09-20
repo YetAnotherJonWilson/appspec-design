@@ -56,6 +56,34 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-19 (fourth session) — Item 15 of the UI spec: how questions are presented
+
+The user accepted the five scope lists as drafted, to be amended as each topic starts, and chose
+§ 1 item 15 first. A map of the wizard flow's twenty-one templates showed the card needs a small
+set of controls, and that two templates are forms. Ruled, with the user answering one question
+at a time: a question is a run of small cards with a step counter and a Back; a card widens for
+a list or a form and never points at the inline form; a no-item question sits beside the column
+its item will land in; the framing and archetype questions are asked on the return from
+sign-in; the field-type menu shows type-free reference entries and asks the type on a second
+card; Inlay components come through a search-with-preview control carried from the old
+builder's lexicon search, which also fills the flow's "already on the network" capture; picked
+words are a text box pre-filled with the sentence; a repeated entry is one card with its running
+list. Drawn in the new `mockups/ui-09-question-cards.html`; Back and Next added to mockup 04's
+card. Item 15 stays outline until four controls are drawn. Item 5 gained the button row; items
+2, 3, 17, 19 and §§ 2–3 took a line each. Recorded in `notes/decisions.md` 2026-09-19 (third).
+No schema change; a pointer in the flow's T9. Uncommitted.
+
+### 2026-09-19 (third session) — Scope lists for spec topics 2 to 5; item 16 corrected
+
+Drafted a scope list for each of `builder/ui-spec.md` §§ 2 to 5 (ten, nine, six and seven items,
+each with its exclusions and owners), grounded in the old builder's modules, the engine's interface
+and `notes/big-picture.md`; all five lists await the user's check. The user caught an over-reading
+in § 1 item 16: "the dialog workflow is the only way to build" had generalised the round-six
+rejection of a hand-drawn data arrow; the manual workflow creates items and that is building.
+Corrected in the spec and recorded in `notes/decisions.md` (2026-09-19, later). A trace of the rest
+of item 16 found one more unsourced clause (the engine "must expose what manual edits need"), now
+an open question for topic 3. No schema, flow or example-run change. Uncommitted.
+
 ### 2026-09-19 (later) — Landing page re-ruled: the tour replaces the ring
 
 The user kept mockup 08's last change (the components caption lowered below the phone's list; committed

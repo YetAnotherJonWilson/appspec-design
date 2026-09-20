@@ -107,6 +107,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-18 — Browser UI: topic 1 of the spec reopened; it had been closed without an agreed list of what it contains; topics need a scope list before they can close; § 1 rewritten as current-state statements against its list, history left here
 - 2026-09-19 — Browser UI: the landing page is a half-minute tour of the muted workspace ending on the opening question over it; replaces round eight's ring of example apps; a signed-in visitor still skips straight to the gallery
 - 2026-09-19 (later) — Browser UI: the manual workflow builds too; round six's "the dialog workflow stays the only way to build" was an over-reading of the rejected hand-drawn arrow
+- 2026-09-19 (third) — Browser UI: a question is a run of small cards with a step counter and a Back; a card widens for a list or a form; never points at the inline form; the old builder's lexicon search is a card control; T0 and T1 are asked on the return from sign-in; the field-type menu asks the reference's type on a second card; Inlay components come through search.
 
 ## 2026-05-16 — Artifact store: separate private repo
 
@@ -5695,3 +5696,59 @@ does not do is draw a data connection by hand.
 
 - `builder/ui-spec.md` § 1 item 16 — done 2026-09-19.
 - Nothing in `schema/v0.md` or `notes/wizard-flow.md`.
+
+## 2026-09-19 (third) — Browser UI: questions run as small cards; a card widens for a form; the lexicon search comes along
+
+Item 15 of `builder/ui-spec.md` § 1 asked how each kind of question is presented. Mapping the
+wizard flow's templates showed the card needs a small set of controls, and that two templates
+are forms rather than questions: declaring a network or derived read (what it returns, its
+inputs, sort, scope, who answers) and choosing a component's realization (ten built-in kinds
+plus Inlay components, then slot filling). The options were a run of small cards, one step each;
+a card that widens to hold a form; or the card pointing the person at the column's inline manual
+form. Pointing at a form is a product-tour pattern, used to teach rather than to collect, and the
+user found it clunky. Both scenarios were drawn in `mockups/ui-09-question-cards.html`.
+
+Ruled: a question is a run of small cards, one step per card, with a step counter. When a step
+needs a list or a form the card widens and stays a card. The card never points at the inline
+form. Every card has a Back that returns to the previous card with its answer shown, so a wrong
+recent answer is corrected in place; item 17's pause-and-edit remains the path for anything
+further back. The old builder's data-panel search (name or NSID with suggestions, browse popular
+by category and sort, a preview before adopting, or a typed NSID) is carried as the control that
+fills the flow's "already out on the network" capture; the flow does not change.
+
+Open, for topic 3: what the engine does when an answer is taken back, since the flow has no
+retract event; how far Back reaches.
+
+Also ruled the same session, on where a card sits when its question has no item yet: beside the
+column the item will land in. The two questions that come before any item, the advisory framing
+question (T0) and the archetype with the app's name (T1), are asked on the return from sign-in,
+before the gallery opens, for a person who came in through the opening question. Rejected: on
+the landing page itself; as the first cards over the empty workspace. Open: where a signed-in
+person starting a new app from the gallery meets the same two questions.
+
+On the two menus that grow without bound. The field-type menu (T9) had eight fixed kinds plus a
+"reference to X" and a "list of references to X" entry per modelled type, twenty-eight rows for
+a ten-type app. Ruled: the card lists ten fixed rows, the eight kinds plus a type-free
+"reference to another data type" and "list of references to another data type", and asks which
+type on a second card. The option set the flow records is unchanged; only the asking is split.
+Rejected for this menu: a scrolling list; a filter. The realization menu (T12) shows the ten
+built-in kinds as tiles with a filter; the Inlay components, network-sized, are reached through
+the search-with-preview control carried from the old builder's lexicon search.
+
+Last, the two remaining controls. Words picked from the person's own answer (the flow's
+select-from-prior-text, used for an action's verb and object, a plan, a name): ruled as a text
+box pre-filled with the sentence, cut down and corrected by the person; one control everywhere
+and keyboard-friendly. Rejected: highlighting in the quoted sentence; word chips. A repeated
+entry (fields, enum values, authorities, views, a read's inputs): ruled as one card for the
+loop, the added entries listed above the entry row, "no more" as the escape, as mockup 09
+draws it. Rejected: a card per entry. With these every control is ruled in words; item 15 stays
+_outline_ until the four undrawn controls are drawn (the lexicon search card, the pre-filled
+sentence box, the field-type menu's second card, the two questions on the return from sign-in),
+since a ruled item in this spec is one a worker can build from without inventing the look.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 2, 5, 15 and 17 — done 2026-09-19.
+- `notes/wizard-flow.md` T9 presentation remark — a pointer added 2026-09-19.
+- `notes/wizard-flow.md`: nothing now; a retract event may follow from topic 3.
+- Nothing in `schema/v0.md`.

@@ -24,7 +24,7 @@ tense. Each item carries a state: _ruled_ (decided, buildable), _outline_ (decid
 thin to build from), _not discussed_. Open points are written as questions. The history of how
 each ruling was reached is in `notes/decisions.md` (the Browser UI entries, 2026-09-13 onward)
 and `archive/status-log.md` (2026-09-12, second session). Rewritten in this form 2026-09-18; the
-list of items was drafted the same day and awaits the user's check. The topic closes when every
+list of items was drafted the same day and checked by the user on 2026-09-19 (accepted as drafted; may be amended as items are worked). The topic closes when every
 item is _ruled_ or moved to § 6 by the user, and the user says close.
 
 **Across every screen.** The app's whole state is the AppSpec; there is no separate answer
@@ -59,8 +59,9 @@ landing in the empty workspace; landing on the most recent unfinished app.
 
 **2. Sign-in — outline.** Reached as step 2 after the question, or at once from the landing
 header or card link. The person gives a handle or PDS address, then approves on their PDS. An
-answer given on the landing page is held through the trip to the PDS and back. After sign-in the
-gallery opens. Open: what the screen itself looks like (wireframe A's second step in
+answer given on the landing page is held through the trip to the PDS and back. On the return,
+a person who answered the opening question is asked the framing question and the archetype with
+the app's name (item 15) before the gallery opens; a returning person goes straight to it. Open: what the screen itself looks like (wireframe A's second step in
 `mockups/ui-05-landing-login.html` is the only drawing); what happens on a handle that does not
 resolve, a refused approval, or a failed return from the PDS.
 
@@ -71,7 +72,9 @@ thumbnail of its diagram; New app is the first tile. Clicking a tile opens the w
 app. Open: whether a person who came in through the opening question lands here with the new
 tile started or goes straight into the new app (§ 6); what a first-time person's empty gallery
 shows; renaming, deleting and copying an app; tile order; whether the header menu's project
-picker is this screen.
+picker is this screen; where a signed-in person who starts an app from the New tile meets the
+framing and archetype questions, which the landing path asks on the return from sign-in (item
+15).
 
 **4. Workspace — ruled.** Drawn in `mockups/ui-04-layout-d.html`, a working page. Two regions.
 
@@ -116,10 +119,13 @@ records the tree and three layouts is roadmap C9; breakpoints beyond a preview, 
 **5. The dialog card — ruled**, except how each kind of question is presented (item 15). A card
 beside the region it changes, overlapping the neighbouring region, with an arrow pointing at the
 active one; on the right by default, on the left when there is no room. It holds focus until
-answered or dismissed; nothing else on the screen is clickable while it is open. Two ways out:
-pause, which closes the card, makes items clickable, and sets the header to "workflow: paused"
-with a Resume button that restores the dialog exactly where it was; and exit into the manual
-workflow. Rejected: a popover over the column, a strip below it, replacing the column body.
+answered or dismissed; nothing else on the screen is clickable while it is open. Its bottom
+row holds Back, Skip for now and Next (ruled 2026-09-19): Back returns to the previous card with
+its answer shown, so a wrong recent answer is corrected in place (item 15); Skip for now defers
+the question. Below them, two ways out as links: pause, which closes the card, makes items
+clickable, and sets the header to "workflow: paused" with a Resume button that restores the
+dialog exactly where it was; and exit into the manual workflow. Rejected: a popover over the
+column, a strip below it, replacing the column body.
 
 **6. The incomplete list — ruled.** Drawn in `mockups/ui-02-incomplete.html`. A large modal
 opened from the disabled Generate button, listing every incomplete item with some detail, and
@@ -167,10 +173,72 @@ from" and appear for the selected item alone (click or keyboard), in both direct
 answer and a requirement the line loops through a gutter at the left edge of the box's lists and
 never crosses the box's border.
 
-**15. How each kind of question is presented — not discussed.** The wizard flow has some twenty
-question templates (`notes/wizard-flow.md`, T0 to T20). Open: which input each needs in the card
-(free text, one choice, several choices, a field list, a yes or no); where the card sits for a
-question that has no item yet, such as the archetype; how a long menu fits in a card.
+**15. How each kind of question is presented — outline.** Every control is ruled in words
+(2026-09-19); four are not yet drawn, listed at the end. It becomes _ruled_ when those four are
+drawn and the New tile question below is settled. Each question's words are decided per question
+as its card is drawn. The wizard flow (`notes/wizard-flow.md`) already types every
+question by one of four response modes: a choice from a list, free text, words picked out of the
+person's own earlier text, and a sub-flow. Read across its twenty-one templates and four
+sub-templates, the card needs these controls:
+
+- a short fixed list of two to four options, the commonest case (archetype; the two classifying
+  questions; keep as one or break down; several or one; has a name; required or optional; upload
+  or link; collaborate or not; where records come from; the generation gate's build, remove or
+  covered). Drawn already as the option rows in `mockups/ui-04-layout-d.html`.
+- a list that grows with the document: an existing data type, requirement, component, view or
+  read to attach, join, place or drive. These stay short: one row per item of one kind.
+- one line of free text: app name, type name, view name, field name, an enum value, an authority.
+- a sentence or more of free text: an intent, a plan.
+- words picked from the person's own answer (the flow's select-from-prior-text): the verb and
+  object of an action, a plan, a name. Ruled 2026-09-19: a text box pre-filled with the sentence,
+  which the person cuts down to the words they mean and may correct; one control everywhere,
+  keyboard-friendly. Rejected: highlighting words in the quoted sentence; tapping word chips.
+- a repeated entry with "add another?": fields, enum values, authorities, views, a read's inputs.
+  Ruled 2026-09-19: one card for the whole loop, listing what has been added so far above the
+  entry row, with "no more" as the escape (`mockups/ui-09-question-cards.html`, scenario A, the
+  inputs step). Rejected: one card per entry with the running list left to the column.
+- a pre-filled text to confirm or edit: the keep-as-one description, the conflict inbox's two
+  descriptions, the default menu, the one-view default.
+- a search over the network's published data types, for adopting one that already exists (the
+  "already out on the network" choice when a data type is attached). Carried from the old
+  builder's data panel: search by name or NSID with suggestions as you type, or browse popular
+  types by category and sort, then a preview of the type's fields before adopting it; an NSID can
+  also be typed directly. The flow's capture of the NSID is filled by this control, so the flow
+  itself does not change. Not yet drawn.
+- an escape beside the options: neither, both, that's everything, nothing else, skip for now.
+  Skip for now is drawn as a button in the card's bottom row.
+
+Ruled 2026-09-19: a question is a run of small cards, one step per card, with a step counter
+(drawn in `mockups/ui-09-question-cards.html`, scenario A: the six steps of declaring a network
+read). When a step needs a list or a form the card widens; it stays a card (scenario B: the
+realization menu with a filter, then slot filling). The card never points the person at the
+column's inline form. Every card has a Back that returns to the previous card with its answer
+shown, so a wrong recent answer is corrected in place. Open, for topic 3: what the engine does
+when an answer is taken back (the flow has no retract event today), and how far back Back reaches
+before it becomes item 17's pause-and-edit.
+
+Shown with a question when the template has one: a guidance hint under the prompt (the card's
+"why" line as drawn); a disclosure after an answer (the enum removal value, the collaboration
+consequence), shown and not gating. Prompt wording is a placeholder in the flow (OQ-flow-3) to be
+settled with the mockups, so each question's words are decided here, per question, when its
+card is drawn.
+
+Ruled 2026-09-19: a question about an item that does not exist yet sits beside the column
+the item will land in (data for "is this a thing you keep several of?", answers for a further
+intent). The two questions that come before any item — the framing question (T0, advisory) and
+the archetype with the app's name (T1) — are asked on the return from sign-in, before the
+gallery opens, for a person who came in through the landing page's opening question (item 1).
+Not drawn. Open: where a signed-in person who starts a new app from the gallery's New tile
+meets the same two questions.
+
+Ruled 2026-09-19, the two menus that grow: the field-type menu is ten fixed rows, the eight
+kinds plus "a reference to another data type" and "a list of references to another data type";
+picking either asks a second card for which type, listing the app's types with the one being
+edited shown as "another one of these". The realization menu shows the ten built-in kinds as
+tiles with a filter above them (scenario B); the Inlay components below are reached through the
+search-with-preview control, the same control as the lexicon search, since their number is
+network-sized. Not yet drawn: the lexicon search card; the pre-filled sentence box; the
+second card of the field-type menu; the two questions on the return from sign-in.
 
 **16. The three workflows — ruled.** The dialog workflow is the default: the wizard asks, the
 person answers, the map fills. The manual workflow is opened by choice and builds too: clicking
@@ -189,7 +257,8 @@ old builder's logic on the new columns as an intermediate step.
 
 **17. Changing an earlier answer or item in the dialog workflow — outline.** Pause, click the
 item, edit it with the manual form, resume; the dialog continues with whatever the engine asks
-next given the change. There is no "change this" path inside the card. Open: which items can be
+next given the change. There is no "change this" path inside the card for items further back;
+the card's Back (item 15) covers the recent answers of the current run. Open: which items can be
 edited in the diagram rather than a form (components and views are ruled; data types are not);
 whether the first answer can change; what the engine does with items derived from the changed
 one (re-ask, re-derive, mark incomplete) is topic 3.
@@ -197,7 +266,8 @@ one (re-ask, re-derive, mark incomplete) is topic 3.
 **18. Deleting an item — not discussed**, except a slot in a view (item 4). Open: how an answer,
 requirement, data type, component or view is deleted, and what happens to what came from it.
 
-**19. Undo — not discussed.**
+**19. Undo — not discussed.** The card's Back (item 15) takes back a recent answer inside a
+run of cards; whether there is an undo beyond that is open.
 
 ### Look
 
@@ -224,7 +294,7 @@ first tasks.
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
 
-**Scope list, drafted 2026-09-19, awaiting the user's check.** For each part of the old builder:
+**Scope list, drafted 2026-09-19; accepted as drafted by the user the same day, to be amended when the topic starts.** For each part of the old builder:
 carry the code, carry the idea only, or leave it. Every item is _not discussed_ unless marked.
 
 1. Sign-in and the signed-in header (`src/app/auth/`: the OAuth client for the browser, the
@@ -235,7 +305,10 @@ carry the code, carry the idea only, or leave it. Every item is _not discussed_ 
 3. Export: the zip and GitHub exporters and the shell around them (`src/app/export/`), apart from
    the output generator itself.
 4. The network services: lexicon discovery and publishing, lexicon statistics, the Inlay component
-   picker (`src/app/services/`, `dialogs/InlayComponentPickerDialog.ts`).
+   picker (`src/app/services/`, `dialogs/InlayComponentPickerDialog.ts`). _Outline_: the data
+   panel's search-and-browse (search by name or NSID, browse popular by category and sort, a
+   preview before adopting) is carried as the idea behind § 1 item 15's search control; whether
+   its code comes with it is open.
 5. The small dialogs: confirm, prompt, app name, and the helpers under them (`src/app/dialogs/`).
 6. The workspace shell and panels (`src/app/views/`): the column layout, the accordion under
    768px, the five panels. _Outline_: re-hosting the old panel logic on the new columns is
@@ -256,13 +329,15 @@ first version; the March 2026 mockups — Appendix A.
 How thin the UI is over the engine (`../appspec-wizard`), what the engine exposes to it,
 whether the browser talks to a server or runs the engine locally, how sessions are saved.
 
-**Scope list, drafted 2026-09-19, awaiting the user's check.** Every item _not discussed_
+**Scope list, drafted 2026-09-19; accepted as drafted by the user the same day, to be amended when the topic starts.** Every item _not discussed_
 unless marked.
 
 1. Where the engine runs: in the browser, or on a server the browser talks to. (The engine is
    plain TypeScript with no DOM and no network; the old builder ships as a Cloudflare worker.)
 2. What the engine exposes to the UI: the next question, an answer in, the snapshot, the
-   incomplete list behind the Generate gate, walls, the out-of-loop events. _Outline_: today's
+   incomplete list behind the Generate gate, walls, the out-of-loop events, and taking an
+   answer back (§ 1 item 15's Back; the flow has no retract event today, and how far back a
+   card's Back reaches before it is § 1 item 17's pause-and-edit is decided here). _Outline_: today's
    interface is one question out, one answer in (`builder/README.md`); the snapshot is the
    document plus the session ledger plus the worklist.
 3. Working from an AppSpec edited by hand: the engine must find the next question from the
@@ -275,7 +350,8 @@ unless marked.
    storage, the PDS, both), when (automatic or on request), and how two open sessions on one app
    are reconciled. § 1 item 10 owns what the person sees; this item owns the mechanism.
 6. The network services the UI needs and how it reaches them: PDS sign-in, lexicon lookup and
-   publishing, Inlay component lookup, composite definition fetching. _Outline_: all stubbed
+   publishing, Inlay component lookup, composite definition fetching. The lexicon search card
+   and the Inlay search (§ 1 item 15) are the UI's consumers of the lookups. _Outline_: all stubbed
    with fixtures in the engine's first version.
 7. Generation: how the UI asks for it and receives the result. § 1 item 11 owns what is seen.
 8. Payload validation at the engine boundary: the driver accepts wrong-shaped answers silently
@@ -290,7 +366,7 @@ roadmap C4, later; how the AppSpec records layouts — roadmap C9.
 Which need the user's ruling (look and feel, framework or none, how far parity with the old
 builder goes) and which the session may make on its own.
 
-**Scope list, drafted 2026-09-19, awaiting the user's check.** Every item _not discussed_
+**Scope list, drafted 2026-09-19; accepted as drafted by the user the same day, to be amended when the topic starts.** Every item _not discussed_
 unless marked.
 
 1. Framework or none: vanilla TypeScript as the old builder, or a UI framework.
@@ -311,7 +387,7 @@ Excluded: the theme — § 1 item 20; question wording — `notes/wizard-flow.md
 How the UI is tested without a human clicking, so the reviewer has something mechanical. The
 first slice, and what "done" means for each slice.
 
-**Scope list, drafted 2026-09-19, awaiting the user's check.** Every item _not discussed_
+**Scope list, drafted 2026-09-19; accepted as drafted by the user the same day, to be amended when the topic starts.** Every item _not discussed_
 unless marked.
 
 1. Where the code lives: beside the engine in `../appspec-wizard`, or its own repo; and how the

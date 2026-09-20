@@ -10,16 +10,16 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-19 (third session)._
+_Updated 2026-09-19 (fourth session)._
 
-**Next action:** check the five scope lists in `builder/ui-spec.md`: § 1's twenty items (drafted
-2026-09-18) and the lists drafted 2026-09-19 for §§ 2 to 5 (ten, nine, six and seven items). Add,
-strike or move items; then § 1's outline and not-discussed items are worked through in whatever
-order you pick. Nothing else in the spec starts until its list is checked.
+**Next action:** draw the four controls § 1 item 15 of `builder/ui-spec.md` lists as not yet
+drawn, as further scenarios of `mockups/ui-09-question-cards.html` (the two sign-in-return
+questions belong to item 2's screen); then items 15 and 2 can be marked ruled. The scope lists
+for §§ 1 to 5 are accepted as drafted; amend them as each topic starts.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main: the four new scope lists (`builder/ui-spec.md`) and
-this README.
+no task is `walled`. Uncommitted on main: this session's item 15 rulings across the spec,
+`notes/decisions.md`, the flow, mockups 04 and 09, the status log and this README.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress") — the task

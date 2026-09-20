@@ -220,6 +220,8 @@
   .dlg .opt:hover { border-color: var(--color-accent); background: var(--color-accent-glow); }
   .dlg .row { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.6rem; }
   .dlg .row .sp { flex: 1; }
+  .dlg .row .btn { white-space: nowrap; }
+  .dlg .row.links { margin-top: 0.4rem; gap: 0.8rem; }
   .dlg .lnk { background: none; border: none; color: var(--color-text-3); font-size: 0.72rem; cursor: pointer; text-decoration: underline; }
   .dlg .lnk:hover { color: var(--color-text-2); }
   .dlg .arrow { position: absolute; top: 22px; width: 12px; height: 12px; background: var(--color-elevated); border-left: var(--line-thin) solid var(--color-accent); border-top: var(--line-thin) solid var(--color-accent); }
@@ -386,8 +388,10 @@
     <div class="why" id="dlgWhy"></div>
     <div class="opts" id="dlgOpts"></div>
     <div class="row">
+      <span class="sp"></span><button class="btn" title="Back to the previous card, its answer shown (ruled 2026-09-19)">Back</button><button class="btn">Skip for now</button><button class="btn primary">Next</button>
+    </div>
+    <div class="row links">
       <button class="lnk" id="pauseBtn">Pause</button><button class="lnk" id="exitBtn">Exit to manual</button>
-      <span class="sp"></span><button class="btn">Skip for now</button>
     </div>
   </div>
 

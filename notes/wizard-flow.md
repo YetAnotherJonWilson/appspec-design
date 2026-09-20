@@ -433,7 +433,9 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
     `refTarget`). It is **not** an object-list wrapping one reference sub-field — that reading
     was ruled a reading, not the shape. (See OQ-flow-2 for the field-type list.) The
     decisions.md prompt "does it relate to something you already have?" is shown as in-line
-    help / section header above the reference options, not as a separate question.
+    help / section header above the reference options, not as a separate question. *Browser UI
+    ruling 2026-09-19 (`builder/ui-spec.md` § 1 item 15): the card shows the two reference
+    entries type-free and asks which type on a second card; the option set is unchanged.*
 - **Mutation:** adds a field to the type. If a reference option is chosen, adds a
   typed edge to that DataType. If `enum` is chosen, sub-flows into T9-enum; if
   `file / media`, into **T9-media**; if `a list of …`, into **T9-object**; if

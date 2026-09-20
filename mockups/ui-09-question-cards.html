@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 09 — question cards: a run of small cards, and a wide card for a form</title>
+<style>
+  /* ===== theme tokens (copied from mockup 04) ===== */
+  :root {
+    --color-bg: #08080f; --color-surface: #14141f; --color-surface-2: #1a1a28; --color-elevated: #22222e;
+    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #8585a0;
+    --color-accent: #00e5ff; --color-accent-glow: rgba(0,229,255,0.15); --color-accent-line: rgba(0,229,255,0.3);
+    --color-warn: #ffb547; --color-warn-glow: rgba(255,181,71,0.15);
+    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.2);
+    --color-arrow: #8a8aa6;
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-size-base: 0.9rem; --font-size-sm: 0.78rem; --font-size-xs: 0.68rem;
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+    --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-pill: 99px;
+    --line-thin: 1px; --shadow-card: 0 12px 40px rgba(0,0,0,0.6);
+    --motion-fast: 150ms;
+    --card-w: 340px; --card-w-wide: 600px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { font-family: var(--font-ui); background: var(--color-bg); color: var(--color-text); font-size: var(--font-size-base); line-height: 1.5; display: flex; flex-direction: column; min-width: 1200px; }
+  button, input, select { font: inherit; }
+
+  /* ---- mockup controls (not part of the design) ---- */
+  .knobs { background: #000; border-bottom: 1px dashed #333; padding: 0.4rem 1rem; font-size: 0.72rem; color: #9a9; display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
+  .knobs b { color: #cfc; font-weight: 600; margin-right: 0.3rem; }
+  .knobs label { cursor: pointer; }
+  .knobs .kb { background: #111; border: 1px solid #444; color: #cfc; padding: 0.15rem 0.6rem; border-radius: 4px; cursor: pointer; }
+  .knobs .note { color: #777; max-width: 520px; }
+
+  /* ---- header ---- */
+  .hdr { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); }
+  .hdr .name { font-weight: 600; font-size: 0.95rem; }
+  .hdr .name small { color: var(--color-text-3); font-weight: 400; margin-left: var(--space-2); }
+  .hdr .spacer { flex: 1; }
+  .btn { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); padding: 0.35rem 0.8rem; border-radius: 5px; font-size: var(--font-size-sm); cursor: pointer; }
+  .btn:hover { background: var(--color-elevated); }
+  .btn.primary { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); font-weight: 600; }
+  .btn.primary:disabled { background: var(--color-elevated); color: var(--color-text-3); border-color: var(--color-border); cursor: not-allowed; }
+  .hdr .mode { font-size: 0.72rem; color: var(--color-text-3); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-pill); padding: 0.1rem 0.6rem; }
+  .hdr .mode span { color: var(--color-accent); }
+
+  /* ---- workspace, simplified: the regions of mockup 04, muted while a card is open ---- */
+  .main { flex: 1; display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); position: relative; min-height: 0; }
+  .region { opacity: 0.4; pointer-events: none; border: var(--line-thin) solid transparent; border-radius: var(--radius-lg); transition: opacity var(--motion-fast); }
+  .region.active { opacity: 1; border-color: var(--color-accent); }
+  .left { width: 250px; flex: none; display: flex; flex-direction: column; background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); font-size: var(--font-size-sm); }
+  .sec-h { padding: 0.45rem var(--space-3); background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); display: flex; justify-content: space-between; align-items: center; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .sec-h h3 { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-2); }
+  .region.active .sec-h h3 { color: var(--color-accent); }
+  .sec-b { padding: var(--space-2); }
+  .badge { font-size: var(--font-size-xs); color: var(--color-text-3); }
+  .card { background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 0.4rem 0.55rem; margin-bottom: 0.35rem; }
+  .card .t { font-size: var(--font-size-xs); color: var(--color-text-3); }
+  .card.sel { border-color: var(--color-accent); background: var(--color-accent-glow); }
+  .divider { height: var(--line-thin); background: var(--color-border); }
+  .diagram { flex: 1; display: flex; gap: 1.6rem; align-items: flex-start; background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-3); }
+  .col { width: 180px; flex: none; display: flex; flex-direction: column; }
+  .col.wide { width: 240px; }
+  .tile { background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 0.4rem 0.55rem; margin-bottom: 0.35rem; font-size: var(--font-size-sm); }
+  .tile .t { font-size: var(--font-size-xs); color: var(--color-text-3); }
+  .tile.sel { border-color: var(--color-accent); background: var(--color-accent-glow); }
+  .phone { width: 200px; height: 360px; border: var(--line-thin) solid var(--color-border-2); border-radius: 18px; background: var(--color-bg); padding: 0.8rem; font-size: var(--font-size-xs); color: var(--color-text-3); }
+  .phone .row { border: var(--line-thin) dashed var(--color-border-2); border-radius: 4px; padding: 0.3rem; margin-bottom: 0.4rem; }
+
+  /* ---- the dialog card (style D, ruled) with a wide variant ---- */
+  .dlg { position: absolute; z-index: 6; background: var(--color-elevated); border: var(--line-thin) solid var(--color-accent); border-radius: var(--radius-lg); padding: 0.9rem var(--space-4); box-shadow: var(--shadow-card), 0 0 0 4px var(--color-accent-glow); width: var(--card-w); font-size: 0.82rem; transition: width var(--motion-fast); }
+  .dlg.wide { width: var(--card-w-wide); }
+  .dlg .step { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: 0.25rem; display: flex; justify-content: space-between; }
+  .dlg .step b { color: var(--color-text-2); font-weight: 500; }
+  .dlg .q { font-weight: 600; margin-bottom: var(--space-2); }
+  .dlg .why { color: var(--color-text-3); font-size: 0.72rem; margin-bottom: 0.7rem; line-height: 1.5; }
+  .dlg .opts { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.6rem; }
+  .dlg .opt { border: var(--line-thin) solid var(--color-border); border-radius: 5px; padding: 0.35rem 0.55rem; cursor: pointer; display: flex; justify-content: space-between; gap: 0.5rem; }
+  .dlg .opt small { color: var(--color-text-3); }
+  .dlg .opt:hover, .dlg .opt.on { border-color: var(--color-accent); background: var(--color-accent-glow); }
+  .dlg .opt.esc { border-style: dashed; color: var(--color-text-2); }
+  .dlg .hd { font-size: var(--font-size-xs); color: var(--color-text-3); text-transform: uppercase; letter-spacing: 0.04em; margin: 0.5rem 0 0.2rem; }
+  .dlg input[type=text] { width: 100%; background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); color: var(--color-text); padding: 0.35rem 0.5rem; border-radius: 5px; }
+  .dlg .inline { display: flex; gap: 0.4rem; align-items: center; }
+  .dlg .inline input[type=text] { flex: 1; }
+  .dlg .chip { display: inline-block; border: var(--line-thin) solid var(--color-accent-line); border-radius: var(--radius-pill); padding: 0.1rem 0.55rem; font-size: 0.72rem; margin: 0 0.25rem 0.25rem 0; color: var(--color-text-2); }
+  .dlg .chip.pick { cursor: pointer; border-color: var(--color-border-2); }
+  .dlg .chip.pick:hover { border-color: var(--color-accent); background: var(--color-accent-glow); }
+  .dlg .added { border: var(--line-thin) solid var(--color-border); border-radius: 5px; padding: 0.3rem 0.5rem; margin-bottom: 0.3rem; display: flex; justify-content: space-between; font-size: 0.76rem; }
+  .dlg .added small { color: var(--color-text-3); }
+  .dlg .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; margin-bottom: 0.4rem; }
+  .dlg .grid .opt { flex-direction: column; gap: 0.05rem; }
+  .dlg .grid .opt small { font-size: 0.68rem; line-height: 1.35; }
+  .dlg .row { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.6rem; }
+  .dlg .row.links { margin-top: 0.4rem; gap: 0.8rem; }
+  .dlg .row .sp { flex: 1; }
+  .dlg .row .btn { white-space: nowrap; }
+  .dlg .row .btn:disabled { opacity: 0.35; cursor: default; }
+  .dlg .body { max-height: calc(100vh - 340px); overflow-y: auto; }
+  .dlg .lnk { white-space: nowrap; background: none; border: none; color: var(--color-text-3); font-size: 0.72rem; cursor: pointer; text-decoration: underline; }
+  .dlg .lnk:hover { color: var(--color-text-2); }
+  .dlg .arrow { position: absolute; top: 22px; width: 12px; height: 12px; background: var(--color-elevated); border-left: var(--line-thin) solid var(--color-accent); border-top: var(--line-thin) solid var(--color-accent); }
+  .dlg[data-side="right"] .arrow { left: -7px; transform: rotate(-45deg); }
+  .dlg[data-side="left"] .arrow { right: -7px; transform: rotate(135deg); }
+  .dlg .disc { border-left: 2px solid var(--color-warn); background: var(--color-warn-glow); padding: 0.35rem 0.5rem; font-size: 0.72rem; color: var(--color-text-2); margin: 0.3rem 0 0.5rem; }
+  .dlg .filter { margin-bottom: 0.5rem; }
+  .dlg .scroll { max-height: 220px; overflow-y: auto; padding-right: 2px; }
+</style>
+</head>
+<body>
+
+<div class="knobs">
+  <b>Mockup 09</b>
+  <span><label>scenario
+    <select id="scn">
+      <option value="A">A · declare a network read — six small cards</option>
+      <option value="B">B · choose a component's realization — one wide card</option>
+    </select></label></span>
+  <span><button class="kb" id="prev">◀ back</button> <b id="pos"></b> <button class="kb" id="next">next ▶</button></span>
+  <span><label><input type="checkbox" id="narrow"> force the form card to 340px (compare)</label></span>
+  <span class="note">Both scenarios use the grocery example app from mockup 04. The workspace is simplified; only the region the card points at is lit.</span>
+</div>
+
+<div class="hdr">
+  <div class="name">Grocery list <small>an AT Protocol app</small></div>
+  <div class="spacer"></div>
+  <span class="mode">workflow: <span>dialog</span></span>
+  <span class="badge">jon.bsky.social</span>
+  <button class="btn">☰</button>
+</div>
+
+<div class="main" id="main">
+  <div class="left">
+    <div class="region answers" data-region="answers">
+      <div class="sec-h"><h3>Answers</h3><span class="badge">4</span></div>
+      <div class="sec-b">
+        <div class="card">I want to keep a grocery list I can add things to and tick off<div class="t">answer · 2 requirements</div></div>
+        <div class="card">Show the person their own name and avatar<div class="t">answer · 1 requirement</div></div>
+        <div class="card sel" id="a4">See what people around town are adding to their lists<div class="t">answer · 1 requirement</div></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="region" data-region="requirements">
+      <div class="sec-h"><h3>Requirements</h3><span class="badge">4</span></div>
+      <div class="sec-b">
+        <div class="card">Add an item to my list<div class="t">write · from answer 1</div></div>
+        <div class="card">See my list and tick items off<div class="t">read · from answer 1</div></div>
+        <div class="card">Show my name and avatar<div class="t">read · from answer 2</div></div>
+        <div class="card" id="r4">See what others nearby are adding<div class="t">read · from answer 4</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="diagram">
+    <div class="col region" data-region="data">
+      <div class="sec-h"><h3>Data</h3></div>
+      <div class="sec-b">
+        <div class="tile">Grocery item<div class="t">record · 3 fields</div></div>
+        <div class="tile">Profile<div class="t">app.bsky.actor.profile · read only</div></div>
+        <div class="tile" id="rd" style="display:none">Items nearby<div class="t">read · from the network</div></div>
+      </div>
+    </div>
+    <div class="col region" data-region="components">
+      <div class="sec-h"><h3>Components</h3></div>
+      <div class="sec-b">
+        <div class="tile" id="c1">Item list<div class="t">list · Grocery item</div></div>
+        <div class="tile">Add item<div class="t">form · Grocery item</div></div>
+        <div class="tile">Who I am<div class="t">card · Profile</div></div>
+        <div class="tile" id="c4">Nearby<div class="t">not yet realized</div></div>
+      </div>
+    </div>
+    <div class="col wide region" data-region="views">
+      <div class="sec-h"><h3>Views</h3></div>
+      <div class="sec-b">
+        <div class="phone"><div class="row">Who I am</div><div class="row">Add item</div><div class="row" style="height:120px">Item list</div><div class="row">Nearby</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- the dialog card -->
+  <div class="dlg" id="dlg" data-side="right">
+    <div class="arrow"></div>
+    <div class="step" id="stepLine"></div>
+    <div class="q" id="dlgQ"></div>
+    <div class="why" id="dlgWhy"></div>
+    <div id="dlgBody" class="body"></div>
+    <div class="row btns">
+      <span class="sp"></span><button class="btn" id="back">Back</button><button class="btn" id="skip">Skip for now</button><button class="btn primary" id="ok">Next</button>
+    </div>
+    <div class="row links">
+      <button class="lnk">Pause</button><button class="lnk">Exit to manual</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const dlg = document.getElementById('dlg'), main = document.getElementById('main');
+const opt = (t, s, cls) => `<div class="opt ${cls||''}"><span>${t}</span>${s ? `<small>${s}</small>` : ''}</div>`;
+
+/* ---------- scenario A: declare a network read, one small card per step ---------- */
+const A = [
+  { at: 'r4', region: 'requirements', n: 'Whose records', q: 'Whose grocery items does “See what others nearby are adding” show?',
+    why: 'Your own records are the usual case and need no setup. Anything else is a read the app has to declare.',
+    body: opt('Just this person’s own') + opt('A set of people you can list', 'you name them, or the app keeps the list') + opt('Everyone on the network', 'the app collects them', 'on') + opt('Something worked out from other data') },
+  { at: 'rd', region: 'data', n: 'Who answers', q: 'Who answers this read?',
+    why: 'A read from everyone on the network needs a service that has gathered the records. This is the one part the app cannot do from a single person’s repo.',
+    body: opt('This app’s own service', 'the default; it is generated with the app', 'on') + opt('An outside service', 'you give its address and method') + opt('An existing read', 'none declared yet', 'esc') },
+  { at: 'rd', region: 'data', n: 'What it returns', q: 'What does it return?',
+    why: 'Pick one of the app’s data types. The list grows as you add types.',
+    body: `<div class="hd">Returns</div>` + opt('A list of Grocery item', '', 'on') + opt('One Grocery item') + opt('A list of Profile') + opt('One Profile') },
+  { at: 'rd', region: 'data', n: 'Inputs', q: 'Does the read take a value from the caller?',
+    why: 'An input narrows the read: a record to start from, one value of a field, or a fixed list. Each input also says where its value starts.',
+    body: `<div class="hd">Added so far</div><div class="added"><span>town <small>· one value of Grocery item.town</small></span><small>starts from: this person’s Profile.town</small></div>
+           <div class="hd">Add another</div><div class="inline"><input type="text" placeholder="name"><select><option>one value of a field…</option><option>a record of Grocery item</option><option>a fixed list</option></select></div>` + opt('No more inputs', '', 'esc') },
+  { at: 'rd', region: 'data', n: 'Sort', q: 'How should the rows be sorted?',
+    why: 'Optional. The sort is declared here so every component that shows this read agrees.',
+    body: `<div class="inline"><select><option>Grocery item.added</option><option>Grocery item.name</option><option>Grocery item.town</option></select><select><option>newest first</option><option>oldest first</option></select></div><div style="height:0.4rem"></div>` + opt('No sort', '', 'esc') },
+  { at: 'rd', region: 'data', n: 'Scope', q: 'Keep only records from people this person follows?',
+    why: 'Leave it as “everyone” unless the read should be narrowed to one of this person’s own collections.',
+    body: `<div class="hd">Everyone</div>` + opt('From everyone', 'the default', 'on') + `<div class="hd">Your own collections</div>` + opt('People I follow', 'app.bsky.graph.follow') + opt('People I block', 'app.bsky.graph.block') + `<div class="hd">Shared collections</div>` + opt('A list I keep', 'app.bsky.graph.list') },
+];
+
+/* ---------- scenario B: choose a realization; a wide card, then slot filling ---------- */
+const KINDS = [['List','rows of one type'],['Detail','one record, all fields'],['Form','create or edit a record'],['Table','rows with columns'],['Card','one record, compact'],['Menu','links to views'],['Text','a written block'],['Checklist','rows you tick off'],['Forward / back','page through views'],['Direct','a link to one view']];
+const INLAY = [['Tabbed panel','by inlay.dev · 3 slots'],['Map with pins','by geo.place · 2 slots'],['Photo grid','by pics.app · 1 slot'],['Feed with reactions','by social.kit · 4 slots'],['Carousel','by inlay.dev · 1 slot']];
+const B = [
+  { at: 'c4', region: 'components', wide: true, n: 'Realization', q: 'How should “Nearby” be shown?',
+    why: 'Pick one. The built-in kinds are drawn by the generator. An Inlay component is published by someone else; when it has slots, the next card fills them.',
+    body: `<input type="text" class="filter" placeholder="filter…"><div class="hd">Built in</div><div class="grid">${KINDS.map(k => opt(k[0], k[1])).join('')}</div>
+           <div class="hd">Inlay components</div><div class="scroll"><div class="grid">${INLAY.map((k, i) => opt(k[0], k[1], i === 0 ? 'on' : '')).join('')}</div></div>` + opt('Something not covered yet', 'describe it in your words; the generator leaves a marked gap', 'esc') },
+  { at: 'c4', region: 'components', wide: true, n: 'Slots', q: 'Tabbed panel has three slots. Fill them.',
+    why: 'A slot takes one of this app’s components, or a plain value. The definition says which and how many.',
+    body: `<div class="hd">tabs · an ordered list of components</div><div><span class="chip">Item list ✕</span><span class="chip">Add item ✕</span></div><div><span class="chip pick">+ Who I am</span><span class="chip pick">+ Nearby</span></div>
+           <div class="hd">header · one component, must show one record</div><div><span class="chip pick">+ Who I am</span><span class="chip pick">+ Item list</span><small style="color:var(--color-text-3)"> (a list; the definition asks for one record)</small></div>
+           <div class="hd">title · a value</div><input type="text" value="Around town">` },
+  { at: 'c4', region: 'components', n: 'Confirm', q: 'The “header” slot asks for a component that shows one record. “Who I am” fits.',
+    why: 'The definition states what each slot needs; the wizard checks it against what the component declares. When it cannot tell, it asks you.',
+    body: `<div class="disc">Slotted components leave the view’s top level: Item list and Add item now live inside Tabbed panel.</div>` + opt('That fits', '', 'on') + opt('Change the slot') },
+];
+
+const SC = { A, B };
+let scn = 'A', i = 0;
+function show() {
+  const steps = SC[scn], s = steps[i];
+  document.getElementById('pos').textContent = `${i + 1} / ${steps.length}`;
+  document.querySelectorAll('.region').forEach(r => r.classList.toggle('active', r.dataset.region === s.region));
+  document.getElementById('rd').style.display = scn === 'A' && i >= 1 ? '' : 'none';
+  document.querySelectorAll('.tile.sel, .card.sel').forEach(e => e.classList.remove('sel'));
+  document.getElementById(s.at).classList.add('sel');
+  document.getElementById('stepLine').innerHTML = `<span>${scn === 'A' ? 'Declaring the read' : 'Realizing “Nearby”'}</span><b>${s.n} · ${i + 1} of ${steps.length}</b>`;
+  document.getElementById('dlgQ').textContent = s.q; document.getElementById('dlgWhy').textContent = s.why;
+  document.getElementById('dlgBody').innerHTML = s.body;
+  dlg.classList.toggle('wide', !!s.wide && !document.getElementById('narrow').checked);
+  document.getElementById('ok').textContent = i === steps.length - 1 ? 'Done' : 'Next';
+  document.getElementById('back').disabled = i === 0;
+  place(document.getElementById(s.at));
+}
+function place(el) {
+  const r = el.getBoundingClientRect(), m = main.getBoundingClientRect();
+  const w = dlg.offsetWidth, gap = 14;
+  let left = r.right - m.left + gap, side = 'right';
+  if (left + w > m.width - 8) { left = r.left - m.left - gap - w; side = 'left'; }
+  dlg.dataset.side = side; dlg.style.left = left + 'px';
+  let top = r.top - m.top - 10; top = Math.min(top, m.height - dlg.offsetHeight - 8); dlg.style.top = Math.max(8, top) + 'px';
+  dlg.querySelector('.arrow').style.top = Math.max(12, r.top - m.top - top + 12) + 'px';
+}
+document.getElementById('scn').onchange = e => { scn = e.target.value; i = 0; show(); };
+document.getElementById('next').onclick = document.getElementById('ok').onclick = () => { i = Math.min(i + 1, SC[scn].length - 1); show(); };
+document.getElementById('prev').onclick = document.getElementById('back').onclick = () => { i = Math.max(i - 1, 0); show(); };
+document.getElementById('narrow').onchange = show;
+dlg.addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o) return; o.parentElement.querySelectorAll('.opt').forEach(x => x.classList.remove('on')); o.classList.add('on'); });
+window.addEventListener('resize', show);
+/* #A3 opens scenario A at step 3 (for screenshots) */
+const h = /^#([AB])(\d)$/.exec(location.hash); if (h) { scn = h[1]; i = +h[2] - 1; document.getElementById('scn').value = scn; }
+show();
+</script>
+</body>
+</html>
