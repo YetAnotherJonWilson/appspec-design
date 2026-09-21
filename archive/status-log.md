@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-20 — The last four controls of item 15 drawn and accepted
+
+Drew the four controls item 15 of `builder/ui-spec.md` § 1 had ruled in words but not drawn, as
+scenarios C to F of `mockups/ui-09-question-cards.html`: the lexicon search (two tabs, a typed
+address, a preview with "Adopt this type"), the pre-filled sentence box (before and after the
+cut), the field-type menu with its ten rows and the which-type second card, and the framing and
+name-and-kind questions on the return from sign-in, centred over the muted gallery with the
+held answer. The user accepted all four with their card words. Recorded in `notes/decisions.md`
+2026-09-20; pointers in the spec's items 2 and 15. Item 15 waits only on the New tile question,
+item 2 on the sign-in screen and its failures. No schema, flow or example-run change. Uncommitted.
+
 ### 2026-09-19 (fourth session) — Item 15 of the UI spec: how questions are presented
 
 The user accepted the five scope lists as drafted, to be amended as each topic starts, and chose

@@ -108,6 +108,34 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-19 — Browser UI: the landing page is a half-minute tour of the muted workspace ending on the opening question over it; replaces round eight's ring of example apps; a signed-in visitor still skips straight to the gallery
 - 2026-09-19 (later) — Browser UI: the manual workflow builds too; round six's "the dialog workflow stays the only way to build" was an over-reading of the rejected hand-drawn arrow
 - 2026-09-19 (third) — Browser UI: a question is a run of small cards with a step counter and a Back; a card widens for a list or a form; never points at the inline form; the old builder's lexicon search is a card control; T0 and T1 are asked on the return from sign-in; the field-type menu asks the reference's type on a second card; Inlay components come through search.
+- 2026-09-20 — Browser UI: the last four controls of item 15 drawn and accepted as scenarios C to F of mockup 09, their card words included; item 15 waits only on the New tile question, item 2 on the sign-in screen and its failures
+
+## 2026-09-20 — Browser UI: the last four controls drawn and accepted
+
+The third 2026-09-19 ruling left item 15 of `builder/ui-spec.md` § 1 at _outline_ until four
+controls were drawn: the lexicon search card, the pre-filled sentence box, the field-type
+menu's second card, and the two questions asked on the return from sign-in. All four were drawn
+as scenarios C to F of `mockups/ui-09-question-cards.html` and the user accepted them as drawn,
+each card's words included.
+
+Accepted: the lexicon search as a wide card with the old builder's two tabs (search by name or
+address with results as you type; browse popular by category and sort), a typed address with
+Look up below, then a preview of the type's fields whose button reads "Adopt this type". The
+pre-filled sentence box with the answer quoted above it. The field-type menu as ten fixed rows
+in a small card, then "Which type does it point to?" with the type being edited shown as
+"another one of these", then required or optional. The two opening questions as a centred card
+over the muted gallery with the held answer shown on both, no workflow chip and no pause or
+exit links; the framing question skippable, the name-and-kind card not, its button "Open the
+workspace".
+
+Accepted at that width only. Item 15 stays _outline_ on one point: where a signed-in person
+starting from the gallery's New tile meets the framing and name questions. Item 2 stays
+_outline_ on the sign-in screen's own look and its failure cases.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 2 and 15 — done 2026-09-20.
+- Nothing in `schema/v0.md` or `notes/wizard-flow.md`.
 
 ## 2026-05-16 — Artifact store: separate private repo
 

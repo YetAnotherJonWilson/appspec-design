@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UI mockup 09 — question cards: a run of small cards, and a wide card for a form</title>
+<title>UI mockup 09 — question cards: a run of small cards, a wide card for a form, and the four controls drawn after</title>
 <style>
   /* ===== theme tokens (copied from mockup 04) ===== */
   :root {
@@ -106,6 +106,45 @@
   .dlg .disc { border-left: 2px solid var(--color-warn); background: var(--color-warn-glow); padding: 0.35rem 0.5rem; font-size: 0.72rem; color: var(--color-text-2); margin: 0.3rem 0 0.5rem; }
   .dlg .filter { margin-bottom: 0.5rem; }
   .dlg .scroll { max-height: 220px; overflow-y: auto; padding-right: 2px; }
+  .dlg textarea { width: 100%; background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); color: var(--color-text); padding: 0.4rem 0.5rem; border-radius: 5px; font: inherit; line-height: 1.45; resize: vertical; min-height: 3.6em; }
+  .dlg textarea.focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-glow); }
+  .dlg .quote { color: var(--color-text-3); font-size: 0.72rem; margin-bottom: 0.4rem; }
+  .dlg .quote i { color: var(--color-text-2); }
+  .dlg .tabs { display: flex; gap: 0; border-bottom: var(--line-thin) solid var(--color-border); margin-bottom: 0.5rem; }
+  .dlg .tab { background: none; border: none; border-bottom: 2px solid transparent; color: var(--color-text-3); padding: 0.25rem 0.7rem; cursor: pointer; font-size: 0.78rem; }
+  .dlg .tab.on { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+  .dlg .pills { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.4rem; }
+  .dlg .pill { border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-pill); padding: 0.05rem 0.5rem; font-size: 0.7rem; color: var(--color-text-2); cursor: pointer; }
+  .dlg .pill.on { border-color: var(--color-accent); background: var(--color-accent-glow); color: var(--color-text); }
+  .dlg .pill small { color: var(--color-text-3); }
+  .dlg .sortrow { display: flex; gap: 0.5rem; align-items: center; font-size: 0.72rem; color: var(--color-text-3); margin-bottom: 0.4rem; }
+  .dlg .sortrow select { background: var(--color-surface); color: var(--color-text-2); border: var(--line-thin) solid var(--color-border-2); border-radius: 4px; font-size: 0.72rem; padding: 0.1rem 0.3rem; }
+  .dlg .res { border: var(--line-thin) solid var(--color-border); border-radius: 5px; padding: 0.35rem 0.55rem; margin-bottom: 0.3rem; cursor: pointer; }
+  .dlg .res:hover, .dlg .res.on { border-color: var(--color-accent); background: var(--color-accent-glow); }
+  .dlg .res .nsid { font-family: ui-monospace, Menlo, monospace; font-size: 0.74rem; color: var(--color-text); }
+  .dlg .res .nsid .cat { font-family: var(--font-ui); font-size: 0.66rem; color: var(--color-text-3); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-pill); padding: 0 0.4rem; margin-left: 0.35rem; }
+  .dlg .res .d { font-size: 0.72rem; color: var(--color-text-2); }
+  .dlg .res .st { font-size: 0.66rem; color: var(--color-text-3); }
+  .dlg .more { background: none; border: none; color: var(--color-text-3); font-size: 0.72rem; text-decoration: underline; cursor: pointer; padding: 0.2rem 0; }
+  .dlg table.fields { width: 100%; border-collapse: collapse; font-size: 0.74rem; margin-bottom: 0.4rem; }
+  .dlg table.fields th { text-align: left; font-weight: 500; color: var(--color-text-3); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.15rem 0.4rem; border-bottom: var(--line-thin) solid var(--color-border); }
+  .dlg table.fields td { padding: 0.25rem 0.4rem; border-bottom: var(--line-thin) solid var(--color-border); color: var(--color-text-2); }
+  .dlg table.fields td:first-child { color: var(--color-text); font-family: ui-monospace, Menlo, monospace; font-size: 0.72rem; }
+  .dlg .held { border: var(--line-thin) dashed var(--color-border-2); border-radius: 5px; padding: 0.3rem 0.5rem; font-size: 0.72rem; color: var(--color-text-3); margin-bottom: 0.6rem; }
+  .dlg .held i { color: var(--color-text-2); }
+  .dlg .lbl { font-size: 0.72rem; color: var(--color-text-3); margin: 0.4rem 0 0.15rem; }
+  .dlg.centered { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); }
+  .dlg.centered .arrow { display: none; }
+
+  /* ---- the gallery, muted, behind scenario F (from mockup 06 screen 3) ---- */
+  .gallery { flex: 1; display: none; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); align-content: start; opacity: 0.35; pointer-events: none; padding: var(--space-3); }
+  .gallery .gt { height: 150px; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); padding: var(--space-3); font-size: var(--font-size-sm); display: flex; flex-direction: column; justify-content: flex-end; }
+  .gallery .gt.new { border-style: dashed; border-color: var(--color-accent-line); color: var(--color-accent); justify-content: center; align-items: center; font-size: 1rem; }
+  .gallery .gt .t { font-size: var(--font-size-xs); color: var(--color-text-3); }
+  .main.f .diagram, .main.f .left { display: none; }
+  .main.f .gallery { display: grid; }
+  body.f .hdr .mode, .main.f .dlg .row.links { display: none; }
+  .main.f .dlg[data-noskip] #skip { display: none; }
 </style>
 </head>
 <body>
@@ -116,14 +155,18 @@
     <select id="scn">
       <option value="A">A · declare a network read — six small cards</option>
       <option value="B">B · choose a component's realization — one wide card</option>
+      <option value="C">C · adopt a data type already out on the network — the lexicon search</option>
+      <option value="D">D · an action's verb and object — the pre-filled sentence box</option>
+      <option value="E">E · add a field — the field-type menu and its second card</option>
+      <option value="F">F · after sign-in, before the gallery — the two opening questions</option>
     </select></label></span>
   <span><button class="kb" id="prev">◀ back</button> <b id="pos"></b> <button class="kb" id="next">next ▶</button></span>
   <span><label><input type="checkbox" id="narrow"> force the form card to 340px (compare)</label></span>
-  <span class="note">Both scenarios use the grocery example app from mockup 04. The workspace is simplified; only the region the card points at is lit.</span>
+  <span class="note">All scenarios use the grocery example app from mockup 04. The workspace is simplified; only the region the card points at is lit. C to F draw the four controls item 15 listed as ruled in words but undrawn.</span>
 </div>
 
 <div class="hdr">
-  <div class="name">Grocery list <small>an AT Protocol app</small></div>
+  <div class="name" id="hdrName">Grocery list <small>an AT Protocol app</small></div>
   <div class="spacer"></div>
   <span class="mode">workflow: <span>dialog</span></span>
   <span class="badge">jon.bsky.social</span>
@@ -144,9 +187,9 @@
     <div class="region" data-region="requirements">
       <div class="sec-h"><h3>Requirements</h3><span class="badge">4</span></div>
       <div class="sec-b">
-        <div class="card">Add an item to my list<div class="t">write · from answer 1</div></div>
+        <div class="card" id="r1">Add an item to my list<div class="t">write · from answer 1</div></div>
         <div class="card">See my list and tick items off<div class="t">read · from answer 1</div></div>
-        <div class="card">Show my name and avatar<div class="t">read · from answer 2</div></div>
+        <div class="card" id="r3">Show my name and avatar<div class="t">read · from answer 2</div></div>
         <div class="card" id="r4">See what others nearby are adding<div class="t">read · from answer 4</div></div>
       </div>
     </div>
@@ -156,8 +199,8 @@
     <div class="col region" data-region="data">
       <div class="sec-h"><h3>Data</h3></div>
       <div class="sec-b">
-        <div class="tile">Grocery item<div class="t">record · 3 fields</div></div>
-        <div class="tile">Profile<div class="t">app.bsky.actor.profile · read only</div></div>
+        <div class="tile" id="d1">Grocery item<div class="t">record · 3 fields</div></div>
+        <div class="tile" id="pf">Profile<div class="t">app.bsky.actor.profile · read only</div></div>
         <div class="tile" id="rd" style="display:none">Items nearby<div class="t">read · from the network</div></div>
       </div>
     </div>
@@ -176,6 +219,11 @@
         <div class="phone"><div class="row">Who I am</div><div class="row">Add item</div><div class="row" style="height:120px">Item list</div><div class="row">Nearby</div></div>
       </div>
     </div>
+  </div>
+
+  <div class="gallery">
+    <div class="gt new">+ New app</div>
+    <div class="gt">Your first app<div class="t">being started from your answer</div></div>
   </div>
 
   <!-- the dialog card -->
@@ -239,22 +287,97 @@ const B = [
     body: `<div class="disc">Slotted components leave the view’s top level: Item list and Add item now live inside Tabbed panel.</div>` + opt('That fits', '', 'on') + opt('Change the slot') },
 ];
 
-const SC = { A, B };
+
+/* ---------- scenario C: adopt a type already out on the network — the lexicon search card ---------- */
+const RES = [
+  ['app.bsky.actor.profile','social','A person’s display name, description, avatar and banner','3,180,000 users (7d) · 41,200,000 events'],
+  ['fm.teal.alpha.actor.profile','music','A listener’s profile on teal.fm','18,400 users (7d) · 240,000 events'],
+  ['app.bsky.actor.status','social','A short live status a person sets on their account','96,000 users (7d) · 1,900,000 events'],
+  ['com.whtwnd.blog.entry','writing','A long-form blog post','5,100 users (7d) · 82,000 events'],
+];
+const res = (r, on) => `<div class="res ${on ? 'on' : ''}"><div class="nsid">${r[0]}<span class="cat">${r[1]}</span></div><div class="d">${r[2]}</div><div class="st">${r[3]}</div></div>`;
+const searchTab = (tab) => `<div class="tabs"><button class="tab ${tab === 's' ? 'on' : ''}">Search</button><button class="tab ${tab === 'p' ? 'on' : ''}">Browse popular</button></div>`;
+const C = [
+  { at: 'r3', region: 'requirements', n: 'Which thing', q: 'What thing in the app does “Show my name and avatar” involve?',
+    why: 'An existing one, something new, or something someone has already published on the network. Adopting a published type means your app reads and writes the same records as theirs.',
+    body: `<div class="hd">Already in this app</div>` + opt('Grocery item', 'record · 3 fields') + `<div class="hd">Or</div>` + opt('Something new', 'you describe it, field by field') + opt('Something already out on the network', 'find a published type and adopt it', 'on') },
+  { at: 'pf', region: 'data', wide: true, n: 'Find it', q: 'Find the published type.',
+    why: 'Search by name or by its address on the network, or browse what people are using most. Pick a result to see its fields before adopting it.',
+    body: searchTab('s') + `<input type="text" class="filter" value="profile"><div class="scroll">` + RES.map((r, i) => res(r, i === 0)).join('') + `</div>
+           <div class="lbl">Or type its address directly</div><div class="inline"><input type="text" placeholder="app.bsky.actor.profile"><button class="btn">Look up</button></div>` },
+  { at: 'pf', region: 'data', wide: true, n: 'Find it', num: 2, q: 'Find the published type.',
+    why: 'The same step on its other tab: browse the most-used types, narrowed by category and sorted. The counts come from the network’s statistics service.',
+    body: searchTab('p') + `<div class="pills"><span class="pill">all</span><span class="pill on">social <small>212</small></span><span class="pill">music <small>31</small></span><span class="pill">writing <small>27</small></span><span class="pill">photos <small>19</small></span><span class="pill">events <small>12</small></span><span class="pill">other <small>340</small></span></div>
+           <div class="sortrow">sort by <select><option>most users</option><option>most events</option><option>name</option></select></div><div class="scroll">` + res(RES[0], true) + res(RES[2]) + res(['app.bsky.feed.post','social','A post in a feed','2,900,000 users (7d) · 38,000,000 events']) + res(['app.bsky.graph.follow','social','One account following another','2,400,000 users (7d) · 22,000,000 events']) + `</div><button class="more">Show more (208 remaining)</button>` },
+  { at: 'pf', region: 'data', wide: true, n: 'Adopt it', num: 3, okText: 'Adopt this type', q: 'app.bsky.actor.profile — a person’s display name, description, avatar and banner.',
+    why: 'Its fields are set by the published definition, so you will not author any. When you place a component that shows a Profile you pick which of these it uses.',
+    body: `<div class="res on"><div class="nsid">app.bsky.actor.profile<span class="cat">social</span></div><div class="st">3,180,000 users (7d) · 41,200,000 events · one record per person</div></div>
+           <table class="fields"><tr><th>field</th><th>type</th><th></th></tr>
+           <tr><td>displayName</td><td>text</td><td>optional</td></tr><tr><td>description</td><td>text</td><td>optional</td></tr><tr><td>avatar</td><td>picture</td><td>optional</td></tr><tr><td>banner</td><td>picture</td><td>optional</td></tr><tr><td>pinnedPost</td><td>a reference to a post</td><td>optional</td></tr><tr><td>createdAt</td><td>date</td><td>optional</td></tr></table>` },
+];
+
+/* ---------- scenario D: the verb and object of an action — the pre-filled sentence box, before and after ---------- */
+const D = [
+  { at: 'r1', region: 'requirements', n: 'Verb and object', num: 1, of: 1, q: 'Cut this down to the action and what it acts on.',
+    why: 'Your answer is kept as you wrote it. This names the one action the app has to support, in your own words; correct them if they are not quite right.',
+    body: `<div class="quote">from your answer: <i>“I want to keep a grocery list I can add things to and tick off”</i></div><textarea class="focus">I want to keep a grocery list I can add things to and tick off</textarea>` },
+  { at: 'r1', region: 'requirements', n: 'Verb and object', num: 1, of: 1, q: 'Cut this down to the action and what it acts on.',
+    why: 'The same card a moment later: the person has deleted the rest and kept the words that name the action. Next records it.',
+    body: `<div class="quote">from your answer: <i>“I want to keep a grocery list I can add things to and tick off”</i></div><textarea class="focus">add things to a grocery list</textarea>` },
+];
+
+/* ---------- scenario E: add a field — name, the ten-row type menu, which type on a second card, required or optional ---------- */
+const TYPES = [['Text',''],['Number',''],['Yes or no',''],['Date',''],['One of a fixed set of values','a status, a category'],['A file or picture','uploaded, or a link'],['A list of smaller records','each with its own fields'],['A reference to an outside catalogue','a book, a film, a place'],['A reference to another data type','one record of another kind, or of this kind'],['A list of references to another data type','several such records']];
+const E = [
+  { at: 'd1', region: 'data', n: 'Field name', q: 'What’s something you’d record about a Grocery item?',
+    why: 'One field at a time. A Grocery item already has a name, a quantity and a tick.',
+    body: `<input type="text" value="Goes with">` + `<div style="height:0.4rem"></div>` + opt('No more fields', '', 'esc') },
+  { at: 'd1', region: 'data', n: 'Field type', q: 'What kind of thing is “Goes with”?',
+    why: 'Ten kinds. The last two link this record to another; the next card asks which type.',
+    body: `<div class="opts">` + TYPES.map((t, i) => opt(t[0], t[1], i === 8 ? 'on' : '')).join('') + `</div>` },
+  { at: 'd1', region: 'data', n: 'Which type', q: 'Which type does “Goes with” point to?',
+    why: 'One record of that type. A record can point to another of its own kind, so an item can name the item it is usually bought with.',
+    body: opt('Grocery item', 'another one of these', 'on') + opt('Profile', 'app.bsky.actor.profile') },
+  { at: 'd1', region: 'data', n: 'Required', q: 'Must every Grocery item have a “Goes with”, or is it optional?',
+    why: 'Required fields have to be filled in before a record is saved.',
+    body: opt('Every one must have it') + opt('Optional', '', 'on') },
+];
+
+/* ---------- scenario F: the return from sign-in, before the gallery — the framing question, then the archetype with the app's name ---------- */
+const held = `<div class="held">Your answer, waiting: <i>“A grocery list I can add things to and tick off”</i></div>`;
+const F = [
+  { centered: true, n: 'Before your first app', q: 'Is keeping and showing data in people’s repos the heart of this app, or a smaller part of it?',
+    why: 'This wizard builds the part of an app that keeps data in AT Protocol repos and lets people see and act on it. The closer that is to the heart of your app, the more it builds for you; the rest is yours to write. Your answer here is only for you; nothing is recorded.',
+    body: held + opt('The heart of it', '', 'on') + opt('One of several parts') + opt('A small feature on the side') },
+  { centered: true, noskip: true, n: 'Name and kind', okText: 'Open the workspace', q: 'What is the app called, and what kind of app is it?',
+    why: 'The name is yours to change later. The kind sets how the wizard asks its questions: about things people do, things they look up, or both. Neither can be skipped.',
+    body: held + `<div class="lbl">Name</div><input type="text" placeholder="Grocery list"><div class="lbl">One line about it (optional)</div><input type="text" placeholder="A list I keep on my phone and tick off in the shop">
+           <div class="hd">Kind</div>` + opt('Mainly something people do', 'add, tick off, post, book', 'on') + opt('Mainly something people learn or look up', 'read, browse, find') + opt('Both matter') },
+];
+
+const SC = { A, B, C, D, E, F };
 let scn = 'A', i = 0;
+const TITLE = { A: 'Declaring the read', B: 'Realizing “Nearby”', C: 'Attaching a data type to “Show my name and avatar”', D: 'Defining “Add an item to my list”', E: 'Adding a field to Grocery item', F: 'Signed in as jon.bsky.social' };
 function show() {
   const steps = SC[scn], s = steps[i];
+  const num = s.num || i + 1, of = s.of || Math.max(...steps.map((x, k) => x.num || k + 1));
   document.getElementById('pos').textContent = `${i + 1} / ${steps.length}`;
+  main.classList.toggle('f', scn === 'F'); document.body.classList.toggle('f', scn === 'F');
+  if (s.noskip) dlg.dataset.noskip = ''; else delete dlg.dataset.noskip;
+  document.getElementById('hdrName').innerHTML = scn === 'F' ? 'AppSpec wizard' : 'Grocery list <small>an AT Protocol app</small>';
   document.querySelectorAll('.region').forEach(r => r.classList.toggle('active', r.dataset.region === s.region));
   document.getElementById('rd').style.display = scn === 'A' && i >= 1 ? '' : 'none';
+  document.getElementById('pf').style.display = scn === 'C' && i < 1 ? 'none' : '';
   document.querySelectorAll('.tile.sel, .card.sel').forEach(e => e.classList.remove('sel'));
-  document.getElementById(s.at).classList.add('sel');
-  document.getElementById('stepLine').innerHTML = `<span>${scn === 'A' ? 'Declaring the read' : 'Realizing “Nearby”'}</span><b>${s.n} · ${i + 1} of ${steps.length}</b>`;
+  if (s.at) document.getElementById(s.at).classList.add('sel');
+  document.getElementById('stepLine').innerHTML = `<span>${TITLE[scn]}</span><b>${s.n} · ${num} of ${of}</b>`;
   document.getElementById('dlgQ').textContent = s.q; document.getElementById('dlgWhy').textContent = s.why;
   document.getElementById('dlgBody').innerHTML = s.body;
   dlg.classList.toggle('wide', !!s.wide && !document.getElementById('narrow').checked);
-  document.getElementById('ok').textContent = i === steps.length - 1 ? 'Done' : 'Next';
+  dlg.classList.toggle('centered', !!s.centered);
+  document.getElementById('ok').textContent = s.okText || (i === steps.length - 1 ? 'Done' : 'Next');
   document.getElementById('back').disabled = i === 0;
-  place(document.getElementById(s.at));
+  if (s.centered) { dlg.style.left = ''; dlg.style.top = ''; } else place(document.getElementById(s.at));
 }
 function place(el) {
   const r = el.getBoundingClientRect(), m = main.getBoundingClientRect();
@@ -272,7 +395,7 @@ document.getElementById('narrow').onchange = show;
 dlg.addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o) return; o.parentElement.querySelectorAll('.opt').forEach(x => x.classList.remove('on')); o.classList.add('on'); });
 window.addEventListener('resize', show);
 /* #A3 opens scenario A at step 3 (for screenshots) */
-const h = /^#([AB])(\d)$/.exec(location.hash); if (h) { scn = h[1]; i = +h[2] - 1; document.getElementById('scn').value = scn; }
+const h = /^#([A-F])(\d)$/.exec(location.hash); if (h) { scn = h[1]; i = +h[2] - 1; document.getElementById('scn').value = scn; }
 show();
 </script>
 </body>

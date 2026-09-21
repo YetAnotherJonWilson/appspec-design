@@ -61,9 +61,11 @@ landing in the empty workspace; landing on the most recent unfinished app.
 header or card link. The person gives a handle or PDS address, then approves on their PDS. An
 answer given on the landing page is held through the trip to the PDS and back. On the return,
 a person who answered the opening question is asked the framing question and the archetype with
-the app's name (item 15) before the gallery opens; a returning person goes straight to it. Open: what the screen itself looks like (wireframe A's second step in
-`mockups/ui-05-landing-login.html` is the only drawing); what happens on a handle that does not
-resolve, a refused approval, or a failed return from the PDS.
+the app's name (item 15) before the gallery opens; a returning person goes straight to it. Those
+two questions are drawn as scenario F of `mockups/ui-09-question-cards.html`. Open: what the
+sign-in screen itself looks like (wireframe A's second step in `mockups/ui-05-landing-login.html`
+is the only drawing); what happens on a handle that does not resolve, a refused approval, or a
+failed return from the PDS.
 
 **3. Gallery — outline.** Drawn as screen 3 of `mockups/ui-06-landing.html` (wireframe D2 of
 `mockups/ui-05-landing-login.html`). Shown after sign-in, and the home of anyone who arrives
@@ -174,8 +176,9 @@ answer and a requirement the line loops through a gutter at the left edge of the
 never crosses the box's border.
 
 **15. How each kind of question is presented — outline.** Every control is ruled in words
-(2026-09-19); four are not yet drawn, listed at the end. It becomes _ruled_ when those four are
-drawn and the New tile question below is settled. Each question's words are decided per question
+(2026-09-19) and every control is drawn and accepted (2026-09-20, the last four as scenarios C
+to F of `mockups/ui-09-question-cards.html`). It becomes _ruled_ when the New tile question
+below is settled. Each question's words are decided per question
 as its card is drawn. The wizard flow (`notes/wizard-flow.md`) already types every
 question by one of four response modes: a choice from a list, free text, words picked out of the
 person's own earlier text, and a sub-flow. Read across its twenty-one templates and four
@@ -192,7 +195,8 @@ sub-templates, the card needs these controls:
 - words picked from the person's own answer (the flow's select-from-prior-text): the verb and
   object of an action, a plan, a name. Ruled 2026-09-19: a text box pre-filled with the sentence,
   which the person cuts down to the words they mean and may correct; one control everywhere,
-  keyboard-friendly. Rejected: highlighting words in the quoted sentence; tapping word chips.
+  keyboard-friendly. Drawn as scenario D of `mockups/ui-09-question-cards.html`, the answer
+  quoted above the box. Rejected: highlighting words in the quoted sentence; tapping word chips.
 - a repeated entry with "add another?": fields, enum values, authorities, views, a read's inputs.
   Ruled 2026-09-19: one card for the whole loop, listing what has been added so far above the
   entry row, with "no more" as the escape (`mockups/ui-09-question-cards.html`, scenario A, the
@@ -204,7 +208,8 @@ sub-templates, the card needs these controls:
   builder's data panel: search by name or NSID with suggestions as you type, or browse popular
   types by category and sort, then a preview of the type's fields before adopting it; an NSID can
   also be typed directly. The flow's capture of the NSID is filled by this control, so the flow
-  itself does not change. Not yet drawn.
+  itself does not change. Drawn as scenario C of `mockups/ui-09-question-cards.html`: a wide
+  card with the two tabs, then a preview card whose primary button reads "Adopt this type".
 - an escape beside the options: neither, both, that's everything, nothing else, skip for now.
   Skip for now is drawn as a button in the card's bottom row.
 
@@ -228,8 +233,10 @@ the item will land in (data for "is this a thing you keep several of?", answers 
 intent). The two questions that come before any item — the framing question (T0, advisory) and
 the archetype with the app's name (T1) — are asked on the return from sign-in, before the
 gallery opens, for a person who came in through the landing page's opening question (item 1).
-Not drawn. Open: where a signed-in person who starts a new app from the gallery's New tile
-meets the same two questions.
+Drawn as scenario F of `mockups/ui-09-question-cards.html`: a centred card over the muted
+gallery, the held answer shown on both cards, no workflow chrome, the framing question
+skippable and the name-and-kind card not. Open: where a signed-in person who starts a new app
+from the gallery's New tile meets the same two questions.
 
 Ruled 2026-09-19, the two menus that grow: the field-type menu is ten fixed rows, the eight
 kinds plus "a reference to another data type" and "a list of references to another data type";
@@ -237,8 +244,9 @@ picking either asks a second card for which type, listing the app's types with t
 edited shown as "another one of these". The realization menu shows the ten built-in kinds as
 tiles with a filter above them (scenario B); the Inlay components below are reached through the
 search-with-preview control, the same control as the lexicon search, since their number is
-network-sized. Not yet drawn: the lexicon search card; the pre-filled sentence box; the
-second card of the field-type menu; the two questions on the return from sign-in.
+network-sized. The field-type menu and its second card are drawn as scenario E of
+`mockups/ui-09-question-cards.html` (name, the ten rows, which type, required or optional).
+The words on the cards of scenarios C to F are accepted as drawn (2026-09-20).
 
 **16. The three workflows — ruled.** The dialog workflow is the default: the wizard asks, the
 person answers, the map fills. The manual workflow is opened by choice and builds too: clicking
