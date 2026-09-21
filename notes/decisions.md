@@ -109,6 +109,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-19 (later) — Browser UI: the manual workflow builds too; round six's "the dialog workflow stays the only way to build" was an over-reading of the rejected hand-drawn arrow
 - 2026-09-19 (third) — Browser UI: a question is a run of small cards with a step counter and a Back; a card widens for a list or a form; never points at the inline form; the old builder's lexicon search is a card control; T0 and T1 are asked on the return from sign-in; the field-type menu asks the reference's type on a second card; Inlay components come through search.
 - 2026-09-20 — Browser UI: the last four controls of item 15 drawn and accepted as scenarios C to F of mockup 09, their card words included; item 15 waits only on the New tile question, item 2 on the sign-in screen and its failures
+- 2026-09-21 — Browser UI: the gallery's New tile opens the same two cards as the return from sign-in (scenario F unchanged, no held answer); item 15 ruled
+- 2026-09-21 (later) — Browser UI: the sign-in card adapted from the old builder's dialog; heading "Sign in to save your app in your own repo."; handle only; "Continue without signing in" kept as the card's escape with local browser storage; three failure cases as one sentence under the box; drawn as scenes 9 to 11 of mockup 08 and accepted
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -5780,3 +5782,85 @@ since a ruled item in this spec is one a worker can build from without inventing
 - `notes/wizard-flow.md` T9 presentation remark — a pointer added 2026-09-19.
 - `notes/wizard-flow.md`: nothing now; a retract event may follow from topic 3.
 - Nothing in `schema/v0.md`.
+
+## 2026-09-21 — Browser UI: the New tile opens scenario F unchanged; item 15 ruled
+
+The one open point left on item 15 of `builder/ui-spec.md` § 1 was where a signed-in person who
+starts a new app from the gallery's New tile meets the framing question and the name-and-kind
+question. The landing path asks them on the return from sign-in, before the gallery opens, as
+scenario F of `mockups/ui-09-question-cards.html`: a centred card over the muted gallery, no
+workflow chrome, the framing question skippable and the name-and-kind card not.
+
+Ruled: the New tile opens the same two cards in the same place, unchanged. The only difference
+is that no held answer is shown above them, since a signed-in person asked nothing on the
+landing page. One presentation serves both entry paths and no new drawing is needed.
+
+Item 15 is now _ruled_. Item 5's "except item 15" qualifier and item 3's open point about the
+New tile are closed by the same ruling.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 3, 5 and 15 — done 2026-09-21.
+- Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
+
+## 2026-09-21 (later) — Browser UI: the sign-in card, the continue-without choice, and its failures
+
+The step 2 card of mockups 05 and 06 was headed "Where should this app live?". The user
+rejected the heading: it does not say that it is asking for a sign-in, and the repo holds the
+app's document, not the app, which is deployed elsewhere. No other sign-in screen existed in the
+new mockups; the old builder has a login dialog in two views (three choices: sign in with a
+handle, create an account, continue without logging in; then a handle box with an error line).
+
+Ruled, adapting that dialog to the card design as one card: the heading reads "Sign in to save
+your app in your own repo." The hint under it is one line: "Or continue without signing in,
+and your app is saved locally in this browser's storage." A longer hint explaining the repo and
+deployment was rejected. The box asks for the handle only;
+sign-in needs nothing else, and "or PDS address" is dropped. "Continue without signing in" is
+kept: the user polled potential users of the old builder and they liked it very much; the app is
+then kept in the browser's local storage as the old builder does. It sits on the same card as
+its escape, in the bottom row beside Sign in, so there is still one dialog. Back stays, for a
+person who wants to reword the first answer before signing in, as a lone arrow at the left of
+the row so the three fit in the card's width; a "Back" word button overflowed. The line above
+the heading ("Your first app", "Step 2 · sign in") is dropped as unnecessary. The card does
+not repeat the landing-page answer: it sits in the Answers column of the muted workspace
+behind the card, marked as waiting, and stays there through sign-in or continue-without. A
+"Your answer, waiting" line on the card was rejected. "New to
+atproto? Make an account first" stays as a link under the box.
+
+Ruled, the three failure cases (a handle that does not resolve, a refused approval on the PDS, a
+failed return from the PDS): the same card comes back with one plain sentence under the box
+saying what went wrong, the handle still in the box, ready to retry or to continue without
+signing in; the landing-page answer stays in the Answers column throughout.
+
+Drawn first as scenario G of `mockups/ui-09-question-cards.html` over a simplified
+workspace, then moved (same session) into `mockups/ui-08-landing-tour.html` as scene 9, the
+scene after the opening question, so the card has the question card's place and style and the
+workspace behind it is the tour's own layout with the demo app's content removed: the answer
+just given in Answers marked as waiting, empty notes in the repo, appview and components
+regions, and the App Preview at tablet width showing the new app with only its own Log in
+button. Scenario G of mockup 09 now frames that scene. Its state buttons show the three
+failures. The cyan region borders of the tour go, since no region is lit at rest in the working
+page. Also ruled: "Sign in to skip this" on the question, and the header's Sign in, open the
+same card with Answers empty, and after sign-in that person lands on the gallery of mockup 06,
+screen 3, as item 2 already said of a returning person. And "Continue without signing in"
+stays in the workspace: the two questions before any item (the framing question, then name
+and kind) follow as the same centred cards over the same muted workspace, the answer already in
+Answers, and only then does the dialog card move beside a region for the first real question;
+drawn as scenes 10 and 11. The user was explicit that this rules nothing about where the
+signed-in path lands after those two questions; item 3's open point stays open. The user
+accepted scenes 9 to 11 as drawn, words included (2026-09-21). Open, recorded on item 2:
+what the gallery and header show for a person who continued without signing in; whether
+browser-kept apps move to the repo on a later sign-in. For that second point, the old builder's
+behaviour is now recorded on the item: it keeps one project in the browser and does not move
+it; after sign-in it shows the repo's projects with an unsaved-changes warning and leaves the
+save to the person.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 2 (rewritten as current state) and item 15's note on the
+  continue-without path — done 2026-09-21; item 3 gains the not-signed-in gallery question
+  when it is taken up.
+- `mockups/ui-08-landing-tour.html` scenes 9, 10 and 11 — drawn 2026-09-21; mockup 09's
+  scenario G frames them.
+- `mockups/ui-05-landing-login.html` and `mockups/ui-06-landing.html` step 2 — reworded 2026-09-21.
+- Nothing in `notes/wizard-flow.md` or `schema/v0.md`.

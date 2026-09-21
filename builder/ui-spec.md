@@ -57,15 +57,49 @@ person who is not signed in arrives. Rejected: the question ringed by example-ap
 (`mockups/ui-06-landing.html` screen 1, the earlier ruling); a pitch page with a sign-in card;
 landing in the empty workspace; landing on the most recent unfinished app.
 
-**2. Sign-in — outline.** Reached as step 2 after the question, or at once from the landing
-header or card link. The person gives a handle or PDS address, then approves on their PDS. An
-answer given on the landing page is held through the trip to the PDS and back. On the return,
-a person who answered the opening question is asked the framing question and the archetype with
-the app's name (item 15) before the gallery opens; a returning person goes straight to it. Those
-two questions are drawn as scenario F of `mockups/ui-09-question-cards.html`. Open: what the
-sign-in screen itself looks like (wireframe A's second step in `mockups/ui-05-landing-login.html`
-is the only drawing); what happens on a handle that does not resolve, a refused approval, or a
-failed return from the PDS.
+**2. Sign-in — outline.** Reached as step 2 after the opening question, or at once from the
+landing header's Sign in or the question card's "Sign in to skip this". One card, in the place
+and style of the opening question's card, adapted from the old builder's login dialog; drawn as
+scene 9 of `mockups/ui-08-landing-tour.html`, the scene after the question, with scenario G of
+mockup 09 framing the same scene and step 2 of mockups 05 and 06 reworded to match. Scenes 9
+to 11 are accepted as drawn, words included.
+
+The card. Heading: "Sign in to save your app in your own repo." One-line hint:
+"Or continue without signing in, and your app is saved locally in this browser's storage." One
+box, labelled "Your handle", since a handle is all sign-in needs; the PDS-address wording is
+dropped. Under the box: "New to atproto? Make an account first. You approve the wizard on your
+PDS and come straight back." Bottom row: a lone ← at the left, for rewording the opening answer
+before signing in, then "Continue without signing in" and Sign in. Nothing above the heading.
+The answer from the landing page is not repeated on the card; it sits in Answers behind.
+"Continue without signing in" stays: potential users of the old builder liked it very much,
+and the app is then kept in the browser's local storage as the old builder does.
+
+Behind the card, the move from the question to sign-in changes nothing in
+the layout. The tour's cyan region borders go, since no region is lit at rest in the working
+page; the demo app's content leaves the muted workspace; the answer just given appears in
+Answers marked as waiting; the other regions show their empty notes; the App Preview shows the
+new app at tablet width with only its own Log in button in the top right.
+
+The three failure cases: a handle that does not resolve, a refused approval
+on the PDS, and a failed return from the PDS each bring the same card back with one plain
+sentence under the box saying what went wrong, the handle still in the box, ready to retry or
+to continue without signing in; the answer stays in Answers (scene 9's states).
+
+What follows. After sign-in, a person who answered the opening question is
+asked the framing question and the name-and-kind question (item 15) before the gallery opens,
+as scenario F of `mockups/ui-09-question-cards.html`. "Sign in to skip this" and the header's
+Sign in open the same card with Answers empty, and after sign-in that person lands on the
+gallery (item 3). "Continue without signing in" stays in the workspace: the same two questions
+follow as centred cards over the same muted workspace, the answer already in Answers, then the
+dialog card moves beside a region for the first real question (scenes 10 and 11 of mockup 08).
+This rules nothing about where the signed-in path lands after those two questions (item 3's
+open point).
+
+Open: what the gallery and header show for a person who continued without signing in (item 3);
+whether apps kept in the browser move to the repo when the person signs in later. The old
+builder does not move them: it keeps one project in the browser, and on sign-in it shows the
+repo's saved projects with an "unsaved changes" warning if the browser project differs, leaving
+the person to press Save to PDS or start afresh.
 
 **3. Gallery — outline.** Drawn as screen 3 of `mockups/ui-06-landing.html` (wireframe D2 of
 `mockups/ui-05-landing-login.html`). Shown after sign-in, and the home of anyone who arrives
@@ -74,9 +108,8 @@ thumbnail of its diagram; New app is the first tile. Clicking a tile opens the w
 app. Open: whether a person who came in through the opening question lands here with the new
 tile started or goes straight into the new app (§ 6); what a first-time person's empty gallery
 shows; renaming, deleting and copying an app; tile order; whether the header menu's project
-picker is this screen; where a signed-in person who starts an app from the New tile meets the
-framing and archetype questions, which the landing path asks on the return from sign-in (item
-15).
+picker is this screen. The New tile opens the framing and archetype questions as the same two
+cards the landing path asks on the return from sign-in (item 15).
 
 **4. Workspace — ruled.** Drawn in `mockups/ui-04-layout-d.html`, a working page. Two regions.
 
@@ -118,11 +151,11 @@ collapsing to a strip; a sidebar or visible worklist; counts on column headers; 
 spans for views; drawing an arrow by hand from a data type to a component. How the AppSpec
 records the tree and three layouts is roadmap C9; breakpoints beyond a preview, C10.
 
-**5. The dialog card — ruled**, except how each kind of question is presented (item 15). A card
+**5. The dialog card — ruled.** How each kind of question is presented is item 15. A card
 beside the region it changes, overlapping the neighbouring region, with an arrow pointing at the
 active one; on the right by default, on the left when there is no room. It holds focus until
 answered or dismissed; nothing else on the screen is clickable while it is open. Its bottom
-row holds Back, Skip for now and Next (ruled 2026-09-19): Back returns to the previous card with
+row holds Back, Skip for now and Next: Back returns to the previous card with
 its answer shown, so a wrong recent answer is corrected in place (item 15); Skip for now defers
 the question. Below them, two ways out as links: pause, which closes the card, makes items
 clickable, and sets the header to "workflow: paused" with a Resume button that restores the
@@ -175,10 +208,8 @@ from" and appear for the selected item alone (click or keyboard), in both direct
 answer and a requirement the line loops through a gutter at the left edge of the box's lists and
 never crosses the box's border.
 
-**15. How each kind of question is presented — outline.** Every control is ruled in words
-(2026-09-19) and every control is drawn and accepted (2026-09-20, the last four as scenarios C
-to F of `mockups/ui-09-question-cards.html`). It becomes _ruled_ when the New tile question
-below is settled. Each question's words are decided per question
+**15. How each kind of question is presented — ruled.** Every control is ruled in words and
+drawn and accepted (scenarios A to F of `mockups/ui-09-question-cards.html`). Each question's words are decided per question
 as its card is drawn. The wizard flow (`notes/wizard-flow.md`) already types every
 question by one of four response modes: a choice from a list, free text, words picked out of the
 person's own earlier text, and a sub-flow. Read across its twenty-one templates and four
@@ -193,12 +224,12 @@ sub-templates, the card needs these controls:
 - one line of free text: app name, type name, view name, field name, an enum value, an authority.
 - a sentence or more of free text: an intent, a plan.
 - words picked from the person's own answer (the flow's select-from-prior-text): the verb and
-  object of an action, a plan, a name. Ruled 2026-09-19: a text box pre-filled with the sentence,
+  object of an action, a plan, a name. A text box pre-filled with the sentence,
   which the person cuts down to the words they mean and may correct; one control everywhere,
   keyboard-friendly. Drawn as scenario D of `mockups/ui-09-question-cards.html`, the answer
   quoted above the box. Rejected: highlighting words in the quoted sentence; tapping word chips.
 - a repeated entry with "add another?": fields, enum values, authorities, views, a read's inputs.
-  Ruled 2026-09-19: one card for the whole loop, listing what has been added so far above the
+  One card for the whole loop, listing what has been added so far above the
   entry row, with "no more" as the escape (`mockups/ui-09-question-cards.html`, scenario A, the
   inputs step). Rejected: one card per entry with the running list left to the column.
 - a pre-filled text to confirm or edit: the keep-as-one description, the conflict inbox's two
@@ -213,7 +244,7 @@ sub-templates, the card needs these controls:
 - an escape beside the options: neither, both, that's everything, nothing else, skip for now.
   Skip for now is drawn as a button in the card's bottom row.
 
-Ruled 2026-09-19: a question is a run of small cards, one step per card, with a step counter
+A question is a run of small cards, one step per card, with a step counter
 (drawn in `mockups/ui-09-question-cards.html`, scenario A: the six steps of declaring a network
 read). When a step needs a list or a form the card widens; it stays a card (scenario B: the
 realization menu with a filter, then slot filling). The card never points the person at the
@@ -228,17 +259,20 @@ consequence), shown and not gating. Prompt wording is a placeholder in the flow 
 settled with the mockups, so each question's words are decided here, per question, when its
 card is drawn.
 
-Ruled 2026-09-19: a question about an item that does not exist yet sits beside the column
+A question about an item that does not exist yet sits beside the column
 the item will land in (data for "is this a thing you keep several of?", answers for a further
 intent). The two questions that come before any item — the framing question (T0, advisory) and
 the archetype with the app's name (T1) — are asked on the return from sign-in, before the
 gallery opens, for a person who came in through the landing page's opening question (item 1).
 Drawn as scenario F of `mockups/ui-09-question-cards.html`: a centred card over the muted
 gallery, the held answer shown on both cards, no workflow chrome, the framing question
-skippable and the name-and-kind card not. Open: where a signed-in person who starts a new app
-from the gallery's New tile meets the same two questions.
+skippable and the name-and-kind card not. A signed-in person who starts a new app from the
+gallery's New tile meets the same two cards in the same place, over the muted gallery, with no
+held answer shown since no opening question was asked. A person who
+continued without signing in (item 2) meets the same two cards centred over the muted
+workspace, the answer already in Answers and not repeated on the card.
 
-Ruled 2026-09-19, the two menus that grow: the field-type menu is ten fixed rows, the eight
+The two menus that grow: the field-type menu is ten fixed rows, the eight
 kinds plus "a reference to another data type" and "a list of references to another data type";
 picking either asks a second card for which type, listing the app's types with the one being
 edited shown as "another one of these". The realization menu shows the ten built-in kinds as
@@ -246,7 +280,6 @@ tiles with a filter above them (scenario B); the Inlay components below are reac
 search-with-preview control, the same control as the lexicon search, since their number is
 network-sized. The field-type menu and its second card are drawn as scenario E of
 `mockups/ui-09-question-cards.html` (name, the ten rows, which type, required or optional).
-The words on the cards of scenarios C to F are accepted as drawn (2026-09-20).
 
 **16. The three workflows — ruled.** The dialog workflow is the default: the wizard asks, the
 person answers, the map fills. The manual workflow is opened by choice and builds too: clicking

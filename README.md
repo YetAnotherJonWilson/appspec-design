@@ -10,23 +10,21 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-20._
+_Updated 2026-09-21._
 
-**Next action:** settle where a signed-in person starting a new app from the gallery's New tile
-meets the framing question and the name-and-kind question (the last open point of § 1 item 15
-of `builder/ui-spec.md`); then item 15 can be marked ruled. After that, item 2's sign-in screen
-and its failure cases, or the next topic. The scope lists for §§ 1 to 5 are accepted as
-drafted; amend them as each topic starts.
+**Next action:** § 1 item 2 of `builder/ui-spec.md`: its two open points (the gallery and header
+for a person who continued without signing in; whether browser-kept apps move to the repo on a
+later sign-in), or the next item. The sign-in card and what follows it are drawn as scenes 9 to
+11 of `mockups/ui-08-landing-tour.html`, accepted 2026-09-21; item 2 stays outline until its
+open points close. The scope lists for §§ 1 to 5 are accepted as drafted.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main: scenarios C to F of mockup 09, the 2026-09-20 entry in
-`notes/decisions.md`, the spec's items 2 and 15, the status log and this README. Example-run
-state: `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main: the spec, `notes/decisions.md`, mockups 05, 06, 08
+and 09, the status log and this README. Example-run state: `examples/queue.md` *Next up*.
 
-Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress") — the task
-pipeline is drafted and dry-run, not yet run on a real task; the first UI task will be its first.
-The build (`builder/README.md`): steps 1–4 done, step 5 is the UI being specified; code in
-`../appspec-wizard`, main at `86886dd` (187 tests).
+Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
+and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5
+is the UI being specified; code in `../appspec-wizard`, main at `86886dd` (187 tests).
 
 ## To resume
 

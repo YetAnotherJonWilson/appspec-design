@@ -56,6 +56,23 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-21 — Item 15 ruled: the New tile opens scenario F unchanged
+
+The last open point of § 1 item 15 settled: a signed-in person starting a new app from the
+gallery's New tile meets the framing question and the name-and-kind question as the same two
+centred cards over the muted gallery that the landing path shows on the return from sign-in,
+with no held answer. Item 15 marked ruled; item 5's qualifier and item 3's open point closed
+with it. Then item 2 taken up: the "Where should this app live?" heading rejected; the sign-in
+card adapted from the old builder's login dialog, with "Continue without signing in" kept and
+the three failure cases as one sentence under the box; drawn as scene 9 of mockup 08 (the
+scene after the question, same card style, no lit regions, the demo app's content removed, the
+App Preview at tablet width with a Log in button), framed by mockup 09's scenario G. "Sign in
+to skip this" opens the same card with Answers empty and leads to the gallery; "Continue
+without signing in" stays in the workspace and asks the framing and name-and-kind questions as
+centred cards there (scenes 10 and 11). Scenes 9 to 11 accepted as drawn, words included.
+Dated ruling tags stripped from the spec's items; the decisions log carries the dates. Next:
+item 2's two open points.
+
 ### 2026-09-20 — The last four controls of item 15 drawn and accepted
 
 Drew the four controls item 15 of `builder/ui-spec.md` § 1 had ruled in words but not drawn, as

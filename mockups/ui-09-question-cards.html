@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UI mockup 09 — question cards: a run of small cards, a wide card for a form, and the four controls drawn after</title>
+<title>UI mockup 09 — question cards: a run of small cards, a wide card for a form, the four controls drawn after, and the sign-in card</title>
 <style>
   /* ===== theme tokens (copied from mockup 04) ===== */
   :root {
@@ -145,6 +145,12 @@
   .main.f .gallery { display: grid; }
   body.f .hdr .mode, .main.f .dlg .row.links { display: none; }
   .main.f .dlg[data-noskip] #skip { display: none; }
+  /* ---- scenario G: mockup 08's sign-in scene, framed; that page owns the drawing ---- */
+  body.g .hdr { display: none; }
+  .main.g { padding: 0; }
+  .main.g > .left, .main.g > .diagram, .main.g .dlg { display: none; }
+  .g08 { display: none; width: 1282px; height: 722px; border: 0; flex: none; }
+  .main.g .g08 { display: block; }
 </style>
 </head>
 <body>
@@ -159,10 +165,11 @@
       <option value="D">D · an action's verb and object — the pre-filled sentence box</option>
       <option value="E">E · add a field — the field-type menu and its second card</option>
       <option value="F">F · after sign-in, before the gallery — the two opening questions</option>
+      <option value="G">G · sign in, or continue without — and its three failure states</option>
     </select></label></span>
   <span><button class="kb" id="prev">◀ back</button> <b id="pos"></b> <button class="kb" id="next">next ▶</button></span>
   <span><label><input type="checkbox" id="narrow"> force the form card to 340px (compare)</label></span>
-  <span class="note">All scenarios use the grocery example app from mockup 04. The workspace is simplified; only the region the card points at is lit. C to F draw the four controls item 15 listed as ruled in words but undrawn.</span>
+  <span class="note">All scenarios use the grocery example app from mockup 04. The workspace is simplified; only the region the card points at is lit. C to F draw the four controls item 15 listed as ruled in words but undrawn. G is item 2's sign-in card: mockup 08's scene 9, shown here in a frame so the two pages cannot drift; its steps 2 to 4 are the three failure states, not a sequence, step 5 is the same card reached by "Sign in to skip this", with no answer given, and steps 6 and 7 are the two questions before any item after "Continue without signing in" (mockup 08, scenes 10 and 11).</span>
 </div>
 
 <div class="hdr">
@@ -220,6 +227,9 @@
       </div>
     </div>
   </div>
+
+  <!-- scenario G: mockup 08's scene 9 (the sign-in card over the emptied workspace), in a frame -->
+  <iframe class="g08" id="g08" title="mockup 08, scene 9"></iframe>
 
   <div class="gallery">
     <div class="gt new">+ New app</div>
@@ -355,14 +365,19 @@ const F = [
            <div class="hd">Kind</div>` + opt('Mainly something people do', 'add, tick off, post, book', 'on') + opt('Mainly something people learn or look up', 'read, browse, find') + opt('Both matter') },
 ];
 
-const SC = { A, B, C, D, E, F };
+/* ---------- scenario G: the sign-in card — drawn in mockup 08 as scene 9 and framed here; each step is a hash into that page ---------- */
+const G = [1, 2, 3, 4].map(n => ({ hash: 'signin-embed' + (n > 1 ? '-' + n : '') })).concat([{ hash: 'signin-embed-skip' }, { hash: 'framing-embed' }, { hash: 'namekind-embed' }]);
+
+const SC = { A, B, C, D, E, F, G };
 let scn = 'A', i = 0;
-const TITLE = { A: 'Declaring the read', B: 'Realizing “Nearby”', C: 'Attaching a data type to “Show my name and avatar”', D: 'Defining “Add an item to my list”', E: 'Adding a field to Grocery item', F: 'Signed in as jon.bsky.social' };
+const TITLE = { A: 'Declaring the read', B: 'Realizing “Nearby”', C: 'Attaching a data type to “Show my name and avatar”', D: 'Defining “Add an item to my list”', E: 'Adding a field to Grocery item', F: 'Signed in as jon.bsky.social', G: 'Your first app' };
 function show() {
   const steps = SC[scn], s = steps[i];
   const num = s.num || i + 1, of = s.of || Math.max(...steps.map((x, k) => x.num || k + 1));
   document.getElementById('pos').textContent = `${i + 1} / ${steps.length}`;
   main.classList.toggle('f', scn === 'F'); document.body.classList.toggle('f', scn === 'F');
+  main.classList.toggle('g', scn === 'G'); document.body.classList.toggle('g', scn === 'G');
+  if (scn === 'G') { const f = document.getElementById('g08'), src = 'ui-08-landing-tour.html#' + s.hash; if (f.getAttribute('src') !== src) f.setAttribute('src', src); return; }
   if (s.noskip) dlg.dataset.noskip = ''; else delete dlg.dataset.noskip;
   document.getElementById('hdrName').innerHTML = scn === 'F' ? 'AppSpec wizard' : 'Grocery list <small>an AT Protocol app</small>';
   document.querySelectorAll('.region').forEach(r => r.classList.toggle('active', r.dataset.region === s.region));
@@ -370,12 +385,13 @@ function show() {
   document.getElementById('pf').style.display = scn === 'C' && i < 1 ? 'none' : '';
   document.querySelectorAll('.tile.sel, .card.sel').forEach(e => e.classList.remove('sel'));
   if (s.at) document.getElementById(s.at).classList.add('sel');
-  document.getElementById('stepLine').innerHTML = `<span>${TITLE[scn]}</span><b>${s.n} · ${num} of ${of}</b>`;
+  document.getElementById('stepLine').innerHTML = `<span>${TITLE[scn]}</span><b>${s.stepText || `${s.n} · ${num} of ${of}`}</b>`;
   document.getElementById('dlgQ').textContent = s.q; document.getElementById('dlgWhy').textContent = s.why;
   document.getElementById('dlgBody').innerHTML = s.body;
   dlg.classList.toggle('wide', !!s.wide && !document.getElementById('narrow').checked);
   dlg.classList.toggle('centered', !!s.centered);
   document.getElementById('ok').textContent = s.okText || (i === steps.length - 1 ? 'Done' : 'Next');
+  document.getElementById('skip').textContent = s.skipText || 'Skip for now';
   document.getElementById('back').disabled = i === 0;
   if (s.centered) { dlg.style.left = ''; dlg.style.top = ''; } else place(document.getElementById(s.at));
 }
@@ -395,7 +411,7 @@ document.getElementById('narrow').onchange = show;
 dlg.addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o) return; o.parentElement.querySelectorAll('.opt').forEach(x => x.classList.remove('on')); o.classList.add('on'); });
 window.addEventListener('resize', show);
 /* #A3 opens scenario A at step 3 (for screenshots) */
-const h = /^#([A-F])(\d)$/.exec(location.hash); if (h) { scn = h[1]; i = +h[2] - 1; document.getElementById('scn').value = scn; }
+const h = /^#([A-G])(\d)$/.exec(location.hash); if (h) { scn = h[1]; i = +h[2] - 1; document.getElementById('scn').value = scn; }
 show();
 </script>
 </body>

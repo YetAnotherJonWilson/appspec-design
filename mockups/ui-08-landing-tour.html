@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UI mockup 08 — landing page as a guided tour of the workspace (version B)</title>
+<title>UI mockup 08 — landing page as a guided tour of the workspace (version B), then the sign-in card</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; }
   :root {
@@ -153,6 +153,38 @@
   .field .ph { position: absolute; inset: 0.4rem 0.6rem; color: var(--ink-3); transition: opacity var(--t-fast); }
   .field .ph.out { opacity: 0; }
   .screen.instant * { transition: none !important; animation: none !important; }
+
+  /* ---- scene 9, sign in: the same picture with the demo app's content gone ---- */
+  .screen.signin .demo { display: none; }
+  .blank { display: none; }
+  .screen.signin .blank { display: block; }
+  .screen.signin #hdrapp { opacity: 0; }
+  /* at rest, as in the working page: no region lit, none dimmed; the veil alone mutes the picture */
+  .screen.tour.signin .rg { opacity: 1; filter: none; }
+  .screen.signin.noans #a0 { display: none; }
+  .skiponly { display: none; }
+  .screen.signin.noans .skiponly { display: block; }
+  .empty { border: 1px dashed var(--line-2); border-radius: 6px; padding: 0.45rem 0.6rem; font-size: 0.7rem; color: var(--ink-3); margin-bottom: 0.5rem; line-height: 1.4; }
+  .tablet { display: none; position: absolute; left: 46px; top: 96px; width: 360px; height: 440px; border: 6px solid var(--line-2); border-radius: 18px; background: var(--bg); overflow: hidden; }
+  .screen.signin .tablet { display: block; }
+  .tablet .tapp { position: absolute; inset: 10px; display: flex; flex-direction: column; font-size: 0.72rem; }
+  .tablet .tbar { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 6px; background: var(--fill); color: var(--ink-3); }
+  .tablet .tbar .tlog { border: 1px solid var(--sel); color: var(--sel); border-radius: 4px; padding: 2px 8px; font-size: 0.66rem; font-weight: 600; }
+  .field.one { min-height: 0; font-size: 0.9rem; }
+  .field.one.typed { color: var(--ink); }
+  .err { border-left: 2px solid var(--warn); background: rgba(255,176,46,0.12); padding: 0.4rem 0.6rem; font-size: 0.74rem; color: var(--ink-2); line-height: 1.45; }
+  .cardq .lbl1 { font-size: 0.72rem; color: var(--ink-3); margin-bottom: -0.3rem; }
+  .btn.ar { padding: 0.3rem 0.6rem; }
+  /* #signin-embed: only the screen, for mockup 09's scenario G */
+  /* scenes 10 and 11: the two questions before any item, over the workspace, for a person who continued without signing in */
+  .optq { border: 1px solid var(--line-2); border-radius: 4px; padding: 0.4rem 0.6rem; color: var(--ink); font-size: 0.82rem; display: flex; justify-content: space-between; gap: 0.5rem; }
+  .optq + .optq { margin-top: 0.35rem; }
+  .optq small { color: var(--ink-3); }
+  .optq.on { border-color: var(--sel); background: var(--sel-dim); }
+  .cardq .hdq { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-top: 0.8rem; }
+  .cardq .lbl1 + .field.one { margin-top: 0.5rem; }
+  body.embed { padding: 0; }
+  body.embed h1, body.embed .intro, body.embed h2, body.embed .sub, body.embed .ctl, body.embed .notes { display: none; }
 </style>
 </head>
 <body>
@@ -169,20 +201,23 @@
 <h2>The tour, then the opening question</h2>
 <div class="sub">Plays on load. Grey boxes and a cartoon phone: layout and motion, not look.</div>
 <div class="screen tour" id="s1">
-  <div class="hdr"><span class="name">AppSpec wizard</span><span class="happ" id="hdrapp">Grocery List · grocery.appspec.json · workflow: dialog</span><span class="sp"></span><span class="btn ghost sm">Sign in</span><span class="skip" id="skip">Get started building</span></div>
+  <div class="hdr"><span class="name">AppSpec wizard</span><span class="happ" id="hdrapp">Grocery List · grocery.appspec.json · workflow: dialog</span><span class="sp"></span><span class="btn ghost sm" id="hsign">Sign in</span><span class="skip" id="skip">Get started building</span></div>
 
   <!-- the muted workspace -->
   <div class="rg left" id="rg-left" style="left:16px; top:60px; width:284px; height:644px;">
     <div class="bh">Answers</div>
     <div class="sb">
-      <div class="card" id="a1">I want to keep a grocery list I can add things to and tick off<div class="t">answer · 2 requirements</div></div>
-      <div class="card" id="a2">Show me my own name and avatar<div class="t">answer · 1 requirement</div></div>
+      <div class="card demo" id="a1">I want to keep a grocery list I can add things to and tick off<div class="t">answer · 2 requirements</div></div>
+      <div class="card demo" id="a2">Show me my own name and avatar<div class="t">answer · 1 requirement</div></div>
+      <div class="card blank" id="a0">A grocery list I can add things to and tick off<div class="t">answer · waiting for you to sign in or continue</div></div>
+      <div class="empty skiponly">Nothing yet.</div>
     </div>
     <div class="bh" style="border-top:1px solid var(--line); border-radius:0;">Requirements</div>
     <div class="sb">
-      <div class="card" id="r1">Add an item to my list<div class="t">write · from answer 1</div></div>
-      <div class="card" id="r2">See my list and tick items off<div class="t">read · from answer 1</div></div>
-      <div class="card" id="r3">Show my name and avatar<div class="t">read · from answer 2</div></div>
+      <div class="card demo" id="r1">Add an item to my list<div class="t">write · from answer 1</div></div>
+      <div class="card demo" id="r2">See my list and tick items off<div class="t">read · from answer 1</div></div>
+      <div class="card demo" id="r3">Show my name and avatar<div class="t">read · from answer 2</div></div>
+      <div class="empty blank" id="rq0">Nothing yet. Your answer becomes requirements once you sign in or continue.</div>
     </div>
   </div>
 
@@ -191,32 +226,36 @@
   <div class="rg" id="rg-pds" style="left:332px; top:84px; width:204px; height:188px;">
     <div class="bh">App user’s repo (PDS)</div>
     <div class="bb">
-      <div class="card" id="d1">Grocery item<div class="t">record · 3 fields</div></div>
-      <div class="fields">name, done, addedAt</div>
+      <div class="card demo" id="d1">Grocery item<div class="t">record · 3 fields</div></div>
+      <div class="fields demo">name, done, addedAt</div>
+      <div class="empty blank">No data types yet.</div>
     </div>
   </div>
   <div class="rg" id="rg-av" style="left:332px; top:290px; width:204px; height:130px;">
     <div class="bh">Bluesky appview</div>
     <div class="bb">
-      <div class="card" id="d2">Profile<div class="t">app.bsky.actor.profile · read only</div></div>
-      <div class="fields">displayName, avatar</div>
+      <div class="card demo" id="d2">Profile<div class="t">app.bsky.actor.profile · read only</div></div>
+      <div class="fields demo">displayName, avatar</div>
+      <div class="empty blank">Nothing from the network yet.</div>
     </div>
   </div>
 
   <div class="rg comps" id="rg-comps" style="left:600px; top:84px; width:180px; height:604px;">
     <div class="bh">Components</div>
     <div class="bb">
-      <div class="tile" id="c1"><div class="pic"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div></div>
-      <div class="tile" id="c2"><div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div><div class="li"><i></i><b style="width:45%"></b></div></div></div>
-      <div class="tile" id="c3"><div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+      <div class="tile demo" id="c1"><div class="pic"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div></div>
+      <div class="tile demo" id="c2"><div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div><div class="li"><i></i><b style="width:45%"></b></div></div></div>
+      <div class="tile demo" id="c3"><div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
     </div>
-    <div class="note">drag a tile into the App Preview to place it</div>
+    <div class="note demo">drag a tile into the App Preview to place it</div>
+    <div class="empty blank" style="margin:0 0.5rem;">Nothing to draw yet.</div>
   </div>
 
   <div class="rg" id="rg-view" style="left:796px; top:84px; width:452px; height:604px;">
     <div class="bh">App Preview</div>
-    <div class="vb"><span class="tab on">My list</span><span class="tab">Settings</span><span class="sp"></span><span class="dev">desktop</span><span class="dev">tablet</span><span class="dev on">mobile</span></div>
-    <div class="phone" id="phone"><div class="notch"></div>
+    <div class="vb"><span class="tab on demo">My list</span><span class="tab demo">Settings</span><span class="sp"></span><span class="dev" data-dev="desktop">desktop</span><span class="dev" data-dev="tablet">tablet</span><span class="dev on" data-dev="mobile">mobile</span></div>
+    <div class="tablet"><div class="tapp"><div class="tbar"><span>Your app</span><span class="tlog">Log in</span></div></div></div>
+    <div class="phone demo" id="phone"><div class="notch"></div>
       <div class="app">
         <div class="ah">Grocery list</div>
         <div class="prof"><span class="av"></span><span>jon.bsky.social</span></div>
@@ -246,15 +285,58 @@
       <div class="muted">A sentence or two in your own words. You can change everything later.</div>
       <div class="field"><span class="ph" id="ph"></span></div>
       <div style="display:flex; gap:0.6rem; align-items:center; justify-content:space-between;">
-        <span class="fine">Already have apps here? <u>Sign in</u> to skip this.</span>
-        <span class="btn primary">Next</span>
+        <span class="fine">Already have apps here? <u id="qskip">Sign in</u> to skip this.</span>
+        <span class="btn primary" id="qnext">Next</span>
       </div>
       <div class="fine">Step 2 asks you to sign in, so the app is saved to your repo.</div>
     </div>
   </div>
+  <div class="sheet" id="sheet2">
+    <div class="cardq">
+      <h3>Sign in to save your app in your own repo.</h3>
+      <div class="muted">Or continue without signing in, and your app is saved locally in this browser's storage.</div>
+      <div class="lbl1">Your handle</div>
+      <div class="field one" id="handle">you.bsky.social</div>
+      <div class="err" id="serr" style="display:none"></div>
+      <div class="fine">New to atproto? <u>Make an account first</u>. You approve the wizard on your PDS and come straight back.</div>
+      <div style="display:flex; gap:0.6rem; align-items:center; justify-content:space-between;">
+        <span class="btn ghost ar" title="Back to your answer" id="sback">←</span>
+        <span><span class="btn ghost" id="scont">Continue without signing in</span> <span class="btn primary">Sign in</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="sheet" id="sheet3">
+    <div class="cardq">
+      <div class="lblq">Before your first app</div>
+      <h3>Is keeping and showing data in people’s repos the heart of this app, or a smaller part of it?</h3>
+      <div class="muted">This wizard builds the part of an app that keeps data in AT Protocol repos and lets people see and act on it. The closer that is to the heart of your app, the more it builds for you; the rest is yours to write. Your answer here is only for you; nothing is recorded.</div>
+      <div><div class="optq on"><span>The heart of it</span></div><div class="optq"><span>One of several parts</span></div><div class="optq"><span>A small feature on the side</span></div></div>
+      <div style="display:flex; gap:0.6rem; align-items:center; justify-content:space-between;">
+        <span class="btn ghost ar" title="Back" id="fback">←</span>
+        <span><span class="btn ghost">Skip for now</span> <span class="btn primary" id="fnext">Next</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="sheet" id="sheet4">
+    <div class="cardq">
+      <div class="lblq">Name and kind</div>
+      <h3>What is the app called, and what kind of app is it?</h3>
+      <div class="muted">The name is yours to change later. The kind sets how the wizard asks its questions: about things people do, things they look up, or both. Neither can be skipped.</div>
+      <div class="lbl1">Name</div>
+      <div class="field one">Grocery list</div>
+      <div class="lbl1">One line about it (optional)</div>
+      <div class="field one">A list I keep on my phone and tick off in the shop</div>
+      <div class="hdq">Kind</div>
+      <div><div class="optq on"><span>Mainly something people do</span><small>add, tick off, post, book</small></div><div class="optq"><span>Mainly something people learn or look up</span><small>read, browse, find</small></div><div class="optq"><span>Both matter</span></div></div>
+      <div style="display:flex; gap:0.6rem; align-items:center; justify-content:space-between;">
+        <span class="btn ghost ar" title="Back" id="nback">←</span>
+        <span class="btn primary">Next</span>
+      </div>
+    </div>
+  </div>
 </div>
 <div class="ctl" id="bar">
-  <span class="btn sm" id="replay">Replay</span><span class="btn sm" id="playpause">Pause</span><span class="sep"></span><span id="scenes"></span><span class="sep"></span><span id="which"></span>
+  <span class="btn sm" id="replay">Replay</span><span class="btn sm" id="playpause">Pause</span><span class="sep"></span><span id="scenes"></span><span class="sep"></span><span id="which"></span><span id="states" style="display:none"><span class="sep"></span>state: </span>
 </div>
 <div class="notes"><b>Scenes and their words.</b>
   1 App Preview, a phone with the app adding an item and ticking one off, growing slightly: “Watch your app take shape.”
@@ -264,7 +346,9 @@
   5 Answers and requirements, an answer appearing and its requirements following: “As you answer questions about what you want to build, your answers will be used to build requirements.”
   6 Answers stay lit; the data, then the components, light again with their lines: “Requirements will help describe your data, and help select the right components.”
   7 Everything lit: “It will all come together in your working app. Your data, your app, you own it.”
-  Then the picture dims and the opening question comes up in the centre, placeholder rotating.</div>
+  Then the picture dims and the opening question comes up in the centre, placeholder rotating.
+  9 Sign in (drawn 2026-09-21, item 2 of the UI spec): Next on the question swaps the card for the sign-in card in the same place and style, the cyan borders go (no region is lit at rest in the working page), the demo app's content leaves the picture, the answer just given sits in Answers marked as waiting, and the App Preview shows the new app at tablet width with only its own Log in button. The ← returns to the question. "Sign in to skip this" on the question, and the header's Sign in, open the same card with nothing in Answers (#signin-skip); after sign-in that person lands on the gallery (mockup 06, screen 3). The state buttons show the three failure cases: one sentence under the handle, the handle kept, ready to retry or continue without. Open this page at #signin (or #signin-embed, screen only; add -skip for the no-answer path, then -2, -3 or -4 for a failure state) to land here; mockup 09's scenario G is this scene in a frame.
+  10 Framing and 11 Name and kind (drawn 2026-09-21): after "Continue without signing in", the two questions before any item, the same cards as mockup 09's scenario F, centred over the same workspace with the answer in Answers marked as kept in this browser; then the dialog card moves beside a region for the first real question. #framing and #namekind land here.</div>
 <div class="notes"><b>Ruled 2026-09-19: this replaces mockup 06's landing page.</b> The question sits over the muted workspace instead of the ring of example apps, and the header shows the tool name rather than an app. A person who arrives signed in never sees it and lands on the gallery (mockup 06, screen 3).</div>
 </section>
 
@@ -359,6 +443,23 @@ const CAP = {
   answers: { left: 350, top: 200, width: 430 },                // right of the answers column
   band:    { band: true },
 };
+/* ---- scene 9: the sign-in card, with its three failure states ---- */
+const STATES = [
+  { h: '', err: '' },
+  { h: 'alice.bsky.socail', err: 'We could not find that handle. Check the spelling and try again.' },
+  { h: 'alice.bsky.social', err: 'You did not approve the wizard on your PDS, so nothing was saved. Try again, or continue without signing in.' },
+  { h: 'alice.bsky.social', err: 'Something went wrong coming back from your PDS. Try again, or continue without signing in.' },
+];
+const STATE_NAMES = ['sign in', 'handle not found', 'approval refused', 'return failed'];
+let sst = 0, sskip = false;   // sskip: the person came by "Sign in to skip this", with no answer given
+function signState(n) {
+  sst = n; const st = STATES[n], f = $('handle'), e = $('serr');
+  f.textContent = st.h || 'you.bsky.social'; f.classList.toggle('typed', !!st.h);
+  e.textContent = st.err; e.style.display = st.err ? '' : 'none';
+  [...$('states').querySelectorAll('.btn')].forEach((b, k) => b.classList.toggle('cur', k === n));
+}
+function setDev(d) { document.querySelectorAll('.dev').forEach(x => x.classList.toggle('on', x.dataset.dev === d)); }
+
 const SCENES = [
   { name: 'App Preview', dur: 5400, run() { lit(['rg-view']); caption('Watch your app take shape', CAP.preview); phone.classList.add('zoom'); phonePlay(800); } },
   { name: 'Components', dur: 4400, run() { lit(['rg-comps']); caption('Here you will collect and shape the components you want to use.', CAP.comps); at(1400, flyTile); } },
@@ -382,14 +483,21 @@ const SCENES = [
   { name: 'Together', dur: 5600, run() { lit(ALL); caption('It will all come together in your working app. Your data, your app, you own it.', CAP.band);
       at(GROW, () => { traces(true); reqLinks(true); arrows(true, true); }); phone.classList.add('zoom', 'glow'); plist.classList.add('glow'); phonePlay(900); } },
   { name: 'Question', dur: 0, run() { lit(ALL); at(GROW, () => { traces(true); reqLinks(true); arrows(true, false); }); veil.classList.add('in'); sheet.classList.add('in'); skip.classList.add('gone'); rotStart(); } },
+  { name: 'Sign in', dur: 0, run() { lit([]); screen.classList.add('signin'); screen.classList.toggle('noans', sskip); $('rq0').textContent = sskip ? 'Nothing yet.' : 'Nothing yet. Your answer becomes requirements once you sign in or continue.'; setDev('tablet'); veil.classList.add('in'); $('sheet2').classList.add('in'); skip.classList.add('gone'); signState(sst); } },
+  /* after "Continue without signing in": the two questions before any item, over the same workspace; the answer stays in Answers */
+  { name: 'Framing', dur: 0, run() { lit([]); screen.classList.add('signin'); $('rq0').textContent = 'Nothing yet.'; $('a0').querySelector('.t').textContent = 'answer · kept in this browser'; setDev('tablet'); veil.classList.add('in'); $('sheet3').classList.add('in'); skip.classList.add('gone'); } },
+  { name: 'Name and kind', dur: 0, run() { lit([]); screen.classList.add('signin'); $('rq0').textContent = 'Nothing yet.'; $('a0').querySelector('.t').textContent = 'answer · kept in this browser'; setDev('tablet'); veil.classList.add('in'); $('sheet4').classList.add('in'); skip.classList.add('gone'); } },
 ];
+const SCENE_OF = { signin: 8, framing: 9, namekind: 10 };
 
 function resetAll() {
   [...svg.children].filter(n => n.tagName !== 'defs').forEach(n => n.remove()); pills.innerHTML = '';
   cap.classList.remove('in'); fly.classList.remove('show'); fly.style.transform = 'none';
   phoneReset(); ['a1','a2','r1','r2','r3'].forEach(id => $(id).classList.remove('hide'));
   ['d1','d2','c1','c2','c3'].forEach(id => $(id).classList.remove('hot'));
-  veil.classList.remove('in'); sheet.classList.remove('in'); skip.classList.remove('gone'); rotStop();
+  veil.classList.remove('in'); ['sheet','sheet2','sheet3','sheet4'].forEach(id => $(id).classList.remove('in')); skip.classList.remove('gone'); rotStop();
+  $('a0').querySelector('.t').textContent = 'answer · waiting for you to sign in or continue';
+  screen.classList.remove('signin', 'noans'); setDev('mobile');
 }
 function goto(n, instant) {
   clearAll(); if (instant) screen.classList.add('instant');
@@ -400,12 +508,29 @@ function goto(n, instant) {
 function bar() {
   [...$('scenes').children].forEach((b, k) => b.classList.toggle('cur', k === cur));
   which.textContent = 'scene ' + (cur + 1) + ' of ' + SCENES.length + ' · ' + SCENES[cur].name;
+  $('states').style.display = cur === SCENE_OF.signin ? '' : 'none';
 }
+STATE_NAMES.forEach((n, k) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = n; b.addEventListener('click', () => signState(k)); $('states').appendChild(b); });
+$('qnext').addEventListener('click', () => { sst = 0; sskip = false; goto(SCENE_OF.signin); });
+$('qskip').addEventListener('click', () => { sst = 0; sskip = true; goto(SCENE_OF.signin); });
+$('hsign').addEventListener('click', () => { sst = 0; sskip = true; goto(SCENE_OF.signin); });
+$('scont').addEventListener('click', () => goto(SCENE_OF.framing));
+$('fnext').addEventListener('click', () => goto(SCENE_OF.namekind));
+$('fback').addEventListener('click', () => goto(SCENE_OF.signin));
+$('nback').addEventListener('click', () => goto(SCENE_OF.framing));
+$('sback').addEventListener('click', () => goto(SCENE_OF.signin - 1));
 SCENES.forEach((s, k) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = (k + 1) + ' ' + s.name; b.addEventListener('click', () => goto(k)); $('scenes').appendChild(b); });
 $('replay').addEventListener('click', () => { playing = true; $('playpause').textContent = 'Pause'; goto(0); });
 $('playpause').addEventListener('click', () => { playing = !playing; $('playpause').textContent = playing ? 'Pause' : 'Play'; if (playing) goto(cur); else clearAll(); });
-skip.addEventListener('click', () => goto(SCENES.length - 1, true));
-goto(0);
+skip.addEventListener('click', () => goto(SCENE_OF.signin - 1, true));
+/* #signin lands on scene 9; #signin-embed shows only the screen; a trailing -2, -3 or -4 picks a failure state */
+function fromHash() {
+  const m = /^#(signin|framing|namekind)(-embed)?(-skip)?(?:-(\d))?$/.exec(location.hash); if (!m) return false;
+  document.body.classList.toggle('embed', !!m[2]); sskip = !!m[3]; sst = m[4] ? +m[4] - 1 : 0; playing = false; $('playpause').textContent = 'Play';
+  goto(SCENE_OF[m[1]], true); return true;
+}
+window.addEventListener('hashchange', fromHash);
+if (!fromHash()) goto(0);
 </script>
 </body>
 </html>
