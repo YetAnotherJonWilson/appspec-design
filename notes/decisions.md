@@ -111,6 +111,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-20 — Browser UI: the last four controls of item 15 drawn and accepted as scenarios C to F of mockup 09, their card words included; item 15 waits only on the New tile question, item 2 on the sign-in screen and its failures
 - 2026-09-21 — Browser UI: the gallery's New tile opens the same two cards as the return from sign-in (scenario F unchanged, no held answer); item 15 ruled
 - 2026-09-21 (later) — Browser UI: the sign-in card adapted from the old builder's dialog; heading "Sign in to save your app in your own repo."; handle only; "Continue without signing in" kept as the card's escape with local browser storage; three failure cases as one sentence under the box; drawn as scenes 9 to 11 of mockup 08 and accepted
+- 2026-09-22 — Browser UI: a person who continued without signing in gets no gallery; the menu's project picker and save to PDS are disabled with a hover text, export works; a later sign-in moves the browser app to the repo by itself; item 2 ruled
+- 2026-09-22 (later) — Browser UI: the gallery ruled (order, delete, no empty gallery, one app still gets it, the picker is the gallery); a returning unsigned visitor with a browser app meets the sign-in card first; item 3 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -5863,4 +5865,83 @@ save to the person.
 - `mockups/ui-08-landing-tour.html` scenes 9, 10 and 11 — drawn 2026-09-21; mockup 09's
   scenario G frames them.
 - `mockups/ui-05-landing-login.html` and `mockups/ui-06-landing.html` step 2 — reworded 2026-09-21.
+- Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
+
+## 2026-09-22 — Browser UI: no gallery for a person who continued without signing in; a later sign-in moves the browser app in; item 2 ruled
+
+The first of item 2's two open points: what the gallery and header show for a person who
+continued without signing in. The header was already settled across every screen (Sign in in
+place of the handle), and where that person goes was already ruled (they stay in the workspace
+and build). What was left was the hamburger menu, which holds the project picker, save to PDS
+and export, since the picker is the gallery for a signed-in person and this person has no repo.
+
+Proposed: keep the entries live and have the picker and save to PDS open the sign-in card. The
+user rejected offering a person something they can only do once signed in. Ruled: the project
+picker and save to PDS are disabled for that person, with a short text on hover saying they
+need a sign-in; export works as normal. No gallery screen exists for them, which is what the
+old builder does too (it keeps one project in the browser, and its picker and "Start New
+Project" appear only after login). Assumed, not ruled: on a touch screen the same text is
+reachable by tapping the disabled entry, since there is no hover.
+
+The second point, in the same session: whether the browser-kept app moves to the repo on a
+later sign-in. The old builder does not move it; its picker opens with an unsaved-changes
+warning and a "Save Current Project First" button. Two options were laid out: keep that, with
+the browser app shown in the gallery as a tile marked as not saved and moved in by Save to
+PDS; or move it automatically. The user ruled the second: on sign-in the browser app is saved
+to the repo at once, with no warning, and the browser copy is cleared; the gallery opens with
+it as one more tile beside any apps already in the repo, never in place of one. The reason
+offered for the change from the old builder: its warning existed because login could interrupt
+at any time, while here the person has just pressed Sign in on a card whose heading promises
+to save the app in their repo, so saving is what they asked for.
+
+Item 2 is now _ruled_.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 *Across every screen* and item 2 — done 2026-09-22.
+- Nothing in `notes/wizard-flow.md`, `schema/v0.md` or the mockups.
+
+## 2026-09-22 (later) — Browser UI: the gallery ruled; the returning unsigned visitor
+
+Item 3's five open points, ruled in one pass:
+
+- Where a person who came in through the opening question lands after the framing and name
+  cards: straight into the new app. The name card's button already reads "Open the workspace"
+  and the cards sit over the muted gallery. Closes the second point of § 6 (held 2026-09-17).
+  Rejected: the gallery opening with the new app's tile started (what mockup 06 drew).
+- A first-time person's empty gallery: never shown. Proposed: the New tile alone with a hint
+  line. The user asked why this person should not also go straight into a new app, since the
+  gallery only serves choosing among existing apps. Ruled: a person who signed in from the
+  header with no apps in the repo meets the framing and name cards at once, as if they had
+  pressed New, then the workspace.
+- Renaming, deleting, copying: delete as a small × on the tile with a confirm, as the old
+  builder's picker has; rename in the workspace, since the name is an answer (items 15, 17);
+  copy left out of the first version.
+- Tile order: New always first, then by when each app was last changed, most recent first,
+  with a "Last saved …" line on each tile.
+- The header menu's project picker is this screen.
+
+The user clarified the reach of the "no empty gallery" ruling: a person with exactly one app in
+the repo still sees the gallery whenever a person with several would, since it offers the
+choice between that app and a new one. So a sign-in that moves the browser app in (this
+morning's ruling) still opens the gallery.
+
+A case the user found while ruling: a person who is not signed in, whose browser holds an app
+from an earlier visit in which they continued without signing in. Ruled: the tour and the
+opening question are skipped; the sign-in card comes up at once over the muted workspace with
+the saved app showing behind it; the hint reads "Or continue without signing in, and keep
+working on the app saved in this browser."; Continue opens the workspace on that app with no
+framing or name cards; Sign in moves the app in and opens the gallery. Item 1's assumption is
+narrowed: the tour plays every time an unsigned person with no app in the browser arrives.
+
+Item 3 is _ruled_. Items 1 and 2 stay _ruled_ with the additions above.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 1, 2 and 3, and § 6 — done 2026-09-22.
+- `mockups/ui-06-landing.html`: screen 3 redrawn with a × per tile, "last saved" lines and the
+  ruled order; the held-answer note and the Paths section reworded — done 2026-09-22.
+- `mockups/ui-08-landing-tour.html`: scene 9 gains a "returning visitor" state (the card over
+  the app kept in the browser, its own hint line; `#signin-back`) and scene 12, the workspace
+  that Continue opens on that app (`#savedapp`) — done 2026-09-22.
 - Nothing in `notes/wizard-flow.md` or `schema/v0.md`.

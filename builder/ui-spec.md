@@ -4,12 +4,11 @@ _Started 2026-09-12. Written with the user over several sessions, one topic at a
 any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`) takes over
 only once a section is **settled**; nothing here is a task yet._
 
-**Where we are:** every topic now has a scope list. § 1's twenty-item list was drafted
-2026-09-18 and is written as current-state statements, each item marked ruled, outline or not
-discussed; §§ 2 to 5 got their lists 2026-09-19. All five lists await the user's check. The
-round-by-round history lives in `notes/decisions.md`. **Next:** the user checks the lists, then
-§ 1's outline and not-discussed items are worked through; a topic closes only when its list is
-checked off and the user says so.
+**Where we are:** every topic has a scope list, accepted as drafted 2026-09-19. § 1's twenty
+items are written as current-state statements, each marked ruled, outline or not discussed, and
+are being worked through in order; Appendix B says where each is drawn. The round-by-round
+history lives in `notes/decisions.md`. A topic closes only when its list is checked off and the
+user says so.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
@@ -23,7 +22,8 @@ user can go back and change.
 tense. Each item carries a state: _ruled_ (decided, buildable), _outline_ (decided in part, too
 thin to build from), _not discussed_. Open points are written as questions. The history of how
 each ruling was reached is in `notes/decisions.md` (the Browser UI entries, 2026-09-13 onward)
-and `archive/status-log.md` (2026-09-12, second session). Rewritten in this form 2026-09-18; the
+and `archive/status-log.md` (2026-09-12, second session). Where each item is drawn, and which
+mockup is current for it, is Appendix B. Rewritten in this form 2026-09-18; the
 list of items was drafted the same day and checked by the user on 2026-09-19 (accepted as drafted; may be amended as items are worked). The topic closes when every
 item is _ruled_ or moved to § 6 by the user, and the user says close.
 
@@ -31,7 +31,10 @@ item is _ruled_ or moved to § 6 by the user, and the user says close.
 document. Answers are nodes in it and a requirement points at the answers it came from. The
 header carries the app name at the left and, at the right, the signed-in handle (or a sign-in
 button), the name of the current workflow with its button (item 16), and a hamburger menu
-holding the project picker, save to PDS and export.
+holding the project picker, save to PDS and export. For a person who continued without signing
+in, the project picker and save to PDS are disabled, with a short text on hover saying that
+these need a sign-in; export works as normal. Assumed, not ruled: on a touch screen, where
+there is no hover, the same text is reachable by tapping the disabled entry.
 
 ### Screens
 
@@ -52,13 +55,16 @@ through example sentences. "Get started building" jumps to the question from any
 out once the question shows. Answering leads to sign-in (item 2) with the answer held. A
 returning person skips the question by signing in from the header button or the link in the
 card. A person who arrives already signed in never sees this screen; they land on the gallery
-(item 3). The captions' words are as drawn. Assumed, not ruled: the tour plays every time a
-person who is not signed in arrives. Rejected: the question ringed by example-app pictures
+(item 3). A person who is not signed in but whose browser holds an app from an earlier visit
+does not see it either: the sign-in card comes up at once over their saved app (item 2). The
+captions' words are as drawn. Assumed, not ruled: the tour plays every time a person who is
+not signed in and has no app in the browser arrives. Rejected: the question ringed by example-app pictures
 (`mockups/ui-06-landing.html` screen 1, the earlier ruling); a pitch page with a sign-in card;
 landing in the empty workspace; landing on the most recent unfinished app.
 
-**2. Sign-in — outline.** Reached as step 2 after the opening question, or at once from the
-landing header's Sign in or the question card's "Sign in to skip this". One card, in the place
+**2. Sign-in — ruled.** Reached as step 2 after the opening question, at once from the
+landing header's Sign in or the question card's "Sign in to skip this", or first thing for a
+person who is not signed in and whose browser holds an app from an earlier visit. One card, in the place
 and style of the opening question's card, adapted from the old builder's login dialog; drawn as
 scene 9 of `mockups/ui-08-landing-tour.html`, the scene after the question, with scenario G of
 mockup 09 framing the same scene and step 2 of mockups 05 and 06 reworded to match. Scenes 9
@@ -95,21 +101,43 @@ dialog card moves beside a region for the first real question (scenes 10 and 11 
 This rules nothing about where the signed-in path lands after those two questions (item 3's
 open point).
 
-Open: what the gallery and header show for a person who continued without signing in (item 3);
-whether apps kept in the browser move to the repo when the person signs in later. The old
-builder does not move them: it keeps one project in the browser, and on sign-in it shows the
-repo's saved projects with an "unsaved changes" warning if the browser project differs, leaving
-the person to press Save to PDS or start afresh.
+A person who continued without signing in sees no gallery: the header shows Sign in in place
+of the handle, and the menu's project picker and save to PDS are disabled (see *Across every
+screen*).
 
-**3. Gallery — outline.** Drawn as screen 3 of `mockups/ui-06-landing.html` (wireframe D2 of
+A returning visitor with an app in the browser. When a person who is not signed in arrives and
+the browser holds an app, the tour and the opening question are skipped: this card comes up at
+once over the muted workspace, with the saved app showing behind it in place of the empty
+notes. The hint reads, for this case, "Or continue without signing in, and keep working on
+the app saved in this browser." "Continue without signing in" opens the workspace on that app
+with no framing or name cards, since both were answered on the earlier visit. Sign in moves the
+app to the repo as below, and the gallery opens with it as a tile.
+
+When that person signs in later, the app kept in the browser is saved to the repo at once, with
+no warning, and the browser copy is cleared; the gallery then opens with it as a tile alongside
+any apps already in the repo, never in place of one. Rejected: the old builder's way, which
+keeps the browser project where it is and shows the repo's projects with an "unsaved changes"
+warning, leaving the save to the person.
+
+**3. Gallery — ruled.** Drawn as screen 3 of `mockups/ui-06-landing.html` (wireframe D2 of
 `mockups/ui-05-landing-login.html`). Shown after sign-in, and the home of anyone who arrives
-signed in; the landing tour is never shown to them. One tile per app, each with a
-thumbnail of its diagram; New app is the first tile. Clicking a tile opens the workspace for that
-app. Open: whether a person who came in through the opening question lands here with the new
-tile started or goes straight into the new app (§ 6); what a first-time person's empty gallery
-shows; renaming, deleting and copying an app; tile order; whether the header menu's project
-picker is this screen. The New tile opens the framing and archetype questions as the same two
-cards the landing path asks on the return from sign-in (item 15).
+signed in; the landing tour is never shown to them. The header menu's project picker opens this
+screen. One tile per app, each with a thumbnail of its diagram and a "Last saved …" line; New
+app is always the first tile, and the rest follow in order of when they were last changed,
+most recent first. Clicking a tile opens the workspace for that app. A small × on a tile
+deletes the app after a confirm. Renaming happens in the workspace, since the name is an answer
+(items 15 and 17). Copying an app is not in the first version.
+
+A person with exactly one app in the repo sees the gallery whenever a person with several
+would: it still offers the choice between that app and a new one. A person with no apps never
+sees it empty: a person who came in through the opening question goes straight into the new
+app after the framing and name cards (the cards sit over the muted gallery, and the name card's
+button reads "Open the workspace"); a person who signed in from the header with no apps in the
+repo meets the same two cards at once, as if they had pressed New, and then the workspace.
+Rejected: the gallery opening with the new tile started; an empty gallery with a hint line.
+
+The New tile opens the framing and archetype questions as the same two cards the landing path
+asks on the return from sign-in (item 15).
 
 **4. Workspace — ruled.** Drawn in `mockups/ui-04-layout-d.html`, a working page. Two regions.
 
@@ -453,11 +481,48 @@ either.
 
 - Whether a project starts with a default view (§ 1 item 4; held here 2026-09-16).
   The empty-Views note stays in the design either way.
-- Whether a person who came in through the opening question lands on the gallery with the new
-  app's tile started, or goes straight into the new app (§ 1 item 3; held here 2026-09-17).
-  The mockup shows the gallery.
 
 ## Appendix A. What exists today — `not started`
 
 Summary of the nine March-2026 mockups in `../atproto-app-builder/mockups/` and of the old
 builder's panel/dialog code; what each offers as a starting point.
+
+## Appendix B. Where each screen is drawn — `in progress`
+
+One row per item of § 1, giving the mockup that is current for it and the place on that page.
+A mockup named as replaced is kept for the record and is not to be built from. The second table
+reads the other way: each file in `mockups/`, what it holds, and what stands. Kept current as
+items are drawn; the decisions log carries the dates.
+
+| § 1 item | Current drawing | Where on the page | Replaced |
+|---|---|---|---|
+| Across every screen: the header | `ui-04-layout-d.html`; `ui-08-landing-tour.html` for the not-signed-in header | the header of each | `ui-01`'s header |
+| 1 Landing | `ui-08-landing-tour.html` | scenes 1 to 8 | `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
+| 2 Sign-in | `ui-08-landing-tour.html` | scene 9, `#signin`; `-skip` for the no-answer path, `-back` for the returning visitor, `-2` to `-4` for the failures; scenes 10 and 11 (`#framing`, `#namekind`) after Continue; scene 12 (`#savedapp`) for the returning visitor's Continue | `ui-09` scenario G frames scene 9; step 2 of `ui-05` and `ui-06` reworded to match |
+| 3 Gallery | `ui-06-landing.html` | screen 3, and the Paths section | `ui-05` wireframe D2 |
+| 4 Workspace | `ui-04-layout-d.html` | the working page: columns, diagram, device toggle, lock, rows and columns of a view | `ui-03` layouts A to D (D chosen); `ui-01` five columns |
+| 5 The dialog card | `ui-09-question-cards.html` | scenarios A (one small card per step) and B (a wide card for a form) | `ui-01`'s card |
+| 6 The incomplete list | `ui-02-incomplete.html` | the marks, the counts, the Generate modal, an empty column | |
+| 7 The finished card | not drawn | | |
+| 8 The advanced panel | not drawn | | |
+| 9 Export, 10 Save to PDS, 11 After Generate | not drawn | | |
+| 12 Narrow screens | not drawn; the old builder's accordion is the reference | | |
+| 13 Errors and edge states | not drawn | | |
+| 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
+| 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04` | |
+| 16 The three workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
+| 17 Changing an earlier answer | `ui-01-dialog-columns.html` | the paused mode, before the diagram existed; not redrawn on layout D | |
+| 18 Deleting an item, 19 Undo | not drawn | | |
+| 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
+
+| Mockup | What it holds | What stands |
+|---|---|---|
+| `ui-01-dialog-columns.html` | five columns, the dialog card, Generate, the header; paused and manual modes | replaced by `ui-04` for the layout; still the only drawing of the paused mode (item 17) |
+| `ui-02-incomplete.html` | the incomplete marks and counts, the Generate modal, an empty column | current (item 6) |
+| `ui-03-wireframes.html` | layouts A to D: text on the left, a diagram on the right | D chosen and drawn as `ui-04`; A to C rejected |
+| `ui-04-layout-d.html` | layout D as a working page | current (items 4, 14, 16, 20; the header) |
+| `ui-05-landing-login.html` | landing and sign-in wireframes A to D, from scratch | D2 chosen and drawn as `ui-06` screen 3; the rest replaced by `ui-08`; step 2 reworded 2026-09-21 |
+| `ui-06-landing.html` | the opening question ringed by example apps; step 2; the gallery | screen 1 replaced by `ui-08`; screen 3 and the Paths section current (item 3) |
+| `ui-07-landing-intro.html` | a self-playing intro, version A | replaced by `ui-08` (version B) |
+| `ui-08-landing-tour.html` | the tour, the opening question, the sign-in card and its states, the two questions after Continue, the saved app | current (items 1, 2) |
+| `ui-09-question-cards.html` | scenarios A to G: the card runs, the four controls, the return from sign-in, the sign-in card framed | current (items 5, 15); G points at `ui-08` |

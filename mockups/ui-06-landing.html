@@ -73,6 +73,11 @@
   .proj { border: 1px solid var(--line); border-radius: 8px; background: var(--fill); overflow: hidden; }
   .proj .thumb { height: 110px; background: var(--bg); border-bottom: 1px solid var(--line); position: relative; }
   .proj .thumb .b { position: absolute; border: 1px solid var(--line-2); border-radius: 2px; background: var(--fill); }
+  .proj { position: relative; }
+  .proj { overflow: visible; }
+  .proj .thumb { border-radius: 8px 8px 0 0; }
+  .proj .x { position: absolute; top: -9px; right: -9px; width: 20px; height: 20px; border-radius: 50%; background: var(--fill-2); border: 1px solid var(--line-2); color: var(--ink-2); font-size: 0.8rem; line-height: 18px; text-align: center; cursor: pointer; }
+  .proj .x:hover { color: var(--ink); border-color: var(--ink-3); }
   .proj .meta { padding: 0.5rem 0.7rem; }
   .proj .meta b { display: block; color: var(--ink); font-weight: 600; }
   .proj.new { border-style: dashed; display: flex; align-items: center; justify-content: center; color: var(--ink); min-height: 172px; font-size: 1rem; }
@@ -248,12 +253,12 @@
     <div class="cap">2 — after the first answer: sign in, the answer held</div>
   </div>
 </div>
-<div class="notes"><b>Where the held answer goes.</b> After approval the person lands on the gallery (screen 3) with a new tile already started from the answer, and opening that tile enters the workspace with the answer as the first card in Answers and the dialog continuing beside it. Whether the wizard should skip the gallery and open the new app straight away when the person came in through the question is left open (§ 6).</div>
+<div class="notes"><b>Where the held answer goes (ruled 2026-09-22).</b> After approval the person answers the framing and name questions over the muted gallery (mockup 09, scenario F) and goes straight into the new app; the gallery is not opened with a started tile. Earlier this page said the gallery opened with the new tile started, and § 6 held the choice; that is closed.</div>
 </section>
 
 <section>
 <h2>3 — The gallery of the person's apps (wireframe D2 as drawn)</h2>
-<div class="sub">The screen after sign-in, and the first screen for anyone who arrives already signed in. One tile per app; the thumbnail is the app's diagram; New app is the first tile.</div>
+<div class="sub">The screen after sign-in, and the first screen for anyone who arrives already signed in; also what the header menu's project picker opens. One tile per app; the thumbnail is the app's diagram; New app is always the first tile, the rest by when they were last changed, most recent first. The × deletes after a confirm. Ruled 2026-09-22.</div>
 <div class="row">
   <div class="screen">
     <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn ghost sm">alice.bsky.social</span><span class="btn ghost sm">≡</span></div>
@@ -267,7 +272,16 @@
             <div class="b" style="left:64px; top:20px; width:34px; height:20px;"></div><div class="b" style="left:64px; top:50px; width:34px; height:20px;"></div>
             <div class="b" style="left:112px; top:10px; width:100px; height:88px;"></div>
           </div>
-          <div class="meta"><b>Grocery list <span class="dot"></span></b><span class="fine">edited yesterday · 4 things incomplete</span></div>
+          <span class="x" title="Delete this app">×</span>
+          <div class="meta"><b>Grocery list <span class="dot"></span></b><span class="fine">last saved yesterday · 4 things incomplete</span></div>
+        </div>
+        <div class="proj">
+          <div class="thumb">
+            <div class="b" style="left:8px; top:30px; width:40px; height:40px;"></div>
+            <div class="b" style="left:112px; top:10px; width:100px; height:88px;"></div>
+          </div>
+          <span class="x" title="Delete this app">×</span>
+          <div class="meta"><b>Untitled</b><span class="fine">last saved 14 Sep · 1 answer</span></div>
         </div>
         <div class="proj">
           <div class="thumb">
@@ -275,14 +289,8 @@
             <div class="b" style="left:64px; top:14px; width:34px; height:18px;"></div><div class="b" style="left:64px; top:40px; width:34px; height:18px;"></div><div class="b" style="left:64px; top:66px; width:34px; height:18px;"></div>
             <div class="b" style="left:112px; top:10px; width:100px; height:88px;"></div>
           </div>
-          <div class="meta"><b>Reading log</b><span class="fine">generated 2 Sep</span></div>
-        </div>
-        <div class="proj">
-          <div class="thumb">
-            <div class="b" style="left:8px; top:30px; width:40px; height:40px;"></div>
-            <div class="b" style="left:112px; top:10px; width:100px; height:88px;"></div>
-          </div>
-          <div class="meta"><b>Untitled</b><span class="fine">started 14 Sep · 1 answer</span></div>
+          <span class="x" title="Delete this app">×</span>
+          <div class="meta"><b>Reading log</b><span class="fine">last saved 2 Sep · generated</span></div>
         </div>
       </div>
     </div>
@@ -294,9 +302,10 @@
 <section>
 <h2>Paths</h2>
 <div class="notes">
-  <p><b>New, not signed in:</b> 1 → answer → 2 → approve on the PDS → 3, with the new app's tile already started.</p>
-  <p><b>Returning, not signed in:</b> 1 → Sign in (header or card link) → 2 without the held answer → approve → 3.</p>
-  <p><b>Returning, signed in:</b> 3 at once. The question is never shown to a signed-in person; a new app starts from the New app tile.</p>
+  <p><b>New, not signed in:</b> 1 → answer → 2 → approve on the PDS → framing and name cards → the workspace on the new app. Or 2 → continue without signing in → the same two cards over the workspace → the new app, kept in the browser (mockup 08, scenes 9 to 11).</p>
+  <p><b>Returning, not signed in, no app in the browser:</b> 1 → Sign in (header or card link) → 2 without the held answer → approve → 3. With no apps in the repo, the framing and name cards come up at once instead of an empty gallery, as if New had been pressed.</p>
+  <p><b>Returning, not signed in, an app kept in the browser:</b> 2 at once over that app, no tour and no question (mockup 08, scene 9 in its returning-visitor state) → continue → the workspace on that app; or approve → the app moves to the repo → 3 with it as a tile.</p>
+  <p><b>Returning, signed in:</b> 3 at once, with one app or many. The question is never shown to a signed-in person; a new app starts from the New app tile.</p>
 </div>
 </section>
 

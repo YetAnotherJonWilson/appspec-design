@@ -10,17 +10,17 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-21._
+_Updated 2026-09-22._
 
-**Next action:** § 1 item 2 of `builder/ui-spec.md`: its two open points (the gallery and header
-for a person who continued without signing in; whether browser-kept apps move to the repo on a
-later sign-in), or the next item. The sign-in card and what follows it are drawn as scenes 9 to
-11 of `mockups/ui-08-landing-tour.html`, accepted 2026-09-21; item 2 stays outline until its
-open points close. The scope lists for §§ 1 to 5 are accepted as drafted.
+**Next action:** the user wants to discuss a new feature first (not yet named; it came up at the
+end of the 2026-09-22 session). After that, the next unfinished item of `builder/ui-spec.md` § 1:
+item 8, the advanced panel (outline), then items 9 to 13 (not discussed). Items 1 to 3 are ruled
+as of 2026-09-22, with mockups 06 and 08 redrawn to match; Appendix B of the spec now maps each
+item to its current mockup. The scope lists for §§ 1 to 5 are accepted as drafted.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main: the spec, `notes/decisions.md`, mockups 05, 06, 08
-and 09, the status log and this README. Example-run state: `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main: the spec, `notes/decisions.md`, mockups 06 and 08,
+the status log and this README. Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5

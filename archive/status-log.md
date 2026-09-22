@@ -56,6 +56,27 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-22 — Items 2 and 3 of the UI spec ruled; the returning unsigned visitor
+
+Item 2's two open points ruled: a person who continued without signing in sees no gallery, and
+the header menu's project picker and save to PDS are disabled for them with a hover text (the
+user rejected live entries that open the sign-in card); a later sign-in moves the browser-kept
+app into the repo by itself, no warning, and the gallery opens with it as a tile. Item 3 ruled
+on all five points: the landing path goes straight into the new app after the framing and name
+cards (closes § 6's second point); no empty gallery, a signed-in person with no apps meets the
+two cards as if New were pressed; delete as a × with a confirm, rename in the workspace, no
+copy; New first then most recently changed; the picker is the gallery. The user clarified that
+one app in the repo still gets the gallery, to choose between it and a new one. A case the user
+found: an unsigned returning visitor with an app in the browser skips the tour and question and
+meets the sign-in card over that app, with its own hint line; Continue opens the workspace on
+it. Mockup 06's gallery redrawn (×, "last saved" lines, order, paths); mockup 08 gained a
+returning-visitor state on scene 9 and scene 12, the saved app. Two entries in
+`notes/decisions.md`. After the first wrap-up: the header's Sign in moved to the right edge
+once the Get started button goes (mockup 08), the gallery's delete mark redrawn as a corner
+circle (mockup 06), and Appendix B added to the spec, a table of where each § 1 item is drawn
+and which mockup stands, with the spec's stale "Where we are" paragraph refreshed. Ended before
+a new feature the user wants to discuss. Uncommitted.
+
 ### 2026-09-21 — Item 15 ruled: the New tile opens scenario F unchanged
 
 The last open point of § 1 item 15 settled: a signed-in person starting a new app from the
