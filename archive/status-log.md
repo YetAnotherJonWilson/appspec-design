@@ -56,6 +56,26 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-23 — The personal page: roadmap C11 widened, spec § 7 drafted and its scope accepted
+
+The user's new feature: a second space beside the builder where a person collects and uses
+apps from the library, combines their own side by side, and can publish a public view. Checked
+the sign-in question against the reference PDS source (no scope-length limit; scopes must be
+declared verbatim; `repo:*` and `include:` exist); the portal-to-apps-elsewhere model fails on
+the OAuth client, not CORS, and static hosting makes the page-as-runtime model cheap. Ruled:
+both kinds of app free unless cost accrues; follow the author by default with a pin switch;
+the fork offered on the page and in the library. C11 widened in place; § 7 added with eleven
+items, scope accepted; § 1 gains two reach-back open points. Decisions entry 2026-09-23.
+Schema and flow untouched (a product surface, not the model). Uncommitted, for the user.
+
+### 2026-09-22 (second session) — Spelling sweep to American English
+
+The user noticed British spellings in replies and the repo. Sixty-two replacements across
+nineteen live files (spec, mockups, decisions, notes, schema): centered, labeled, color, gray,
+behavior, neighbor, normalize, catalog, modeled. One CSS class in mockup 05 renamed with its
+uses. The archive folder left as is. Committed by the user. Ended before the new feature the
+user wants to discuss.
+
 ### 2026-09-22 — Items 2 and 3 of the UI spec ruled; the returning unsigned visitor
 
 Item 2's two open points ruled: a person who continued without signing in sees no gallery, and

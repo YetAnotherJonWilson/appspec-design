@@ -4,11 +4,12 @@ _Started 2026-09-12. Written with the user over several sessions, one topic at a
 any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`) takes over
 only once a section is **settled**; nothing here is a task yet._
 
-**Where we are:** every topic has a scope list, accepted as drafted 2026-09-19. § 1's twenty
-items are written as current-state statements, each marked ruled, outline or not discussed, and
-are being worked through in order; Appendix B says where each is drawn. The round-by-round
-history lives in `notes/decisions.md`. A topic closes only when its list is checked off and the
-user says so.
+**Where we are:** every topic has a scope list, accepted as drafted 2026-09-19 (§ 7's on
+2026-09-23). § 1's twenty items are written as current-state
+statements, each marked ruled, outline or not discussed, and are being worked through in order;
+Appendix B says where each is drawn. Work order: § 1, then § 7 (the personal page, the other
+mockup-led topic), then §§ 2 to 5. The round-by-round history lives in `notes/decisions.md`. A
+topic closes only when its list is checked off and the user says so.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
@@ -34,7 +35,9 @@ button), the name of the current workflow with its button (item 16), and a hambu
 holding the project picker, save to PDS and export. For a person who continued without signing
 in, the project picker and save to PDS are disabled, with a short text on hover saying that
 these need a sign-in; export works as normal. Assumed, not ruled: on a touch screen, where
-there is no hover, the same text is reachable by tapping the disabled entry.
+there is no hover, the same text is reachable by tapping the disabled entry. Open since the
+personal page was added (§ 7, 2026-09-23): where in the header a signed-in person switches
+between the builder and their personal page (§ 7 item 1).
 
 ### Screens
 
@@ -126,7 +129,10 @@ screen. One tile per app, each with a thumbnail of its diagram and a "Last saved
 app is always the first tile, and the rest follow in order of when they were last changed,
 most recent first. Clicking a tile opens the workspace for that app. A small × on a tile
 deletes the app after a confirm. Renaming happens in the workspace, since the name is an answer
-(items 15 and 17). Copying an app is not in the first version.
+(items 15 and 17). Copying an app is not in the first version. Open since the personal page was
+added (§ 7, 2026-09-23): whether the gallery stays the home of a signed-in visitor or the
+personal page becomes it (§ 7 item 1); and a tile can also come from someone else's document
+(§ 7 item 6).
 
 A person with exactly one app in the repo sees the gallery whenever a person with several
 would: it still offers the choice between that app and a new one. A person with no apps never
@@ -355,7 +361,7 @@ first tasks.
 - What the engine does with items derived from a changed answer, and what it must expose for
   manual edits: topic 3.
 - How the AppSpec records view layouts and the breakpoints: roadmap C9 and C10.
-- Combining apps into a larger app: roadmap C11.
+- The personal page, collecting and combining apps: § 7; roadmap C11.
 - Reusing the old builder's code: topic 2. Testing the UI: topic 5.
 
 ## 2. What to carry over from the old builder — `not started`
@@ -482,6 +488,95 @@ either.
 - Whether a project starts with a default view (§ 1 item 4; held here 2026-09-16).
   The empty-Views note stays in the design either way.
 
+## 7. The personal page — `in progress` (drafted 2026-09-23)
+
+The second space a signed-in person has, beside the builder: the page that holds the apps they
+use, their own and ones they collected from other people. Roadmap C11 holds the direction and
+its open questions; this section holds the screens. Same form as § 1: present tense, each item
+_ruled_, _outline_ or _not discussed_, open points as questions, drawings in Appendix B. The
+list of items was drafted and accepted by the user on 2026-09-23 (may be amended as items are
+worked). The topic closes when every item is _ruled_ or moved to § 6 by the user, and the user
+says close. Nothing here is built before § 1's single apps ship.
+
+**Across the page.** The page is the runtime for every app on it: each app is the same static
+bundle a deployed app is, served from a path under the wizard's origin and given a session by
+the page. Apps hosted elsewhere are not on the page. A collected app runs as the person who
+collected it, writing to their repo, with no address or handle of its own; the author's deployed
+copy is untouched.
+
+**1. Two spaces — outline.** After sign-in a person has the builder and the personal page. The
+header carries the switch between them. Open: where the switch sits and what it is called;
+whether the gallery (§ 1 item 3) stays the home of a signed-in visitor or the personal page
+becomes it; what a person with no apps in either space sees.
+
+**2. The page itself — outline.** One tile per app the person uses, their own built apps and
+collected ones alike, each opening the app in place. Open: how own and collected apps are told
+apart, if at all; the order of tiles; whether the page opens on the tiles or on the last app
+used; what an app looks like opened inside the page (full width, or the page's chrome around it).
+
+**3. Collecting an app — not discussed.** A person finds an app in the library and adds it to
+their page. Collecting stores a reference to the author's document, not a copy (the version
+ruling, item 5). Open: where the library is browsed from (the page, the builder, both); what the
+library entry shows before collecting (the author, a picture, the permissions it will ask for);
+whether an app can be collected from a link.
+
+**4. Sign-in and permissions for a collected app — outline.** One sign-in covers the page. Each
+collected app needs the person's consent to its own permissions, given when the app is
+collected. Lean 2026-09-23: one client-metadata document per app under the wizard's origin, so
+consent names exactly that app's permissions and the page holds one session per app; the
+alternatives (one client whose declared scopes grow per app; the `repo:*` wildcard) and the
+check behind the lean are in roadmap C11. Open: which shape; what the consent screen shows
+(the PDS draws it; what the app's permission set says); what happens on the page when consent
+is refused.
+
+**5. Versions: follow by default, the pin switch — ruled.** A collected app follows its author's
+later versions. Beside each collected app a switch, "stay on this version", pins it to the
+version the person has; it flips either way at any time, changes only which version the page
+loads, and never touches the person's records. An update whose permissions widen cannot run
+under the old consent: the page stops, shows what changed, and asks; that stop is also the
+notice that the author changed the app. Ruled 2026-09-23 (the option of asking at collection
+time was considered and not taken: the person cannot yet judge, and it adds a dialog to every
+collection).
+
+**6. Making it your own: opening the builder from an existing document — outline.** "Make my
+own copy in the builder" is offered in two places, the same action in both (ruled 2026-09-23):
+beside a collected app on the page, and on the app's entry in the library, so a person can go
+straight to the builder without collecting first. The builder opens with the author's AppSpec
+loaded as a new app of the person's own, named by them, the map filled in: answers,
+requirements, data types, components and views all present, edited as any app is. The copy
+adopts the author's published data types, so records the person saved while using the collected
+app still read; changing a type's fields publishes a new type under the person's namespace, as
+for any type they author. The result is theirs: a gallery tile, runnable on the page,
+deployable, following nobody. Open: whether the copy records where it came from (the library's provenance
+labeling suggests yes); what the builder shows first on opening a filled map (the finished card,
+§ 1 item 7, or the workspace at rest); whether the collected app stays on the page beside the
+copy.
+
+**7. The combined page — not discussed.** Two or three apps side by side, each in its own pane,
+the desktop-shaped page the landing page's ring pictures. Open, from roadmap C11: whether it is
+a new AppSpec that references the others or one that copies them in; whether a pane is a whole
+app or one of its views; how the panes share the person's repo; what the wizard asks to make
+one; and whether it lives only on the personal page or is also a deployable app. Its layout
+waits on roadmap C9.
+
+**8. The public view — outline.** A person can make their page public at an address of its
+own. The public view is the page rendered without a session: only apps whose reads are all
+public appear, showing the owner's public records and other public data; nothing writes. Open:
+the address; whether the owner picks which apps show or every eligible app shows; what a
+visitor sees for an app that needs a session (hidden, or shown with a sign-in prompt).
+
+**9. Removing an app from the page — not discussed.** Open: whether removing deletes the
+person's records for it (the lean from § 1 item 18's delete rules is no: records stay on the
+PDS, the tile goes); whether consent is revoked; whether a removed app can be re-collected with
+its records intact.
+
+**10. Narrow screens — not discussed.** The page and an opened app on a phone. Ties to § 1 item
+12 and roadmap C10.
+
+**11. Errors and edge states — not discussed.** The author unpublished or deleted the app; the
+author's PDS is unreachable; a followed update fails to load; the person's own app is deleted
+from the builder while on the page; a collected app's permission set no longer resolves.
+
 ## Appendix A. What exists today — `not started`
 
 Summary of the nine March-2026 mockups in `../atproto-app-builder/mockups/` and of the old
@@ -514,6 +609,22 @@ items are drawn; the decisions log carries the dates.
 | 17 Changing an earlier answer | `ui-01-dialog-columns.html` | the paused mode, before the diagram existed; not redrawn on layout D | |
 | 18 Deleting an item, 19 Undo | not drawn | | |
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
+
+One row per item of § 7, the personal page. None is drawn yet; new drawings are expected for
+items 2, 3, 5, 6, 7 and 8, and the header in `ui-04`, `ui-06` and `ui-08` gains the space switch
+(item 1) once ruled.
+
+| § 7 item | Current drawing | Where on the page | Replaced |
+|---|---|---|---|
+| 1 Two spaces | not drawn | | |
+| 2 The page itself | not drawn | | |
+| 3 Collecting an app | not drawn | | |
+| 4 Sign-in and permissions | not drawn; the PDS draws the consent screen | | |
+| 5 Versions, the pin switch | not drawn | | |
+| 6 Opening the builder from a document | not drawn | | |
+| 7 The combined page | `ui-06-landing.html` shows one in the ring, as a promise only | screen 1 | |
+| 8 The public view | not drawn | | |
+| 9 Removing, 10 Narrow screens, 11 Errors | not drawn | | |
 
 | Mockup | What it holds | What stands |
 |---|---|---|

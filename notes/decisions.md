@@ -113,6 +113,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-21 (later) — Browser UI: the sign-in card adapted from the old builder's dialog; heading "Sign in to save your app in your own repo."; handle only; "Continue without signing in" kept as the card's escape with local browser storage; three failure cases as one sentence under the box; drawn as scenes 9 to 11 of mockup 08 and accepted
 - 2026-09-22 — Browser UI: a person who continued without signing in gets no gallery; the menu's project picker and save to PDS are disabled with a hover text, export works; a later sign-in moves the browser app to the repo by itself; item 2 ruled
 - 2026-09-22 (later) — Browser UI: the gallery ruled (order, delete, no empty gallery, one app still gets it, the picker is the gallery); a returning unsigned visitor with a browser app meets the sign-in card first; item 3 ruled
+- 2026-09-23 — The personal page: a second space beside the builder where a person collects and uses apps from the library; roadmap C11 widened to hold it (folding in the combine-apps direction); both kinds of app free unless a large cost accrues; a collected app follows its author by default with a per-app pin switch; "make my own copy in the builder" offered beside a collected app and on the library entry; spec § 7 drafted with eleven items and its scope accepted; work order § 1, § 7, then §§ 2 to 5
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -5866,6 +5867,66 @@ save to the person.
   scenario G frames them.
 - `mockups/ui-05-landing-login.html` and `mockups/ui-06-landing.html` step 2 — reworded 2026-09-21.
 - Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
+
+## 2026-09-23 — The personal page: a second space for collecting and using apps; spec § 7 opened
+
+The user brought a new part of the product: after sign-in a person has two spaces, the builder
+and a personal page that holds the apps they use, including apps collected from the library and
+used as is, without building or deploying. The page can also show a person's own apps side by
+side (the combine-apps direction captured as C11 on 2026-09-17) and has a public-facing option.
+
+The user's worry was the cost at the intersection of hosting and sign-in: if apps deployed
+elsewhere could be signed into through the wizard as a portal, hosting would be free; if not,
+every collected app would have to be hosted, and one sign-in across them confirmed. Finding:
+the portal model fails on the OAuth client, not on CORS. An atproto token is bound to one
+client id and the session lives in that origin's storage, so a page cannot sign a person into
+an app on another domain, and an iframe signs in separately under partitioned storage. But
+hosting is cheap regardless: a generated app is a static bundle, and the page can be its
+runtime, serving each collected app from a path under the wizard's origin with a session from
+the page. The costly parts are the read-side runtime for appview-style reads and private
+hosting, already open in `big-picture.md` §§ 4.9 and 4.10.
+
+Checked against the reference PDS source (`@atproto/oauth-provider`, `@atproto/oauth-scopes`,
+main on 2026-09-23): every requested scope must appear verbatim in the client metadata; no
+length limit is enforced; `repo:*` grants every collection; an `include:<nsid>` scope pulls in
+a permission set published as a lexicon. Lean, not ruled: one client-metadata document per
+collected app under the wizard's origin, consent at collection naming exactly that app's
+permissions, one session per app; the wildcard is out under the loud-failure login precedent.
+
+Rulings:
+
+- Roadmap C11 widened to the personal page, folding the combine-apps text in and keeping the
+  number so earlier pointers resolve.
+- Both kinds of app, those needing only the person's own and public records and those needing
+  a gathering service behind them, are free on the page unless a large cost accrues; the
+  strategy doc's cost reassess triggers apply.
+- Versions: a collected app follows its author's later versions by default. A per-app switch,
+  "stay on this version", pins it; flippable either way at any time; it changes only which
+  version the page loads, never the person's records. An update whose permissions widen cannot
+  run under the old consent, so the page stops, shows what changed, and asks, which doubles as
+  the notice of the author's change. Considered and not taken: asking at collection time (the
+  user's first lean), since the person cannot yet judge and every collection would gain a dialog.
+- Taking ownership is a separate path, the fork: "make my own copy in the builder" opens the
+  builder with the author's AppSpec loaded as the person's own new app, the map filled in,
+  adopting the author's published data types so existing records still read. Offered in two
+  places, the same action: beside a collected app on the page, and on the app's library entry.
+- Under the plan as it stood there was no way into the builder from an existing AppSpec
+  document, though the library lists documents for that; it is now § 7 item 6.
+- The spec gains § 7, "The personal page", as its own topic rather than a widening of § 1
+  (§ 1's list was accepted and is being closed), placed after § 6 rather than between 1 and 2
+  to avoid renumbering some fifty references. Eleven items; scope accepted by the user. Work
+  order stated in the spec: § 1, then § 7, then §§ 2 to 5. § 1 gains two open points that reach
+  back from § 7: where the header's space switch sits, and whether the gallery stays the home
+  of a signed-in visitor.
+
+### To apply
+
+- `notes/roadmap.md` C11 — done 2026-09-23.
+- `builder/ui-spec.md` § 7, the "Where we are" paragraph, § 1's header paragraph and item 3,
+  the exclusion line, Appendix B — done 2026-09-23.
+- `mockups/ui-06-landing.html` comment — done 2026-09-23.
+- New mockups for § 7 items 2, 3, 5, 6, 7 and 8, and the space switch in the headers of
+  mockups 04, 06 and 08 — when § 7 is worked.
 
 ## 2026-09-22 — Browser UI: no gallery for a person who continued without signing in; a later sign-in moves the browser app in; item 2 ruled
 

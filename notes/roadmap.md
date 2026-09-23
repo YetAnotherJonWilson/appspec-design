@@ -390,18 +390,60 @@ tablet, or tablet and mobile) and back out, and the icon turns the lock off; the
 own breakpoints should follow the same defaults so the preview is honest, and whether the three
 layouts of a new view start identical (the mockup assumes so).
 
-### C11. Combining apps into a larger app — `idea` (captured 2026-09-17, out of the landing-page ruling)
+### C11. The personal page: collecting and using apps, and combining them — `idea` (captured 2026-09-23; folds in the combine-apps direction captured 2026-09-17 out of the landing-page ruling)
 
-**Blocked on:** C4 step 5 (the browser UI) shipping single apps first; C9 for the layout of the
-combined page.
+**Blocked on:** C4 step 5 (the browser UI) shipping single apps first; C9 for the layout of a
+combined page; the read-side runtime (`big-picture.md` § 4.9) and the hosting offering (§ 4.10)
+for anything past static apps.
 
-A person who has built a grocery list, a habit tracker and a meetup calendar should be able to put
-them together into one larger app: a desktop-shaped page that shows two or three of their apps
-side by side, each in its own pane. The landing page's ring of example pictures already shows one
-(`mockups/ui-06-landing.html`), so the direction is promised before it is designed. Open, all of
-it: whether the combined app is a new AppSpec that references the others or one that copies them
-in; whether each pane is a whole app or one of its views; how the panes share sign-in and the
-person's repo; and what the wizard asks to make one.
+After signing in a person has two spaces: the builder, and a personal page that holds the apps
+they use. The library (strategy: the hybrid library ruled 2026-05-09; `big-picture.md` § 4.9)
+already lets people adopt components and AppSpec documents to build from. The personal page adds
+one more step: a person can *collect* an app from the library and use it as is, without building
+or deploying anything. The page also holds the person's own built apps, and can show two or
+three of them side by side in panes, each a whole app or one of its views, the desktop-shaped
+combined page the landing page's ring already pictures (`mockups/ui-06-landing.html`). The page
+has a public-facing option: rendered without a session, for apps whose reads are all public.
+
+How it runs, as far as settled 2026-09-23. The page is the runtime. Each collected app is the
+same static bundle a deployed app is, served from a path under the wizard's origin and given a
+session by the page. Apps hosted elsewhere cannot join the page: an atproto OAuth token is bound
+to one client id and the session lives in that origin's storage, so a page cannot sign a person
+into an app on another domain, and an iframe would sign in separately under partitioned storage.
+CORS is not the obstacle; every browser app already calls the PDS cross-origin. Hosting cost is
+storage and bandwidth for static bundles, near zero; the data lives on the person's PDS. The
+costly parts are the ones § 4.9 and § 4.10 already hold open: appview-style reads and private
+hosting. Ruled 2026-09-23: both kinds of app, those that need only the person's own and public
+records and those that need a gathering service behind them, are free on the personal page,
+unless a large cost accrues (the cost-economics reassess triggers in the strategy doc apply).
+
+This splits one AppSpec into two runtimes. A *deployed* app runs as its author's entity, at its
+own address with its own invisible handle (strategy: identity model ruled 2026-05-13). A
+*collected* app runs as the collector, inside their page, with no handle of its own.
+
+Sign-in, checked 2026-09-23 against the reference PDS (`@atproto/oauth-provider`,
+`@atproto/oauth-scopes`): every scope a client requests must appear verbatim in its client
+metadata; the metadata check enforces no length limit; `repo:*` grants every collection; and
+an `include:<nsid>` scope pulls in a permission set published as a lexicon. So the choices are:
+one client whose metadata grows one `include:` entry per collectable app, with a fresh consent
+when a person adds one; one client-metadata document per app under the wizard's origin, so a
+person consents to exactly that app's permissions when collecting it and the page holds one
+session per app; or `repo:*`, which the login precedent rejects (a refused scope fails loudly,
+never falls back to a generic grant; § 4.9 *Login*).
+
+Open, all of it: which sign-in shape; whether a combined page is a new AppSpec referencing the
+others or one that copies them in; how the panes share the person's repo; what the wizard asks
+to make a combined page; what a collected app may write to the collector's repo and how the
+collector sees that.
+
+Ruled 2026-09-23, versions: a collected app follows its author's later versions by default. A
+per-app switch on the personal page pins it to the version the person has, flippable either way at
+any time; it changes only which version the page loads, never the person's records. An update
+whose permission set widens cannot run under the old consent, so the page stops, shows what
+changed, and asks; that stop doubles as the notice that the author changed the app. Taking
+ownership is a separate path, the fork: the person takes the author's AppSpec into their builder
+and from then on their page runs their own app, which follows nobody. Both live next to the
+collected app on the page: "stay on this version" and "make my own copy in the builder".
 
 ## D. Lexicon-coverage audit — `standing ledger` (agreed 2026-07-12; built 2026-09-08..11, tasks 01–07)
 
