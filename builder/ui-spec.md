@@ -49,8 +49,8 @@ it, in this order: the app preview (a phone running the example app), the compon
 component slides into the preview), the person's repo (arrows carry data to the components),
 the appview, then answers and requirements (an answer appears and its requirements follow);
 then answers stay lit while the data and the components light again with their lines; then
-everything lights at once. The picture then dims and the opening question comes up centred over
-it: "What would you like to build?", labelled "Question 1", with a placeholder that rotates
+everything lights at once. The picture then dims and the opening question comes up centered over
+it: "What would you like to build?", labeled "Question 1", with a placeholder that rotates
 through example sentences. "Get started building" jumps to the question from any scene and fades
 out once the question shows. Answering leads to sign-in (item 2) with the answer held. A
 returning person skips the question by signing in from the header button or the link in the
@@ -72,7 +72,7 @@ to 11 are accepted as drawn, words included.
 
 The card. Heading: "Sign in to save your app in your own repo." One-line hint:
 "Or continue without signing in, and your app is saved locally in this browser's storage." One
-box, labelled "Your handle", since a handle is all sign-in needs; the PDS-address wording is
+box, labeled "Your handle", since a handle is all sign-in needs; the PDS-address wording is
 dropped. Under the box: "New to atproto? Make an account first. You approve the wizard on your
 PDS and come straight back." Bottom row: a lone ← at the left, for rewording the opening answer
 before signing in, then "Continue without signing in" and Sign in. Nothing above the heading.
@@ -96,7 +96,7 @@ asked the framing question and the name-and-kind question (item 15) before the g
 as scenario F of `mockups/ui-09-question-cards.html`. "Sign in to skip this" and the header's
 Sign in open the same card with Answers empty, and after sign-in that person lands on the
 gallery (item 3). "Continue without signing in" stays in the workspace: the same two questions
-follow as centred cards over the same muted workspace, the answer already in Answers, then the
+follow as centered cards over the same muted workspace, the answer already in Answers, then the
 dialog card moves beside a region for the first real question (scenes 10 and 11 of mockup 08).
 This rules nothing about where the signed-in path lands after those two questions (item 3's
 open point).
@@ -168,9 +168,9 @@ asks on the return from sign-in (item 15).
   a component stays in its column with the incomplete mark, Remove / Keep). Removing a row's last
   slot removes the row; a two-column row left with one slot becomes full-width and any rows nested
   in that slot move up beside it.
-- Unfinished items carry a small dot in the warning colour and a border in that colour; hovering
+- Unfinished items carry a small dot in the warning color and a border in that color; hovering
   shows what is missing and how to fix it. An empty column shows a dashed note in the warning
-  colour saying what it needs. A component in no view keeps the incomplete mark.
+  color saying what it needs. A component in no view keeps the incomplete mark.
 - The Generate button sits in the lower-right corner, disabled until the AppSpec is legally
   finished; clicking it while disabled opens the incomplete list (item 6).
 
@@ -180,7 +180,7 @@ spans for views; drawing an arrow by hand from a data type to a component. How t
 records the tree and three layouts is roadmap C9; breakpoints beyond a preview, C10.
 
 **5. The dialog card — ruled.** How each kind of question is presented is item 15. A card
-beside the region it changes, overlapping the neighbouring region, with an arrow pointing at the
+beside the region it changes, overlapping the neighboring region, with an arrow pointing at the
 active one; on the right by default, on the left when there is no room. It holds focus until
 answered or dismissed; nothing else on the screen is clickable while it is open. Its bottom
 row holds Back, Skip for now and Next: Back returns to the previous card with
@@ -228,9 +228,9 @@ gone, leaving the page with unsaved changes, an app that cannot be opened.
 **14. How the map answers the dialog — ruled.** While a card is open its region is highlighted
 and the others muted. When an answer changes the map, the changed item slides in, fast (under a
 second), and the next card opens when the slide ends. Two kinds of connection are drawn and look
-different on purpose. Inside the diagram, wide labelled arrows point the way a record moves: an
+different on purpose. Inside the diagram, wide labeled arrows point the way a record moves: an
 action that creates, updates or deletes points from the component to the data type; a read
-points from the data type to the component it feeds, labelled `list` for a list, otherwise the
+points from the data type to the component it feeds, labeled `list` for a list, otherwise the
 thing fed (`profile`), otherwise `get`. Outside the diagram, thin trace lines mean only "came
 from" and appear for the selected item alone (click or keyboard), in both directions. Between an
 answer and a requirement the line loops through a gutter at the left edge of the box's lists and
@@ -292,12 +292,12 @@ the item will land in (data for "is this a thing you keep several of?", answers 
 intent). The two questions that come before any item — the framing question (T0, advisory) and
 the archetype with the app's name (T1) — are asked on the return from sign-in, before the
 gallery opens, for a person who came in through the landing page's opening question (item 1).
-Drawn as scenario F of `mockups/ui-09-question-cards.html`: a centred card over the muted
+Drawn as scenario F of `mockups/ui-09-question-cards.html`: a centered card over the muted
 gallery, the held answer shown on both cards, no workflow chrome, the framing question
 skippable and the name-and-kind card not. A signed-in person who starts a new app from the
 gallery's New tile meets the same two cards in the same place, over the muted gallery, with no
 held answer shown since no opening question was asked. A person who
-continued without signing in (item 2) meets the same two cards centred over the muted
+continued without signing in (item 2) meets the same two cards centered over the muted
 workspace, the answer already in Answers and not repeated on the card.
 
 The two menus that grow: the field-type menu is ten fixed rows, the eight
@@ -341,7 +341,7 @@ run of cards; whether there is an undo beyond that is open.
 ### Look
 
 **20. Theme — ruled.** The old builder's dark theme with cyan accent, built as the first of
-swappable themes. Every appearance value (colours, font families and sizes, spacing, corner
+swappable themes. Every appearance value (colors, font families and sizes, spacing, corner
 radii, border and line thickness, shadows, animation timing) is a named design token in a CSS
 custom property; components refer only to tokens; a theme is one file that sets every token.
 Structure (a card's layout, where its buttons sit) is code, not theme. The buttons, forms and

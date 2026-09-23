@@ -35,11 +35,11 @@
 <div class="intro">
   <p>Same app in all of them: the grocery list, plus a profile header (the app shows its own user's name and avatar) so the diagram has two places data comes from. The header's "jon.bsky.social" is the wizard's own login and has nothing to do with the diagram.
   Answers and requirements stay as text, stacked in one box on the left. Everything from data rightward is one diagram:
-  data types sit inside the containers they live in, wide labelled arrows point the way the data moves (a form pushes a record into the repo; a list pulls records out),
+  data types sit inside the containers they live in, wide labeled arrows point the way the data moves (a form pushes a record into the repo; a list pulls records out),
   and components and views are drawn, not described. In each wireframe the "Item list" component is selected, so its
   thin trace lines back to a requirement and an answer are showing. Manual workflow is on; the dialog card is not drawn.</p>
-  <p>Grey boxes only: layout, not look. A, B and C differ in one thing — where a component lives when it is not being looked at inside a view. D is the lean after seeing them.</p>
-  <div class="key"><span class="wide">wide arrow: what a component does with a data type (labelled)</span><span class="thin">thin line: where an item came from (shown for the selected item only)</span><span class="selk">selected item</span></div>
+  <p>Gray boxes only: layout, not look. A, B and C differ in one thing — where a component lives when it is not being looked at inside a view. D is the lean after seeing them.</p>
+  <div class="key"><span class="wide">wide arrow: what a component does with a data type (labeled)</span><span class="thin">thin line: where an item came from (shown for the selected item only)</span><span class="selk">selected item</span></div>
 </div>
 
 <section>
@@ -392,7 +392,7 @@ function slotView(s, x, y, w, h, gap, o = {}) {
   txt(s, 681, 400, 'not in any view yet', { size: 8, fill: C.warn, anchor: 'middle', italic: true });
   tabsAndToggle(s, 810, 360, 'tablet');
   const p = slotView(s, 850, 112, 300, 372, 8, { hoverRow: true });
-  txt(s, 1000, 500, 'tablet width, centred in the lane', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
+  txt(s, 1000, 500, 'tablet width, centered in the lane', { size: 9, fill: C.ink3, anchor: 'middle', italic: true });
   wide(s, 606, 143, 502, 130, 'create');
   wide(s, 502, 130, 606, 226, 'list', { sel: true });
   wide(s, 502, 282, 606, 300, 'get');

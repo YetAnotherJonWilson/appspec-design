@@ -369,7 +369,7 @@ so the generator may lay it out any legal way; (2) the manual workflow's editing
 component tile into a slot, reorder inside a view, move across views, the "+ col" ghost-and-drag
 and the "+ row" line (gestures ruled in the UI spec), and removing a slot (ruled 2026-09-16, drawn in
 `mockups/ui-04-layout-d.html`: a hover ×, an inline confirm when the slot holds anything, rows
-normalised afterwards); (3) whether the dialog workflow ever asks
+normalized afterwards); (3) whether the dialog workflow ever asks
 about layout, or leaves every view stacked and layout to the manual workflow — ruled: the latter
 for the first version; (4) the generator's translation of the tree into markup and CSS, which is
 where C1 (CSS frameworks) meets it.

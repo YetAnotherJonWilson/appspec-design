@@ -266,7 +266,7 @@ What the wizard and the generated apps call outside themselves.
   directory. Decided: targeted pull from an allow-list for the library. Open: everything past
   the allow-list.
 - **The canonical library.** Decided in strategy: wizard-published lexicons always indexed;
-  components and AppSpec documents listed only with the person's consent; provenance labelled.
+  components and AppSpec documents listed only with the person's consent; provenance labeled.
   Open: whether listing defaults to on or off, per artifact type. Built: nothing.
 - **Login.** Precedent: browser OAuth with a granular scope and a silent fallback to a generic
   transition scope. Decided: a refused scope must fail loudly, never fall back silently. One

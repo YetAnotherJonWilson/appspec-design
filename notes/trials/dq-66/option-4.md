@@ -168,7 +168,7 @@ provenance, no conflict rule). The reasoning, for review: the question's own wor
 offers "seeded from an external source" and asks "or is it a one-time import?" — which is
 the co-spec's copy semantics verbatim; the DQ-66 entry's gloss of `seeded` as "subscribe
 to a stream" is the interviewer's, not the template's. The selective pick ("all or a
-chosen subset") is the import affordance's runtime behaviour — realized as an `open`
+chosen subset") is the import affordance's runtime behavior — realized as an `open`
 terminal component (`c-follow-import`), the #15 fork-picker precedent from the answer
 catalog. If the user reads `seeded` as dishonest for a copy, that is a T17 question, not
 a DQ-66 one.

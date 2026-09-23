@@ -86,7 +86,7 @@ nobody else can ever see it."*
    DQ-66 is ruled.
 
 7. **The modes are not implemented; the app only stores and shows the choice.** The page does not
-   actually change colour. *Alternative not picked:* have the whole page switch to dark. Not
+   actually change color. *Alternative not picked:* have the whole page switch to dark. Not
    picked because a setting changing how components render is implementation beneath the spec's
    altitude (the boundary DQ-32 drew for settings that configure other components), so the
    wizard would never ask about it anyway — and C6 says the modes need not be implemented.
@@ -206,7 +206,7 @@ calls. The alternatives the Red should lay out beside it:
 - **Both type and requirement**, if a read of a private type turns out to need its own mark.
 
 Where the posture is *asked* is part of the same ruling: C6 expects it near data-type
-classification — the neighbourhood of the attach question (T6) and the topology question
+classification — the neighborhood of the attach question (T6) and the topology question
 (T13) — but the interviewer must not invent that question mid-run.
 
 ### 2. The read-back half: "see my current theme" — a second facet of the same Red, probably not a separate wall

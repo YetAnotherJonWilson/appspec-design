@@ -222,7 +222,7 @@ dispatch order, not document shape.
   chain-tagged item is starved behind a long run of global T20s from *another* intent). Not
   built. Note that under this rule a T10 can be deferred by T20s that belong to a later
   intent's components — a page added in round 5 would delay a T10 queued in round 4 — which
-  is arguably the desired behaviour, but no session exercised it.
+  is arguably the desired behavior, but no session exercised it.
 - **The re-drive's later rounds are one driver's readings** of an orientation-only co-spec
   (the six readings in §4); a different driver could reasonably form one page of six lists
   (T20's own default), which would change how many views T10 sees but not the ordering

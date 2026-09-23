@@ -101,9 +101,9 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-13 (later) — Browser UI round four: the disabled Generate button opens a modal listing what is incomplete (close / continue in dialog / continue in manual); going back is pause, edit the item, resume; a final card offers change / save and close / generate; a fast slide-in before the next card; the AppSpec text read-only; desktop first, the old builder's accordion later; every appearance value a design token so themes swap without code; login and project picker as their own screens first; marks-vs-counts and the empty column await `mockups/ui-02-incomplete.html`
 - 2026-09-15 — Browser UI: incomplete items get a dot and a warning border; the dashed empty-column note and the Generate modal stand
 - 2026-09-15 (later) — Browser UI round five: the split design — text for answers and requirements, a drawing for data, components and views; one view at a time with tabs; a device toggle; views as a tree of rows and columns with ghost-column and "+ row" gestures
-- 2026-09-16 — Browser UI round six, on the detailed layout-D mockup: arrows point the way the record moves (writes at the data, reads at the component, labelled by what is fed); the components column never collapses; one layout per screen mode with a lock band that shares edits across sizes; removing a slot by a hover × with an inline confirm
+- 2026-09-16 — Browser UI round six, on the detailed layout-D mockup: arrows point the way the record moves (writes at the data, reads at the component, labeled by what is fed); the components column never collapses; one layout per screen mode with a lock band that shares edits across sizes; removing a slot by a hover × with an inline confirm
 - 2026-09-16 (later) — Browser UI round seven: the lock starts off; the button wording stands; the answers-and-requirements box narrows only in desktop mode; a default view stays open; landing and sign-in wireframes drawn, unruled
-- 2026-09-17 — Browser UI round eight: the landing page ruled — wireframes A and D combined: the opening question centred in a ring of example-app pictures with a rotating placeholder that lights the matching picture; sign-in as step 2 with the answer held, or at once for a returning person; the gallery after sign-in and as the home of a signed-in visitor; combining apps into a larger app captured as roadmap C11; § 1 settled
+- 2026-09-17 — Browser UI round eight: the landing page ruled — wireframes A and D combined: the opening question centered in a ring of example-app pictures with a rotating placeholder that lights the matching picture; sign-in as step 2 with the answer held, or at once for a returning person; the gallery after sign-in and as the home of a signed-in visitor; combining apps into a larger app captured as roadmap C11; § 1 settled
 - 2026-09-18 — Browser UI: topic 1 of the spec reopened; it had been closed without an agreed list of what it contains; topics need a scope list before they can close; § 1 rewritten as current-state statements against its list, history left here
 - 2026-09-19 — Browser UI: the landing page is a half-minute tour of the muted workspace ending on the opening question over it; replaces round eight's ring of example apps; a signed-in visitor still skips straight to the gallery
 - 2026-09-19 (later) — Browser UI: the manual workflow builds too; round six's "the dialog workflow stays the only way to build" was an over-reading of the rejected hand-drawn arrow
@@ -127,7 +127,7 @@ address with results as you type; browse popular by category and sort), a typed 
 Look up below, then a preview of the type's fields whose button reads "Adopt this type". The
 pre-filled sentence box with the answer quoted above it. The field-type menu as ten fixed rows
 in a small card, then "Which type does it point to?" with the type being edited shown as
-"another one of these", then required or optional. The two opening questions as a centred card
+"another one of these", then required or optional. The two opening questions as a centered card
 over the muted gallery with the held answer shown on both, no workflow chip and no pause or
 exit links; the framing question skippable, the name-and-kind card not, its button "Open the
 workspace".
@@ -5505,11 +5505,11 @@ Structure stays code. No variation mockups first.
 Ruled on `mockups/ui-02-incomplete.html`; closes round four of `builder/ui-spec.md` topic 1.
 
 **Marks on items, not counts on headers.** Each unfinished item shows a small dot in the warning
-colour at its top right, and the item's border takes the same colour. Hovering the item shows a
+color at its top right, and the item's border takes the same color. Hovering the item shows a
 tooltip naming what is missing and how to fix it. Counts on column headers, with a hover list,
-are rejected; the "!" badge and the coloured left edge are rejected as mark styles.
+are rejected; the "!" badge and the colored left edge are rejected as mark styles.
 
-**Empty column.** A column with nothing in it shows a dashed note in the warning colour in its
+**Empty column.** A column with nothing in it shows a dashed note in the warning color in its
 body, saying what the column needs and that the dialog will ask about it next. Open: whether
 a default view is created with the project, which would mean Views is never empty. The note
 stays either way.
@@ -5532,7 +5532,7 @@ Ruled on `mockups/ui-03-wireframes.html` (four wireframe layouts; D is the lean)
 column is a list of text cards. The new design keeps text for what is an idea (answers,
 requirements, stacked in one box on the left) and draws what has a shape: from data rightward the
 screen is one app diagram, with data types as text inside the containers they live in, and
-components and views drawn as small pictures of themselves. Wide labelled arrows inside the
+components and views drawn as small pictures of themselves. Wide labeled arrows inside the
 diagram point the way a record moves (create into the repo, list and get out of it); the thin
 trace lines outside it still mean only "came from" and show for the selected item.
 
@@ -5567,7 +5567,7 @@ three workflows, the dialog card, trace lines, drag-and-drop, layout editing). W
 
 **Arrows by direction.** A wide arrow points the way the record moves. A component that creates,
 updates or deletes points at the data type; a data type that feeds a component points at the
-component, labelled `list` for a list, otherwise the thing fed (`profile`), otherwise `get`.
+component, labeled `list` for a list, otherwise the thing fed (`profile`), otherwise `get`.
 
 **The components column stays.** It never collapses to a strip, in any screen mode; the
 answers-and-requirements box narrows to make the room. Overrides round five's strip.
@@ -5581,7 +5581,7 @@ and the three layouts start identical.
 
 **Removing a slot.** Ruled after the user tried it in the mockup. A hover × on the slot; an empty slot goes at once; a
 slot with content asks inline (what goes, that components stay in the column with the incomplete
-mark if left in no view, Remove / Keep). Rows and wrapping normalise afterwards: an emptied row
+mark if left in no view, Remove / Keep). Rows and wrapping normalize afterwards: an emptied row
 goes, a two-column row left with one slot becomes full-width and its nested rows move up.
 
 ### To apply
@@ -5628,11 +5628,11 @@ Ruled on `mockups/ui-05-landing-login.html`; drawn as `mockups/ui-06-landing.htm
 four item 8 and round seven item 1 of `builder/ui-spec.md` topic 1, and with them § 1.
 
 **Wireframes A and D combined.** The first screen for anyone not signed in is the wizard's opening
-question, centred, worded "What would you like to build?" and labelled "Question 1" (not "Question
+question, centered, worded "What would you like to build?" and labeled "Question 1" (not "Question
 1 of many"). In place of A's ghosted workspace, the question is surrounded by small pictures of
 example apps, one of them a desktop-shaped page holding three small apps side by side. The
 placeholder in the answer box rotates through one sentence per example, and as it rotates the
-picture that matches the sentence turns to colour while the others stay grey.
+picture that matches the sentence turns to color while the others stay gray.
 
 **Two ways past the question.** Answering it leads to A's step 2, sign-in, with the answer held
 through the trip to the PDS and back. A returning person who is not signed in skips the question
@@ -5691,7 +5691,7 @@ itself, muted, at desktop width, holding a small example app. For about half a m
 lights one region at a time with a caption beside it: the app preview, the components column, the
 person's repo, the appview, then answers and requirements; then answers stay lit while data and
 components light again with their lines; then everything at once. The picture dims and the
-opening question comes up centred over it, unchanged in wording and label from round eight, with
+opening question comes up centered over it, unchanged in wording and label from round eight, with
 its rotating placeholder. A "Get started building" button in the header jumps to the question
 from any scene and fades out once it shows. Round eight's ring of example-app pictures, with the
 matching picture lit as the placeholder rotates, is dropped; the mockup's own alternative (the
@@ -5759,7 +5759,7 @@ the landing page itself; as the first cards over the empty workspace. Open: wher
 person starting a new app from the gallery meets the same two questions.
 
 On the two menus that grow without bound. The field-type menu (T9) had eight fixed kinds plus a
-"reference to X" and a "list of references to X" entry per modelled type, twenty-eight rows for
+"reference to X" and a "list of references to X" entry per modeled type, twenty-eight rows for
 a ten-type app. Ruled: the card lists ten fixed rows, the eight kinds plus a type-free
 "reference to another data type" and "list of references to another data type", and asks which
 type on a second card. The option set the flow records is unchanged; only the asking is split.
@@ -5790,7 +5790,7 @@ since a ruled item in this spec is one a worker can build from without inventing
 The one open point left on item 15 of `builder/ui-spec.md` § 1 was where a signed-in person who
 starts a new app from the gallery's New tile meets the framing question and the name-and-kind
 question. The landing path asks them on the return from sign-in, before the gallery opens, as
-scenario F of `mockups/ui-09-question-cards.html`: a centred card over the muted gallery, no
+scenario F of `mockups/ui-09-question-cards.html`: a centered card over the muted gallery, no
 workflow chrome, the framing question skippable and the name-and-kind card not.
 
 Ruled: the New tile opens the same two cards in the same place, unchanged. The only difference
@@ -5846,14 +5846,14 @@ page. Also ruled: "Sign in to skip this" on the question, and the header's Sign 
 same card with Answers empty, and after sign-in that person lands on the gallery of mockup 06,
 screen 3, as item 2 already said of a returning person. And "Continue without signing in"
 stays in the workspace: the two questions before any item (the framing question, then name
-and kind) follow as the same centred cards over the same muted workspace, the answer already in
+and kind) follow as the same centered cards over the same muted workspace, the answer already in
 Answers, and only then does the dialog card move beside a region for the first real question;
 drawn as scenes 10 and 11. The user was explicit that this rules nothing about where the
 signed-in path lands after those two questions; item 3's open point stays open. The user
 accepted scenes 9 to 11 as drawn, words included (2026-09-21). Open, recorded on item 2:
 what the gallery and header show for a person who continued without signing in; whether
 browser-kept apps move to the repo on a later sign-in. For that second point, the old builder's
-behaviour is now recorded on the item: it keeps one project in the browser and does not move
+behavior is now recorded on the item: it keeps one project in the browser and does not move
 it; after sign-in it shows the repo's projects with an unsaved-changes warning and leaves the
 save to the person.
 

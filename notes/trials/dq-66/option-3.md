@@ -43,7 +43,7 @@ exist (the question would have nothing to link). Like every user event it is cha
   — revisit it now?") — the DQ-52 posture is no wizard-led interruption, and the entry
   calls it a *user* event;
 - exempting T10 wholesale from the engine's stale-removal sweep (the `ROUTE_JUSTIFIED`
-  list, where T9/T16 sit) instead of marking the one event-queued item — same behaviour
+  list, where T9/T16 sit) instead of marking the one event-queued item — same behavior
   for this trial; the item-level mark is the narrower change.
 
 ## 2. Change made
