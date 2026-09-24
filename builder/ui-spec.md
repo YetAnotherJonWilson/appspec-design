@@ -30,9 +30,9 @@ item is _ruled_ or moved to § 6 by the user, and the user says close.
 
 **Across every screen.** The app's whole state is the AppSpec; there is no separate answer
 document. Answers are nodes in it and a requirement points at the answers it came from. The
-header carries the app name at the left and, at the right, the signed-in handle (or a sign-in
-button), the name of the current workflow with its button (item 16), and a hamburger menu
-holding the project picker, save to PDS, export and open a file. For a person who continued
+header carries the app name at the left, with the saved mark beside it (item 10), and, at the
+right, the signed-in handle (or a sign-in button), the name of the current workflow with its
+button (item 16), and a hamburger menu holding the project picker, save to PDS, export and open a file. For a person who continued
 without signing in, the project picker and save to PDS are disabled, with a short text on hover
 saying that these need a sign-in; export and open a file work as normal. Assumed, not ruled: on a touch screen, where
 there is no hover, the same text is reachable by tapping the disabled entry. Open since the
@@ -132,9 +132,8 @@ most recent first. Clicking a tile opens the workspace for that app. A small × 
 deletes the app after a confirm. Renaming happens in the workspace, since the name is an answer
 (items 15 and 17). Copying an app is not in the first version. "Open a file" follows the New app
 tile: it takes an exported AppSpec file (item 9) and opens the workspace on it as a new app in
-the repo; whether it is saved at once or on the next save is item 10. It is a tile in the same
-style as New app; not drawn. Open since the personal page was
-added (§ 7, 2026-09-23): whether the gallery stays the home of a signed-in visitor or the
+the repo, saved at once (item 10). It is a tile in the same style as New app; not drawn. Open
+since the personal page was added (§ 7, 2026-09-23): whether the gallery stays the home of a signed-in visitor or the
 personal page becomes it (§ 7 item 1); and a tile can also come from someone else's document
 (§ 7 item 6).
 
@@ -244,17 +243,35 @@ fine print, "Have an AppSpec file? Open it." (item 1), for a person arriving wit
 the card the opening question and the framing and name cards are skipped, since the file answers
 them, and the sign-in card (item 2) comes up over the file's app with the returning-visitor
 hint: keep working on this app in the browser, or sign in to save it to a repo. For a signed-in
-person the file opens as a new app in the repo, from any door; whether it is saved at once or on
-the next save is item 10. For a person who continued without signing in the browser holds one
-app, so opening a file from the menu replaces it: an inline confirm says so and offers Export
-first. Rejected: export meaning the generated app, which is what the old builder's "Download
+person the file opens as a new app in the repo, from any door, and is saved at once (item 10).
+For a person who continued without signing in the browser holds one app, so opening a file from
+the menu replaces it: an inline confirm says so and offers Export first. Rejected: export meaning the generated app, which is what the old builder's "Download
 ZIP" on its Generate panel did (the generated app is Generate's output, item 11); a dialog
 offering a choice of what to export; the menu as the only door, which a person arriving with a
 file would not know to look in. Not drawn.
 
-**10. Save to PDS — not discussed.** Named as first-version scope and reachable from the header
-menu. Open: whether saving is automatic or on request; what shows that the app is saved or not;
-what happens when two sessions edit the same app.
+**10. Save to PDS — ruled.** Saving is automatic: each change to the AppSpec is saved to
+the person's repo a moment after the last edit, so a burst of edits is one write, and there is
+nothing to press. A new app is saved first after the name card, so it exists in the repo before
+any work. An app opened from a file (item 9) or moved in from the browser at sign-in (item 2)
+is saved at once. "Save to PDS" stays in the header menu as a way to save now without waiting.
+Beside the app name in the header, a mark shows the standing state in one of a fixed set of
+words: "Saving…", "Saved", "Unable to save", "Changed elsewhere"; for a person who continued
+without signing in, "Saved in this browser". The mark is a button: clicking or tapping it opens
+a small popover under it with the full reason and the actions, the same at every screen width,
+so nothing depends on hover and the header never holds text of unknown length. Under "Unable to
+save": the reason as returned, and Retry; the person keeps working, and the mark stays until a
+save succeeds. Under "Changed elsewhere": every save first checks that the record in the repo is
+the one this session last loaded or saved; if another session has changed it, the save is
+refused, the mark changes, and the popover opens by itself, since the person must choose:
+Reload, which replaces the workspace with the repo's copy, or Overwrite, which saves this
+session's copy over it. One record holds at most 500 KB, about a third of a novel; a larger
+app is refused, with the size as the reason. Rejected: saving on request only; a mark that
+flashes and vanishes, which is the old builder's button; the reason on hover; the reason
+inline, or truncated, in the header. The pattern is Google Docs' and its peers': a fixed short
+status in the header, the long reason one click away. What the record holds (the document
+alone, or with the ledger and worklist), where else a copy lives, and how the version check is
+done are § 3 item 5. Not drawn.
 
 **11. After Generate — not discussed.** The button is ruled (item 4). Open: what the person sees
 while generation runs, what the result looks like, where the generated app goes and how the
@@ -463,8 +480,9 @@ unless marked.
 4. How the UI holds state: whether the engine snapshot is the only source and the map is
    drawn from the document each time, or the UI keeps its own copy.
 5. Sessions: what is saved (the AppSpec alone, or the snapshot with its ledger), where (local
-   storage, the PDS, both), when (automatic or on request), and how two open sessions on one app
-   are reconciled. § 1 item 10 owns what the person sees; this item owns the mechanism.
+   storage, the PDS, both), and how the version check that refuses a save over another session's
+   change is done. § 1 item 10 owns what the person sees (automatic saving, the header mark, the
+   Reload or Overwrite choice); this item owns the mechanism.
 6. The network services the UI needs and how it reaches them: PDS sign-in, lexicon lookup and
    publishing, Inlay component lookup, composite definition fetching. The lexicon search card
    and the Inlay search (§ 1 item 15) are the UI's consumers of the lookups. _Outline_: all stubbed
@@ -642,7 +660,8 @@ items are drawn; the decisions log carries the dates.
 | 7 The finished card | not drawn | | |
 | 8 The advanced panel | not drawn; opens over the workspace as the incomplete list does | | |
 | 9 Export and open a file | `ui-08-landing-tour.html` | the card's second link, "Open it", at `#question`; it opens the sign-in card as the returning-visitor state | the gallery's tile and the replace confirm are undrawn |
-| 10 Save to PDS, 11 After Generate | not drawn | | |
+| 10 Save to PDS | not drawn | | |
+| 11 After Generate | not drawn | | |
 | 12 Narrow screens | not drawn; the old builder's accordion is the reference | | |
 | 13 Errors and edge states | not drawn | | |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |

@@ -117,6 +117,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-23 (later) — Browser UI: the advanced panel reopened; the AppSpec text is editable with apply-and-validate (supersedes the 2026-09-13 read-only view); never showing it rejected; where it opens and what it shows beyond the document stay open
 - 2026-09-23 (evening) — Browser UI: the advanced panel opens from the menu as "Edit as text" over the workspace, pauses the dialog, shows the document alone with no selection mark, Apply and Cancel, errors listed with paths; item 8 ruled; item 16 becomes two workflows
 - 2026-09-23 (night) — Browser UI: export is the AppSpec as a JSON download from the menu, no dialog, at any time, the document alone; the generated app stays Generate's output (item 11); "Open a file" reads an export back in, from the menu, the gallery's tile, or a link on the opening question card that skips the first cards; item 9 ruled
+- 2026-09-24 — Browser UI: saving to the PDS is automatic, with "Save to PDS" kept in the menu; a standing mark beside the app name from a fixed vocabulary ("Saving…", "Saved", "Unable to save", "Changed elsewhere", "Saved in this browser"), a button opening a popover with the full reason and the actions; a version check on save with Reload or Overwrite; first save after the name card; opened files and moved-in browser apps saved at once; the 500 KB cap kept; item 10 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6081,6 +6082,51 @@ Item 8 is _ruled_ and not drawn. Item 16 stays _ruled_, retitled.
 ### To apply
 
 - `builder/ui-spec.md` § 1 items 8 and 16, Appendix B rows 8 and 16 — done 2026-09-23.
+- Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
+
+## 2026-09-24 — Browser UI: saving is automatic with a standing mark in the header; item 10 ruled
+
+Item 10 of `builder/ui-spec.md` § 1 was _not discussed_, with three open questions: automatic
+or on request; what shows the saved state; two sessions on one app. The old builder
+(`../atproto-app-builder`, its PDS persistence spec of 2026-03-25) answers the first two and not
+the third: every local write schedules a PDS save 1.5 seconds later; a "Save to PDS" button
+flashes "Saving…", "Saved!" or "Save failed" and returns to normal, with no standing mark and
+an unsaved-changes warning only in the project picker; each save overwrites the record whole,
+so the last writer wins without warning.
+
+Ruled:
+
+- Saving stays automatic, and "Save to PDS" stays in the header menu as a way to save now.
+- A standing mark beside the app name in the header, not beside the menu at the right: it
+  reads like a document title with its state and is in the eye on every screen. Its words
+  are a fixed vocabulary: "Saving…", "Saved", "Unable to save", "Changed elsewhere", and "Saved
+  in this browser" for a person who continued without signing in. Rejected: the old builder's
+  flash-and-vanish button; "Not saved" as the failure word.
+- The reason for a failure never appears in the header. It cannot be bounded (the PDS returns
+  whatever text it returns), so an inline reason could be fifty words, and truncation or hover
+  were both rejected. The mark is a button: clicking or tapping opens a popover under it with
+  the full reason and the actions, the same at every width. This is Google Docs' pattern (a
+  fixed short status, "Unable to save", with the explanation one click away), also Figma's,
+  Notion's and VS Code's. Under "Unable to save": the reason and Retry; the person keeps working.
+- Two sessions on one app: a version check on every save. If the repo's record is not the one
+  this session last loaded or saved, the save is refused, the mark reads "Changed elsewhere",
+  and the popover opens by itself with Reload (take the repo's copy) or Overwrite (save this
+  session's copy over it). How the check is done is § 3 item 5's mechanism.
+- A new app is saved first after the name card, so it exists in the repo before any work.
+- The two items that deferred to this one are settled by it: an app opened from a file (item
+  9) and a browser app moved in at sign-in (item 2) are saved at once.
+- The old builder's 500 KB record cap is kept: about a third of a 250-page novel once the JSON
+  markup is discounted, far beyond any real app. A larger app is refused with the size as the
+  reason.
+
+Left to § 3 item 5: what the record holds (the document alone, or with the ledger and
+worklist), whether a signed-in session also keeps a browser copy, and the version check's
+mechanism. Item 10's wording says only that the app is saved, so item 5 stays free.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 10, items 3 and 9 (saved at once), the header line under
+  *Across every screen*, § 3 item 5, Appendix B row 10 — done 2026-09-24.
 - Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
 
 ## 2026-09-23 (night) — Browser UI: export is the AppSpec as a JSON download; Open a file on the gallery; item 9 ruled

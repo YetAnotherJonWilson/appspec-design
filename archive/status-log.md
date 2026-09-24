@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-24 — Item 10 ruled: saving is automatic with a standing mark in the header
+
+Started from the old builder's PDS persistence (saves 1.5 seconds after each local write, a
+"Save to PDS" button that flashes its state, no standing mark, last writer wins). Ruled:
+saving stays automatic, with "Save to PDS" kept in the menu; a standing mark beside the app
+name from a fixed vocabulary ("Saving…", "Saved", "Unable to save", "Changed elsewhere",
+"Saved in this browser"), a button opening a popover with the full reason and the actions,
+following Google Docs, since the reason cannot be bounded and hover and truncation were both
+rejected; a version check on save with Reload or Overwrite; first save after the name card;
+opened files and moved-in browser apps saved at once, settling the two deferrals in items 3
+and 9; the 500 KB cap kept. What the record holds and the check's mechanism stay with § 3 item
+5. Decisions entry 2026-09-24. Schema and flow untouched. Not drawn. Uncommitted, for the user.
+
 ### 2026-09-23 (third session) — Item 9 ruled: export and open a file
 
 Export had entered the spec on 2026-09-12 as a word carried from the old builder, where it was

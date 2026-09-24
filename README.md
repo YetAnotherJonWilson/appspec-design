@@ -10,17 +10,16 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-23._
+_Updated 2026-09-24._
 
-**Next action:** the next unfinished item of `builder/ui-spec.md` § 1: item 10, save to PDS
-(not discussed), then items 11 to 13. Items 1 to 3, 8 and 9 are ruled; two open points added
+**Next action:** the next unfinished item of `builder/ui-spec.md` § 1: item 11, after Generate
+(not discussed), then items 12 and 13. Items 1 to 3 and 8 to 10 are ruled; two open points added
 2026-09-23 reach back from § 7 (the header's space switch; whether the gallery stays home).
 After § 1 closes, § 7 (the personal page, scope accepted 2026-09-23), then §§ 2 to 5.
 Appendix B maps each item to its current mockup.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main: the spec, `notes/decisions.md`, mockup 08, the status
-log and this README.
+no task is `walled`. Uncommitted on main: the spec, `notes/decisions.md` and this README.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
