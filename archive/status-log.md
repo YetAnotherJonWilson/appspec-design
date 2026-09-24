@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-23 (second session) — Item 8 reopened and ruled: the advanced panel is editable
+
+The user asked when the read-only advanced panel had been decided. Traced it: offered as "in,
+out, or read-only view" on 2026-09-13, read-only recorded as the choice; the "editor later"
+sentence was the session's elaboration, not a ruling. Reopened on the user's reasoning (a
+visible document a person owns should be editable, or not shown). Checked precedents: tools that
+show a raw document beside a visual editor make it editable; the rest show it only at export
+and import. Ruled: editable with apply-and-validate; then the open points: "Edit as text" in the
+header menu, a panel over the workspace that pauses the dialog, the document alone, no
+selection mark, Apply and Cancel, errors listed with paths. Item 16 retitled to two workflows.
+Two decisions entries dated 2026-09-23. No mockup: nothing in it was a visual choice. Schema
+and flow untouched. Uncommitted, for the user.
+
 ### 2026-09-23 — The personal page: roadmap C11 widened, spec § 7 drafted and its scope accepted
 
 The user's new feature: a second space beside the builder where a person collects and uses

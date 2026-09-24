@@ -114,6 +114,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-22 — Browser UI: a person who continued without signing in gets no gallery; the menu's project picker and save to PDS are disabled with a hover text, export works; a later sign-in moves the browser app to the repo by itself; item 2 ruled
 - 2026-09-22 (later) — Browser UI: the gallery ruled (order, delete, no empty gallery, one app still gets it, the picker is the gallery); a returning unsigned visitor with a browser app meets the sign-in card first; item 3 ruled
 - 2026-09-23 — The personal page: a second space beside the builder where a person collects and uses apps from the library; roadmap C11 widened to hold it (folding in the combine-apps direction); both kinds of app free unless a large cost accrues; a collected app follows its author by default with a per-app pin switch; "make my own copy in the builder" offered beside a collected app and on the library entry; spec § 7 drafted with eleven items and its scope accepted; work order § 1, § 7, then §§ 2 to 5
+- 2026-09-23 (later) — Browser UI: the advanced panel reopened; the AppSpec text is editable with apply-and-validate (supersedes the 2026-09-13 read-only view); never showing it rejected; where it opens and what it shows beyond the document stay open
+- 2026-09-23 (evening) — Browser UI: the advanced panel opens from the menu as "Edit as text" over the workspace, pauses the dialog, shows the document alone with no selection mark, Apply and Cancel, errors listed with paths; item 8 ruled; item 16 becomes two workflows
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6005,4 +6007,77 @@ Item 3 is _ruled_. Items 1 and 2 stay _ruled_ with the additions above.
 - `mockups/ui-08-landing-tour.html`: scene 9 gains a "returning visitor" state (the card over
   the app kept in the browser, its own hint line; `#signin-back`) and scene 12, the workspace
   that Continue opens on that app (`#savedapp`) — done 2026-09-22.
+- Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
+
+## 2026-09-23 (later) — Browser UI: the advanced panel reopened; editable with apply-and-validate
+
+The user asked when the read-only advanced panel had been decided. The record: the idea
+entered the spec on 2026-09-12 as "possibly an advanced option that edits the AppSpec directly";
+the round-four question of 2026-09-13 offered "in, out, or read-only view" and the log records
+read-only as the choice. The spec's later sentence "an editor may come later as the same panel
+made writable" has no entry here and was the session's elaboration, not a ruling. The user
+reopened the item.
+
+The user's reasoning: a visible AppSpec needs a purpose. If the sole purpose is letting a person
+see what is built behind the scenes, the builder view already does that better. And it is
+strange to show a person a document they make, own and control without letting them change it,
+even if they must be warned to do so only when confident of the effects. So the choice is between
+never showing it and making it editable. Two objections weighed: the document is on the person's
+PDS and readable there anyway, so hiding it buys nothing (true, but an argument against secrecy,
+not for a view); and if export and import exist the thing exported and imported should be
+visible (met by showing the text inside those dialogs, as Node-RED does, without a standing
+panel).
+
+Precedents checked: tools that show a raw document beside a visual editor make it editable
+(Android Studio's layout Design/Code tabs, VS Code's settings form and JSON, Home Assistant's
+"Edit in YAML" switch, Grafana's JSON Model, WordPress's code editor, Azure Logic Apps' code
+view); tools that don't make it editable don't show it at all and leave the raw form to export
+and import (Figma, Webflow, Salesforce Flow Builder, Zapier, Node-RED, Postman). A read-only view
+in place is rare (Azure Portal's JSON View, kept for copying into templates).
+
+Ruled: the editable panel, with an apply-and-validate gate taken from the editable tools: edits
+apply as a whole on an Apply button; the text is validated against the schema before it replaces
+the live document; on failure the errors are shown and nothing is applied; the Apply button
+carries the warning; the map is redrawn from the document afterwards; a resumed dialog picks up
+from the AppSpec as it stands, which § 1 item 16 already requires of the engine. Rejected: never
+showing the document. Superseded: the 2026-09-13 read-only view.
+
+Left open on the item: where the panel opens and how a person gets in and out (the header's
+workflow switch, or the menu); whether it shows the document alone or the ledger and worklist
+too; whether the selected column item is highlighted in the text. Not drawn. Whether an applied
+edit counts as an answer, and what happens to items derived from a changed one, stay with § 1
+item 17 and § 3 item 3; an editor makes those questions land sooner.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 8 rewritten; § 3 item 3 names the panel as a second source of
+  hand edits — done 2026-09-23.
+- Nothing in `notes/wizard-flow.md` or `schema/v0.md`: a screen call. The engine requirement
+  it leans on (pick up from a hand-edited AppSpec) was already recorded under § 1 item 16.
+
+## 2026-09-23 (evening) — Browser UI: the advanced panel's open points ruled; two workflows
+
+The three points left open this afternoon, ruled in one pass:
+
+- Where it opens, in and out: "Edit as text" in the header menu, beside export and save to PDS,
+  opening as a panel over the workspace the way the incomplete list does, with Apply and
+  Cancel. Opening pauses a running dialog, since an apply changes what the wizard should ask
+  next; Cancel returns the person to where they were. Rejected: a third state of the header's
+  workflow switch, which would need its own button pair. So § 1 item 16 counts two workflows,
+  dialog and manual; its sentence naming the advanced workflow as the panel is gone.
+- What it shows: the document alone. The ledger and worklist are the engine's session
+  bookkeeping, and a hand edit to them could put the session in a state the engine never
+  produced. Whether they are saved with the document is § 3 item 5, a storage call.
+- Highlighting the selected column item in the text: no. It needs a mapping from item to text
+  range that survives editing, which is editor work; the panel is a plain text box.
+
+Added as assumptions, accepted with the ruling: validation errors are listed above the text,
+each with the path in the document it refers to, and the text stays editable for another try;
+a successful apply is one undo step once § 1 item 19 rules on undo.
+
+Item 8 is _ruled_ and not drawn. Item 16 stays _ruled_, retitled.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 8 and 16, Appendix B rows 8 and 16 — done 2026-09-23.
 - Nothing in `notes/wizard-flow.md` or `schema/v0.md`.

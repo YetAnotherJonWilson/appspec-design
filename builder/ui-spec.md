@@ -204,9 +204,27 @@ three actions: close, continue in the dialog workflow, continue in the manual wo
 offers three actions: change something (drops into the manual workflow), save everything and
 close the dialogs (the workspace stands alone), or generate. Generate is enabled at the same time.
 
-**8. The advanced panel — outline.** The AppSpec as read-only text. No editing in the first
-version; an editor may come later as the same panel made writable. Open: where it opens, how a
-person gets in and out, what it looks like.
+**8. The advanced panel — ruled (reopened 2026-09-23).** The AppSpec as text, for a person who
+wants to see the document they are building and change it directly. Opened from the header
+menu's "Edit as text", beside export and save to PDS; it is not a workflow (item 16). It opens as
+a panel over the workspace, as the incomplete list does (item 6), and pauses a running dialog.
+It shows the document alone, pretty-printed, in a plain editable text box: not the session
+ledger or worklist, and with no mark on the item that was selected in the columns. Two buttons:
+Apply and Cancel. Edits are applied as a whole with Apply, not keystroke by keystroke, and the
+button carries a warning that a direct edit should be made only by someone confident of its
+effects. On Apply the text is validated against the schema before it replaces the live document;
+if it fails, the errors are listed above the text, each with the path in the document it refers
+to, the text stays editable, and nothing is applied. After a successful apply the panel closes,
+the map is redrawn from the document, and the dialog, if resumed, picks up from the AppSpec as it
+stands. Cancel closes the panel with nothing applied and returns the person to where they were.
+Assumed, not ruled: a successful apply is one step for undo (item 19). Superseded: the
+2026-09-13 ruling of a read-only view (a document a person owns and controls should not be shown
+without a way to change it; the tools that show a raw document beside a visual editor make it
+editable). Rejected: never showing the document in the app, with the text visible only at export
+and import; a third state of the header's workflow switch; showing the ledger and worklist;
+highlighting the selected item in the text. Owned elsewhere: whether an applied edit counts as an
+answer and what happens to items derived from a changed one (item 17, § 3 item 3); the
+validation mechanism at the engine boundary (§ 3 item 8). Not drawn.
 
 **9. Export — not discussed.** Named as first-version scope on 2026-09-12 and reachable from the
 header menu. Open: what is exported (the AppSpec, the generated app, both), in what form, and
@@ -315,12 +333,12 @@ search-with-preview control, the same control as the lexicon search, since their
 network-sized. The field-type menu and its second card are drawn as scenario E of
 `mockups/ui-09-question-cards.html` (name, the ten rows, which type, required or optional).
 
-**16. The three workflows — ruled.** The dialog workflow is the default: the wizard asks, the
+**16. The two workflows — ruled (three until 2026-09-23).** The dialog workflow is the default: the wizard asks, the
 person answers, the map fills. The manual workflow is opened by choice and builds too: clicking
 a column widens it and shows the add/edit form inline under its items, where the person adds,
 edits or removes items directly; in the diagram a component tile can be dragged into a view,
 reordered inside it, or moved across views, and a view's layout edited (item 4). The one thing
-the manual workflow does not do is draw a data connection by hand (rejected below). The advanced workflow is the panel of item 8. A person can
+the manual workflow does not do is draw a data connection by hand (rejected below). A person can
 switch at any time on the same AppSpec; the header names the current workflow, with Resume beside
 it when paused and "Switch to dialog workflow" beside it when manual. Switching back to the
 dialog, the wizard picks up from the AppSpec as it stands. → The engine must be able to work out
@@ -415,7 +433,8 @@ unless marked.
    card's Back reaches before it is § 1 item 17's pause-and-edit is decided here). _Outline_: today's
    interface is one question out, one answer in (`builder/README.md`); the snapshot is the
    document plus the session ledger plus the worklist.
-3. Working from an AppSpec edited by hand: the engine must find the next question from the
+3. Working from an AppSpec edited by hand, in the manual workflow or applied as text from
+   the advanced panel (§ 1 item 8): the engine must find the next question from the
    document alone (§ 1 item 16). Open: whether it also has to tell the UI what a manual edit
    needs; whether an edit counts as an answer; what happens to items derived from a changed one
    — re-ask, re-derive, or mark incomplete (§ 1 item 17).
@@ -599,13 +618,13 @@ items are drawn; the decisions log carries the dates.
 | 5 The dialog card | `ui-09-question-cards.html` | scenarios A (one small card per step) and B (a wide card for a form) | `ui-01`'s card |
 | 6 The incomplete list | `ui-02-incomplete.html` | the marks, the counts, the Generate modal, an empty column | |
 | 7 The finished card | not drawn | | |
-| 8 The advanced panel | not drawn | | |
+| 8 The advanced panel | not drawn; opens over the workspace as the incomplete list does | | |
 | 9 Export, 10 Save to PDS, 11 After Generate | not drawn | | |
 | 12 Narrow screens | not drawn; the old builder's accordion is the reference | | |
 | 13 Errors and edge states | not drawn | | |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
 | 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04` | |
-| 16 The three workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
+| 16 The two workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
 | 17 Changing an earlier answer | `ui-01-dialog-columns.html` | the paused mode, before the diagram existed; not redrawn on layout D | |
 | 18 Deleting an item, 19 Undo | not drawn | | |
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
