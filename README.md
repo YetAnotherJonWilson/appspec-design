@@ -12,11 +12,12 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-09-24._
 
-**Next action:** the next unfinished item of `builder/ui-spec.md` § 1: item 11, after Generate
-(not discussed), then items 12 and 13. Items 1 to 3 and 8 to 10 are ruled; two open points added
-2026-09-23 reach back from § 7 (the header's space switch; whether the gallery stays home).
-After § 1 closes, § 7 (the personal page, scope accepted 2026-09-23), then §§ 2 to 5.
-Appendix B maps each item to its current mockup.
+**Next action:** the next unfinished item of `builder/ui-spec.md` § 1: item 18, deleting an
+item (not discussed, the counterpart of item 17 ruled 2026-09-24), then 19, 11, 12 and 13.
+Items 1 to 3, 8 to 10 and 14 to 17 are ruled; two open points added 2026-09-23 reach back from
+§ 7 (the header's space switch; whether the gallery stays home). After § 1 closes, § 7 (the
+personal page, scope accepted 2026-09-23), then §§ 2 to 5. Appendix B maps each item to its
+current mockup.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
 no task is `walled`. Uncommitted on main: the spec, `notes/decisions.md` and this README.

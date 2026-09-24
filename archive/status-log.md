@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-24 (later) — Item 17 ruled: changing an earlier item
+
+The path (pause, click, edit, resume) stood from 2026-09-13; two open points remained. Ruled:
+where an edit happens follows the kind of item, answers and requirements in the left box's
+inline form, components and views in the diagram, a data type in a form opened by clicking it
+in the diagram, never as text in place; the first answer changes like any other answer, with a
+read-only first answer rejected. What the engine does with derived items stays with § 3 item
+3, now naming the first answer as a case. Decisions entry 2026-09-24 (later). Schema and flow
+untouched. The data type's form is undrawn. Uncommitted, for the user.
+
 ### 2026-09-24 — Item 10 ruled: saving is automatic with a standing mark in the header
 
 Started from the old builder's PDS persistence (saves 1.5 seconds after each local write, a

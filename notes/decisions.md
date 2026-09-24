@@ -118,6 +118,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-23 (evening) — Browser UI: the advanced panel opens from the menu as "Edit as text" over the workspace, pauses the dialog, shows the document alone with no selection mark, Apply and Cancel, errors listed with paths; item 8 ruled; item 16 becomes two workflows
 - 2026-09-23 (night) — Browser UI: export is the AppSpec as a JSON download from the menu, no dialog, at any time, the document alone; the generated app stays Generate's output (item 11); "Open a file" reads an export back in, from the menu, the gallery's tile, or a link on the opening question card that skips the first cards; item 9 ruled
 - 2026-09-24 — Browser UI: saving to the PDS is automatic, with "Save to PDS" kept in the menu; a standing mark beside the app name from a fixed vocabulary ("Saving…", "Saved", "Unable to save", "Changed elsewhere", "Saved in this browser"), a button opening a popover with the full reason and the actions; a version check on save with Reload or Overwrite; first save after the name card; opened files and moved-in browser apps saved at once; the 500 KB cap kept; item 10 ruled
+- 2026-09-24 (later) — Browser UI: changing an earlier item is pause, click, edit, resume; answers and requirements in the box's form, components and views in the diagram, data types in a form opened from the diagram; the first answer changes like any other; item 17 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6127,6 +6128,33 @@ mechanism. Item 10's wording says only that the app is saved, so item 5 stays fr
 
 - `builder/ui-spec.md` § 1 item 10, items 3 and 9 (saved at once), the header line under
   *Across every screen*, § 3 item 5, Appendix B row 10 — done 2026-09-24.
+- Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
+
+## 2026-09-24 (later) — Browser UI: changing an earlier item; data types edit in a form; the first answer changes like any other; item 17 ruled
+
+Item 17 of `builder/ui-spec.md` § 1 was _outline_: the path (pause, click the item, edit it,
+resume) was settled on 2026-09-13, with two open points for this section and one left to § 3.
+
+Ruled:
+
+- Where an edit happens follows the kind of item. An answer or requirement is edited in the
+  left box's inline form (item 16). A component or view is edited in the diagram, as item 4
+  already had it. A data type is edited in a form opened by clicking it in the diagram, never as
+  text in place: its fields, kinds and network lexicon need a form anyway, and one form then
+  serves both the paused dialog and the manual workflow.
+- The first answer, the opening question, changes the same way as any other answer. It is an
+  answer node like the rest, and making it read-only would be the one exception to "every item
+  is editable" with nothing gained: a person whose idea changed wholesale starts a new app from
+  the gallery (item 3). Rejected: the first answer as read-only.
+
+Left to § 3 item 3, as before: what the engine does with items derived from the changed one
+(re-ask, re-derive, or mark incomplete), now with the first answer named as a case.
+
+Item 17 is _ruled_; the data type's form is undrawn.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 17, § 3 item 3, Appendix B row 17 — done 2026-09-24.
 - Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
 
 ## 2026-09-23 (night) — Browser UI: export is the AppSpec as a JSON download; Open a file on the gallery; item 9 ruled

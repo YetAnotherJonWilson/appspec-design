@@ -387,13 +387,18 @@ old builder's logic on the new columns as an intermediate step.
 
 ### Going back and changing
 
-**17. Changing an earlier answer or item in the dialog workflow — outline.** Pause, click the
-item, edit it with the manual form, resume; the dialog continues with whatever the engine asks
-next given the change. There is no "change this" path inside the card for items further back;
-the card's Back (item 15) covers the recent answers of the current run. Open: which items can be
-edited in the diagram rather than a form (components and views are ruled; data types are not);
-whether the first answer can change; what the engine does with items derived from the changed
-one (re-ask, re-derive, mark incomplete) is topic 3.
+**17. Changing an earlier answer or item in the dialog workflow — ruled.** Pause, click the
+item, edit it, resume; the dialog continues with whatever the engine asks next given the change.
+There is no "change this" path inside the card for items further back; the card's Back (item 15)
+covers the recent answers of the current run. Where the edit happens depends on the kind of
+item: an answer or requirement is edited in the left box's inline form (item 16); a component
+or view is edited in the diagram (item 4); a data type is edited in a form opened by clicking
+it in the diagram, never as text in place, since its fields, kinds and network lexicon need a
+form. The same forms serve the paused dialog and the manual workflow. The first answer, the
+opening question, is an answer node like any other and changes the same way; a person whose
+idea changed wholesale starts a new app from the gallery (item 3). What the engine does with
+items derived from the changed one (re-ask, re-derive, mark incomplete) is § 3 item 3. Rejected:
+the first answer as read-only.
 
 **18. Deleting an item — not discussed**, except a slot in a view (item 4). Open: how an answer,
 requirement, data type, component or view is deleted, and what happens to what came from it.
@@ -476,7 +481,7 @@ unless marked.
    the advanced panel (§ 1 item 8): the engine must find the next question from the
    document alone (§ 1 item 16). Open: whether it also has to tell the UI what a manual edit
    needs; whether an edit counts as an answer; what happens to items derived from a changed one
-   — re-ask, re-derive, or mark incomplete (§ 1 item 17).
+   — re-ask, re-derive, or mark incomplete, the first answer included (§ 1 item 17).
 4. How the UI holds state: whether the engine snapshot is the only source and the map is
    drawn from the document each time, or the UI keeps its own copy.
 5. Sessions: what is saved (the AppSpec alone, or the snapshot with its ledger), where (local
@@ -667,7 +672,7 @@ items are drawn; the decisions log carries the dates.
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
 | 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04` | |
 | 16 The two workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
-| 17 Changing an earlier answer | `ui-01-dialog-columns.html` | the paused mode, before the diagram existed; not redrawn on layout D | |
+| 17 Changing an earlier answer | `ui-01-dialog-columns.html` | the paused mode, before the diagram existed; not redrawn on layout D | the data type's form is undrawn |
 | 18 Deleting an item, 19 Undo | not drawn | | |
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
 
