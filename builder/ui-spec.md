@@ -32,9 +32,9 @@ item is _ruled_ or moved to § 6 by the user, and the user says close.
 document. Answers are nodes in it and a requirement points at the answers it came from. The
 header carries the app name at the left and, at the right, the signed-in handle (or a sign-in
 button), the name of the current workflow with its button (item 16), and a hamburger menu
-holding the project picker, save to PDS and export. For a person who continued without signing
-in, the project picker and save to PDS are disabled, with a short text on hover saying that
-these need a sign-in; export works as normal. Assumed, not ruled: on a touch screen, where
+holding the project picker, save to PDS, export and open a file. For a person who continued
+without signing in, the project picker and save to PDS are disabled, with a short text on hover
+saying that these need a sign-in; export and open a file work as normal. Assumed, not ruled: on a touch screen, where
 there is no hover, the same text is reachable by tapping the disabled entry. Open since the
 personal page was added (§ 7, 2026-09-23): where in the header a signed-in person switches
 between the builder and their personal page (§ 7 item 1).
@@ -57,7 +57,8 @@ it: "What would you like to build?", labeled "Question 1", with a placeholder th
 through example sentences. "Get started building" jumps to the question from any scene and fades
 out once the question shows. Answering leads to sign-in (item 2) with the answer held. A
 returning person skips the question by signing in from the header button or the link in the
-card. A person who arrives already signed in never sees this screen; they land on the gallery
+card. A person holding an exported AppSpec file skips it by the card's second link, "Have an
+AppSpec file? Open it.", in the same fine print as "Sign in to skip this" (item 9). A person who arrives already signed in never sees this screen; they land on the gallery
 (item 3). A person who is not signed in but whose browser holds an app from an earlier visit
 does not see it either: the sign-in card comes up at once over their saved app (item 2). The
 captions' words are as drawn. Assumed, not ruled: the tour plays every time a person who is
@@ -129,7 +130,10 @@ screen. One tile per app, each with a thumbnail of its diagram and a "Last saved
 app is always the first tile, and the rest follow in order of when they were last changed,
 most recent first. Clicking a tile opens the workspace for that app. A small × on a tile
 deletes the app after a confirm. Renaming happens in the workspace, since the name is an answer
-(items 15 and 17). Copying an app is not in the first version. Open since the personal page was
+(items 15 and 17). Copying an app is not in the first version. "Open a file" follows the New app
+tile: it takes an exported AppSpec file (item 9) and opens the workspace on it as a new app in
+the repo; whether it is saved at once or on the next save is item 10. It is a tile in the same
+style as New app; not drawn. Open since the personal page was
 added (§ 7, 2026-09-23): whether the gallery stays the home of a signed-in visitor or the
 personal page becomes it (§ 7 item 1); and a tile can also come from someone else's document
 (§ 7 item 6).
@@ -226,9 +230,27 @@ highlighting the selected item in the text. Owned elsewhere: whether an applied 
 answer and what happens to items derived from a changed one (item 17, § 3 item 3); the
 validation mechanism at the engine boundary (§ 3 item 8). Not drawn.
 
-**9. Export — not discussed.** Named as first-version scope on 2026-09-12 and reachable from the
-header menu. Open: what is exported (the AppSpec, the generated app, both), in what form, and
-what the person sees while it happens.
+**9. Export and open a file — ruled.** Export is the AppSpec document as a JSON file,
+downloaded by the browser when the header menu's Export is chosen: no dialog, no confirmation.
+It works at any time, finished or not, and for a person who continued without signing in; only
+Generate is gated on completeness. The file holds the document alone, as the advanced panel
+shows it (item 8), not the session ledger or worklist. The file is named after the app with an
+`.appspec.json` ending.
+
+Open a file reads such a file back in, through a file picker. It has three doors: the header
+menu's "Open a file", beside Export, live for everyone on every screen that has the menu; the
+gallery's tile after New app (item 3), for a signed-in person; and the opening question card's
+fine print, "Have an AppSpec file? Open it." (item 1), for a person arriving with a file. From
+the card the opening question and the framing and name cards are skipped, since the file answers
+them, and the sign-in card (item 2) comes up over the file's app with the returning-visitor
+hint: keep working on this app in the browser, or sign in to save it to a repo. For a signed-in
+person the file opens as a new app in the repo, from any door; whether it is saved at once or on
+the next save is item 10. For a person who continued without signing in the browser holds one
+app, so opening a file from the menu replaces it: an inline confirm says so and offers Export
+first. Rejected: export meaning the generated app, which is what the old builder's "Download
+ZIP" on its Generate panel did (the generated app is Generate's output, item 11); a dialog
+offering a choice of what to export; the menu as the only door, which a person arriving with a
+file would not know to look in. Not drawn.
 
 **10. Save to PDS — not discussed.** Named as first-version scope and reachable from the header
 menu. Open: whether saving is automatic or on request; what shows that the app is saved or not;
@@ -619,7 +641,8 @@ items are drawn; the decisions log carries the dates.
 | 6 The incomplete list | `ui-02-incomplete.html` | the marks, the counts, the Generate modal, an empty column | |
 | 7 The finished card | not drawn | | |
 | 8 The advanced panel | not drawn; opens over the workspace as the incomplete list does | | |
-| 9 Export, 10 Save to PDS, 11 After Generate | not drawn | | |
+| 9 Export and open a file | `ui-08-landing-tour.html` | the card's second link, "Open it", at `#question`; it opens the sign-in card as the returning-visitor state | the gallery's tile and the replace confirm are undrawn |
+| 10 Save to PDS, 11 After Generate | not drawn | | |
 | 12 Narrow screens | not drawn; the old builder's accordion is the reference | | |
 | 13 Errors and edge states | not drawn | | |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |

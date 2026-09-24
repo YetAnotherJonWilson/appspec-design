@@ -288,7 +288,10 @@
       <div class="muted">A sentence or two in your own words. You can change everything later.</div>
       <div class="field"><span class="ph" id="ph"></span></div>
       <div style="display:flex; gap:0.6rem; align-items:center; justify-content:space-between;">
-        <span class="fine">Already have apps here? <u id="qskip">Sign in</u> to skip this.</span>
+        <span class="fine" style="display:flex; flex-direction:column; gap:0.15rem;">
+          <span>Already have apps here? <u id="qskip">Sign in</u> to skip this.</span>
+          <span>Have an AppSpec file? <u id="qopen">Open it</u>.</span>
+        </span>
         <span class="btn primary" id="qnext">Next</span>
       </div>
       <div class="fine">Step 2 asks you to sign in, so the app is saved to your repo.</div>
@@ -349,7 +352,7 @@
   5 Answers and requirements, an answer appearing and its requirements following: “As you answer questions about what you want to build, your answers will be used to build requirements.”
   6 Answers stay lit; the data, then the components, light again with their lines: “Requirements will help describe your data, and help select the right components.”
   7 Everything lit: “It will all come together in your working app. Your data, your app, you own it.”
-  Then the picture dims and the opening question comes up in the center, placeholder rotating.
+  Then the picture dims and the opening question comes up in the center, placeholder rotating. Its fine print holds two links: "Sign in" to skip this (item 2) and, added 2026-09-23 for item 9, "Open it" for a person holding an exported AppSpec file, which skips the question and the two cards after sign-in and opens the sign-in card over the file's app, drawn here as the returning-visitor state.
   9 Sign in (drawn 2026-09-21, item 2 of the UI spec): Next on the question swaps the card for the sign-in card in the same place and style, the cyan borders go (no region is lit at rest in the working page), the demo app's content leaves the picture, the answer just given sits in Answers marked as waiting, and the App Preview shows the new app at tablet width with only its own Log in button. The ← returns to the question. "Sign in to skip this" on the question, and the header's Sign in, open the same card with nothing in Answers (#signin-skip); after sign-in that person lands on the gallery (mockup 06, screen 3). The state buttons show the three failure cases: one sentence under the handle, the handle kept, ready to retry or continue without. Returning visitor (ruled 2026-09-22, the "returning visitor" button): a person who is not signed in and whose browser holds an app from an earlier visit sees no tour and no question; this card comes up at once over that app, nothing removed from the picture, the header naming the app, and the hint reads "Or continue without signing in, and keep working on the app saved in this browser." Continue opens the workspace on that app with no further cards (scene 12, Saved app); Sign in moves the app to the repo and opens the gallery with it as a tile. Open this page at #signin (or #signin-embed, screen only; add -skip for the no-answer path or -back for the returning visitor, then -2, -3 or -4 for a failure state) to land here; mockup 09's scenario G is this scene in a frame.
   10 Framing and 11 Name and kind (drawn 2026-09-21): after "Continue without signing in", the two questions before any item, the same cards as mockup 09's scenario F, centered over the same workspace with the answer in Answers marked as kept in this browser; then the dialog card moves beside a region for the first real question. #framing and #namekind land here.</div>
 <div class="notes"><b>Ruled 2026-09-19: this replaces mockup 06's landing page.</b> The question sits over the muted workspace instead of the ring of example apps, and the header shows the tool name rather than an app. A person who arrives signed in never sees it and lands on the gallery (mockup 06, screen 3).</div>
@@ -498,7 +501,7 @@ const SCENES = [
   /* after "Continue without signing in" as a returning visitor: the workspace on the app kept in the browser, no cards */
   { name: 'Saved app', dur: 0, run() { lit([]); screen.classList.add('returning'); setDev('mobile'); skip.classList.add('gone'); } },
 ];
-const SCENE_OF = { signin: 8, framing: 9, namekind: 10, savedapp: 11 };
+const SCENE_OF = { question: 7, signin: 8, framing: 9, namekind: 10, savedapp: 11 };
 
 function resetAll() {
   [...svg.children].filter(n => n.tagName !== 'defs').forEach(n => n.remove()); pills.innerHTML = '';
@@ -524,6 +527,7 @@ STATE_NAMES.forEach((n, k) => { const b = document.createElement('span'); b.clas
 { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = 'returning visitor'; b.addEventListener('click', () => { sret = !sret; sskip = false; goto(SCENE_OF.signin, true); }); $('states').appendChild(b); }
 $('qnext').addEventListener('click', () => { sst = 0; sskip = false; sret = false; goto(SCENE_OF.signin); });
 $('qskip').addEventListener('click', () => { sst = 0; sskip = true; sret = false; goto(SCENE_OF.signin); });
+$('qopen').addEventListener('click', () => { sst = 0; sskip = false; sret = true; goto(SCENE_OF.signin); });   // "Open it" (item 9): the file's app takes the place of the saved app; the sign-in card comes up over it with the returning-visitor hint
 $('hsign').addEventListener('click', () => { sst = 0; sskip = true; sret = false; goto(SCENE_OF.signin); });
 $('scont').addEventListener('click', () => goto(sret ? SCENE_OF.savedapp : SCENE_OF.framing));
 $('fnext').addEventListener('click', () => goto(SCENE_OF.namekind));
@@ -536,7 +540,7 @@ $('playpause').addEventListener('click', () => { playing = !playing; $('playpaus
 skip.addEventListener('click', () => goto(SCENE_OF.signin - 1, true));
 /* #signin lands on scene 9; #signin-embed shows only the screen; -skip is the no-answer path, -back the returning visitor; a trailing -2, -3 or -4 picks a failure state */
 function fromHash() {
-  const m = /^#(signin|framing|savedapp|namekind)(-embed)?(-skip|-back)?(?:-(\d))?$/.exec(location.hash); if (!m) return false;
+  const m = /^#(question|signin|framing|savedapp|namekind)(-embed)?(-skip|-back)?(?:-(\d))?$/.exec(location.hash); if (!m) return false;
   document.body.classList.toggle('embed', !!m[2]); sskip = m[3] === '-skip'; sret = m[3] === '-back'; sst = m[4] ? +m[4] - 1 : 0; playing = false; $('playpause').textContent = 'Play';
   goto(SCENE_OF[m[1]], true); return true;
 }

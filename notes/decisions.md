@@ -116,6 +116,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-23 — The personal page: a second space beside the builder where a person collects and uses apps from the library; roadmap C11 widened to hold it (folding in the combine-apps direction); both kinds of app free unless a large cost accrues; a collected app follows its author by default with a per-app pin switch; "make my own copy in the builder" offered beside a collected app and on the library entry; spec § 7 drafted with eleven items and its scope accepted; work order § 1, § 7, then §§ 2 to 5
 - 2026-09-23 (later) — Browser UI: the advanced panel reopened; the AppSpec text is editable with apply-and-validate (supersedes the 2026-09-13 read-only view); never showing it rejected; where it opens and what it shows beyond the document stay open
 - 2026-09-23 (evening) — Browser UI: the advanced panel opens from the menu as "Edit as text" over the workspace, pauses the dialog, shows the document alone with no selection mark, Apply and Cancel, errors listed with paths; item 8 ruled; item 16 becomes two workflows
+- 2026-09-23 (night) — Browser UI: export is the AppSpec as a JSON download from the menu, no dialog, at any time, the document alone; the generated app stays Generate's output (item 11); "Open a file" reads an export back in, from the menu, the gallery's tile, or a link on the opening question card that skips the first cards; item 9 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6080,4 +6081,56 @@ Item 8 is _ruled_ and not drawn. Item 16 stays _ruled_, retitled.
 ### To apply
 
 - `builder/ui-spec.md` § 1 items 8 and 16, Appendix B rows 8 and 16 — done 2026-09-23.
+- Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
+
+## 2026-09-23 (night) — Browser UI: export is the AppSpec as a JSON download; Open a file on the gallery; item 9 ruled
+
+Item 9 of `builder/ui-spec.md` § 1 entered the spec on 2026-09-12 as a word carried over from the
+old builder, where "Export" was the Generate panel's "Download ZIP": one button that generated
+the whole app and handed it over, with a GitHub-repo variant beside it. The spec never said
+whether the new export meant the AppSpec, the generated app, or both.
+
+Ruled, in one pass:
+
+- Export is the AppSpec document as a JSON file, downloaded by the browser from the header
+  menu's Export entry. No dialog, no confirmation. Generating the app stays under the Generate
+  button; where that output goes is item 11. Rejected: export meaning the generated app; a
+  dialog offering a choice of what to export.
+- It works on an unfinished AppSpec. Only Generate is gated on completeness.
+- The file holds the document alone, as the advanced panel shows it (item 8, ruled this
+  evening), not the session ledger or worklist.
+- An import exists to match, as "Open a file" on the gallery (item 3), following the New app
+  tile; it opens the workspace on the file as a new app in the repo. Whether it is saved to the
+  repo at once or on the next save is item 10.
+
+Why export differs from save to PDS: it needs no sign-in, gives the person a file they hold
+themselves, and is the way to move an app between accounts or into a tool that is not this one.
+For a person who continued without signing in it is the only way to keep an app beyond the
+browser.
+
+Ruled in the same session, first recorded as assumptions: the file is named after the app
+with an `.appspec.json` ending; Open a file is a tile in the same style as New app.
+
+A consequence raised and settled in the same session: a person who continued without signing in
+has no gallery (2026-09-22 ruling), so the tile alone would leave them no way to open a file.
+Ruled: Open a file is also a header menu entry beside Export, live for everyone; and, since a
+person arriving with a file would not know to look in a menu, the opening question card gets a
+second fine-print link, "Have an AppSpec file? Open it.", beside "Sign in to skip this". From
+the card the opening question and the framing and name cards are skipped, since the file answers
+them, and the sign-in card comes up over the file's app with the returning-visitor hint. As
+ruled before this, that person would have had to answer the opening question, continue without
+signing in, and answer two more cards before the menu appeared, and then confirm replacing the
+app they had just described. For a person who continued without signing in the browser holds
+one app, so opening a file from the menu replaces it: an inline confirm says so and offers
+Export first. Rejected: the menu as the only door.
+
+Item 9 is _ruled_ and not drawn; it is retitled "Export and open a file". Items 1 and 3 stay
+_ruled_ with the card link and the tile added; the link is drawn in mockup 08's question scene,
+reachable at `#question`.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 1, 3 and 9, the menu list under *Across every screen*,
+  Appendix B row 9 — done 2026-09-23.
+- `mockups/ui-08-landing-tour.html` scene 8: the second fine-print line — done 2026-09-23.
 - Nothing in `notes/wizard-flow.md` or `schema/v0.md`.

@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-23 (third session) — Item 9 ruled: export and open a file
+
+Export had entered the spec on 2026-09-12 as a word carried from the old builder, where it was
+the Generate panel's "Download ZIP". Ruled: export is the AppSpec as a JSON download from the
+header menu, no dialog, at any time, the document alone, named after the app with
+`.appspec.json`; the generated app stays Generate's output (item 11). An import to match, "Open
+a file", with three doors: the header menu beside Export for everyone, the gallery tile after
+New app, and a second fine-print link on the opening question card for a person arriving with a
+file, which skips the first cards and opens the sign-in card over the file's app. The menu as
+the only door was rejected as undiscoverable. Opening from the menu without a sign-in confirms
+before replacing the browser's app and offers Export first. Item 9 retitled; items 1 and 3
+amended; the link drawn in mockup 08, now reachable at `#question`. Decisions entry 2026-09-23
+(night). Schema and flow untouched. Uncommitted, for the user.
+
 ### 2026-09-23 (second session) — Item 8 reopened and ruled: the advanced panel is editable
 
 The user asked when the read-only advanced panel had been decided. Traced it: offered as "in,
