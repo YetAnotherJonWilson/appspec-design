@@ -1166,7 +1166,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
   DQ-32); the **`parameterizes`** edge (T11) is only the live half, from a control the reader operates.
   #8's `Settings` is the slate's first `singleton`.
 
-### T19 — Generation gate: resolve unbound requirements + unplaced components + unreachable views  *(grounded — decisions.md 2026-07-03 / DQ-47; extended same day / DQ-48; extended 2026-08-27 / DQ-66)*
+### T19 — Generation gate: resolve unbound requirements + unplaced components + unreachable views + what a deletion left dangling  *(grounded — decisions.md 2026-07-03 / DQ-47; extended same day / DQ-48; extended 2026-08-27 / DQ-66; the four dangling cases — Browser UI item 18, 2026-09-24)*
 
 The completeness check that runs when the user asks to **generate the app** (or marks the spec done).
 Authoring order is free — requirements routinely precede their components — so an unbound requirement
@@ -1179,7 +1179,8 @@ generated picker could never show one).
   `bindings.requirementIds`, **or** ≥1 component is named in no view's `componentIds` **and in no
   composite's or group's `bindings.slots`** (the DQ-48 clause, below; slot placement per DQ-49,
   extended to `group` by DQ-57 — sitting in a slot counts as placed), **or** ≥1 view is
-  **unreachable** (the DQ-66 clause, below).
+  **unreachable** (the DQ-66 clause, below), **or** ≥1 item is left **dangling** by a deletion
+  (the item-18 clause, below).
 - **Prompt (per unbound requirement):** "Nothing in the app is built yet to *<description>*. What
   should happen?" *(phrasing TBD)*
 - **Response mode:** `closed-choice` —
@@ -1204,6 +1205,27 @@ generated picker could never show one).
   residue of a declined navigation re-offer — but at generation it is a page nobody can reach, so
   the gate reports it. Per unreachable view: **link it** (re-opens T10 — the re-proposal is the
   current menu plus this page) / **remove it**. This is the backstop for a declined re-ask.
+- **Dangling items (Browser UI item 18, 2026-09-24 — the fourth clause):** deleting an item in the
+  UI removes only that item (a requirement also goes with its last answer); whatever pointed at it
+  stays, marked incomplete, and this gate reports it. Four cases, each with a choice of the same
+  shape as the three above, remove always last:
+  - **a data type nothing uses** — named in no requirement's `dataTypeIds`, no component's
+    `bindings.dataTypeIds`, and no read: **bind it** (re-opens T6 over a requirement that takes
+    data) / **remove it**;
+  - **a component whose data type or requirement is gone** — a `bindings.dataTypeIds` or
+    `bindings.requirementIds` entry names no existing node: **rebind it** (re-opens T6 or T15 for
+    the missing edge; a component left with no requirement at all is offered T15 over an unbound
+    requirement) / **remove it**;
+  - **a composite or group whose child is gone** — a `bindings.slots` fill names no existing
+    component: **refill the slot** (re-opens the composite's slot step) / **remove it** (the fill,
+    not the composite; an empty required slot stays reported);
+  - **a menu item pointing at a gone view** — an `items[].viewId`, `pageOrder[]` or
+    `landingViewId` names no existing view: **repoint it** (re-opens T10 over the current menu)
+    / **remove it** (the item; a menu emptied this way is removed whole, and the app is then
+    `view:multi` with no nav, legal per DQ-34).
+  A view whose slot's component is gone is not a gate case: the empty slot is legal working state
+  and shows its dashed note (Browser UI item 4). The choices at each case are the engine's to
+  refine (Browser UI § 3 item 3); the cases themselves are fixed here.
 - **Status:** authored-ahead 2026-07-03; the `realization:"implicit"` slot is **un-exercised** by any
   example (small coverage debt until a forcing example legitimately claims it).
 

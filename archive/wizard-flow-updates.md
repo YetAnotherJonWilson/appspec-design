@@ -644,3 +644,15 @@ prohibiting literal or deploy-configured member sets; link-following in prose, a
 backward one-hop form, a fold-at-merge snapshot, a single unlabeled header; a form as a live
 source; leaving a default in prose; one read per type; display-side mixing of gathered reads; an
 implicit creation-order facet; ordering in prose; the 27-entry candidate list as it was.
+
+**Update 2026-09-24 (Browser UI item 18, deleting an item):** incorporated. **What forced it:**
+the UI ruling that deleting an item removes only that item (a requirement also goes with its
+last answer) leaves four kinds of dangling reference the gate did not catch. **What changed:**
+T19 gains a fourth trigger and clause, *dangling items*: a data type nothing uses; a component
+whose data type or requirement is gone; a composite or group whose slot fill is gone; a menu
+item, page-order entry or landing pointer naming a gone view. Each offers a repair that re-opens
+the authoring step for the missing edge, and remove, in that order. A view slot whose component
+is gone is left out on purpose: an empty slot is legal working state with its own dashed note.
+**Rejected:** a cascade that takes everything derived from the deleted item; a gate case for the
+empty view slot. The choices at each case may be refined when the engine's side is designed
+(Browser UI § 3 item 3); the cases are fixed. Record: `notes/decisions.md` 2026-09-24 (evening).

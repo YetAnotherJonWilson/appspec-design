@@ -396,12 +396,41 @@ or view is edited in the diagram (item 4); a data type is edited in a form opene
 it in the diagram, never as text in place, since its fields, kinds and network lexicon need a
 form. The same forms serve the paused dialog and the manual workflow. The first answer, the
 opening question, is an answer node like any other and changes the same way; a person whose
-idea changed wholesale starts a new app from the gallery (item 3). What the engine does with
+idea changed wholesale starts a new app from the gallery (item 3); it is never deleted (item 18). What the engine does with
 items derived from the changed one (re-ask, re-derive, mark incomplete) is § 3 item 3. Rejected:
 the first answer as read-only.
 
-**18. Deleting an item — not discussed**, except a slot in a view (item 4). Open: how an answer,
-requirement, data type, component or view is deleted, and what happens to what came from it.
+**18. Deleting an item — ruled.** Delete lives where the item is edited (item 17): a small × shown
+on hover, in the manual workflow or the paused dialog, on an answer or requirement card in the
+left box, on a component tile or view tab in the diagram, and in the data type's form. It is the
+slot's × of item 4 applied to every item. There is no delete inside a dialog card, since a card
+is either unanswered or being replaced. The gallery's always-visible × (item 3) stays as drawn.
+Every deletion asks inline before it happens, Remove / Keep, so a stray click removes nothing;
+the confirm names what will be left incomplete when there is anything.
+
+Answers, requirements, data types, components and views can all be deleted, with one
+exception: the first answer, the opening question's, shows no × and is only changed (item 17).
+The UI knows it by position, the first entry of the answers list in capture order; the only way
+past is the advanced panel's text edit (item 8), whose Apply carries a warning, and the engine
+then asks the opening question again. The answers the engine needs for its own questions, the
+name, the archetype, whether a data type is kept several of, are not answer cards at all: they
+are fields, edited where they live. Every answer card is a free-text intent.
+
+Only the item goes. Whatever pointed at it stays and carries the incomplete mark (item 4), with
+the hover text saying what is missing, and the generation gate lists it (item 6). One exception:
+deleting an answer removes it from every requirement it points at, and a requirement goes when
+its last answer goes, since a requirement is the answer said again in structured form and is
+never authored apart from one. Data types, components and views are built things and survive
+the deletion of anything above them. The cases this leaves for the gate, beyond the three it
+already catches (an unbound requirement, an unplaced component, a page nothing reaches): a
+data type nothing uses; a component whose data type or requirement is gone; a composite whose
+child component is gone, which reads as a view with an empty slot; a menu item pointing at a
+view that is gone. What the engine offers at each is § 3 item 3 and the flow. Rejected: a
+cascade that takes everything derived from the deleted item; a confirm that offers both; hiding
+the × on answers the engine needs (there are none as cards); dropping the first-answer
+exception. Undo of a deletion is item 19. Drawn in `mockups/ui-04-layout-d.html` (the ×, the
+confirm, the dangling mark) and `mockups/ui-02-incomplete.html` (a dangling component in the
+Generate list).
 
 **19. Undo — not discussed.** The card's Back (item 15) takes back a recent answer inside a
 run of cards; whether there is an undo beyond that is open.
@@ -481,7 +510,8 @@ unless marked.
    the advanced panel (§ 1 item 8): the engine must find the next question from the
    document alone (§ 1 item 16). Open: whether it also has to tell the UI what a manual edit
    needs; whether an edit counts as an answer; what happens to items derived from a changed one
-   — re-ask, re-derive, or mark incomplete, the first answer included (§ 1 item 17).
+   — re-ask, re-derive, or mark incomplete, the first answer included (§ 1 item 17); what the
+   gate offers for an item left pointing at a deleted one (§ 1 item 18 names the four cases).
 4. How the UI holds state: whether the engine snapshot is the only source and the map is
    drawn from the document each time, or the UI keeps its own copy.
 5. Sessions: what is saved (the AppSpec alone, or the snapshot with its ledger), where (local
@@ -661,7 +691,7 @@ items are drawn; the decisions log carries the dates.
 | 3 Gallery | `ui-06-landing.html` | screen 3, and the Paths section | `ui-05` wireframe D2 |
 | 4 Workspace | `ui-04-layout-d.html` | the working page: columns, diagram, device toggle, lock, rows and columns of a view | `ui-03` layouts A to D (D chosen); `ui-01` five columns |
 | 5 The dialog card | `ui-09-question-cards.html` | scenarios A (one small card per step) and B (a wide card for a form) | `ui-01`'s card |
-| 6 The incomplete list | `ui-02-incomplete.html` | the marks, the counts, the Generate modal, an empty column | |
+| 6 The incomplete list | `ui-02-incomplete.html` | the marks, the counts, the Generate modal, an empty column; a component whose data type was deleted (item 18) in the Components column and the modal | |
 | 7 The finished card | not drawn | | |
 | 8 The advanced panel | not drawn; opens over the workspace as the incomplete list does | | |
 | 9 Export and open a file | `ui-08-landing-tour.html` | the card's second link, "Open it", at `#question`; it opens the sign-in card as the returning-visitor state | the gallery's tile and the replace confirm are undrawn |
@@ -673,7 +703,8 @@ items are drawn; the decisions log carries the dates.
 | 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04` | |
 | 16 The two workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
 | 17 Changing an earlier answer | `ui-01-dialog-columns.html` | the paused mode, before the diagram existed; not redrawn on layout D | the data type's form is undrawn |
-| 18 Deleting an item, 19 Undo | not drawn | | |
+| 18 Deleting an item | `ui-04-layout-d.html` | in paused or manual: the × on hover on every card, tile and tab but the first answer; the inline confirm naming what is left; the mark and hover text on a dangling item; a reset button in the knobs. The gate's side: `ui-02-incomplete.html` (item 6) | |
+| 19 Undo | not drawn | | |
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
 
 One row per item of § 7, the personal page. None is drawn yet; new drawings are expected for
@@ -695,9 +726,9 @@ items 2, 3, 5, 6, 7 and 8, and the header in `ui-04`, `ui-06` and `ui-08` gains 
 | Mockup | What it holds | What stands |
 |---|---|---|
 | `ui-01-dialog-columns.html` | five columns, the dialog card, Generate, the header; paused and manual modes | replaced by `ui-04` for the layout; still the only drawing of the paused mode (item 17) |
-| `ui-02-incomplete.html` | the incomplete marks and counts, the Generate modal, an empty column | current (item 6) |
+| `ui-02-incomplete.html` | the incomplete marks and counts, the Generate modal, an empty column, a dangling component | current (item 6; the dangling case, item 18) |
 | `ui-03-wireframes.html` | layouts A to D: text on the left, a diagram on the right | D chosen and drawn as `ui-04`; A to C rejected |
-| `ui-04-layout-d.html` | layout D as a working page | current (items 4, 14, 16, 20; the header) |
+| `ui-04-layout-d.html` | layout D as a working page; deleting any item | current (items 4, 14, 16, 18, 20; the header) |
 | `ui-05-landing-login.html` | landing and sign-in wireframes A to D, from scratch | D2 chosen and drawn as `ui-06` screen 3; the rest replaced by `ui-08`; step 2 reworded 2026-09-21 |
 | `ui-06-landing.html` | the opening question ringed by example apps; step 2; the gallery | screen 1 replaced by `ui-08`; screen 3 and the Paths section current (item 3) |
 | `ui-07-landing-intro.html` | a self-playing intro, version A | replaced by `ui-08` (version B) |

@@ -119,6 +119,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-23 (night) — Browser UI: export is the AppSpec as a JSON download from the menu, no dialog, at any time, the document alone; the generated app stays Generate's output (item 11); "Open a file" reads an export back in, from the menu, the gallery's tile, or a link on the opening question card that skips the first cards; item 9 ruled
 - 2026-09-24 — Browser UI: saving to the PDS is automatic, with "Save to PDS" kept in the menu; a standing mark beside the app name from a fixed vocabulary ("Saving…", "Saved", "Unable to save", "Changed elsewhere", "Saved in this browser"), a button opening a popover with the full reason and the actions; a version check on save with Reload or Overwrite; first save after the name card; opened files and moved-in browser apps saved at once; the 500 KB cap kept; item 10 ruled
 - 2026-09-24 (later) — Browser UI: changing an earlier item is pause, click, edit, resume; answers and requirements in the box's form, components and views in the diagram, data types in a form opened from the diagram; the first answer changes like any other; item 17 ruled
+- 2026-09-24 (evening) — Browser UI: deleting an item is a hover × where the item is edited, never inside a card, always with an inline confirm; only the item goes, except that a requirement goes with its last answer; leftovers carry the incomplete mark and four new gate cases reach the flow; the first answer is never deleted; item 18 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6208,3 +6209,53 @@ reachable at `#question`.
   Appendix B row 9 — done 2026-09-23.
 - `mockups/ui-08-landing-tour.html` scene 8: the second fine-print line — done 2026-09-23.
 - Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
+
+## 2026-09-24 (evening) — Browser UI: deleting an item; no cascade past the requirement; four new gate cases; item 18 ruled
+
+Item 18 of `builder/ui-spec.md` § 1 was _not discussed_, except the slot's × ruled on 2026-09-16
+(item 4). Six points were put to the user; the answer question took the discussion.
+
+Ruled:
+
+- The control is the slot's ×, on hover, applied to every item where it is edited (item 17). The
+  gallery's × stays always visible as drawn in `ui-06`; the two surfaces differ and that is fine.
+  No delete inside a dialog card: a card is either unanswered or being replaced, so it has no
+  meaning there. The user's point was this narrow one, not a rule about answers.
+- Every deletion asks inline, Remove / Keep, against stray clicks. The confirm names what will
+  be left incomplete when there is anything; that follows from the no-cascade rule below.
+- Only the item goes ("only the item goes" over a cascade or a confirm offering both). What
+  pointed at it stays with the incomplete mark and reaches the generation gate.
+- One exception, raised when it was seen that deleting an answer alone would accomplish nothing
+  the person meant: a requirement goes with its last answer. A requirement is the answer said
+  again in structured form and is never authored apart from one; data types, components and
+  views are built things, so the boundary sits between the requirement and the data type. The
+  user's check that a requirement can serve two answers (DQ-59 fan-in) made it "its last answer",
+  with the deleted answer removed from each requirement's `answerIds`.
+- The two kinds of answer, ones the engine needs and ones that add something, turned out not to
+  need telling apart. The engine's own questions (name, archetype, cardinality, the framing) land
+  as fields or nowhere, never as answer nodes; only free-text intents (T2) become answers. So
+  every answer card can carry the ×, and no mark from the engine or the document is needed. An
+  earlier turn in the discussion had the engine marking answers; withdrawn.
+- The first answer is never deleted, only changed. The UI knows it by position, the first entry
+  in capture order. The advanced panel's warned Apply is the only way past, and the engine then
+  asks the opening question again, so nothing breaks. Dropping the exception was offered as the
+  simpler rule and declined.
+- Four cases the gate does not catch today follow from no-cascade: a data type nothing uses; a
+  component whose data type or requirement is gone; a composite whose child is gone; a menu item
+  pointing at a gone view. They need T19 clauses of the same shape as the existing three; the
+  choices at each are § 3 item 3's.
+
+Item 18 is _ruled_ and drawn the same evening: `ui-04` gains the × on every card, tile and tab
+but the first answer (paused or manual), the inline confirm naming what is left, and the
+dangling mark with its hover text, working for every kind; `ui-02` gains a component whose data
+type was deleted, in its column and in the Generate list.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 17 and 18, § 3 item 3, Appendix B rows 18 and 19 — done
+  2026-09-24.
+- `notes/wizard-flow.md` T19: the four new gate cases, as a fourth trigger and clause — done
+  2026-09-24; logged in `archive/wizard-flow-updates.md`.
+- `mockups/ui-04-layout-d.html` and `mockups/ui-02-incomplete.html`, Appendix B rows 6 and 18
+  and the mockup table — done 2026-09-24.
+- Nothing in `schema/v0.md`.

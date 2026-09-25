@@ -103,7 +103,7 @@
 <body data-show="marks" data-mark="dot" data-empty="off">
 
 <div class="knobs">
-  <span><b>Mockup knobs</b> <small>(ruled 2026-09-15: marks on items, dot style with the orange border, the dashed empty-column note, this Generate modal — the other options stay selectable for reference)</small></span>
+  <span><b>Mockup knobs</b> <small>(ruled 2026-09-15: marks on items, dot style with the orange border, the dashed empty-column note, this Generate modal — the other options stay selectable for reference) Added 2026-09-24 (item 18): a component whose data type was deleted, in the Components column and the list — one of the four cases a deletion can leave for the gate.</small></span>
   <span><b>Show incomplete as</b>
     <label><input type="radio" name="show" value="marks" checked> marks on items (hover an item) — ruled</label>
     <label><input type="radio" name="show" value="counts"> counts on column headers (hover a header)</label>
@@ -161,11 +161,15 @@
       </div>
     </div>
 
-    <div class="col" data-col="components">
-      <div class="col-h"><h3>Components</h3><span class="badge">2</span></div>
+    <div class="col has" data-col="components">
+      <div class="col-h"><h3>Components</h3><span class="cnt">1</span><span class="badge">3</span>
+        <div class="clist"><div>Profile header<small>its data type was deleted — bind it or delete it</small></div></div>
+      </div>
       <div class="col-b">
         <div class="card">Add-item form<div class="t">form · Grocery item</div></div>
         <div class="card">Item list<div class="t">list · Grocery item</div></div>
+        <div class="card inc">Profile header<div class="t">badge · no data type</div><span class="mark">!</span>
+          <div class="tip"><b>Incomplete</b>Its data type was deleted.<div class="fix">Bind it to a data type, or delete it; the Generate list will ask.</div></div></div>
       </div>
     </div>
 
@@ -183,7 +187,7 @@
   </div>
 
   <div class="gen-corner">
-    <div class="incomplete"><b id="genCount">2</b> things still incomplete</div>
+    <div class="incomplete"><b id="genCount">3</b> things still incomplete</div>
     <button class="btn primary off" id="genBtn" title="Show what is still incomplete">Generate</button>
   </div>
 </div>
@@ -191,13 +195,16 @@
 <div class="scrim" id="scrim">
   <div class="modal" role="dialog" aria-modal="true">
     <h2>Not ready to generate yet</h2>
-    <div class="sub"><span id="modalCount">2</span> things are still incomplete. Each one is listed under the column it lives in.</div>
+    <div class="sub"><span id="modalCount">3</span> things are still incomplete. Each one is listed under the column it lives in.</div>
 
     <div class="grp"><h4>Answers</h4>
       <div class="item"><span class="m">!</span><div>Maybe later share it with my partner<div class="d">Not yet a requirement. Decide whether this is something the app must do, or leave it as a note.</div></div><span class="go">go to it →</span></div>
     </div>
     <div class="grp"><h4>Data</h4>
       <div class="item"><span class="m">!</span><div>Grocery item<div class="d">No identity chosen. Pick which field tells one grocery item from another, or let the app number them.</div></div><span class="go">go to it →</span></div>
+    </div>
+    <div class="grp"><h4>Components</h4>
+      <div class="item"><span class="m">!</span><div>Profile header<div class="d">Its data type was deleted. Bind it to a data type, or delete it.</div></div><span class="go">go to it →</span></div>
     </div>
     <div class="grp" id="modalViews" style="display:none"><h4>Views</h4>
       <div class="item"><span class="m">!</span><div>No views yet<div class="d">The app needs at least one page to show its components on.</div></div><span class="go">go to it →</span></div>
@@ -219,7 +226,7 @@
     const k = e.target.name, v = e.target.value;
     if (k === 'show') body.dataset.show = v;
     if (k === 'mark') body.dataset.mark = v;
-    if (k === 'empty') { body.dataset.empty = v; const n = v === 'on' ? 3 : 2;
+    if (k === 'empty') { body.dataset.empty = v; const n = v === 'on' ? 4 : 3;
       document.getElementById('genCount').textContent = n; document.getElementById('modalCount').textContent = n;
       document.getElementById('modalViews').style.display = v === 'on' ? '' : 'none';
       document.querySelector('.col[data-col="views"]').classList.toggle('has', v === 'on'); }

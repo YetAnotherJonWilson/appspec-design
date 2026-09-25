@@ -56,6 +56,24 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-24 (evening) — Item 18 ruled: deleting an item; the gate's fourth clause; drawn
+
+Six points put to the user; the discussion turned on answers. Ruled: the slot's hover × on
+every item where it is edited, paused or manual, never inside a dialog card, the gallery's × left
+as drawn; always an inline confirm, Remove / Keep, naming what is left incomplete; only the
+item goes, except that a requirement goes with its last answer (a requirement can serve two
+answers, so "last"); the answers the engine needs are fields, never answer cards, so every card
+carries the × and no engine mark is needed (an earlier turn's engine mark withdrawn); the first
+answer is never deleted, known by position, with the advanced panel's warned Apply the only way
+past. Four dangling cases go to the gate: a data type nothing uses, a component whose data type
+or requirement is gone, a composite whose child is gone, a menu item at a gone view. Propagated
+into the flow's T19 as a fourth trigger and clause the same evening, logged in the flow's
+archive; the engine does not have it yet. Drawn: `ui-04` gains the ×, the confirm and the
+dangling mark, working for every kind and checked in headless Chrome, with one wording fix
+after the user's test (a data type is unused only when no requirement and no component names
+it); `ui-02` gains a dangling component in the Generate list. Decisions entry 2026-09-24
+(evening). Schema untouched. Uncommitted, for the user.
+
 ### 2026-09-24 (later) — Item 17 ruled: changing an earlier item
 
 The path (pause, click, edit, resume) stood from 2026-09-13; two open points remained. Ruled:

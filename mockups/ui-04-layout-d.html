@@ -191,6 +191,17 @@
     color: var(--color-text-2); font-size: 0.7rem; line-height: 13px; text-align: center; cursor: pointer; padding: 0; z-index: 2; }
   .delh:hover { border-color: var(--color-warn); color: var(--color-warn); }
   body[data-flow="manual"] .slot:hover > .delh { display: block; }
+  /* item 18 (ruled 2026-09-24): the same × on every item, on hover, in the manual workflow or the paused dialog; never in the dialog workflow; the first answer has none */
+  .delh.item { top: -6px; right: -6px; }
+  .tab > .delh.item { top: -5px; right: -5px; }
+  body[data-flow="manual"] .card:hover > .delh.item, body[data-flow="paused"] .card:hover > .delh.item,
+  body[data-flow="manual"] .tile:hover > .delh.item, body[data-flow="paused"] .tile:hover > .delh.item,
+  body[data-flow="manual"] .tab:hover > .delh.item, body[data-flow="paused"] .tab:hover > .delh.item { display: block; }
+  .viewbar .tab { overflow: visible; }
+  .confirm.item { position: absolute; left: 0; top: calc(100% + 4px); z-index: 21; min-width: 220px; width: 100%; box-shadow: var(--shadow-card); text-align: left; font-weight: 400; white-space: normal; line-height: 1.45; }
+  .tab > .confirm.item { min-width: 260px; }
+  .left .confirm.item, .containers .confirm.item { position: static; width: auto; min-width: 0; margin-top: 0.4rem; box-shadow: none; } /* inside a scrolling box the confirm sits in flow, under the card */
+  .dangling > .mark { display: block; }
   .confirm { border: var(--line-thin) solid var(--color-warn); background: var(--color-elevated); border-radius: var(--radius-sm); padding: 0.4rem 0.5rem; font-size: var(--font-size-xs); color: var(--color-text); }
   .confirm .fix { color: var(--color-text-3); margin: 0.15rem 0 0.35rem; }
   .confirm .btn { padding: 0.15rem 0.5rem; font-size: var(--font-size-xs); margin-right: 0.3rem; }
@@ -255,6 +266,7 @@
     <label><input type="radio" name="flow" value="dialog" checked> dialog</label>
     <label><input type="radio" name="flow" value="paused"> paused (click an item → lines)</label>
     <label><input type="radio" name="flow" value="manual"> manual (drag tiles, edit layout)</label></span>
+  <span><small><b>Deleting (item 18, ruled 2026-09-24):</b> in paused or manual, hover any item for its ×; every deletion asks first and names what it leaves incomplete; only the item goes, except that a requirement goes with its last answer; what is left pointing at it gets the mark. The first answer has no ×. <button class="btn" id="resetBtn" style="padding:0 0.4rem;font-size:0.7rem">reset</button></small></span>
   <span><b>Dialog is about</b>
     <label><input type="radio" name="dlg" value="requirements"> a requirement</label>
     <label><input type="radio" name="dlg" value="components" checked> a component</label>
@@ -279,9 +291,9 @@
       <div class="sec-h"><h3>Answers</h3></div>
       <div class="sec-b">
         <div class="card" data-id="a1" data-to="r1 r2">I want to keep a grocery list I can add things to and tick off<div class="t">answer · 2 requirements</div></div>
-        <div class="card inc" data-id="a2" data-to="">Maybe later share it with my partner<div class="t">answer · not yet a requirement</div><span class="mark"></span>
+        <div class="card inc" data-id="a2" data-to=""><span class="delh item" title="Delete this answer">×</span>Maybe later share it with my partner<div class="t">answer · not yet a requirement</div><span class="mark"></span>
           <div class="tip"><b>Incomplete</b>Not yet a requirement.<div class="fix">Decide whether this is something the app must do, or leave it as a note.</div></div></div>
-        <div class="card" data-id="a3" data-to="r3">Show the person their own name and avatar<div class="t">answer · 1 requirement</div></div>
+        <div class="card" data-id="a3" data-to="r3"><span class="delh item" title="Delete this answer">×</span>Show the person their own name and avatar<div class="t">answer · 1 requirement</div></div>
         <div class="form">Add answer<input placeholder="What should the app let you do?"><button class="btn">Add</button></div>
       </div>
     </div>
@@ -289,9 +301,9 @@
     <div class="region requirements" data-region="requirements">
       <div class="sec-h"><h3>Requirements</h3></div>
       <div class="sec-b">
-        <div class="card" data-id="r1" data-to="d1 c1">Add an item to my list<div class="t">write · from answer 1</div></div>
-        <div class="card" data-id="r2" data-to="d1 c2">See my list and tick items off<div class="t">read · from answer 1</div></div>
-        <div class="card" data-id="r3" data-to="d2 c3">Show my name and avatar<div class="t">read · from answer 3</div></div>
+        <div class="card" data-id="r1" data-to="d1 c1"><span class="delh item" title="Delete this requirement">×</span>Add an item to my list<div class="t">write · from answer 1</div></div>
+        <div class="card" data-id="r2" data-to="d1 c2"><span class="delh item" title="Delete this requirement">×</span>See my list and tick items off<div class="t">read · from answer 1</div></div>
+        <div class="card" data-id="r3" data-to="d2 c3"><span class="delh item" title="Delete this requirement">×</span>Show my name and avatar<div class="t">read · from answer 3</div></div>
         <div class="form">Add requirement<input placeholder="Name"><button class="btn">Add</button></div>
       </div>
     </div>
@@ -306,7 +318,7 @@
         <div class="box region" data-region="data">
           <div class="bh">App user’s repo (PDS)</div>
           <div class="bb">
-            <div class="card inc" data-id="d1" data-to="">Grocery item<div class="t">record · 3 fields</div><span class="mark"></span>
+            <div class="card inc" data-id="d1" data-to=""><span class="delh item" title="Delete this data type">×</span>Grocery item<div class="t">record · 3 fields</div><span class="mark"></span>
               <div class="tip"><b>Incomplete</b>No identity chosen.<div class="fix">Pick which field tells one grocery item from another, or let the app number them.</div></div></div>
             <div class="fields">name, done, addedAt<br><span class="w">no identity yet</span></div>
           </div>
@@ -314,7 +326,7 @@
         <div class="box region" data-region="data2">
           <div class="bh">Bluesky appview</div>
           <div class="bb">
-            <div class="card" data-id="d2" data-to="">Profile<div class="t">app.bsky.actor.profile · read only</div></div>
+            <div class="card" data-id="d2" data-to=""><span class="delh item" title="Delete this data type">×</span>Profile<div class="t">app.bsky.actor.profile · read only</div></div>
             <div class="fields">displayName, avatar</div>
           </div>
         </div>
@@ -326,10 +338,10 @@
         <div class="box region" data-region="components">
           <div class="bh">Components</div>
           <div class="bb">
-            <div class="tile" data-id="c1" data-to="v1" data-kind="form"><div class="pic p-form"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
-            <div class="tile" data-id="c2" data-to="v1" data-kind="list"><div class="pic p-list"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div><div class="li"><i></i><b style="width:45%"></b></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
-            <div class="tile" data-id="c3" data-to="v1" data-kind="badge"><div class="pic p-badge"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
-            <div class="tile inc" data-id="c4" data-to="" data-kind="button"><div class="pic p-button"><div class="ttl">Share button</div><div class="bt"></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
+            <div class="tile" data-id="c1" data-to="v1" data-kind="form"><span class="delh item" title="Delete this component">×</span><div class="pic p-form"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
+            <div class="tile" data-id="c2" data-to="v1" data-kind="list"><span class="delh item" title="Delete this component">×</span><div class="pic p-list"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div><div class="li"><i></i><b style="width:45%"></b></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
+            <div class="tile" data-id="c3" data-to="v1" data-kind="badge"><span class="delh item" title="Delete this component">×</span><div class="pic p-badge"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
+            <div class="tile inc" data-id="c4" data-to="" data-kind="button"><span class="delh item" title="Delete this component">×</span><div class="pic p-button"><div class="ttl">Share button</div><div class="bt"></div></div><span class="mark"></span><div class="tip"><b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div></div></div>
           </div>
           <div class="note">drag a tile into the App Preview to place it</div>
         </div>
@@ -338,8 +350,8 @@
       <div class="lane views region" data-region="view">
         <div class="bh">App Preview</div>
         <div class="viewbar">
-          <button class="tab on" data-id="v1" data-view="v1">My list</button>
-          <button class="tab inc" data-id="v2" data-view="v2">Settings<span class="mark"></span>
+          <button class="tab on" data-id="v1" data-view="v1">My list<span class="delh item" title="Delete this view">×</span></button>
+          <button class="tab inc" data-id="v2" data-view="v2">Settings<span class="delh item" title="Delete this view">×</span><span class="mark"></span>
             <div class="tip"><b>Incomplete</b>Nothing placed in this view.<div class="fix">Drag a component in, or delete the view.</div></div></button>
           <button class="addtab" title="Add a view">+</button>
           <span class="sp"></span>
@@ -605,8 +617,8 @@ main.addEventListener('drop', e => {
 });
 function refreshSlot(s) { s.classList.toggle('empty', !s.querySelector(':scope > .inst') && !s.querySelector(':scope > .rows')); }
 function refreshIncomplete() {
-  let n = 2; // the answer with no requirement, the data type with no identity
-  document.querySelectorAll('.tile').forEach(t => { const placed = document.querySelector(`.inst[data-c="${t.dataset.id}"]`); t.classList.toggle('inc', !placed); if (!placed) n++; });
+  let n = document.querySelectorAll('.card.inc').length; // the answer with no requirement, the data type with no identity, and anything a deletion left dangling
+  document.querySelectorAll('.tile').forEach(t => { const placed = document.querySelector(`.inst[data-c="${t.dataset.id}"]`), dangling = t.classList.contains('dangling'); t.classList.toggle('inc', !placed || dangling); if (!placed || dangling) n++; if (!dangling) t.querySelector(':scope > .tip').innerHTML = '<b>Incomplete</b>Not in any view.<div class="fix">Drag it into a view, or continue the dialog and the wizard will ask where it goes.</div>'; });
   document.querySelectorAll('.view').forEach(v => { const empty = !v.querySelector('.inst'); v.classList.toggle('empty', empty); document.querySelector(`.tab[data-view="${v.id}"]`).classList.toggle('inc', empty); if (empty) n++; });
   document.getElementById('incCount').textContent = n + (n === 1 ? ' thing' : ' things');
 }
@@ -617,6 +629,9 @@ const newRow = () => { const r = document.createElement('div'); r.className = 'r
 const markMulti = slots => slots.classList.toggle('multi', slots.querySelectorAll(':scope > .slot:not(.ghost)').length > 1);
 let ghost = null;
 main.addEventListener('click', e => {
+  if (body.dataset.flow === 'dialog') return;
+  const dx = e.target.closest('.delh.item'); if (dx) { e.stopPropagation(); askDelete(dx.parentElement); return; }
+  const dcb = e.target.closest('.confirm.item .btn'); if (dcb) { e.stopPropagation(); const c = dcb.closest('.confirm'), item = c.parentElement; c.remove(); if (dcb.dataset.act === 'remove') deleteItem(item); else settle(); return; }
   if (body.dataset.flow !== 'manual') return;
   const rowh = e.target.closest('.rowh');
   if (rowh) {
@@ -628,6 +643,78 @@ main.addEventListener('click', e => {
   const delh = e.target.closest('.delh'); if (delh) { askRemove(delh.parentElement); return; }
   const cb = e.target.closest('.confirm .btn'); if (cb) { const c = cb.closest('.confirm'), slot = c.parentElement; c.remove(); if (cb.dataset.act === 'remove') removeSlot(slot); else settle(); }
 });
+/* ---------- item 18: deleting an item ---------- */
+const KIND = { a: 'answer', r: 'requirement', d: 'data type', c: 'component', v: 'view' };
+const NAME = el => el.querySelector('.ttl') ? el.querySelector('.ttl').textContent : ([...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()) || el).textContent.trim();
+const kindOf = id => KIND[id[0]];
+/* an answer's requirements: those tracing back to it; a requirement goes with its last answer */
+function reqsOnlyFrom(aid) {
+  const mine = [], answers = [...document.querySelectorAll('.card[data-id^="a"]')];
+  (byId(aid).dataset.to || '').split(' ').filter(Boolean).forEach(rid => {
+    const others = answers.filter(a => a.dataset.id !== aid && (a.dataset.to || '').split(' ').includes(rid));
+    if (!others.length) mine.push(rid);
+  });
+  return mine;
+}
+function askDelete(item) {
+  const id = item.dataset.id, kind = kindOf(id);
+  document.querySelectorAll('.confirm.item').forEach(c => c.remove());
+  const c = document.createElement('div'); c.className = 'confirm item';
+  let head = `Delete this ${kind}, “${NAME(item)}”?`, left = [];
+  if (kind === 'answer') {
+    const rs = reqsOnlyFrom(id);
+    if (rs.length) { head = `Delete this answer and its ${rs.length} requirement${rs.length > 1 ? 's' : ''} (${rs.map(r => '“' + NAME(byId(r)) + '”').join(', ')})?`;
+      rs.forEach(r => (byId(r).dataset.to || '').split(' ').filter(Boolean).forEach(x => { if (kindOf(x) === 'component') left.push(`“${NAME(byId(x))}” will have no requirement`); })); }
+  } else if (kind === 'requirement') {
+    (item.dataset.to || '').split(' ').filter(Boolean).forEach(x => { if (kindOf(x) === 'component') left.push(`“${NAME(byId(x))}” will have no requirement`); if (kindOf(x) === 'data type' && !otherUsers(x, id).length) left.push(`“${NAME(byId(x))}” will be used by nothing`); });
+  } else if (kind === 'data type') {
+    ARROWS.filter(a => a.data === id).forEach(a => { const t = byId(a.comp); if (t) left.push(`“${NAME(t)}” will have no data`); });
+  } else if (kind === 'component') {
+    const n = new Set([...document.querySelectorAll(`.inst[data-c="${id}"]`)].map(i => i.closest('.view').id)).size; if (n) left.push(n > 1 ? `a slot in ${n} views will be empty` : 'its slot in the view will be empty');
+    document.querySelectorAll('[data-to]').forEach(s => { if ((s.dataset.to || '').split(' ').includes(id) && kindOf(s.dataset.id) === 'requirement') left.push(`“${NAME(s)}” will be built by nothing`); });
+    ARROWS.filter(a => a.comp === id).forEach(a => { if (byId(a.data) && otherUsers(a.data, id).filter(u => u.comp !== id).length === 0) left.push(`“${NAME(byId(a.data))}” will be used by nothing`); });
+  } else if (kind === 'view') {
+    const v = document.getElementById(id), ids = new Set([...v.querySelectorAll('.inst')].map(i => i.dataset.c));
+    ids.forEach(cid => { if (!document.querySelector(`.view:not(#${id}) .inst[data-c="${cid}"]`)) left.push(`“${NAME(byId(cid))}” will be in no view`); });
+    if (document.querySelectorAll('.tab').length <= 1) left.push('the app will have no page');
+  }
+  const fix = left.length ? `<div class="fix">Left incomplete, with the mark: ${[...new Set(left)].join('; ')}. Nothing else is removed.</div>` : `<div class="fix">Nothing depends on it.</div>`;
+  c.innerHTML = `${head}${fix}<span class="btn warn" data-act="remove">Remove</span><span class="btn" data-act="keep">Keep</span>`;
+  item.appendChild(c); settle();
+}
+/* a data type is used while any requirement or component still names it */
+const otherUsers = (dtId, exceptId) => [...document.querySelectorAll('[data-to]')].filter(s => s.dataset.id !== exceptId && (s.dataset.to || '').split(' ').includes(dtId)).concat(ARROWS.filter(a => a.data === dtId && byId(a.comp)));
+function dangle(id, why, fix) {
+  const el = byId(id); if (!el) return;
+  el.classList.add('inc', 'dangling');
+  let tip = el.querySelector(':scope > .tip'); if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; el.appendChild(tip); if (!el.querySelector(':scope > .mark')) { const m = document.createElement('span'); m.className = 'mark'; el.appendChild(m); } }
+  tip.innerHTML = `<b>Incomplete</b>${why}<div class="fix">${fix}</div>`;
+}
+function deleteItem(item) {
+  const id = item.dataset.id, kind = kindOf(id);
+  clearSel();
+  if (kind === 'answer') reqsOnlyFrom(id).forEach(r => deleteItem(byId(r)));
+  if (kind === 'requirement') {
+    (item.dataset.to || '').split(' ').filter(Boolean).forEach(x => {
+      if (kindOf(x) === 'component') dangle(x, 'Its requirement was deleted.', 'Point it at a requirement, or delete it; the Generate list will ask.');
+      if (kindOf(x) === 'data type' && !otherUsers(x, id).length) dangle(x, 'Nothing uses this data type now.', 'Bind it to a requirement, or delete it; the Generate list will ask.');
+    });
+  }
+  if (kind === 'data type') { ARROWS.filter(a => a.data === id).forEach(a => dangle(a.comp, 'Its data type was deleted.', 'Bind it to a data type, or delete it; the Generate list will ask.')); for (let i = ARROWS.length - 1; i >= 0; i--) if (ARROWS[i].data === id) ARROWS.splice(i, 1); }
+  if (kind === 'component') {
+    document.querySelectorAll(`.inst[data-c="${id}"]`).forEach(i => { const slot = i.parentElement; i.remove(); refreshSlot(slot); });
+    document.querySelectorAll('[data-to]').forEach(s => { if ((s.dataset.to || '').split(' ').includes(id) && kindOf(s.dataset.id) === 'requirement') dangle(s.dataset.id, 'The component that built this was deleted.', 'Build it again, remove it, or mark it covered; the Generate list will ask.'); });
+    const fed = ARROWS.filter(a => a.comp === id).map(a => a.data);
+    for (let i = ARROWS.length - 1; i >= 0; i--) if (ARROWS[i].comp === id) ARROWS.splice(i, 1);
+    fed.forEach(dt => { if (byId(dt) && !otherUsers(dt, id).length) dangle(dt, 'Nothing uses this data type now.', 'Bind it to a requirement, or delete it; the Generate list will ask.'); });
+  }
+  if (kind === 'view') { const v = document.getElementById(id); v.remove(); const other = document.querySelector('.tab:not([data-view="' + id + '"])'); item.remove(); if (other) showView(other.dataset.view); }
+  else item.remove();
+  document.querySelectorAll('[data-to]').forEach(s => { s.dataset.to = (s.dataset.to || '').split(' ').filter(x => x && x !== id).join(' '); });
+  document.querySelectorAll('.card[data-id^="a"]').forEach(a => { const n = (a.dataset.to || '').split(' ').filter(Boolean).length; const t = a.querySelector(':scope > .t'); if (t && !a.classList.contains('inc')) t.textContent = 'answer · ' + (n ? n + ' requirement' + (n > 1 ? 's' : '') : 'no requirement now'); });
+  refreshIncomplete(); settle();
+}
+document.getElementById('resetBtn').addEventListener('click', () => location.reload());
 function askRemove(slot) {
   const n = slot.querySelectorAll(':scope > .inst').length, nested = slot.querySelector(':scope > .rows');
   if (!n && !nested) { removeSlot(slot); return; }

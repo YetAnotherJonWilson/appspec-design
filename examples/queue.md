@@ -70,8 +70,9 @@ still useful.
 - Runnable now: #24's session two (the value-list edit, expected to wall).
 - Awaiting the user: #23 (`draft proposal`, awaiting reaction); #26 and #27 (`draft proposal`,
   awaiting the one-guess-at-a-time walkthrough; #26 sequenced behind #23 or in its place).
-- No Red is queued. Engine main `86886dd` (187 tests); the canonical pair is propagated
-  through 2026-09-11.
+- No Red is queued. Engine main `86886dd` (187 tests); the flow is propagated through
+  2026-09-24 (the gate's dangling-items clause is not yet in the engine), the schema through
+  2026-09-11.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question.
 Larger unstarted directions: `notes/roadmap.md`. Run history: `archive/slate-history.md`,
