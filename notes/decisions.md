@@ -120,6 +120,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-24 — Browser UI: saving to the PDS is automatic, with "Save to PDS" kept in the menu; a standing mark beside the app name from a fixed vocabulary ("Saving…", "Saved", "Unable to save", "Changed elsewhere", "Saved in this browser"), a button opening a popover with the full reason and the actions; a version check on save with Reload or Overwrite; first save after the name card; opened files and moved-in browser apps saved at once; the 500 KB cap kept; item 10 ruled
 - 2026-09-24 (later) — Browser UI: changing an earlier item is pause, click, edit, resume; answers and requirements in the box's form, components and views in the diagram, data types in a form opened from the diagram; the first answer changes like any other; item 17 ruled
 - 2026-09-24 (evening) — Browser UI: deleting an item is a hover × where the item is edited, never inside a card, always with an inline confirm; only the item goes, except that a requirement goes with its last answer; leftovers carry the incomplete mark and four new gate cases reach the flow; the first answer is never deleted; item 18 ruled
+- 2026-09-24 (night) — Browser UI: no undo in v1; the ways back are the card's Back, changing an item and deleting it; a delete-only undo and a full undo held in § 6 for later; item 8's one-undo-step assumption dropped; item 19 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6259,3 +6260,27 @@ type was deleted, in its column and in the Generate list.
 - `mockups/ui-04-layout-d.html` and `mockups/ui-02-incomplete.html`, Appendix B rows 6 and 18
   and the mockup table — done 2026-09-24.
 - Nothing in `schema/v0.md`.
+
+## 2026-09-24 (night) — Browser UI: no undo in v1; item 19 ruled
+
+Item 19 of `builder/ui-spec.md` § 1 was _not discussed_. The old builder has no undo (only
+"cannot be undone" warnings), the flow has no retract event, and the card's Back (item 15) is a
+re-ask, not a removal. Five points were put to the user: whether there is an undo at all (none;
+an "Undo" for a few seconds after a delete; a full undo and redo like Docs and Figma); what one
+step would be; where it would work and whether Back would be its face in the dialog; how far
+back, the session or across reopening; and whether item 18's inline confirm would stay beside
+it. The user ruled on the first, which closes the rest.
+
+Ruled: no undo in v1. The ways back are the card's Back, changing an earlier item (item 17) and
+deleting it (item 18); a wrong deletion is redone by hand, and the inline confirm ruled with
+item 18 is the guard. The two other shapes were not rejected for good: whether a later version
+adds an undo is held in § 6, with the shapes noted so the discussion need not be redone. Item
+8's assumption that a successful apply is one undo step is dropped, since there is nothing for
+it to be a step of.
+
+Item 19 is _ruled_ and not drawn.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 8, 18 and 19, § 6, Appendix B row 19 — done 2026-09-24.
+- Nothing in `notes/wizard-flow.md`, `schema/v0.md` or the mockups.

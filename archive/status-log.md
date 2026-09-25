@@ -56,6 +56,14 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-24 (night) — Item 19 ruled: no undo in v1
+
+Five points put to the user (whether any undo; one step; where; how far back; the delete
+confirm beside it). Ruled on the first: no undo in v1; Back, changing and deleting are the ways
+back, the delete confirm the guard. A later undo held in § 6 with the shapes noted. Item 8's
+one-undo-step assumption dropped. Decisions entry 2026-09-24 (night). Nothing to draw; flow and
+schema untouched. Uncommitted, for the user.
+
 ### 2026-09-24 (evening) — Item 18 ruled: deleting an item; the gate's fourth clause; drawn
 
 Six points put to the user; the discussion turned on answers. Ruled: the slot's hover × on

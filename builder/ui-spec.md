@@ -220,7 +220,7 @@ if it fails, the errors are listed above the text, each with the path in the doc
 to, the text stays editable, and nothing is applied. After a successful apply the panel closes,
 the map is redrawn from the document, and the dialog, if resumed, picks up from the AppSpec as it
 stands. Cancel closes the panel with nothing applied and returns the person to where they were.
-Assumed, not ruled: a successful apply is one step for undo (item 19). Superseded: the
+Superseded: the
 2026-09-13 ruling of a read-only view (a document a person owns and controls should not be shown
 without a way to change it; the tools that show a raw document beside a visual editor make it
 editable). Rejected: never showing the document in the app, with the text visible only at export
@@ -428,12 +428,15 @@ child component is gone, which reads as a view with an empty slot; a menu item p
 view that is gone. What the engine offers at each is § 3 item 3 and the flow. Rejected: a
 cascade that takes everything derived from the deleted item; a confirm that offers both; hiding
 the × on answers the engine needs (there are none as cards); dropping the first-answer
-exception. Undo of a deletion is item 19. Drawn in `mockups/ui-04-layout-d.html` (the ×, the
+exception. There is no undo of a deletion in v1 (item 19). Drawn in `mockups/ui-04-layout-d.html` (the ×, the
 confirm, the dangling mark) and `mockups/ui-02-incomplete.html` (a dangling component in the
 Generate list).
 
-**19. Undo — not discussed.** The card's Back (item 15) takes back a recent answer inside a
-run of cards; whether there is an undo beyond that is open.
+**19. Undo — ruled.** There is no undo in v1: no shortcut, no menu entry, no "Undo" after a
+delete. The ways back are the card's Back (item 15), which re-shows a recent answer for
+rewording; changing an earlier item (item 17); and deleting it (item 18). A wrong deletion is
+redone by hand, which is why every deletion asks first. Whether a later version adds an undo is
+left open (§ 6). Not drawn: nothing to draw.
 
 ### Look
 
@@ -581,6 +584,10 @@ either.
 
 - Whether a project starts with a default view (§ 1 item 4; held here 2026-09-16).
   The empty-Views note stays in the design either way.
+- Whether a version after v1 adds an undo (§ 1 item 19; held here 2026-09-24). The shapes
+  discussed and not chosen: an "Undo" offered for a few seconds after a delete; a full undo and
+  redo of every change, one step per answer, edit, delete or applied text, with the delete
+  confirm then in question.
 
 ## 7. The personal page — `in progress` (drafted 2026-09-23)
 
@@ -704,7 +711,7 @@ items are drawn; the decisions log carries the dates.
 | 16 The two workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
 | 17 Changing an earlier answer | `ui-01-dialog-columns.html` | the paused mode, before the diagram existed; not redrawn on layout D | the data type's form is undrawn |
 | 18 Deleting an item | `ui-04-layout-d.html` | in paused or manual: the × on hover on every card, tile and tab but the first answer; the inline confirm naming what is left; the mark and hover text on a dangling item; a reset button in the knobs. The gate's side: `ui-02-incomplete.html` (item 6) | |
-| 19 Undo | not drawn | | |
+| 19 Undo | not drawn; none in v1 | | |
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
 
 One row per item of § 7, the personal page. None is drawn yet; new drawings are expected for

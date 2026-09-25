@@ -12,16 +12,15 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-09-24._
 
-**Next action:** the next unfinished item of `builder/ui-spec.md` § 1: item 19, undo (not
-discussed; the card's Back and the advanced panel's apply-as-one-step are the anchors), then 11,
-12 and 13. Items 1 to 3, 8 to 10 and 14 to 18 are ruled; two open points added 2026-09-23 reach back from
+**Next action:** the next unfinished item of `builder/ui-spec.md` § 1: item 11, after
+Generate (not discussed; the button is ruled with item 4), then 12 and 13. Items 1 to 3, 8 to 10
+and 14 to 19 are ruled; two open points added 2026-09-23 reach back from
 § 7 (the header's space switch; whether the gallery stays home). After § 1 closes, § 7 (the
 personal page, scope accepted 2026-09-23), then §§ 2 to 5. Appendix B maps each item to its
 current mockup.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main: the spec, `notes/decisions.md`, `notes/wizard-flow.md`
-and its archive log, mockups 02 and 04, and this README.
+no task is `walled`. Uncommitted on main: the spec, `notes/decisions.md`, the status log and this README.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
