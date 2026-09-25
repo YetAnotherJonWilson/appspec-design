@@ -273,9 +273,26 @@ status in the header, the long reason one click away. What the record holds (the
 alone, or with the ledger and worklist), where else a copy lives, and how the version check is
 done are § 3 item 5. Not drawn.
 
-**11. After Generate — not discussed.** The button is ruled (item 4). Open: what the person sees
-while generation runs, what the result looks like, where the generated app goes and how the
-person reaches it. May belong to the generator rather than this topic; the user decides.
+**11. After Generate — ruled.** The button is ruled (item 4). Clicking it when enabled opens a
+modal, the generate dialog, in the manner of the old builder's confirm. It asks the old builder's
+Generate questions, a description and an author (the app name is already the first answer), and
+one new one: what to produce, a running app at an address under the wizard's origin, a source
+download as the old builder made, or both. It then lists what will happen: the lexicons that will
+be published, named one by one, the deploy, the download; and a single button starts it. Lexicons
+are published as part of generating, as the old builder did, so the list doubles as the confirm.
+When the app is deployed the same modal shows progress step by step, since a deploy can take
+time; a download alone needs no progress of its own, the browser's download UI handles it. When
+a deploy finishes the modal shows the app's address with an open link; the finished card (item 7)
+shows the same address and link from then on, and the gallery tile (item 3) gains it too. The
+personal page (§ 7) shows the app once it is built.
+
+Once an app is deployed the button reads Update. Updating replaces the deployed version; the old
+one is not kept. A change that would break the records people have already written, such as a
+removed or retyped field, is warned about in the generate dialog before the person confirms.
+Assumed, not ruled: the author defaults to the signed-in handle; a person who continued without
+signing in can download but not deploy, since a deployed app runs as its author's entity (§ 7);
+what the warning about breaking records checks against is the last generated AppSpec. Failures,
+the deploy service or the lexicon publish failing, are item 13's.
 
 **12. Narrow screens — outline.** The old builder's mobile accordion, one panel per column, with
 dialog cards added and without the cross-column trace lines. Built after the desktop layout as
@@ -284,7 +301,8 @@ layout swap. Whether it ships in the first version is a release decision. Open: 
 (item 4) fits an accordion, which was ruled before the diagram existed; not drawn.
 
 **13. Errors and edge states — not discussed.** Open: the engine failing mid-dialog, the network
-gone, leaving the page with unsaved changes, an app that cannot be opened.
+gone, leaving the page with unsaved changes, an app that cannot be opened, a deploy or lexicon
+publish failing partway through generating (item 11).
 
 ### The dialog and the map
 
@@ -490,8 +508,9 @@ carry the code, carry the idea only, or leave it. Every item is _not discussed_ 
    `bootstrap/`): presumably replaced by the engine; to confirm.
 10. The old tests (`tests/`, `e2e/`): which carry over with their code.
 
-Excluded: the output generator (`export/OutputGenerator.ts`) — the generator, outside C4's
-first version; the March 2026 mockups — Appendix A.
+Excluded: the old output generator (`export/OutputGenerator.ts`), because the generator is
+specified fresh rather than carried over (what a person sees of it is § 1 item 11); the March
+2026 mockups — Appendix A.
 
 ## 3. Architecture — `not started`
 
@@ -703,7 +722,7 @@ items are drawn; the decisions log carries the dates.
 | 8 The advanced panel | not drawn; opens over the workspace as the incomplete list does | | |
 | 9 Export and open a file | `ui-08-landing-tour.html` | the card's second link, "Open it", at `#question`; it opens the sign-in card as the returning-visitor state | the gallery's tile and the replace confirm are undrawn |
 | 10 Save to PDS | not drawn | | |
-| 11 After Generate | not drawn | | |
+| 11 After Generate | `ui-02-incomplete.html` | the Gate knob set to ready: the generate dialog asking, running with steps, and done with the address; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only | the finished card's and the gallery tile's link are undrawn |
 | 12 Narrow screens | not drawn; the old builder's accordion is the reference | | |
 | 13 Errors and edge states | not drawn | | |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
@@ -733,7 +752,7 @@ items 2, 3, 5, 6, 7 and 8, and the header in `ui-04`, `ui-06` and `ui-08` gains 
 | Mockup | What it holds | What stands |
 |---|---|---|
 | `ui-01-dialog-columns.html` | five columns, the dialog card, Generate, the header; paused and manual modes | replaced by `ui-04` for the layout; still the only drawing of the paused mode (item 17) |
-| `ui-02-incomplete.html` | the incomplete marks and counts, the Generate modal, an empty column, a dangling component | current (item 6; the dangling case, item 18) |
+| `ui-02-incomplete.html` | the incomplete marks and counts, the Generate modal, an empty column, a dangling component; the generate dialog in its three states, Update and the breaking-change warning, download only when signed out | current (item 6; the dangling case, item 18; the generate dialog, item 11) |
 | `ui-03-wireframes.html` | layouts A to D: text on the left, a diagram on the right | D chosen and drawn as `ui-04`; A to C rejected |
 | `ui-04-layout-d.html` | layout D as a working page; deleting any item | current (items 4, 14, 16, 18, 20; the header) |
 | `ui-05-landing-login.html` | landing and sign-in wireframes A to D, from scratch | D2 chosen and drawn as `ui-06` screen 3; the rest replaced by `ui-08`; step 2 reworded 2026-09-21 |

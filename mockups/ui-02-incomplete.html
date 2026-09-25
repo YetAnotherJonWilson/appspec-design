@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UI mockup 02 — showing what is incomplete: marks, counts, the Generate modal, an empty column</title>
+<title>UI mockup 02 — showing what is incomplete: marks, counts, the Generate modal, an empty column; and the generate dialog once the app is ready</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; }
   :root {
@@ -98,9 +98,61 @@
   .modal .row { display: flex; gap: 0.5rem; margin-top: 1.1rem; align-items: center; }
   .modal .row .sp { flex: 1; }
   .modal .row .hint { font-size: 0.7rem; color: var(--text-muted); }
+
+  /* ---- ready state (added 2026-09-25, item 11): marks gone, button on ---- */
+  body[data-gate="ready"] .card.inc .mark, body[data-gate="ready"] .card.inc .tip, body[data-gate="ready"] .cnt, body[data-gate="ready"] .clist { display: none !important; }
+  body[data-gate="ready"] .card.inc { border-color: var(--border-subtle) !important; border-left: 1px solid var(--border-subtle) !important; }
+  body[data-gate="ready"] .incomplete { display: none; }
+  body[data-gate="ready"] #genBtn { background: var(--accent); color: var(--bg-primary); border-color: var(--accent); }
+  body[data-gate="ready"] .col[data-col="views"] .void { display: none !important; }
+  body[data-gate="ready"] .col[data-col="views"] .card { display: block !important; }
+  .deployed { display: none; font-size: 0.7rem; color: var(--text-muted); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); border-radius: 5px; padding: 0.3rem 0.6rem; }
+  .deployed a { color: var(--accent); text-decoration: none; }
+  body[data-gate="ready"][data-deployed="yes"] .deployed { display: block; }
+
+  /* ---- the generate dialog (item 11) ---- */
+  .gen { width: min(640px, 92vw); }
+  .gen .field { display: grid; grid-template-columns: 120px 1fr; gap: 0.6rem; align-items: baseline; margin-bottom: 0.55rem; font-size: 0.8rem; }
+  .gen .field label { color: var(--text-secondary); font-size: 0.75rem; }
+  .gen .field input[type=text] { width: 100%; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 5px; padding: 0.35rem 0.5rem; font: inherit; font-size: 0.8rem; }
+  .gen .field input[type=text]:focus { outline: none; border-color: var(--accent); }
+  .gen .field .hint { grid-column: 2; font-size: 0.68rem; color: var(--text-muted); margin-top: -0.3rem; }
+  .gen .opts { display: flex; flex-direction: column; gap: 0.3rem; }
+  .gen .opts label { display: flex; gap: 0.5rem; align-items: baseline; cursor: pointer; font-size: 0.8rem; }
+  .gen .opts label small { color: var(--text-muted); font-size: 0.7rem; }
+  .gen .opts label.off { opacity: 0.45; cursor: not-allowed; }
+  .gen .will { margin-top: 1rem; padding: 0.7rem 0.8rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; font-size: 0.78rem; }
+  .gen .will h4 { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 0.35rem; }
+  .gen .will ul { padding-left: 1.1rem; }
+  .gen .will li { margin-bottom: 0.2rem; }
+  .gen .will code { font-family: ui-monospace, Menlo, monospace; font-size: 0.72rem; color: var(--accent); }
+  .gen .warn { margin-top: 0.7rem; padding: 0.55rem 0.7rem; border: 1px solid var(--warn); background: var(--warn-glow); border-radius: 6px; font-size: 0.76rem; color: var(--text-primary); }
+  .gen .warn b { color: var(--warn); font-weight: 600; display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .gen .warn ul { padding-left: 1.1rem; margin-top: 0.25rem; }
+  .gen .note { margin-top: 0.7rem; font-size: 0.72rem; color: var(--text-muted); }
+  /* progress */
+  .gen .steps { list-style: none; margin-top: 0.4rem; }
+  .gen .steps li { display: grid; grid-template-columns: 18px 1fr auto; gap: 0.6rem; align-items: center; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-muted); }
+  .gen .steps li:last-child { border-bottom: 0; }
+  .gen .steps .ic { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--border-subtle); }
+  .gen .steps li.run { color: var(--text-primary); }
+  .gen .steps li.run .ic { border-color: var(--accent); border-top-color: transparent; animation: spin 0.9s linear infinite; }
+  .gen .steps li.done { color: var(--text-secondary); }
+  .gen .steps li.done .ic { background: var(--accent); border-color: var(--accent); }
+  .gen .steps li.done .ic::after { content: '✓'; display: block; color: var(--bg-primary); font-size: 0.6rem; font-weight: 700; text-align: center; line-height: 14px; }
+  .gen .steps .st { font-size: 0.68rem; color: var(--text-muted); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  /* result */
+  .gen .result { margin-top: 0.4rem; padding: 0.9rem 1rem; border: 1px solid var(--border-accent); border-radius: 8px; background: var(--bg-surface); }
+  .gen .result .lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 0.25rem; }
+  .gen .result .addr { font-family: ui-monospace, Menlo, monospace; font-size: 0.9rem; color: var(--accent); word-break: break-all; }
+  .gen .result .also { font-size: 0.74rem; color: var(--text-muted); margin-top: 0.5rem; }
+  .gen [data-state] { display: none; }
+  .gen[data-state="ask"] [data-state="ask"], .gen[data-state="run"] [data-state="run"], .gen[data-state="done"] [data-state="done"] { display: block; }
+  .gen[data-state="ask"] .row[data-state="ask"], .gen[data-state="run"] .row[data-state="run"], .gen[data-state="done"] .row[data-state="done"] { display: flex; }
 </style>
 </head>
-<body data-show="marks" data-mark="dot" data-empty="off">
+<body data-show="marks" data-mark="dot" data-empty="off" data-gate="incomplete" data-deployed="no" data-signed="in">
 
 <div class="knobs">
   <span><b>Mockup knobs</b> <small>(ruled 2026-09-15: marks on items, dot style with the orange border, the dashed empty-column note, this Generate modal — the other options stay selectable for reference) Added 2026-09-24 (item 18): a component whose data type was deleted, in the Components column and the list — one of the four cases a deletion can leave for the gate.</small></span>
@@ -117,13 +169,23 @@
     <label><input type="radio" name="empty" value="off" checked> Views has an item</label>
     <label><input type="radio" name="empty" value="on"> Views is empty</label></span>
   <span><button class="btn" id="openModal">Open the Generate list</button></span>
+  <span style="flex-basis:100%;height:0"></span>
+  <span><b>Gate (added 2026-09-25, item 11)</b>
+    <label><input type="radio" name="gate" value="incomplete" checked> still incomplete (the list above)</label>
+    <label><input type="radio" name="gate" value="ready"> ready — Generate opens the generate dialog (a download alone just closes it; the browser shows the download)</label></span>
+  <span><b>Deployed before</b>
+    <label><input type="radio" name="deployed" value="no" checked> no — first generate</label>
+    <label><input type="radio" name="deployed" value="yes"> yes — button reads Update; a breaking change is warned about</label></span>
+  <span><b>Signed in</b>
+    <label><input type="radio" name="signed" value="in" checked> yes</label>
+    <label><input type="radio" name="signed" value="out"> no — download only</label></span>
 </div>
 
 <header class="hdr">
   <div class="name">Grocery List <small>grocery.appspec.json</small></div>
   <span class="mode">workflow: <span>paused</span></span>
   <div class="spacer"></div>
-  <button class="btn">jon.bsky.social</button>
+  <button class="btn" id="hdrUser">jon.bsky.social</button>
   <button class="btn">&#9776;</button>
 </header>
 
@@ -188,6 +250,7 @@
 
   <div class="gen-corner">
     <div class="incomplete"><b id="genCount">3</b> things still incomplete</div>
+    <div class="deployed">deployed · <a href="#">grocery-list.appwizard.example</a></div>
     <button class="btn primary off" id="genBtn" title="Show what is still incomplete">Generate</button>
   </div>
 </div>
@@ -220,6 +283,60 @@
   </div>
 </div>
 
+
+<!-- the generate dialog (item 11, ruled 2026-09-25): asking, running, done -->
+<div class="scrim" id="genScrim">
+  <div class="modal gen" role="dialog" aria-modal="true" data-state="ask">
+
+    <div data-state="ask">
+      <h2 id="genTitle">Generate Grocery List</h2>
+      <div class="sub">A few details for the app, and what to make of it.</div>
+      <div class="field"><label for="g-desc">Description</label><input type="text" id="g-desc" placeholder="One line about the app"><div class="hint">Appears in the app's README and package file.</div></div>
+      <div class="field"><label for="g-author">Author</label><input type="text" id="g-author" value="jon.bsky.social"><div class="hint">Defaults to your handle.</div></div>
+      <div class="field"><label>Produce</label>
+        <div class="opts">
+          <label id="optDeploy"><input type="radio" name="produce" value="deploy" checked> <span>A running app <small>· at an address under this site, running as you</small></span></label>
+          <label><input type="radio" name="produce" value="download"> <span>The source <small>· a ZIP download, to host anywhere</small></span></label>
+          <label id="optBoth"><input type="radio" name="produce" value="both"> <span>Both</span></label>
+        </div>
+      </div>
+      <div class="will"><h4>This will</h4>
+        <ul>
+          <li>Publish two lexicons as experimental versions: <code>social.bsky.jon.grocery.item</code>, <code>social.bsky.jon.grocery.list</code></li>
+          <li id="willDeploy">Build the app and put it at <code>grocery-list.appwizard.example</code><span id="willReplace">, replacing the version there now</span></li>
+          <li id="willDownload">Download the source as <code>grocery-list.zip</code></li>
+        </ul>
+      </div>
+      <div class="warn" id="genWarn"><b>This change breaks existing records</b>The field <em>quantity</em> on Grocery item changed from text to a number. Items already written with text in that field will not load in the updated app.
+        <ul><li>Go back and keep the field as text, or</li><li>update anyway and fix those items by hand.</li></ul></div>
+      <div class="note">Data on a personal data server is not yet private. Use the app for experimenting, not for private data.</div>
+      <div class="row" data-state="ask"><span class="sp"></span><button class="btn" id="genCancel">Cancel</button><button class="btn primary" id="genStart">Generate</button></div>
+    </div>
+
+    <div data-state="run">
+      <h2>Generating Grocery List</h2>
+      <div class="sub">This can take a minute. You can keep working; the header will say when it is done.</div>
+      <ul class="steps" id="genSteps">
+        <li data-step="lex"><span class="ic"></span><span>Publishing lexicons</span><span class="st"></span></li>
+        <li data-step="build"><span class="ic"></span><span>Building the app</span><span class="st"></span></li>
+        <li data-step="deploy" class="only-deploy"><span class="ic"></span><span>Putting it at its address</span><span class="st"></span></li>
+        <li data-step="zip" class="only-download"><span class="ic"></span><span>Preparing the download</span><span class="st"></span></li>
+      </ul>
+      <div class="row" data-state="run"><span class="hint">Closing this keeps it running.</span><span class="sp"></span><button class="btn" id="genHide">Close</button></div>
+    </div>
+
+    <div data-state="done">
+      <h2 id="doneTitle">Grocery List is running</h2>
+      <div class="sub" id="doneSub">Published two lexicons and deployed the app.</div>
+      <div class="result" id="doneAddr"><div class="lbl">Address</div><div class="addr">https://grocery-list.appwizard.example</div>
+        <div class="also">The finished card and the app's tile on the gallery carry this link from now on. Generate now reads Update.</div></div>
+      <div class="result" id="doneZip" style="margin-top:0.6rem"><div class="lbl">Download</div><div class="addr">grocery-list.zip</div><div class="also">Your browser has it. The ZIP holds the app's source with a README on running it.</div></div>
+      <div class="row" data-state="done"><span class="sp"></span><button class="btn" id="genClose">Close</button><a class="btn primary" id="genOpen" href="#" target="_blank">Open the app</a></div>
+    </div>
+
+  </div>
+</div>
+
 <script>
   const body = document.body;
   document.querySelectorAll('input[name]').forEach(r => r.addEventListener('change', e => {
@@ -234,10 +351,78 @@
   const scrim = document.getElementById('scrim');
   const open = () => scrim.classList.add('open'), close = () => scrim.classList.remove('open');
   document.getElementById('openModal').addEventListener('click', open);
-  document.getElementById('genBtn').addEventListener('click', open);
+  document.getElementById('genBtn').addEventListener('click', () => { if (body.dataset.gate !== 'ready') open(); });
   document.getElementById('closeModal').addEventListener('click', close);
   scrim.addEventListener('click', e => { if (e.target === scrim) close(); });
   document.querySelectorAll('.modal .go').forEach(g => g.addEventListener('click', close));
+
+  /* ---- generate dialog (item 11) ---- */
+  const genScrim = document.getElementById('genScrim'), gen = genScrim.querySelector('.gen');
+  const genBtn = document.getElementById('genBtn');
+  const produce = () => document.querySelector('input[name="produce"]:checked').value;
+  function syncGate() {
+    const ready = body.dataset.gate === 'ready', deployed = body.dataset.deployed === 'yes', signedIn = body.dataset.signed === 'in';
+    genBtn.classList.toggle('off', !ready);
+    genBtn.title = ready ? '' : 'Show what is still incomplete';
+    genBtn.textContent = deployed ? 'Update' : 'Generate';
+    document.getElementById('genTitle').textContent = (deployed ? 'Update ' : 'Generate ') + 'Grocery List';
+    document.getElementById('genStart').textContent = deployed ? 'Update' : 'Generate';
+    document.getElementById('willReplace').style.display = deployed ? '' : 'none';
+    document.getElementById('genWarn').style.display = deployed ? '' : 'none';
+    // not signed in: no deploy (a deployed app runs as its author)
+    const dep = document.getElementById('optDeploy'), both = document.getElementById('optBoth');
+    dep.classList.toggle('off', !signedIn); both.classList.toggle('off', !signedIn);
+    dep.querySelector('input').disabled = !signedIn; both.querySelector('input').disabled = !signedIn;
+    dep.title = both.title = signedIn ? '' : 'Needs a sign-in: a running app runs as its author';
+    if (!signedIn) document.querySelector('input[name="produce"][value="download"]').checked = true;
+    document.getElementById('g-author').value = signedIn ? 'jon.bsky.social' : '';
+    document.getElementById('hdrUser').textContent = signedIn ? 'jon.bsky.social' : 'Sign in';
+    syncProduce();
+  }
+  function syncProduce() {
+    const p = produce();
+    document.getElementById('willDeploy').style.display = p === 'download' ? 'none' : '';
+    document.getElementById('willDownload').style.display = p === 'deploy' ? 'none' : '';
+  }
+  document.querySelectorAll('input[name="produce"]').forEach(r => r.addEventListener('change', syncProduce));
+  document.querySelectorAll('input[name="gate"],input[name="deployed"],input[name="signed"]').forEach(r => r.addEventListener('change', e => {
+    body.dataset[e.target.name] = e.target.value; syncGate(); }));
+  genBtn.addEventListener('click', () => { if (body.dataset.gate !== 'ready') return; gen.dataset.state = 'ask'; genScrim.classList.add('open'); });
+  const genHide = () => genScrim.classList.remove('open');
+  document.getElementById('genCancel').addEventListener('click', genHide);
+  document.getElementById('genHide').addEventListener('click', genHide);
+  document.getElementById('genClose').addEventListener('click', genHide);
+  genScrim.addEventListener('click', e => { if (e.target === genScrim) genHide(); });
+
+  document.getElementById('genStart').addEventListener('click', () => {
+    const p = produce();
+    // download alone: no progress of its own; the browser's download UI handles it
+    if (p === 'download') { genHide(); return; } // the browser's download UI is the only feedback (ruled 2026-09-25)
+    gen.dataset.state = 'run';
+    const steps = [...document.querySelectorAll('#genSteps li')].filter(li =>
+      !(li.classList.contains('only-deploy') && p === 'download') && !(li.classList.contains('only-download') && p === 'deploy'));
+    document.querySelectorAll('#genSteps li').forEach(li => { li.className = li.className.replace(/\b(run|done)\b/g,'').trim(); li.style.display = steps.includes(li) ? '' : 'none'; li.querySelector('.st').textContent = ''; });
+    let i = 0;
+    const tick = () => {
+      if (i > 0) { steps[i-1].classList.remove('run'); steps[i-1].classList.add('done'); steps[i-1].querySelector('.st').textContent = 'done'; }
+      if (i === steps.length) { setTimeout(() => finish(p), 400); return; }
+      steps[i].classList.add('run'); i++; setTimeout(tick, 900);
+    };
+    tick();
+  });
+  function finish(p) {
+    const deployed = body.dataset.deployed === 'yes';
+    gen.dataset.state = 'done';
+    document.getElementById('doneAddr').style.display = p === 'download' ? 'none' : '';
+    document.getElementById('doneZip').style.display = p === 'deploy' ? 'none' : '';
+    document.getElementById('genOpen').style.display = p === 'download' ? 'none' : '';
+    document.getElementById('doneTitle').textContent = p === 'download' ? 'Grocery List is ready to download' : (deployed ? 'Grocery List is updated' : 'Grocery List is running');
+    document.getElementById('doneSub').textContent = 'Published two lexicons' + (p === 'download' ? ' and built the source.' : (p === 'both' ? ', deployed the app and built the source.' : ' and deployed the app.'));
+    if (p !== 'download') { body.dataset.deployed = 'yes'; document.querySelector('input[name="deployed"][value="yes"]').checked = true;
+      genBtn.textContent = 'Update'; document.getElementById('genTitle').textContent = 'Update Grocery List'; document.getElementById('genStart').textContent = 'Update';
+      document.getElementById('willReplace').style.display = ''; document.getElementById('genWarn').style.display = ''; }
+  }
+  syncGate();
 </script>
 </body>
 </html>

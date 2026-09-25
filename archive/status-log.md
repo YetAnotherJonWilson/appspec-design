@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-25 — Item 11 ruled: the generate dialog; drawn; the generator gets a roadmap home
+
+First settled that the generator's "out for v1" in the builder README was the engine's scope,
+not the wizard's, so item 11 belongs in the UI spec; the § 2 exclusion line reworded. Five
+points put to the user, all ruled: deploy, download or both, chosen by the person; the old
+builder's questions plus what to produce, lexicons published on the way; a modal with step
+progress when deploying, the browser's download UI otherwise; the address and open link in the
+modal, on the finished card and the gallery tile; Update replaces the deployed version, with a
+warning for record-breaking changes. Drawn in `mockups/ui-02-incomplete.html` behind a Gate
+knob, checked headless. Roadmap C12 added for the generator and its deploy service, which no
+item owned. Decisions entry 2026-09-25. Flow and schema untouched. Uncommitted, for the user.
+
 ### 2026-09-24 (night) — Item 19 ruled: no undo in v1
 
 Five points put to the user (whether any undo; one step; where; how far back; the delete

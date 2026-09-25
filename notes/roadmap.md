@@ -96,7 +96,7 @@ together.
 
 ### C1. CSS design frameworks for generated apps — `idea`
 
-**Blocked on:** nothing — but no consumer until the generator exists (C4 step 5 and beyond); low value to start now.
+**Blocked on:** nothing — but no consumer until the generator exists (C12); low value to start now.
 
 Two-part question: **(a)** can the framework's primitive components adopt an existing CSS
 design framework (Bootstrap; Material Design; whatever is currently strong) rather than
@@ -444,6 +444,35 @@ changed, and asks; that stop doubles as the notice that the author changed the a
 ownership is a separate path, the fork: the person takes the author's AppSpec into their builder
 and from then on their page runs their own app, which follows nobody. Both live next to the
 collected app on the page: "stay on this version" and "make my own copy in the builder".
+
+### C12. The generator and its deploy service: AppSpec → running app — `idea` (captured 2026-09-25, out of the item 11 ruling)
+
+**Blocked on:** C4 step 5 (the browser UI) far enough along to have a Generate button to put it
+behind; nothing for research or for reading what the old builder's generator does.
+
+The piece of software that turns a finished AppSpec into an app. Until now it had no home: the
+builder README scoped it out of the engine's first version, and C1, C5, C6 and C9 each say what
+the generator must do without any item owning it. What a person sees of it is ruled in
+`builder/ui-spec.md` § 1 item 11 (`decisions.md` § 2026-09-25), and § 7's personal page assumes
+its output; this item is the work behind those.
+
+What item 11 and § 7 require of it: (1) build an app from an AppSpec, as source files; (2) hand
+those back as a ZIP download; (3) deploy the same build as a static bundle at an address under
+the wizard's origin, running as its author's entity with the invisible handle the identity model
+gives it (strategy: ruled 2026-05-13), and replace that build on Update; (4) publish the app's
+new lexicons as experimental versions on the way, as the old builder does; (5) compare the
+AppSpec against the last generated one and name the changes that would break records already
+written, for the warning in the generate dialog; (6) report progress step by step to the UI. The
+personal page (C11) adds: the deployed bundle is also what a collector's page loads, so the
+bundle must run under a session the page gives it.
+
+Starting points: the old builder's `src/generator/` and `src/app/export/` in
+`../atproto-app-builder` (the file list it emits, the ZIP and GitHub exporters, the lexicon
+publisher), which § 2 of the UI spec excludes from carry-over so this item can decide fresh what
+to keep. Open here, not in the UI spec: where the generator runs (in the browser as the old one
+did, or a service); what the deploy service is and what it costs (strategy `big-picture.md`
+§ 4.10 hosting); what "breaks existing records" means precisely; whether the GitHub export
+survives; and C1's question of a design framework chosen at generation time.
 
 ## D. Lexicon-coverage audit — `standing ledger` (agreed 2026-07-12; built 2026-09-08..11, tasks 01–07)
 

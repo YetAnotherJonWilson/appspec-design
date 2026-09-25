@@ -121,6 +121,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-24 (later) — Browser UI: changing an earlier item is pause, click, edit, resume; answers and requirements in the box's form, components and views in the diagram, data types in a form opened from the diagram; the first answer changes like any other; item 17 ruled
 - 2026-09-24 (evening) — Browser UI: deleting an item is a hover × where the item is edited, never inside a card, always with an inline confirm; only the item goes, except that a requirement goes with its last answer; leftovers carry the incomplete mark and four new gate cases reach the flow; the first answer is never deleted; item 18 ruled
 - 2026-09-24 (night) — Browser UI: no undo in v1; the ways back are the card's Back, changing an item and deleting it; a delete-only undo and a full undo held in § 6 for later; item 8's one-undo-step assumption dropped; item 19 ruled
+- 2026-09-25 — Browser UI: Generate opens a generate dialog that asks description, author and what to produce (deploy, download or both), lists the lexicons it will publish, shows deploy progress and the app's address; the button reads Update once deployed, replacing the old version, with a warning for changes that break records; item 11 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6284,3 +6285,42 @@ Item 19 is _ruled_ and not drawn.
 
 - `builder/ui-spec.md` § 1 items 8, 18 and 19, § 6, Appendix B row 19 — done 2026-09-24.
 - Nothing in `notes/wizard-flow.md`, `schema/v0.md` or the mockups.
+
+## 2026-09-25 — Browser UI: the generate dialog; deploy, download or both; Update replaces; item 11 ruled
+
+Item 11 of `builder/ui-spec.md` § 1 was _not discussed_, with a note that it might belong to the
+generator rather than the UI. First settled where it belongs: no roadmap item owns the generator;
+the builder README's "out for v1" list was the engine's scope for producing the document, and
+sign-in, saving and export sit on the same list and are already ruled in § 1, so the generator's
+place on it carries no weight against ruling what a person sees of it here. The § 2 exclusion
+line, which had borrowed that "outside C4's first version" reason, was reworded: the old
+generator's code is not a carry-over candidate because the generator is specified fresh.
+
+The old builder's Generate panel asks an app name, description and author, shows a review, and
+a Download ZIP button opens a confirm that lists what will happen (the lexicons to publish as
+experimental versions, the download), runs both with a status line, and reports success or
+failure in place. Nothing runs anywhere. Five questions were put to the user.
+
+Ruled: (1) the person chooses what Generate produces: a running app at an address under the
+wizard's origin, a source download as the old builder made, or both. (2) The old builder's
+questions are asked again, description and author, the app name being the first answer already,
+plus the new one about what to produce; lexicons are published as part of generating. (3) The
+generate dialog is a modal like the old builder's, with step-by-step progress when the app is
+deployed, since that can take time; a download alone leaves progress to the browser. (4) The
+result is the app's address with an open link, shown in the modal, on the finished card from
+then on, and on the gallery tile; the personal page shows the app once § 7 is built. (5) Once an
+app is deployed the button reads Update; updating replaces the deployed version, and a change
+that would break records already written is warned about before the person confirms.
+
+Assumed, not ruled, and written as such in the spec: the author defaults to the signed-in
+handle; a person who continued without signing in can download but not deploy; the warning
+about breaking records compares against the last generated AppSpec. Failures during generating
+join item 13's list.
+
+Item 11 is _ruled_ and drawn the same day in `mockups/ui-02-incomplete.html`, behind the Gate knob set to ready: the generate dialog asking, running and done, Update with the breaking-change warning, and download only when signed out. Not drawn: the finished card's and the gallery tile's link.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 11 and 13, § 2 exclusion line, Appendix B row 11 and the `ui-02` row — done 2026-09-25.
+- `mockups/ui-02-incomplete.html`: the generate dialog — done 2026-09-25.
+- Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
