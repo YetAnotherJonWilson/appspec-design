@@ -122,6 +122,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-24 (evening) — Browser UI: deleting an item is a hover × where the item is edited, never inside a card, always with an inline confirm; only the item goes, except that a requirement goes with its last answer; leftovers carry the incomplete mark and four new gate cases reach the flow; the first answer is never deleted; item 18 ruled
 - 2026-09-24 (night) — Browser UI: no undo in v1; the ways back are the card's Back, changing an item and deleting it; a delete-only undo and a full undo held in § 6 for later; item 8's one-undo-step assumption dropped; item 19 ruled
 - 2026-09-25 — Browser UI: Generate opens a generate dialog that asks description, author and what to produce (deploy, download or both), lists the lexicons it will publish, shows deploy progress and the app's address; the button reads Update once deployed, replacing the old version, with a warning for changes that break records; item 11 ruled
+- 2026-09-25 (later) — Browser UI: on a phone the workspace is a three-panel accordion (answers, requirements, the diagram) and the diagram stays one drawing, stacked, arrows redrawn to run up and down; the device toggle stays; opening a card opens its panel with the card at the top; item 12 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6323,4 +6324,37 @@ Item 11 is _ruled_ and drawn the same day in `mockups/ui-02-incomplete.html`, be
 
 - `builder/ui-spec.md` § 1 items 11 and 13, § 2 exclusion line, Appendix B row 11 and the `ui-02` row — done 2026-09-25.
 - `mockups/ui-02-incomplete.html`: the generate dialog — done 2026-09-25.
+- Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
+
+## 2026-09-25 (later) — Browser UI: the diagram stays whole on a phone, stacked in one accordion panel; item 12 ruled
+
+Item 12 of `builder/ui-spec.md` § 1 was an _outline_: the 2026-09-13 ruling that narrow screens
+reuse the old builder's accordion, one panel per column, with dialog cards added and without the
+cross-column lines. That ruling was made when the right side of the workspace was three lists
+(data, components, views); the app diagram replaced them on 2026-09-15 and the ruling was not
+revisited, so what the accordion does with one drawing was the open point.
+
+Four options were drawn as phones in `mockups/ui-10-narrow.html`, the same moment in each: (1)
+split the drawing back into one panel per former column, losing the arrows; (2) keep the drawing
+whole as one panel, stacked top to bottom with the arrows redrawn to run up and down; (3) no
+accordion, the stacked diagram as the whole screen with the card as a bottom sheet and the text
+box as a drawer; (4) no diagram on phones, text lists throughout. Two side questions: whether
+the device toggle stays on a phone or goes, and where a card opens in an accordion.
+
+Ruled: option 2. Three panels, answers, requirements and the diagram, with Generate pinned
+below; the diagram panel holds the whole drawing stacked, containers side by side, the wide
+labeled arrows running up and down, the tiles in rows, the view under them. The device toggle
+stays, with the desktop and tablet layouts drawn scaled down. Opening a card opens the panel it
+belongs to and the card sits at its top; item 14's highlight lights the card's region inside
+the panel and mutes the rest. The rest of the 2026-09-13 ruling stands: no trace lines, built
+after the desktop layout as its own tasks, a layout swap, shipping in v1 a release call.
+
+Assumed, not ruled, and written as such in the spec: the breakpoint is the old builder's,
+767px; on a phone the toggle starts at mobile rather than item 4's tablet; the manual workflow's
+drag and drop works in the stacked diagram as on desktop.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 12, Appendix B row 12 and the `ui-10` row — done 2026-09-25.
+- `mockups/ui-10-narrow.html`: phone 2 marked as ruled, the others as rejected — done 2026-09-25.
 - Nothing in `notes/wizard-flow.md` or `schema/v0.md`.

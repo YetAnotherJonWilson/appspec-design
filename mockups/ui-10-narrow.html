@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 10 — narrow screens: four ways the diagram can behave on a phone</title>
+<style>
+  :root {
+    --color-bg: #08080f; --color-surface: #14141f; --color-surface-2: #1a1a28; --color-elevated: #22222e;
+    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #8585a0;
+    --color-accent: #00e5ff; --color-accent-glow: rgba(0,229,255,0.15); --color-accent-line: rgba(0,229,255,0.3);
+    --color-warn: #ffb547;
+    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.2);
+    --color-arrow: #8a8aa6;
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-pill: 99px;
+    --line-thin: 1px; --arrow-width: 5px;
+    --shadow-card: 0 12px 40px rgba(0,0,0,0.6);
+    --phone-w: 360px; --phone-h: 760px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font-ui); background: var(--color-bg); color: var(--color-text); font-size: 0.9rem; line-height: 1.5; min-width: 1620px; padding: 1rem 1.5rem 3rem; }
+  button { font: inherit; }
+  h1 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro { color: var(--color-text-3); font-size: 0.8rem; max-width: 1100px; margin-bottom: 1.2rem; }
+  .intro code { color: var(--color-text-2); }
+  .knobs { background: #000; border: 1px dashed #333; padding: 0.4rem 1rem; font-size: 0.72rem; color: #9a9; display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.2rem; }
+  .knobs b { color: #cfc; font-weight: 600; margin-right: 0.3rem; }
+  .knobs label { margin-right: 0.5rem; cursor: pointer; }
+  .row { display: flex; gap: 1.5rem; align-items: flex-start; }
+  .opt { width: var(--phone-w); flex: none; }
+  .opt h2 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .opt h2 span { color: var(--color-accent); margin-right: 0.4rem; }
+  .opt .cap { font-size: 0.72rem; color: var(--color-text-3); min-height: 5.6em; margin-bottom: 0.6rem; line-height: 1.45; }
+  .opt .after { font-size: 0.72rem; color: var(--color-text-3); margin-top: 0.6rem; line-height: 1.45; }
+  .opt .after b { color: var(--color-text-2); font-weight: 600; }
+
+  /* the phone */
+  .phone { width: var(--phone-w); height: var(--phone-h); border: 2px solid var(--color-border-2); border-radius: 22px; background: var(--color-bg); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .scr { flex: 1; overflow-y: auto; min-height: 0; }
+  .hdr { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); flex: none; font-size: 0.8rem; }
+  .hdr .name { font-weight: 600; }
+  .hdr .name small { color: var(--color-text-3); font-weight: 400; margin-left: 0.3rem; }
+  .hdr .spacer { flex: 1; }
+  .hdr .mode { font-size: 0.66rem; color: var(--color-text-3); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-pill); padding: 0 0.5rem; white-space: nowrap; }
+  .hdr .mode span { color: var(--color-accent); }
+  .burger { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); border-radius: 5px; padding: 0.05rem 0.45rem; font-size: 1rem; }
+  .drawerbtn { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); border-radius: 5px; padding: 0.1rem 0.5rem; font-size: 0.7rem; }
+
+  /* accordion */
+  .acc-h { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.75rem; background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); font-size: 0.8rem; font-weight: 600; color: var(--color-text-2); }
+  .acc-h .n { font-size: 0.66rem; color: var(--color-text-3); font-weight: 400; margin-left: 0.4rem; }
+  .acc-h .car { color: var(--color-text-3); font-size: 0.7rem; }
+  .acc.open > .acc-h { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+  .acc.open > .acc-h .car { transform: rotate(90deg); color: var(--color-accent); }
+  .acc:not(.open) > .acc-b { display: none; }
+  .acc.dim > .acc-h { opacity: 0.5; }
+  .acc-b { padding: 0.5rem 0.75rem 0.6rem; background: var(--color-surface); border-bottom: var(--line-thin) solid var(--color-border); }
+  .acc.dimbody > .acc-b > *:not(.dlg) { opacity: 0.45; }
+
+  /* text cards */
+  .card { position: relative; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 0.4rem 0.6rem; margin-bottom: 0.35rem; font-size: 0.76rem; }
+  .card .t { font-size: 0.66rem; color: var(--color-text-3); }
+  .card.inc { border-color: var(--color-warn); }
+  .mark { position: absolute; top: 5px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-warn); }
+  .fields { font-size: 0.66rem; color: var(--color-text-3); padding: 0 0.3rem 0.2rem; }
+  .fields .w { color: var(--color-warn); }
+
+  /* the data containers */
+  .box { background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); }
+  .box .bh { padding: 0.3rem 0.55rem; font-size: 0.66rem; font-weight: 600; color: var(--color-text-2); border-bottom: var(--line-thin) solid var(--color-border); background: var(--color-surface-2); border-radius: var(--radius-lg) var(--radius-lg) 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .box .bb { padding: 0.4rem; }
+  .box.lit { border-color: var(--color-accent); }
+  .box.lit .bh { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+  .containers { display: flex; gap: 0.5rem; }
+  .containers .box { flex: 1; min-width: 0; }
+
+  /* drawn components */
+  .tiles { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .tile { position: relative; flex: 1 1 30%; min-width: 0; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 3px; background: var(--color-surface-2); }
+  .tiles.col .tile { flex: 1 1 100%; }
+  .tile.inc { border-color: var(--color-warn); }
+  .tile.lit { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-glow); }
+  .pic { background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-sm); padding: 5px; min-height: 30px; }
+  .pic .ttl { font-size: 0.62rem; color: var(--color-text-3); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pic .in { height: 9px; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: 2px; margin-bottom: 3px; }
+  .pic .bt { width: 26px; height: 9px; background: var(--color-border-2); border-radius: 2px; margin-left: auto; }
+  .pic .li { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; }
+  .pic .li i { width: 7px; height: 7px; border: var(--line-thin) solid var(--color-border-2); border-radius: 1px; flex: none; }
+  .pic .li b { height: 4px; background: var(--color-border-2); border-radius: 2px; }
+  .pic .who { display: flex; align-items: center; gap: 6px; }
+  .pic .av { width: 12px; height: 12px; border-radius: 50%; background: var(--color-border-2); flex: none; }
+  .pic .nm { height: 5px; background: var(--color-border-2); border-radius: 2px; flex: 1; }
+  .pic.p-button .bt { margin: 2px auto; width: 60%; height: 11px; }
+
+  /* the arrows, redrawn to run up and down between stacked rows */
+  .varrows { height: 46px; position: relative; }
+  .varrows svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .varrows .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width); opacity: 0.55; }
+  .varrows .wide.on { stroke: var(--color-accent); opacity: 1; }
+  .varrows .al { font-size: 9px; fill: var(--color-text-3); font-family: var(--font-ui); }
+  .varrows .al.on { fill: var(--color-accent); }
+  .varrows .hd { fill: var(--color-arrow); opacity: 0.55; }
+  .varrows .hd.on { fill: var(--color-accent); opacity: 1; }
+  .varrows.pan { height: 36px; }
+  .slab { font-size: 0.6rem; color: var(--color-text-3); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin: 0.5rem 0 0.3rem; }
+  .slab.lit { color: var(--color-accent); }
+
+  /* the view: tabs, device toggle, one view at a time */
+  .viewbar { display: flex; align-items: center; gap: 5px; margin-bottom: 0.4rem; flex-wrap: wrap; }
+  .tab { font-size: 0.66rem; padding: 0.15rem 0.6rem; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-3); background: transparent; }
+  .tab.on { color: var(--color-accent); border-color: var(--color-accent); }
+  .tab.inc { border-color: var(--color-warn); }
+  .viewbar .sp { flex: 1; }
+  .devtog { display: none; align-items: center; gap: 2px; }
+  body[data-devtog="shown"] .devtog { display: flex; }
+  .devtog .tab { padding: 0.15rem 0.4rem; }
+  .devtog .lock { font-size: 0.7rem; margin-left: 4px; opacity: 0.6; }
+  .devnote { display: none; font-size: 0.62rem; color: var(--color-text-3); font-style: italic; }
+  body[data-devtog="hidden"] .devnote { display: inline; }
+  .preview { margin: 0 auto; width: 300px; border: var(--line-thin) solid var(--color-border-2); border-radius: 14px; padding: 0.5rem; background: var(--color-surface); }
+  .preview .slot { border: var(--line-thin) dashed var(--color-border-2); border-radius: var(--radius-sm); padding: 5px; margin-bottom: 5px; }
+  .preview .slot .pic { border-style: solid; }
+  .preview .slot.ghost { color: var(--color-text-3); font-size: 0.62rem; text-align: center; padding: 3px; }
+  .gen { display: flex; justify-content: flex-end; padding: 0.5rem 0.75rem; border-top: var(--line-thin) solid var(--color-border); background: var(--color-surface-2); flex: none; }
+  .btn { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); padding: 0.3rem 0.8rem; border-radius: 5px; font-size: 0.76rem; }
+  .btn.primary:disabled { background: var(--color-elevated); color: var(--color-text-3); }
+
+  /* the dialog card: inline at the top of its panel, or a bottom sheet */
+  .dlg { background: var(--color-elevated); border: var(--line-thin) solid var(--color-accent); border-radius: var(--radius-lg); padding: 0.7rem 0.85rem; box-shadow: var(--shadow-card), 0 0 0 3px var(--color-accent-glow); font-size: 0.76rem; margin-bottom: 0.6rem; }
+  .dlg .q { font-weight: 600; margin-bottom: 0.3rem; }
+  .dlg .why { color: var(--color-text-3); font-size: 0.66rem; margin-bottom: 0.5rem; line-height: 1.45; }
+  .dlg .opts { display: flex; flex-direction: column; gap: 0.25rem; }
+  .dlg .o { border: var(--line-thin) solid var(--color-border); border-radius: 5px; padding: 0.3rem 0.5rem; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--color-elevated); border-top: var(--line-thin) solid var(--color-accent); border-radius: 16px 16px 0 0; padding: 0.4rem 0.85rem 0.8rem; box-shadow: 0 -12px 40px rgba(0,0,0,0.7); font-size: 0.76rem; z-index: 5; }
+  .sheet .grip { width: 36px; height: 4px; border-radius: 2px; background: var(--color-border-2); margin: 0 auto 0.5rem; }
+  .sheet .q { font-weight: 600; margin-bottom: 0.3rem; }
+  .sheet .why { color: var(--color-text-3); font-size: 0.66rem; margin-bottom: 0.5rem; }
+  .sheet .opts { display: flex; flex-direction: column; gap: 0.25rem; }
+  .sheet .o { border: var(--line-thin) solid var(--color-border); border-radius: 5px; padding: 0.3rem 0.5rem; }
+  .plain { padding: 0.5rem 0.75rem 6.5rem; }
+  .plain .dimmed { opacity: 0.45; }
+</style>
+</head>
+<body data-devtog="shown">
+
+<h1>Narrow screens: four ways the diagram can behave on a phone (§ 1 item 12)</h1>
+<p class="intro">The same moment in each phone: the Grocery List app from <code>ui-04-layout-d.html</code>, in the dialog workflow, with the card asking where the Add-item form goes. Item 14 says the card's region is highlighted and the rest muted; each option shows what that means here. The accordion was ruled on 2026-09-13, when the right side was three lists; the diagram replaced them two days later and the ruling was not revisited. Ruled 2026-09-25: option 2, with the device toggle kept and a card opening at the top of its panel. Phones 1, 3 and 4 are kept for the record and are not to be built from.</p>
+<div class="knobs"><b>Side question, the device toggle:</b>
+  <label><input type="radio" name="devtog" value="shown" checked> stays, with desktop and tablet drawn scaled down</label>
+  <label><input type="radio" name="devtog" value="hidden"> goes; a phone always previews the mobile layout</label>
+  <small style="color:#777">(affects options 1 to 3)</small></div>
+
+<div class="row">
+
+<!-- ============ option 1: split the drawing back into panels ============ -->
+<div class="opt">
+  <h2 style="opacity:.6"><span>1</span>Split the drawing into panels <span style="font-size:.7rem;border:1px solid var(--color-border-2);border-radius:99px;padding:0 .5rem">rejected</span></h2>
+  <div class="cap">One panel per part of the diagram, each drawn as on desktop but alone: the containers, the tiles, the one view. The wide arrows have no home and are gone. What the 2026-09-13 accordion ruling gives if applied word for word to the diagram; the cheapest build.</div>
+  <div class="phone">
+    <div class="hdr"><span class="name">Grocery List<small>●</small></span><span class="spacer"></span><span class="mode"><span>dialog</span> ▸</span><button class="burger">☰</button></div>
+    <div class="scr">
+      <div class="acc dim"><div class="acc-h">Answers<span class="n">3</span><span class="car">▶</span></div></div>
+      <div class="acc dim"><div class="acc-h">Requirements<span class="n">3</span><span class="car">▶</span></div></div>
+      <div class="acc dim"><div class="acc-h">Data<span class="n">2 containers</span><span class="car">▶</span></div></div>
+      <div class="acc open"><div class="acc-h">Components<span class="n">4</span><span class="car">▶</span></div>
+        <div class="acc-b">
+          <div class="dlg"><div class="q">Where does the Add-item form go?</div><div class="why">A component shows on a view. Pick one, or make a new view for it.</div>
+            <div class="opts"><div class="o">My list</div><div class="o">Settings</div><div class="o">A new view…</div></div></div>
+          <div class="tiles col">
+            <div class="tile lit"><div class="pic"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div></div>
+            <div class="tile"><div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div></div></div>
+            <div class="tile"><div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+            <div class="tile inc"><div class="pic p-button"><div class="ttl">Share button</div><div class="bt"></div></div><span class="mark"></span></div>
+          </div>
+        </div></div>
+      <div class="acc dim"><div class="acc-h">App Preview<span class="n">2 views</span><span class="car">▶</span></div></div>
+    </div>
+    <div class="gen"><button class="btn primary" disabled>Generate</button></div>
+  </div>
+  <div class="after"><b>Lost on the phone:</b> the arrows (create, list, profile). <b>Card:</b> at the top of its panel; opening a card opens the panel. <b>Preview panel, when opened:</b> the tabs, the device toggle if it stays, and the view at 300px wide.</div>
+</div>
+
+<!-- ============ option 2: keep the drawing whole as one panel ============ -->
+<div class="opt">
+  <h2><span>2</span>Keep the drawing whole, stacked <span style="font-size:.7rem;border:1px solid var(--color-accent);border-radius:99px;padding:0 .5rem">ruled</span></h2>
+  <div class="cap">Three panels: answers, requirements, the diagram. Inside it the desktop's left-to-right becomes top-to-bottom: containers, arrows, tiles, then the view. The arrows are redrawn to run up and down. A cheaper variant keeps the desktop layout and pans and zooms it like a map.</div>
+  <div class="phone">
+    <div class="hdr"><span class="name">Grocery List<small>●</small></span><span class="spacer"></span><span class="mode"><span>dialog</span> ▸</span><button class="burger">☰</button></div>
+    <div class="scr">
+      <div class="acc dim"><div class="acc-h">Answers<span class="n">3</span><span class="car">▶</span></div></div>
+      <div class="acc dim"><div class="acc-h">Requirements<span class="n">3</span><span class="car">▶</span></div></div>
+      <div class="acc open"><div class="acc-h">App diagram<span class="car">▶</span></div>
+        <div class="acc-b">
+          <div class="dlg"><div class="q">Where does the Add-item form go?</div><div class="why">A component shows on a view. Pick one, or make a new view for it.</div>
+            <div class="opts"><div class="o">My list</div><div class="o">Settings</div><div class="o">A new view…</div></div></div>
+          <div class="containers" style="opacity:.55">
+            <div class="box"><div class="bh">App user’s repo (PDS)</div><div class="bb"><div class="card inc">Grocery item<div class="t">record · 3 fields</div><span class="mark"></span></div><div class="fields">name, done, addedAt<br><span class="w">no identity yet</span></div></div></div>
+            <div class="box"><div class="bh">Bluesky appview</div><div class="bb"><div class="card">Profile<div class="t">actor.profile · read only</div></div><div class="fields">displayName, avatar</div></div></div>
+          </div>
+          <div class="varrows"><svg viewBox="0 0 330 46" preserveAspectRatio="none">
+            <!-- create: from the Add-item form up into the PDS -->
+            <path class="wide on" d="M52 46 L78 6"/><polygon class="hd on" points="72,0 86,2 76,12"/><text class="al on" x="30" y="30">create</text>
+            <!-- list: from the PDS down to the Item list -->
+            <path class="wide" d="M96 0 L156 40"/><polygon class="hd" points="162,46 148,44 156,34"/><text class="al" x="132" y="18">list</text>
+            <!-- profile: from the appview down to the Profile header -->
+            <path class="wide" d="M250 0 L272 40"/><polygon class="hd" points="276,46 262,42 272,34"/><text class="al" x="278" y="20">profile</text>
+          </svg></div>
+          <div class="slab lit">Components</div>
+          <div class="tiles">
+            <div class="tile lit"><div class="pic"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div></div>
+            <div class="tile" style="opacity:.55"><div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div></div></div>
+            <div class="tile" style="opacity:.55"><div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+            <div class="tile inc" style="opacity:.55"><div class="pic p-button"><div class="ttl">Share button</div><div class="bt"></div></div><span class="mark"></span></div>
+          </div>
+          <div style="opacity:.55">
+            <div class="slab">App Preview</div>
+            <div class="viewbar"><span class="tab on">My list</span><span class="tab inc">Settings</span><span class="sp"></span>
+              <span class="devtog"><span class="tab">desktop</span><span class="tab">tablet</span><span class="tab on">mobile</span><span class="lock">🔒</span></span><span class="devnote">mobile layout</span></div>
+            <div class="preview">
+              <div class="slot"><div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+              <div class="slot"><div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div></div></div>
+              <div class="slot ghost">+ row</div>
+            </div>
+          </div>
+        </div></div>
+    </div>
+    <div class="gen"><button class="btn primary" disabled>Generate</button></div>
+  </div>
+  <div class="after"><b>Kept:</b> the arrows and the sense of one drawing. <b>Cost:</b> a second arrow layout, and a long panel that scrolls. <b>Card:</b> at the top of the diagram panel; the region it belongs to is lit inside the panel, the rest of the panel muted.</div>
+</div>
+
+<!-- ============ option 3: drop the accordion for the diagram ============ -->
+<div class="opt">
+  <h2 style="opacity:.6"><span>3</span>The diagram is the screen <span style="font-size:.7rem;border:1px solid var(--color-border-2);border-radius:99px;padding:0 .5rem">rejected</span></h2>
+  <div class="cap">No accordion. The stacked diagram fills the phone. The card comes up as a bottom sheet, so the card and the map's slide-in stay visible together, as on desktop. Answers and requirements open as a drawer from the left edge. Reopens the accordion ruling; the most build.</div>
+  <div class="phone">
+    <div class="hdr"><button class="drawerbtn">☰ Answers</button><span class="name" style="margin-left:.3rem">Grocery List<small>●</small></span><span class="spacer"></span><span class="mode"><span>dialog</span> ▸</span></div>
+    <div class="scr">
+      <div class="plain">
+        <div class="slab">App diagram</div>
+        <div class="containers dimmed">
+          <div class="box"><div class="bh">App user’s repo (PDS)</div><div class="bb"><div class="card inc">Grocery item<div class="t">record · 3 fields</div><span class="mark"></span></div><div class="fields">name, done, addedAt<br><span class="w">no identity yet</span></div></div></div>
+          <div class="box"><div class="bh">Bluesky appview</div><div class="bb"><div class="card">Profile<div class="t">actor.profile · read only</div></div><div class="fields">displayName, avatar</div></div></div>
+        </div>
+        <div class="varrows"><svg viewBox="0 0 330 46" preserveAspectRatio="none">
+          <path class="wide on" d="M52 46 L78 6"/><polygon class="hd on" points="72,0 86,2 76,12"/><text class="al on" x="30" y="30">create</text>
+          <path class="wide" d="M96 0 L156 40"/><polygon class="hd" points="162,46 148,44 156,34"/><text class="al" x="132" y="18">list</text>
+          <path class="wide" d="M250 0 L272 40"/><polygon class="hd" points="276,46 262,42 272,34"/><text class="al" x="278" y="20">profile</text>
+        </svg></div>
+        <div class="slab lit">Components</div>
+        <div class="tiles">
+          <div class="tile lit"><div class="pic"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div></div>
+          <div class="tile dimmed"><div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div></div></div>
+          <div class="tile dimmed"><div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+          <div class="tile inc dimmed"><div class="pic p-button"><div class="ttl">Share button</div><div class="bt"></div></div><span class="mark"></span></div>
+        </div>
+        <div class="dimmed">
+          <div class="slab">App Preview</div>
+          <div class="viewbar"><span class="tab on">My list</span><span class="tab inc">Settings</span><span class="sp"></span>
+            <span class="devtog"><span class="tab">desktop</span><span class="tab">tablet</span><span class="tab on">mobile</span><span class="lock">🔒</span></span><span class="devnote">mobile layout</span></div>
+          <div class="preview">
+            <div class="slot"><div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+            <div class="slot"><div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div></div></div>
+            <div class="slot ghost">+ row</div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:.5rem"><button class="btn primary" disabled>Generate</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="sheet"><div class="grip"></div><div class="q">Where does the Add-item form go?</div><div class="why">A component shows on a view. Pick one, or make a new view for it.</div>
+      <div class="opts"><div class="o">My list</div><div class="o">Settings</div><div class="o">A new view…</div></div></div>
+  </div>
+  <div class="after"><b>Best for:</b> the dialog workflow. <b>Worst for:</b> manual editing, with the sheet and the drawer in the way of drag and drop. <b>Card:</b> a bottom sheet; the diagram scrolls so the lit region sits above it.</div>
+</div>
+
+<!-- ============ option 4: no diagram on phones ============ -->
+<div class="opt">
+  <h2 style="opacity:.6"><span>4</span>No diagram on phones <span style="font-size:.7rem;border:1px solid var(--color-border-2);border-radius:99px;padding:0 .5rem">rejected</span></h2>
+  <div class="cap">The old builder's accordion of text lists, all the way down: data types, components and views as text cards. The drawing, and with it the manual workflow's view editing, is for desktop and tablet only. Phones are for answering questions and reviewing. Cheapest of all; makes the phone a second product.</div>
+  <div class="phone">
+    <div class="hdr"><span class="name">Grocery List<small>●</small></span><span class="spacer"></span><span class="mode"><span>dialog</span> ▸</span><button class="burger">☰</button></div>
+    <div class="scr">
+      <div class="acc dim"><div class="acc-h">Answers<span class="n">3</span><span class="car">▶</span></div></div>
+      <div class="acc dim"><div class="acc-h">Requirements<span class="n">3</span><span class="car">▶</span></div></div>
+      <div class="acc dim"><div class="acc-h">Data<span class="n">2</span><span class="car">▶</span></div></div>
+      <div class="acc open"><div class="acc-h">Components<span class="n">4</span><span class="car">▶</span></div>
+        <div class="acc-b">
+          <div class="dlg"><div class="q">Where does the Add-item form go?</div><div class="why">A component shows on a view. Pick one, or make a new view for it.</div>
+            <div class="opts"><div class="o">My list</div><div class="o">Settings</div><div class="o">A new view…</div></div></div>
+          <div class="card" style="border-color:var(--color-accent)">Add-item form<div class="t">form · creates a Grocery item · not in a view</div></div>
+          <div class="card">Item list<div class="t">list · reads Grocery items · in My list</div></div>
+          <div class="card">Profile header<div class="t">badge · reads Profile · in My list</div></div>
+          <div class="card inc">Share button<div class="t">button · nothing yet</div><span class="mark"></span></div>
+        </div></div>
+      <div class="acc dim"><div class="acc-h">Views<span class="n">2</span><span class="car">▶</span></div></div>
+    </div>
+    <div class="gen"><button class="btn primary" disabled>Generate</button></div>
+  </div>
+  <div class="after"><b>Lost on the phone:</b> the drawing entirely; the arrows survive only as words on the cards ("creates a Grocery item"). <b>Views panel, when opened:</b> text cards naming each view and what is on it; no layout editing. <b>Card:</b> at the top of its panel.</div>
+</div>
+
+</div>
+
+<script>
+  document.querySelectorAll('input[name="devtog"]').forEach(r => r.addEventListener('change', e => { document.body.dataset.devtog = e.target.value; }));
+</script>
+</body>
+</html>

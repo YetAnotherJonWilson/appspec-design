@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-25 (later) — Item 12 ruled: the diagram stays whole on a phone; drawn
+
+The accordion ruling of 2026-09-13 predated the diagram and did not say what it does with one
+drawing. Four options laid out in prose, then drawn as four phones in the new
+`mockups/ui-10-narrow.html` (checked headless), with the device toggle as a knob. Ruled: option
+2, a three-panel accordion (answers, requirements, the diagram) with the drawing stacked and
+the arrows running up and down; the toggle stays; a card opens at the top of its panel. Three
+assumptions written as such: the 767px breakpoint, the toggle starting at mobile, drag and drop
+unchanged. Decisions entry 2026-09-25 (later); Appendix B updated. Flow and schema untouched.
+Uncommitted, for the user.
+
 ### 2026-09-25 — Item 11 ruled: the generate dialog; drawn; the generator gets a roadmap home
 
 First settled that the generator's "out for v1" in the builder README was the engine's scope,

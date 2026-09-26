@@ -294,11 +294,19 @@ signing in can download but not deploy, since a deployed app runs as its author'
 what the warning about breaking records checks against is the last generated AppSpec. Failures,
 the deploy service or the lexicon publish failing, are item 13's.
 
-**12. Narrow screens — outline.** The old builder's mobile accordion, one panel per column, with
-dialog cards added and without the cross-column trace lines. Built after the desktop layout as
-its own tasks; the column shell and the card stay independent of layout so the accordion is a
-layout swap. Whether it ships in the first version is a release decision. Open: how the diagram
-(item 4) fits an accordion, which was ruled before the diagram existed; not drawn.
+**12. Narrow screens — ruled.** Below the phone breakpoint the workspace is an accordion of
+three panels, answers, requirements and the app diagram, with Generate pinned below them. The
+diagram panel holds the whole drawing, stacked top to bottom: the data containers side by side,
+the wide labeled arrows (item 14) redrawn to run up and down, the component tiles in rows, then
+the view with its tabs and the device toggle above it; the desktop and tablet layouts are drawn
+scaled down to the panel's width. The thin trace lines are not drawn. Opening a card opens the
+panel it belongs to, with the card at the panel's top; the card's region is lit inside the panel
+and the rest of the panel muted. Built after the desktop layout as its own tasks; the column
+shell and the card stay independent of layout so the accordion is a layout swap. Whether it
+ships in the first version is a release decision. Drawn as phone 2 of
+`mockups/ui-10-narrow.html`; phones 1, 3 and 4 are the rejected options. Assumed, not ruled: the
+breakpoint is the old builder's, 767px; on a phone the toggle starts at mobile rather than
+item 4's tablet; the manual workflow's drag and drop works in the stacked diagram as on desktop.
 
 **13. Errors and edge states — not discussed.** Open: the engine failing mid-dialog, the network
 gone, leaving the page with unsaved changes, an app that cannot be opened, a deploy or lexicon
@@ -723,7 +731,7 @@ items are drawn; the decisions log carries the dates.
 | 9 Export and open a file | `ui-08-landing-tour.html` | the card's second link, "Open it", at `#question`; it opens the sign-in card as the returning-visitor state | the gallery's tile and the replace confirm are undrawn |
 | 10 Save to PDS | not drawn | | |
 | 11 After Generate | `ui-02-incomplete.html` | the Gate knob set to ready: the generate dialog asking, running with steps, and done with the address; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only | the finished card's and the gallery tile's link are undrawn |
-| 12 Narrow screens | not drawn; the old builder's accordion is the reference | | |
+| 12 Narrow screens | `ui-10-narrow.html` | phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel | phones 1, 3 and 4, the rejected options; the old builder's accordion |
 | 13 Errors and edge states | not drawn | | |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
 | 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04` | |
@@ -760,3 +768,4 @@ items 2, 3, 5, 6, 7 and 8, and the header in `ui-04`, `ui-06` and `ui-08` gains 
 | `ui-07-landing-intro.html` | a self-playing intro, version A | replaced by `ui-08` (version B) |
 | `ui-08-landing-tour.html` | the tour, the opening question, the sign-in card and its states, the two questions after Continue, the saved app | current (items 1, 2) |
 | `ui-09-question-cards.html` | scenarios A to G: the card runs, the four controls, the return from sign-in, the sign-in card framed | current (items 5, 15); G points at `ui-08` |
+| `ui-10-narrow.html` | four phones, one per option for how the diagram behaves on a phone; the device-toggle side question as a knob | phone 2 current (item 12); phones 1, 3 and 4 rejected |
