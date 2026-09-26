@@ -308,9 +308,46 @@ ships in the first version is a release decision. Drawn as phone 2 of
 breakpoint is the old builder's, 767px; on a phone the toggle starts at mobile rather than
 item 4's tablet; the manual workflow's drag and drop works in the stacked diagram as on desktop.
 
-**13. Errors and edge states — not discussed.** Open: the engine failing mid-dialog, the network
-gone, leaving the page with unsaved changes, an app that cannot be opened, a deploy or lexicon
-publish failing partway through generating (item 11).
+**13. Errors and edge states — ruled.** Each case is shown with one of item 21's notice
+elements; none adds an element of its own. Drawn, for the two new elements, in
+`mockups/ui-11-notices.html`.
+
+- The engine failing on a question, unable to produce the next one or refusing the answer just
+  given: the open card keeps its body and the answer typed in it, a failure strip under the body
+  gives the reason as returned, and Next becomes Retry (item 21); the map stands as it was. When
+  Retry succeeds the next card comes up as if Next had worked. If the engine runs on a server (§ 3
+  item 1) this is also the network case below and shows as that.
+- The network gone: the banner (item 21), "Can't reach the server" with Try now, staying until
+  it can. The
+  person keeps working, since the workspace is local; the header mark reads "Unable to save"
+  (item 10) and the pending save runs when the network returns; a lexicon or Inlay search (item
+  15) shows its failure in its card in place, with Retry; a deploy shows the step that failed
+  (below).
+- Leaving the page with unsaved changes: for a signed-in person saving is automatic (item 10),
+  so the only window is a save in flight or refused; while the header mark reads "Saving…",
+  "Unable to save" or "Changed elsewhere", leaving asks with the browser's own leave-page prompt,
+  and otherwise nothing asks. A person who continued without signing in is saved in the browser
+  the same way and is never asked. No dialog of the wizard's own, since browsers allow none there.
+- An app that cannot be opened, whether the record is missing, over the size limit (item 10),
+  malformed, or from a newer version than this wizard reads, or a file that is not an AppSpec:
+  the workspace does not open. From the gallery (item 3) the tile shows the reason in place and,
+  for a repo record, Download as-is, so nothing is lost; its × still deletes. A file that will
+  not open shows the reason in place wherever it was opened from, the menu entry, the gallery
+  tile or the opening card's link (item 9), and the app already open is untouched.
+- A deploy or lexicon publish failing partway (item 11): the generate dialog's step list shows
+  the failed step with the reason as returned, the steps before it as done, and offers Retry,
+  which resumes from the failed step and leaves the steps before it done, and Close. Lexicons already published stay published and are listed as such
+  the next time the dialog opens. The app's deployed state is what it was before; the button
+  stays Generate or Update as before.
+- A failure the page did not expect: the banner with the reason and Reload; the AppSpec is
+  wherever item 10 left it.
+
+Rejected: a message that flashes and vanishes (item 10's rejection, held for every case); a
+leave-page dialog of the wizard's own; the workspace opening empty on an app that cannot be
+opened. Assumed, not ruled: publishing a lexicon a second time is harmless, so Retry may repeat
+a step; the wording of each notice is the tasks' to settle. Also rejected: the network case
+shown by the header mark alone, with no banner, since the banner does not block; Retry after a
+partial deploy starting the whole run over, since the dialog already shows which step broke.
 
 ### The dialog and the map
 
@@ -473,6 +510,38 @@ custom property; components refer only to tokens; a theme is one file that sets 
 Structure (a card's layout, where its buttons sit) is code, not theme. The buttons, forms and
 styles in `mockups/ui-04-layout-d.html` are the reference look. No variation mockups before the
 first tasks.
+
+**21. The notice elements — ruled.** The page has seven ways to tell the person something,
+each for one kind of situation. A new situation is assigned to one of them; an eighth is a
+ruling. Five are ruled where their items are and named here in one place; two are new, drawn in
+`mockups/ui-11-notices.html`.
+
+- The item mark (item 4): a dot and border in the warning color on one item, hover or tap text
+  saying what is missing and how to fix it. For a state of one item the person can fix.
+- The disabled control (the header menu; item 4's Generate): the control stays where it is,
+  dimmed, with a short hover or tap text saying why. For an action not available right now.
+- The inline confirm (items 4, 9, 18): asked in place, one sentence saying what will happen, two
+  plain choices, nothing happens until one is chosen. For an action about to remove or replace
+  something.
+- The header mark (item 10): a fixed set of short words beside the app name, the reason and the
+  actions in a popover one click away. For the standing state of the app as a whole.
+- The modal (items 6, 11): takes the screen for something that needs it, a list to work
+  through or a process with progress and a result. Never for a plain message.
+- New, the card in place: an open dialog card, or a search inside one, shows its own failure
+  inside itself, under its content, with the reason and Retry as a button in the failure block,
+  keeping what the person typed;
+  when Retry succeeds the dialog moves on exactly as if the first attempt had, and the next
+  card is the only confirmation. For a failure of the one thing the person is doing. Rejected:
+  the failure replacing the card's content; Retry as a link in the block's sentence.
+- New, the banner: a full-width strip under the header, one sentence and at most one action,
+  the button set right after the text rather than at the far edge, staying until the condition
+  clears; it never blocks the page. For a state the person did not cause and cannot fix in
+  place: the network gone, the page in a state it did not expect. Rejected: the network gone
+  shown by the header mark alone, with no banner; the button at the far right edge.
+
+Nothing flashes and vanishes; there are no toasts. The warning and error colors are theme
+tokens (item 20); which one a notice uses is said per case where the case is ruled. The error
+color and its glow are new tokens, added for these.
 
 ### Excluded, and who owns it
 
@@ -732,7 +801,7 @@ items are drawn; the decisions log carries the dates.
 | 10 Save to PDS | not drawn | | |
 | 11 After Generate | `ui-02-incomplete.html` | the Gate knob set to ready: the generate dialog asking, running with steps, and done with the address; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only | the finished card's and the gallery tile's link are undrawn |
 | 12 Narrow screens | `ui-10-narrow.html` | phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel | phones 1, 3 and 4, the rejected options; the old builder's accordion |
-| 13 Errors and edge states | not drawn | | |
+| 13 Errors and edge states | `ui-11-notices.html` | scenarios A and B (the engine and a search failing in the card, the chosen steps marked) and C (the network gone, an unexpected failure); scenario D is the rejected header-mark-alone form | |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
 | 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04` | |
 | 16 The two workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
@@ -740,6 +809,7 @@ items are drawn; the decisions log carries the dates.
 | 18 Deleting an item | `ui-04-layout-d.html` | in paused or manual: the × on hover on every card, tile and tab but the first answer; the inline confirm naming what is left; the mark and hover text on a dangling item; a reset button in the knobs. The gate's side: `ui-02-incomplete.html` (item 6) | |
 | 19 Undo | not drawn; none in v1 | | |
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
+| 21 The notice elements | `ui-11-notices.html` | the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are | |
 
 One row per item of § 7, the personal page. None is drawn yet; new drawings are expected for
 items 2, 3, 5, 6, 7 and 8, and the header in `ui-04`, `ui-06` and `ui-08` gains the space switch
@@ -769,3 +839,4 @@ items 2, 3, 5, 6, 7 and 8, and the header in `ui-04`, `ui-06` and `ui-08` gains 
 | `ui-08-landing-tour.html` | the tour, the opening question, the sign-in card and its states, the two questions after Continue, the saved app | current (items 1, 2) |
 | `ui-09-question-cards.html` | scenarios A to G: the card runs, the four controls, the return from sign-in, the sign-in card framed | current (items 5, 15); G points at `ui-08` |
 | `ui-10-narrow.html` | four phones, one per option for how the diagram behaves on a phone; the device-toggle side question as a knob | phone 2 current (item 12); phones 1, 3 and 4 rejected |
+| `ui-11-notices.html` | the two new notice elements of item 21 in the situations of item 13: the card in place with the engine failing (A) and a search failing (B), the banner for the network gone and an unexpected failure (C), and the header mark alone as the alternative for the network case (D); the saved mark of item 10 drawn as far as these scenes need | current (items 13, 21); A step 3, B step 2, D and the right-edge knob rejected |

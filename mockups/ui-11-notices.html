@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 11 — the two new notice elements: the card in place and the banner (§ 1 items 13 and 21, drafts)</title>
+<style>
+  /* ===== theme tokens (copied from mockup 04; the two error tokens are new) ===== */
+  :root {
+    --color-bg: #08080f; --color-surface: #14141f; --color-surface-2: #1a1a28; --color-elevated: #22222e;
+    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #8585a0;
+    --color-accent: #00e5ff; --color-accent-glow: rgba(0,229,255,0.15); --color-accent-line: rgba(0,229,255,0.3);
+    --color-warn: #ffb547; --color-warn-glow: rgba(255,181,71,0.15);
+    --color-error: #ff6b7a; --color-error-glow: rgba(255,107,122,0.15);
+    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.2);
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: ui-monospace, Menlo, monospace;
+    --font-size-base: 0.9rem; --font-size-sm: 0.78rem; --font-size-xs: 0.68rem;
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+    --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-pill: 99px;
+    --line-thin: 1px; --shadow-card: 0 12px 40px rgba(0,0,0,0.6);
+    --motion-fast: 150ms;
+    --card-w: 340px; --card-w-wide: 600px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { font-family: var(--font-ui); background: var(--color-bg); color: var(--color-text); font-size: var(--font-size-base); line-height: 1.5; display: flex; flex-direction: column; min-width: 1200px; }
+  button, input, select { font: inherit; }
+
+  /* ---- mockup controls (not part of the design) ---- */
+  .knobs { background: #000; border-bottom: 1px dashed #333; padding: 0.4rem 1rem; font-size: 0.72rem; color: #9a9; display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
+  .knobs b { color: #cfc; font-weight: 600; margin-right: 0.3rem; }
+  .knobs .kb { background: #111; border: 1px solid #444; color: #cfc; padding: 0.15rem 0.6rem; border-radius: 4px; cursor: pointer; }
+  .knobs .note { color: #777; flex-basis: 100%; }
+  .knobs .cap { color: #cfc; }
+
+  /* ---- header, with item 10's saved mark beside the name ---- */
+  .hdr { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); position: relative; z-index: 8; }
+  .hdr .name { font-weight: 600; font-size: 0.95rem; }
+  .hdr .name small { color: var(--color-text-3); font-weight: 400; margin-left: var(--space-2); }
+  .hdr .spacer { flex: 1; }
+  .btn { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); padding: 0.35rem 0.8rem; border-radius: 5px; font-size: var(--font-size-sm); cursor: pointer; }
+  .btn:hover { background: var(--color-elevated); }
+  .btn.primary { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); font-weight: 600; }
+  .hdr .mode { font-size: 0.72rem; color: var(--color-text-3); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-pill); padding: 0.1rem 0.6rem; }
+  .hdr .mode span { color: var(--color-accent); }
+  .mark { position: relative; }
+  .mark > button { background: none; border: none; color: var(--color-text-3); font-size: var(--font-size-xs); cursor: pointer; padding: 0.1rem 0.4rem; border-radius: var(--radius-sm); }
+  .mark > button:hover { background: var(--color-elevated); }
+  .mark[data-state="unable"] > button { color: var(--color-warn); }
+  .mark .pop { display: none; position: absolute; top: 1.6rem; left: 0; width: 300px; background: var(--color-elevated); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 0.6rem 0.75rem; font-size: var(--font-size-sm); color: var(--color-text-2); z-index: 9; }
+  .mark.open .pop { display: block; }
+  .mark .pop .reason { font-family: var(--font-mono); font-size: var(--font-size-xs); color: var(--color-text-3); margin: 0.3rem 0 0.5rem; }
+  .mark .pop .row { display: flex; gap: 0.4rem; justify-content: flex-end; }
+
+  /* ---- the banner: full width under the header, one sentence, at most one action ---- */
+  .banner { display: none; align-items: center; gap: var(--space-3); padding: 0.45rem var(--space-4); font-size: var(--font-size-sm); border-bottom: var(--line-thin) solid var(--color-border); }
+  .banner.on { display: flex; }
+  .banner.warn { background: var(--color-warn-glow); border-left: 3px solid var(--color-warn); color: var(--color-text); }
+  .banner.error { background: var(--color-error-glow); border-left: 3px solid var(--color-error); color: var(--color-text); }
+  .banner .ico { font-weight: 700; }
+  .banner.warn .ico { color: var(--color-warn); }
+  .banner.error .ico { color: var(--color-error); }
+  .banner .msg { flex: none; }
+  body.edge .banner .msg { flex: 1; }
+  .banner .msg small { color: var(--color-text-3); margin-left: 0.4rem; }
+  .banner .btn { padding: 0.2rem 0.7rem; }
+
+  /* ---- workspace, simplified (mockup 09's) ---- */
+  .main { flex: 1; display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); position: relative; min-height: 0; }
+  .region { opacity: 0.4; pointer-events: none; border: var(--line-thin) solid transparent; border-radius: var(--radius-lg); transition: opacity var(--motion-fast); }
+  .region.active { opacity: 1; border-color: var(--color-accent); }
+  .left { width: 250px; flex: none; display: flex; flex-direction: column; background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); font-size: var(--font-size-sm); }
+  .sec-h { padding: 0.45rem var(--space-3); background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); display: flex; justify-content: space-between; align-items: center; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .sec-h h3 { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-2); }
+  .region.active .sec-h h3 { color: var(--color-accent); }
+  .sec-b { padding: var(--space-2); }
+  .badge { font-size: var(--font-size-xs); color: var(--color-text-3); }
+  .card { background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 0.4rem 0.55rem; margin-bottom: 0.35rem; }
+  .card .t { font-size: var(--font-size-xs); color: var(--color-text-3); }
+  .card.sel { border-color: var(--color-accent); background: var(--color-accent-glow); }
+  .divider { height: var(--line-thin); background: var(--color-border); }
+  .diagram { flex: 1; display: flex; gap: 1.6rem; align-items: flex-start; background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-3); }
+  .col { width: 180px; flex: none; display: flex; flex-direction: column; }
+  .col.wide { width: 240px; }
+  .tile { background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 0.4rem 0.55rem; margin-bottom: 0.35rem; font-size: var(--font-size-sm); }
+  .tile .t { font-size: var(--font-size-xs); color: var(--color-text-3); }
+  .tile.sel { border-color: var(--color-accent); background: var(--color-accent-glow); }
+  .phone { width: 200px; height: 360px; border: var(--line-thin) solid var(--color-border-2); border-radius: 18px; background: var(--color-bg); padding: 0.8rem; font-size: var(--font-size-xs); color: var(--color-text-3); }
+  .phone .row { border: var(--line-thin) dashed var(--color-border-2); border-radius: 4px; padding: 0.3rem; margin-bottom: 0.4rem; }
+  .gen { position: absolute; right: 1.6rem; bottom: 1.6rem; }
+  .gen .btn.primary:disabled { background: var(--color-elevated); color: var(--color-text-3); border-color: var(--color-border); cursor: not-allowed; }
+
+  /* ---- the dialog card (mockup 09's) ---- */
+  .dlg { position: absolute; z-index: 6; background: var(--color-elevated); border: var(--line-thin) solid var(--color-accent); border-radius: var(--radius-lg); padding: 0.9rem var(--space-4); box-shadow: var(--shadow-card), 0 0 0 4px var(--color-accent-glow); width: var(--card-w); font-size: 0.82rem; }
+  .dlg.wide { width: var(--card-w-wide); }
+  .dlg .step { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: 0.25rem; display: flex; justify-content: space-between; }
+  .dlg .step b { color: var(--color-text-2); font-weight: 500; }
+  .dlg .q { font-weight: 600; margin-bottom: var(--space-2); }
+  .dlg .why { color: var(--color-text-3); font-size: 0.72rem; margin-bottom: 0.7rem; line-height: 1.5; }
+  .dlg .opt { border: var(--line-thin) solid var(--color-border); border-radius: 5px; padding: 0.35rem 0.55rem; cursor: pointer; display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.3rem; }
+  .dlg .opt small { color: var(--color-text-3); }
+  .dlg .opt.esc { border-style: dashed; color: var(--color-text-2); }
+  .dlg .hd { font-size: var(--font-size-xs); color: var(--color-text-3); text-transform: uppercase; letter-spacing: 0.04em; margin: 0.5rem 0 0.2rem; }
+  .dlg input[type=text] { width: 100%; background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); color: var(--color-text); padding: 0.35rem 0.5rem; border-radius: 5px; }
+  .dlg .inline { display: flex; gap: 0.4rem; align-items: center; }
+  .dlg .inline input[type=text] { flex: 1; }
+  .dlg .row { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.6rem; }
+  .dlg .row.links { margin-top: 0.4rem; gap: 0.8rem; }
+  .dlg .row .sp { flex: 1; }
+  .dlg .lnk { white-space: nowrap; background: none; border: none; color: var(--color-text-3); font-size: 0.72rem; cursor: pointer; text-decoration: underline; }
+  .dlg .arrow { position: absolute; top: 22px; width: 12px; height: 12px; background: var(--color-elevated); border-left: var(--line-thin) solid var(--color-accent); border-top: var(--line-thin) solid var(--color-accent); left: -7px; transform: rotate(-45deg); }
+  .dlg .filter { margin-bottom: 0.5rem; }
+  .dlg .tabs { display: flex; border-bottom: var(--line-thin) solid var(--color-border); margin-bottom: 0.5rem; }
+  .dlg .tab { background: none; border: none; border-bottom: 2px solid transparent; color: var(--color-text-3); padding: 0.25rem 0.7rem; cursor: pointer; font-size: 0.78rem; }
+  .dlg .tab.on { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+  .dlg .scroll { max-height: 220px; overflow-y: auto; }
+  .dlg .res { border: var(--line-thin) solid var(--color-border); border-radius: 5px; padding: 0.35rem 0.55rem; margin-bottom: 0.3rem; }
+  .dlg .res.on { border-color: var(--color-accent); background: var(--color-accent-glow); }
+  .dlg .res .nsid { font-family: var(--font-mono); font-size: 0.74rem; }
+  .dlg .res .nsid .cat { font-family: var(--font-ui); font-size: 0.66rem; color: var(--color-text-3); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-pill); padding: 0 0.4rem; margin-left: 0.35rem; }
+  .dlg .res .d { font-size: 0.72rem; color: var(--color-text-2); }
+  .dlg .res .st { font-size: 0.66rem; color: var(--color-text-3); }
+  .dlg .lbl { font-size: 0.72rem; color: var(--color-text-3); margin: 0.4rem 0 0.15rem; }
+  .dlg .held { border: var(--line-thin) dashed var(--color-border-2); border-radius: 5px; padding: 0.3rem 0.5rem; font-size: 0.72rem; color: var(--color-text-3); margin: 0.5rem 0; }
+  .dlg .held i { color: var(--color-text-2); }
+  .dlg .dim { opacity: 0.45; pointer-events: none; }
+
+  /* ---- the card in place: the failure block ---- */
+  .fail { border-left: 3px solid var(--color-error); background: var(--color-error-glow); border-radius: 0 5px 5px 0; padding: 0.5rem 0.65rem; margin: 0.2rem 0 0.4rem; }
+  .fail .h { font-weight: 600; color: var(--color-text); margin-bottom: 0.15rem; }
+  .fail .p { font-size: 0.74rem; color: var(--color-text-2); }
+  .fail .reason { font-family: var(--font-mono); font-size: var(--font-size-xs); color: var(--color-text-3); margin-top: 0.3rem; word-break: break-all; }
+  .fail.warn { border-left-color: var(--color-warn); background: var(--color-warn-glow); }
+  .fail.strip { margin: 0.4rem 0 0; }
+</style>
+</head>
+<body>
+
+<div class="knobs">
+  <b>Mockup 11</b>
+  <span><label>scenario
+    <select id="scn">
+      <option value="A">A · the card in place — the engine fails on a question</option>
+      <option value="B">B · the card in place — a search inside a card fails</option>
+      <option value="C">C · the banner — the network gone, then back; an unexpected failure</option>
+      <option value="D">D · the network case without a banner — the header mark alone (rejected 2026-09-26)</option>
+    </select></label></span>
+  <span><button class="kb" id="prev">◀ back</button> <b id="pos"></b> <button class="kb" id="next">next ▶</button></span>
+  <span><label><input type="checkbox" id="edge"> banner button at the right edge (compare; rejected 2026-09-26)</label></span>
+  <span class="cap" id="cap"></span>
+  <span class="note">§ 1 items 13 and 21, ruled 2026-09-26; the chosen and rejected steps are marked in their captions. The grocery example app and the simplified workspace are mockup 09's. Two theme tokens are new here: the error color and its glow (item 20 asks that every color be a token). The saved mark beside the app name is item 10's, drawn here for the first time only as far as these scenes need it.</span>
+</div>
+
+<div class="hdr">
+  <div class="name">Grocery list <small>an AT Protocol app</small></div>
+  <div class="mark" id="mark" data-state="saved"><button id="markBtn">Saved</button>
+    <div class="pop" id="pop"></div>
+  </div>
+  <div class="spacer"></div>
+  <span class="mode">workflow: <span>dialog</span></span>
+  <span class="badge">jon.bsky.social</span>
+  <button class="btn">☰</button>
+</div>
+
+<div class="banner" id="banner"><span class="ico" id="bannerIco">!</span><span class="msg" id="bannerMsg"></span><button class="btn" id="bannerBtn"></button></div>
+
+<div class="main" id="main">
+  <div class="left">
+    <div class="region" data-region="answers">
+      <div class="sec-h"><h3>Answers</h3><span class="badge">3</span></div>
+      <div class="sec-b">
+        <div class="card">I want to keep a grocery list I can add things to and tick off<div class="t">answer · 2 requirements</div></div>
+        <div class="card">Show the person their own name and avatar<div class="t">answer · 1 requirement</div></div>
+        <div class="card">See what people around town are adding to their lists<div class="t">answer · 1 requirement</div></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="region" data-region="requirements">
+      <div class="sec-h"><h3>Requirements</h3><span class="badge">4</span></div>
+      <div class="sec-b">
+        <div class="card">Add an item to my list<div class="t">write · from answer 1</div></div>
+        <div class="card">See my list and tick items off<div class="t">read · from answer 1</div></div>
+        <div class="card" id="r3">Show my name and avatar<div class="t">read · from answer 2</div></div>
+        <div class="card">See what others nearby are adding<div class="t">read · from answer 3</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="diagram">
+    <div class="col region" data-region="data">
+      <div class="sec-h"><h3>Data</h3></div>
+      <div class="sec-b">
+        <div class="tile" id="d1">Grocery item<div class="t">record · 3 fields</div></div>
+        <div class="tile" id="pf">Profile<div class="t">being adopted…</div></div>
+      </div>
+    </div>
+    <div class="col region" data-region="components">
+      <div class="sec-h"><h3>Components</h3></div>
+      <div class="sec-b">
+        <div class="tile">Item list<div class="t">list · Grocery item</div></div>
+        <div class="tile">Add item<div class="t">form · Grocery item</div></div>
+        <div class="tile">Who I am<div class="t">card · Profile</div></div>
+        <div class="tile">Nearby<div class="t">not yet realized</div></div>
+      </div>
+    </div>
+    <div class="col wide region" data-region="views">
+      <div class="sec-h"><h3>Views</h3></div>
+      <div class="sec-b">
+        <div class="phone"><div class="row">Who I am</div><div class="row">Add item</div><div class="row" style="height:120px">Item list</div><div class="row">Nearby</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="gen"><button class="btn primary" disabled>Generate</button></div>
+
+  <div class="dlg" id="dlg">
+    <div class="arrow"></div>
+    <div class="step" id="stepLine"></div>
+    <div class="q" id="dlgQ"></div>
+    <div class="why" id="dlgWhy"></div>
+    <div id="dlgBody"></div>
+    <div class="row" id="btns"></div>
+    <div class="row links"><button class="lnk">Pause</button><button class="lnk">Exit to manual</button></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const opt = (t, s, cls) => `<div class="opt ${cls || ''}"><span>${t}</span>${s ? `<small>${s}</small>` : ''}</div>`;
+const btn = (t, primary) => `<button class="btn ${primary ? 'primary' : ''}">${t}</button>`;
+const BTNS_NORMAL = `<span class="sp"></span>${btn('Back')}${btn('Skip for now')}${btn('Next', true)}`;
+const BTNS_RETRY = `<span class="sp"></span>${btn('Back')}${btn('Retry', true)}`;
+
+/* the field-name card (mockup 09, scenario E step 1) */
+const fieldCard = { at: 'd1', region: 'data', title: 'Adding a field to Grocery item', n: 'Field name · 1 of 4', q: 'What’s something you’d record about a Grocery item?', why: 'One field at a time. A Grocery item already has a name, a quantity and a tick.' };
+const fieldBody = `<input type="text" value="Goes with"><div style="height:0.4rem"></div>` + opt('No more fields', '', 'esc');
+const engineFail = (extra) => `<div class="fail ${extra || ''}"><div class="h">The wizard couldn’t take this answer</div><div class="p">Nothing has changed in your app. Retry sends it again; Back returns to the previous question.</div><div class="reason">engine: no rule for “field” after “adopt lexicon” (state s41)</div></div>`;
+
+/* the lexicon search card (mockup 09, scenario C step 2) */
+const RES = [
+  ['app.bsky.actor.profile','social','A person’s display name, description, avatar and banner','3,180,000 users (7d) · 41,200,000 events'],
+  ['fm.teal.alpha.actor.profile','music','A listener’s profile on teal.fm','18,400 users (7d) · 240,000 events'],
+  ['app.bsky.actor.status','social','A short live status a person sets on their account','96,000 users (7d) · 1,900,000 events'],
+];
+const res = (r, on) => `<div class="res ${on ? 'on' : ''}"><div class="nsid">${r[0]}<span class="cat">${r[1]}</span></div><div class="d">${r[2]}</div><div class="st">${r[3]}</div></div>`;
+const searchCard = { at: 'pf', region: 'data', wide: true, title: 'Attaching a data type to “Show my name and avatar”', n: 'Find it · 2 of 3', q: 'Find the published type.', why: 'Search by name or by its address on the network, or browse what people are using most. Pick a result to see its fields before adopting it.' };
+const tabs = `<div class="tabs"><button class="tab on">Search</button><button class="tab">Browse popular</button></div>`;
+const direct = `<div class="lbl">Or type its address directly</div><div class="inline"><input type="text" placeholder="app.bsky.actor.profile"><button class="btn">Look up</button></div>`;
+const searchBody = tabs + `<input type="text" class="filter" value="profile"><div class="scroll">` + RES.map((r, i) => res(r, i === 0)).join('') + `</div>` + direct;
+const searchFail = (retry) => `<div class="fail warn"><div class="h">Couldn’t reach the lexicon index</div><div class="p">Your search is kept. ${retry === 'link' ? '<button class="lnk" style="font-size:0.74rem">Retry</button> asks again' : 'Retry asks again'}; the address box below still works if you know the type’s address.</div><div class="reason">GET https://lexicon.index/xrpc/…/search?q=profile — network error</div>${retry === 'button' ? `<div class="row" style="margin-top:0.4rem;justify-content:flex-end">${btn('Retry')}</div>` : ''}</div>`;
+
+/* the next card after the field name (mockup 09, scenario E step 2) */
+const TYPES = [['Text',''],['Number',''],['Yes or no',''],['Date',''],['One of a fixed set of values','a status, a category'],['A file or picture','uploaded, or a link'],['A list of smaller records','each with its own fields'],['A reference to an outside catalog','a book, a film, a place'],['A reference to another data type','one record of another kind, or of this kind'],['A list of references to another data type','several such records']];
+const typeCard = { at: 'd1', region: 'data', title: 'Adding a field to Grocery item', n: 'Field type · 2 of 4', q: 'What kind of thing is “Goes with”?', why: 'Ten kinds. The last two link this record to another; the next card asks which type.', body: TYPES.map(t => opt(t[0], t[1])).join(''), btns: BTNS_NORMAL };
+const A = [
+  { ...fieldCard, body: fieldBody, btns: BTNS_NORMAL, cap: '1 · the card as it was: “Goes with” typed, Next about to be pressed' },
+  { ...fieldCard, body: fieldBody + engineFail('strip'), btns: BTNS_RETRY, cap: '2 · chosen 2026-09-26: the body stays with the answer in it, the failure is a strip under it, Next becomes Retry' },
+  { ...fieldCard, body: engineFail() + `<div class="held">Your answer, kept: <i>“Goes with”</i></div>`, btns: BTNS_RETRY, cap: '3 · rejected 2026-09-26: the failure takes the body’s place, the answer held under it' },
+  { ...typeCard, cap: '4 · after Retry succeeds: the next question comes up, exactly as if Next had worked; that is how the person knows, and what to do next is the card in front of them' },
+];
+const B = [
+  { ...searchCard, body: tabs + `<input type="text" class="filter" value="profile"><div class="lbl" style="margin:0.2rem 0 0.6rem">Searching…</div>` + direct, btns: BTNS_NORMAL, cap: '1 · “profile” typed, the search running, no results yet' },
+  { ...searchCard, body: tabs + `<input type="text" class="filter" value="profile">` + searchFail('link') + direct, btns: BTNS_NORMAL, cap: '2 · rejected 2026-09-26: Retry as a link in the block’s sentence' },
+  { ...searchCard, body: tabs + `<input type="text" class="filter" value="profile">` + searchFail('button') + direct, btns: BTNS_NORMAL, cap: '3 · chosen 2026-09-26: the index unreachable, the failure takes the results’ place, the query stays in the box, Retry is a button in the block, the card’s own buttons are unchanged' },
+  { ...searchCard, body: searchBody, btns: BTNS_NORMAL, cap: '4 · after Retry: the results come in' },
+];
+const netBanner = { cls: 'warn', ico: '!', msg: 'Can’t reach the server. <small>Your work is kept in this browser; saving picks up when the connection is back.</small>', btn: 'Try now' };
+const bugBanner = { cls: 'error', ico: '×', msg: 'Something went wrong on this page. <small>Your app was saved a moment ago and is safe; reloading brings it back.</small>', btn: 'Reload' };
+const C = [
+  { ...fieldCard, body: fieldBody, btns: BTNS_NORMAL, mark: 'saved', cap: '1 · working normally: the mark reads Saved' },
+  { ...fieldCard, body: fieldBody, btns: BTNS_NORMAL, mark: 'unable', banner: netBanner, cap: '2 · chosen 2026-09-26 over D: the network gone, the banner under the header with its button right after the text, the mark reads Unable to save, the card is untouched and the person keeps working' },
+  { ...fieldCard, body: fieldBody, btns: BTNS_NORMAL, mark: 'saving', cap: '3 · the network back: the banner goes by itself, the pending save runs (Saving…), then Saved' },
+  { ...fieldCard, body: fieldBody, btns: BTNS_NORMAL, mark: 'saved', banner: bugBanner, cap: '4 · a failure the page did not expect: the banner in the error color with Reload; the mark tells the person the app is safe' },
+];
+const D = [
+  { ...fieldCard, body: fieldBody, btns: BTNS_NORMAL, mark: 'unable', cap: '1 · rejected 2026-09-26 for C, which does not block: no banner; the network gone shows only as the mark reading Unable to save' },
+  { ...fieldCard, body: fieldBody, btns: BTNS_NORMAL, mark: 'unable', pop: true, cap: '2 · the mark clicked: item 10’s popover with the reason and Retry; the searches and Generate would each fail in their own place when tried' },
+];
+const SC = { A, B, C, D };
+const MARK = { saved: 'Saved', saving: 'Saving…', unable: 'Unable to save' };
+let scn = 'A', i = 0;
+function show() {
+  const steps = SC[scn], s = steps[i];
+  $('pos').textContent = `${i + 1} / ${steps.length}`; $('cap').textContent = s.cap;
+  document.querySelectorAll('.region').forEach(r => r.classList.toggle('active', r.dataset.region === s.region));
+  document.querySelectorAll('.tile.sel, .card.sel').forEach(e => e.classList.remove('sel'));
+  $(s.at).classList.add('sel');
+  $('stepLine').innerHTML = `<span>${s.title}</span><b>${s.n}</b>`;
+  $('dlgQ').textContent = s.q; $('dlgWhy').textContent = s.why; $('dlgBody').innerHTML = s.body; $('btns').innerHTML = s.btns;
+  $('dlg').classList.toggle('wide', !!s.wide);
+  const m = $('mark'); m.dataset.state = s.mark || 'saved'; $('markBtn').textContent = MARK[s.mark || 'saved'];
+  m.classList.toggle('open', !!s.pop);
+  $('pop').innerHTML = `<div>Can’t reach the server, so the last change is not saved yet. Your work is kept in this browser and saving picks up when the connection is back.</div><div class="reason">PUT com.atproto.repo.putRecord — network error, 3 tries</div><div class="row">${btn('Retry')}</div>`;
+  const b = $('banner'); b.className = 'banner' + (s.banner ? ` on ${s.banner.cls}` : '');
+  if (s.banner) { $('bannerIco').textContent = s.banner.ico; $('bannerMsg').innerHTML = s.banner.msg; $('bannerBtn').textContent = s.banner.btn; }
+  place($(s.at));
+}
+function place(el) {
+  const dlg = $('dlg'), main = $('main');
+  const r = el.getBoundingClientRect(), m = main.getBoundingClientRect(), gap = 14;
+  dlg.style.left = (r.right - m.left + gap) + 'px';
+  let top = r.top - m.top - 10; top = Math.min(top, m.height - dlg.offsetHeight - 8); dlg.style.top = Math.max(8, top) + 'px';
+  dlg.querySelector('.arrow').style.top = Math.max(12, r.top - m.top - top + 12) + 'px';
+}
+$('scn').onchange = e => { scn = e.target.value; i = 0; show(); };
+$('next').onclick = () => { i = Math.min(i + 1, SC[scn].length - 1); show(); };
+$('prev').onclick = () => { i = Math.max(i - 1, 0); show(); };
+$('markBtn').onclick = () => $('mark').classList.toggle('open');
+$('edge').onchange = e => document.body.classList.toggle('edge', e.target.checked);
+window.addEventListener('resize', show);
+/* #B2 opens scenario B at step 2 (for screenshots) */
+const h = /^#([A-D])(\d)$/.exec(location.hash); if (h) { scn = h[1]; i = +h[2] - 1; $('scn').value = scn; }
+show();
+</script>
+</body>
+</html>

@@ -123,6 +123,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-24 (night) — Browser UI: no undo in v1; the ways back are the card's Back, changing an item and deleting it; a delete-only undo and a full undo held in § 6 for later; item 8's one-undo-step assumption dropped; item 19 ruled
 - 2026-09-25 — Browser UI: Generate opens a generate dialog that asks description, author and what to produce (deploy, download or both), lists the lexicons it will publish, shows deploy progress and the app's address; the button reads Update once deployed, replacing the old version, with a warning for changes that break records; item 11 ruled
 - 2026-09-25 (later) — Browser UI: on a phone the workspace is a three-panel accordion (answers, requirements, the diagram) and the diagram stays one drawing, stacked, arrows redrawn to run up and down; the device toggle stays; opening a card opens its panel with the card at the top; item 12 ruled
+- 2026-09-26 — Browser UI: seven notice elements, two new (the card in place, the banner), and every error case assigned to one; no toasts; Retry after a partial deploy resumes from the failed step; items 13 and 21 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6357,4 +6358,55 @@ drag and drop works in the stacked diagram as on desktop.
 
 - `builder/ui-spec.md` § 1 item 12, Appendix B row 12 and the `ui-10` row — done 2026-09-25.
 - `mockups/ui-10-narrow.html`: phone 2 marked as ruled, the others as rejected — done 2026-09-25.
+- Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
+
+## 2026-09-26 — Browser UI: the notice elements and the error cases; items 13 and 21 ruled
+
+Item 13 of `builder/ui-spec.md` § 1, errors and edge states, was _not discussed_, with five
+open cases: the engine failing mid-dialog, the network gone, leaving the page with unsaved
+changes, an app that cannot be opened, and a deploy or lexicon publish failing partway. Before
+ruling on them the user asked for a shared vocabulary of the ways the page tells the person
+something, so that each error is assigned to an existing element rather than given a treatment
+of its own. That became a new item 21 under Look, which amends the item list accepted
+2026-09-19.
+
+Item 21 names seven elements. Five were already ruled where their items are and are only
+gathered: the item mark (item 4), the disabled control with its hover or tap text (the header
+menu, Generate), the inline confirm (items 4, 9, 18), the header mark with its popover (item
+10), and the modal (items 6, 11). Two are new and were drawn in `mockups/ui-11-notices.html`
+before the ruling, each with alternatives:
+
+- The card in place: an open card, or a search inside one, shows its own failure inside itself,
+  under its content, with the reason as returned and Retry as a button in the failure block,
+  keeping what the person typed. When Retry succeeds the dialog moves on exactly as if the first
+  attempt had; the next card is the only confirmation. Chosen: the strip under the body
+  (scenario A step 2) over the failure replacing the body with the answer held beneath (A step
+  3); Retry as a button in the block (B step 3) over a link in its sentence (B step 2).
+- The banner: a full-width strip under the header, one sentence and at most one action, the
+  button right after the text, staying until the condition clears and never blocking the page.
+  Chosen (scenario C) over showing the network gone by the header mark alone (scenario D),
+  because the banner does not block; the button at the far right edge rejected.
+
+Nothing flashes and vanishes; there are no toasts. An eighth element is a ruling. Two theme
+tokens were added for these: the error color and its glow.
+
+Item 13 then assigns each case: the engine failing on a question is the card in place, with
+the map unchanged; the network gone is the banner, with the header mark reading "Unable to
+save", searches failing in their card, and the pending save running when the network returns;
+leaving the page asks only while a save is in flight or refused, and then by the browser's own
+prompt, never a dialog of the wizard's own, and never for a person not signed in; an app that
+cannot be opened never opens the workspace, the gallery tile or the place the file was opened
+from shows the reason in place and a repo record offers Download as-is; a deploy or publish
+failing partway shows the failed step in the generate dialog, with Retry resuming from that
+step and the steps before it left done, and lexicons already published staying published; a
+failure the page did not expect is the banner in the error color with Reload. Retry starting
+the whole run over was rejected. Assumed, not ruled, and written as such: publishing a lexicon
+a second time is harmless; the wording of each notice is the tasks' to settle.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 13 and 21, Appendix B rows 13 and 21 and the `ui-11` row —
+  done 2026-09-26.
+- `mockups/ui-11-notices.html`: chosen and rejected steps marked in the captions — done
+  2026-09-26.
 - Nothing in `notes/wizard-flow.md` or `schema/v0.md`.

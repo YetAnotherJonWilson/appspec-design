@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-26 — Items 13 and 21 ruled: the notice elements and the error cases; drawn
+
+The user asked for a shared vocabulary of notices before ruling on item 13's error cases, so
+item 21 was added under Look: seven elements, five gathered from earlier rulings, two new (the
+card in place, the banner). Both new ones drawn with alternatives in the new
+`mockups/ui-11-notices.html` (checked headless), then ruled step by step: the failure strip
+under the card body, Retry as a button in the block, the next card as the only confirmation,
+the banner over the header mark alone, its button beside the text, Retry after a partial deploy
+resuming from the failed step. Item 13's five cases assigned; the three the mockup did not draw
+accepted as proposed. Two theme tokens added, the error color and its glow. Decisions entry
+2026-09-26; Appendix B updated. Flow and schema untouched. Uncommitted, for the user.
+
 ### 2026-09-25 (later) — Item 12 ruled: the diagram stays whole on a phone; drawn
 
 The accordion ruling of 2026-09-13 predated the diagram and did not say what it does with one
