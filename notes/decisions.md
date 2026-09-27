@@ -124,6 +124,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-25 — Browser UI: Generate opens a generate dialog that asks description, author and what to produce (deploy, download or both), lists the lexicons it will publish, shows deploy progress and the app's address; the button reads Update once deployed, replacing the old version, with a warning for changes that break records; item 11 ruled
 - 2026-09-25 (later) — Browser UI: on a phone the workspace is a three-panel accordion (answers, requirements, the diagram) and the diagram stays one drawing, stacked, arrows redrawn to run up and down; the device toggle stays; opening a card opens its panel with the card at the top; item 12 ruled
 - 2026-09-26 — Browser UI: seven notice elements, two new (the card in place, the banner), and every error case assigned to one; no toasts; Retry after a partial deploy resumes from the failed step; items 13 and 21 ruled
+- 2026-09-26 (later) — Browser UI: § 1 settled with all twenty-one items ruled; the two header and gallery points the personal page raised now belong to § 7 item 1
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6410,3 +6411,19 @@ a second time is harmless; the wording of each notice is the tasks' to settle.
 - `mockups/ui-11-notices.html`: chosen and rejected steps marked in the captions — done
   2026-09-26.
 - Nothing in `notes/wizard-flow.md` or `schema/v0.md`.
+
+## 2026-09-26 (later) — Browser UI: § 1 settled; the two personal-page points move to § 7
+
+With items 13 and 21 ruled, every item of `builder/ui-spec.md` § 1 was _ruled_, but two
+questions the personal page (§ 7, 2026-09-23) had written back into § 1 were still open there:
+where in the header a signed-in person switches between the builder and their personal page,
+and whether the gallery stays the home of a signed-in visitor or the personal page becomes it.
+The user ruled that both belong to § 7 item 1, which already lists them, and closed § 1. § 1
+now reads `settled`; the header paragraph and item 3 point at § 7 item 1 instead of holding the
+questions. Work moves to § 7.
+
+### To apply
+
+- `builder/ui-spec.md` preamble, § 1 heading and opening, the header paragraph, item 3, § 7
+  item 1 — done 2026-09-26.
+- Nothing in `notes/wizard-flow.md`, `schema/v0.md` or the mockups.

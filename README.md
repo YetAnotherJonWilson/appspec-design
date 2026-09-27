@@ -10,18 +10,18 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-26._
+_Updated 2026-09-27._
 
-**Next action:** the two open points that reach back from § 7 into `builder/ui-spec.md` § 1:
-where in the header a signed-in person switches between the builder and their personal page,
-and whether the gallery stays the home of a signed-in visitor (§ 7 item 1). Every item of § 1,
-1 to 21, is ruled; once those two points are settled the topic closes when the user says close,
-then § 7 (scope accepted 2026-09-23), then §§ 2 to 5.
-Appendix B maps each item to its current mockup.
+**Next action:** `builder/ui-spec.md` § 7, the personal page, starting at item 1 (two spaces):
+where in the header a signed-in person switches between the builder and their personal page
+and what the switch is called; whether the gallery stays the home of a signed-in visitor or the
+personal page becomes it; what a person with no apps in either space sees. § 1 settled
+2026-09-26 with all twenty-one items ruled. After § 7 (scope accepted 2026-09-23), §§ 2 to 5.
+Appendix B maps each § 1 item to its current mockup.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: the spec (items 13 and 21
-ruled), `mockups/ui-11-notices.html` (new), the decisions log, the status log and this README. Example-run state: `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 1 settled), the
+decisions log, the status log and this README. Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5

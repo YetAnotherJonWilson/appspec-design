@@ -56,6 +56,15 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-26 (later) — § 1 of the UI spec settled; its two personal-page points moved to § 7
+
+With items 13 and 21 ruled, every § 1 item was ruled; the user moved the two questions the
+personal page had written back into § 1 (the header switch between the builder and the
+personal page; whether the gallery stays a signed-in visitor's home) to § 7 item 1 and closed
+§ 1. Spec preamble, § 1 heading and opening, the header paragraph, item 3 and § 7 item 1
+edited; decisions entry 2026-09-26 (later). Flow, schema and mockups untouched. Next: § 7 item
+1. Uncommitted, for the user.
+
 ### 2026-09-26 — Items 13 and 21 ruled: the notice elements and the error cases; drawn
 
 The user asked for a shared vocabulary of notices before ruling on item 13's error cases, so

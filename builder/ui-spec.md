@@ -5,16 +5,16 @@ any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`)
 only once a section is **settled**; nothing here is a task yet._
 
 **Where we are:** every topic has a scope list, accepted as drafted 2026-09-19 (§ 7's on
-2026-09-23). § 1's twenty items are written as current-state
-statements, each marked ruled, outline or not discussed, and are being worked through in order;
-Appendix B says where each is drawn. Work order: § 1, then § 7 (the personal page, the other
-mockup-led topic), then §§ 2 to 5. The round-by-round history lives in `notes/decisions.md`. A
-topic closes only when its list is checked off and the user says so.
+2026-09-23). § 1 is settled (2026-09-26): its twenty-one items are current-state statements,
+every one ruled, and Appendix B says where each is drawn. § 7's items are written the same way
+and are being worked through in order. Work order: § 7 (the personal page, the other mockup-led
+topic), then §§ 2 to 5. The round-by-round history lives in `notes/decisions.md`. A topic closes
+only when its list is checked off and the user says so.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
 
-## 1. What a user sees and does — `in progress` (reopened 2026-09-18)
+## 1. What a user sees and does — `settled` (2026-09-26)
 
 The screens, the order of questions, how the map and the dialog relate to each other, what a
 user can go back and change.
@@ -25,8 +25,8 @@ thin to build from), _not discussed_. Open points are written as questions. The 
 each ruling was reached is in `notes/decisions.md` (the Browser UI entries, 2026-09-13 onward)
 and `archive/status-log.md` (2026-09-12, second session). Where each item is drawn, and which
 mockup is current for it, is Appendix B. Rewritten in this form 2026-09-18; the
-list of items was drafted the same day and checked by the user on 2026-09-19 (accepted as drafted; may be amended as items are worked). The topic closes when every
-item is _ruled_ or moved to § 6 by the user, and the user says close.
+list of items was drafted the same day and checked by the user on 2026-09-19; item 21 was
+added 2026-09-26. Settled 2026-09-26 with every item _ruled_.
 
 **Across every screen.** The app's whole state is the AppSpec; there is no separate answer
 document. Answers are nodes in it and a requirement points at the answers it came from. The
@@ -35,9 +35,8 @@ right, the signed-in handle (or a sign-in button), the name of the current workf
 button (item 16), and a hamburger menu holding the project picker, save to PDS, export and open a file. For a person who continued
 without signing in, the project picker and save to PDS are disabled, with a short text on hover
 saying that these need a sign-in; export and open a file work as normal. Assumed, not ruled: on a touch screen, where
-there is no hover, the same text is reachable by tapping the disabled entry. Open since the
-personal page was added (§ 7, 2026-09-23): where in the header a signed-in person switches
-between the builder and their personal page (§ 7 item 1).
+there is no hover, the same text is reachable by tapping the disabled entry. Where the header
+carries the switch between the builder and the personal page is § 7 item 1.
 
 ### Screens
 
@@ -132,10 +131,9 @@ most recent first. Clicking a tile opens the workspace for that app. A small × 
 deletes the app after a confirm. Renaming happens in the workspace, since the name is an answer
 (items 15 and 17). Copying an app is not in the first version. "Open a file" follows the New app
 tile: it takes an exported AppSpec file (item 9) and opens the workspace on it as a new app in
-the repo, saved at once (item 10). It is a tile in the same style as New app; not drawn. Open
-since the personal page was added (§ 7, 2026-09-23): whether the gallery stays the home of a signed-in visitor or the
-personal page becomes it (§ 7 item 1); and a tile can also come from someone else's document
-(§ 7 item 6).
+the repo, saved at once (item 10). It is a tile in the same style as New app; not drawn.
+Whether the gallery stays the home of a signed-in visitor once the personal page exists is § 7
+item 1; a tile made from someone else's document is § 7 item 6.
 
 A person with exactly one app in the repo sees the gallery whenever a person with several
 would: it still offers the choice between that app and a new one. A person with no apps never
@@ -702,9 +700,10 @@ collected it, writing to their repo, with no address or handle of its own; the a
 copy is untouched.
 
 **1. Two spaces — outline.** After sign-in a person has the builder and the personal page. The
-header carries the switch between them. Open: where the switch sits and what it is called;
-whether the gallery (§ 1 item 3) stays the home of a signed-in visitor or the personal page
-becomes it; what a person with no apps in either space sees.
+header (§ 1, across every screen) carries the switch between them. Open, and owned here since
+§ 1 settled: where in the header the switch sits and what it is called; whether the gallery
+(§ 1 item 3) stays the home of a signed-in visitor or the personal page becomes it; what a
+person with no apps in either space sees.
 
 **2. The page itself — outline.** One tile per app the person uses, their own built apps and
 collected ones alike, each opening the app in place. Open: how own and collected apps are told
