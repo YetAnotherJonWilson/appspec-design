@@ -56,6 +56,22 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-28 — The landing ruled page-first (mockup 12 replaces 08's tour); look A chosen; § 7 item 1's open points listed
+
+The user asked to start over on what a first-time visitor should learn, how, and in what order.
+Mockup 12 drawn: an example person's public page as the first screen, a tour (the page, her
+repo, the dashboard, a collected app, how one app was made), then the opening question; the
+same page at rest as the stranger's view with a footer door. Ruled: the page ships in the same
+version as the builder (spec, roadmap C11 and mockup corrected); mockup 12 replaces mockup 08's
+tour, 08 kept for borrowing and a possible builder tour, its sign-in scenes still current; the
+tour shows the dashboard before sign-in; the question stays "What would you like to build?"
+("What will you build?" is LEGO Fortnite's tagline, not used); the footer is the stranger's door
+for now. § 7 item 1 now carries a numbered list of eight open points, with the opening question
+widened to the whole page (points 1, 2 and 4 share one answer) and sign-in-required raised.
+Three looks for the example page drawn in `mockups/looks/`; look A, editorial, chosen, B and C
+rejected. Decisions entry 2026-09-28. Flow and schema untouched. Next: fold look A into mockup
+12. Uncommitted, for the user.
+
 ### 2026-09-27 — The personal page reshaped: the home, two arrangements, viewer mode; § 7 now sixteen items
 
 Working § 7 item 1, the user asked what a signed-in person's home is. Ruled: the personal page

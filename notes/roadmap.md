@@ -392,7 +392,8 @@ layouts of a new view start identical (the mockup assumes so).
 
 ### C11. The personal page: the home of a signed-in person, where their apps run — `idea` (captured 2026-09-23; reshaped 2026-09-27; folds in the combine-apps direction captured 2026-09-17 out of the landing-page ruling)
 
-**Blocked on:** C4 step 5 (the browser UI) shipping single apps first; C9 for the layout of the
+**Blocked on:** C4 step 5 (the browser UI), which the page ships with, in the same version as the
+builder (the user, 2026-09-28); C9 for the layout of the
 panes; the read-side runtime (`big-picture.md` § 4.9) and the hosting offering (§ 4.10) for
 anything past static apps; C6 for private data on the page.
 

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Look B: playful poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik+Mono+One&family=Rubik:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root {
+    /* document chrome (same as the other mockups) */
+    --bg: #0c0c14; --paper: #16161f; --ink: #d8d8e4; --ink-2: #9a9ab0; --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14);
+    /* the poster */
+    --yolk: #ffd23f; --tomato: #ff4f2b; --cobalt: #1f3bff; --pink: #ff3fa4; --mint: #7cf5c8; --cream: #fff6e0; --tar: #141414;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
+    font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro, .notes { color: var(--ink-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro { margin-bottom: 1rem; }
+  .notes { margin-top: 0.8rem; }
+  .notes b { color: var(--ink); font-weight: 600; }
+
+  /* ---- the screen ---- */
+  .screen { width: 1280px; height: 720px; border: 1px solid var(--line); border-radius: 6px; position: relative; overflow: hidden;
+    font-family: 'Rubik', sans-serif; color: var(--tar); font-size: 0.8rem;
+    /* yellow paper with a printed halftone of dots */
+    background: radial-gradient(circle, rgba(20,20,20,0.13) 1.4px, transparent 1.6px) 0 0 / 14px 14px, var(--yolk); }
+
+  /* the wizard's own header, unchanged */
+  .hdr { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem; color: var(--ink);
+    background: var(--paper); position: relative; z-index: 5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.78rem; }
+  .hdr .name { font-weight: 600; }
+  .hdr .sp { flex: 1; }
+  .btn { display: inline-block; border: 1px solid var(--line-2); border-radius: 4px; color: var(--ink-2); background: none; padding: 0.15rem 0.5rem; font-size: 0.7rem; white-space: nowrap; }
+  .skip { font-size: 0.9rem; font-weight: 700; color: var(--bg); background: var(--sel); border: 1px solid var(--sel); border-radius: 6px;
+    padding: 0.35rem 1.1rem; box-shadow: 0 0 0 3px var(--sel-dim); }
+
+  /* ---- the person's strip: a poster headline ---- */
+  .who { position: absolute; left: 36px; right: 36px; top: 58px; height: 74px; display: flex; align-items: center; gap: 16px; }
+  .who .av { width: 62px; height: 62px; border-radius: 50%; flex: none; border: 4px solid var(--tar); box-shadow: 4px 4px 0 var(--tar);
+    background: conic-gradient(var(--tomato) 0 25%, var(--cobalt) 0 50%, var(--pink) 0 75%, var(--mint) 0); }
+  .who .nm { font-family: 'Bowlby One', sans-serif; font-size: 2.9rem; line-height: 1; letter-spacing: 0.5px; text-transform: uppercase;
+    color: var(--cream); -webkit-text-stroke: 2px var(--tar); text-shadow: 4px 4px 0 var(--tar); }
+  .who .hd { font-weight: 700; font-size: 0.95rem; background: var(--tar); color: var(--yolk); padding: 3px 10px; transform: rotate(-3deg); }
+  .who .sp { flex: 1; }
+  .who .seen { font-family: 'Caveat', cursive; font-size: 1.35rem; line-height: 1.1; color: var(--tar); transform: rotate(4deg); text-align: center; }
+  .who .seen::after { content: ''; display: block; height: 3px; margin-top: 2px; background: var(--tar); border-radius: 2px; transform: rotate(-2deg); }
+
+  /* ---- shared app frame: thick border, hard shadow, a slight tilt ---- */
+  .app { position: absolute; top: 152px; height: 500px; border: 4px solid var(--tar); box-shadow: 9px 9px 0 var(--tar); overflow: visible; }
+  .app .inner { height: 100%; overflow: hidden; }
+
+  /* === app 1: Favorite bands. Warm: tomato and cream, huge ranking numbers === */
+  #a1 { left: 40px; width: 380px; background: var(--cream); transform: rotate(-2.2deg); z-index: 2; }
+  #a1 .ttl { background: var(--tomato); color: var(--cream); font-family: 'Bowlby One', sans-serif; font-size: 1.9rem; line-height: 1;
+    padding: 22px 20px 20px; border-bottom: 4px solid var(--tar); text-transform: uppercase; }
+  #a1 .ttl small { display: block; font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 3px; margin-top: 6px; color: var(--yolk); }
+  #a1 ol { list-style: none; padding: 6px 18px 0; }
+  #a1 li { display: grid; grid-template-columns: 78px 1fr; align-items: center; column-gap: 8px; padding: 6px 0; border-bottom: 3px dashed rgba(255,79,43,0.45); }
+  #a1 li:last-child { border-bottom: 0; }
+  #a1 .n { font-family: 'Bowlby One', sans-serif; font-size: 4.6rem; line-height: 0.95; color: var(--tomato); -webkit-text-stroke: 2px var(--tar); text-align: center; }
+  #a1 li:first-child .n { color: var(--yolk); }
+  #a1 .g { font-weight: 900; font-size: 1.35rem; line-height: 1.1; }
+  #a1 .m { font-weight: 500; font-size: 0.8rem; color: #9a3b22; margin-top: 2px; }
+
+  /* === app 2: Reading log. Cool: cobalt and mint, calm, a bit bookish === */
+  #a2 { left: 438px; width: 404px; top: 170px; height: 478px; background: var(--cobalt); color: var(--cream); transform: rotate(1.4deg); z-index: 1;
+    font-family: 'Space Grotesk', sans-serif; border-radius: 22px; box-shadow: 9px 9px 0 var(--tar); }
+  #a2 .inner { border-radius: 18px; padding: 22px 30px; }
+  #a2 .ttl { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2rem; line-height: 1; color: var(--mint); letter-spacing: -1px; }
+  #a2 .pub { display: inline-block; margin-top: 8px; font-size: 0.72rem; font-weight: 500; border: 2px solid var(--mint); color: var(--mint); border-radius: 999px; padding: 1px 10px; }
+  #a2 .book { display: grid; grid-template-columns: 46px 1fr; gap: 14px; margin-top: 20px; align-items: start; }
+  #a2 .cv { height: 66px; border-radius: 3px 8px 8px 3px; border: 3px solid var(--tar); box-shadow: 3px 3px 0 var(--tar); }
+  #a2 .cv.c1 { background: var(--mint); }
+  #a2 .cv.c2 { background: #b8c4ff; }
+  #a2 .cv.c3 { background: var(--cream); }
+  #a2 .g { font-weight: 700; font-size: 1.08rem; line-height: 1.2; }
+  #a2 .m { font-size: 0.8rem; color: #c9d2ff; margin-top: 2px; }
+  #a2 .stars { color: var(--mint); font-size: 1.15rem; letter-spacing: 3px; margin-top: 2px; }
+  #a2 .stars .off { color: rgba(124,245,200,0.28); }
+
+  /* === app 3: Upcoming shows. Loud: hot pink, black, ticket stubs and stickers === */
+  #a3 { left: 852px; width: 392px; top: 146px; height: 508px; background: var(--pink); transform: rotate(-1deg); z-index: 3; }
+  #a3 .inner { padding: 16px 18px; }
+  #a3 .ttl { font-family: 'Rubik Mono One', sans-serif; font-size: 1.6rem; line-height: 1.05; color: var(--tar); text-transform: uppercase; }
+  #a3 .ttl span { background: var(--tar); color: var(--pink); padding: 0 6px; }
+  #a3 .tix { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+  #a3 .tk { position: relative; display: grid; grid-template-columns: 1fr 84px; background: var(--cream); border: 3px solid var(--tar); min-height: 88px; }
+  #a3 .tk:nth-child(2) { transform: rotate(1.3deg); }
+  #a3 .tk .l { padding: 10px 12px; border-right: 3px dashed var(--tar); }
+  #a3 .tk .g { font-family: 'Rubik Mono One', sans-serif; font-size: 0.98rem; line-height: 1.15; }
+  #a3 .tk .m { font-weight: 700; font-size: 0.82rem; margin-top: 6px; }
+  #a3 .tk .r { display: flex; align-items: center; justify-content: center; background: var(--tar); }
+  /* the stickers */
+  .stk { font-family: 'Bowlby One', sans-serif; font-size: 0.95rem; text-transform: uppercase; width: 66px; height: 66px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; border: 3px solid var(--tar); box-shadow: 0 0 0 3px var(--cream); }
+  .stk.go { background: var(--yolk); color: var(--tar); transform: rotate(-12deg); }
+  .stk.maybe { background: var(--mint); color: var(--tar); transform: rotate(9deg); font-size: 0.82rem; }
+  /* made-by badge: a star-burst sticker slapped over the corner */
+  .made { position: absolute; right: 44px; bottom: -14px; width: 164px; height: 164px; z-index: 4; transform: rotate(10deg);
+    display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 900; font-size: 0.8rem; line-height: 1.15; color: var(--tar);
+    background: var(--yolk);
+    clip-path: polygon(50% 0%, 61% 13%, 78% 7%, 81% 24%, 98% 28%, 90% 44%, 100% 58%, 85% 67%, 88% 85%, 70% 84%, 60% 100%, 48% 88%, 33% 98%, 28% 81%, 10% 80%, 15% 63%, 0% 50%, 14% 38%, 8% 20%, 26% 18%, 32% 2%); }
+  .made span { display: block; padding: 0 20px; }
+  .made b { display: block; font-family: 'Caveat', cursive; font-size: 1.2rem; line-height: 1; font-weight: 700; margin-top: 2px; }
+
+  /* ---- footer strip, printed like a poster's small print ---- */
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: var(--tar); color: var(--yolk); display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; z-index: 6; }
+  .foot u { text-decoration-thickness: 2px; text-underline-offset: 3px; color: var(--cream); }
+</style>
+</head>
+<body>
+<h1>Look B — playful poster</h1>
+<div class="intro">This is Maya's public page from mockup 12, with the same three apps and the same words, drawn as if people had made them their own way. The page looks like a gig poster: loud colors, thick black lines, hand-placed pieces. Only the wizard's dark header bar at the top stays as it is.</div>
+
+<div class="screen">
+  <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn">Sign in</span><span class="skip">Make your own page</span></div>
+
+  <div class="who">
+    <div class="av"></div>
+    <span class="nm">Maya Lindqvist</span>
+    <span class="hd">@maya.example.social</span>
+    <span class="sp"></span>
+    <span class="seen">Public page · anyone can see this</span>
+  </div>
+
+  <!-- warm: her ranked bands -->
+  <div class="app" id="a1"><div class="inner">
+    <div class="ttl">Favorite bands</div>
+    <ol>
+      <li><span class="n">1</span><div><div class="g">Stereolab</div><div class="m">since 2019</div></div></li>
+      <li><span class="n">2</span><div><div class="g">Broadcast</div><div class="m">since 2021</div></div></li>
+      <li><span class="n">3</span><div><div class="g">Cate Le Bon</div><div class="m">since 2023</div></div></li>
+      <li><span class="n">4</span><div><div class="g">Arthur Russell</div><div class="m">since 2024</div></div></li>
+    </ol>
+  </div></div>
+
+  <!-- cool: her reading log -->
+  <div class="app" id="a2"><div class="inner">
+    <div class="ttl">Reading log</div>
+    <span class="pub">public</span>
+    <div class="book"><div class="cv c1"></div><div><div class="g">The Left Hand of Darkness</div><div class="m">finished last week</div><div class="stars">★★★★★</div></div></div>
+    <div class="book"><div class="cv c2"></div><div><div class="g">Piranesi</div><div class="m">reading now</div><div class="stars">★★★★<span class="off">★</span></div></div></div>
+    <div class="book"><div class="cv c3"></div><div><div class="g">A Field Guide to Getting Lost</div><div class="m">finished in July</div><div class="stars">★★★★<span class="off">★</span></div></div></div>
+  </div></div>
+
+  <!-- loud: shows, made by someone else -->
+  <div class="app" id="a3"><div class="inner">
+    <div class="ttl">Upcoming <span>shows</span></div>
+    <div class="tix">
+      <div class="tk"><div class="l"><div class="g">Cate Le Bon</div><div class="m">Thu 8 Oct · Union Chapel</div></div><div class="r"><span class="stk go">going</span></div></div>
+      <div class="tk"><div class="l"><div class="g">Stereolab</div><div class="m">Sat 24 Oct · Roundhouse</div></div><div class="r"><span class="stk go">going</span></div></div>
+      <div class="tk"><div class="l"><div class="g">Kelly Lee Owens</div><div class="m">Fri 13 Nov · EartH</div></div><div class="r"><span class="stk maybe">maybe</span></div></div>
+    </div>
+  </div>
+    <div class="made"><span>made by<b>@tomas.<br>example.social</b></span></div>
+  </div>
+
+  <div class="foot">Made on AppSpec wizard ·&nbsp;<u>Make your own page</u></div>
+</div>
+
+<div class="notes"><b>What this look is going for.</b> A page that feels hand-made and joyful, like a gig poster stuck on a wall, so a visitor sees at once that a page here can look like anything and nothing like the wizard. What changes from mockup 12: the layout (the three apps are tilted, overlap a little, and sit at slightly different heights instead of in a neat row), the type (a chunky poster face for the name and headings, a friendly round sans for the rest, a handwritten note for "anyone can see this"), the color (yellow dotted paper, with tomato, cobalt, hot pink and mint, all edged in thick black with hard shadows), and each app's own styling: the bands app is warm, with huge ranking numbers; the reading log is cool and calm, with rounded corners, book covers and a cleaner sans; the shows app is loud, with ticket stubs, round "going" and "maybe" stickers, and a star-burst "made by" badge slapped on at the bottom. The header bar is the only part left as it was.</div>
+</body>
+</html>

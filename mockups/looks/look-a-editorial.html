@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Look A, editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+  /* ---- the document around the screen: same muted style as the other mockups ---- */
+  :root {
+    --bg: #0c0c14; --paper: #16161f; --fill: #1e1e2a; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14);
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
+    font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro, .notes { color: var(--ink-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro { margin-bottom: 1rem; }
+  .notes { margin-top: 0.8rem; }
+  .notes b { color: var(--ink); font-weight: 600; }
+
+  /* ---- the screen ---- */
+  .screen { width: 1280px; height: 720px; border: 1px solid var(--line); border-radius: 6px;
+    position: relative; overflow: hidden; }
+
+  /* the wizard's header bar, unchanged from mockup 12 */
+  .hdr { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem;
+    color: var(--ink); background: var(--paper); font-size: 0.78rem; position: relative; z-index: 3; }
+  .hdr .name { font-weight: 600; }
+  .hdr .sp { flex: 1; }
+  .hdr .btn { display: inline-block; border: 1px solid var(--line-2); border-radius: 4px; padding: 0.15rem 0.5rem; background: none;
+    color: var(--ink-2); font-size: 0.7rem; white-space: nowrap; }
+  .hdr .skip { font-size: 0.9rem; font-weight: 700; color: var(--bg); background: var(--sel); border: 1px solid var(--sel); border-radius: 6px;
+    padding: 0.35rem 1.1rem; box-shadow: 0 0 0 3px var(--sel-dim); }
+
+  /* ---- Maya's page: the editorial look ---- */
+  .page {
+    --p-paper: #f5f1e8;   /* warm uncoated stock */
+    --p-ink: #1b1a17;     /* near-black */
+    --p-ink-2: #6f695f;   /* warm gray */
+    --p-rule: #cfc7b8;    /* hairline */
+    --p-accent: #c8412a;  /* vermilion, used sparingly */
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'IBM Plex Mono', Menlo, monospace;
+    position: absolute; inset: 44px 0 0 0; background: var(--p-paper); color: var(--p-ink);
+    padding: 0 72px; font-family: var(--sans);
+  }
+
+  /* masthead: the name strip, set like a magazine flag */
+  .mast { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 44px 0 16px; border-bottom: 1px solid var(--p-ink); }
+  .mast .kick { font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--p-ink-2); margin-bottom: 4px; }
+  .mast .nm { font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: 0.95; letter-spacing: -0.02em;
+    font-variation-settings: 'opsz' 72; }
+  .mast .nm i { font-weight: 300; }
+  .mast .meta { text-align: right; font-size: 12px; color: var(--p-ink-2); line-height: 1.6; }
+  .mast .meta .hd { color: var(--p-ink); font-weight: 500; }
+  .mast .meta .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--p-accent); margin-right: 6px; vertical-align: 1px; }
+  .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
+
+  /* the three apps, on an asymmetric 12-column grid */
+  .spread { display: grid; grid-template-columns: 5.2fr 3fr 3.8fr; column-gap: 0; margin-top: 34px; height: 420px; }
+  .spread > section { padding: 0 32px; border-left: 1px solid var(--p-rule); }
+  .spread > section:first-child { padding-left: 0; border-left: 0; }
+  .spread > section:last-child { padding-right: 0; }
+
+  /* app 1: Favorite bands. Big numerals, a ranked list set like a chart in a music monthly */
+  .bands h2 { margin-bottom: 18px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 30px; line-height: 1; letter-spacing: -0.01em; }
+  .bands .dek { font-size: 12px; color: var(--p-ink-2); margin: 6px 0 14px; }
+  .bands ol { list-style: none; padding: 0; }
+  .bands li { display: grid; grid-template-columns: 74px 1fr auto; align-items: baseline; padding: 6px 0 8px; border-top: 1px solid var(--p-rule); }
+  .bands li:first-child { border-top: 1px solid var(--p-ink); }
+  .bands .n { font-family: var(--serif); font-weight: 300; font-size: 60px; line-height: 1; font-variant-numeric: lining-nums;
+    font-variation-settings: 'opsz' 72; color: var(--p-ink); }
+  .bands li:first-child .n { color: var(--p-accent); }
+  .bands .g { font-family: var(--serif); font-size: 26px; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; }
+  .bands .m { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-ink-2); white-space: nowrap; }
+  .bands .m b { font-family: var(--serif); font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--p-ink); margin-left: 4px; }
+
+  /* app 2: Reading log. Narrow, pushed lower, set like a column of short reviews */
+  .reading { padding-top: 64px !important; }
+  .reading h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); }
+  .reading article { padding: 14px 0 13px; border-bottom: 1px solid var(--p-rule); }
+  .reading .t { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.15; font-weight: 400; }
+  .reading .stars { display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.22em; color: var(--p-accent); }
+  .reading .stars s { text-decoration: none; color: var(--p-rule); }
+  .reading .st { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 2px; }
+  .reading .st.now { color: var(--p-ink); font-weight: 500; }
+  .reading .st.now::before { content: ""; display: inline-block; width: 14px; height: 1px; background: var(--p-ink); vertical-align: 3px; margin-right: 6px; }
+
+  /* app 3: Upcoming shows. A listings box: tinted panel, mono dates, like a gig guide pasted in */
+  .shows { display: flex; flex-direction: column; }
+  .shows .box { background: #ebe4d6; padding: 18px 22px 16px; border-top: 6px solid var(--p-ink); }
+  .shows h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -0.015em;
+    font-variation-settings: 'opsz' 40; }
+  .shows .by { font-family: var(--mono); font-size: 10.5px; color: var(--p-ink-2); margin: 6px 0 12px; }
+  .shows .by span { color: var(--p-accent); }
+  .shows .gig { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: start; padding: 11px 0; border-top: 1px dashed #b9ae99; }
+  .shows .d { font-family: var(--mono); text-align: center; line-height: 1; border: 1px solid var(--p-ink); padding: 5px 0 6px; background: var(--p-paper); }
+  .shows .d .dd { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; font-variation-settings: 'opsz' 60; }
+  .shows .d .wk { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; color: var(--p-ink-2); }
+  .shows .d .mo { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+  .shows .a { font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.15; }
+  .shows .v { display: block; font-size: 12px; color: var(--p-ink-2); margin-top: 3px; }
+  .shows .rs { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; margin-top: 3px;
+    background: var(--p-ink); color: var(--p-paper); }
+  .shows .rs.maybe { background: none; color: var(--p-ink); border: 1px solid var(--p-ink); padding: 1px 6px; }
+
+  /* colophon */
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 0; height: 46px; display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--p-ink); font-size: 11.5px; color: var(--p-ink-2); }
+  .foot .mk { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--p-ink); }
+  .foot u { text-decoration-color: var(--p-accent); text-underline-offset: 3px; text-decoration-thickness: 1px; color: var(--p-ink); }
+  .foot .folio { font-family: var(--serif); font-size: 13px; letter-spacing: 0.1em; }
+</style>
+</head>
+<body>
+<h1>Look A — editorial</h1>
+<div class="intro">
+  <p>The same example public page as mockup 12, with the same person, the same three apps and the same words, drawn in a look that owes nothing to the wizard:
+  a light, type-led page like a small magazine or a designer's personal site. Only the wizard's header bar across the top is kept as it is.
+  This is one of several looks drawn to be set side by side.</p>
+</div>
+
+<div class="screen">
+  <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn">Sign in</span><span class="skip">Make your own page</span></div>
+
+  <div class="page">
+    <header class="mast">
+      <div>
+        <div class="nm">Maya <i>Lindqvist</i></div>
+      </div>
+      <div class="meta">
+        <div class="hd">@maya.example.social</div>
+        <div><span class="dot"></span>Public page · anyone can see this</div>
+      </div>
+    </header>
+    <div class="sub-rule"></div>
+
+    <div class="spread">
+      <!-- app 1: her own, wide -->
+      <section class="bands">
+        <h2>Favorite bands</h2>
+        <ol>
+          <li><span class="n">1</span><span class="g">Stereolab</span><span class="m">since<b>2019</b></span></li>
+          <li><span class="n">2</span><span class="g">Broadcast</span><span class="m">since<b>2021</b></span></li>
+          <li><span class="n">3</span><span class="g">Cate Le Bon</span><span class="m">since<b>2023</b></span></li>
+          <li><span class="n">4</span><span class="g">Arthur Russell</span><span class="m">since<b>2024</b></span></li>
+        </ol>
+      </section>
+
+      <!-- app 2: her own, narrow and set lower -->
+      <section class="reading">
+        <h2>Reading log</h2>
+        <article><div class="t">The Left Hand of Darkness</div><span class="stars">★★★★★</span><span class="st">finished last week</span></article>
+        <article><div class="t">Piranesi</div><span class="stars">★★★★<s>★</s></span><span class="st now">reading now</span></article>
+        <article><div class="t">A Field Guide to Getting Lost</div><span class="stars">★★★★<s>★</s></span><span class="st">finished in July</span></article>
+      </section>
+
+      <!-- app 3: picked up from someone else -->
+      <section class="shows">
+        <div class="box">
+          <h2>Upcoming shows</h2>
+          <div class="by">made by <span>@tomas.example.social</span></div>
+          <div class="gig"><span class="d"><span class="wk">Thu</span><span class="dd">8</span><span class="mo">Oct</span></span><span><span class="a">Cate Le Bon</span><span class="v">Union Chapel</span></span><span class="rs">going</span></div>
+          <div class="gig"><span class="d"><span class="wk">Sat</span><span class="dd">24</span><span class="mo">Oct</span></span><span><span class="a">Stereolab</span><span class="v">Roundhouse</span></span><span class="rs">going</span></div>
+          <div class="gig"><span class="d"><span class="wk">Fri</span><span class="dd">13</span><span class="mo">Nov</span></span><span><span class="a">Kelly Lee Owens</span><span class="v">EartH</span></span><span class="rs maybe">maybe</span></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <span><span class="mk">Made on AppSpec wizard</span> · <u>Make your own page</u></span>
+    </footer>
+  </div>
+</div>
+
+<div class="notes"><b>What this look is going for.</b> A page that reads like it was set by someone who cares about type: warm off-white paper, a serif for names and titles paired with a plain sans for small labels,
+hairline rules instead of boxes, and wide margins. The palette is near-black, a warm gray and one vermilion accent. What is varied on purpose: the layout is uneven (a wide ranked list at left,
+a narrow reading column set lower in the middle, a shaded listings box at right), and each app has its own styling. The bands list uses big light numerals like a chart in a music monthly;
+the reading log is a column of short italic titles with red stars; the shows app, picked up from someone else, looks like a gig guide pasted onto the page, with boxed dates and a typewriter face.
+The name strip becomes a masthead and the footer a colophon.</div>
+</body>
+</html>

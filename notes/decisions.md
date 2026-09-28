@@ -126,6 +126,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-26 — Browser UI: seven notice elements, two new (the card in place, the banner), and every error case assigned to one; no toasts; Retry after a partial deploy resumes from the failed step; items 13 and 21 ruled
 - 2026-09-26 (later) — Browser UI: § 1 settled with all twenty-one items ruled; the two header and gallery points the personal page raised now belong to § 7 item 1
 - 2026-09-27 — The personal page is the home: two arrangements of working apps (public page in viewer mode, private dashboard in full), one bundle told its subject by the page, the gallery becomes arrange mode; private data ruled in three parts (per data type, PDS checked per person at sign-in, loud refusal); § 7 reshaped to fifteen items
+- 2026-09-28 — The personal page ships in the same version as the builder; the landing reopened under § 7 item 1 with a page-first mockup (12) beside the tour (08); mockup 12 replaces 08's tour as the landing; the dashboard is shown before sign-in; the question stays, "What would you like to build?"; the footer is the stranger's door for now; the example page's look is A, editorial, of three drawn; the opening question widened to the whole page and sign-in-required raised as open points
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6493,3 +6494,47 @@ items in all.
 - `notes/roadmap.md` C11 — done 2026-09-27.
 - Nothing in `notes/wizard-flow.md`, `schema/v0.md` or the mockups; a viewer-mode runtime
   setting will reach the schema only when § 7 item 5 is ruled.
+
+## 2026-09-28 — The personal page ships with the builder; the landing reopened under § 7 item 1, with a page-first mockup beside the tour
+
+Taking up § 7 item 1's landing question, the user asked to start over on what a first-time
+visitor should learn, how, and in what order, rather than amend the ruled tour. Assessment: the
+current tour (mockup 08) shows the builder and says how it works, but not what a person ends up
+with or that apps can be picked up from others; with the page as the front door, the outcome
+should come first. A competing drawing, `mockups/ui-12-landing-page-first.html`, was drafted:
+an example person's public page as the first screen, a tour lighting the page, her repo, the
+dashboard, a collected app and how one app was made, then the opening question; and the same
+page at rest as what a stranger sees on any real public page, with a footer line as the door in.
+
+Ruled by the user: the personal page ships in the same version as the builder, not after it.
+The spec, roadmap C11 and the mockup's notes said it came later and were corrected; the
+gallery is no longer described as an interim home.
+
+Ruled by the user on the mockup's open points, first given as current thinking and then
+confirmed as rulings the same day, each at its own width: the tour shows the dashboard before
+sign-in; the opening question stays, worded "What would you like to build?" ("What will you
+build?" was checked the same day: it is LEGO Fortnite's tagline, so by the user's rule it is not
+used, and the mockup's card was changed back); the footer line is the stranger's door, for now,
+with the thought that removing it could one day be part of a paid offering. Then, the user
+pointing out that the new landing replaces the old, ruled: mockup 12 stands for the landing, and
+mockup 08's tour of the workspace is replaced, kept for borrowing parts and for a possible
+separate first-time tour of the builder itself (a thought, not ruled); its sign-in scenes stay
+current for § 1 item 2. Appendix B updated; the § 1 item 1 text itself waits for item 16's pass.
+
+Later the same day the user set the direction for finishing mockup 12 and raised three things,
+all recorded in § 7 item 1's numbered list of open points (eight in all): the opening question
+now means the whole page, public side, dashboard, and apps to build or adopt, not one app, so
+the answer box, its placeholders and the assumption that building an app comes next all change
+(point 2; points 1, 2 and 4 share one answer); whether sign-in is required at all, with two
+options, required because a page makes no sense without a repo, or the browser-storage builder
+kept for people who do not sign in and offered up front (point 4); and the look of the example
+page, which as drawn wears the wizard's own style (point 8). For the look, three versions were
+drawn in `mockups/looks/`, the same page, apps and words at rest with the wizard's header bar
+kept: A editorial, B playful poster, C minimal personal site. Ruled: look A. B and C rejected.
+Next is folding look A into mockup 12.
+
+### To apply
+
+- `builder/ui-spec.md` § 7 header and item 1, Appendix B rows for `ui-12` and `ui-08` and § 1 item 1's row — done 2026-09-28.
+- `notes/roadmap.md` C11 blocked-on line — done 2026-09-28.
+- `mockups/ui-12-landing-page-first.html` notes and the card's heading — done 2026-09-28.

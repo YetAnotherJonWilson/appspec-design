@@ -10,17 +10,19 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-27._
+_Updated 2026-09-28._
 
-**Next action:** `builder/ui-spec.md` § 7, the personal page (reshaped 2026-09-27: the page is a
-signed-in person's home, with a public page and a private dashboard; the builder is a tool opened
-from it). Sixteen items; item 12 ruled. Start at item 1 with the landing question it carries (what
-a first-time visitor sees), then items 1 to 15 in order; item 16 lists the § 1 changes applied in
-one pass after items 1 and 6. After § 7, §§ 2 to 5.
+**Next action:** fold look A (`mockups/looks/look-a-editorial.html`, chosen 2026-09-28) into
+`mockups/ui-12-landing-page-first.html`, the ruled landing: the example page in every tour scene,
+the dashboard scene included. Then `builder/ui-spec.md` § 7 item 1's numbered open points: 1, 2
+and 4 in one sitting (the widened opening question, where a new person lands, whether sign-in is
+required), then 3, 5, 6, 7. Then § 7 items 2 to 15; item 16's § 1 pass after items 1 and 6. After
+§ 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 reshaped),
-roadmap C11, the decisions log and this README. Example-run state: `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 item 1,
+Appendix B), roadmap C11, the decisions log, this README, mockup 12 and `mockups/looks/`.
+Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5
