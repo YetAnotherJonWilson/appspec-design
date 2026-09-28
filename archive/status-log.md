@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-27 — The personal page reshaped: the home, two arrangements, viewer mode; § 7 now sixteen items
+
+Working § 7 item 1, the user asked what a signed-in person's home is. Ruled: the personal page
+is the home and the builder a tool opened from it; the page has a public page (apps in viewer
+mode, no session, the owner as subject supplied by the page at load) and a private dashboard
+(apps in full); the list of built and collected apps is the dashboard's arrange mode, which the
+gallery becomes; the combined page is an arrangement. Private data ruled in three parts (per
+data type; the PDS checked per person at sign-in; loud refusal without Spaces). § 7 rewritten to
+sixteen items, with item 16 holding the six § 1 points the shape touches (the landing and
+Generate reopened under § 7 items 1 and 6; § 1 amended in one pass after both are ruled).
+Roadmap C11 rewritten in place; § 1 item 3 and the header paragraph point at § 7. Decisions
+entry 2026-09-27. Flow, schema and mockups untouched. Next: the landing question under § 7
+item 1. Uncommitted, for the user.
+
 ### 2026-09-26 (later) — § 1 of the UI spec settled; its two personal-page points moved to § 7
 
 With items 13 and 21 ruled, every § 1 item was ruled; the user moved the two questions the

@@ -35,8 +35,8 @@ right, the signed-in handle (or a sign-in button), the name of the current workf
 button (item 16), and a hamburger menu holding the project picker, save to PDS, export and open a file. For a person who continued
 without signing in, the project picker and save to PDS are disabled, with a short text on hover
 saying that these need a sign-in; export and open a file work as normal. Assumed, not ruled: on a touch screen, where
-there is no hover, the same text is reachable by tapping the disabled entry. Where the header
-carries the switch between the builder and the personal page is § 7 item 1.
+there is no hover, the same text is reachable by tapping the disabled entry. The way back from the
+builder to the personal page, which the header carries, is § 7 item 1.
 
 ### Screens
 
@@ -132,8 +132,9 @@ deletes the app after a confirm. Renaming happens in the workspace, since the na
 (items 15 and 17). Copying an app is not in the first version. "Open a file" follows the New app
 tile: it takes an exported AppSpec file (item 9) and opens the workspace on it as a new app in
 the repo, saved at once (item 10). It is a tile in the same style as New app; not drawn.
-Whether the gallery stays the home of a signed-in visitor once the personal page exists is § 7
-item 1; a tile made from someone else's document is § 7 item 6.
+The gallery is the home of a signed-in person until the personal page (§ 7) is built; then it
+becomes the arrange mode of that page (§ 7 item 6) and everything ruled here carries over. A
+tile made from someone else's document is § 7 item 11.
 
 A person with exactly one app in the repo sees the gallery whenever a person with several
 would: it still offers the choice between that app and a new one. A person with no apps never
@@ -683,40 +684,106 @@ either.
   redo of every change, one step per answer, edit, delete or applied text, with the delete
   confirm then in question.
 
-## 7. The personal page — `in progress` (drafted 2026-09-23)
+## 7. The personal page — `in progress` (drafted 2026-09-23; reshaped 2026-09-27)
 
-The second space a signed-in person has, beside the builder: the page that holds the apps they
-use, their own and ones they collected from other people. Roadmap C11 holds the direction and
-its open questions; this section holds the screens. Same form as § 1: present tense, each item
-_ruled_, _outline_ or _not discussed_, open points as questions, drawings in Appendix B. The
-list of items was drafted and accepted by the user on 2026-09-23 (may be amended as items are
-worked). The topic closes when every item is _ruled_ or moved to § 6 by the user, and the user
-says close. Nothing here is built before § 1's single apps ship.
+The home of a signed-in person, and the place their apps run. Roadmap C11 holds the direction
+and its open questions; this section holds the screens. Same form as § 1: present tense, each
+item _ruled_, _outline_ or _not discussed_, open points as questions, drawings in Appendix B. The
+list of items was drafted and accepted by the user on 2026-09-23 and amended on 2026-09-27, when
+the user set the shape below; items 1, 2, 5, 7, 12 and 16 are new or recast by that amendment,
+and the old combined-page item is folded into items 3 and 7. The topic closes when every item is
+_ruled_ or moved to § 6 by the user, and the user says close. Nothing here is built before § 1's
+single apps ship.
 
-**Across the page.** The page is the runtime for every app on it: each app is the same static
-bundle a deployed app is, served from a path under the wizard's origin and given a session by
-the page. Apps hosted elsewhere are not on the page. A collected app runs as the person who
-collected it, writing to their repo, with no address or handle of its own; the author's deployed
-copy is untouched.
+**Across the page.** After sign-in the personal page is home; the builder is a tool opened from
+it for one app at a time. The page has two arrangements of working apps, composed by the person
+from one pool, their own built apps and apps collected from the library:
 
-**1. Two spaces — outline.** After sign-in a person has the builder and the personal page. The
-header (§ 1, across every screen) carries the switch between them. Open, and owned here since
-§ 1 settled: where in the header the switch sits and what it is called; whether the gallery
-(§ 1 item 3) stays the home of a signed-in visitor or the personal page becomes it; what a
-person with no apps in either space sees.
+- The *dashboard*, seen only by the person, signed in. Every app on it runs in full, as the
+  person, reading and writing their repo. It holds apps that show data the person keeps to
+  themselves, apps that are simply more useful here than in public (a weather app), and the
+  editing side of what the public page shows (the favorite bands list is changed here).
+- The *public page*, at an address of its own, seen by anyone. Every app on it runs in viewer
+  mode (item 5): no session, reads only, the owner as its subject, showing the owner's public
+  records and other public data live from the PDS.
 
-**2. The page itself — outline.** One tile per app the person uses, their own built apps and
-collected ones alike, each opening the app in place. Open: how own and collected apps are told
-apart, if at all; the order of tiles; whether the page opens on the tiles or on the last app
-used; what an app looks like opened inside the page (full width, or the page's chrome around it).
+One app can sit on both: the same favorite bands list, editable on the dashboard and read-only
+on the public page. Two or three apps side by side in panes, the desktop-shaped page the landing
+page's ring pictures, is what an arrangement is; there is no separate combined page.
 
-**3. Collecting an app — not discussed.** A person finds an app in the library and adds it to
-their page. Collecting stores a reference to the author's document, not a copy (the version
-ruling, item 5). Open: where the library is browsed from (the page, the builder, both); what the
-library entry shows before collecting (the author, a picture, the permissions it will ask for);
-whether an app can be collected from a link.
+The page is the runtime for every app on it: each app is the same static bundle a deployed app
+is, served from a path under the wizard's origin, and told by the page who it runs for, through
+a session on the dashboard and through a supplied subject on the public page. Apps hosted
+elsewhere are not on the page. A collected app runs as the person who collected it, writing to
+their repo, with no address or handle of its own; the author's deployed copy is untouched.
 
-**4. Sign-in and permissions for a collected app — outline.** One sign-in covers the page. Each
+Until this section is built, the gallery (§ 1 item 3) is the home of a signed-in person. When
+it is built, the gallery becomes the dashboard's arrange mode (item 6), and the gallery's ruled
+behaviors carry over with it.
+
+**1. Home and the builder — outline.** The dashboard is what a signed-in person lands on, and
+the landing tour is never shown to them. The builder opens from the arrange mode (item 6): from
+an own app's tile, or from New app and Open a file. The builder's header carries a way back to
+the page at the left, in place of a switch between spaces. Open: what that way back is called
+and looks like; whether the framing and name cards after New app sit over the muted dashboard
+as they sat over the muted gallery; whether a person with exactly one app still lands on the
+dashboard rather than in the app.
+
+**2. The two arrangements and the switch between them — outline.** The page's header carries
+the switch between the dashboard and the public page, and the public page can be seen as a
+visitor sees it. Open: what each arrangement is called to the person ("dashboard" and "public
+page" are working names, as is "personal page"); where the switch sits; whether a person can
+have no public page at all.
+
+**3. The dashboard — outline.** Working apps in panes, each a whole app or one of its views,
+run in full as the signed-in person. Open: the layout of the panes (waits on roadmap C9); the
+order of panes; whether the dashboard opens on the panes or on the last app used; what an app
+looks like opened alone (full width, or the page's chrome around it); whether a pane can be one
+view of an app rather than the whole app.
+
+**4. The public page — outline.** The page rendered without a session at an address of its own.
+Only apps that can run in viewer mode can be placed on it (item 6 enforces that when placing),
+each showing the owner's public records and other public data; nothing writes. Open: the
+address, presumably under the person's handle; whether a visitor who is themselves signed in to
+the wizard sees anything more than a stranger does; what a visitor sees when an app on the page
+cannot load.
+
+**5. Viewer mode — not discussed.** An app running with no session and no writes, for a subject
+the page hands it when it loads, so the bundle is generated once and never carries a DID of its
+own. The same bundle runs as a deployed app under its author, on the dashboard under the
+collector's session, and on the public page for whichever owner the page names. Open: how the
+page hands the subject to the app (a setting the bundle reads from the page that loads it is the
+lean, not decided); what each component does when writes are gone (hidden, disabled, or shown
+as a visitor would see it, which § 1's DQ-36 audience rule already partly answers); which apps
+qualify (those whose reads are all public, and whether the AppSpec declares that or the page
+derives it); whether viewer mode is also useful outside the page, as a deployed app's visitor
+view.
+
+**6. Arrange mode: choosing and placing apps — outline.** Where a person composes both
+arrangements from everything they have: one tile per app, own built apps and collected ones
+alike, each placeable on the dashboard, the public page, both, or neither. New app and Open a
+file are tiles here, as they were in the gallery. An own app's tile carries "Edit in builder"
+and the gallery's × (delete after a confirm); a collected app's tile carries the pin switch
+(item 10) and "make my own copy in the builder" (item 11). Open: whether one arrange mode
+serves both arrangements or each has its own; how own and collected apps are told apart; the
+order of tiles (the gallery's most-recently-changed first is the starting point); what an app
+that cannot run in viewer mode shows when the person tries to place it on the public page.
+
+**7. Where the arrangements are stored — not discussed.** Both arrangements need to be stored
+somewhere the public page can render from without a server of the wizard's own. Open: whether
+each arrangement is a record in the person's repo under a lexicon of the wizard's, or an AppSpec
+of its own that references the apps it places (roadmap C11 asks this of the combined page);
+whether the dashboard arrangement, if a record in a public repo, is itself readable by anyone,
+and whether that matters; whether an arrangement is also a deployable app.
+
+**8. Collecting an app — not discussed.** A person finds an app in the library and adds it to
+their pool, from which they place it (item 6). Collecting stores a reference to the author's
+document, not a copy (the version ruling, item 10). Open: where the library is browsed from (the
+arrange mode, the builder, both); what the library entry shows before collecting (the author, a
+picture, the permissions it will ask for, whether it can run in viewer mode); whether an app can
+be collected from a link.
+
+**9. Sign-in and permissions for a collected app — outline.** One sign-in covers the page. Each
 collected app needs the person's consent to its own permissions, given when the app is
 collected. Lean 2026-09-23: one client-metadata document per app under the wizard's origin, so
 consent names exactly that app's permissions and the page holds one session per app; the
@@ -725,7 +792,7 @@ check behind the lean are in roadmap C11. Open: which shape; what the consent sc
 (the PDS draws it; what the app's permission set says); what happens on the page when consent
 is refused.
 
-**5. Versions: follow by default, the pin switch — ruled.** A collected app follows its author's
+**10. Versions: follow by default, the pin switch — ruled.** A collected app follows its author's
 later versions. Beside each collected app a switch, "stay on this version", pins it to the
 version the person has; it flips either way at any time, changes only which version the page
 loads, and never touches the person's records. An update whose permissions widen cannot run
@@ -734,44 +801,80 @@ notice that the author changed the app. Ruled 2026-09-23 (the option of asking a
 time was considered and not taken: the person cannot yet judge, and it adds a dialog to every
 collection).
 
-**6. Making it your own: opening the builder from an existing document — outline.** "Make my
+**11. Making it your own: opening the builder from an existing document — outline.** "Make my
 own copy in the builder" is offered in two places, the same action in both (ruled 2026-09-23):
-beside a collected app on the page, and on the app's entry in the library, so a person can go
-straight to the builder without collecting first. The builder opens with the author's AppSpec
-loaded as a new app of the person's own, named by them, the map filled in: answers,
+beside a collected app in the arrange mode, and on the app's entry in the library, so a person
+can go straight to the builder without collecting first. The builder opens with the author's
+AppSpec loaded as a new app of the person's own, named by them, the map filled in: answers,
 requirements, data types, components and views all present, edited as any app is. The copy
 adopts the author's published data types, so records the person saved while using the collected
 app still read; changing a type's fields publishes a new type under the person's namespace, as
-for any type they author. The result is theirs: a gallery tile, runnable on the page,
-deployable, following nobody. Open: whether the copy records where it came from (the library's provenance
-labeling suggests yes); what the builder shows first on opening a filled map (the finished card,
-§ 1 item 7, or the workspace at rest); whether the collected app stays on the page beside the
-copy.
+for any type they author. The result is theirs: a tile in the arrange mode, placeable on either
+arrangement, deployable, following nobody. Open: whether the copy records where it came from
+(the library's provenance labeling suggests yes); what the builder shows first on opening a
+filled map (the finished card, § 1 item 7, or the workspace at rest); whether the collected app
+stays in the pool beside the copy.
 
-**7. The combined page — not discussed.** Two or three apps side by side, each in its own pane,
-the desktop-shaped page the landing page's ring pictures. Open, from roadmap C11: whether it is
-a new AppSpec that references the others or one that copies them in; whether a pane is a whole
-app or one of its views; how the panes share the person's repo; what the wizard asks to make
-one; and whether it lives only on the personal page or is also a deployable app. Its layout
-waits on roadmap C9.
+**12. Private data — ruled.** In a public atproto repo every record is readable by anyone, so
+until Spaces are adopted "private" on the page means only "not placed on the public page". The
+page and the builder are built as if Spaces will be adopted (ruled 2026-09-27), in three parts:
 
-**8. The public view — outline.** A person can make their page public at an address of its
-own. The public view is the page rendered without a session: only apps whose reads are all
-public appear, showing the owner's public records and other public data; nothing writes. Open:
-the address; whether the owner picks which apps show or every eligible app shows; what a
-visitor sees for an app that needs a session (hidden, or shown with a sign-in prompt).
+- Private is a property of the data type, whole record, as roadmap C6 leans: a type is public
+  or private, and a private type lives in a Space on the person's own PDS. The builder shows a
+  disclaimer at the moment a person marks a type private, in the manner of the old builder's
+  ("this tool is experimental", "published under a `.temp` namespace"): private data is
+  experimental, available only on a PDS that runs Spaces, which is itself in beta, and should be
+  built with experimentally.
+- Whether a PDS holds Spaces is found out at runtime, per person, at sign-in, not from a fixed
+  list. Assumed, not verified: a signed-in request to a Space route settles it (the reference
+  note `notes/atproto-spaces.md` found that the alpha PDS answers such a request with a real
+  error while `bsky.social` answers any unknown method with a generic 401, so an unauthenticated
+  probe does not); to be checked against the alpha PDS before this is built.
+- On a PDS without Spaces an app with a private type refuses the private parts loudly and never
+  falls back to writing that data in public, following the login precedent (`big-picture.md`
+  § 4.9 *Login*). The app still runs; the features that need the private type show as
+  unavailable, with the reason.
 
-**9. Removing an app from the page — not discussed.** Open: whether removing deletes the
-person's records for it (the lean from § 1 item 18's delete rules is no: records stay on the
-PDS, the tile goes); whether consent is revoked; whether a removed app can be re-collected with
-its records intact.
+Whether a person is told about Spaces anywhere else on the page than at the refusal is open;
+the disclaimer wording is item 15's or the notice elements' (§ 1 item 21) to place.
 
-**10. Narrow screens — not discussed.** The page and an opened app on a phone. Ties to § 1 item
-12 and roadmap C10.
+**13. Removing an app from the page — not discussed.** Open: whether removing from the pool
+deletes the person's records for it (the lean from § 1 item 18's delete rules is no: records
+stay on the PDS, the tile goes); whether taking an app off an arrangement is the same act as
+removing it from the pool; whether consent is revoked; whether a removed app can be re-collected
+with its records intact.
 
-**11. Errors and edge states — not discussed.** The author unpublished or deleted the app; the
+**14. Narrow screens — not discussed.** Both arrangements and an opened app on a phone. Ties to
+§ 1 item 12 and roadmap C10.
+
+**15. Errors and edge states — not discussed.** The author unpublished or deleted the app; the
 author's PDS is unreachable; a followed update fails to load; the person's own app is deleted
-from the builder while on the page; a collected app's permission set no longer resolves.
+from the builder while placed; a collected app's permission set no longer resolves; a visitor
+opens a public page whose owner's PDS is down.
+
+**16. What changes in § 1 — outline.** § 1 stays settled and its list is not walked again. This
+item holds the six points the page's shape touches, says where each is ruled, and is marked
+_ruled_ when all six are applied to § 1 in one pass, once items 1 and 6 of this section are
+ruled. Until then § 1 and § 7 disagree in these places and § 7 holds the newer statement.
+
+- The landing (§ 1 item 1): the tour shows the builder and the opening question asks what to
+  build; the front door is now the page. Reopened under item 1: what a first-time visitor sees,
+  whether the tour shows the page or the builder, whether the opening question stays, and what
+  door a stranger arriving at someone's public page gets.
+- What Generate means (§ 1 items 7 and 11): an app runs on the dashboard without being
+  deployed, so a build is still needed but a public address is not. Reopened under item 6:
+  whether "on my page" is Generate's default outcome with deploy a further choice, and what the
+  finished card shows.
+- Where sign-in lands (§ 1 item 2): every "the gallery opens" becomes the dashboard or the
+  arrange mode. Rename, applied in the pass once item 1 settles where the framing and name
+  cards sit.
+- The header menu's project picker (§ 1, across every screen): one door back to the page or
+  two. Ruled under item 1.
+- Gallery tile behavior (§ 1 item 3): what a click does and how tiles are ordered in the arrange
+  mode. Ruled under item 6.
+- The identity model (strategy: ruled 2026-05-13): a deployed app under its author's entity and
+  a public page in viewer mode coexist. Not reopened; the strategy doc gets one sentence saying
+  when each is used, in the same pass.
 
 ## Appendix A. What exists today — `not started`
 
@@ -811,20 +914,25 @@ items are drawn; the decisions log carries the dates.
 | 21 The notice elements | `ui-11-notices.html` | the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are | |
 
 One row per item of § 7, the personal page. None is drawn yet; new drawings are expected for
-items 2, 3, 5, 6, 7 and 8, and the header in `ui-04`, `ui-06` and `ui-08` gains the space switch
-(item 1) once ruled.
+items 1 to 8 and 11; the builder's header in `ui-04`, `ui-06` and `ui-08` gains the way back to
+the page (item 1) once ruled, and the page's own header the arrangement switch (item 2).
 
 | § 7 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
-| 1 Two spaces | not drawn | | |
-| 2 The page itself | not drawn | | |
-| 3 Collecting an app | not drawn | | |
-| 4 Sign-in and permissions | not drawn; the PDS draws the consent screen | | |
-| 5 Versions, the pin switch | not drawn | | |
-| 6 Opening the builder from a document | not drawn | | |
-| 7 The combined page | `ui-06-landing.html` shows one in the ring, as a promise only | screen 1 | |
-| 8 The public view | not drawn | | |
-| 9 Removing, 10 Narrow screens, 11 Errors | not drawn | | |
+| 1 Home and the builder | not drawn | | |
+| 2 The two arrangements and the switch | not drawn | | |
+| 3 The dashboard | `ui-06-landing.html` shows apps side by side in the ring, as a promise only | screen 1 | |
+| 4 The public page | not drawn | | |
+| 5 Viewer mode | not drawn | | |
+| 6 Arrange mode | `ui-06-landing.html` screen 3, the gallery, is the starting point | screen 3 | |
+| 7 Where the arrangements are stored | nothing to draw | | |
+| 8 Collecting an app | not drawn | | |
+| 9 Sign-in and permissions | not drawn; the PDS draws the consent screen | | |
+| 10 Versions, the pin switch | not drawn | | |
+| 11 Opening the builder from a document | not drawn | | |
+| 12 Private data | not drawn | | |
+| 13 Removing, 14 Narrow screens, 15 Errors | not drawn | | |
+| 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
 
 | Mockup | What it holds | What stands |
 |---|---|---|

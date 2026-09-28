@@ -12,16 +12,15 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-09-27._
 
-**Next action:** `builder/ui-spec.md` § 7, the personal page, starting at item 1 (two spaces):
-where in the header a signed-in person switches between the builder and their personal page
-and what the switch is called; whether the gallery stays the home of a signed-in visitor or the
-personal page becomes it; what a person with no apps in either space sees. § 1 settled
-2026-09-26 with all twenty-one items ruled. After § 7 (scope accepted 2026-09-23), §§ 2 to 5.
-Appendix B maps each § 1 item to its current mockup.
+**Next action:** `builder/ui-spec.md` § 7, the personal page (reshaped 2026-09-27: the page is a
+signed-in person's home, with a public page and a private dashboard; the builder is a tool opened
+from it). Sixteen items; item 12 ruled. Start at item 1 with the landing question it carries (what
+a first-time visitor sees), then items 1 to 15 in order; item 16 lists the § 1 changes applied in
+one pass after items 1 and 6. After § 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 1 settled), the
-decisions log, the status log and this README. Example-run state: `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 reshaped),
+roadmap C11, the decisions log and this README. Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5

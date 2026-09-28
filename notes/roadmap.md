@@ -390,36 +390,57 @@ tablet, or tablet and mobile) and back out, and the icon turns the lock off; the
 own breakpoints should follow the same defaults so the preview is honest, and whether the three
 layouts of a new view start identical (the mockup assumes so).
 
-### C11. The personal page: collecting and using apps, and combining them — `idea` (captured 2026-09-23; folds in the combine-apps direction captured 2026-09-17 out of the landing-page ruling)
+### C11. The personal page: the home of a signed-in person, where their apps run — `idea` (captured 2026-09-23; reshaped 2026-09-27; folds in the combine-apps direction captured 2026-09-17 out of the landing-page ruling)
 
-**Blocked on:** C4 step 5 (the browser UI) shipping single apps first; C9 for the layout of a
-combined page; the read-side runtime (`big-picture.md` § 4.9) and the hosting offering (§ 4.10)
-for anything past static apps.
+**Blocked on:** C4 step 5 (the browser UI) shipping single apps first; C9 for the layout of the
+panes; the read-side runtime (`big-picture.md` § 4.9) and the hosting offering (§ 4.10) for
+anything past static apps; C6 for private data on the page.
 
-After signing in a person has two spaces: the builder, and a personal page that holds the apps
-they use. The library (strategy: the hybrid library ruled 2026-05-09; `big-picture.md` § 4.9)
-already lets people adopt components and AppSpec documents to build from. The personal page adds
-one more step: a person can *collect* an app from the library and use it as is, without building
-or deploying anything. The page also holds the person's own built apps, and can show two or
-three of them side by side in panes, each a whole app or one of its views, the desktop-shaped
-combined page the landing page's ring already pictures (`mockups/ui-06-landing.html`). The page
-has a public-facing option: rendered without a session, for apps whose reads are all public.
+After signing in a person lands on their personal page, and the builder is a tool opened from it
+for one app at a time (the user's ruling, 2026-09-27; the screens are `builder/ui-spec.md` § 7).
+The page has two arrangements of working apps, composed by the person from one pool, their own
+built apps and apps collected from the library: a *dashboard*, seen only by them, signed in, where
+every app runs in full and writes their repo; and a *public page*, at an address of its own, seen
+by anyone, where every app runs in viewer mode, no session, reads only, the owner as subject,
+showing the owner's public records live from the PDS. One app can sit on both, editable on the
+dashboard and read-only in public. Two or three apps side by side in panes, the desktop-shaped
+page the landing page's ring already pictures (`mockups/ui-06-landing.html`), is what an
+arrangement is; there is no separate combined page. The gallery (`ui-spec.md` § 1 item 3) is the
+interim home and becomes the page's arrange mode, where a person picks apps from the pool and
+places them, once the page is built.
 
-How it runs, as far as settled 2026-09-23. The page is the runtime. Each collected app is the
-same static bundle a deployed app is, served from a path under the wizard's origin and given a
-session by the page. Apps hosted elsewhere cannot join the page: an atproto OAuth token is bound
-to one client id and the session lives in that origin's storage, so a page cannot sign a person
-into an app on another domain, and an iframe would sign in separately under partitioned storage.
-CORS is not the obstacle; every browser app already calls the PDS cross-origin. Hosting cost is
-storage and bandwidth for static bundles, near zero; the data lives on the person's PDS. The
-costly parts are the ones § 4.9 and § 4.10 already hold open: appview-style reads and private
-hosting. Ruled 2026-09-23: both kinds of app, those that need only the person's own and public
-records and those that need a gathering service behind them, are free on the personal page,
-unless a large cost accrues (the cost-economics reassess triggers in the strategy doc apply).
+The library (strategy: the hybrid library ruled 2026-05-09; `big-picture.md` § 4.9) already lets
+people adopt components and AppSpec documents to build from. The page adds one more step: a
+person can *collect* an app from the library and use it as is, without building or deploying
+anything.
 
-This splits one AppSpec into two runtimes. A *deployed* app runs as its author's entity, at its
+How it runs, as far as settled. The page is the runtime. Each app on it is the same static bundle
+a deployed app is, served from a path under the wizard's origin, and told by the page who it runs
+for: a session on the dashboard, a supplied subject on the public page. So one bundle serves three
+cases, deployed under its author, on a collector's dashboard under their session, and on a public
+page for whichever owner the page names, and a bundle never carries a DID of its own (2026-09-27;
+the mechanism by which the page hands the subject to the app is open, § 7 item 5). Apps hosted
+elsewhere cannot join the page: an atproto OAuth token is bound to one client id and the session
+lives in that origin's storage, so a page cannot sign a person into an app on another domain, and
+an iframe would sign in separately under partitioned storage. CORS is not the obstacle; every
+browser app already calls the PDS cross-origin. Hosting cost is storage and bandwidth for static
+bundles, near zero; the data lives on the person's PDS, and a public page reads it without any
+server of the wizard's. The costly parts are the ones § 4.9 and § 4.10 already hold open:
+appview-style reads and private hosting. Ruled 2026-09-23: both kinds of app, those that need
+only the person's own and public records and those that need a gathering service behind them,
+are free on the personal page, unless a large cost accrues (the cost-economics reassess triggers
+in the strategy doc apply).
+
+Private data on the page means, today, only "not placed on the public page": every record in a
+public repo is readable by anyone. The direction is C6's, a data type declared private living in
+a Space; whether the page is built as if Spaces will be adopted, behind a disclaimer, how a PDS
+that serves Spaces is told from one that does not, and what a private type does on a PDS without
+them, are the user's open questions of 2026-09-27 (§ 7 item 12).
+
+This splits one AppSpec into three runtimes. A *deployed* app runs as its author's entity, at its
 own address with its own invisible handle (strategy: identity model ruled 2026-05-13). A
-*collected* app runs as the collector, inside their page, with no handle of its own.
+*collected* app runs as the collector, inside their dashboard, with no handle of its own. An app
+in *viewer mode* runs for a named owner with no session at all.
 
 Sign-in, checked 2026-09-23 against the reference PDS (`@atproto/oauth-provider`,
 `@atproto/oauth-scopes`): every scope a client requests must appear verbatim in its client
@@ -431,10 +452,11 @@ person consents to exactly that app's permissions when collecting it and the pag
 session per app; or `repo:*`, which the login precedent rejects (a refused scope fails loudly,
 never falls back to a generic grant; § 4.9 *Login*).
 
-Open, all of it: which sign-in shape; whether a combined page is a new AppSpec referencing the
-others or one that copies them in; how the panes share the person's repo; what the wizard asks
-to make a combined page; what a collected app may write to the collector's repo and how the
-collector sees that.
+Open: which sign-in shape; how the page hands an app its subject, and what each component does
+in viewer mode; whether an arrangement is a record in the person's repo under a lexicon of the
+wizard's or an AppSpec of its own that references the apps it places, and whether it is also a
+deployable app; how the panes share the person's repo; what a collected app may write to the
+collector's repo and how the collector sees that; the private-data questions above.
 
 Ruled 2026-09-23, versions: a collected app follows its author's later versions by default. A
 per-app switch on the personal page pins it to the version the person has, flippable either way at

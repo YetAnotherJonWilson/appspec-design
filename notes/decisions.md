@@ -125,6 +125,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-25 (later) — Browser UI: on a phone the workspace is a three-panel accordion (answers, requirements, the diagram) and the diagram stays one drawing, stacked, arrows redrawn to run up and down; the device toggle stays; opening a card opens its panel with the card at the top; item 12 ruled
 - 2026-09-26 — Browser UI: seven notice elements, two new (the card in place, the banner), and every error case assigned to one; no toasts; Retry after a partial deploy resumes from the failed step; items 13 and 21 ruled
 - 2026-09-26 (later) — Browser UI: § 1 settled with all twenty-one items ruled; the two header and gallery points the personal page raised now belong to § 7 item 1
+- 2026-09-27 — The personal page is the home: two arrangements of working apps (public page in viewer mode, private dashboard in full), one bundle told its subject by the page, the gallery becomes arrange mode; private data ruled in three parts (per data type, PDS checked per person at sign-in, loud refusal); § 7 reshaped to fifteen items
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6427,3 +6428,68 @@ questions. Work moves to § 7.
 - `builder/ui-spec.md` preamble, § 1 heading and opening, the header paragraph, item 3, § 7
   item 1 — done 2026-09-26.
 - Nothing in `notes/wizard-flow.md`, `schema/v0.md` or the mockups.
+
+## 2026-09-27 — The personal page is the home: two arrangements of working apps, viewer mode, the gallery becomes arrange mode; § 7 reshaped
+
+Working through `builder/ui-spec.md` § 7 item 1 (where the header switches between the builder
+and the personal page), the user asked the larger question: what is a signed-in person's home,
+and is the builder a section of it? The user's picture of the personal page, set out in full for
+the first time: not a list of apps but two arrangements of *working* apps, composed by the person
+from their own built apps and apps collected from the library. A public page, at an address of
+its own, that anyone can see, showing apps that read the owner's public records live (a favorite
+movies list, a top ten bands, supported charities, recent posts). A private dashboard, signed in,
+with the same and other apps running in full, where private data shows and public data is
+changed (the bands list is edited here). The list of built and collected apps is a third view or
+a section of the dashboard.
+
+Ruled, the user agreeing with the assessment point by point:
+
+- The personal page is the home after sign-in. The builder is a tool opened from it for one app
+  at a time, with a way back to the page in its header instead of a switch between spaces.
+  Reason: using apps is the everyday activity and building one is occasional.
+- The public page and the dashboard are the same apps in two modes. On the public page an app
+  runs in *viewer mode*: no session, reads only, the owner as subject; anyone's browser reads a
+  public repo from the owner's PDS without signing in, so this needs no server. On the dashboard
+  the same app runs as the owner in full. One placement, editable in one place and read-only in
+  the other.
+- Viewer mode does not fix the subject at generation time. The user asked whether the app could
+  take the subject as a setting supplied by the page that loads it; yes, and that is the shape:
+  one bundle serves deployed, dashboard and public-page runs and never carries a DID of its own.
+  How the page hands the subject over is open.
+- The list of built and collected apps is not a third view. It is the dashboard's *arrange
+  mode*: everything the person has, each app placeable on the dashboard, the public page, both
+  or neither; own apps carry "Edit in builder". The gallery (§ 1 item 3) is the interim home
+  and becomes this arrange mode when § 7 is built, its ruled behaviors carrying over. § 1 item 3
+  and the header paragraph were amended to say so.
+- The combined page of C11 (two or three apps in panes) is an arrangement. It is no longer a
+  separate item.
+- "Private" means "not on the public page" until Spaces: every record in a public repo is
+  readable by anyone. The user asked to build as if Spaces will be adopted, behind a disclaimer
+  like the old builder's, and asked how a PDS with Spaces is told from one without, and whether
+  that is the right question. Ruled in three parts, the user agreeing: private is a property of
+  the data type, whole record (C6's lean), with the disclaimer shown when a type is marked
+  private; whether a PDS holds Spaces is found out at runtime per person at sign-in, by a
+  signed-in probe, assumed and not yet verified against the alpha PDS; on a PDS without Spaces
+  the app refuses the private parts loudly and never writes that data in public, the app
+  otherwise running. The reframing: Spaces support belongs to the person's PDS, not to a
+  feature, so the distinction is made per person, not per feature at build time. § 7 item 12.
+
+Applied: § 7 rewritten to this shape with an amended list of fifteen items (new: home and the
+builder, the two arrangements and their switch, viewer mode, where the arrangements are stored,
+private data; the rest recast or renumbered), pending the user's acceptance of the amended list;
+Appendix B's § 7 rows redone; roadmap C11 rewritten in place. Items 5 and 7 hold the assessment's
+leans, not rulings; item 12 is ruled. Before continuing with § 7 the user asked how the shape
+touches § 1's rulings. Six points; two are real reopenings (the landing and what Generate means)
+and four are renames or details. Agreed procedure: § 1 stays settled and is not walked again; a
+new § 7 item 16, "What changes in § 1", holds the six points; the landing is ruled under § 7 item
+1 and Generate under item 6; § 1 is amended in one pass once both are ruled, with the diff shown
+first, and the strategy doc gets one sentence on the identity model in the same pass. Sixteen
+items in all.
+
+### To apply
+
+- `builder/ui-spec.md` § 7 (items 1 to 16), Appendix B, § 1 item 3 and the header paragraph — done 2026-09-27.
+- § 1 items 1, 2, 3, 7, 11 and the header paragraph, and the strategy doc's identity model — in one pass after § 7 items 1 and 6 are ruled (§ 7 item 16).
+- `notes/roadmap.md` C11 — done 2026-09-27.
+- Nothing in `notes/wizard-flow.md`, `schema/v0.md` or the mockups; a viewer-mode runtime
+  setting will reach the schema only when § 7 item 5 is ruled.
