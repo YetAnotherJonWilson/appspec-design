@@ -12,16 +12,15 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-09-28._
 
-**Next action:** fold look A (`mockups/looks/look-a-editorial.html`, chosen 2026-09-28) into
-`mockups/ui-12-landing-page-first.html`, the ruled landing: the example page in every tour scene,
-the dashboard scene included. Then `builder/ui-spec.md` § 7 item 1's numbered open points: 1, 2
-and 4 in one sitting (the widened opening question, where a new person lands, whether sign-in is
-required), then 3, 5, 6, 7. Then § 7 items 2 to 15; item 16's § 1 pass after items 1 and 6. After
-§ 7, §§ 2 to 5.
+**Next action:** `builder/ui-spec.md` § 7 item 1's numbered open points: 1, 2 and 4 in one
+sitting (the widened opening question, where a new person lands, whether sign-in is required),
+then 3, 5, 6, 7, 8. Mockup 12 (`mockups/ui-12-landing-page-first.html`) is the landing as
+ruled through 2026-09-28: look A throughout, nine scenes moved by arrows. Then § 7 items 2 to
+15; item 16's § 1 pass after items 1 and 6. After § 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 item 1,
-Appendix B), roadmap C11, the decisions log, this README, mockup 12 and `mockups/looks/`.
+no task is `walled`. Uncommitted on main, pending the user's commit: mockup 12, the spec (§ 7
+item 1, Appendix B), the decisions log, the status log and this README.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted

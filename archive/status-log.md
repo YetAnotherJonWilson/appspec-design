@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-28 (later) — Look A folded into mockup 12; the tour reworked and ruled to move by arrows
+
+Mockup 12 redrawn with look A in every scene: the page, masthead and colophon as in the look;
+what is not lit fades into the paper and a lit app gets a vermilion ring; the dashboard side
+(mode switch, drag handles, add lines, the habit tracker) drawn in the look for the first time.
+The tour reworked with the user scene by scene: a muted opening with only the words and a
+pulsing arrow, the page clear on the first press; the middle column's swap made a visible
+slide, a beacon ring on the Dashboard switch, adding a band its own scene with the ring on the
+add line; scene 7 redrawn as the workspace in small after the user caught it showing data and
+components as columns instead of in the diagram. Nine scenes. Ruled: the tour moves by arrows;
+the self-playing version rejected and removed (§ 7 item 1 point 9 closed; point 8 marked
+folded). Appendix B rows updated; decisions entry 2026-09-28 (later). Flow and schema
+untouched. Next: item 1's points 1, 2 and 4. Uncommitted, for the user.
+
 ### 2026-09-28 — The landing ruled page-first (mockup 12 replaces 08's tour); look A chosen; § 7 item 1's open points listed
 
 The user asked to start over on what a first-time visitor should learn, how, and in what order.

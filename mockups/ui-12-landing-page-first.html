@@ -4,11 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UI mockup 12 — landing page as a tour of an example person's page (outcome first), then the opening question</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; }
   :root {
     --bg: #0c0c14; --paper: #16161f; --fill: #1e1e2a; --fill-2: #262634; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
-    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14); --warn: #ffb02e; --priv: #b48cff;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14);
     --t-fast: 180ms; --t-slow: 600ms;
   }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
@@ -30,107 +33,216 @@
   /* ---- the screen ---- */
   .screen { width: 1280px; height: 720px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
     position: relative; overflow: hidden; font-size: 0.78rem; color: var(--ink-2); }
-  .hdr { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem; color: var(--ink); background: var(--paper); position: relative; z-index: 3; }
+
+  /* the wizard's header bar */
+  .hdr { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem; color: var(--ink); background: var(--paper); position: relative; z-index: 12; }
   .hdr .name { font-weight: 600; }
   .hdr .sp { flex: 1; }
   .skip { font-size: 0.9rem; font-weight: 700; color: var(--bg); background: var(--sel); border: 1px solid var(--sel); border-radius: 6px;
     padding: 0.35rem 1.1rem; cursor: pointer; box-shadow: 0 0 0 3px var(--sel-dim); transition: opacity var(--t-fast), filter var(--t-fast); }
   .skip:hover { filter: brightness(1.15); }
   .skip.gone { opacity: 0; pointer-events: none; position: absolute; }
+  /* where you are in the tour: one dot per scene, in the header */
+  .dots { display: flex; gap: 7px; align-items: center; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); cursor: pointer; transition: background var(--t-fast), transform var(--t-fast); }
+  .dots i.on { background: var(--sel); transform: scale(1.3); }
+  .dots i.seen { background: var(--ink-3); }
+  .screen.visitor .dots, .screen.visitor .skip { display: none; }
 
-  /* the person's strip under the header */
-  .who { position: absolute; left: 32px; right: 32px; top: 58px; height: 44px; display: flex; align-items: center; gap: 12px; color: var(--ink);
+  /* the arrows: the tour moves only when one is pressed */
+  .arrow { position: absolute; top: 50%; width: 46px; height: 46px; margin-top: -23px; border-radius: 50%; z-index: 8; cursor: pointer;
+    background: rgba(8,8,14,0.88); border: 1px solid var(--line-2); color: #fff; font-size: 1.3rem; line-height: 44px; text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45); backdrop-filter: blur(4px); transition: opacity var(--t-fast), transform var(--t-fast), border-color var(--t-fast); user-select: none; }
+  .arrow:hover { border-color: var(--sel); transform: scale(1.06); }
+  .arrow.prev { left: 13px; }
+  .arrow.next { right: 13px; }
+  .arrow.next.pulse { animation: pulse 2.8s ease-in-out infinite; border-color: var(--sel); }
+  @keyframes pulse { 0%, 100% { transform: scale(1); box-shadow: 0 8px 24px rgba(0,0,0,0.45), 0 0 10px rgba(0,229,255,0.25); }
+    50% { transform: scale(1.22); box-shadow: 0 8px 24px rgba(0,0,0,0.45), 0 0 36px rgba(0,229,255,0.85), 0 0 4px rgba(0,229,255,0.9); } }
+  .arrow.off { opacity: 0; pointer-events: none; }
+  .screen.visitor .arrow { display: none; }
+  .screen.q .arrow.prev { z-index: 12; }
+
+  /* ---- Maya's page: look A, editorial ---- */
+  .screen { --p-paper: #f5f1e8; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-rule: #cfc7b8; --p-accent: #c8412a; --p-tint: #ebe4d6;
+    --serif: 'Newsreader', Georgia, serif; --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', Menlo, monospace; }
+  .page { position: absolute; inset: 44px 0 0 0; background: var(--p-paper); color: var(--p-ink); padding: 0 72px; font-family: var(--sans); font-size: 12px; }
+
+  /* the masthead */
+  .mast { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 44px 0 16px; border-bottom: 1px solid var(--p-ink);
     transition: opacity var(--t-slow), filter var(--t-slow); }
-  .who .av { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--sel), #7a5cff); flex: none; }
-  .who .nm { font-weight: 600; font-size: 0.95rem; }
-  .who .hd { color: var(--ink-3); }
-  .who .sp { flex: 1; }
-  .who .mode { display: flex; border: 1px solid var(--line-2); border-radius: 4px; overflow: hidden; font-size: 0.7rem; }
-  .who .mode span { padding: 0.15rem 0.6rem; color: var(--ink-2); }
-  .who .mode span.on { background: var(--line-2); color: var(--ink); font-weight: 600; }
-  .who .seen { font-size: 0.7rem; color: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; }
-  .screen:not(.dash) .who .mode { display: none; }
-  .screen.dash .who .seen { display: none; }
-  .screen.tour .who { opacity: 0.32; filter: grayscale(1); }
-  .screen.tour .who.lit { opacity: 1; filter: none; }
+  .mast .nm { font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: 0.95; letter-spacing: -0.02em; font-variation-settings: 'opsz' 72; }
+  .mast .nm i { font-weight: 300; }
+  .mast .meta { text-align: right; font-size: 12px; color: var(--p-ink-2); line-height: 1.6; position: relative; }
+  .mast .seen { transition: opacity var(--t-slow); }
+  .mast .meta .hd { color: var(--p-ink); font-weight: 500; }
+  .mast .meta .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--p-accent); margin-right: 6px; vertical-align: 1px; }
+  .mast .mode { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; display: flex; gap: 18px; justify-content: flex-end; position: absolute; right: 0; bottom: 0; opacity: 0; transition: opacity var(--t-slow) 300ms; }
+  .mast .mode span { padding-bottom: 3px; border-bottom: 1px solid transparent; color: var(--p-ink-2); }
+  .mast .mode span.on { color: var(--p-ink); border-bottom-color: var(--p-accent); font-weight: 600; }
+  .screen.dash .mast .mode { opacity: 1; }
+  .screen.dash .mast .seen { opacity: 0; }
+  .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
+  .beacon::after { content: ''; position: absolute; inset: -8px -12px; border: 2px solid var(--p-accent); border-radius: 4px; pointer-events: none; animation: beacon 1.5s ease-out infinite; }
+  .mast .mode.beacon::after { inset: -4px -10px -5px; }
+  @keyframes beacon { 0% { box-shadow: 0 0 0 0 rgba(200,65,42,0.55); } 100% { box-shadow: 0 0 0 16px rgba(200,65,42,0); } }
 
-  /* panes: three apps side by side */
-  .pane { position: absolute; top: 116px; width: 392px; height: 560px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
-    transition: opacity var(--t-slow), filter var(--t-slow), border-color var(--t-slow), box-shadow var(--t-slow), transform var(--t-slow), background var(--t-slow); }
-  #p1 { left: 32px; } #p2 { left: 444px; } #p3 { left: 856px; }
-  .screen.tour .pane { opacity: 0.32; filter: grayscale(1); }
-  .screen.tour .pane.lit { opacity: 1; transform: scale(1.03); z-index: 4; background: var(--fill); border-color: var(--sel); filter: brightness(1.12);
-    box-shadow: 0 0 0 3px var(--sel-dim), 0 0 40px rgba(0,229,255,0.25), 0 24px 60px rgba(0,0,0,0.6); }
-  .pane .ph { display: flex; align-items: center; gap: 8px; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); background: var(--fill); color: var(--ink); font-weight: 600; }
-  .pane .ph .sp { flex: 1; }
-  .chip { font-size: 0.62rem; font-weight: 500; color: var(--ink-3); border: 1px solid var(--line); border-radius: 10px; padding: 0 7px; white-space: nowrap; }
-  .chip.priv { color: var(--priv); border-color: var(--priv); }
-  .chip.coll { color: var(--ink-2); }
-  .pane .pb { padding: 0.75rem; display: flex; flex-direction: column; gap: 8px; font-size: 0.8rem; color: var(--ink); }
-  .row { display: flex; align-items: center; gap: 10px; background: var(--fill); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; animation: pop 350ms cubic-bezier(.2,.8,.3,1.3); }
-  .row .n { color: var(--ink-3); width: 1.2rem; }
-  .row .g { flex: 1; }
-  .row .m { color: var(--ink-3); font-size: 0.7rem; }
-  .row .hb { width: 10px; height: 10px; border: 1.5px solid var(--ink-2); border-radius: 3px; flex: none; }
-  .row .hb.on { background: var(--sel); border-color: var(--sel); }
-  .row .drag { color: var(--ink-3); font-size: 0.7rem; display: none; }
-  .row .stars { color: var(--warn); letter-spacing: 1px; font-size: 0.7rem; }
-  .cover { display: flex; gap: 10px; }
-  .cover .bk { width: 34px; height: 48px; border-radius: 3px; background: linear-gradient(160deg, var(--line-2), var(--fill-2)); flex: none; }
-  .add { display: none; margin-top: auto; gap: 6px; }
-  .add .inp { flex: 1; border: 1px solid var(--line-2); border-radius: 5px; padding: 5px 8px; background: var(--bg); color: var(--ink-3); white-space: nowrap; overflow: hidden; }
-  .add .inp.typed { color: var(--ink); }
-  .add .abtn { background: var(--sel); color: var(--bg); font-weight: 700; padding: 5px 10px; border-radius: 5px; transition: transform 120ms; }
-  .add .abtn.press { transform: scale(0.9); }
-  .pane .pb { height: calc(100% - 37px); }
-  /* the dashboard: the same panes, editable, and the private one in place of the reading log */
-  .screen.dash .add { display: flex; }
-  .screen.dash .row .drag { display: inline; }
-  .screen.dash .pub-only { display: none; }
-  .screen:not(.dash) .dash-only { display: none; }
-  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 0.7rem; color: var(--ink-3); border-top: 1px solid var(--line); background: var(--paper); }
-  .foot u { color: var(--ink-2); cursor: pointer; }
-  .screen.tour .foot { opacity: 0.32; }
-  .screen.visitor .foot { opacity: 1; }
-  .screen.visitor .skip { display: none; }
-  @keyframes pop { from { transform: scale(0.85); opacity: 0; } }
+  /* the three apps on an uneven grid */
+  .spread { display: grid; grid-template-columns: 5.2fr 3fr 3.8fr; margin-top: 34px; height: 420px; }
+  .spread > section { padding: 0 32px; border-left: 1px solid var(--p-rule); position: relative; transition: opacity var(--t-slow), filter var(--t-slow), outline-color var(--t-slow); outline: 2px solid transparent; outline-offset: 14px; }
+  .spread > section:first-child { padding-left: 0; border-left: 0; }
+  .spread > section:last-child { padding-right: 0; }
 
-  /* the repo badge for scene 2 and the lines from it */
-  .repo { position: absolute; left: 540px; top: 470px; width: 200px; padding: 0.45rem 0.7rem; background: var(--fill-2); border: 1px solid var(--sel); border-radius: 8px; color: var(--ink); z-index: 6;
-    font-size: 0.74rem; opacity: 0; transform: translateY(8px); transition: opacity 400ms, transform 400ms; box-shadow: 0 0 0 3px var(--sel-dim); }
+  /* what the tour does to the page: what is not lit fades into the paper; what is lit gets a vermilion ring */
+  .screen.tour .spread > section, .screen.tour .mast { opacity: 0.22; filter: grayscale(1); }
+  .screen.tour .spread > section.lit, .screen.tour .mast.lit { opacity: 1; filter: none; }
+  .screen.tour .spread > section.lit.ring { outline-color: var(--p-accent); }
+  .screen.tour .foot { opacity: 0.22; }
+  .screen.first .spread > section, .screen.first .mast, .screen.first .foot { opacity: 0.08; }
+
+  /* app 1: Favorite bands */
+  .bands h2 { margin-bottom: 18px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 30px; line-height: 1; letter-spacing: -0.01em; }
+  .bands ol { list-style: none; padding: 0; }
+  .bands li { display: grid; grid-template-columns: 74px 1fr auto; align-items: baseline; padding: 6px 0 8px; border-top: 1px solid var(--p-rule); animation: pop 350ms cubic-bezier(.2,.8,.3,1.3); position: relative; transition: padding var(--t-slow); }
+  .bands li.new { animation: pop 350ms cubic-bezier(.2,.8,.3,1.3), flash 1.6s ease-out; }
+  @keyframes flash { 0%, 30% { background: rgba(200,65,42,0.16); } 100% { background: transparent; } }
+  .bands li:first-child { border-top: 1px solid var(--p-ink); }
+  .bands .n { font-family: var(--serif); font-weight: 300; font-size: 60px; line-height: 1; font-variant-numeric: lining-nums; font-variation-settings: 'opsz' 72; color: var(--p-ink); transition: font-size var(--t-slow); }
+  .bands li:first-child .n { color: var(--p-accent); }
+  .bands .g { font-family: var(--serif); font-size: 26px; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; transition: font-size var(--t-slow); }
+  .bands .m { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-ink-2); white-space: nowrap; }
+  .bands .m b { font-family: var(--serif); font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--p-ink); margin-left: 4px; }
+  .screen.dash .bands li { padding: 3px 0 5px; }
+  .screen.dash .bands .n { font-size: 46px; }
+  .screen.dash .bands .g { font-size: 22px; }
+  .screen.dash .bands h2 { margin-bottom: 12px; }
+  .bands h2 { transition: margin var(--t-slow); }
+  .drag { display: none; font-family: var(--mono); font-size: 12px; color: var(--p-rule); cursor: grab; align-self: center; opacity: 0; transition: opacity var(--t-slow) 300ms; }
+  .screen.dash .drag { display: block; opacity: 1; }
+  .screen.dash .bands li { grid-template-columns: 22px 62px 1fr auto; }
+  /* the add line, on the dashboard only */
+  .addl { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--p-rule); position: relative; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity var(--t-slow) 300ms, transform var(--t-slow) 300ms, visibility 0s 900ms; }
+  .addl .inp { flex: 1; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--p-ink-2); border-bottom: 1px solid var(--p-ink); padding-bottom: 3px; white-space: nowrap; overflow: hidden; }
+  .addl .inp.typed { color: var(--p-ink); font-style: normal; }
+  .addl .abtn { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--p-paper); background: var(--p-ink); padding: 5px 10px; transition: transform 120ms; }
+  .addl .abtn.press { transform: scale(0.9); }
+  .screen.dash .addl { opacity: 1; visibility: visible; transform: none; transition-delay: 300ms, 300ms, 0s; }
+  /* the middle column: the reading log slides out and the habit tracker slides in */
+  .reading .pub-only, .reading .dash-only { position: absolute; left: 32px; right: 32px; top: 64px; transition: opacity var(--t-slow), transform var(--t-slow), visibility 0s; }
+  .reading .dash-only { opacity: 0; visibility: hidden; transform: translateY(24px); transition-delay: 350ms, 350ms, 950ms; }
+  .screen.dash .reading .pub-only { opacity: 0; visibility: hidden; transform: translateY(-24px); transition-delay: 0s, 0s, 600ms; }
+  .screen.dash .reading .dash-only { opacity: 1; visibility: visible; transform: none; transition-delay: 350ms, 350ms, 0s; }
+
+  /* app 2: Reading log, and on the dashboard, Habits in its place */
+  .reading { padding-top: 64px !important; }
+  .reading h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); display: flex; justify-content: space-between; align-items: baseline; }
+  .reading h2 .priv { font-family: var(--mono); font-weight: 400; font-size: 9.5px; letter-spacing: 0.04em; text-transform: none; color: var(--p-accent); }
+  .reading article { padding: 14px 0 13px; border-bottom: 1px solid var(--p-rule); }
+  .reading .t { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.15; font-weight: 400; }
+  .reading .stars { display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.22em; color: var(--p-accent); }
+  .reading .stars s { text-decoration: none; color: var(--p-rule); }
+  .reading .st { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 2px; }
+  .reading .st.now { color: var(--p-ink); font-weight: 500; }
+  .reading .st.now::before { content: ""; display: inline-block; width: 14px; height: 1px; background: var(--p-ink); vertical-align: 3px; margin-right: 6px; }
+  .reading .hab { display: grid; grid-template-columns: 18px 1fr; column-gap: 12px; align-items: start; padding: 12px 0 11px; border-bottom: 1px solid var(--p-rule); }
+  .reading .hab .hb { width: 13px; height: 13px; border: 1px solid var(--p-ink); margin-top: 4px; }
+  .reading .hab .hb.on { background: var(--p-ink); box-shadow: inset 0 0 0 2px var(--p-paper); }
+  .reading .hab .t { font-style: normal; font-size: 19px; }
+  .reading .hab .st { margin-top: 1px; }
+
+  /* app 3: Upcoming shows, picked up from someone else */
+  .shows { display: flex; flex-direction: column; }
+  .shows .box { background: var(--p-tint); padding: 18px 22px 16px; border-top: 6px solid var(--p-ink); }
+  .shows h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -0.015em; font-variation-settings: 'opsz' 40; }
+  .shows .by { font-family: var(--mono); font-size: 10.5px; color: var(--p-ink-2); margin: 6px 0 12px; }
+  .shows .by span { color: var(--p-accent); }
+  .shows .gig { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: start; padding: 11px 0; border-top: 1px dashed #b9ae99; }
+  .shows .d { font-family: var(--mono); text-align: center; line-height: 1; border: 1px solid var(--p-ink); padding: 5px 0 6px; background: var(--p-paper); }
+  .shows .d .dd { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; font-variation-settings: 'opsz' 60; }
+  .shows .d .wk { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; color: var(--p-ink-2); }
+  .shows .d .mo { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+  .shows .a { font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.15; }
+  .shows .v { display: block; font-size: 12px; color: var(--p-ink-2); margin-top: 3px; }
+  .shows .rs { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; margin-top: 3px; background: var(--p-ink); color: var(--p-paper); }
+  .shows .rs.maybe { background: none; color: var(--p-ink); border: 1px solid var(--p-ink); padding: 1px 6px; }
+  .shows .addl { border-top: 1px dashed #b9ae99; margin-top: 4px; }
+  .shows .addl .inp { font-size: 15px; }
+
+  /* the colophon: the stranger's door */
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 0; height: 46px; display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--p-ink); font-size: 11.5px; color: var(--p-ink-2); transition: opacity var(--t-slow); }
+  .foot .mk { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--p-ink); }
+  .foot u { text-decoration-color: var(--p-accent); text-underline-offset: 3px; text-decoration-thickness: 1px; color: var(--p-ink); cursor: pointer; }
+  @keyframes pop { from { transform: scale(0.92); opacity: 0; } }
+
+  /* scene 2: the repo card, set in the page's own type, and the lines from it */
+  .repo { position: absolute; left: 596px; top: 586px; width: 232px; padding: 10px 14px 11px; background: var(--p-paper); border: 1px solid var(--p-ink); z-index: 6; color: var(--p-ink);
+    font-family: var(--serif); font-size: 17px; line-height: 1.15; opacity: 0; transform: translateY(8px); transition: opacity 400ms, transform 400ms; box-shadow: 0 0 0 2px var(--p-accent), 0 10px 30px rgba(0,0,0,0.25); }
   .repo.in { opacity: 1; transform: none; }
-  .repo .t { font-size: 0.62rem; color: var(--ink-3); }
+  .repo .t { font-family: var(--mono); font-size: 9.5px; color: var(--p-ink-2); margin-top: 5px; line-height: 1.4; }
   .ov { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
-  .ov .ar { fill: none; stroke: var(--sel); stroke-width: 2.5; stroke-linecap: round; transition: stroke-dashoffset 700ms ease-out; }
+  .ov .ar { fill: none; stroke: #c8412a; stroke-width: 2; stroke-linecap: round; transition: stroke-dashoffset 700ms ease-out; }
 
-  /* scene 5: how one app was made, a panel over the middle */
-  .made { position: absolute; left: 240px; top: 150px; width: 800px; height: 430px; background: var(--fill); border: 1px solid var(--sel); border-radius: 10px; z-index: 9;
-    box-shadow: 0 0 0 3px var(--sel-dim), 0 24px 70px rgba(0,0,0,0.7); opacity: 0; transform: translateY(10px) scale(0.98); transition: opacity 500ms, transform 500ms; padding: 1rem 1.2rem; color: var(--ink); }
+  /* scene 5: how one app was made, a small picture of the builder's workspace over the page */
+  .made { position: absolute; left: 170px; top: 92px; width: 940px; height: 480px; background: var(--fill); border: 1px solid var(--sel); border-radius: 10px; z-index: 9;
+    box-shadow: 0 0 0 3px var(--sel-dim), 0 24px 70px rgba(0,0,0,0.55); opacity: 0; transform: translateY(10px) scale(0.98); transition: opacity 500ms, transform 500ms; padding: 0.9rem 1.1rem; color: var(--ink); }
   .made.in { opacity: 1; transform: none; }
-  .made .mh { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 0.8rem; color: var(--ink); }
+  .made .mh { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 0.7rem; color: var(--ink); }
   .made .mh .sub2 { font-weight: 400; color: var(--ink-3); font-size: 0.72rem; }
-  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; height: 330px; }
-  .col { border: 1px dashed var(--line); border-radius: 8px; padding: 0.5rem; }
-  .col .ch { font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.5rem; font-weight: 600; }
-  .card { background: var(--fill-2); border: 1px solid var(--line); border-radius: 6px; padding: 0.45rem 0.6rem; color: var(--ink); margin-bottom: 0.5rem; font-size: 0.74rem; line-height: 1.35;
+  .ws { position: relative; height: 400px; font-size: 0.72rem; }
+  .rg { position: absolute; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .rg .bh { padding: 0.3rem 0.55rem; font-size: 0.64rem; font-weight: 600; color: var(--ink-2); border-bottom: 1px solid var(--line); background: var(--fill-2); }
+  .rg .bh.mid { border-top: 1px solid var(--line); }
+  .rg .bb { padding: 0.45rem; }
+  .frame { position: absolute; left: 226px; top: 0; width: 680px; height: 400px; border: 1px dashed var(--line-2); border-radius: 8px; }
+  .frame .lbl { position: absolute; top: 6px; left: 12px; font-size: 0.58rem; color: var(--ink-3); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .card { background: var(--fill-2); border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.55rem; color: var(--ink); margin-bottom: 0.4rem; font-size: 0.7rem; line-height: 1.35;
     opacity: 0; transform: translateY(6px); transition: opacity 350ms, transform 350ms, border-color 350ms; }
+  .card:last-child { margin-bottom: 0; }
   .card.in { opacity: 1; transform: none; }
   .card.hot { border-color: var(--sel); }
-  .card .t { font-size: 0.62rem; color: var(--ink-3); margin-top: 2px; }
-  .card .pic { margin-top: 6px; border: 1px solid var(--line-2); border-radius: 4px; padding: 5px; background: var(--paper); }
-  .card .pic i { display: block; height: 4px; background: var(--line-2); border-radius: 2px; margin-bottom: 4px; width: 70%; }
+  .card .t { font-size: 0.6rem; color: var(--ink-3); margin-top: 2px; }
+  .tile { border: 1px solid var(--line); border-radius: 6px; padding: 3px; background: var(--fill-2); margin-bottom: 0.45rem; opacity: 0; transform: translateY(6px); transition: opacity 350ms, transform 350ms, border-color 350ms; }
+  .tile.in { opacity: 1; transform: none; }
+  .tile.hot { border-color: var(--sel); }
+  .pic { background: var(--paper); border: 1px solid var(--line-2); border-radius: 4px; padding: 6px; }
+  .pic .ttl { font-size: 0.62rem; color: var(--ink-3); margin-bottom: 4px; white-space: nowrap; }
+  .pic .in { height: 10px; background: var(--fill-2); border: 1px solid var(--line); border-radius: 2px; margin-bottom: 4px; }
+  .pic .bt { width: 26px; height: 9px; background: var(--line-2); border-radius: 2px; margin-left: auto; }
+  .pic .li { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; }
+  .pic .li i { width: 9px; height: 9px; border: 1px solid var(--line-2); border-radius: 2px; font-style: normal; font-size: 7px; line-height: 9px; text-align: center; color: var(--ink-3); }
+  .pic .li b { height: 5px; background: var(--line-2); border-radius: 2px; }
+  .vb { display: flex; gap: 4px; padding: 0.3rem 0.45rem; border-bottom: 1px solid var(--line); font-size: 0.6rem; color: var(--ink-3); }
+  .vb .tab { border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; }
+  .vb .tab.on { color: var(--ink); border-color: var(--line-2); background: var(--fill-2); }
+  .vb .sp { flex: 1; }
+  .tablet { margin: 0.5rem auto 0; width: 196px; height: 268px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--fill-2); padding: 8px; opacity: 0; transition: opacity 400ms; }
+  .tablet.in { opacity: 1; }
+  .tablet .tapp { height: 100%; background: var(--paper); border-radius: 4px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .tablet .tapp .ah { font-size: 0.66rem; font-weight: 600; color: var(--ink); }
+  .tablet .tapp .placed { border: 1px dashed var(--line-2); border-radius: 4px; padding: 5px; opacity: 0; transform: translateY(4px); transition: opacity 350ms, transform 350ms; }
+  .tablet .tapp .placed.in { opacity: 1; transform: none; }
+  .tablet .tapp .placed .pic { padding: 4px; }
+  .tablet .tapp .placed .pic .ttl { display: none; }
+  .wsov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .wsov .wide { fill: none; stroke: var(--sel); stroke-width: 6; stroke-linecap: round; opacity: 0.55; transition: stroke-dashoffset 600ms ease-out; }
+  .wsov text { font-size: 9px; font-weight: 600; fill: var(--sel); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; opacity: 0; transition: opacity 300ms; }
+  .wsov text.in { opacity: 1; }
 
-  /* captions */
+  /* captions: the wizard speaking, so in its own dark style */
   .cap { position: absolute; z-index: 7; font-size: 1.35rem; line-height: 1.4; opacity: 0; transform: translateY(8px); max-width: 520px;
     padding: 0.7rem 1rem 0.8rem; background: rgba(8,8,14,0.92); backdrop-filter: blur(6px); border-radius: 8px; border: 1px solid var(--line-2);
-    box-shadow: 0 12px 36px rgba(0,0,0,0.7); color: #fff; transition: opacity 400ms, transform 400ms; text-shadow: 0 2px 12px rgba(0,0,0,0.8); }
+    box-shadow: 0 12px 36px rgba(0,0,0,0.5); color: #fff; transition: opacity 400ms, transform 400ms; }
   .cap.in { opacity: 1; transform: none; }
   .cap::before { content: ''; display: block; width: 32px; height: 3px; background: var(--sel); margin: 0 0 8px; border-radius: 2px; }
-  .cap.band { left: 280px; width: 720px; max-width: none; bottom: 44px; top: auto; text-align: center; padding: 0.9rem 2rem 1rem; }
+  .cap.band { left: 280px; width: 720px; max-width: none; bottom: 60px; top: auto; text-align: center; padding: 0.9rem 2rem 1rem; }
   .cap.band::before { margin: 0 auto 8px; }
+  .cap.mid { left: 50%; top: 50%; transform: translate(-50%, -46%); width: 840px; max-width: none; text-align: center; font-size: 1.7rem; padding: 1.2rem 2rem 1.3rem; }
+  .cap.mid.in { transform: translate(-50%, -50%); }
+  .cap.mid::before { margin: 0 auto 10px; }
 
   /* the end: the question over a veil */
-  .veil { position: absolute; inset: 44px 0 0 0; background: rgba(12,12,20,0.78); z-index: 10; opacity: 0; transition: opacity 900ms; pointer-events: none; }
+  .veil { position: absolute; inset: 44px 0 0 0; background: rgba(12,12,20,0.8); z-index: 10; opacity: 0; transition: opacity 900ms; pointer-events: none; }
   .veil.in { opacity: 1; }
   .sheet { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -46%); width: 540px; z-index: 11; opacity: 0; transition: opacity 700ms 300ms, transform 700ms 300ms; pointer-events: none; }
   .sheet.in { opacity: 1; transform: translate(-50%, -50%); }
@@ -151,84 +263,121 @@
 <body>
 <h1>Mockup 12 — the landing page as a tour of an example person's page, outcome first</h1>
 <div class="intro">
-  <p>A draft to set beside mockup 08 for § 7 item 1 of the UI spec, after the 2026-09-27 reshaping made the personal page the front door and the builder a tool opened from it.
-  The first screen for a brand-new person is an example person's <em>public page</em>, muted, at desktop width: three small apps side by side, running live on her public records.
-  The tour lights one thing at a time in the order a person cares about: what you would end up with, where the data lives, the private side of the same page, an app picked up from
-  someone else, then how one app was made; then the opening question comes up over the picture. About half a minute; the button at the right jumps to the question from any scene.
-  Gray boxes: layout and motion, not look.</p>
+  <p>The ruled landing (§ 7 item 1 of the UI spec, 2026-09-28). The first screen for a brand-new person is an example person's <em>public page</em>, at desktop width, wearing look A,
+  editorial (chosen 2026-09-28 from the three in <code>mockups/looks/</code>): light paper, a serif and a plain sans, hairline rules, three apps on an uneven grid, each styled its own way,
+  and nothing of the wizard's own style below its header bar. The tour lights one thing at a time in the order a person cares about: what you would end up with, where the data lives,
+  the private side of the same page, an app picked up from someone else, then how one app was made; then the opening question comes up over the picture.
+  <b>The tour waits for the person</b> (ruled 2026-09-28): it moves only when they press an arrow, at the sides of the screen or on the keyboard; the dots in the header show where they are.
+  The button at the right jumps to the question from any scene.</p>
 </div>
 
 <section>
 <h2>The tour, then the opening question</h2>
-<div class="sub">Plays on load. The words are first drafts, to be argued over.</div>
+<div class="sub">Opens on scene 1 and waits. The words are first drafts, to be argued over.</div>
 <div class="screen tour" id="s1">
-  <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn ghost sm" id="hsign">Sign in</span><span class="skip" id="skip">Make your own page</span></div>
+  <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="dots" id="dots"></span><span class="sp"></span><span class="btn ghost sm" id="hsign">Sign in</span><span class="skip" id="skip">Make your own page</span></div>
 
-  <div class="who" id="who">
-    <div class="av"></div><span class="nm">Maya Lindqvist</span><span class="hd">@maya.example.social</span>
-    <span class="sp"></span>
-    <span class="seen">Public page · anyone can see this</span>
-    <span class="mode"><span id="m-dash" class="on">Dashboard</span><span id="m-pub">Public page</span></span>
-  </div>
+  <div class="page">
+    <header class="mast" id="who">
+      <div><div class="nm">Maya <i>Lindqvist</i></div></div>
+      <div class="meta">
+        <div class="hd">@maya.example.social</div>
+        <div class="seen"><span class="dot"></span>Public page · anyone can see this</div>
+        <div class="mode" id="mode"><span class="on">Dashboard</span><span>Public page</span></div>
+      </div>
+    </header>
+    <div class="sub-rule"></div>
 
-  <!-- pane 1: her own app, on both arrangements -->
-  <div class="pane" id="p1">
-    <div class="ph">Favorite bands<span class="sp"></span><span class="chip">on both</span></div>
-    <div class="pb">
-      <div class="row"><span class="drag">⋮⋮</span><span class="n">1</span><span class="g">Stereolab</span><span class="m">since 2019</span></div>
-      <div class="row"><span class="drag">⋮⋮</span><span class="n">2</span><span class="g">Broadcast</span><span class="m">since 2021</span></div>
-      <div class="row"><span class="drag">⋮⋮</span><span class="n">3</span><span class="g">Cate Le Bon</span><span class="m">since 2023</span></div>
-      <div class="row"><span class="drag">⋮⋮</span><span class="n">4</span><span class="g">Arthur Russell</span><span class="m">since 2024</span></div>
-      <div class="row" id="newband" style="display:none"><span class="drag">⋮⋮</span><span class="n">5</span><span class="g">Alice Coltrane</span><span class="m">today</span></div>
-      <div class="add"><span class="inp" id="binp">Add a band…</span><span class="abtn" id="bbtn">Add</span></div>
+    <div class="spread">
+      <!-- app 1: her own, on both arrangements -->
+      <section class="bands" id="p1">
+        <h2>Favorite bands</h2>
+        <ol>
+          <li><span class="drag">⋮⋮</span><span class="n">1</span><span class="g">Stereolab</span><span class="m">since<b>2019</b></span></li>
+          <li><span class="drag">⋮⋮</span><span class="n">2</span><span class="g">Broadcast</span><span class="m">since<b>2021</b></span></li>
+          <li><span class="drag">⋮⋮</span><span class="n">3</span><span class="g">Cate Le Bon</span><span class="m">since<b>2023</b></span></li>
+          <li><span class="drag">⋮⋮</span><span class="n">4</span><span class="g">Arthur Russell</span><span class="m">since<b>2024</b></span></li>
+          <li class="new" id="newband" style="display:none"><span class="drag">⋮⋮</span><span class="n">5</span><span class="g">Alice Coltrane</span><span class="m">since<b>today</b></span></li>
+        </ol>
+        <div class="addl" id="baddl"><span class="inp" id="binp">Add a band…</span><span class="abtn" id="bbtn">Add</span></div>
+      </section>
+
+      <!-- app 2: the reading log in public; on the dashboard, a private habit tracker in its place -->
+      <section class="reading" id="p2">
+        <div class="pub-only">
+          <h2>Reading log</h2>
+          <article><div class="t">The Left Hand of Darkness</div><span class="stars">★★★★★</span><span class="st">finished last week</span></article>
+          <article><div class="t">Piranesi</div><span class="stars">★★★★<s>★</s></span><span class="st now">reading now</span></article>
+          <article><div class="t">A Field Guide to Getting Lost</div><span class="stars">★★★★<s>★</s></span><span class="st">finished in July</span></article>
+        </div>
+        <div class="dash-only">
+          <h2>Habits <span class="priv">only you see this</span></h2>
+          <div class="hab"><span class="hb on"></span><span><div class="t">Practice cello</div><span class="st now">12-day streak</span></span></div>
+          <div class="hab"><span class="hb on"></span><span><div class="t">Walk before work</div><span class="st">3 days</span></span></div>
+          <div class="hab"><span class="hb"></span><span><div class="t">No phone after ten</div><span class="st">missed yesterday</span></span></div>
+          <div class="hab"><span class="hb"></span><span><div class="t">Write to a friend</div><span class="st">weekly</span></span></div>
+        </div>
+      </section>
+
+      <!-- app 3: picked up from someone else -->
+      <section class="shows" id="p3">
+        <div class="box">
+          <h2>Upcoming shows</h2>
+          <div class="by">made by <span>@tomas.example.social</span></div>
+          <div class="gig"><span class="d"><span class="wk">Thu</span><span class="dd">8</span><span class="mo">Oct</span></span><span><span class="a">Cate Le Bon</span><span class="v">Union Chapel</span></span><span class="rs">going</span></div>
+          <div class="gig"><span class="d"><span class="wk">Sat</span><span class="dd">24</span><span class="mo">Oct</span></span><span><span class="a">Stereolab</span><span class="v">Roundhouse</span></span><span class="rs">going</span></div>
+          <div class="gig"><span class="d"><span class="wk">Fri</span><span class="dd">13</span><span class="mo">Nov</span></span><span><span class="a">Kelly Lee Owens</span><span class="v">EartH</span></span><span class="rs maybe">maybe</span></div>
+          <div class="addl"><span class="inp">Add a show…</span><span class="abtn">Add</span></div>
+        </div>
+      </section>
     </div>
-  </div>
 
-  <!-- pane 2: reading log in public; on the dashboard, a private habit tracker -->
-  <div class="pane" id="p2">
-    <div class="ph pub-only">Reading log<span class="sp"></span><span class="chip">public</span></div>
-    <div class="pb pub-only">
-      <div class="row cover"><span class="bk"></span><span class="g">The Left Hand of Darkness<br><span class="m">finished last week</span></span><span class="stars">★★★★★</span></div>
-      <div class="row cover"><span class="bk"></span><span class="g">Piranesi<br><span class="m">reading now</span></span><span class="stars">★★★★</span></div>
-      <div class="row cover"><span class="bk"></span><span class="g">A Field Guide to Getting Lost<br><span class="m">finished in July</span></span><span class="stars">★★★★</span></div>
-    </div>
-    <div class="ph dash-only">Habits<span class="sp"></span><span class="chip priv">only you see this</span></div>
-    <div class="pb dash-only">
-      <div class="row"><span class="hb on"></span><span class="g">Practice cello</span><span class="m">12-day streak</span></div>
-      <div class="row"><span class="hb on"></span><span class="g">Walk before work</span><span class="m">3 days</span></div>
-      <div class="row"><span class="hb"></span><span class="g">No phone after ten</span><span class="m">missed yesterday</span></div>
-      <div class="row"><span class="hb"></span><span class="g">Write to a friend</span><span class="m">weekly</span></div>
-    </div>
+    <footer class="foot" id="foot"><span><span class="mk">Made on AppSpec wizard</span> · <u>Make your own page</u></span></footer>
   </div>
-
-  <!-- pane 3: collected from someone else -->
-  <div class="pane" id="p3">
-    <div class="ph">Upcoming shows<span class="sp"></span><span class="chip coll">made by @tomas.example.social</span></div>
-    <div class="pb">
-      <div class="row"><span class="g">Cate Le Bon<br><span class="m">Thu 8 Oct · Union Chapel</span></span><span class="m">going</span></div>
-      <div class="row"><span class="g">Stereolab<br><span class="m">Sat 24 Oct · Roundhouse</span></span><span class="m">going</span></div>
-      <div class="row"><span class="g">Kelly Lee Owens<br><span class="m">Fri 13 Nov · EartH</span></span><span class="m">maybe</span></div>
-      <div class="add"><span class="inp">Add a show…</span><span class="abtn">Add</span></div>
-    </div>
-  </div>
-
-  <div class="foot" id="foot">Made on AppSpec wizard · <u>Make your own page</u></div>
 
   <div class="repo" id="repo">Maya's own repo<div class="t">her Personal Data Server · every record here is hers</div></div>
   <svg class="ov" id="ov"></svg>
 
-  <!-- scene 5: how the bands app was made -->
+  <!-- scene 5: how the bands app was made, the workspace in small -->
   <div class="made" id="made">
     <div class="mh">How “Favorite bands” was made <span class="sub2">— by answering questions, no code</span></div>
-    <div class="cols">
-      <div class="col"><div class="ch">Answer</div><div class="card" id="c1">I want a ranked list of my favorite bands, and to add to it when I find a new one<div class="t">question 1</div></div></div>
-      <div class="col"><div class="ch">Requirements</div><div class="card" id="c2">Add a band to my list<div class="t">write</div></div><div class="card" id="c3">See my bands in order<div class="t">read</div></div></div>
-      <div class="col"><div class="ch">Data</div><div class="card" id="c4">Favorite band<div class="t">record · name, since, rank</div></div></div>
-      <div class="col"><div class="ch">Component</div><div class="card" id="c5">Ranked list<div class="t">from the library</div><div class="pic"><i></i><i style="width:55%"></i><i style="width:65%"></i></div></div></div>
+    <div class="ws">
+      <div class="rg" style="left:0; top:0; width:210px; height:400px;">
+        <div class="bh">Answers</div>
+        <div class="bb"><div class="card" id="c1">I want a ranked list of my favorite bands, and to add to it when I find a new one<div class="t">answer · 2 requirements</div></div></div>
+        <div class="bh mid">Requirements</div>
+        <div class="bb">
+          <div class="card" id="c2">Add a band to my list<div class="t">write · from answer 1</div></div>
+          <div class="card" id="c3">See my bands in order<div class="t">read · from answer 1</div></div>
+        </div>
+      </div>
+      <div class="frame"><span class="lbl">App diagram</span></div>
+      <div class="rg" style="left:242px; top:28px; width:180px; height:150px;">
+        <div class="bh">Maya’s repo (PDS)</div>
+        <div class="bb"><div class="card" id="c4">Favorite band<div class="t">record · name, since, rank</div></div></div>
+      </div>
+      <div class="rg" style="left:470px; top:28px; width:150px; height:356px;">
+        <div class="bh">Components</div>
+        <div class="bb">
+          <div class="tile" id="c5"><div class="pic"><div class="ttl">Add-band form</div><div class="in"></div><div class="bt"></div></div></div>
+          <div class="tile" id="c6"><div class="pic"><div class="ttl">Ranked list</div><div class="li"><i>1</i><b style="width:70%"></b></div><div class="li"><i>2</i><b style="width:50%"></b></div><div class="li"><i>3</i><b style="width:80%"></b></div><div class="li"><i>4</i><b style="width:45%"></b></div></div></div>
+        </div>
+      </div>
+      <div class="rg" style="left:668px; top:28px; width:224px; height:356px;">
+        <div class="bh">App Preview</div>
+        <div class="vb"><span class="tab on">My bands</span><span class="sp"></span><span>tablet</span></div>
+        <div class="tablet" id="tab"><div class="tapp"><div class="ah">Favorite bands</div>
+          <div class="placed" id="v1"><div class="pic"><div class="in"></div><div class="bt"></div></div></div>
+          <div class="placed" id="v2"><div class="pic"><div class="li"><i>1</i><b style="width:70%"></b></div><div class="li"><i>2</i><b style="width:50%"></b></div><div class="li"><i>3</i><b style="width:80%"></b></div><div class="li"><i>4</i><b style="width:45%"></b></div></div></div>
+        </div></div>
+      </div>
+      <svg class="wsov" id="wsov"><defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00e5ff"/></marker></defs></svg>
     </div>
   </div>
 
   <div class="cap" id="cap"></div>
+  <div class="arrow prev" id="prev" title="Back (←)">‹</div>
+  <div class="arrow next" id="next" title="Next (→)">›</div>
   <div class="veil" id="veil"></div>
   <div class="sheet" id="sheet">
     <div class="cardq">
@@ -241,53 +390,71 @@
 </div>
 
 <div class="ctl" id="bar">
-  <span class="btn sm" id="replay">Replay</span><span class="btn sm" id="playpause">Pause</span><span class="sep"></span><span id="scenes"></span><span class="sep"></span><span class="btn sm" id="vis">as a stranger sees Maya's page</span><span class="sep"></span><span id="which"></span>
+  <span class="btn sm" id="replay">From the top</span><span class="sep"></span><span id="scenes"></span><span class="sep"></span><span class="btn sm" id="vis">as a stranger sees Maya's page</span><span class="sep"></span><span id="which"></span>
 </div>
 
 <div class="notes"><b>Scenes and their words.</b>
-  1 The whole page lit, the three apps running: “This is Maya's page. Three small apps, all running live, all hers.”
-  2 Favorite bands lit, a badge for her repo rising under it with a line to each app: “Each one reads her own data, kept in her own repo, not here. She can take it anywhere.”
-  3 The page turns into her dashboard: the same bands app grows an Add box and she adds one; the reading log gives way to a habit tracker marked as hers alone: “Signed in, she sees the private side of the same page: the same apps, editable, and some only she sees.”
-  4 Upcoming shows lit, the maker's handle in its corner: “She made two of these. The third she picked up from someone else, and it runs on her data all the same.”
-  5 A panel opens over the page showing the bands app's answer, its two requirements, its record and its component appearing in turn: “Every app here was made by answering questions. No code.”
-  6 Back to the public page, everything lit: “Your data. Your page. Your apps. You own all of it.”
-  Then the picture dims and the opening question comes up in the center: “What would you like to build?”, the same words as mockup 08 (the user, 2026-09-28; “What will you build?” is LEGO Fortnite's tagline and is not used), placeholder rotating through a sentence per example; its fine print holds Sign in (item 2) and Open it (item 9) as mockup 08's does. The header button reads “Make your own page” in place of “Get started building”, and jumps to the question from any scene.
+  1 The opening: the page all but gone, only the words in the middle of the screen, the right arrow pulsing until it is pressed: “This is Maya's page. Three small apps, all running live, all hers.”
+  2 The first press: the whole page comes up clear, the three apps running, the same words moved to the foot of the picture.
+  3 Favorite bands lit, a card for her repo rising under it with a line to each app: “Each one reads her own data, kept in her own repo, not here. She can take it anywhere.”
+  4 The page turns into her dashboard, visibly: the reading log slides up and out and a habit tracker marked as hers alone slides in below it; the bands list grows drag handles and an add line; the masthead's public line gives way to the switch between Dashboard and Public page, and a pulsing vermilion ring settles on the switch: “Signed in, she sees the private side of the same page: the same apps, editable, and some only she sees.”
+  5 The dashboard held, Favorite bands lit alone: the ring moves to the add line, then she types a band, presses Add, and the new row pops in with a brief tint: “She adds a band. The record goes straight into her own repo; the page shows it at once.”
+  6 Upcoming shows lit, the maker's handle in its corner: “She made two of these. The third she picked up from someone else, and it runs on her data all the same.”
+  7 A panel opens over the page: the builder's workspace in small, the answer and its two requirements in the left box, then in the diagram the record inside Maya's repo container, the two component tiles, the wide labeled arrows between them (the form adds a record, the record feeds the list) and the view with both placed, each appearing in turn: “Every app here was made by answering questions. No code.”
+  8 Back to the public page, everything lit: “Your data. Your page. Your apps. You own all of it.”
+  Then the picture dims and the opening question comes up in the center: “What would you like to build?” (the user, 2026-09-28; “What will you build?” is LEGO Fortnite's tagline and is not used), placeholder rotating through a sentence per example; its fine print holds Sign in (item 2) and Open it (item 9) as mockup 08's does. The header button reads “Make your own page” and jumps to the question from any scene.
 </div>
-<div class="notes"><b>The stranger's door.</b> The same page at rest, with nothing lit and no tour, is what a stranger sees on arriving at any real person's public page (§ 7 item 4). The only door in is the footer line, “Made on AppSpec wizard · Make your own page”, which opens the front door: this tour, or the question straight away. The “as a stranger sees” button shows that state; #visitor lands on it.</div>
-<div class="notes"><b>Ruled 2026-09-28: this replaces mockup 08's tour as the landing.</b> Drafted 2026-09-27 under § 7 item 1 of the UI spec. The page ships in the same version as the builder. Mockup 08's tour of the workspace is kept for borrowing and for a possible first-time tour of the builder itself; its sign-in scenes stay current. Also ruled: the tour shows the dashboard before sign-in, as drawn; the question stays, "What would you like to build?", as drawn; the footer is the stranger's door, for now, and removing the line may one day be part of a paid offering. Still open: the words, all first drafts; whether three example apps is the right number; whether to show the app that needs a gathering service (the shows app is drawn as if it did not).</div>
+<div class="notes"><b>How the tour moves — ruled 2026-09-28: by arrows.</b> The tour opens on scene 1 and waits; a round arrow at each side of the screen, or the keyboard's arrow keys, moves one scene forward or back, and the dots in the header show where the person is and take them to any scene. Each scene's small motion (the repo card rising, the middle column swapping, the band being typed, the cards of the builder appearing) plays when the scene is reached, then holds. Where a scene wants the eye on one small thing, the Dashboard switch or the add line, a pulsing vermilion ring (a beacon, in the page's own color) sits on it until the scene ends. The last press on scene 8 brings up the question; from the question, the left arrow goes back to the picture. On the opening scene the right arrow pulses, glowing and growing a little on a loop, until it is pressed (the user, 2026-09-28), so a person knows the picture moves; the first press is what brings the page up. A version that changed scenes by itself every few seconds was drawn first and rejected the same day.</div>
+<div class="notes"><b>What the look changes.</b> The page, its masthead and colophon are look A as drawn in <code>mockups/looks/look-a-editorial.html</code>, unchanged. The tour lights things in the page's own terms: what is not lit fades into the paper rather than going dark, and a lit app gets a thin vermilion ring set off from its column; the repo card is set in the page's serif with the same ring. The dashboard side is drawn in the look here for the first time, since the looks were drawn at rest: the masthead's mode switch as two small capitals with a vermilion underline, the drag handles in the margin, an add line as an underlined italic prompt with a small black Add, the habit tracker as a column of squares and titles under the reading log's heading rule, its “only you see this” in the same typewriter face as the maker's handle on the shows app. The captions, the workspace in scene 5 (drawn as § 1 item 4 rules it, in small), the arrows, the question card and the header bar stay in the wizard's dark style: they are the wizard speaking, the page is Maya's.</div>
+<div class="notes"><b>The stranger's door.</b> The same page at rest, with nothing lit and no tour, is what a stranger sees on arriving at any real person's public page (§ 7 item 4). The only door in is the colophon line, “Made on AppSpec wizard · Make your own page”, which opens the front door: this tour, or the question straight away. The “as a stranger sees” button shows that state; #visitor lands on it; #question on the question; #s1 to #s9 on a scene.</div>
+<div class="notes"><b>Ruled 2026-09-28: this replaces mockup 08's tour as the landing.</b> Drafted 2026-09-27 under § 7 item 1 of the UI spec; look A folded in 2026-09-28. The page ships in the same version as the builder. Mockup 08's tour of the workspace is kept for borrowing and for a possible first-time tour of the builder itself; its sign-in scenes stay current. Also ruled: the tour shows the dashboard before sign-in, as drawn; the question stays, "What would you like to build?", as drawn; the footer is the stranger's door, for now, and removing the line may one day be part of a paid offering. Still open (item 1's numbered points): the words, all first drafts; whether three example apps is the right number; whether to show the app that needs a gathering service (the shows app is drawn as if it did not).</div>
 </section>
 
 <script>
 const NS = 'http://www.w3.org/2000/svg';
 const $ = id => document.getElementById(id);
-const screen = $('s1'), svg = $('ov'), cap = $('cap'), veil = $('veil'), sheet = $('sheet'), repo = $('repo'), made = $('made'), skip = $('skip'), which = $('which');
+const screen = $('s1'), svg = $('ov'), cap = $('cap'), veil = $('veil'), sheet = $('sheet'), repo = $('repo'), made = $('made'), skip = $('skip'), which = $('which'), dots = $('dots');
 const PANES = ['p1','p2','p3'];
-let pending = [], cur = 0, playing = true, rot = null;
+let pending = [], cur = 0, rot = null, seen = 0;
 const at = (ms, fn) => pending.push(setTimeout(fn, ms));
 function clearAll() { pending.forEach(clearTimeout); pending = []; }
 function rect(el) { const r = el.getBoundingClientRect(), s = screen.getBoundingClientRect();
   return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height, cx: r.left - s.left + r.width / 2, cy: r.top - s.top + r.height / 2, r: r.right - s.left, b: r.bottom - s.top }; }
-function lit(ids) { PANES.concat(['who']).forEach(id => $(id).classList.toggle('lit', ids.includes(id))); }
+function lit(ids, ring) { PANES.concat(['who']).forEach(id => { const on = ids.includes(id); $(id).classList.toggle('lit', on); $(id).classList.toggle('ring', on && !!ring); }); }
 const CAP = {
   band: el => { el.className = 'cap band'; el.style.cssText = ''; },
-  p1: el => { el.className = 'cap'; el.style.cssText = 'left:460px; top:200px;'; },
-  p3: el => { el.className = 'cap'; el.style.cssText = 'left:300px; top:200px;'; },
-  dash: el => { el.className = 'cap'; el.style.cssText = 'left:600px; top:560px; max-width:640px;'; },
+  mid: el => { el.className = 'cap mid'; el.style.cssText = ''; },
+  p1: el => { el.className = 'cap'; el.style.cssText = 'left:640px; top:250px;'; },
+  p3: el => { el.className = 'cap'; el.style.cssText = 'left:200px; top:250px;'; },
+  dash: el => { el.className = 'cap'; el.style.cssText = 'left:846px; top:290px; max-width:364px;'; },
 };
 function caption(t, P) { cap.classList.remove('in'); at(250, () => { P(cap); cap.textContent = t; cap.classList.add('in'); }); }
 function line(x1, y1, x2, y2) {
   const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'ar');
-  const my = (y1 + y2) / 2; p.setAttribute('d', `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+  const mx = (x1 + x2) / 2; p.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
   svg.appendChild(p); const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; requestAnimationFrame(() => requestAnimationFrame(() => p.style.strokeDashoffset = 0));
 }
 function repoLines() {
   svg.innerHTML = ''; const R = rect(repo);
-  ['p1','p3'].forEach(id => { const P = rect($(id)); const fromX = id === 'p1' ? R.x : R.r; line(fromX, R.cy, P.cx, P.y + 200); });
+  const B = rect($('p1')); line(R.x, R.cy, B.x + B.w - 30, B.y + B.h - 40);
+  const S = rect($('p3').querySelector('.box')); line(R.r, R.cy, S.x + 20, S.b - 30);
+}
+function wide(x1, y1, x2, y2, label) {
+  const o = $('wsov'); const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'wide'); p.setAttribute('marker-end', 'url(#mk)');
+  const mx = (x1 + x2) / 2; p.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`); o.appendChild(p);
+  const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; requestAnimationFrame(() => requestAnimationFrame(() => p.style.strokeDashoffset = 0));
+  const t = document.createElementNS(NS, 'text'); t.setAttribute('x', mx); t.setAttribute('y', (y1 + y2) / 2 - 8); t.setAttribute('text-anchor', 'middle'); t.textContent = label; o.appendChild(t); at(500, () => t.classList.add('in'));
+}
+function wideArrows() {
+  const ws = $('wsov').getBoundingClientRect(); const R = el => { const r = el.getBoundingClientRect(); return { x: r.left - ws.left, y: r.top - ws.top, r: r.right - ws.left, cy: r.top - ws.top + r.height / 2 }; };
+  const d = R($('c4')), f = R($('c5')), l = R($('c6'));
+  wide(f.x, f.cy, d.r, d.cy - 10, 'add');          /* the form writes a record */
+  wide(d.r, d.cy + 10, l.x, l.cy, 'list');         /* the record feeds the list */
 }
 function resetPicture() {
-  screen.classList.remove('dash', 'visitor'); screen.classList.add('tour'); lit([]); svg.innerHTML = ''; repo.classList.remove('in'); made.classList.remove('in');
-  ['c1','c2','c3','c4','c5'].forEach(id => $(id).classList.remove('in', 'hot')); $('newband').style.display = 'none'; $('binp').textContent = 'Add a band…'; $('binp').classList.remove('typed');
-  veil.classList.remove('in'); sheet.classList.remove('in'); skip.classList.remove('gone'); cap.classList.remove('in'); if (rot) { clearInterval(rot); rot = null; }
+  screen.classList.remove('dash', 'visitor', 'q', 'first'); screen.classList.add('tour'); lit([]); svg.innerHTML = ''; repo.classList.remove('in'); made.classList.remove('in');
+  ['c1','c2','c3','c4','c5','c6','v1','v2','tab'].forEach(id => $(id).classList.remove('in', 'hot')); [...$('wsov').children].filter(n => n.tagName !== 'defs').forEach(n => n.remove()); $('newband').style.display = 'none'; $('binp').textContent = 'Add a band…'; $('binp').classList.remove('typed');
+  $('mode').classList.remove('beacon'); $('baddl').classList.remove('beacon'); veil.classList.remove('in'); sheet.classList.remove('in'); skip.classList.remove('gone'); cap.classList.remove('in'); if (rot) { clearInterval(rot); rot = null; }
 }
 function typeBand() {
   const inp = $('binp'), word = 'Alice Coltrane'; inp.textContent = ''; inp.classList.add('typed');
@@ -295,35 +462,53 @@ function typeBand() {
   at(60 * word.length + 300, () => { $('bbtn').classList.add('press'); at(140, () => $('bbtn').classList.remove('press')); $('newband').style.display = ''; inp.textContent = 'Add a band…'; inp.classList.remove('typed'); });
 }
 const SCENES = [
-  { name: 'The page', dur: 5200, run() { lit(PANES.concat(['who'])); caption('This is Maya’s page. Three small apps, all running live, all hers.', CAP.band); } },
-  { name: 'Her repo', dur: 6000, run() { lit(['p1']); caption('Each one reads her own data, kept in her own repo, not here. She can take it anywhere.', CAP.p1);
+  { name: 'Opening', run() { screen.classList.add('first'); lit([]); caption('This is Maya’s page. Three small apps, all running live, all hers.', CAP.mid); } },
+  { name: 'The page', run() { lit(PANES.concat(['who'])); caption('This is Maya’s page. Three small apps, all running live, all hers.', CAP.band); } },
+  { name: 'Her repo', run() { lit(['p1'], true); caption('Each one reads her own data, kept in her own repo, not here. She can take it anywhere.', CAP.p1);
       at(900, () => { repo.classList.add('in'); at(300, repoLines); }); } },
-  { name: 'Dashboard', dur: 7200, run() { svg.innerHTML = ''; repo.classList.remove('in'); screen.classList.add('dash'); lit(['p1','p2','who']);
-      caption('Signed in, she sees the private side of the same page: the same apps, editable, and some only she sees.', CAP.dash); at(1800, typeBand); } },
-  { name: 'Picked up', dur: 5600, run() { screen.classList.remove('dash'); lit(['p3']); caption('She made two of these. The third she picked up from someone else, and it runs on her data all the same.', CAP.p3); } },
-  { name: 'How it was made', dur: 7000, run() { lit([]); made.classList.add('in'); caption('Every app here was made by answering questions. No code.', CAP.band);
-      ['c1','c2','c3','c4','c5'].forEach((id, i) => at(700 + 800 * i, () => { ['c1','c2','c3','c4','c5'].forEach(k => $(k).classList.remove('hot')); $(id).classList.add('in', 'hot'); })); } },
-  { name: 'Together', dur: 5200, run() { made.classList.remove('in'); lit(PANES.concat(['who'])); caption('Your data. Your page. Your apps. You own all of it.', CAP.band); } },
-  { name: 'Question', dur: 0, run() { lit([]); cap.classList.remove('in'); made.classList.remove('in'); veil.classList.add('in'); sheet.classList.add('in'); skip.classList.add('gone'); rotate(); } },
+  { name: 'Dashboard', run() { screen.classList.add('dash'); lit(['p1','p2','who']);
+      caption('Signed in, she sees the private side of the same page: the same apps, editable, and some only she sees.', CAP.dash); at(1500, () => $('mode').classList.add('beacon')); } },
+  { name: 'She adds a band', run() { screen.classList.add('dash'); lit(['p1','who']);
+      caption('She adds a band. The record goes straight into her own repo; the page shows it at once.', CAP.p1);
+      at(800, () => $('baddl').classList.add('beacon')); at(2400, typeBand); at(2400 + 60 * 14 + 500, () => $('baddl').classList.remove('beacon')); } },
+  { name: 'Picked up', run() { lit(['p3'], true); caption('She made two of these. The third she picked up from someone else, and it runs on her data all the same.', CAP.p3); } },
+  { name: 'How it was made', run() { lit([]); made.classList.add('in'); caption('Every app here was made by answering questions. No code.', CAP.band);
+      const steps = ['c1','c2','c3','c4','c5','c6'];
+      steps.forEach((id, i) => at(700 + 650 * i, () => { steps.forEach(k => $(k).classList.remove('hot')); $(id).classList.add('in', 'hot'); }));
+      at(700 + 650 * 6, () => { steps.forEach(k => $(k).classList.remove('hot')); wideArrows(); });
+      at(700 + 650 * 6 + 900, () => { $('tab').classList.add('in'); at(300, () => $('v1').classList.add('in')); at(700, () => $('v2').classList.add('in')); }); } },
+  { name: 'Together', run() { lit(PANES.concat(['who'])); caption('Your data. Your page. Your apps. You own all of it.', CAP.band); } },
+  { name: 'Question', run() { lit([]); screen.classList.add('q'); veil.classList.add('in'); sheet.classList.add('in'); skip.classList.add('gone'); rotate(); } },
 ];
 const PH = ['A list of my favorite bands I can add to', 'A grocery list I share with my partner', 'A reading log with stars', 'A habit tracker only I can see', 'Shows I am going to, from my friends’ lists', 'A page that shows my Bluesky posts about food'];
 function rotate() { let i = 0; const ph = $('ph'); rot = setInterval(() => { ph.classList.add('out'); setTimeout(() => { i = (i + 1) % PH.length; ph.textContent = PH[i]; ph.classList.remove('out'); }, 180); }, 3000); }
 function goto(n, instant) {
-  clearAll(); resetPicture(); cur = n;
+  n = Math.max(0, Math.min(SCENES.length - 1, n));
+  clearAll(); resetPicture(); cur = n; seen = Math.max(seen, n);
   if (instant) { screen.classList.add('instant'); requestAnimationFrame(() => requestAnimationFrame(() => screen.classList.remove('instant'))); }
   SCENES[n].run(); mark();
-  if (playing && SCENES[n].dur) at(SCENES[n].dur, () => goto(n + 1));
 }
 function visitor() { clearAll(); resetPicture(); screen.classList.remove('tour'); screen.classList.add('visitor'); cur = -1; mark(); }
-function mark() { document.querySelectorAll('#scenes .btn').forEach((b, i) => b.classList.toggle('cur', i === cur)); $('vis').classList.toggle('cur', cur === -1); which.textContent = cur === -1 ? 'the stranger’s view: no tour, the footer is the door' : `scene ${cur + 1} of ${SCENES.length}: ${SCENES[cur].name}`; }
-SCENES.forEach((s, i) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = `${i + 1} ${s.name}`; b.onclick = () => { playing = false; $('playpause').textContent = 'Play'; goto(i, true); }; $('scenes').appendChild(b); });
-$('replay').onclick = () => { playing = true; $('playpause').textContent = 'Pause'; goto(0); };
-$('playpause').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play'; if (playing) goto(cur); else clearAll(); };
-$('vis').onclick = () => { playing = false; $('playpause').textContent = 'Play'; visitor(); };
-skip.onclick = () => { playing = false; $('playpause').textContent = 'Play'; goto(SCENES.length - 1); };
-$('foot').querySelector('u').onclick = () => { playing = true; $('playpause').textContent = 'Pause'; goto(0); };
+function mark() {
+  document.querySelectorAll('#scenes .btn').forEach((b, i) => b.classList.toggle('cur', i === cur)); $('vis').classList.toggle('cur', cur === -1);
+  dots.querySelectorAll('i').forEach((d, i) => { d.classList.toggle('on', i === cur); d.classList.toggle('seen', i !== cur && i <= seen); });
+  $('prev').classList.toggle('off', cur <= 0); $('next').classList.toggle('off', cur >= SCENES.length - 1);
+  $('next').classList.toggle('pulse', cur === 0);
+  which.textContent = cur === -1 ? 'the stranger’s view: no tour, the footer is the door' : `scene ${cur + 1} of ${SCENES.length}: ${SCENES[cur].name} · waiting for an arrow`;
+}
+SCENES.forEach((s, i) => {
+  const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = `${i + 1} ${s.name}`; b.onclick = () => goto(i, true); $('scenes').appendChild(b);
+  const d = document.createElement('i'); d.onclick = () => goto(i); dots.appendChild(d);
+});
+$('replay').onclick = () => { seen = 0; goto(0); };
+$('vis').onclick = () => visitor();
+$('prev').onclick = () => goto(cur - 1);
+$('next').onclick = () => goto(cur + 1);
+document.addEventListener('keydown', e => { if (cur < 0 || e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') { e.preventDefault(); goto(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); goto(cur - 1); } });
+skip.onclick = () => goto(SCENES.length - 1);
+$('foot').querySelector('u').onclick = () => { seen = 0; goto(0); };
 const h = location.hash.replace('#', '');
-if (h === 'visitor') visitor(); else if (h === 'question') { playing = false; goto(SCENES.length - 1, true); } else goto(0);
+if (h === 'visitor') visitor(); else if (h === 'question') goto(SCENES.length - 1, true); else if (/^s[1-9]$/.test(h)) { seen = +h[1] - 1; goto(+h[1] - 1, true); } else goto(0);
 </script>
 </body>
 </html>

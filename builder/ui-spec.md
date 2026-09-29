@@ -763,7 +763,13 @@ Open, to be gone over one by one; the mockup is not complete until each is drawn
    that look nothing like the wizard. Three looks were drawn side by side in `mockups/looks/`,
    each the same page and content at rest with the wizard's header bar kept. Ruled 2026-09-28:
    look A, editorial, is chosen; B (playful poster) and C (minimal personal site) are rejected.
-   Next: fold look A into `ui-12`'s example page, tour scenes included.
+   Folded into `ui-12` the same day, every tour scene included; the dashboard side (the mode
+   switch, drag handles, add lines, the habit tracker) is drawn in the look there for the first
+   time, since the looks were drawn at rest. Open: whether that dashboard drawing holds.
+9. How the tour moves — ruled 2026-09-28: by arrows. The person presses forward or back, at the
+   sides of the screen or on the keyboard, dots in the header show where they are, and each
+   scene's motion plays on arrival and holds. A version that changed scenes by itself every few
+   seconds was drawn first and rejected; `ui-12` no longer carries it.
 
 **2. The two arrangements and the switch between them — outline.** The page's header carries
 the switch between the dashboard and the public page, and the public page can be seen as a
@@ -927,7 +933,7 @@ items are drawn; the decisions log carries the dates.
 | § 1 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
 | Across every screen: the header | `ui-04-layout-d.html`; `ui-08-landing-tour.html` for the not-signed-in header | the header of each | `ui-01`'s header |
-| 1 Landing | `ui-12-landing-page-first.html` (ruled 2026-09-28 under § 7 item 1; the § 1 text follows in item 16's pass) | scenes 1 to 7; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
+| 1 Landing | `ui-12-landing-page-first.html` (ruled 2026-09-28 under § 7 item 1; the § 1 text follows in item 16's pass) | scenes 1 to 9 (`#s1` to `#s9`), moved by arrows; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
 | 2 Sign-in | `ui-08-landing-tour.html` | scene 9, `#signin`; `-skip` for the no-answer path, `-back` for the returning visitor, `-2` to `-4` for the failures; scenes 10 and 11 (`#framing`, `#namekind`) after Continue; scene 12 (`#savedapp`) for the returning visitor's Continue | `ui-09` scenario G frames scene 9; step 2 of `ui-05` and `ui-06` reworded to match |
 | 3 Gallery | `ui-06-landing.html` | screen 3, and the Paths section | `ui-05` wireframe D2 |
 | 4 Workspace | `ui-04-layout-d.html` | the working page: columns, diagram, device toggle, lock, rows and columns of a view | `ui-03` layouts A to D (D chosen); `ui-01` five columns |
@@ -940,8 +946,8 @@ items are drawn; the decisions log carries the dates.
 | 11 After Generate | `ui-02-incomplete.html` | the Gate knob set to ready: the generate dialog asking, running with steps, and done with the address; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only | the finished card's and the gallery tile's link are undrawn |
 | 12 Narrow screens | `ui-10-narrow.html` | phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel | phones 1, 3 and 4, the rejected options; the old builder's accordion |
 | 13 Errors and edge states | `ui-11-notices.html` | scenarios A and B (the engine and a search failing in the card, the chosen steps marked) and C (the network gone, an unexpected failure); scenario D is the rejected header-mark-alone form | |
-| `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: the page, her repo, the dashboard, a collected app, how one app was made, then the opening question; the stranger's view of a public page with its footer door | current (§ 1 item 1, ruled 2026-09-28 under § 7 item 1); its words are first drafts |
-| `looks/look-a-editorial.html`, `looks/look-b-poster.html`, `looks/look-c-minimal.html` | the example public page of `ui-12` at rest, same person, apps and words, the wizard's header bar kept, drawn in three looks: A editorial (light paper, serif and sans, uneven columns, hairline rules), B playful poster (yellow dotted paper, tilted overlapping apps, thick black edges, stickers), C minimal personal site (warm paper, one serif, two calm columns, no boxes) | A chosen 2026-09-28 (§ 7 item 1 point 8), to be folded into `ui-12`; B and C rejected |
+| `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: an opening with the page muted and the arrow pulsing, the page, her repo, the dashboard, her adding a record, a collected app, how one app was made, then the opening question; the stranger's view of a public page with its footer door; the page in look A throughout; the tour moved by arrows | current (§ 1 item 1, ruled 2026-09-28 under § 7 item 1); its words are first drafts |
+| `looks/look-a-editorial.html`, `looks/look-b-poster.html`, `looks/look-c-minimal.html` | the example public page of `ui-12` at rest, same person, apps and words, the wizard's header bar kept, drawn in three looks: A editorial (light paper, serif and sans, uneven columns, hairline rules), B playful poster (yellow dotted paper, tilted overlapping apps, thick black edges, stickers), C minimal personal site (warm paper, one serif, two calm columns, no boxes) | A chosen 2026-09-28 (§ 7 item 1 point 8) and folded into `ui-12` the same day; B and C rejected; kept as the record of the choice |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
 | 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04` | |
 | 16 The two workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |

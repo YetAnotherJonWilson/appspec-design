@@ -127,6 +127,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-26 (later) — Browser UI: § 1 settled with all twenty-one items ruled; the two header and gallery points the personal page raised now belong to § 7 item 1
 - 2026-09-27 — The personal page is the home: two arrangements of working apps (public page in viewer mode, private dashboard in full), one bundle told its subject by the page, the gallery becomes arrange mode; private data ruled in three parts (per data type, PDS checked per person at sign-in, loud refusal); § 7 reshaped to fifteen items
 - 2026-09-28 — The personal page ships in the same version as the builder; the landing reopened under § 7 item 1 with a page-first mockup (12) beside the tour (08); mockup 12 replaces 08's tour as the landing; the dashboard is shown before sign-in; the question stays, "What would you like to build?"; the footer is the stranger's door for now; the example page's look is A, editorial, of three drawn; the opening question widened to the whole page and sign-in-required raised as open points
+- 2026-09-28 (later) — Look A folded into mockup 12 in every scene, the dashboard side drawn in the look; the tour moves by arrows, ruled, the self-playing version dropped; scene 5 redrawn as the workspace; a muted opening with a pulsing arrow; the dashboard swap animated and adding a band made its own scene
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6538,3 +6539,40 @@ Next is folding look A into mockup 12.
 - `builder/ui-spec.md` § 7 header and item 1, Appendix B rows for `ui-12` and `ui-08` and § 1 item 1's row — done 2026-09-28.
 - `notes/roadmap.md` C11 blocked-on line — done 2026-09-28.
 - `mockups/ui-12-landing-page-first.html` notes and the card's heading — done 2026-09-28.
+
+## 2026-09-28 — Look A folded into mockup 12; the tour drawn moving by arrows as well as by itself
+
+Look A was folded into `mockups/ui-12-landing-page-first.html`, the ruled landing, in every
+tour scene. The page, masthead and colophon are as drawn in the look; the tour lights things
+in the page's own terms (what is not lit fades into the paper, a lit app gets a thin vermilion
+ring, the repo card is set in the page's serif), while the captions, the builder's panel, the
+question card and the header bar stay in the wizard's dark style, the wizard speaking over
+Maya's page. The dashboard side was drawn in the look for the first time, the looks having been
+drawn at rest: a mode switch in the masthead, drag handles, add lines, and the habit tracker
+under the reading log's heading rule. Not ruled; recorded under § 7 item 1 point 8.
+
+The user then caught that scene 5, how one app was made, showed data and components as columns
+rather than as part of the diagram. Redrawn as the workspace in small, as § 1 item 4 rules it:
+the left box with the answer over its requirements, then the diagram with the record inside
+Maya's repo container, the two component tiles, the wide labeled arrows between them and the
+view with both placed.
+
+The user asked for a version of the tour that does not change scenes by itself but lets the
+person go forward or back. Drawn as the mockup's default: an arrow at each side of the screen
+and the keyboard's arrow keys move one scene, dots in the header show where the person is, each
+scene's small motion plays on arrival and then holds, and the last press brings up the
+question. Ruled by the user at the end of the session, after working the arrow version through:
+the tour moves by arrows; the self-playing version is rejected and removed from the mockup.
+§ 7 item 1 point 9 closed.
+
+The user then split the first scene in two: an opening with the page all but gone and only the
+words legible in the middle of the screen, the right arrow pulsing (glowing and growing a
+little, on a loop) until pressed; the first press brings the page up clear. Then the dashboard
+scene reworked at the user's asking: the middle column's swap made a visible slide, a pulsing
+vermilion ring (a beacon, in the page's own color) on the Dashboard switch, and her adding a
+band moved to its own scene after it, the ring on the add line first. Nine scenes now.
+
+### To apply
+
+- `mockups/ui-12-landing-page-first.html` — done 2026-09-28.
+- `builder/ui-spec.md` § 7 item 1 points 8 and 9 (9 ruled), Appendix B rows for `ui-12` and `looks/` and § 1 item 1's row — done 2026-09-28.
