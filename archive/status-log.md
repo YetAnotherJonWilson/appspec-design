@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-28 (third) — The opening card ruled as two doors; § 7 item 1 points 1, 2 and 4 closed
+
+The user listed what a person arriving at the landing can do and proposed a broader first
+card, "Where would you like to begin?". Assessed and agreed: the cases collapse to sign in or
+not and page or app; two doors, the page (sign-in required, then the dashboard in arrange mode
+with the library open) and an app (sign-in optional, then the builder, never through the
+dashboard); "What would you like to build?" moves to the next card behind the app door; sign-in
+is not a door, since a returning person signs in from the header or the fine print and finds
+their apps on the dashboard, two steps, no shorter path. Ruled by the user, with the doors one
+line each and the deploy note as a hint under the app door. Decisions entry 2026-09-28 (third);
+§ 7 item 1's ruled paragraph and points 1, 2, 4; Appendix B rows. Mockup 12's scene 9 redrawn:
+the doors card, and behind it the text card and both sign-in cards, clickable, with hashes.
+§ 1 items 1 and 2's text waits for item 16's pass. Flow and schema untouched. Next: points 3,
+5, 6, 7, 8. Uncommitted, for the user.
+
 ### 2026-09-28 (later) — Look A folded into mockup 12; the tour reworked and ruled to move by arrows
 
 Mockup 12 redrawn with look A in every scene: the page, masthead and colophon as in the look;

@@ -245,7 +245,7 @@
   .veil { position: absolute; inset: 44px 0 0 0; background: rgba(12,12,20,0.8); z-index: 10; opacity: 0; transition: opacity 900ms; pointer-events: none; }
   .veil.in { opacity: 1; }
   .sheet { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -46%); width: 540px; z-index: 11; opacity: 0; transition: opacity 700ms 300ms, transform 700ms 300ms; pointer-events: none; }
-  .sheet.in { opacity: 1; transform: translate(-50%, -50%); }
+  .sheet.in { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
   .sheet .cardq { background: var(--fill); border: 1px solid var(--line); border-radius: 8px; padding: 1.2rem; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
   .sheet .cardq > * + * { margin-top: 0.6rem; }
   .sheet h3 { color: var(--ink); font-size: 1.15rem; font-weight: 600; margin-bottom: 0.3rem; }
@@ -256,6 +256,17 @@
   .field .ph2 { position: absolute; inset: 0.4rem 0.6rem; color: var(--ink-3); transition: opacity var(--t-fast); }
   .field .ph2.out { opacity: 0; }
   .qrow { display: flex; justify-content: flex-end; gap: 0.5rem; align-items: center; }
+  .sheet .cardq { display: none; }
+  .sheet .cardq.on { display: block; }
+  .door { border: 1px solid var(--line-2); border-radius: 6px; padding: 0.7rem 0.9rem; background: var(--bg); color: var(--ink); font-size: 0.98rem; font-weight: 600; cursor: pointer; transition: border-color var(--t-fast), background var(--t-fast); }
+  .door:hover { border-color: var(--ink); background: var(--fill); }
+  .door .hint { display: block; margin-top: 0.25rem; font-size: 0.78rem; font-weight: 400; color: var(--ink-3); }
+  .door + .door { margin-top: 0.5rem; }
+  .hbox { border: 1px solid var(--line-2); border-radius: 4px; padding: 0.4rem 0.6rem; background: var(--bg); color: var(--ink-3); font-size: 0.95rem; }
+  .lbl1 { font-size: 0.72rem; color: var(--ink-3); margin-bottom: 0.2rem; }
+  .back { cursor: pointer; color: var(--ink-3); font-size: 1rem; margin-right: auto; }
+  .ghost { border: 1px solid var(--line-2); color: var(--ink-2); border-radius: 4px; padding: 0.3rem 0.9rem; font-size: 0.8rem; cursor: pointer; }
+  .btnq { cursor: pointer; }
   .btnq { border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-weight: 600; border-radius: 4px; padding: 0.3rem 0.9rem; font-size: 0.8rem; }
   .screen.instant * { transition: none !important; animation: none !important; }
 </style>
@@ -380,11 +391,37 @@
   <div class="arrow next" id="next" title="Next (→)">›</div>
   <div class="veil" id="veil"></div>
   <div class="sheet" id="sheet">
-    <div class="cardq">
+    <!-- the opening card: two doors (ruled 2026-09-28) -->
+    <div class="cardq on" id="qdoors">
+      <h3>Where would you like to begin?</h3>
+      <div class="door" id="dpage">Build my page from existing apps</div>
+      <div class="door" id="dapp">Create an app<span class="hint">Put it on your page, or download it and deploy it elsewhere.</span></div>
+      <div class="qrow"><span class="fine" style="margin-right:auto">Already have a page or an app? <u>Sign in</u>. Have an AppSpec file? <u>Open it</u>.</span></div>
+    </div>
+    <!-- after the app door: the text question, now the first answer -->
+    <div class="cardq" id="qtext">
       <div class="lblq">Question 1</div>
       <h3>What would you like to build?</h3>
       <div class="field"><span class="ph2" id="ph">A list of my favorite bands I can add to</span></div>
-      <div class="qrow"><span class="fine" style="margin-right:auto">Already have a page? <u>Sign in</u>. Have an AppSpec file? <u>Open it</u>.</span><span class="btnq">Next</span></div>
+      <div class="qrow"><span class="back" id="tback" title="Back to the doors">←</span><span class="btnq" id="tnext">Next</span></div>
+    </div>
+    <!-- after the text card: the sign-in card as § 1 item 2 rules it, Continue without signing in kept -->
+    <div class="cardq" id="qsignapp">
+      <h3>Sign in to save your app in your own repo.</h3>
+      <div class="fine">Or continue without signing in, and your app is saved locally in this browser's storage.</div>
+      <div class="lbl1">Your handle</div>
+      <div class="hbox">you.bsky.social</div>
+      <div class="fine">New to atproto? <u>Make an account first</u>. You approve the wizard on your PDS and come straight back.</div>
+      <div class="qrow"><span class="back" id="aback" title="Back to the question">←</span><span class="ghost">Continue without signing in</span><span class="btnq">Sign in</span></div>
+    </div>
+    <!-- after the page door: the same card without Continue, since a page needs a repo -->
+    <div class="cardq" id="qsignpage">
+      <h3>Sign in to build your page.</h3>
+      <div class="fine">Your page lives in your own repo, so it starts with a sign-in.</div>
+      <div class="lbl1">Your handle</div>
+      <div class="hbox">you.bsky.social</div>
+      <div class="fine">New to atproto? <u>Make an account first</u>. You approve the wizard on your PDS and come straight back.</div>
+      <div class="qrow"><span class="back" id="pback" title="Back to the doors">←</span><span class="btnq">Sign in</span></div>
     </div>
   </div>
 </div>
@@ -402,12 +439,12 @@
   6 Upcoming shows lit, the maker's handle in its corner: “She made two of these. The third she picked up from someone else, and it runs on her data all the same.”
   7 A panel opens over the page: the builder's workspace in small, the answer and its two requirements in the left box, then in the diagram the record inside Maya's repo container, the two component tiles, the wide labeled arrows between them (the form adds a record, the record feeds the list) and the view with both placed, each appearing in turn: “Every app here was made by answering questions. No code.”
   8 Back to the public page, everything lit: “Your data. Your page. Your apps. You own all of it.”
-  Then the picture dims and the opening question comes up in the center: “What would you like to build?” (the user, 2026-09-28; “What will you build?” is LEGO Fortnite's tagline and is not used), placeholder rotating through a sentence per example; its fine print holds Sign in (item 2) and Open it (item 9) as mockup 08's does. The header button reads “Make your own page” and jumps to the question from any scene.
+  Then the picture dims and the opening card comes up in the center (ruled 2026-09-28, later the same day): “Where would you like to begin?” with two doors, “Build my page from existing apps” and “Create an app”, the second with its hint under it, and fine print holding Sign in (§ 1 item 2) and Open it (§ 1 item 9). The page door opens the sign-in card without Continue, since a page needs a repo; after sign-in the dashboard opens in arrange mode with the library open (not drawn). The app door opens the text card “What would you like to build?”, Question 1, its placeholder rotating through a sentence per example (the user, 2026-09-28; “What will you build?” is LEGO Fortnite's tagline and is not used), then the sign-in card as ruled with Continue kept, then the builder (not drawn). Both are clickable here; ← on each card goes back one. The header button reads “Make your own page” and jumps to the doors from any scene.
 </div>
-<div class="notes"><b>How the tour moves — ruled 2026-09-28: by arrows.</b> The tour opens on scene 1 and waits; a round arrow at each side of the screen, or the keyboard's arrow keys, moves one scene forward or back, and the dots in the header show where the person is and take them to any scene. Each scene's small motion (the repo card rising, the middle column swapping, the band being typed, the cards of the builder appearing) plays when the scene is reached, then holds. Where a scene wants the eye on one small thing, the Dashboard switch or the add line, a pulsing vermilion ring (a beacon, in the page's own color) sits on it until the scene ends. The last press on scene 8 brings up the question; from the question, the left arrow goes back to the picture. On the opening scene the right arrow pulses, glowing and growing a little on a loop, until it is pressed (the user, 2026-09-28), so a person knows the picture moves; the first press is what brings the page up. A version that changed scenes by itself every few seconds was drawn first and rejected the same day.</div>
+<div class="notes"><b>How the tour moves — ruled 2026-09-28: by arrows.</b> The tour opens on scene 1 and waits; a round arrow at each side of the screen, or the keyboard's arrow keys, moves one scene forward or back, and the dots in the header show where the person is and take them to any scene. Each scene's small motion (the repo card rising, the middle column swapping, the band being typed, the cards of the builder appearing) plays when the scene is reached, then holds. Where a scene wants the eye on one small thing, the Dashboard switch or the add line, a pulsing vermilion ring (a beacon, in the page's own color) sits on it until the scene ends. The last press on scene 8 brings up the opening card; from the card, the left arrow goes back to the picture. On the opening scene the right arrow pulses, glowing and growing a little on a loop, until it is pressed (the user, 2026-09-28), so a person knows the picture moves; the first press is what brings the page up. A version that changed scenes by itself every few seconds was drawn first and rejected the same day.</div>
 <div class="notes"><b>What the look changes.</b> The page, its masthead and colophon are look A as drawn in <code>mockups/looks/look-a-editorial.html</code>, unchanged. The tour lights things in the page's own terms: what is not lit fades into the paper rather than going dark, and a lit app gets a thin vermilion ring set off from its column; the repo card is set in the page's serif with the same ring. The dashboard side is drawn in the look here for the first time, since the looks were drawn at rest: the masthead's mode switch as two small capitals with a vermilion underline, the drag handles in the margin, an add line as an underlined italic prompt with a small black Add, the habit tracker as a column of squares and titles under the reading log's heading rule, its “only you see this” in the same typewriter face as the maker's handle on the shows app. The captions, the workspace in scene 5 (drawn as § 1 item 4 rules it, in small), the arrows, the question card and the header bar stay in the wizard's dark style: they are the wizard speaking, the page is Maya's.</div>
-<div class="notes"><b>The stranger's door.</b> The same page at rest, with nothing lit and no tour, is what a stranger sees on arriving at any real person's public page (§ 7 item 4). The only door in is the colophon line, “Made on AppSpec wizard · Make your own page”, which opens the front door: this tour, or the question straight away. The “as a stranger sees” button shows that state; #visitor lands on it; #question on the question; #s1 to #s9 on a scene.</div>
-<div class="notes"><b>Ruled 2026-09-28: this replaces mockup 08's tour as the landing.</b> Drafted 2026-09-27 under § 7 item 1 of the UI spec; look A folded in 2026-09-28. The page ships in the same version as the builder. Mockup 08's tour of the workspace is kept for borrowing and for a possible first-time tour of the builder itself; its sign-in scenes stay current. Also ruled: the tour shows the dashboard before sign-in, as drawn; the question stays, "What would you like to build?", as drawn; the footer is the stranger's door, for now, and removing the line may one day be part of a paid offering. Still open (item 1's numbered points): the words, all first drafts; whether three example apps is the right number; whether to show the app that needs a gathering service (the shows app is drawn as if it did not).</div>
+<div class="notes"><b>The stranger's door.</b> The same page at rest, with nothing lit and no tour, is what a stranger sees on arriving at any real person's public page (§ 7 item 4). The only door in is the colophon line, “Made on AppSpec wizard · Make your own page”, which opens the front door: this tour, or the question straight away. The “as a stranger sees” button shows that state; #visitor lands on it; #question on the opening card, #qtext, #qsignapp and #qsignpage on the cards behind its doors; #s1 to #s9 on a scene.</div>
+<div class="notes"><b>Ruled 2026-09-28: this replaces mockup 08's tour as the landing.</b> Drafted 2026-09-27 under § 7 item 1 of the UI spec; look A folded in 2026-09-28. The page ships in the same version as the builder. Mockup 08's tour of the workspace is kept for borrowing and for a possible first-time tour of the builder itself; its sign-in scenes stay current. Also ruled: the tour shows the dashboard before sign-in, as drawn; the question stays, "What would you like to build?", as drawn; the footer is the stranger's door, for now, and removing the line may one day be part of a paid offering. Also ruled, later the same day: the opening card is two doors, page or app, with sign-in required for the page and optional for an app, and the text question moved behind the app door; a returning person signs in from the header or the fine print and finds their apps on the dashboard, so sign-in is not a door. Still open (item 1's numbered points): the words, all first drafts; whether three example apps is the right number; whether to show the app that needs a gathering service (the shows app is drawn as if it did not); whether the doors card should carry a Question 1 label (drawn without one, since a door is not an answer).</div>
 </section>
 
 <script>
@@ -454,7 +491,7 @@ function wideArrows() {
 function resetPicture() {
   screen.classList.remove('dash', 'visitor', 'q', 'first'); screen.classList.add('tour'); lit([]); svg.innerHTML = ''; repo.classList.remove('in'); made.classList.remove('in');
   ['c1','c2','c3','c4','c5','c6','v1','v2','tab'].forEach(id => $(id).classList.remove('in', 'hot')); [...$('wsov').children].filter(n => n.tagName !== 'defs').forEach(n => n.remove()); $('newband').style.display = 'none'; $('binp').textContent = 'Add a band…'; $('binp').classList.remove('typed');
-  $('mode').classList.remove('beacon'); $('baddl').classList.remove('beacon'); veil.classList.remove('in'); sheet.classList.remove('in'); skip.classList.remove('gone'); cap.classList.remove('in'); if (rot) { clearInterval(rot); rot = null; }
+  $('mode').classList.remove('beacon'); $('baddl').classList.remove('beacon'); veil.classList.remove('in'); sheet.classList.remove('in'); skip.classList.remove('gone'); cap.classList.remove('in'); card('qdoors'); if (rot) { clearInterval(rot); rot = null; }
 }
 function typeBand() {
   const inp = $('binp'), word = 'Alice Coltrane'; inp.textContent = ''; inp.classList.add('typed');
@@ -478,9 +515,12 @@ const SCENES = [
       at(700 + 650 * 6, () => { steps.forEach(k => $(k).classList.remove('hot')); wideArrows(); });
       at(700 + 650 * 6 + 900, () => { $('tab').classList.add('in'); at(300, () => $('v1').classList.add('in')); at(700, () => $('v2').classList.add('in')); }); } },
   { name: 'Together', run() { lit(PANES.concat(['who'])); caption('Your data. Your page. Your apps. You own all of it.', CAP.band); } },
-  { name: 'Question', run() { lit([]); screen.classList.add('q'); veil.classList.add('in'); sheet.classList.add('in'); skip.classList.add('gone'); rotate(); } },
+  { name: 'Where to begin', run() { lit([]); screen.classList.add('q'); veil.classList.add('in'); sheet.classList.add('in'); skip.classList.add('gone'); card('qdoors'); } },
 ];
 const PH = ['A list of my favorite bands I can add to', 'A grocery list I share with my partner', 'A reading log with stars', 'A habit tracker only I can see', 'Shows I am going to, from my friends’ lists', 'A page that shows my Bluesky posts about food'];
+function card(id) { ['qdoors','qtext','qsignapp','qsignpage'].forEach(k => $(k).classList.toggle('on', k === id)); if (rot) { clearInterval(rot); rot = null; } if (id === 'qtext') rotate(); }
+$('dapp').onclick = () => card('qtext'); $('dpage').onclick = () => card('qsignpage');
+$('tnext').onclick = () => card('qsignapp'); $('tback').onclick = () => card('qdoors'); $('aback').onclick = () => card('qtext'); $('pback').onclick = () => card('qdoors');
 function rotate() { let i = 0; const ph = $('ph'); rot = setInterval(() => { ph.classList.add('out'); setTimeout(() => { i = (i + 1) % PH.length; ph.textContent = PH[i]; ph.classList.remove('out'); }, 180); }, 3000); }
 function goto(n, instant) {
   n = Math.max(0, Math.min(SCENES.length - 1, n));
@@ -508,7 +548,7 @@ document.addEventListener('keydown', e => { if (cur < 0 || e.target.tagName === 
 skip.onclick = () => goto(SCENES.length - 1);
 $('foot').querySelector('u').onclick = () => { seen = 0; goto(0); };
 const h = location.hash.replace('#', '');
-if (h === 'visitor') visitor(); else if (h === 'question') goto(SCENES.length - 1, true); else if (/^s[1-9]$/.test(h)) { seen = +h[1] - 1; goto(+h[1] - 1, true); } else goto(0);
+if (h === 'visitor') visitor(); else if (h === 'question') goto(SCENES.length - 1, true); else if (['qtext','qsignapp','qsignpage'].includes(h)) { goto(SCENES.length - 1, true); card(h); } else if (/^s[1-9]$/.test(h)) { seen = +h[1] - 1; goto(+h[1] - 1, true); } else goto(0);
 </script>
 </body>
 </html>

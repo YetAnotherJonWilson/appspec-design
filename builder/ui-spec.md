@@ -734,26 +734,38 @@ not used); the footer line on every public page is the stranger's door, for now,
 may one day be part of a paid offering. `ui-08`'s tour of the workspace is kept for borrowing
 and for a possible first-time tour of the builder itself, a thought, not ruled.
 
+The opening card, ruled 2026-09-28 (later), is a choice of two doors, not a question with an
+answer box: "Where would you like to begin?", then "Build my page from existing apps" and
+"Create an app", each one line, the app door with the hint "Put it on your page, or download it
+and deploy it elsewhere" under it. The page door needs sign-in: it opens the sign-in card of § 1
+item 2 without "Continue without signing in", and after sign-in the dashboard opens in arrange
+mode (item 6) with the library open. The app door opens the text card "What would you like to
+build?", labeled Question 1 with the rotating placeholder, then the sign-in card as § 1 item 2
+rules it, "Continue without signing in" kept, and then the builder straight away, never through
+the dashboard. Sign-in is not a door: the fine print reads "Already have a page or an app? Sign
+in. Have an AppSpec file? Open it.", and a returning person the wizard cannot recognize signs in
+from there or from the header, lands on the dashboard, and opens their app from its tile; there
+is no shorter path, since the wizard cannot know which app they want before sign-in. A person
+who picks the app door by mistake and signs in reaches the builder on a new app, with the
+dashboard one click back in the builder's header. A signed-in arrival never sees the card, and a
+browser holding an app gets the sign-in card at once over it, both as § 1 rules. The card's
+words are first drafts. Assumed, not ruled: the doors card carries no "Question 1" label, since
+a door is not an answer. Points 1, 2 and 4 below are closed by this; § 1 items 1 and 2's text
+follows in item 16's pass.
+
 Open, to be gone over one by one; the mockup is not complete until each is drawn or ruled out:
 
-1. What follows Next on the opening question: the sign-in card, presumably over the muted
-   example page now, with its three failure states and the returning-visitor case (§ 1 item 2
-   as drawn in `ui-08` scene 9).
-2. Where a new person lands after sign-in: their own empty dashboard with the framing and name
-   cards over it, as they sat over the muted gallery, or straight into the builder. The user
-   widened the opening question 2026-09-28: it no longer asks for one app but for what the person
-   wants their public page to be, what to do with their dashboard, and what to build or adopt
-   from the library. So the answer box, its placeholders, and the assumption that building one
-   app comes next all change, and since the wizard is no-AI (ruled 2026-05-18) it cannot break
-   a page-level wish into apps by itself; it must ask. Points 1, 2 and 4 share this one answer.
+1. What follows the opening card — ruled 2026-09-28 (later), see the paragraph above: each
+   door leads to the sign-in card of § 1 item 2 over the muted example page, the page door
+   without "Continue without signing in", the app door after the text card and with it.
+2. Where a new person lands after sign-in — ruled 2026-09-28 (later): the page door lands on the
+   dashboard in arrange mode with the library open; the app door lands in the builder. The
+   widened opening question is answered by the doors: the person says which they want first, so
+   the no-AI wizard (2026-05-18) never has to split a page-level wish into apps.
 3. The way back from the builder to the page: what it is called and looks like.
-4. Whether sign-in is required at all (raised by the user 2026-09-28). Two options: sign-in is
-   required, since a personal page makes no sense without a repo; or the builder is kept for
-   people who do not sign in, working in the browser's storage as today, and that choice is
-   shown up front, in words like "If you're not ready to sign in, you can still build an app
-   using your browser's storage, download it, and try it out", which may sit awkwardly on the
-   landing. Touches § 1 item 2, where "Continue without signing in" was kept because potential
-   users of the old builder liked it.
+4. Whether sign-in is required — ruled 2026-09-28 (later): required for the page, optional for
+   an app; "Continue without signing in" stays on the sign-in card behind the app door only,
+   and no sentence about it sits on the landing.
 5. Whether a person with exactly one app still lands on the dashboard rather than in the app.
 6. The tour's words, first drafts throughout.
 7. Whether an app that needs a gathering service belongs among the three example apps (the
@@ -933,7 +945,7 @@ items are drawn; the decisions log carries the dates.
 | § 1 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
 | Across every screen: the header | `ui-04-layout-d.html`; `ui-08-landing-tour.html` for the not-signed-in header | the header of each | `ui-01`'s header |
-| 1 Landing | `ui-12-landing-page-first.html` (ruled 2026-09-28 under § 7 item 1; the § 1 text follows in item 16's pass) | scenes 1 to 9 (`#s1` to `#s9`), moved by arrows; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
+| 1 Landing | `ui-12-landing-page-first.html` (ruled 2026-09-28 under § 7 item 1; the § 1 text follows in item 16's pass) | scenes 1 to 9 (`#s1` to `#s9`), moved by arrows; scene 9 is the opening card with its two doors, the text card and the two sign-in cards behind them; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
 | 2 Sign-in | `ui-08-landing-tour.html` | scene 9, `#signin`; `-skip` for the no-answer path, `-back` for the returning visitor, `-2` to `-4` for the failures; scenes 10 and 11 (`#framing`, `#namekind`) after Continue; scene 12 (`#savedapp`) for the returning visitor's Continue | `ui-09` scenario G frames scene 9; step 2 of `ui-05` and `ui-06` reworded to match |
 | 3 Gallery | `ui-06-landing.html` | screen 3, and the Paths section | `ui-05` wireframe D2 |
 | 4 Workspace | `ui-04-layout-d.html` | the working page: columns, diagram, device toggle, lock, rows and columns of a view | `ui-03` layouts A to D (D chosen); `ui-01` five columns |
@@ -946,7 +958,7 @@ items are drawn; the decisions log carries the dates.
 | 11 After Generate | `ui-02-incomplete.html` | the Gate knob set to ready: the generate dialog asking, running with steps, and done with the address; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only | the finished card's and the gallery tile's link are undrawn |
 | 12 Narrow screens | `ui-10-narrow.html` | phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel | phones 1, 3 and 4, the rejected options; the old builder's accordion |
 | 13 Errors and edge states | `ui-11-notices.html` | scenarios A and B (the engine and a search failing in the card, the chosen steps marked) and C (the network gone, an unexpected failure); scenario D is the rejected header-mark-alone form | |
-| `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: an opening with the page muted and the arrow pulsing, the page, her repo, the dashboard, her adding a record, a collected app, how one app was made, then the opening question; the stranger's view of a public page with its footer door; the page in look A throughout; the tour moved by arrows | current (§ 1 item 1, ruled 2026-09-28 under § 7 item 1); its words are first drafts |
+| `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: an opening with the page muted and the arrow pulsing, the page, her repo, the dashboard, her adding a record, a collected app, how one app was made, then the opening card: two doors, page or app, with the text question and the sign-in cards behind them; the stranger's view of a public page with its footer door; the page in look A throughout; the tour moved by arrows | current (§ 1 item 1, ruled 2026-09-28 under § 7 item 1); its words are first drafts |
 | `looks/look-a-editorial.html`, `looks/look-b-poster.html`, `looks/look-c-minimal.html` | the example public page of `ui-12` at rest, same person, apps and words, the wizard's header bar kept, drawn in three looks: A editorial (light paper, serif and sans, uneven columns, hairline rules), B playful poster (yellow dotted paper, tilted overlapping apps, thick black edges, stickers), C minimal personal site (warm paper, one serif, two calm columns, no boxes) | A chosen 2026-09-28 (§ 7 item 1 point 8) and folded into `ui-12` the same day; B and C rejected; kept as the record of the choice |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
 | 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04` | |

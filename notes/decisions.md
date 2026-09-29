@@ -128,6 +128,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-27 — The personal page is the home: two arrangements of working apps (public page in viewer mode, private dashboard in full), one bundle told its subject by the page, the gallery becomes arrange mode; private data ruled in three parts (per data type, PDS checked per person at sign-in, loud refusal); § 7 reshaped to fifteen items
 - 2026-09-28 — The personal page ships in the same version as the builder; the landing reopened under § 7 item 1 with a page-first mockup (12) beside the tour (08); mockup 12 replaces 08's tour as the landing; the dashboard is shown before sign-in; the question stays, "What would you like to build?"; the footer is the stranger's door for now; the example page's look is A, editorial, of three drawn; the opening question widened to the whole page and sign-in-required raised as open points
 - 2026-09-28 (later) — Look A folded into mockup 12 in every scene, the dashboard side drawn in the look; the tour moves by arrows, ruled, the self-playing version dropped; scene 5 redrawn as the workspace; a muted opening with a pulsing arrow; the dashboard swap animated and adding a band made its own scene
+- 2026-09-28 (third) — The opening card is a choice of two doors, the page (sign-in required, then the dashboard with the library open) or an app (sign-in optional, then the builder); "What would you like to build?" moves to the next card on the app door; a returning person signs in from the header or the fine print and finds their apps on the dashboard; § 7 item 1 points 1, 2 and 4 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6576,3 +6577,54 @@ band moved to its own scene after it, the ring on the add line first. Nine scene
 
 - `mockups/ui-12-landing-page-first.html` — done 2026-09-28.
 - `builder/ui-spec.md` § 7 item 1 points 8 and 9 (9 ruled), Appendix B rows for `ui-12` and `looks/` and § 1 item 1's row — done 2026-09-28.
+
+## 2026-09-28 (third) — The opening card is a choice of two doors; sign-in required for the page, optional for an app
+
+Taking up § 7 item 1's points 1, 2 and 4 together, the user listed what a person arriving at
+the landing can in theory do: sign in and put together their page from existing apps; sign in
+and create an app; create an app without signing in, kept in the browser; or go back to an app
+they already have, in the browser or in their repo. Two questions followed: whether the same
+opening question serves every case or is skipped for a signed-in arrival or a browser holding
+an app, and whether the card can lead straight to the builder or always passes through the
+dashboard. The user proposed a broader first card, "Where would you like to begin?", with a
+door for building a page from existing apps and a door for creating an app.
+
+Assessment, agreed by the user: the cases collapse to two axes, sign in or not, and page or app,
+and not signing in means the builder only, since a page needs a repo. The opening card has two
+doors. The page door needs sign-in, so it goes to the sign-in card without "continue without
+signing in", then to the dashboard's arrange mode with the library open. The app door goes to
+the sign-in card as § 1 item 2 rules it, "continue without signing in" kept, then straight into
+the builder, not through the dashboard, where a person who said "create an app" would find
+nothing to do. Going back to an existing app needs no door: a saved app in the browser is
+detected before anything shows and the sign-in card comes up over it, as ruled; an app in the
+repo means signing in, and the dashboard is where it lives; "open a file" stays in the fine
+print. Sign-in is a means, not an intent, so it is not a third door: a returning person the
+wizard cannot recognize presses Sign in in the header or in the card's fine print, lands on the
+dashboard, and opens the app from its tile in arrange mode, two steps, with no shorter path
+since the wizard cannot know which app they want until they are signed in. The fine print
+therefore says "Already have a page or an app? Sign in", so a returning person does not pick
+the app door by mistake; if they do and sign in on its card, they reach the builder on a new
+app with the dashboard one click back in the header. A person with exactly one app is point 5,
+still open.
+
+The doors settle point 2 without the wizard having to split a page-level wish into apps, which
+its no-AI rule (2026-05-18) forbids: the person picks the door first, and the free-text "What
+would you like to build?", ruled earlier the same day, moves to the next card on the app door,
+still carried into the builder as the first answer as scenario F does. They settle point 4
+without a sentence on the landing: sign-in is required for the page and optional for an app,
+and "or continue without signing in" stays on the sign-in card where it sits. A signed-in
+arrival never sees the card; a browser holding an app gets the sign-in card at once; both as
+already ruled in § 1.
+
+Ruled by the user: all of the above, with each door kept to one line and "put it on your page,
+or download it and deploy it elsewhere" as a hint under the app door, not inside it. The card's
+words are first drafts. Assumed, not ruled: the doors card carries no "Question 1" label, since
+a door is not an answer and the first answer is now the text card that follows the app door.
+
+### To apply
+
+- `builder/ui-spec.md` § 7 item 1 points 1, 2 and 4 — done 2026-09-28. § 1 items 1 and 2's
+  wording (the question card, "answering leads to sign-in", the fine print) waits for item 16's
+  pass, as ruled earlier the same day.
+- `mockups/ui-12-landing-page-first.html` scene 9, the card redrawn as two doors, the text card
+  and the page-door sign-in card behind them — done 2026-09-28.
