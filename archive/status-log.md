@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-29 — The way back from the builder ruled; § 7 item 1 point 3 closed
+
+Taken up one point at a time at the user's request. The way back drawn into mockup 04's header
+at the far left, an arrow and a label before the app name, with a knob to compare four
+wordings; the left chosen over the right so the header reads as a path, page then app. Ruled:
+it always leads to the dashboard, never the public page or "where they came from"; the label
+names the dashboard by whatever item 2 calls it, "My page" a stand-in; a person not signed in
+sees no way back; the header menu's project picker is dropped, the arrow the one door, the
+menu keeping Save to PDS, Export and Open a file; going back needs no confirm and loses
+nothing. Decisions entry 2026-09-29; § 7 item 1 point 3, item 16's picker bullet, Appendix B's
+§ 7 note and item 1 row; mockup 04's menu hover text. § 1's picker and gallery text waits for
+item 16's pass. Flow and schema untouched. Next: points 5, 6, 7, 8. Uncommitted, for the user.
+
 ### 2026-09-28 (third) — The opening card ruled as two doors; § 7 item 1 points 1, 2 and 4 closed
 
 The user listed what a person arriving at the landing can do and proposed a broader first

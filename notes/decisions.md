@@ -129,6 +129,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-28 — The personal page ships in the same version as the builder; the landing reopened under § 7 item 1 with a page-first mockup (12) beside the tour (08); mockup 12 replaces 08's tour as the landing; the dashboard is shown before sign-in; the question stays, "What would you like to build?"; the footer is the stranger's door for now; the example page's look is A, editorial, of three drawn; the opening question widened to the whole page and sign-in-required raised as open points
 - 2026-09-28 (later) — Look A folded into mockup 12 in every scene, the dashboard side drawn in the look; the tour moves by arrows, ruled, the self-playing version dropped; scene 5 redrawn as the workspace; a muted opening with a pulsing arrow; the dashboard swap animated and adding a band made its own scene
 - 2026-09-28 (third) — The opening card is a choice of two doors, the page (sign-in required, then the dashboard with the library open) or an app (sign-in optional, then the builder); "What would you like to build?" moves to the next card on the app door; a returning person signs in from the header or the fine print and finds their apps on the dashboard; § 7 item 1 points 1, 2 and 4 ruled
+- 2026-09-29 — The way back from the builder sits at the header's left and always leads to the dashboard; no confirm on leaving; the project picker dropped; the label waits on item 2's name; § 7 item 1 point 3 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6628,3 +6629,34 @@ a door is not an answer and the first answer is now the text card that follows t
   pass, as ruled earlier the same day.
 - `mockups/ui-12-landing-page-first.html` scene 9, the card redrawn as two doors, the text card
   and the page-door sign-in card behind them — done 2026-09-28.
+
+## 2026-09-29 — The way back from the builder sits at the header's left and always leads to the dashboard
+
+Taking up § 7 item 1's point 3. The builder's header as drawn in `ui-04` holds the app's state
+at the left (name, saved mark, workflow) and the person at the right (handle, menu). The user
+asked which side the way back belongs on. Assessment, agreed: the left, first in the header,
+so the left side reads as a path, page then app, as in Google Docs and GitHub; on the right it
+would compete with sign-in and the menu and read as an account action. Drawn in `ui-04` as a
+left arrow and a label, a thin slash, then the app name, with a knob to compare four wordings.
+
+The user then asked whether it goes to the public page, the dashboard, or wherever the person
+came from. Assessment, agreed: always the dashboard. The builder opens only from the arrange
+mode or from the opening card's app door, so "where they came from" is either always the
+dashboard or nothing, and would add state for no gain; the public page has nothing to edit, and
+is one switch away under item 2; a person who came by the app door and has never seen their
+page still has an empty dashboard, so one rule covers everyone.
+
+Ruled by the user: the label names the dashboard by whatever item 2 calls it, "My page" a
+stand-in until then, so the wording is not ruled here. A person who continued without signing
+in has no page and sees no arrow or label. The header menu's project picker, ruled in § 1 as
+the door to the gallery, is dropped: the arrow is the one door back, and the menu keeps Save to
+PDS, Export and Open a file. Going back needs no confirm and loses nothing, since saving is
+automatic (§ 1 item 10).
+
+### To apply
+
+- `builder/ui-spec.md` § 7 item 1 point 3, item 16's picker bullet, Appendix B's § 7 note and
+  item 1 row — done 2026-09-29. § 1's text (the header paragraph, items 2 and 3's picker and
+  gallery mentions) waits for item 16's pass.
+- `mockups/ui-04-layout-d.html` header and its knob — done 2026-09-29. `ui-06` and `ui-08`'s
+  builder headers not redrawn.

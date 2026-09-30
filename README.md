@@ -10,18 +10,17 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-28._
+_Updated 2026-09-29._
 
-**Next action:** `builder/ui-spec.md` § 7 item 1's remaining open points: 3 (the way back
-from the builder), 5 (one app), 6 (the words), 7 (which example apps), 8 (does the dashboard
-drawing hold). Points 1, 2, 4 and 9 are ruled; mockup 12 (`mockups/ui-12-landing-page-first.html`)
-is the landing as ruled through 2026-09-28: look A, nine scenes moved by arrows, the opening
-card as two doors. Then § 7 items 2 to 15; item 16's § 1 pass after items 1 and 6. After § 7,
-§§ 2 to 5.
+**Next action:** `builder/ui-spec.md` § 7 item 1's remaining open points, one at a time: 5 (one
+app), 6 (the words), 7 (which example apps), 8 (does the dashboard drawing hold). Point 3 (the
+way back from the builder) was ruled 2026-09-29 and drawn in `mockups/ui-04-layout-d.html`; its
+label's wording waits on item 2's name for the dashboard. Then § 7 items 2 to 15; item 16's § 1
+pass after items 1 and 6. After § 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: mockup 12, the spec (§ 7
-item 1, Appendix B), the decisions log, the status log and this README.
+no task is `walled`. Uncommitted on main, pending the user's commit: mockup 04, the spec (§ 7
+item 1 point 3, item 16, Appendix B), the decisions log, the status log and this README.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted

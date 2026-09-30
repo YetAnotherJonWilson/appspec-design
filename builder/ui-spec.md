@@ -762,7 +762,18 @@ Open, to be gone over one by one; the mockup is not complete until each is drawn
    dashboard in arrange mode with the library open; the app door lands in the builder. The
    widened opening question is answered by the doors: the person says which they want first, so
    the no-AI wizard (2026-05-18) never has to split a page-level wish into apps.
-3. The way back from the builder to the page: what it is called and looks like.
+3. The way back from the builder to the page — ruled 2026-09-29. It sits at the far left of
+   the builder's header, before the app name: a left arrow and a short label, then a thin slash,
+   then the app name and its saved mark, so the header reads as a path, page then app. It always
+   leads to the dashboard, never the public page and never "wherever the person came from":
+   the builder opens only from the arrange mode or from the app door, the public page has
+   nothing to edit, and a person who has never seen their page still has an empty dashboard.
+   The label names the dashboard by whatever item 2 calls it; "My page" is a stand-in until
+   then. Going back needs no confirm and loses nothing, since saving is automatic (§ 1 item
+   10). A person who continued without signing in has no page and sees no arrow or label. The
+   header menu's project picker is dropped: the arrow is the one door back, and the menu keeps
+   Save to PDS, Export and Open a file (§ 1's text follows in item 16's pass). Drawn in
+   `mockups/ui-04-layout-d.html`, with a knob for the label's wording.
 4. Whether sign-in is required — ruled 2026-09-28 (later): required for the page, optional for
    an app; "Continue without signing in" stays on the sign-in card behind the app door only,
    and no sentence about it sits on the landing.
@@ -922,8 +933,10 @@ ruled. Until then § 1 and § 7 disagree in these places and § 7 holds the newe
 - Where sign-in lands (§ 1 item 2): every "the gallery opens" becomes the dashboard or the
   arrange mode. Rename, applied in the pass once item 1 settles where the framing and name
   cards sit.
-- The header menu's project picker (§ 1, across every screen): one door back to the page or
-  two. Ruled under item 1.
+- The header menu's project picker (§ 1, across every screen, and item 3): dropped, ruled
+  under item 1 point 3 (2026-09-29); the way back at the header's left is the one door, and a
+  person who continued without signing in sees no way back at all. The menu keeps Save to PDS,
+  Export and Open a file.
 - Gallery tile behavior (§ 1 item 3): what a click does and how tiles are ordered in the arrange
   mode. Ruled under item 6.
 - The identity model (strategy: ruled 2026-05-13): a deployed app under its author's entity and
@@ -970,12 +983,13 @@ items are drawn; the decisions log carries the dates.
 | 21 The notice elements | `ui-11-notices.html` | the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are | |
 
 One row per item of § 7, the personal page. None is drawn yet; new drawings are expected for
-items 1 to 8 and 11; the builder's header in `ui-04`, `ui-06` and `ui-08` gains the way back to
-the page (item 1) once ruled, and the page's own header the arrangement switch (item 2).
+items 1 to 8 and 11; the builder's header in `ui-04` carries the way back to the page (item 1
+point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the page's own header gains the
+arrangement switch (item 2).
 
 | § 7 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
-| 1 Home and the builder | not drawn | | |
+| 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-12-landing-page-first.html` for the landing and the opening card (points 1, 2, 4, 8, 9) | the header's arrow, label and slash before the app name, the Way back knob for the label's wording; scene 9 of `ui-12` | |
 | 2 The two arrangements and the switch | not drawn | | |
 | 3 The dashboard | `ui-06-landing.html` shows apps side by side in the ring, as a promise only | screen 1 | |
 | 4 The public page | not drawn | | |
