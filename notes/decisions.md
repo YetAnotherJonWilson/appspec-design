@@ -130,6 +130,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-28 (later) — Look A folded into mockup 12 in every scene, the dashboard side drawn in the look; the tour moves by arrows, ruled, the self-playing version dropped; scene 5 redrawn as the workspace; a muted opening with a pulsing arrow; the dashboard swap animated and adding a band made its own scene
 - 2026-09-28 (third) — The opening card is a choice of two doors, the page (sign-in required, then the dashboard with the library open) or an app (sign-in optional, then the builder); "What would you like to build?" moves to the next card on the app door; a returning person signs in from the header or the fine print and finds their apps on the dashboard; § 7 item 1 points 1, 2 and 4 ruled
 - 2026-09-29 — The way back from the builder sits at the header's left and always leads to the dashboard; no confirm on leaving; the project picker dropped; the label waits on item 2's name; § 7 item 1 point 3 ruled
+- 2026-09-30 — Arranging the dashboard is done in place, with a shelf of what is not on the page (mockup 13, form A); a person with one finished app lands on the dashboard, and one whose only app is unfinished gets the dashboard already arranging; § 7 item 1 point 5 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6660,3 +6661,38 @@ automatic (§ 1 item 10).
   gallery mentions) waits for item 16's pass.
 - `mockups/ui-04-layout-d.html` header and its knob — done 2026-09-29. `ui-06` and `ui-08`'s
   builder headers not redrawn.
+
+## 2026-09-30 — Arranging the dashboard is done in place; where a person with one app lands
+
+Taking up § 7 item 1's point 5, whether a person with exactly one app lands on the dashboard or
+in the app. The first assessment leaned on "arrange mode", and the user asked whether the
+dashboard's modes had ever been ruled. They had not: the ruling of 2026-09-27 says the list of
+a person's apps is the dashboard's arrange mode, and nothing about what it looks like or how a
+person gets in and out of it. Drawn as `mockups/ui-13-dashboard-modes.html` in two forms: A,
+arranging in place, where a header button makes the dashboard itself the place to arrange, with
+a bar on each app and a shelf at the bottom holding what is not on the page; B, a separate
+screen of tiles, the old gallery with a switch per page on each tile.
+
+Drawing it turned up a case the point had not named: an app cannot run on the page until it has
+been built, so a person whose one app is unfinished has a dashboard with nothing on it.
+
+Ruled by the user:
+
+- Form A. Form B is rejected; the assessment against it was that it can say which apps show but
+  not where they go, so it would need handles on the dashboard anyway.
+- A person with one finished app lands on the dashboard, as a person with several does. This
+  follows the gallery ruling of 2026-09-22 (one app still gets the gallery).
+- A person whose one app is not finished gets the dashboard already arranging, the app's tile on
+  the shelf saying what is left and offering "Continue in builder". Not sent straight into the
+  builder.
+
+Not ruled, drawn as assumptions: the button's place and words; the arranging controls in the
+wizard's dark style; the public page arranged the same way through the masthead's switch;
+taking an app off a page kept apart from deleting it; an app with private data refused on the
+public page; that every dashboard with nothing able to run opens arranging, not only this one.
+
+### To apply
+
+- `builder/ui-spec.md` § 7 item 1 point 5, item 6, Appendix B — done 2026-09-30. Appendix B's
+  rows for mockup 12 and the looks, found in the wrong table, moved to the mockup table.
+- `mockups/ui-13-dashboard-modes.html` marked with the ruling — done 2026-09-30.

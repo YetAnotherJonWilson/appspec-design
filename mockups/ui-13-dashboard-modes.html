@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 13 — the dashboard at rest and while arranging, in two forms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root {
+    --bg: #0c0c14; --paper: #16161f; --fill: #1e1e2a; --fill-2: #262634; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14);
+    --t-fast: 180ms; --t-slow: 500ms;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
+    font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro, .notes { color: var(--ink-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro b { color: var(--ink); font-weight: 600; }
+  .intro { margin-bottom: 1rem; }
+  .notes { margin-top: 0.6rem; }
+  .notes b { color: var(--ink); font-weight: 600; }
+  .btn { display: inline-block; border: 1px solid var(--line-2); border-radius: 4px; padding: 0.3rem 0.8rem; color: var(--ink); background: var(--fill); font-size: 0.78rem; white-space: nowrap; cursor: pointer; }
+  .btn.ghost { background: none; color: var(--ink-2); }
+  .btn.sm { padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+  .btn.cur { border-color: var(--sel); color: var(--sel); }
+  .btn.go { background: var(--sel); border-color: var(--sel); color: var(--bg); font-weight: 600; }
+  .ctl { font-size: 0.72rem; color: var(--ink-3); margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .ctl .lb { width: 4.2rem; }
+
+  /* ---- the screen ---- */
+  .screen { width: 1280px; height: 720px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+    position: relative; overflow: hidden; font-size: 0.78rem; color: var(--ink-2);
+    --p-paper: #f5f1e8; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-rule: #cfc7b8; --p-accent: #c8412a; --p-tint: #ebe4d6;
+    --serif: 'Newsreader', Georgia, serif; --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', Menlo, monospace; }
+
+  /* the wizard's header bar, signed in */
+  .hdr { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem; color: var(--ink); background: var(--paper); position: relative; z-index: 12; }
+  .hdr .name { font-weight: 600; }
+  .hdr .sp { flex: 1; }
+  .hdr .hand { color: var(--ink-2); font-size: 0.74rem; }
+  .hdr .menu { color: var(--ink-2); font-size: 1rem; }
+
+  /* ---- Maya's dashboard: look A, as mockup 12 draws it ---- */
+  .page { position: absolute; inset: 44px 0 0 0; background: var(--p-paper); color: var(--p-ink); font-family: var(--sans); font-size: 12px; overflow: hidden; }
+  .pg { padding: 0 72px; transform-origin: top center; transition: transform var(--t-slow); }
+  .arr .pg { transform: scale(0.8); }
+  .mast { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 44px 0 16px; border-bottom: 1px solid var(--p-ink); }
+  .mast .nm { font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: 0.95; letter-spacing: -0.02em; font-variation-settings: 'opsz' 72; }
+  .mast .nm i { font-weight: 300; }
+  .mast .meta { text-align: right; font-size: 12px; color: var(--p-ink-2); line-height: 1.6; }
+  .mast .meta .hd { color: var(--p-ink); font-weight: 500; }
+  .mast .mode { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; display: flex; gap: 18px; justify-content: flex-end; }
+  .mast .mode span { padding-bottom: 3px; border-bottom: 1px solid transparent; color: var(--p-ink-2); }
+  .mast .mode span.on { color: var(--p-ink); border-bottom-color: var(--p-accent); font-weight: 600; }
+  .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
+
+  .spread { display: grid; grid-template-columns: 5.2fr 3fr 3.8fr; margin-top: 34px; height: 420px; transition: margin var(--t-slow); }
+  .spread > section { padding: 0 32px; border-left: 1px solid var(--p-rule); position: relative; }
+  .spread > section:first-child { padding-left: 0; border-left: 0; }
+  .spread > section:last-child { padding-right: 0; }
+
+  /* app 1: Favorite bands, as the dashboard shows it */
+  .bands h2 { margin-bottom: 12px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 30px; line-height: 1; letter-spacing: -0.01em; }
+  .bands ol { list-style: none; padding: 0; }
+  .bands li { display: grid; grid-template-columns: 22px 62px 1fr auto; align-items: baseline; padding: 3px 0 5px; border-top: 1px solid var(--p-rule); }
+  .bands li:first-child { border-top: 1px solid var(--p-ink); }
+  .bands .n { font-family: var(--serif); font-weight: 300; font-size: 46px; line-height: 1; font-variant-numeric: lining-nums; font-variation-settings: 'opsz' 72; }
+  .bands li:first-child .n { color: var(--p-accent); }
+  .bands .g { font-family: var(--serif); font-size: 22px; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; }
+  .bands .m { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-ink-2); white-space: nowrap; }
+  .bands .m b { font-family: var(--serif); font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--p-ink); margin-left: 4px; }
+  .drag { font-family: var(--mono); font-size: 12px; color: var(--p-rule); align-self: center; }
+  .addl { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--p-rule); }
+  .addl .inp { flex: 1; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--p-ink-2); border-bottom: 1px solid var(--p-ink); padding-bottom: 3px; white-space: nowrap; overflow: hidden; }
+  .addl .abtn { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--p-paper); background: var(--p-ink); padding: 5px 10px; }
+
+  /* app 2: Habits, on the dashboard only */
+  .habits { padding-top: 64px !important; }
+  .habits h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); display: flex; justify-content: space-between; align-items: baseline; }
+  .habits h2 .priv { font-family: var(--mono); font-weight: 400; font-size: 9.5px; letter-spacing: 0.04em; text-transform: none; color: var(--p-accent); }
+  .hab { display: grid; grid-template-columns: 18px 1fr; column-gap: 12px; align-items: start; padding: 12px 0 11px; border-bottom: 1px solid var(--p-rule); }
+  .hab .hb { width: 13px; height: 13px; border: 1px solid var(--p-ink); margin-top: 4px; }
+  .hab .hb.on { background: var(--p-ink); box-shadow: inset 0 0 0 2px var(--p-paper); }
+  .hab .t { font-family: var(--serif); font-size: 19px; line-height: 1.15; }
+  .hab .st { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 1px; }
+
+  /* app 3: Upcoming shows, collected from someone else */
+  .shows .box { background: var(--p-tint); padding: 18px 22px 16px; border-top: 6px solid var(--p-ink); }
+  .shows h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -0.015em; font-variation-settings: 'opsz' 40; }
+  .shows .by { font-family: var(--mono); font-size: 10.5px; color: var(--p-ink-2); margin: 6px 0 12px; }
+  .shows .by span { color: var(--p-accent); }
+  .shows .gig { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: start; padding: 11px 0; border-top: 1px dashed #b9ae99; }
+  .shows .d { font-family: var(--mono); text-align: center; line-height: 1; border: 1px solid var(--p-ink); padding: 5px 0 6px; background: var(--p-paper); }
+  .shows .d .dd { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; font-variation-settings: 'opsz' 60; }
+  .shows .d .wk, .shows .d .mo { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .shows .d .wk { margin-bottom: 2px; color: var(--p-ink-2); }
+  .shows .d .mo { margin-top: 2px; }
+  .shows .a { font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.15; }
+  .shows .v { display: block; font-size: 12px; color: var(--p-ink-2); margin-top: 3px; }
+  .shows .rs { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; margin-top: 3px; background: var(--p-ink); color: var(--p-paper); }
+  .shows .rs.maybe { background: none; color: var(--p-ink); border: 1px solid var(--p-ink); padding: 1px 6px; }
+
+  /* ---- form A: arranging in place ---- */
+  .arr .spread { margin-top: 70px; }
+  .arr .spread > section { border-left: 0; padding-left: 20px; padding-right: 20px; outline: 2px dashed #0090a3; outline-offset: -5px; padding-top: 18px; }
+  .pbar { display: none; position: absolute; left: 5px; right: 5px; top: -42px; height: 34px; align-items: center; gap: 10px; padding: 0 12px;
+    background: var(--paper); color: var(--ink); border-radius: 6px 6px 0 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; }
+  .arr .pbar { display: flex; }
+  .pbar .grip { color: var(--ink-3); font-family: var(--mono); cursor: grab; }
+  .pbar .pn { font-weight: 600; white-space: nowrap; }
+  .pbar .own { color: var(--ink-3); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pbar .sp { flex: 1; }
+  .pbar .lk { color: var(--sel); font-size: 12px; white-space: nowrap; cursor: pointer; }
+  .pbar .x { color: var(--ink-2); cursor: pointer; }
+  .empty { margin-top: 70px; height: 240px; border: 2px dashed #0090a3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+  .empty .e1 { font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--p-ink); }
+  .empty .e2 { font-size: 15px; color: var(--p-ink-2); max-width: 560px; }
+
+  .shelf { position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 1px solid var(--sel); box-shadow: 0 -12px 36px rgba(0,0,0,0.35);
+    padding: 12px 20px 14px; z-index: 5; color: var(--ink); }
+  .shelf .sh { display: flex; align-items: baseline; gap: 10px; font-size: 0.72rem; color: var(--ink-2); margin-bottom: 8px; }
+  .shelf .sh b { color: var(--ink); font-weight: 600; font-size: 0.8rem; }
+  .shelf .sh .sp { flex: 1; }
+  .shelf .sh + .tiles + .sh { margin-top: 12px; }
+  .tiles { display: flex; gap: 10px; }
+  .tl { width: 196px; height: 100px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--fill); padding: 8px 10px; display: flex; flex-direction: column; font-size: 0.72rem; }
+  .tl.new { border-style: dashed; align-items: center; justify-content: center; color: var(--ink-2); background: none; font-size: 0.8rem; }
+  .tl .nm { font-weight: 600; color: var(--ink); font-size: 0.8rem; display: flex; gap: 6px; }
+  .tl .nm .grip { color: var(--ink-3); font-family: var(--mono); font-weight: 400; }
+  .tl .mt { color: var(--ink-3); font-size: 0.68rem; line-height: 1.35; }
+  .tl .mt.warn { color: #e0b050; }
+  .tl .ac { margin-top: auto; display: flex; gap: 10px; align-items: center; }
+  .tl .ac .lk { color: var(--sel); font-size: 0.68rem; cursor: pointer; }
+  .tl .ac .x { margin-left: auto; color: var(--ink-3); cursor: pointer; }
+
+  /* ---- form B: a separate screen of tiles ---- */
+  .gal { position: absolute; inset: 44px 0 0 0; background: var(--bg); padding: 26px 48px; color: var(--ink); }
+  .gal h3 { font-size: 1.1rem; font-weight: 600; }
+  .gal .gs { color: var(--ink-2); margin: 2px 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .gt { height: 188px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--fill); padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; }
+  .gt.new { border-style: dashed; background: none; align-items: center; justify-content: center; color: var(--ink-2); font-size: 0.9rem; }
+  .gt .th { height: 56px; border-radius: 4px; background: #f5f1e8; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
+  .gt .th i { display: block; height: 5px; background: #cfc7b8; border-radius: 2px; }
+  .gt .th i:first-child { background: #1b1a17; width: 45%; height: 6px; }
+  .gt .th.dim { opacity: 0.35; }
+  .gt .nm { font-weight: 600; font-size: 0.86rem; display: flex; align-items: baseline; gap: 8px; }
+  .gt .nm .x { margin-left: auto; color: var(--ink-3); font-weight: 400; cursor: pointer; }
+  .gt .mt { color: var(--ink-3); font-size: 0.68rem; }
+  .gt .mt.warn { color: #e0b050; }
+  .gt .sws { display: flex; gap: 6px; margin-top: 2px; }
+  .sw { border: 1px solid var(--line-2); border-radius: 999px; padding: 1px 9px 2px; font-size: 0.68rem; color: var(--ink-3); cursor: pointer; white-space: nowrap; }
+  .sw.on { border-color: var(--sel); color: var(--sel); background: var(--sel-dim); }
+  .sw.off { opacity: 0.45; cursor: default; text-decoration: line-through; }
+  .gt .ac { margin-top: auto; display: flex; gap: 12px; }
+  .gt .ac .lk { color: var(--sel); font-size: 0.7rem; cursor: pointer; }
+  .lib { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .lib .lh { display: flex; align-items: baseline; gap: 10px; color: var(--ink-2); margin-bottom: 10px; }
+  .lib .lh b { color: var(--ink); font-size: 0.9rem; }
+  .lib .gt { height: 150px; }
+</style>
+</head>
+<body>
+<h1>Mockup 13 — the dashboard at rest and while arranging, in two forms</h1>
+<div class="intro">
+  <p><b>Ruled 2026-09-30: form A, arranging in place; form B is rejected and kept for the record.</b> Also ruled that day: a person with one finished app lands on the dashboard (situation 3), and a person whose one app is not finished gets the dashboard already arranging (situation 4). Ruled earlier (2026-09-27): the list of a person's built and collected apps is not a third screen of its own standing but the
+  dashboard's <em>arrange mode</em>, where each app is placed on the dashboard, the public page, both or neither, and where New app, Open a file and "Edit in builder" live.
+  Drawn here for the first time: what arranging looks like, how a person gets in and out of it, and what the dashboard does when there is little or nothing to run.
+  Two forms, five situations. Maya's page and look are mockup 12's; the library entries are invented examples; every word is a first draft.</p>
+</div>
+
+<div class="ctl"><span class="lb">Form</span><span id="forms"></span></div>
+<div class="ctl"><span class="lb">Situation</span><span id="sits"></span></div>
+<div class="screen" id="scr"></div>
+<div class="ctl"><span id="which"></span></div>
+
+<div class="notes"><b>Form A, arranging in place.</b> The Arrange button in the wizard's header turns the dashboard itself into the place where arranging is done. The page draws back a little,
+  each app gets a bar with a handle for moving it, "Edit in builder" on an own app, and a × that takes it off the dashboard without deleting it. A shelf rises from the bottom holding
+  everything that is not on the dashboard: New app, Open a file, the person's other apps, and a way into the library. An app is placed by dragging it up from the shelf. Done puts
+  everything away. The switch in the masthead still works while arranging, so the public page is arranged the same way, one arrangement at a time.</div>
+<div class="notes"><b>Form B, a separate screen of tiles — rejected.</b> The same button opens a screen in the wizard's own dark style, the gallery of § 1 item 3 with two switches on each tile:
+  Dashboard and Public page. The dashboard itself never changes shape; it is only ever used. Both arrangements are set from the one screen. What this form cannot do by itself is say
+  <em>where</em> on the page an app goes: order and position would need either the order of the tiles to stand for it, or handles on the dashboard after all.</div>
+<div class="notes"><b>The five situations.</b>
+  1 At rest, three apps: what Maya lands on after sign-in. The apps run in full; the handles inside Favorite bands move her <em>records</em>, they belong to the app, not to arranging.
+  2 Arranging, three apps: the Reading log waits on the shelf (form A) or shows its Dashboard switch off (form B), since she keeps it on the public page only.
+  3 At rest, one finished app: the dashboard with a single app running on it and the rest of the page bare.
+  4 One app, not finished: an app cannot run on the page until it has been built (§ 7 item 16, "What Generate means"), so the dashboard has nothing to show. Drawn as opening straight into arranging, the app's
+  tile saying what is left and offering "Continue in builder".
+  5 First time, through the page door: no apps at all; arranging opens with the library open, as ruled 2026-09-28.</div>
+<div class="notes"><b>Assumed in the drawing and not ruled, each one a question.</b> The button sits in the wizard's header and reads Arrange, then Done. The arranging controls are in the wizard's dark style, not the page's look, since they are the wizard speaking.
+  The Habits app cannot be switched onto the public page because its data is private (form B shows the switch struck out; form A would refuse the drop). A collected app carries "Make my own copy" where an own app carries "Edit in builder".
+  Deleting an app (the × in form B, the × on a shelf tile in form A) is a different act from taking it off a page (the × on a bar in form A). A dashboard with nothing able to run opens in arranging by itself.</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const FORMS = [['A', 'A · arranging in place, with a shelf'], ['B', 'B · a separate screen of tiles (rejected)']];
+const SITS = ['1 At rest, three apps', '2 Arranging, three apps', '3 At rest, one finished app', '4 One app, not finished', '5 First time, through the page door'];
+let form = 'A', sit = 1;
+
+const bands = `<section class="bands">
+  <div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Favorite bands</span><span class="own">yours · also on the public page</span><span class="sp"></span><span class="lk">Edit in builder</span><span class="x" title="Take off the dashboard">×</span></div>
+  <h2>Favorite bands</h2>
+  <ol>${[['Stereolab', 2019], ['Broadcast', 2021], ['Cate Le Bon', 2023], ['Arthur Russell', 2024]].map((b, i) =>
+    `<li><span class="drag">⋮⋮</span><span class="n">${i + 1}</span><span class="g">${b[0]}</span><span class="m">since<b>${b[1]}</b></span></li>`).join('')}</ol>
+  <div class="addl"><span class="inp">Add a band…</span><span class="abtn">Add</span></div>
+</section>`;
+const habits = `<section class="habits">
+  <div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Habits</span><span class="own">private</span><span class="sp"></span><span class="lk">Edit in builder</span><span class="x" title="Take off the dashboard">×</span></div>
+  <h2>Habits <span class="priv">only you see this</span></h2>
+  ${[['Practice cello', '12-day streak', 1], ['Walk before work', '3 days', 1], ['No phone after ten', 'missed yesterday', 0], ['Write to a friend', 'weekly', 0]].map(h =>
+    `<div class="hab"><span class="hb${h[2] ? ' on' : ''}"></span><span><div class="t">${h[0]}</div><span class="st">${h[1]}</span></span></div>`).join('')}
+</section>`;
+const shows = `<section class="shows">
+  <div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Upcoming shows</span><span class="sp"></span><span class="lk">Make my own copy</span><span class="x" title="Take off the dashboard">×</span></div>
+  <div class="box">
+    <h2>Upcoming shows</h2>
+    <div class="by">made by <span>@tomas.example.social</span></div>
+    ${[['Thu', 8, 'Oct', 'Cate Le Bon', 'Union Chapel', 'going'], ['Sat', 24, 'Oct', 'Stereolab', 'Roundhouse', 'going'], ['Fri', 13, 'Nov', 'Kelly Lee Owens', 'EartH', 'maybe']].map(g =>
+      `<div class="gig"><span class="d"><span class="wk">${g[0]}</span><span class="dd">${g[1]}</span><span class="mo">${g[2]}</span></span><span><span class="a">${g[3]}</span><span class="v">${g[4]}</span></span><span class="rs${g[5] === 'maybe' ? ' maybe' : ''}">${g[5]}</span></div>`).join('')}
+  </div>
+</section>`;
+
+const LIB = [['Upcoming shows', '@tomas.example.social'], ['Reading log', '@ines.example.social'], ['Grocery list', '@sam.example.social'], ['Recent posts', '@noor.example.social']];
+const thumb = dim => `<div class="th${dim ? ' dim' : ''}"><i></i><i style="width:80%"></i><i style="width:62%"></i></div>`;
+
+function header(arranging) {
+  const b = arranging ? (form === 'A' ? '<span class="btn go sm" id="tog">Done</span>' : '<span class="btn go sm" id="tog">← Back to my dashboard</span>')
+                      : '<span class="btn sm" id="tog">Arrange</span>';
+  return `<div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span>${b}<span class="hand">@maya.example.social</span><span class="menu">≡</span></div>`;
+}
+function page(body) {
+  return `<div class="page"><div class="pg">
+    <header class="mast"><div><div class="nm">Maya <i>Lindqvist</i></div></div>
+      <div class="meta"><div class="hd">@maya.example.social</div><div class="mode"><span class="on">Dashboard</span><span>Public page</span></div></div></header>
+    <div class="sub-rule"></div>${body}</div></div>`;
+}
+const spread = (inner, cols) => `<div class="spread"${cols ? ` style="grid-template-columns:${cols}"` : ''}>${inner}</div>`;
+const empty = (a, b) => `<div class="empty"><div class="e1">${a}</div><div class="e2">${b}</div></div>`;
+
+/* form A's shelf */
+function shelf(tiles, libOpen) {
+  const lib = libOpen
+    ? `<div class="sh"><b>The library</b><span>apps other people have made · each runs on your own data</span><span class="sp"></span><span>Search…</span></div>
+       <div class="tiles">${LIB.map(l => `<div class="tl"><div class="nm"><span class="grip">⋮⋮</span>${l[0]}</div><div class="mt">by ${l[1]}</div><div class="ac"><span class="lk">Add to my dashboard</span></div></div>`).join('')}</div>`
+    : '';
+  return `<div class="shelf"><div class="sh"><b>Not on your dashboard</b><span>${tiles === tUnfinished ? 'nothing here can be placed yet' : 'drag one up to place it'}</span><span class="sp"></span>${libOpen ? '' : '<span class="btn sm">Browse the library ›</span>'}</div>
+    <div class="tiles"><div class="tl new">+ New app</div><div class="tl new">Open a file</div>${tiles}</div>${lib}</div>`;
+}
+const tReading = `<div class="tl"><div class="nm"><span class="grip">⋮⋮</span>Reading log</div><div class="mt">yours · on the public page only</div><div class="ac"><span class="lk">Edit in builder</span><span class="x" title="Delete this app">×</span></div></div>`;
+const tUnfinished = `<div class="tl"><div class="nm">Favorite bands</div><div class="mt warn">not finished · 3 things left</div><div class="mt">it can go on your page once it is built</div><div class="ac"><span class="lk">Continue in builder</span><span class="x" title="Delete this app">×</span></div></div>`;
+
+/* form B's tiles */
+function gtile(name, who, dash, pub, own, extra) {
+  const sw = (label, v) => `<span class="sw ${v === 1 ? 'on' : v === -1 ? 'off' : ''}">${v === 1 ? '✓ ' : ''}${label}</span>`;
+  return `<div class="gt">${thumb(extra)}<div class="nm">${name}${own ? '<span class="x" title="Delete this app">×</span>' : ''}</div>
+    <div class="mt${extra ? ' warn' : ''}">${extra || who}</div><div class="sws">${sw('Dashboard', dash)}${sw('Public page', pub)}</div>
+    <div class="ac"><span class="lk">${extra ? 'Continue in builder' : own ? 'Edit in builder' : 'Make my own copy'}</span></div></div>`;
+}
+function gallery(tiles, libOpen) {
+  const lib = libOpen
+    ? `<div class="lib"><div class="lh"><b>The library</b><span>apps other people have made · each runs on your own data</span></div>
+       <div class="grid">${LIB.map(l => `<div class="gt">${thumb()}<div class="nm">${l[0]}</div><div class="mt">by ${l[1]}</div><div class="ac"><span class="lk">Add to my apps</span></div></div>`).join('')}</div></div>`
+    : `<div class="lib"><div class="lh"><b>The library</b><span>apps other people have made</span><span class="btn sm">Browse ›</span></div></div>`;
+  return `<div class="gal"><h3>Your apps</h3><div class="gs">Choose where each one shows. An app on neither page is kept, and runs nowhere.</div>
+    <div class="grid"><div class="gt new">+ New app</div><div class="gt new">Open a file</div>${tiles}</div>${lib}</div>`;
+}
+
+function render() {
+  const scr = $('scr'); let html, arranging = false, say;
+  const three = spread(bands + habits + shows), one = spread(bands, '5.2fr 6.8fr');
+  if (sit === 1) { html = page(three); say = 'at rest: what a person with three apps lands on after sign-in'; }
+  if (sit === 3) { html = page(one); say = 'at rest: one finished app, running; the rest of the page bare'; }
+  if (form === 'A') {
+    if (sit === 2) { arranging = true; html = page(three) + shelf(tReading); say = 'arranging in place: a bar on each app, the shelf holding what is not on the dashboard'; }
+    if (sit === 4) { arranging = true; html = page(empty('Nothing is running here yet.', 'Your one app is not finished. Once it is built it can go on your page.')) + shelf(tUnfinished); say = 'nothing can run, so the dashboard opens already arranging'; }
+    if (sit === 5) { arranging = true; html = page(empty('Your page is empty.', 'Add an app from the library below, or make one of your own.')) + shelf('', true); say = 'a new person through the page door: arranging, the library open'; }
+  } else {
+    if (sit === 2) { arranging = true; html = gallery(gtile('Favorite bands', 'yours', 1, 1, true) + gtile('Habits', 'yours · private data', 1, -1, true) + gtile('Reading log', 'yours', 0, 1, true) + gtile('Upcoming shows', 'by @tomas.example.social', 1, 1, false)); say = 'the separate screen: one tile per app, a switch for each page'; }
+    if (sit === 4) { arranging = true; html = gallery(gtile('Favorite bands', '', -1, -1, true, 'not finished · 3 things left')); say = 'nothing can run, so this screen opens in place of an empty dashboard'; }
+    if (sit === 5) { arranging = true; html = gallery('', true); say = 'a new person through the page door: this screen, the library open'; }
+  }
+  scr.className = 'screen' + (arranging && form === 'A' ? ' arr' : '');
+  scr.innerHTML = header(arranging) + html;
+  const t = $('tog'); t.onclick = () => { if (sit === 1) sit = 2; else if (sit === 2) sit = 1; render(); };
+  $('which').textContent = `form ${form}, situation ${sit}: ${say}` + (sit <= 2 ? ' · the header button switches between 1 and 2' : '');
+  document.querySelectorAll('#forms .btn').forEach((b, i) => b.classList.toggle('cur', FORMS[i][0] === form));
+  document.querySelectorAll('#sits .btn').forEach((b, i) => b.classList.toggle('cur', i + 1 === sit));
+  history.replaceState(null, '', '#' + form.toLowerCase() + sit);
+}
+FORMS.forEach(f => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = f[1]; b.onclick = () => { form = f[0]; render(); }; $('forms').appendChild(b); $('forms').append(' '); });
+SITS.forEach((s, i) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = s; b.onclick = () => { sit = i + 1; render(); }; $('sits').appendChild(b); $('sits').append(' '); });
+const h = location.hash.match(/^#([ab])([1-5])$/); if (h) { form = h[1].toUpperCase(); sit = +h[2]; }
+render();
+</script>
+</body>
+</html>

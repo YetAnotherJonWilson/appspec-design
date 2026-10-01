@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-09-30 — Arranging the dashboard ruled as done in place; § 7 item 1 point 5 closed
+
+Point 5 (a person with one app) taken up. The user asked whether the dashboard's modes had been
+ruled; they had not beyond the name, so mockup 13 was drawn: the dashboard at rest and while
+arranging, in two forms and five situations. Drawing it showed that an unfinished app cannot
+run on the page, which split the point in two. Ruled: form A, arranging in place with a bar on
+each app and a shelf of what is not on the page, form B (a separate screen of tiles) rejected;
+one finished app lands on the dashboard; one unfinished app opens the dashboard already
+arranging. The drawing's other assumptions are listed in § 7 item 6 as not ruled. The user
+raised a warning that deleting an app is permanent, and whether it is a dialog; parked under
+§ 7 item 13. Point 8 (the tour's dashboard drawing) opened and put off. Decisions entry
+2026-09-30; § 7 item 1 point 5, items 6 and 13, Appendix B (three rows moved out of the wrong
+table). Flow and schema untouched. Next: points 6, 7, 8. Uncommitted, for the user.
+
 ### 2026-09-29 — The way back from the builder ruled; § 7 item 1 point 3 closed
 
 Taken up one point at a time at the user's request. The way back drawn into mockup 04's header

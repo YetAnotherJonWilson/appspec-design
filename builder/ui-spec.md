@@ -777,7 +777,13 @@ Open, to be gone over one by one; the mockup is not complete until each is drawn
 4. Whether sign-in is required — ruled 2026-09-28 (later): required for the page, optional for
    an app; "Continue without signing in" stays on the sign-in card behind the app door only,
    and no sentence about it sits on the landing.
-5. Whether a person with exactly one app still lands on the dashboard rather than in the app.
+5. A person with exactly one app — ruled 2026-09-30. If the app is finished they land on the
+   dashboard like anyone else, the one app running and the rest of the page bare. If it is not
+   finished it cannot run on the page (item 16, what Generate means), so the dashboard opens
+   already arranging (item 6), the app's tile on the shelf saying what is left and offering
+   "Continue in builder". Rejected: sending either person straight into the builder. Drawn in
+   `mockups/ui-13-dashboard-modes.html`, situations 3 and 4. Assumed, not ruled: that any
+   dashboard with nothing able to run opens the same way.
 6. The tour's words, first drafts throughout.
 7. Whether an app that needs a gathering service belongs among the three example apps (the
    shows app is drawn as if it did not), and whether three is the right number.
@@ -829,7 +835,21 @@ arrangements from everything they have: one tile per app, own built apps and col
 alike, each placeable on the dashboard, the public page, both, or neither. New app and Open a
 file are tiles here, as they were in the gallery. An own app's tile carries "Edit in builder"
 and the gallery's × (delete after a confirm); a collected app's tile carries the pin switch
-(item 10) and "make my own copy in the builder" (item 11). Open: whether one arrange mode
+(item 10) and "make my own copy in the builder" (item 11).
+
+Ruled 2026-09-30: arranging is done in place, form A of `mockups/ui-13-dashboard-modes.html`.
+A button in the wizard's header turns the dashboard itself into the place where arranging is
+done: the page draws back a little, each app on it gets a bar with a handle for moving it, the
+builder link and a × that takes it off the page, and a shelf rises from the bottom holding what
+is not on the page: New app, Open a file, the person's other apps and the way into the library.
+The same button puts it all away. Rejected: form B, a separate screen of tiles with a switch
+per page, which could say which apps show but not where. As drawn and not ruled: the button's
+place and its words (Arrange, Done); the controls in the wizard's dark style, not the page's
+look; the public page arranged the same way, one arrangement at a time, by the masthead's
+switch; taking an app off a page (the × on a bar) kept apart from deleting it (the × on a shelf
+tile); an app with private data refused on the public page.
+
+Open: whether one arrange mode
 serves both arrangements or each has its own; how own and collected apps are told apart; the
 order of tiles (the gallery's most-recently-changed first is the starting point); what an app
 that cannot run in viewer mode shows when the person tries to place it on the public page.
@@ -907,7 +927,10 @@ the disclaimer wording is item 15's or the notice elements' (§ 1 item 21) to pl
 deletes the person's records for it (the lean from § 1 item 18's delete rules is no: records
 stay on the PDS, the tile goes); whether taking an app off an arrangement is the same act as
 removing it from the pool; whether consent is revoked; whether a removed app can be re-collected
-with its records intact.
+with its records intact. Also open, raised by the user 2026-09-30: the confirm before deleting an
+app should warn that the delete is permanent and say what is lost, and whether it is a dialog
+(which would amend § 1 item 21, where the modal is never for a plain message) or the inline
+confirm with the warning in its sentence.
 
 **14. Narrow screens — not discussed.** Both arrangements and an opened app on a phone. Ties to
 § 1 item 12 and roadmap C10.
@@ -971,8 +994,6 @@ items are drawn; the decisions log carries the dates.
 | 11 After Generate | `ui-02-incomplete.html` | the Gate knob set to ready: the generate dialog asking, running with steps, and done with the address; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only | the finished card's and the gallery tile's link are undrawn |
 | 12 Narrow screens | `ui-10-narrow.html` | phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel | phones 1, 3 and 4, the rejected options; the old builder's accordion |
 | 13 Errors and edge states | `ui-11-notices.html` | scenarios A and B (the engine and a search failing in the card, the chosen steps marked) and C (the network gone, an unexpected failure); scenario D is the rejected header-mark-alone form | |
-| `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: an opening with the page muted and the arrow pulsing, the page, her repo, the dashboard, her adding a record, a collected app, how one app was made, then the opening card: two doors, page or app, with the text question and the sign-in cards behind them; the stranger's view of a public page with its footer door; the page in look A throughout; the tour moved by arrows | current (§ 1 item 1, ruled 2026-09-28 under § 7 item 1); its words are first drafts |
-| `looks/look-a-editorial.html`, `looks/look-b-poster.html`, `looks/look-c-minimal.html` | the example public page of `ui-12` at rest, same person, apps and words, the wizard's header bar kept, drawn in three looks: A editorial (light paper, serif and sans, uneven columns, hairline rules), B playful poster (yellow dotted paper, tilted overlapping apps, thick black edges, stickers), C minimal personal site (warm paper, one serif, two calm columns, no boxes) | A chosen 2026-09-28 (§ 7 item 1 point 8) and folded into `ui-12` the same day; B and C rejected; kept as the record of the choice |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
 | 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04` | |
 | 16 The two workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
@@ -982,19 +1003,19 @@ items are drawn; the decisions log carries the dates.
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
 | 21 The notice elements | `ui-11-notices.html` | the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are | |
 
-One row per item of § 7, the personal page. None is drawn yet; new drawings are expected for
-items 1 to 8 and 11; the builder's header in `ui-04` carries the way back to the page (item 1
+One row per item of § 7, the personal page. New drawings are expected for items 2, 4, 5, 8 and
+11; the builder's header in `ui-04` carries the way back to the page (item 1
 point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the page's own header gains the
 arrangement switch (item 2).
 
 | § 7 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
-| 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-12-landing-page-first.html` for the landing and the opening card (points 1, 2, 4, 8, 9) | the header's arrow, label and slash before the app name, the Way back knob for the label's wording; scene 9 of `ui-12` | |
+| 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-12-landing-page-first.html` for the landing and the opening card (points 1, 2, 4, 8, 9); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob for the label's wording; scene 9 of `ui-12`; situations 3 and 4 of `ui-13` | |
 | 2 The two arrangements and the switch | not drawn | | |
-| 3 The dashboard | `ui-06-landing.html` shows apps side by side in the ring, as a promise only | screen 1 | |
+| 3 The dashboard | `ui-13-dashboard-modes.html` at rest, in mockup 12's look; the layout of the panes is not ruled | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
 | 4 The public page | not drawn | | |
 | 5 Viewer mode | not drawn | | |
-| 6 Arrange mode | `ui-06-landing.html` screen 3, the gallery, is the starting point | screen 3 | |
+| 6 Arrange mode | `ui-13-dashboard-modes.html`, form A (ruled 2026-09-30) | situations 2, 4 and 5, `#a2`, `#a4`, `#a5` | form B of the same file; `ui-06` screen 3, the gallery |
 | 7 Where the arrangements are stored | nothing to draw | | |
 | 8 Collecting an app | not drawn | | |
 | 9 Sign-in and permissions | not drawn; the PDS draws the consent screen | | |
@@ -1017,3 +1038,6 @@ arrangement switch (item 2).
 | `ui-09-question-cards.html` | scenarios A to G: the card runs, the four controls, the return from sign-in, the sign-in card framed | current (items 5, 15); G points at `ui-08` |
 | `ui-10-narrow.html` | four phones, one per option for how the diagram behaves on a phone; the device-toggle side question as a knob | phone 2 current (item 12); phones 1, 3 and 4 rejected |
 | `ui-11-notices.html` | the two new notice elements of item 21 in the situations of item 13: the card in place with the engine failing (A) and a search failing (B), the banner for the network gone and an unexpected failure (C), and the header mark alone as the alternative for the network case (D); the saved mark of item 10 drawn as far as these scenes need | current (items 13, 21); A step 3, B step 2, D and the right-edge knob rejected |
+| `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: an opening with the page muted and the arrow pulsing, the page, her repo, the dashboard, her adding a record, a collected app, how one app was made, then the opening card: two doors, page or app, with the text question and the sign-in cards behind them; the stranger's view of a public page with its footer door; the page in look A throughout; the tour moved by arrows | current (§ 1 item 1, ruled 2026-09-28 under § 7 item 1); its words are first drafts |
+| `looks/look-a-editorial.html`, `looks/look-b-poster.html`, `looks/look-c-minimal.html` | the example public page of `ui-12` at rest, same person, apps and words, the wizard's header bar kept, drawn in three looks: A editorial (light paper, serif and sans, uneven columns, hairline rules), B playful poster (yellow dotted paper, tilted overlapping apps, thick black edges, stickers), C minimal personal site (warm paper, one serif, two calm columns, no boxes) | A chosen 2026-09-28 (§ 7 item 1 point 8) and folded into `ui-12` the same day; B and C rejected; kept as the record of the choice |
+| `ui-13-dashboard-modes.html` | the dashboard at rest and while arranging, in two forms: A, arranging in place with a shelf of what is not on the dashboard; B, a separate screen of tiles with a switch per page. Five situations: three apps at rest and arranging, one finished app, one unfinished app, a new person through the page door | form A current (§ 7 item 1 point 5, items 3 and 6; ruled 2026-09-30); form B rejected |
