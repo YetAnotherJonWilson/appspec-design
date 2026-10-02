@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-01 — The landing tour's captions ruled; § 7 item 1 point 6 closed
+
+Point 6 (the tour's words) taken up. The eight captions of mockup 12 and the other words on
+screen were laid out scene by scene. Ruled: scene 3 says "kept in an account she owns, not on
+our servers"; scene 5 says "It is saved straight to her own repo"; scene 6 says "added from our
+app library" (the user's wording); scene 7's panel title loses "by answering questions, no
+code"; scene 8 stays; the example page's masthead shows the Dashboard and Public page switch in
+every scene; everything else stays for now. Assumed, not ruled: the stranger's view keeps the
+line "Public page · anyone can see this". The cards' words were not gone over. Mockup 12
+redrawn and checked in a browser. Decisions entry 2026-10-01; § 7 item 1 point 6. Flow, schema
+and example-run state untouched. Next: points 7 and 8, and the cards' words. Uncommitted, for
+the user.
+
 ### 2026-09-30 — Arranging the dashboard ruled as done in place; § 7 item 1 point 5 closed
 
 Point 5 (a person with one app) taken up. The user asked whether the dashboard's modes had been

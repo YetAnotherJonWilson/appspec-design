@@ -10,16 +10,17 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-09-30._
+_Updated 2026-10-01._
 
-**Next action:** `builder/ui-spec.md` § 7 item 1's remaining open points, one at a time: 6 (the
-words), 7 (which example apps), 8 (does the dashboard drawing hold). Point 5 and item 6's form
-(arranging in place) were ruled 2026-09-30, drawn in `mockups/ui-13-dashboard-modes.html`. Then § 7 items 2 to 15; item 16's § 1
-pass after items 1 and 6. After § 7, §§ 2 to 5.
+**Next action:** `builder/ui-spec.md` § 7 item 1's remaining open points, one at a time: 7 (which
+example apps, and whether three is the right number), 8 (does the dashboard drawing hold); and
+the words on the opening card and the cards behind its doors, still first drafts. Point 6 (the
+tour's captions) was ruled 2026-10-01 and drawn in `mockups/ui-12-landing-page-first.html`. Then
+§ 7 items 2 to 15; item 16's § 1 pass after items 1 and 6. After § 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: mockup 13, the spec (§ 7
-item 1 point 5, items 6 and 13, Appendix B), the decisions log, the status log and this README.
+no task is `walled`. Uncommitted on main, pending the user's commit: mockup 12, the spec (§ 7
+item 1 point 6), the decisions log, the status log and this README.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted

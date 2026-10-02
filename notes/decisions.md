@@ -131,6 +131,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-28 (third) — The opening card is a choice of two doors, the page (sign-in required, then the dashboard with the library open) or an app (sign-in optional, then the builder); "What would you like to build?" moves to the next card on the app door; a returning person signs in from the header or the fine print and finds their apps on the dashboard; § 7 item 1 points 1, 2 and 4 ruled
 - 2026-09-29 — The way back from the builder sits at the header's left and always leads to the dashboard; no confirm on leaving; the project picker dropped; the label waits on item 2's name; § 7 item 1 point 3 ruled
 - 2026-09-30 — Arranging the dashboard is done in place, with a shelf of what is not on the page (mockup 13, form A); a person with one finished app lands on the dashboard, and one whose only app is unfinished gets the dashboard already arranging; § 7 item 1 point 5 ruled
+- 2026-10-01 — The landing tour's captions gone over: scenes 3, 5 and 6 reworded, scene 7's panel title cut short, the Dashboard and Public page switch shown in every scene; § 7 item 1 point 6 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6696,3 +6697,40 @@ public page; that every dashboard with nothing able to run opens arranging, not 
 - `builder/ui-spec.md` § 7 item 1 point 5, item 6, Appendix B — done 2026-09-30. Appendix B's
   rows for mockup 12 and the looks, found in the wrong table, moved to the mockup table.
 - `mockups/ui-13-dashboard-modes.html` marked with the ruling — done 2026-09-30.
+
+## 2026-10-01 — The landing tour's words gone over; the switch shown in every scene
+
+Taking up § 7 item 1's point 6, the tour's words, all first drafts until now. The eight captions
+of `mockups/ui-12-landing-page-first.html` were laid out scene by scene with the other words on
+screen, and changes proposed for scenes 3, 5, 6 and 7.
+
+Ruled by the user:
+
+- Scene 3: "Each one reads her own data, kept in an account she owns, not on our servers. She
+  can take it anywhere." The draft said "kept in her own repo, not here": "repo" came with no
+  explanation and "not here" was vague.
+- Scene 5: "She adds a band. It is saved straight to her own repo, and the page shows it at
+  once." The draft said "The record goes straight into her own repo"; "record" is the wizard's
+  word, not a newcomer's.
+- Scene 6: "She made two of these. The third she added from our app library, and it runs on her
+  data all the same." The draft said "picked up from someone else", which did not say from
+  where. The wording is the user's.
+- Scene 7: the panel's title is "How 'Favorite bands' was made"; the trailing "by answering
+  questions, no code" is removed, since the caption says it.
+- Scene 8, "Your data. Your page. Your apps. You own all of it.", stays; the turn from "she" to
+  "you" is fine.
+- The example page's masthead shows the switch between Dashboard and Public page in every
+  scene, in place of the line "Public page · anyone can see this" that the public scenes
+  carried. Public page is the marked side except in the two dashboard scenes.
+- Everything else stays the same, for now.
+
+Assumed, not ruled: the stranger's view of a real public page, which is not a scene of the tour,
+keeps the line "Public page · anyone can see this", since a stranger has no dashboard to switch
+to. The words on the opening card and the cards behind its doors were not gone over and remain
+first drafts.
+
+### To apply
+
+- `mockups/ui-12-landing-page-first.html` captions, panel title, masthead and notes — done
+  2026-10-01.
+- `builder/ui-spec.md` § 7 item 1 point 6 — done 2026-10-01.

@@ -784,7 +784,16 @@ Open, to be gone over one by one; the mockup is not complete until each is drawn
    "Continue in builder". Rejected: sending either person straight into the builder. Drawn in
    `mockups/ui-13-dashboard-modes.html`, situations 3 and 4. Assumed, not ruled: that any
    dashboard with nothing able to run opens the same way.
-6. The tour's words, first drafts throughout.
+6. The tour's words — ruled 2026-10-01. The captions were gone over scene by scene. Scene 3
+   reads "Each one reads her own data, kept in an account she owns, not on our servers. She can
+   take it anywhere."; scene 5, "She adds a band. It is saved straight to her own repo, and the
+   page shows it at once."; scene 6, "She made two of these. The third she added from our app
+   library, and it runs on her data all the same."; scene 8 stays as drawn. The panel in scene
+   7 is titled "How 'Favorite bands' was made" and no more, since the caption already says the
+   rest. The masthead of the example page carries the switch between Dashboard and Public page
+   in every scene, Public page marked except in the two dashboard scenes; the line "Public page
+   · anyone can see this" is left to the stranger's view. The other words stand as drawn for
+   now. The cards' words are still first drafts (the paragraph above).
 7. Whether an app that needs a gathering service belongs among the three example apps (the
    shows app is drawn as if it did not), and whether three is the right number.
 8. The look of the example page (the user, 2026-09-28): as drawn, every app wears the wizard's
