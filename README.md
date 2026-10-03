@@ -10,17 +10,17 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-02._
+_Updated 2026-10-03._
 
-**Next action:** `builder/ui-spec.md` § 7 item 1's remaining open points, one at a time: how the
-tour shows that it starts on the public page and then switches to the dashboard (reopened
-2026-10-02; the user wants to revisit it), and the words on the opening card and the cards behind
-its doors, still first drafts. Points 7 and 8 were ruled 2026-10-02. Then § 7 items 2 to 15;
-item 16's § 1 pass after items 1 and 6. After § 7, §§ 2 to 5.
+**Next action:** `builder/ui-spec.md` § 7 item 1's last open point: the words on the opening
+card and the cards behind its doors, still first drafts (with them, whether the doors card
+carries a "Question 1" label, assumed not). How the tour shows the move from the public page to
+the dashboard was ruled 2026-10-03. Then § 7 items 2 to 15; item 16's § 1 pass after items 1 and
+6. After § 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
 no task is `walled`. Uncommitted on main, pending the user's commit: mockup 12, the spec (§ 7
-item 1 points 7 and 8), the decisions log, the status log and this README.
+item 1 points 6 and 8), the decisions log, the status log and this README.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted

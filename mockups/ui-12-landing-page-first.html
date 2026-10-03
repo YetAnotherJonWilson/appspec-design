@@ -79,7 +79,23 @@
   .mast .meta .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--p-accent); margin-right: 6px; vertical-align: 1px; }
   .mast .mode { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; display: flex; gap: 18px; justify-content: flex-end; position: absolute; right: 0; bottom: 0; opacity: 0; transition: opacity var(--t-slow) 300ms; }
   .mast .mode span { padding-bottom: 3px; border-bottom: 1px solid transparent; color: var(--p-ink-2); }
-  .screen:not(.dash) .mast .mode .mp, .screen.dash .mast .mode .md { color: var(--p-ink); border-bottom-color: var(--p-accent); font-weight: 600; }
+  .mast .mode span { transition: color var(--t-fast); }
+  .screen:not(.dash) .mast .mode .mp, .screen.dash .mast .mode .md { color: var(--p-ink); font-weight: 600; }
+  /* the underline moves from one word to the other: it draws in toward the left under Public page as it grows leftward under Dashboard */
+  .mast .mode span { position: relative; }
+  .mast .mode span::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--p-accent); transform: scaleX(0); transition: transform 450ms cubic-bezier(.4,0,.2,1); }
+  .mast .mode .md::after { transform-origin: 100% 50%; }
+  .mast .mode .mp::after { transform-origin: 0 50%; }
+  .screen:not(.dash) .mast .mode .mp::after, .screen.dash .mast .mode .md::after { transform: scaleX(1); }
+  /* Maya's pointer: it presses the switch, so the change of side has a visible cause */
+  .ptr { position: absolute; z-index: 7; width: 28px; height: 28px; opacity: 0; pointer-events: none; transform-origin: 0 0;
+    transition: left 900ms cubic-bezier(.3,.1,.2,1), top 900ms cubic-bezier(.3,.1,.2,1), opacity 300ms, transform 120ms; }
+  .ptr svg { display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); }
+  .ptr.in { opacity: 1; }
+  .ptr.down { transform: scale(0.8); }
+  .ptr::before { content: ''; position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--p-accent); opacity: 0; }
+  .ptr.click::before { animation: click 500ms ease-out; }
+  @keyframes click { 0% { opacity: 0.9; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.7); } }
   /* the switch shows in every scene of the tour; only a stranger's view keeps the public line */
   .screen.tour .mast .mode { opacity: 1; }
   .screen.tour .mast .seen { opacity: 0; }
@@ -106,6 +122,7 @@
   .bands li { display: grid; grid-template-columns: 74px 1fr auto; align-items: baseline; padding: 6px 0 8px; border-top: 1px solid var(--p-rule); animation: pop 350ms cubic-bezier(.2,.8,.3,1.3); position: relative; transition: padding var(--t-slow); }
   .bands li.new { animation: pop 350ms cubic-bezier(.2,.8,.3,1.3), flash 1.6s ease-out; }
   @keyframes flash { 0%, 30% { background: rgba(200,65,42,0.16); } 100% { background: transparent; } }
+  .bands li.new.held { animation: none; }
   .bands li:first-child { border-top: 1px solid var(--p-ink); }
   .bands .n { font-family: var(--serif); font-weight: 300; font-size: 60px; line-height: 1; font-variant-numeric: lining-nums; font-variation-settings: 'opsz' 72; color: var(--p-ink); transition: font-size var(--t-slow); }
   .bands li:first-child .n { color: var(--p-accent); }
@@ -385,6 +402,7 @@
     </div>
   </div>
 
+  <div class="ptr" id="ptr"><svg viewBox="0 0 22 22" width="28" height="28"><path d="M2,1 L2,17 L6.4,13.2 L9.4,20 L12.2,18.8 L9.3,12.2 L15,12 z" fill="#1b1a17" stroke="#f5f1e8" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
   <div class="cap" id="cap"></div>
   <div class="arrow prev" id="prev" title="Back (←)">‹</div>
   <div class="arrow next" id="next" title="Next (→)">›</div>
@@ -429,21 +447,21 @@
   <span class="btn sm" id="replay">From the top</span><span class="sep"></span><span id="scenes"></span><span class="sep"></span><span class="btn sm" id="vis">as a stranger sees Maya's page</span><span class="sep"></span><span id="which"></span>
 </div>
 
-<div class="notes"><b>Scenes and their words (captions ruled 2026-10-01).</b> The masthead carries the switch between Dashboard and Public page in every scene, Public page marked except in scenes 4 and 5; the line “Public page · anyone can see this” is left to the stranger's view only.
+<div class="notes"><b>Scenes and their words (captions ruled 2026-10-01).</b> The masthead carries the switch between Dashboard and Public page in every scene, Public page marked in scenes 1 to 3 and Dashboard from scene 4 to the end; the line “Public page · anyone can see this” is left to the stranger's view only.
   1 The opening: the page all but gone, only the words in the middle of the screen, the right arrow pulsing until it is pressed: “This is Maya's page. Three small apps, all running live, all hers.”
   2 The first press: the whole page comes up clear, the three apps running, the same words moved to the foot of the picture.
-  3 Favorite bands lit, a card for her repo rising under it with a line to each app: “Each one reads her own data, kept in an account she owns, not on our servers. She can take it anywhere.”
-  4 The page turns into her dashboard, visibly: a habit tracker marked as hers alone slides in under the reading log; the bands list grows drag handles and an add line; the masthead's switch, which has read Public page since scene 1, moves to Dashboard: “Signed in, she sees the private side of the same page: the same apps, now editable, and one more that only she sees.”
+  3 Favorite bands lit, the masthead kept lit with it so the switch can be read as Public page before it changes, a card for her repo rising under it with a line to each app: “Each one reads her own data, kept in an account she owns, not on our servers. She can take it anywhere.”
+  4 The scene arrives still on the public page and holds a beat; a pointer comes up to the switch and presses Dashboard, the underline slides across, and only then the page turns into her dashboard (ruled 2026-10-03): a habit tracker marked as hers alone slides in under the reading log; the bands list grows drag handles and an add line; the masthead's switch, which has read Public page since scene 1, moves to Dashboard: “Signed in, she sees the private side of the same page: the same apps, now editable, and one more that only she sees.”
   5 The dashboard held, Favorite bands lit alone: the ring moves to the add line, then she types a band, presses Add, and the new row pops in with a brief tint: “She adds a band. It is saved straight to her own repo, and the page shows it at once.”
-  6 Upcoming shows lit, the maker's handle in its corner: “She made two of these. The third she added from our app library, and it runs on her data all the same.”
+  6 The dashboard held, Upcoming shows lit alone, the maker's handle in its corner; the band she added stays on the list from here to the end (ruled 2026-10-03; the caption reworded, since the dashboard shows four apps): “She made three of these. The fourth she added from our app library, and it runs on her data all the same.”
   7 A panel opens over the page: the builder's workspace in small, the answer and its two requirements in the left box, then in the diagram the record inside Maya's repo container, the two component tiles, the wide labeled arrows between them (the form adds a record, the record feeds the list) and the view with both placed, each appearing in turn: “Every app here was made by answering questions. No code.”
-  8 Back to the public page, everything lit: “Your data. Your page. Your apps. You own all of it.”
+  8 The whole dashboard lit, the caption moved up beside her name, since the foot of the dashboard is no longer empty (ruled 2026-10-03): “Your data. Your page. Your apps. You own all of it.”
   Then the picture dims and the opening card comes up in the center (ruled 2026-09-28, later the same day): “Where would you like to begin?” with two doors, “Build my page from existing apps” and “Create an app”, the second with its hint under it, and fine print holding Sign in (§ 1 item 2) and Open it (§ 1 item 9). The page door opens the sign-in card without Continue, since a page needs a repo; after sign-in the dashboard opens in arrange mode with the library open (not drawn). The app door opens the text card “What would you like to build?”, Question 1, its placeholder rotating through a sentence per example (the user, 2026-09-28; “What will you build?” is LEGO Fortnite's tagline and is not used), then the sign-in card as ruled with Continue kept, then the builder (not drawn). Both are clickable here; ← on each card goes back one. The header button reads “Make your own page” and jumps to the doors from any scene.
 </div>
-<div class="notes"><b>How the tour moves — ruled 2026-09-28: by arrows.</b> The tour opens on scene 1 and waits; a round arrow at each side of the screen, or the keyboard's arrow keys, moves one scene forward or back, and the dots in the header show where the person is and take them to any scene. Each scene's small motion (the repo card rising, the habit tracker sliding in, the band being typed, the cards of the builder appearing) plays when the scene is reached, then holds. Where a scene wants the eye on one small thing, the add line in scene 5, a pulsing vermilion ring (a beacon, in the page's own color) sits on it until the scene ends. The ring on the Dashboard switch in scene 4 was removed 2026-10-02: it was not clear what it pointed out; how to show that the tour starts on the public page and then switches to the dashboard is to be revisited. The last press on scene 8 brings up the opening card; from the card, the left arrow goes back to the picture. On the opening scene the right arrow pulses, glowing and growing a little on a loop, until it is pressed (the user, 2026-09-28), so a person knows the picture moves; the first press is what brings the page up. A version that changed scenes by itself every few seconds was drawn first and rejected the same day.</div>
+<div class="notes"><b>How the tour moves — ruled 2026-09-28: by arrows.</b> The tour opens on scene 1 and waits; a round arrow at each side of the screen, or the keyboard's arrow keys, moves one scene forward or back, and the dots in the header show where the person is and take them to any scene. Each scene's small motion (the repo card rising, the habit tracker sliding in, the band being typed, the cards of the builder appearing) plays when the scene is reached, then holds. Where a scene wants the eye on one small thing, the add line in scene 5, a pulsing vermilion ring (a beacon, in the page's own color) sits on it until the scene ends. The ring on the Dashboard switch in scene 4 was removed 2026-10-02: it was not clear what it pointed out. Ruled in its place 2026-10-03: a pointer presses the switch in scene 4, so the change of side has a visible cause, and the dashboard is held from there to the end, the opening card included; the tour changes sides once. Going backward nothing is pressed. The last press on scene 8 brings up the opening card; from the card, the left arrow goes back to the picture. On the opening scene the right arrow pulses, glowing and growing a little on a loop, until it is pressed (the user, 2026-09-28), so a person knows the picture moves; the first press is what brings the page up. A version that changed scenes by itself every few seconds was drawn first and rejected the same day.</div>
 <div class="notes"><b>What the look changes.</b> The page, its masthead and colophon are look A as drawn in <code>mockups/looks/look-a-editorial.html</code>, unchanged. The tour lights things in the page's own terms: what is not lit fades into the paper rather than going dark, and a lit app gets a thin vermilion ring set off from its column; the repo card is set in the page's serif with the same ring. The dashboard side is drawn in the look here for the first time, since the looks were drawn at rest: the masthead's mode switch as two small capitals with a vermilion underline, the drag handles in the margin, an add line as an underlined italic prompt with a small black Add, the habit tracker as a column of squares and titles beneath the reading log in the same column, its “only you see this” in the same typewriter face as the maker's handle on the shows app. The captions, the workspace in scene 5 (drawn as § 1 item 4 rules it, in small), the arrows, the question card and the header bar stay in the wizard's dark style: they are the wizard speaking, the page is Maya's.</div>
 <div class="notes"><b>The stranger's door.</b> The same page at rest, with nothing lit and no tour, is what a stranger sees on arriving at any real person's public page (§ 7 item 4). The only door in is the colophon line, “Made on AppSpec wizard · Make your own page”, which opens the front door: this tour, or the question straight away. The “as a stranger sees” button shows that state; #visitor lands on it; #question on the opening card, #qtext, #qsignapp and #qsignpage on the cards behind its doors; #s1 to #s9 on a scene.</div>
-<div class="notes"><b>Ruled 2026-09-28: this replaces mockup 08's tour as the landing.</b> Drafted 2026-09-27 under § 7 item 1 of the UI spec; look A folded in 2026-09-28. The page ships in the same version as the builder. Mockup 08's tour of the workspace is kept for borrowing and for a possible first-time tour of the builder itself; its sign-in scenes stay current. Also ruled: the tour shows the dashboard before sign-in, as drawn; the question stays, "What would you like to build?", as drawn; the footer is the stranger's door, for now, and removing the line may one day be part of a paid offering. Also ruled, later the same day: the opening card is two doors, page or app, with sign-in required for the page and optional for an app, and the text question moved behind the app door; a returning person signs in from the header or the fine print and finds their apps on the dashboard, so sign-in is not a door. Ruled 2026-10-01: the captions of scenes 3, 5 and 6 reworded, scene 8 kept, the panel's title in scene 7 cut to “How ‘Favorite bands’ was made”, and the switch shown in every scene; the other words stand for now. Ruled 2026-10-02: three example apps, all reading only Maya's own repo; no app needing a gathering service is shown, so every app on screen keeps scene 3's promise. Ruled 2026-10-02: the dashboard drawing holds, with the drag handles darkened, an add line under the habits, and the ring on the switch removed; later the same day, the reading log stays on the dashboard and the habit tracker comes in beneath it instead of replacing it, so the dashboard is the public page plus what only she sees, and scene 4's caption says “one more that only she sees”. Still open (item 1's numbered points): the cards' words, first drafts; how to show the move from public page to dashboard; whether the doors card should carry a Question 1 label (drawn without one, since a door is not an answer).</div>
+<div class="notes"><b>Ruled 2026-09-28: this replaces mockup 08's tour as the landing.</b> Drafted 2026-09-27 under § 7 item 1 of the UI spec; look A folded in 2026-09-28. The page ships in the same version as the builder. Mockup 08's tour of the workspace is kept for borrowing and for a possible first-time tour of the builder itself; its sign-in scenes stay current. Also ruled: the tour shows the dashboard before sign-in, as drawn; the question stays, "What would you like to build?", as drawn; the footer is the stranger's door, for now, and removing the line may one day be part of a paid offering. Also ruled, later the same day: the opening card is two doors, page or app, with sign-in required for the page and optional for an app, and the text question moved behind the app door; a returning person signs in from the header or the fine print and finds their apps on the dashboard, so sign-in is not a door. Ruled 2026-10-01: the captions of scenes 3, 5 and 6 reworded, scene 8 kept, the panel's title in scene 7 cut to “How ‘Favorite bands’ was made”, and the switch shown in every scene; the other words stand for now. Ruled 2026-10-02: three example apps, all reading only Maya's own repo; no app needing a gathering service is shown, so every app on screen keeps scene 3's promise. Ruled 2026-10-02: the dashboard drawing holds, with the drag handles darkened, an add line under the habits, and the ring on the switch removed; later the same day, the reading log stays on the dashboard and the habit tracker comes in beneath it instead of replacing it, so the dashboard is the public page plus what only she sees, and scene 4's caption says “one more that only she sees”. Ruled 2026-10-03: a pointer presses the switch in scene 4 and the dashboard is held to the end, with scene 6's caption reworded to “She made three of these. The fourth she added from our app library, and it runs on her data all the same.” and scene 8's caption moved up beside her name. Still open (item 1's numbered points): the cards' words, first drafts; whether the doors card should carry a Question 1 label (drawn without one, since a door is not an answer).</div>
 </section>
 
 <script>
@@ -462,6 +480,7 @@ const CAP = {
   mid: el => { el.className = 'cap mid'; el.style.cssText = ''; },
   p1: el => { el.className = 'cap'; el.style.cssText = 'left:640px; top:250px;'; },
   p3: el => { el.className = 'cap'; el.style.cssText = 'left:200px; top:250px;'; },
+  top: el => { el.className = 'cap'; el.style.cssText = 'left:520px; top:84px;'; },
   dash: el => { el.className = 'cap'; el.style.cssText = 'left:846px; top:290px; max-width:364px;'; },
 };
 function caption(t, P) { cap.classList.remove('in'); at(250, () => { P(cap); cap.textContent = t; cap.classList.add('in'); }); }
@@ -487,34 +506,46 @@ function wideArrows() {
   wide(f.x, f.cy, d.r, d.cy - 10, 'add');          /* the form writes a record */
   wide(d.r, d.cy + 10, l.x, l.cy, 'list');         /* the record feeds the list */
 }
+/* from scene 6 on the dashboard stays, with the band she added in scene 5 still on the list */
+function held() { screen.classList.add('dash'); $('newband').classList.add('held'); $('newband').style.display = ''; }
 function resetPicture() {
   screen.classList.remove('dash', 'visitor', 'q', 'first'); screen.classList.add('tour'); lit([]); svg.innerHTML = ''; repo.classList.remove('in'); made.classList.remove('in');
-  ['c1','c2','c3','c4','c5','c6','v1','v2','tab'].forEach(id => $(id).classList.remove('in', 'hot')); [...$('wsov').children].filter(n => n.tagName !== 'defs').forEach(n => n.remove()); $('newband').style.display = 'none'; $('binp').textContent = 'Add a band…'; $('binp').classList.remove('typed');
-  $('mode').classList.remove('beacon'); $('baddl').classList.remove('beacon'); veil.classList.remove('in'); sheet.classList.remove('in'); skip.classList.remove('gone'); cap.classList.remove('in'); card('qdoors'); if (rot) { clearInterval(rot); rot = null; }
+  ['c1','c2','c3','c4','c5','c6','v1','v2','tab'].forEach(id => $(id).classList.remove('in', 'hot')); [...$('wsov').children].filter(n => n.tagName !== 'defs').forEach(n => n.remove()); $('newband').style.display = 'none'; $('newband').classList.remove('held'); $('binp').textContent = 'Add a band…'; $('binp').classList.remove('typed');
+  $('ptr').classList.remove('in', 'down', 'click'); $('baddl').classList.remove('beacon'); veil.classList.remove('in'); sheet.classList.remove('in'); skip.classList.remove('gone'); cap.classList.remove('in'); card('qdoors'); if (rot) { clearInterval(rot); rot = null; }
 }
 function typeBand() {
   const inp = $('binp'), word = 'Alice Coltrane'; inp.textContent = ''; inp.classList.add('typed');
   word.split('').forEach((ch, i) => at(60 * i, () => inp.textContent += ch));
   at(60 * word.length + 300, () => { $('bbtn').classList.add('press'); at(140, () => $('bbtn').classList.remove('press')); $('newband').style.display = ''; inp.textContent = 'Add a band…'; inp.classList.remove('typed'); });
 }
+/* the pointer comes up to one word of the switch and presses it; what the press does runs after */
+function press(el, then) {
+  const p = $('ptr'), r = rect(el);
+  p.style.transition = 'none'; p.style.left = (r.cx + 90) + 'px'; p.style.top = (r.cy + 80) + 'px';
+  at(500, () => { p.style.transition = ''; p.classList.add('in'); p.style.left = (r.cx - 3) + 'px'; p.style.top = (r.cy + 1) + 'px'; });
+  at(1600, () => p.classList.add('down', 'click'));
+  at(1760, () => { p.classList.remove('down'); then(); });
+  at(2700, () => p.classList.remove('in', 'click'));
+}
 const SCENES = [
   { name: 'Opening', run() { screen.classList.add('first'); lit([]); caption('This is Maya’s page. Three small apps, all running live, all hers.', CAP.mid); } },
   { name: 'The page', run() { lit(PANES.concat(['who'])); caption('This is Maya’s page. Three small apps, all running live, all hers.', CAP.band); } },
-  { name: 'Her repo', run() { lit(['p1'], true); caption('Each one reads her own data, kept in an account she owns, not on our servers. She can take it anywhere.', CAP.p1);
+  { name: 'Her repo', run() { lit(['p1','who'], true); caption('Each one reads her own data, kept in an account she owns, not on our servers. She can take it anywhere.', CAP.p1);
       at(900, () => { repo.classList.add('in'); at(300, repoLines); }); } },
-  { name: 'Dashboard', run() { screen.classList.add('dash'); lit(['p1','p2','who']);
-      caption('Signed in, she sees the private side of the same page: the same apps, now editable, and one more that only she sees.', CAP.dash); } },
+  { name: 'Dashboard', run(wasDash) { lit(['p1','p2','who']);
+      const turn = () => { screen.classList.add('dash'); caption('Signed in, she sees the private side of the same page: the same apps, now editable, and one more that only she sees.', CAP.dash); };
+      if (wasDash) turn(); else press($('mode').querySelector('.md'), turn); } },
   { name: 'She adds a band', run() { screen.classList.add('dash'); lit(['p1','who']);
       caption('She adds a band. It is saved straight to her own repo, and the page shows it at once.', CAP.p1);
       at(800, () => $('baddl').classList.add('beacon')); at(2400, typeBand); at(2400 + 60 * 14 + 500, () => $('baddl').classList.remove('beacon')); } },
-  { name: 'From the library', run() { lit(['p3'], true); caption('She made two of these. The third she added from our app library, and it runs on her data all the same.', CAP.p3); } },
-  { name: 'How it was made', run() { lit([]); made.classList.add('in'); caption('Every app here was made by answering questions. No code.', CAP.band);
+  { name: 'From the library', run() { held(); lit(['p3'], true); caption('She made three of these. The fourth she added from our app library, and it runs on her data all the same.', CAP.p3); } },
+  { name: 'How it was made', run() { held(); lit([]); made.classList.add('in'); caption('Every app here was made by answering questions. No code.', CAP.band);
       const steps = ['c1','c2','c3','c4','c5','c6'];
       steps.forEach((id, i) => at(700 + 650 * i, () => { steps.forEach(k => $(k).classList.remove('hot')); $(id).classList.add('in', 'hot'); }));
       at(700 + 650 * 6, () => { steps.forEach(k => $(k).classList.remove('hot')); wideArrows(); });
       at(700 + 650 * 6 + 900, () => { $('tab').classList.add('in'); at(300, () => $('v1').classList.add('in')); at(700, () => $('v2').classList.add('in')); }); } },
-  { name: 'Together', run() { lit(PANES.concat(['who'])); caption('Your data. Your page. Your apps. You own all of it.', CAP.band); } },
-  { name: 'Where to begin', run() { lit([]); screen.classList.add('q'); veil.classList.add('in'); sheet.classList.add('in'); skip.classList.add('gone'); card('qdoors'); } },
+  { name: 'Together', run() { held(); lit(PANES.concat(['who'])); caption('Your data. Your page. Your apps. You own all of it.', CAP.top); } },
+  { name: 'Where to begin', run() { held(); lit([]); screen.classList.add('q'); veil.classList.add('in'); sheet.classList.add('in'); skip.classList.add('gone'); card('qdoors'); } },
 ];
 const PH = ['A list of my favorite bands I can add to', 'A grocery list I share with my partner', 'A reading log with stars', 'A habit tracker only I can see', 'Shows I am going to, from my friends’ lists', 'A page that shows my Bluesky posts about food'];
 function card(id) { ['qdoors','qtext','qsignapp','qsignpage'].forEach(k => $(k).classList.toggle('on', k === id)); if (rot) { clearInterval(rot); rot = null; } if (id === 'qtext') rotate(); }
@@ -523,9 +554,10 @@ $('tnext').onclick = () => card('qsignapp'); $('tback').onclick = () => card('qd
 function rotate() { let i = 0; const ph = $('ph'); rot = setInterval(() => { ph.classList.add('out'); setTimeout(() => { i = (i + 1) % PH.length; ph.textContent = PH[i]; ph.classList.remove('out'); }, 180); }, 3000); }
 function goto(n, instant) {
   n = Math.max(0, Math.min(SCENES.length - 1, n));
+  const wasDash = screen.classList.contains('dash');
   clearAll(); resetPicture(); cur = n; seen = Math.max(seen, n);
   if (instant) { screen.classList.add('instant'); requestAnimationFrame(() => requestAnimationFrame(() => screen.classList.remove('instant'))); }
-  SCENES[n].run(); mark();
+  SCENES[n].run(wasDash); mark();
 }
 function visitor() { clearAll(); resetPicture(); screen.classList.remove('tour'); screen.classList.add('visitor'); cur = -1; mark(); }
 function mark() {

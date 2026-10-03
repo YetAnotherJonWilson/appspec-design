@@ -787,11 +787,12 @@ Open, to be gone over one by one; the mockup is not complete until each is drawn
 6. The tour's words — ruled 2026-10-01. The captions were gone over scene by scene. Scene 3
    reads "Each one reads her own data, kept in an account she owns, not on our servers. She can
    take it anywhere."; scene 5, "She adds a band. It is saved straight to her own repo, and the
-   page shows it at once."; scene 6, "She made two of these. The third she added from our app
-   library, and it runs on her data all the same."; scene 8 stays as drawn. The panel in scene
+   page shows it at once."; scene 6, "She made three of these. The fourth she added from our
+   app library, and it runs on her data all the same." (reworded 2026-10-03, since the dashboard
+   it now sits on shows four apps); scene 8 stays as drawn. The panel in scene
    7 is titled "How 'Favorite bands' was made" and no more, since the caption already says the
    rest. The masthead of the example page carries the switch between Dashboard and Public page
-   in every scene, Public page marked except in the two dashboard scenes; the line "Public page
+   in every scene, Public page marked in scenes 1 to 3 and Dashboard from scene 4 to the end; the line "Public page
    · anyone can see this" is left to the stranger's view. The other words stand as drawn for
    now. The cards' words are still first drafts (the paragraph above).
 7. The example apps — ruled 2026-10-02: three, as drawn, and all three read only Maya's own
@@ -813,8 +814,16 @@ Open, to be gone over one by one; the mockup is not complete until each is drawn
    with three changes drawn the same day: the drag handles darkened to the page's second ink,
    since they were near invisible; an add line under the habits, so every app that can be added
    to shows one; and the pulsing ring on the Dashboard switch in scene 4 removed, since it was
-   not clear what it pointed out. Open, reopened by that removal: how the tour shows that it
-   starts on the public page and then switches to the dashboard; the user wants to revisit it.
+   not clear what it pointed out. How the tour shows the move from the public page to the
+   dashboard, ruled 2026-10-03: a drawn pointer presses the switch. Scene 3 keeps the masthead
+   lit so the switch can be read as Public page; scene 4 arrives still on the public page, the
+   pointer comes up and presses Dashboard, the underline moves across, and only then do the
+   handles, add lines and habit tracker appear and the caption come in. The tour changes sides
+   once: the dashboard is held from scene 4 to the end, the opening card included, and the band
+   added in scene 5 stays on the list. Scene 6 lights Upcoming shows on the dashboard; scene 8
+   lights the whole dashboard, its caption beside Maya's name, since the foot of the dashboard
+   is not empty. Going backward nothing is pressed. Rejected: switching back to the public page
+   for scene 6, which needed a second press and made the habit tracker vanish for no gain.
    Also ruled 2026-10-02 (later): the reading log stays on the dashboard and the habit tracker
    slides in beneath it in the same column, rather than taking its place; the dashboard is the
    public page plus what only she sees, which is what scene 4's caption says, now worded "the

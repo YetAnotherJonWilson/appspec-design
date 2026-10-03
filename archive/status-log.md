@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-03 — The move from public page to dashboard ruled; the tour changes sides once
+
+The open point left by removing the ring on the switch taken up and ruled: a drawn pointer
+presses the switch in scene 4, after the scene arrives still on the public page, and scene 3
+keeps the masthead lit so the switch can be read first. A first drawing pressed the switch back
+for scene 6; the user ruled instead that the dashboard is held from scene 4 to the end, the
+opening card included, with the band added in scene 5 kept on the list. Scene 6's caption
+becomes "She made three of these. The fourth…", since the dashboard shows four apps (a version
+without numbers rejected: "this one" was unclear); scene 8's caption moves up beside Maya's
+name. One decisions entry 2026-10-03; § 7 item 1 points 6 and 8. Checked by headless-Chrome
+screenshots of scenes 4 and 6 to 9. Flow, schema and example-run state untouched. Next: the
+cards' words. Uncommitted, for the user.
+
 ### 2026-10-02 — The tour's example apps and dashboard drawing ruled; § 7 item 1 points 7 and 8 closed
 
 Point 7 (the example apps) taken up and ruled: three, as drawn, all reading only Maya's own repo;

@@ -135,6 +135,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-02 — The tour's example apps: three, all reading only the owner's own repo; no gathering-service app shown; § 7 item 1 point 7 ruled
 - 2026-10-02 (later) — The tour's dashboard drawing holds: handles darkened, habits get an add line, the ring on the switch removed; § 7 item 1 point 8 ruled, the public-to-dashboard emphasis reopened
 - 2026-10-02 (later still) — The dashboard keeps the reading log; the habit tracker comes in beneath it, not in its place; scene 4's caption reworded
+- 2026-10-03 — The tour shows the move to the dashboard by a pointer pressing the switch in scene 4; the dashboard is held to the end; scene 6's caption reworded; § 7 item 1 point 8's open point closed
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6805,3 +6806,36 @@ status at the right. The user looked at the public page and the dashboard and ac
 
 - `mockups/ui-12-landing-page-first.html` middle column, scene 4 caption, notes — done 2026-10-02.
 - `builder/ui-spec.md` § 7 item 1 point 8 — done 2026-10-02.
+
+## 2026-10-03 — A pointer presses the switch in scene 4; the dashboard is held to the end
+
+The ring on the Dashboard switch in scene 4 was removed 2026-10-02, which left open how the tour
+shows that it starts on Maya's public page and then moves to her dashboard. Two faults were
+found in the drawing: by scene 3 the masthead was faded, so the switch had barely been seen
+reading Public page before it changed; and scene 6 went back to the public page without saying
+so.
+
+Ruled by the user, on the session's proposal: a drawn pointer presses the switch. Scene 3 keeps
+the masthead lit. Scene 4 arrives still on the public page and holds a beat; the pointer comes up
+and presses Dashboard, the underline moves across, and only then do the handles, add lines and
+habit tracker appear and the caption come in. Considered and not taken: saying it in the
+captions, which reopened wording ruled 2026-10-01; a standing label by the switch, close to the
+"Public page · anyone can see this" line left to the stranger's view on 2026-10-01; and showing
+her signing in, the longest.
+
+A first drawing had the pointer press Public page on the way into scene 6. The user asked what
+going back was for, and ruled: the tour changes sides once. The dashboard is held from scene 4 to
+the end, the opening card included; scene 6 lights Upcoming shows on the dashboard; the band
+added in scene 5 stays on the list. Going backward nothing is pressed.
+
+Two things follow from holding the dashboard. Scene 6's caption, ruled 2026-10-01 as "She made
+two of these. The third…", becomes "She made three of these. The fourth she added from our app
+library, and it runs on her data all the same.", since the dashboard shows four apps. A version
+without numbers ("This one she did not make.") was drawn and rejected by the user: what "this
+one" points at is not clear. Scene 8's caption moves from the foot of the picture to the space
+beside Maya's name, since the foot of the dashboard holds the habit tracker and the add lines.
+
+### To apply
+
+- `mockups/ui-12-landing-page-first.html` pointer, underline, scenes 3 to 9, notes — done 2026-10-03.
+- `builder/ui-spec.md` § 7 item 1 points 6 and 8 — done 2026-10-03.
