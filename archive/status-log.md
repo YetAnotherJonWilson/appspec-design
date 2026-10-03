@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-02 — The tour's example apps and dashboard drawing ruled; § 7 item 1 points 7 and 8 closed
+
+Point 7 (the example apps) taken up and ruled: three, as drawn, all reading only Maya's own repo;
+no app needing a gathering service is shown, so every app on screen keeps scene 3's promise.
+Point 8 (the dashboard drawing) rendered and ruled: it holds, with the drag handles darkened, an
+add line under the habits, and the pulsing ring on the Dashboard switch removed because it was
+not clear what it pointed out; how the tour shows the move from public page to dashboard is
+reopened as a new open point under item 1. Rereading scene 4, the user found the caption untrue
+("the same apps" while the reading log was swapped for the habit tracker) and the swap hard to
+see; ruled: no swap, the reading log stays and the habits slide in beneath it, the caption now
+ending "and one more that only she sees"; the middle column tightened to fit. Three decisions
+entries 2026-10-02; § 7 item 1 points 7 and 8. Flow, schema and example-run state untouched.
+Next: the new open point and the cards' words. Uncommitted, for the user.
+
 ### 2026-10-01 — The landing tour's captions ruled; § 7 item 1 point 6 closed
 
 Point 6 (the tour's words) taken up. The eight captions of mockup 12 and the other words on

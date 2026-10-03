@@ -132,6 +132,9 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-09-29 — The way back from the builder sits at the header's left and always leads to the dashboard; no confirm on leaving; the project picker dropped; the label waits on item 2's name; § 7 item 1 point 3 ruled
 - 2026-09-30 — Arranging the dashboard is done in place, with a shelf of what is not on the page (mockup 13, form A); a person with one finished app lands on the dashboard, and one whose only app is unfinished gets the dashboard already arranging; § 7 item 1 point 5 ruled
 - 2026-10-01 — The landing tour's captions gone over: scenes 3, 5 and 6 reworded, scene 7's panel title cut short, the Dashboard and Public page switch shown in every scene; § 7 item 1 point 6 ruled
+- 2026-10-02 — The tour's example apps: three, all reading only the owner's own repo; no gathering-service app shown; § 7 item 1 point 7 ruled
+- 2026-10-02 (later) — The tour's dashboard drawing holds: handles darkened, habits get an add line, the ring on the switch removed; § 7 item 1 point 8 ruled, the public-to-dashboard emphasis reopened
+- 2026-10-02 (later still) — The dashboard keeps the reading log; the habit tracker comes in beneath it, not in its place; scene 4's caption reworded
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6734,3 +6737,71 @@ first drafts.
 - `mockups/ui-12-landing-page-first.html` captions, panel title, masthead and notes — done
   2026-10-01.
 - `builder/ui-spec.md` § 7 item 1 point 6 — done 2026-10-01.
+
+## 2026-10-02 — The tour's example apps: three, all reading only her own repo
+
+Taking up § 7 item 1's point 7. The tour's example page shows three apps, Favorite bands,
+Reading log (Habits on the dashboard) and Upcoming shows, and all three read only Maya's own
+repo. Some apps instead need a gathering service, a server that collects records from many
+people's repos and merges them; "shows my friends are going to" is the obvious one, and the
+opening question's rotating placeholders include it. The 2026-09-23 ruling makes both kinds free
+on the page. Asked: whether the tour should show one of the second kind, and whether three is
+the right number.
+
+Ruled by the user: keep it as drawn. Three apps, none needing a gathering service. The tour's
+promise is scene 3's, "her own data, kept in an account she owns, not on our servers," and every
+app on screen keeps it; the social side of the platform is a later story, likely the library's.
+Three is the fewest that carry the tour: one made, one swapped to show the private side, one
+collected from the library.
+
+Rejected: making Upcoming shows a friends' list (it would break scene 3's caption and promise a
+server not yet designed, `big-picture.md` § 4.9); and a smaller "friends going" mark on its rows.
+
+### To apply
+
+- `builder/ui-spec.md` § 7 item 1 point 7 — done 2026-10-02.
+- `mockups/ui-12-landing-page-first.html` notes — done 2026-10-02.
+
+## 2026-10-02 (later) — The tour's dashboard drawing holds, with three changes
+
+Taking up § 7 item 1's point 8: whether the dashboard side of `mockups/ui-12-landing-page-first.html`,
+drawn in the editorial look for the first time, holds. Scenes 4 and 5 were rendered and looked at.
+
+Ruled by the user: it holds, with three changes, drawn the same day.
+
+- The drag handles are darkened (the page's second ink in place of its rule color); they were
+  near invisible.
+- The habit tracker gets an add line, "Add a habit…" with Add, as the bands and the shows have;
+  every app a person can add to shows one.
+- The pulsing ring on the Dashboard switch in scene 4 is removed. It was not clear what it
+  pointed out. The user wants to revisit how the tour shows that it starts on the public page
+  and then switches to the dashboard; that is reopened as an open point under item 1, not
+  ruled. The ring on the add line in scene 5 stays.
+
+### To apply
+
+- `mockups/ui-12-landing-page-first.html` handles, habits, scene 4, notes — done 2026-10-02.
+- `builder/ui-spec.md` § 7 item 1 point 8 — done 2026-10-02.
+
+## 2026-10-02 (later still) — The dashboard keeps the reading log; the habits come in beneath it
+
+Rereading scene 4 after the ruling above, the user found two faults: the caption said "the same
+apps, editable", but the habit tracker that appeared is a different app from the reading log it
+replaced; and the swap itself was hard to notice.
+
+Ruled by the user, on the session's proposal: stop swapping. The reading log stays on the
+dashboard and the habit tracker slides in beneath it in the same column, with its add line, so
+the dashboard is the public page plus what only she sees. Scene 4's caption becomes "Signed in,
+she sees the private side of the same page: the same apps, now editable, and one more that only
+she sees." Considered and not taken: keeping the swap and naming it in the caption ("in place
+of the public reading log"), clumsier, and hiding on the dashboard an app the dashboard is meant
+to hold the editing side of.
+
+To fit the screen's fixed height, the middle column was tightened: the reading log is two entries
+(Orbital dropped), its type and spacing a little smaller, and each habit is one line with a short
+status at the right. The user looked at the public page and the dashboard and accepted both.
+
+### To apply
+
+- `mockups/ui-12-landing-page-first.html` middle column, scene 4 caption, notes — done 2026-10-02.
+- `builder/ui-spec.md` § 7 item 1 point 8 — done 2026-10-02.

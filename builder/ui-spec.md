@@ -794,8 +794,14 @@ Open, to be gone over one by one; the mockup is not complete until each is drawn
    in every scene, Public page marked except in the two dashboard scenes; the line "Public page
    · anyone can see this" is left to the stranger's view. The other words stand as drawn for
    now. The cards' words are still first drafts (the paragraph above).
-7. Whether an app that needs a gathering service belongs among the three example apps (the
-   shows app is drawn as if it did not), and whether three is the right number.
+7. The example apps — ruled 2026-10-02: three, as drawn, and all three read only Maya's own
+   repo. No app that needs a gathering service (a server collecting records from many people's
+   repos) is shown, deliberately: the tour's promise is "her own data, in an account she owns,
+   not on our servers," and every app on screen keeps it; the social side is a later story.
+   Three is the fewest that carry the tour, one made, one swapped to show the private side, one
+   collected from the library. Rejected: making the shows app a friends' list, which would
+   break scene 3's caption and promise a server not yet designed; and a smaller "friends going"
+   mark on its rows.
 8. The look of the example page (the user, 2026-09-28): as drawn, every app wears the wizard's
    own style, and the page should instead show that people will make pages, apps and layouts
    that look nothing like the wizard. Three looks were drawn side by side in `mockups/looks/`,
@@ -803,7 +809,18 @@ Open, to be gone over one by one; the mockup is not complete until each is drawn
    look A, editorial, is chosen; B (playful poster) and C (minimal personal site) are rejected.
    Folded into `ui-12` the same day, every tour scene included; the dashboard side (the mode
    switch, drag handles, add lines, the habit tracker) is drawn in the look there for the first
-   time, since the looks were drawn at rest. Open: whether that dashboard drawing holds.
+   time, since the looks were drawn at rest. The dashboard drawing ruled 2026-10-02: it holds,
+   with three changes drawn the same day: the drag handles darkened to the page's second ink,
+   since they were near invisible; an add line under the habits, so every app that can be added
+   to shows one; and the pulsing ring on the Dashboard switch in scene 4 removed, since it was
+   not clear what it pointed out. Open, reopened by that removal: how the tour shows that it
+   starts on the public page and then switches to the dashboard; the user wants to revisit it.
+   Also ruled 2026-10-02 (later): the reading log stays on the dashboard and the habit tracker
+   slides in beneath it in the same column, rather than taking its place; the dashboard is the
+   public page plus what only she sees, which is what scene 4's caption says, now worded "the
+   same apps, now editable, and one more that only she sees". The swap had made the caption
+   untrue (the habit tracker is a different app) and was hard to notice. To fit the screen, the
+   reading log is two entries and each habit one line with a short status.
 9. How the tour moves — ruled 2026-09-28: by arrows. The person presses forward or back, at the
    sides of the screen or on the keyboard, dots in the header show where they are, and each
    scene's motion plays on arrival and holds. A version that changed scenes by itself every few
