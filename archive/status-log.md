@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-03 (later) — The opening cards' words ruled; § 7 item 1 ruled
+
+The words on the doors card, the question card and the two sign-in cards gone over and ruled.
+The doors card carries no "Question 1" label. Its fine print is larger, "Sign in" in the
+highlight color, and "Have an AppSpec file? Open it." becomes "Saved an app as a file? Open it
+here." The fifth rotating placeholder becomes "Concerts I am going to". On the sign-in cards the
+line under the heading is larger and brighter, and the line under the handle box is cut to "New
+to atproto? Make an account first." (a "learn more here" link was tried and dropped), carried
+into § 1 item 2 and mockups 05, 06 and 08. Any dashboard with nothing able to run opens
+arranging. From the 2026-10-02 entry on the example apps, a reason the user did not give ("a
+server not yet designed") was removed. One decisions entry; item 1 marked ruled. Checked by
+headless-Chrome screenshots of the doors card and the sign-in cards, not after the last cut.
+Flow, schema and example-run state untouched. Next: item 2. Uncommitted, for the user.
+
 ### 2026-10-03 — The move from public page to dashboard ruled; the tour changes sides once
 
 The open point left by removing the ring on the switch taken up and ruled: a drawn pointer

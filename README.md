@@ -12,15 +12,15 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-10-03._
 
-**Next action:** `builder/ui-spec.md` § 7 item 1's last open point: the words on the opening
-card and the cards behind its doors, still first drafts (with them, whether the doors card
-carries a "Question 1" label, assumed not). How the tour shows the move from the public page to
-the dashboard was ruled 2026-10-03. Then § 7 items 2 to 15; item 16's § 1 pass after items 1 and
-6. After § 7, §§ 2 to 5.
+**Next action:** `builder/ui-spec.md` § 7 item 2, the two arrangements and the switch between
+them: what the dashboard and the public page are called to the person (the builder's back arrow
+says "My page" as a stand-in until then), where the switch sits, and whether a person can have
+no public page. Then § 7 items 3 to 15;
+item 16's § 1 pass after item 6 (item 1 is ruled). After § 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: mockup 12, the spec (§ 7
-item 1 points 6 and 8), the decisions log, the status log and this README.
+no task is `walled`. Uncommitted on main, pending the user's commit: mockups 05, 06, 08 and 12,
+the spec (§ 1 item 2, § 7 item 1), the decisions log, the status log and this README.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted

@@ -136,6 +136,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-02 (later) — The tour's dashboard drawing holds: handles darkened, habits get an add line, the ring on the switch removed; § 7 item 1 point 8 ruled, the public-to-dashboard emphasis reopened
 - 2026-10-02 (later still) — The dashboard keeps the reading log; the habit tracker comes in beneath it, not in its place; scene 4's caption reworded
 - 2026-10-03 — The tour shows the move to the dashboard by a pointer pressing the switch in scene 4; the dashboard is held to the end; scene 6's caption reworded; § 7 item 1 point 8's open point closed
+- 2026-10-03 (later) — The doors card carries no "Question 1" label; the cards' words ruled; an empty-of-running-apps dashboard opens arranging; § 7 item 1 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6755,8 +6756,7 @@ app on screen keeps it; the social side of the platform is a later story, likely
 Three is the fewest that carry the tour: one made, one swapped to show the private side, one
 collected from the library.
 
-Rejected: making Upcoming shows a friends' list (it would break scene 3's caption and promise a
-server not yet designed, `big-picture.md` § 4.9); and a smaller "friends going" mark on its rows.
+Rejected: making Upcoming shows a friends' list (it would break scene 3's caption); and a smaller "friends going" mark on its rows.
 
 ### To apply
 
@@ -6839,3 +6839,38 @@ beside Maya's name, since the foot of the dashboard holds the habit tracker and 
 
 - `mockups/ui-12-landing-page-first.html` pointer, underline, scenes 3 to 9, notes — done 2026-10-03.
 - `builder/ui-spec.md` § 7 item 1 points 6 and 8 — done 2026-10-03.
+
+## 2026-10-03 (later) — The doors card carries no "Question 1" label; the words of the doors card and the question card
+
+The opening card with the two doors, "Build my page from existing apps" and "Create an app",
+stays without a "Question 1" label, as drawn: choosing a door is not answering an interview
+question. "What would you like to build?", behind the app door, stays Question 1.
+
+The doors card's words are ruled as drawn: "Where would you like to begin?", "Build my page
+from existing apps", "Create an app" with the hint "Put it on your page, or download it and
+deploy it elsewhere.", and the fine print "Already have a page or an app? Sign in. Saved an app
+as a file? Open it here." The fine print is larger than on the other cards, "Sign in" is in the
+highlight color and "Open it here" is plain underlined. "Have an AppSpec file? Open it." is
+replaced, since a first-time visitor does not know what an AppSpec file is.
+
+The question card's words are ruled as drawn: "What would you like to build?" and the six
+rotating placeholder examples in `ui-12`, the fifth reworded the same day from "Shows I am going
+to, from my friends' lists" to "Concerts I am going to". 
+On the two sign-in cards: the line under the heading is drawn larger and brighter than fine
+print, and the line under the handle box, "New to atproto? Make an account first. You approve
+the wizard on your PDS and come straight back.", is cut to "New to atproto? Make an account
+first."; the link to making an account is where a newcomer learns the rest. The page door's
+card's own words, "Sign in to build your page." and "Your page lives in your own repo, so it
+starts with a sign-in.", are ruled as drawn; the app door's card's other words were accepted
+with § 1 item 2.
+
+Any dashboard with nothing able to run opens already arranging, as the 2026-09-30 ruling has it
+for a person whose one app is unfinished; this was an assumption until now.
+
+With this every numbered point under § 7 item 1 is closed, and the item is marked ruled.
+
+### To apply
+
+- `builder/ui-spec.md` § 7 item 1 — done 2026-10-03.
+- `mockups/ui-12-landing-page-first.html` doors card, sign-in cards and notes — done 2026-10-03.
+- `mockups/ui-05-landing-login.html`, `ui-06-landing.html`, `ui-08-landing-tour.html`: the line under the handle box — done 2026-10-03.

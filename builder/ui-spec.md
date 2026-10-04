@@ -76,8 +76,8 @@ to 11 are accepted as drawn, words included.
 The card. Heading: "Sign in to save your app in your own repo." One-line hint:
 "Or continue without signing in, and your app is saved locally in this browser's storage." One
 box, labeled "Your handle", since a handle is all sign-in needs; the PDS-address wording is
-dropped. Under the box: "New to atproto? Make an account first. You approve the wizard on your
-PDS and come straight back." Bottom row: a lone ← at the left, for rewording the opening answer
+dropped. Under the box: "New to atproto? Make an account first." (cut to this 2026-10-03).
+Bottom row: a lone ← at the left, for rewording the opening answer
 before signing in, then "Continue without signing in" and Sign in. Nothing above the heading.
 The answer from the landing page is not repeated on the card; it sits in Answers behind.
 "Continue without signing in" stays: potential users of the old builder liked it very much,
@@ -720,7 +720,7 @@ their repo, with no address or handle of its own; the author's deployed copy is 
 The gallery (§ 1 item 3) becomes the dashboard's arrange mode (item 6), and the gallery's ruled
 behaviors carry over with it.
 
-**1. Home and the builder — outline.** The dashboard is what a signed-in person lands on, and
+**1. Home and the builder — ruled 2026-10-03.** The dashboard is what a signed-in person lands on, and
 the landing tour is never shown to them. The builder opens from the arrange mode (item 6): from
 an own app's tile, or from New app and Open a file. The builder's header carries a way back to
 the page at the left, in place of a switch between spaces.
@@ -743,17 +743,22 @@ mode (item 6) with the library open. The app door opens the text card "What woul
 build?", labeled Question 1 with the rotating placeholder, then the sign-in card as § 1 item 2
 rules it, "Continue without signing in" kept, and then the builder straight away, never through
 the dashboard. Sign-in is not a door: the fine print reads "Already have a page or an app? Sign
-in. Have an AppSpec file? Open it.", and a returning person the wizard cannot recognize signs in
+in. Saved an app as a file? Open it here." (the second sentence ruled 2026-10-03, since "AppSpec file" means nothing to a
+first-time visitor; "Sign in" in the highlight color, "Open it here" plain underlined), and a returning person the wizard cannot recognize signs in
 from there or from the header, lands on the dashboard, and opens their app from its tile; there
 is no shorter path, since the wizard cannot know which app they want before sign-in. A person
 who picks the app door by mistake and signs in reaches the builder on a new app, with the
 dashboard one click back in the builder's header. A signed-in arrival never sees the card, and a
-browser holding an app gets the sign-in card at once over it, both as § 1 rules. The card's
-words are first drafts. Assumed, not ruled: the doors card carries no "Question 1" label, since
+browser holding an app gets the sign-in card at once over it, both as § 1 rules. The words
+of the doors card and the question card, the rotating placeholder's six examples included, are
+ruled 2026-10-03 as drawn. On the two sign-in cards the line under the heading is larger and
+brighter than fine print, and the line under the box is as § 1 item 2 now has it; the page
+door's card's own words, "Sign in to build your page." and "Your page lives in your own repo,
+so it starts with a sign-in.", are ruled as drawn the same day. Ruled 2026-10-03: the doors card carries no "Question 1" label, since
 a door is not an answer. Points 1, 2 and 4 below are closed by this; § 1 items 1 and 2's text
 follows in item 16's pass.
 
-Open, to be gone over one by one; the mockup is not complete until each is drawn or ruled out:
+The points gone over one by one, all closed:
 
 1. What follows the opening card — ruled 2026-09-28 (later), see the paragraph above: each
    door leads to the sign-in card of § 1 item 2 over the muted example page, the page door
@@ -782,7 +787,7 @@ Open, to be gone over one by one; the mockup is not complete until each is drawn
    finished it cannot run on the page (item 16, what Generate means), so the dashboard opens
    already arranging (item 6), the app's tile on the shelf saying what is left and offering
    "Continue in builder". Rejected: sending either person straight into the builder. Drawn in
-   `mockups/ui-13-dashboard-modes.html`, situations 3 and 4. Assumed, not ruled: that any
+   `mockups/ui-13-dashboard-modes.html`, situations 3 and 4. Ruled 2026-10-03: any
    dashboard with nothing able to run opens the same way.
 6. The tour's words — ruled 2026-10-01. The captions were gone over scene by scene. Scene 3
    reads "Each one reads her own data, kept in an account she owns, not on our servers. She can
@@ -794,15 +799,14 @@ Open, to be gone over one by one; the mockup is not complete until each is drawn
    rest. The masthead of the example page carries the switch between Dashboard and Public page
    in every scene, Public page marked in scenes 1 to 3 and Dashboard from scene 4 to the end; the line "Public page
    · anyone can see this" is left to the stranger's view. The other words stand as drawn for
-   now. The cards' words are still first drafts (the paragraph above).
+   now. The cards' words are ruled 2026-10-03 (the paragraph above).
 7. The example apps — ruled 2026-10-02: three, as drawn, and all three read only Maya's own
    repo. No app that needs a gathering service (a server collecting records from many people's
    repos) is shown, deliberately: the tour's promise is "her own data, in an account she owns,
    not on our servers," and every app on screen keeps it; the social side is a later story.
    Three is the fewest that carry the tour, one made, one swapped to show the private side, one
    collected from the library. Rejected: making the shows app a friends' list, which would
-   break scene 3's caption and promise a server not yet designed; and a smaller "friends going"
-   mark on its rows.
+   break scene 3's caption; and a smaller "friends going" mark on its rows.
 8. The look of the example page (the user, 2026-09-28): as drawn, every app wears the wizard's
    own style, and the page should instead show that people will make pages, apps and layouts
    that look nothing like the wizard. Three looks were drawn side by side in `mockups/looks/`,
