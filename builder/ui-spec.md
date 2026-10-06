@@ -732,7 +732,10 @@ public side, and how one app was made; the opening question stays, worded "What 
 to build?" ("What will you build?" was checked the same day and is LEGO Fortnite's tagline, so
 not used); the footer line on every public page is the stranger's door, for now, and its removal
 may one day be part of a paid offering. `ui-08`'s tour of the workspace is kept for borrowing
-and for a possible first-time tour of the builder itself, a thought, not ruled.
+and for a possible first-time tour of the builder itself, a thought, not ruled. Ruled 2026-10-04:
+`mockups/ui-14-landing-picture-background.html` replaces `ui-12` as the landing, the same tour
+with the example page's background a picture and each app a panel on its own background (point 8);
+`ui-12` is kept as the record of the tour's rulings.
 
 The opening card, ruled 2026-09-28 (later), is a choice of two doors, not a question with an
 answer box: "Where would you like to begin?", then "Build my page from existing apps" and
@@ -828,6 +831,14 @@ The points gone over one by one, all closed:
    lights the whole dashboard, its caption beside Maya's name, since the foot of the dashboard
    is not empty. Going backward nothing is pressed. Rejected: switching back to the public page
    for scene 6, which needed a second press and made the habit tracker vanish for no gain.
+   The page's background, ruled 2026-10-04: a person chooses their page's background and each
+   app carries its maker's, so the example page shows apps as panels on a background of Maya's
+   own. Of four drawings in `mockups/looks/look-a-backgrounds.html`, a picture (option 4) is
+   chosen; the other three rejected. Carried through the whole tour in `ui-14`, which replaces
+   `ui-12` as the landing; accepted as drawn there: cream rings and repo lines, the picture at
+   full strength in the opening scene, the habit tracker on pale lilac, no blur behind the
+   captions, panels ending where their content ends. The dashboard shares the picture in the
+   drawing only; whether it does is open (roadmap C11).
    Also ruled 2026-10-02 (later): the reading log stays on the dashboard and the habit tracker
    slides in beneath it in the same column, rather than taking its place; the dashboard is the
    public page plus what only she sees, which is what scene 4's caption says, now worded "the
@@ -1020,7 +1031,7 @@ items are drawn; the decisions log carries the dates.
 | § 1 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
 | Across every screen: the header | `ui-04-layout-d.html`; `ui-08-landing-tour.html` for the not-signed-in header | the header of each | `ui-01`'s header |
-| 1 Landing | `ui-12-landing-page-first.html` (ruled 2026-09-28 under § 7 item 1; the § 1 text follows in item 16's pass) | scenes 1 to 9 (`#s1` to `#s9`), moved by arrows; scene 9 is the opening card with its two doors, the text card and the two sign-in cards behind them; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
+| 1 Landing | `ui-14-landing-picture-background.html` (ruled 2026-10-04 under § 7 item 1, replacing `ui-12`; the § 1 text follows in item 16's pass) | scenes 1 to 9 (`#s1` to `#s9`), moved by arrows; scene 9 is the opening card with its two doors, the text card and the two sign-in cards behind them; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
 | 2 Sign-in | `ui-08-landing-tour.html` | scene 9, `#signin`; `-skip` for the no-answer path, `-back` for the returning visitor, `-2` to `-4` for the failures; scenes 10 and 11 (`#framing`, `#namekind`) after Continue; scene 12 (`#savedapp`) for the returning visitor's Continue | `ui-09` scenario G frames scene 9; step 2 of `ui-05` and `ui-06` reworded to match |
 | 3 Gallery | `ui-06-landing.html` | screen 3, and the Paths section | `ui-05` wireframe D2 |
 | 4 Workspace | `ui-04-layout-d.html` | the working page: columns, diagram, device toggle, lock, rows and columns of a view | `ui-03` layouts A to D (D chosen); `ui-01` five columns |
@@ -1049,7 +1060,7 @@ arrangement switch (item 2).
 
 | § 7 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
-| 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-12-landing-page-first.html` for the landing and the opening card (points 1, 2, 4, 8, 9); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob for the label's wording; scene 9 of `ui-12`; situations 3 and 4 of `ui-13` | |
+| 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-14-landing-picture-background.html` for the landing and the opening card (points 1, 2, 4, 8, 9; `ui-12` is its record); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob for the label's wording; scene 9 of `ui-12`; situations 3 and 4 of `ui-13` | |
 | 2 The two arrangements and the switch | not drawn | | |
 | 3 The dashboard | `ui-13-dashboard-modes.html` at rest, in mockup 12's look; the layout of the panes is not ruled | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
 | 4 The public page | not drawn | | |
@@ -1077,6 +1088,8 @@ arrangement switch (item 2).
 | `ui-09-question-cards.html` | scenarios A to G: the card runs, the four controls, the return from sign-in, the sign-in card framed | current (items 5, 15); G points at `ui-08` |
 | `ui-10-narrow.html` | four phones, one per option for how the diagram behaves on a phone; the device-toggle side question as a knob | phone 2 current (item 12); phones 1, 3 and 4 rejected |
 | `ui-11-notices.html` | the two new notice elements of item 21 in the situations of item 13: the card in place with the engine failing (A) and a search failing (B), the banner for the network gone and an unexpected failure (C), and the header mark alone as the alternative for the network case (D); the saved mark of item 10 drawn as far as these scenes need | current (items 13, 21); A step 3, B step 2, D and the right-edge knob rejected |
-| `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: an opening with the page muted and the arrow pulsing, the page, her repo, the dashboard, her adding a record, a collected app, how one app was made, then the opening card: two doors, page or app, with the text question and the sign-in cards behind them; the stranger's view of a public page with its footer door; the page in look A throughout; the tour moved by arrows | current (§ 1 item 1, ruled 2026-09-28 under § 7 item 1); its words are first drafts |
+| `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: an opening with the page muted and the arrow pulsing, the page, her repo, the dashboard, her adding a record, a collected app, how one app was made, then the opening card: two doors, page or app, with the text question and the sign-in cards behind them; the stranger's view of a public page with its footer door; the page in look A throughout; the tour moved by arrows | replaced by `ui-14` (2026-10-04), kept as the record of the tour's rulings; its scenes, words and cards are `ui-14`'s |
 | `looks/look-a-editorial.html`, `looks/look-b-poster.html`, `looks/look-c-minimal.html` | the example public page of `ui-12` at rest, same person, apps and words, the wizard's header bar kept, drawn in three looks: A editorial (light paper, serif and sans, uneven columns, hairline rules), B playful poster (yellow dotted paper, tilted overlapping apps, thick black edges, stickers), C minimal personal site (warm paper, one serif, two calm columns, no boxes) | A chosen 2026-09-28 (§ 7 item 1 point 8) and folded into `ui-12` the same day; B and C rejected; kept as the record of the choice |
+| `looks/look-a-backgrounds.html` | look A's public page at rest, drawn four ways under the unruled idea that a person chooses their page's background and each app carries its maker's (roadmap C11): 1 her own two apps match the page and the collected app is dark; 2 a tan page with each app on its own background; 3 a dark green page; 4 a picture as the page background | option 4 chosen 2026-10-04 (§ 7 item 1 point 8) and carried into `ui-14`; 1 to 3 rejected; kept as the record of the choice |
+| `ui-14-landing-picture-background.html` | `ui-12`'s tour with one change: the page's background is a picture and each app is a panel on its own background (option 4 of `looks/look-a-backgrounds.html`), on both the public page and the dashboard; scenes, captions and cards unchanged | current (§ 1 item 1, ruled 2026-10-04 under § 7 item 1), replacing `ui-12` |
 | `ui-13-dashboard-modes.html` | the dashboard at rest and while arranging, in two forms: A, arranging in place with a shelf of what is not on the dashboard; B, a separate screen of tiles with a switch per page. Five situations: three apps at rest and arranging, one finished app, one unfinished app, a new person through the page door | form A current (§ 7 item 1 point 5, items 3 and 6; ruled 2026-09-30); form B rejected |

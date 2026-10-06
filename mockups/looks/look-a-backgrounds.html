@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Look A, with page and app backgrounds apart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+  /* ---- the document around the screens: same muted style as the other mockups ---- */
+  :root {
+    --bg: #0c0c14; --paper: #16161f; --fill: #1e1e2a; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14);
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
+    font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  h2.opt { font-size: 0.95rem; font-weight: 600; margin: 2.2rem 0 0.5rem; }
+  .intro, .notes { color: var(--ink-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro p + p { margin-top: 0.5rem; }
+  .notes { margin-top: 0.8rem; }
+  .notes b { color: var(--ink); font-weight: 600; }
+
+  /* ---- the screen ---- */
+  .screen { width: 1280px; height: 720px; border: 1px solid var(--line); border-radius: 6px;
+    position: relative; overflow: hidden; }
+
+  /* the wizard's header bar, unchanged from mockup 12 */
+  .hdr { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem;
+    color: var(--ink); background: var(--paper); font-size: 0.78rem; position: relative; z-index: 3; }
+  .hdr .name { font-weight: 600; }
+  .hdr .sp { flex: 1; }
+  .hdr .btn { display: inline-block; border: 1px solid var(--line-2); border-radius: 4px; padding: 0.15rem 0.5rem; background: none;
+    color: var(--ink-2); font-size: 0.7rem; white-space: nowrap; }
+  .hdr .skip { font-size: 0.9rem; font-weight: 700; color: var(--bg); background: var(--sel); border: 1px solid var(--sel); border-radius: 6px;
+    padding: 0.35rem 1.1rem; box-shadow: 0 0 0 3px var(--sel-dim); }
+
+  /* ---- Maya's page: look A's type and layout. The page's colors are Maya's choice (--p-*);
+          each app's colors travel with the app (--a1-*, --a2-*, --a3-*) ---- */
+  .page {
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'IBM Plex Mono', Menlo, monospace;
+    /* the page, as look A has it */
+    --p-bg: #f5f1e8; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-rule: #cfc7b8; --p-accent: #c8412a;
+    /* app 1, Favorite bands (hers): warm cream paper, vermilion */
+    --a1-bg: #f5f1e8; --a1-ink: #1b1a17; --a1-ink-2: #6f695f; --a1-rule: #cfc7b8; --a1-accent: #c8412a;
+    /* app 2, Reading log (hers): pale sage, green */
+    --a2-bg: #dde5df; --a2-ink: #1b2421; --a2-ink-2: #5c6a64; --a2-rule: #b7c4bc; --a2-accent: #2f6f5e;
+    /* app 3, Upcoming shows (made by someone else): near-black, mustard */
+    --a3-bg: #1b1a17; --a3-ink: #f1ead9; --a3-ink-2: #a59d8d; --a3-rule: #4b463e; --a3-accent: #e3b23c;
+    position: absolute; inset: 44px 0 0 0; background: var(--p-bg); color: var(--p-ink);
+    padding: 0 72px; font-family: var(--sans);
+  }
+
+  /* masthead */
+  .mast { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 44px 0 16px; border-bottom: 1px solid var(--p-ink); }
+  .mast .nm { font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: 0.95; letter-spacing: -0.02em;
+    font-variation-settings: 'opsz' 72; }
+  .mast .nm i { font-weight: 300; }
+  .mast .meta { text-align: right; font-size: 12px; color: var(--p-ink-2); line-height: 1.6; }
+  .mast .meta .hd { color: var(--p-ink); font-weight: 500; }
+  .mast .meta .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--p-accent); margin-right: 6px; vertical-align: 1px; }
+  .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
+
+  /* the three apps: look A's uneven grid, each app a panel on its own background */
+  .spread { display: grid; grid-template-columns: 5.2fr 3fr 3.8fr; column-gap: 22px; margin-top: 30px; height: 428px; align-items: start; }
+  .spread > section { padding: 22px 24px 20px; }
+
+  /* app 1: Favorite bands */
+  .bands { background: var(--a1-bg); color: var(--a1-ink); }
+  .bands h2 { margin-bottom: 18px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 30px; line-height: 1; letter-spacing: -0.01em; }
+  .bands ol { list-style: none; padding: 0; }
+  .bands li { display: grid; grid-template-columns: 74px 1fr auto; align-items: baseline; padding: 6px 0 8px; border-top: 1px solid var(--a1-rule); }
+  .bands li:first-child { border-top: 1px solid var(--a1-ink); }
+  .bands .n { font-family: var(--serif); font-weight: 300; font-size: 60px; line-height: 1; font-variant-numeric: lining-nums;
+    font-variation-settings: 'opsz' 72; }
+  .bands li:first-child .n { color: var(--a1-accent); }
+  .bands .g { font-family: var(--serif); font-size: 26px; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; }
+  .bands .m { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--a1-ink-2); white-space: nowrap; }
+  .bands .m b { font-family: var(--serif); font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--a1-ink); margin-left: 4px; }
+
+  /* app 2: Reading log, narrow and set lower */
+  .reading { background: var(--a2-bg); color: var(--a2-ink); margin-top: 38px; }
+  .reading h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    padding-bottom: 8px; border-bottom: 2px solid var(--a2-ink); }
+  .reading article { padding: 14px 0 13px; border-bottom: 1px solid var(--a2-rule); }
+  .reading article:last-child { border-bottom: 0; padding-bottom: 0; }
+  .reading .t { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.15; font-weight: 400; }
+  .reading .stars { display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0.22em; color: var(--a2-accent); }
+  .reading .stars s { text-decoration: none; color: var(--a2-rule); }
+  .reading .st { display: block; font-size: 11.5px; color: var(--a2-ink-2); margin-top: 2px; }
+  .reading .st.now { color: var(--a2-ink); font-weight: 500; }
+  .reading .st.now::before { content: ""; display: inline-block; width: 14px; height: 1px; background: var(--a2-ink); vertical-align: 3px; margin-right: 6px; }
+
+  /* app 3: Upcoming shows, a gig guide on its maker's own dark background */
+  .shows { background: var(--a3-bg); color: var(--a3-ink); border-top: 6px solid var(--a3-accent); padding-top: 18px !important; }
+  .shows h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -0.015em;
+    font-variation-settings: 'opsz' 40; }
+  .shows .by { font-family: var(--mono); font-size: 10.5px; color: var(--a3-ink-2); margin: 6px 0 12px; }
+  .shows .by span { color: var(--a3-accent); }
+  .shows .gig { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: start; padding: 11px 0; border-top: 1px dashed var(--a3-rule); }
+  .shows .gig:last-child { padding-bottom: 0; }
+  .shows .d { font-family: var(--mono); text-align: center; line-height: 1; border: 1px solid var(--a3-ink); padding: 5px 0 6px; }
+  .shows .d .dd { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; font-variation-settings: 'opsz' 60; }
+  .shows .d .wk { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; color: var(--a3-ink-2); }
+  .shows .d .mo { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+  .shows .a { font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.15; }
+  .shows .v { display: block; font-size: 12px; color: var(--a3-ink-2); margin-top: 3px; }
+  .shows .rs { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; margin-top: 3px;
+    background: var(--a3-accent); color: var(--a3-bg); }
+  .shows .rs.maybe { background: none; color: var(--a3-ink); border: 1px solid var(--a3-ink); padding: 1px 6px; }
+
+  /* colophon */
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 0; height: 46px; display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--p-ink); font-size: 11.5px; color: var(--p-ink-2); }
+  .foot .mk { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--p-ink); }
+  .foot u { text-decoration-color: var(--p-accent); text-underline-offset: 3px; text-decoration-thickness: 1px; color: var(--p-ink); }
+
+  /* ---- option 1: Maya matched her own two apps to her page; only the collected app differs ---- */
+  .o1 .page { --a2-bg: #f5f1e8; --a2-ink: #1b1a17; --a2-ink-2: #6f695f; --a2-rule: #cfc7b8; --a2-accent: #c8412a; }
+  .o1 .spread { column-gap: 0; }
+  .o1 .bands { padding-left: 0; padding-top: 4px; }
+  .o1 .reading { border-left: 1px solid var(--p-rule); padding-top: 4px; margin-right: 28px; }
+
+  /* ---- option 2: a light page of its own color; every app on its own background ---- */
+  .o2 .page { --p-bg: #d3c6ab; --p-ink: #1b1a17; --p-ink-2: #5f5848; --p-rule: #b3a586; --p-accent: #b5371f; }
+
+  /* ---- option 3: a dark page ---- */
+  .o3 .page { --p-bg: #23463f; --p-ink: #f3ecdb; --p-ink-2: #a7bdb3; --p-rule: #3f6359; --p-accent: #f08a6c; }
+
+  /* ---- option 4: a picture as the page background (drawn here as a dusk sky over hills) ---- */
+  .o4 .page { --p-ink: #f6efe0; --p-ink-2: #d9cfe0; --p-rule: rgba(246,239,224,0.35); --p-accent: #ffc27a;
+    background:
+      radial-gradient(120% 60% at 20% 118%, #15172a 0 60%, transparent 60.3%),
+      radial-gradient(110% 55% at 85% 120%, #1e2140 0 60%, transparent 60.3%),
+      linear-gradient(180deg, #232a55 0%, #5b4a85 36%, #c9697a 62%, #f0a56b 80%, #f6cf94 100%); }
+</style>
+</head>
+<body>
+<h1>Look A, with the page's background and the apps' backgrounds apart</h1>
+<div class="intro">
+  <p>Look A, editorial, is the look chosen for the example page in the landing tour (mockup 12). In it the page and two of the three apps share one paper color.
+  These four drawings ask what look A becomes if that is unlikely in practice. They rest on an idea that is not ruled anywhere yet:
+  a person picks the background of their own page, and every app carries the background its maker gave it. If so, a page matches its apps only
+  when the person made the apps to match.</p>
+  <p>Everything else is look A: the same person, apps, words, typefaces and uneven three-column layout, and the wizard's header bar kept. The three apps are drawn
+  the same in options 2, 3 and 4; only Maya's page background changes. Each drawing is the public page at rest.</p>
+</div>
+
+<h2 class="opt">Option 1. Her own apps match her page; the app she picked up does not</h2>
+<div class="screen o1">
+  <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn">Sign in</span><span class="skip">Make your own page</span></div>
+  <div class="page">
+    <header class="mast">
+      <div><div class="nm">Maya <i>Lindqvist</i></div></div>
+      <div class="meta"><div class="hd">@maya.example.social</div><div><span class="dot"></span>Public page · anyone can see this</div></div>
+    </header>
+    <div class="sub-rule"></div>
+    <div class="spread">
+      <section class="bands">
+        <h2>Favorite bands</h2>
+        <ol>
+          <li><span class="n">1</span><span class="g">Stereolab</span><span class="m">since<b>2019</b></span></li>
+          <li><span class="n">2</span><span class="g">Broadcast</span><span class="m">since<b>2021</b></span></li>
+          <li><span class="n">3</span><span class="g">Cate Le Bon</span><span class="m">since<b>2023</b></span></li>
+          <li><span class="n">4</span><span class="g">Arthur Russell</span><span class="m">since<b>2024</b></span></li>
+        </ol>
+      </section>
+      <section class="reading">
+        <h2>Reading log</h2>
+        <article><div class="t">The Left Hand of Darkness</div><span class="stars">★★★★★</span><span class="st">finished last week</span></article>
+        <article><div class="t">Piranesi</div><span class="stars">★★★★<s>★</s></span><span class="st now">reading now</span></article>
+        <article><div class="t">A Field Guide to Getting Lost</div><span class="stars">★★★★<s>★</s></span><span class="st">finished in July</span></article>
+      </section>
+      <section class="shows">
+        <h2>Upcoming shows</h2>
+        <div class="by">made by <span>@tomas.example.social</span></div>
+        <div class="gig"><span class="d"><span class="wk">Thu</span><span class="dd">8</span><span class="mo">Oct</span></span><span><span class="a">Cate Le Bon</span><span class="v">Union Chapel</span></span><span class="rs">going</span></div>
+        <div class="gig"><span class="d"><span class="wk">Sat</span><span class="dd">24</span><span class="mo">Oct</span></span><span><span class="a">Stereolab</span><span class="v">Roundhouse</span></span><span class="rs">going</span></div>
+        <div class="gig"><span class="d"><span class="wk">Fri</span><span class="dd">13</span><span class="mo">Nov</span></span><span><span class="a">Kelly Lee Owens</span><span class="v">EartH</span></span><span class="rs maybe">maybe</span></div>
+      </section>
+    </div>
+    <footer class="foot"><span><span class="mk">Made on AppSpec wizard</span> · <u>Make your own page</u></span></footer>
+  </div>
+</div>
+<div class="notes"><b>The smallest change.</b> Maya built Favorite bands and Reading log herself and gave them her page's paper, so they sit on the page as in look A.
+Upcoming shows came from Tomas and keeps his dark background and mustard accent. In look A as chosen, that app was a slightly darker tint of Maya's own paper; here it plainly belongs to someone else.</div>
+
+<h2 class="opt">Option 2. A light page; every app on its own background</h2>
+<div class="screen o2">
+  <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn">Sign in</span><span class="skip">Make your own page</span></div>
+  <div class="page">
+    <header class="mast">
+      <div><div class="nm">Maya <i>Lindqvist</i></div></div>
+      <div class="meta"><div class="hd">@maya.example.social</div><div><span class="dot"></span>Public page · anyone can see this</div></div>
+    </header>
+    <div class="sub-rule"></div>
+    <div class="spread">
+      <section class="bands">
+        <h2>Favorite bands</h2>
+        <ol>
+          <li><span class="n">1</span><span class="g">Stereolab</span><span class="m">since<b>2019</b></span></li>
+          <li><span class="n">2</span><span class="g">Broadcast</span><span class="m">since<b>2021</b></span></li>
+          <li><span class="n">3</span><span class="g">Cate Le Bon</span><span class="m">since<b>2023</b></span></li>
+          <li><span class="n">4</span><span class="g">Arthur Russell</span><span class="m">since<b>2024</b></span></li>
+        </ol>
+      </section>
+      <section class="reading">
+        <h2>Reading log</h2>
+        <article><div class="t">The Left Hand of Darkness</div><span class="stars">★★★★★</span><span class="st">finished last week</span></article>
+        <article><div class="t">Piranesi</div><span class="stars">★★★★<s>★</s></span><span class="st now">reading now</span></article>
+        <article><div class="t">A Field Guide to Getting Lost</div><span class="stars">★★★★<s>★</s></span><span class="st">finished in July</span></article>
+      </section>
+      <section class="shows">
+        <h2>Upcoming shows</h2>
+        <div class="by">made by <span>@tomas.example.social</span></div>
+        <div class="gig"><span class="d"><span class="wk">Thu</span><span class="dd">8</span><span class="mo">Oct</span></span><span><span class="a">Cate Le Bon</span><span class="v">Union Chapel</span></span><span class="rs">going</span></div>
+        <div class="gig"><span class="d"><span class="wk">Sat</span><span class="dd">24</span><span class="mo">Oct</span></span><span><span class="a">Stereolab</span><span class="v">Roundhouse</span></span><span class="rs">going</span></div>
+        <div class="gig"><span class="d"><span class="wk">Fri</span><span class="dd">13</span><span class="mo">Nov</span></span><span><span class="a">Kelly Lee Owens</span><span class="v">EartH</span></span><span class="rs maybe">maybe</span></div>
+      </section>
+    </div>
+    <footer class="foot"><span><span class="mk">Made on AppSpec wizard</span> · <u>Make your own page</u></span></footer>
+  </div>
+</div>
+<div class="notes"><b>Closest to look A's mood.</b> The page is a darker tan stock. The three apps sit on it as three sheets: cream for the bands, pale sage with green stars for the reading log, near-black for the shows.
+The hairline rules between columns are gone because the sheets' own edges do that work.</div>
+
+<h2 class="opt">Option 3. A dark page</h2>
+<div class="screen o3">
+  <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn">Sign in</span><span class="skip">Make your own page</span></div>
+  <div class="page">
+    <header class="mast">
+      <div><div class="nm">Maya <i>Lindqvist</i></div></div>
+      <div class="meta"><div class="hd">@maya.example.social</div><div><span class="dot"></span>Public page · anyone can see this</div></div>
+    </header>
+    <div class="sub-rule"></div>
+    <div class="spread">
+      <section class="bands">
+        <h2>Favorite bands</h2>
+        <ol>
+          <li><span class="n">1</span><span class="g">Stereolab</span><span class="m">since<b>2019</b></span></li>
+          <li><span class="n">2</span><span class="g">Broadcast</span><span class="m">since<b>2021</b></span></li>
+          <li><span class="n">3</span><span class="g">Cate Le Bon</span><span class="m">since<b>2023</b></span></li>
+          <li><span class="n">4</span><span class="g">Arthur Russell</span><span class="m">since<b>2024</b></span></li>
+        </ol>
+      </section>
+      <section class="reading">
+        <h2>Reading log</h2>
+        <article><div class="t">The Left Hand of Darkness</div><span class="stars">★★★★★</span><span class="st">finished last week</span></article>
+        <article><div class="t">Piranesi</div><span class="stars">★★★★<s>★</s></span><span class="st now">reading now</span></article>
+        <article><div class="t">A Field Guide to Getting Lost</div><span class="stars">★★★★<s>★</s></span><span class="st">finished in July</span></article>
+      </section>
+      <section class="shows">
+        <h2>Upcoming shows</h2>
+        <div class="by">made by <span>@tomas.example.social</span></div>
+        <div class="gig"><span class="d"><span class="wk">Thu</span><span class="dd">8</span><span class="mo">Oct</span></span><span><span class="a">Cate Le Bon</span><span class="v">Union Chapel</span></span><span class="rs">going</span></div>
+        <div class="gig"><span class="d"><span class="wk">Sat</span><span class="dd">24</span><span class="mo">Oct</span></span><span><span class="a">Stereolab</span><span class="v">Roundhouse</span></span><span class="rs">going</span></div>
+        <div class="gig"><span class="d"><span class="wk">Fri</span><span class="dd">13</span><span class="mo">Nov</span></span><span><span class="a">Kelly Lee Owens</span><span class="v">EartH</span></span><span class="rs maybe">maybe</span></div>
+      </section>
+    </div>
+    <footer class="foot"><span><span class="mk">Made on AppSpec wizard</span> · <u>Make your own page</u></span></footer>
+  </div>
+</div>
+<div class="notes"><b>The strongest split between page and apps.</b> Maya's page is deep green with her name in cream. The same three apps stand out as lit panels, and the page reads as a surface that things are placed on.</div>
+
+<h2 class="opt">Option 4. A picture as the page background</h2>
+<div class="screen o4">
+  <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn">Sign in</span><span class="skip">Make your own page</span></div>
+  <div class="page">
+    <header class="mast">
+      <div><div class="nm">Maya <i>Lindqvist</i></div></div>
+      <div class="meta"><div class="hd">@maya.example.social</div><div><span class="dot"></span>Public page · anyone can see this</div></div>
+    </header>
+    <div class="sub-rule"></div>
+    <div class="spread">
+      <section class="bands">
+        <h2>Favorite bands</h2>
+        <ol>
+          <li><span class="n">1</span><span class="g">Stereolab</span><span class="m">since<b>2019</b></span></li>
+          <li><span class="n">2</span><span class="g">Broadcast</span><span class="m">since<b>2021</b></span></li>
+          <li><span class="n">3</span><span class="g">Cate Le Bon</span><span class="m">since<b>2023</b></span></li>
+          <li><span class="n">4</span><span class="g">Arthur Russell</span><span class="m">since<b>2024</b></span></li>
+        </ol>
+      </section>
+      <section class="reading">
+        <h2>Reading log</h2>
+        <article><div class="t">The Left Hand of Darkness</div><span class="stars">★★★★★</span><span class="st">finished last week</span></article>
+        <article><div class="t">Piranesi</div><span class="stars">★★★★<s>★</s></span><span class="st now">reading now</span></article>
+        <article><div class="t">A Field Guide to Getting Lost</div><span class="stars">★★★★<s>★</s></span><span class="st">finished in July</span></article>
+      </section>
+      <section class="shows">
+        <h2>Upcoming shows</h2>
+        <div class="by">made by <span>@tomas.example.social</span></div>
+        <div class="gig"><span class="d"><span class="wk">Thu</span><span class="dd">8</span><span class="mo">Oct</span></span><span><span class="a">Cate Le Bon</span><span class="v">Union Chapel</span></span><span class="rs">going</span></div>
+        <div class="gig"><span class="d"><span class="wk">Sat</span><span class="dd">24</span><span class="mo">Oct</span></span><span><span class="a">Stereolab</span><span class="v">Roundhouse</span></span><span class="rs">going</span></div>
+        <div class="gig"><span class="d"><span class="wk">Fri</span><span class="dd">13</span><span class="mo">Nov</span></span><span><span class="a">Kelly Lee Owens</span><span class="v">EartH</span></span><span class="rs maybe">maybe</span></div>
+      </section>
+    </div>
+    <footer class="foot"><span><span class="mk">Made on AppSpec wizard</span> · <u>Make your own page</u></span></footer>
+  </div>
+</div>
+<div class="notes"><b>If a background can be a picture.</b> The page background stands in for a photo Maya chose, a dusk sky over hills. The apps are the same three panels. This is the furthest from look A's paper
+and shows what happens to the masthead and footer when they sit on an image.</div>
+</body>
+</html>

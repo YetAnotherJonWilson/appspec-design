@@ -56,6 +56,22 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-04 — Page backgrounds ruled; the landing tour's page gets a picture (mockup 14 replaces 12)
+
+The user, looking again at the three looks, noted that look B alone had the page and the apps
+on different backgrounds, and that this is the realistic case once people choose their own
+page backgrounds and apps carry their makers'. Ruled so, with four points left open in roadmap
+C11 (dashboard and public page sharing one background; picture or color only; restyling a
+collected app; where the choice is stored). Four drawings of look A under the ruling in
+`mockups/looks/look-a-backgrounds.html`; option 4, a picture, chosen and carried through the
+whole tour as mockup 14, a copy of 12 with that one change, which replaces 12 as the landing;
+12 kept as the record. Accepted as drawn: cream rings and repo lines, the picture at full
+strength in the opening, the habit tracker on lilac, no caption blur, panels ending with their
+content. The dashboard sharing the picture is drawn, not ruled. Checked by headless-Chrome
+screenshots of the opening, scenes 2, 3, 5 and 8 and the stranger's view; scenes 4, 6, 7 and
+the opening card not looked at. One decisions entry; § 7 item 1 point 8 and the mockup tables
+updated. Flow, schema and example-run state untouched. Next: item 2. Uncommitted, for the user.
+
 ### 2026-10-03 (later) — The opening cards' words ruled; § 7 item 1 ruled
 
 The words on the doors card, the question card and the two sign-in cards gone over and ruled.

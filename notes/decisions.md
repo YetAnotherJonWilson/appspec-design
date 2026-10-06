@@ -137,6 +137,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-02 (later still) — The dashboard keeps the reading log; the habit tracker comes in beneath it, not in its place; scene 4's caption reworded
 - 2026-10-03 — The tour shows the move to the dashboard by a pointer pressing the switch in scene 4; the dashboard is held to the end; scene 6's caption reworded; § 7 item 1 point 8's open point closed
 - 2026-10-03 (later) — The doors card carries no "Question 1" label; the cards' words ruled; an empty-of-running-apps dashboard opens arranging; § 7 item 1 ruled
+- 2026-10-04 — A person chooses their page's background and each app carries its maker's; the landing tour's example page gets a picture background with the apps as panels (mockup 14 replaces 12); the dashboard sharing the picture is drawn, not ruled; four points stay open in roadmap C11
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6874,3 +6875,38 @@ With this every numbered point under § 7 item 1 is closed, and the item is mark
 - `builder/ui-spec.md` § 7 item 1 — done 2026-10-03.
 - `mockups/ui-12-landing-page-first.html` doors card, sign-in cards and notes — done 2026-10-03.
 - `mockups/ui-05-landing-login.html`, `ui-06-landing.html`, `ui-08-landing-tour.html`: the line under the handle box — done 2026-10-03.
+
+## 2026-10-04 — Page backgrounds are the person's; app backgrounds are the maker's; the landing tour's page gets a picture
+
+Ruled: a person chooses the background of their own page, and every app carries the
+background its maker gave it. A page matches its apps only when the person built every app to
+match or restyled each collected app, so on most pages the apps will sit as panels whose
+backgrounds differ from the page's. The idea came up 2026-10-04 looking again at the three
+looks of 2026-09-28: look B was the only one in which the page and the apps did not share a
+background, and that is the realistic case. Four points stay open, in roadmap C11: whether the
+dashboard and the public page share one background; whether a background is a color only or
+can be a picture; whether a collector can change a collected app's background without making
+their own copy; and where the choice is stored (C1 holds that an app's look stays out of the
+AppSpec).
+
+The landing tour's example page follows. Four drawings of look A under the ruling were set
+side by side in `mockups/looks/look-a-backgrounds.html`: 1 Maya's own two apps matching her
+page and the collected app dark; 2 a tan page with each app on its own background; 3 a dark
+green page; 4 a picture as the page background. Ruled: option 4, a picture. Options 1 to 3
+rejected. The picture was then carried through the whole tour in
+`mockups/ui-14-landing-picture-background.html`, a copy of mockup 12 with that one change, and
+ruled as drawn: mockup 14 replaces mockup 12 as the landing; mockup 12 is kept as the record
+of the tour's rulings, as 08 was kept when 12 replaced it. Accepted as drawn: the ring around a
+lit app and the lines from the repo card in cream rather than vermilion, which is lost against
+the sunset; the opening scene showing the picture at full strength behind the words; the habit
+tracker on pale lilac; no blur behind the captions; and each panel ending where its content
+ends, so the add lines take no room on the public page. The dashboard is drawn with the same
+picture as the public page; that is only how it was drawn, not a ruling, and is the first of
+the open points above. The scenes, captions, cards and the way the tour moves are mockup 12's,
+unchanged, and their rulings stand.
+
+### To apply
+
+- `builder/ui-spec.md` § 7 item 1 (the landing paragraph, point 8), the § 1 and § 7 mockup tables, Appendix B rows for `ui-12`, `looks/look-a-backgrounds` and `ui-14` — done 2026-10-04.
+- `notes/roadmap.md` C11 backgrounds paragraph — done 2026-10-04.
+- `mockups/ui-14-landing-picture-background.html` intro and notes; `ui-12-landing-page-first.html` notes — done 2026-10-04.
