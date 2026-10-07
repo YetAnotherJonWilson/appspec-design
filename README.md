@@ -10,18 +10,17 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-04._
+_Updated 2026-10-06._
 
-**Next action:** `builder/ui-spec.md` § 7 item 2, the two arrangements and the switch between
-them: what the dashboard and the public page are called to the person (the builder's back arrow
-says "My page" as a stand-in until then), where the switch sits, and whether a person can have
-no public page. Then § 7 items 3 to 15;
-item 16's § 1 pass after item 6 (item 1 is ruled). After § 7, §§ 2 to 5.
+**Next action:** `builder/ui-spec.md` § 7 item 3, the dashboard: the order of the panes, whether
+the dashboard opens on the panes or on the last app used, what an app looks like opened alone,
+and whether a pane can be one view of an app; the pane layout itself waits on roadmap C9. Then
+§ 7 items 4 to 15; item 16's § 1 pass after item 6 (items 1 and 2 are ruled). After § 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: mockups 14 and
-`looks/look-a-backgrounds` (new) and 12, the spec (§ 7 item 1, the mockup tables), the decisions
-log, the roadmap (C11), the status log and this README.
+no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 items 1, 2, 4
+and 7, Appendix B), the decisions log, `mockups/ui-04-layout-d.html` (the way back's label), the
+status log and this README.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted

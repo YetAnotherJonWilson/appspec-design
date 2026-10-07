@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-06 — § 7 item 2 ruled: the names, the switch, and an optional public page
+
+The user asked first whether the last session had wrapped up (it had) and where "personal page"
+was used before ruling on names: only in the notes, never in a mockup. Ruled: "Dashboard" and
+"Public page" are the names the person sees; "personal page" stays the notes' name for the
+whole. The switch sits in the masthead as mockup 14 draws it; the owner's public side keeps it,
+and the status line is the link to the public address in a new tab, which is the visitor's view.
+The builder's way back reads "Dashboard" (`ui-04`'s knob updated). Against the proposed
+always-on empty public page, the user chose to let a person have none: the switch always shows,
+and the off state's status line reads "Public page · off · nobody can see this" with the turn-on
+control in place of the apps. Storage of the choice went to item 7, the visitor's view of an
+address with none to item 4. The off state is not drawn. One decisions entry and its index line.
+Flow, schema and example-run state untouched. Next: item 3. Uncommitted, for the user.
+
 ### 2026-10-04 — Page backgrounds ruled; the landing tour's page gets a picture (mockup 14 replaces 12)
 
 The user, looking again at the three looks, noted that look B alone had the page and the apps

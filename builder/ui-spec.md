@@ -776,8 +776,7 @@ The points gone over one by one, all closed:
    leads to the dashboard, never the public page and never "wherever the person came from":
    the builder opens only from the arrange mode or from the app door, the public page has
    nothing to edit, and a person who has never seen their page still has an empty dashboard.
-   The label names the dashboard by whatever item 2 calls it; "My page" is a stand-in until
-   then. Going back needs no confirm and loses nothing, since saving is automatic (§ 1 item
+   The label reads "Dashboard" (item 2, ruled 2026-10-06). Going back needs no confirm and loses nothing, since saving is automatic (§ 1 item
    10). A person who continued without signing in has no page and sees no arrow or label. The
    header menu's project picker is dropped: the arrow is the one door back, and the menu keeps
    Save to PDS, Export and Open a file (§ 1's text follows in item 16's pass). Drawn in
@@ -850,11 +849,22 @@ The points gone over one by one, all closed:
    scene's motion plays on arrival and holds. A version that changed scenes by itself every few
    seconds was drawn first and rejected; `ui-12` no longer carries it.
 
-**2. The two arrangements and the switch between them — outline.** The page's header carries
-the switch between the dashboard and the public page, and the public page can be seen as a
-visitor sees it. Open: what each arrangement is called to the person ("dashboard" and "public
-page" are working names, as is "personal page"); where the switch sits; whether a person can
-have no public page at all.
+**2. The two arrangements and the switch between them — ruled 2026-10-06.** The two
+arrangements are called "Dashboard" and "Public page" to the person; "personal page" is the
+design notes' name for the whole, the two arrangements and their shared pool of apps, and is
+never shown to a person. The switch sits in the page's own masthead, not the wizard's header
+bar, as `mockups/ui-14-landing-picture-background.html` draws it: at the right under the handle,
+the two names with an underline that slides between them, and above it a status line, "Public
+page · anyone can see this" on the public side. The owner, signed in and looking at their public
+side, keeps the switch and the status line; the status line is itself the link to the public
+address, opened in a new tab, and that is how the owner sees the page as a visitor does. A
+visitor's view has no switch and keeps the footer door (item 1). The builder's way back (item 1
+point 3) reads "Dashboard". A person may have no public page at all. The switch always shows.
+On the public side of a person who has turned the public page off, the status line reads "Public
+page · off · nobody can see this" and a control to turn it on stands in place of the apps; turning
+it off is done the same way, from the status line on the public side. There is no settings screen
+for it. Where the choice is stored is item 7's; what a visitor sees at the address of a person who
+has none is item 4's.
 
 **3. The dashboard — outline.** Working apps in panes, each a whole app or one of its views,
 run in full as the signed-in person. Open: the layout of the panes (waits on roadmap C9); the
@@ -865,7 +875,8 @@ view of an app rather than the whole app.
 **4. The public page — outline.** The page rendered without a session at an address of its own.
 Only apps that can run in viewer mode can be placed on it (item 6 enforces that when placing),
 each showing the owner's public records and other public data; nothing writes. Open: the
-address, presumably under the person's handle; whether a visitor who is themselves signed in to
+address, presumably under the person's handle; what a visitor sees there when the person has no
+public page (item 2 allows that); whether a visitor who is themselves signed in to
 the wizard sees anything more than a stranger does; what a visitor sees when an app on the page
 cannot load.
 
@@ -905,7 +916,8 @@ order of tiles (the gallery's most-recently-changed first is the starting point)
 that cannot run in viewer mode shows when the person tries to place it on the public page.
 
 **7. Where the arrangements are stored — not discussed.** Both arrangements need to be stored
-somewhere the public page can render from without a server of the wizard's own. Open: whether
+somewhere the public page can render from without a server of the wizard's own, and with them
+whether the public page is on or off (item 2). Open: whether
 each arrangement is a record in the person's repo under a lexicon of the wizard's, or an AppSpec
 of its own that references the apps it places (roadmap C11 asks this of the combined page);
 whether the dashboard arrangement, if a record in a public repo, is itself readable by anyone,
@@ -1055,13 +1067,13 @@ items are drawn; the decisions log carries the dates.
 
 One row per item of § 7, the personal page. New drawings are expected for items 2, 4, 5, 8 and
 11; the builder's header in `ui-04` carries the way back to the page (item 1
-point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the page's own header gains the
-arrangement switch (item 2).
+point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the page's own masthead carries
+the arrangement switch (item 2, in `ui-14`).
 
 | § 7 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
 | 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-14-landing-picture-background.html` for the landing and the opening card (points 1, 2, 4, 8, 9; `ui-12` is its record); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob for the label's wording; scene 9 of `ui-12`; situations 3 and 4 of `ui-13` | |
-| 2 The two arrangements and the switch | not drawn | | |
+| 2 The two arrangements and the switch | `ui-14-landing-picture-background.html` for the switch and the status line; `ui-04-layout-d.html` for the way back's label | the masthead's right side in every scene; the stranger's view (`#visitor`) for the visitor's masthead without it; the Way back knob | |
 | 3 The dashboard | `ui-13-dashboard-modes.html` at rest, in mockup 12's look; the layout of the panes is not ruled | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
 | 4 The public page | not drawn | | |
 | 5 Viewer mode | not drawn | | |

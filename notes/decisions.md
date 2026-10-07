@@ -138,6 +138,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-03 — The tour shows the move to the dashboard by a pointer pressing the switch in scene 4; the dashboard is held to the end; scene 6's caption reworded; § 7 item 1 point 8's open point closed
 - 2026-10-03 (later) — The doors card carries no "Question 1" label; the cards' words ruled; an empty-of-running-apps dashboard opens arranging; § 7 item 1 ruled
 - 2026-10-04 — A person chooses their page's background and each app carries its maker's; the landing tour's example page gets a picture background with the apps as panels (mockup 14 replaces 12); the dashboard sharing the picture is drawn, not ruled; four points stay open in roadmap C11
+- 2026-10-06 — § 7 item 2 ruled: "Dashboard" and "Public page" are the names the person sees, "personal page" the design-side name for the whole; the switch sits in the masthead, the status line is the link to the public address; the way back reads "Dashboard"; a person may have no public page, turned off and on from the status line
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6910,3 +6911,27 @@ unchanged, and their rulings stand.
 - `builder/ui-spec.md` § 7 item 1 (the landing paragraph, point 8), the § 1 and § 7 mockup tables, Appendix B rows for `ui-12`, `looks/look-a-backgrounds` and `ui-14` — done 2026-10-04.
 - `notes/roadmap.md` C11 backgrounds paragraph — done 2026-10-04.
 - `mockups/ui-14-landing-picture-background.html` intro and notes; `ui-12-landing-page-first.html` notes — done 2026-10-04.
+
+## 2026-10-06 — § 7 item 2 ruled: the names, the switch in the masthead, the status line as the visitor's view, and a public page the person may not have
+
+Ruled, under `builder/ui-spec.md` § 7 item 2. The two arrangements are called "Dashboard" and
+"Public page" to the person, as the landing mockup's switch already has them. "Personal page"
+stays the design notes' name for the whole, the two arrangements and the pool of apps they share,
+and is never shown to a person; the mockup's "your page" and "my page" are how a person is spoken
+to about the whole. The user asked where "personal page" was used before ruling: only in the
+spec, roadmap and this log, never in a mockup.
+
+The switch sits where mockup 14 draws it, in the page's own masthead under the handle, with the
+status line above it. The owner looking at their public side keeps the switch; the status line is
+the link to the public address, opened in a new tab, which is how the owner sees the page as a
+visitor does. No separate "view as a visitor" control. The builder's way back (item 1 point 3)
+now reads "Dashboard"; "My page" was the stand-in.
+
+A person may have no public page at all. The user chose this over the proposed alternative, that
+every person has a public address and an empty public page, on the ground that for some people
+not having one will matter. Ruled the same day, after the user chose to settle the switch's part
+here rather than move it: the switch always shows; on the public side of a person who has turned
+the public page off, the status line reads "Public page · off · nobody can see this" and a control
+to turn it on stands in place of the apps, and turning it off is done the same way from the status
+line. No settings screen. Where the choice is stored went to item 7; what a visitor sees at the
+address of a person with none stays with item 4.
