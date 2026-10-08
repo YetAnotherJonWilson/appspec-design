@@ -140,6 +140,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-04 — A person chooses their page's background and each app carries its maker's; the landing tour's example page gets a picture background with the apps as panels (mockup 14 replaces 12); the dashboard sharing the picture is drawn, not ruled; four points stay open in roadmap C11
 - 2026-10-06 — § 7 item 2 ruled: "Dashboard" and "Public page" are the names the person sees, "personal page" the design-side name for the whole; the switch sits in the masthead, the status line is the link to the public address; the way back reads "Dashboard"; a person may have no public page, turned off and on from the status line
 - 2026-10-07 — § 7 item 3, the dashboard: the panes' order is the person's, kept as placed; the dashboard always opens on the panes; an app opened alone keeps the page's chrome; one-view panes held for a later version; item 3 ruled
+- 2026-10-07 (later) — § 7 item 4, the public page: the address is the handle under the wizard's origin with an @; no page at an address is one plain not-found; a signed-in visitor sees what a stranger sees; an app that cannot load is a quiet note in its pane; item 4 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6966,3 +6967,39 @@ item 3 is ruled; only the panes' layout stays open, under C9.
 ### To apply
 
 - `builder/ui-spec.md` § 7 item 3, all four points and the heading; § 6 — done 2026-10-07.
+
+## 2026-10-07 (later) — § 7 item 4, the public page: the address is the handle under the wizard's origin with an @; no page at an address is one plain not-found; a signed-in visitor sees what a stranger sees; an app that cannot load is a quiet note in its pane; item 4 ruled
+
+Ruled, under `builder/ui-spec.md` § 7 item 4 point 1. The public page lives under the person's
+handle at the wizard's origin, with an @: `starting.place/@maya.bsky.social` for a wizard at
+`starting.place`. The user asked where the handle comes from: the person's atproto account, since
+sign-in gives the wizard their DID and the handle is resolved from it, never assigned by the
+wizard. The @ keeps handles apart from the wizard's own paths (`starting.place/library`). A
+handle can change, so the page is keyed by the DID and the handle looked up each time; whether
+the wizard also answers at the DID so old links survive is left unruled. A custom domain or a
+chosen short name is not in the first version. Agreed by the user as proposed.
+
+Point 2, the same day: a visitor at the address of a person with no public page sees a plain
+not-found page, the same whether the page was turned off, never made, or the handle does not
+exist. It says only that there is no page at this address and carries the footer door every
+public page has. Telling the cases apart would reveal who has an account with the wizard. Agreed
+by the user as proposed.
+
+Point 3, the same day: a visitor signed in to the wizard sees another person's public page as a
+stranger does; only the owner sees more (item 2). The signed-in visitor keeps the wizard's header
+with their own name, but the page and its apps are the same for everyone. The user asked what
+"an app reading the visitor's own data" meant: an app on Maya's page noticing that Jon is signed
+in and reading his repo too, marking the shows he is also going to, so that her page would differ
+per visitor. That is the social side the tour leaves for later (item 1 point 7). Agreed by the
+user as proposed.
+
+Point 4, the same day: an app on the public page that cannot load, whether its bundle fails, the
+owner's PDS does not answer, or a collected app's author unpublished it, keeps its pane at its
+size with a short note in the page's own look, the app's name and "couldn't load". No error text,
+no button, since a visitor can do nothing about it; the other panes are unaffected. The owner
+sees the same note on the public side and learns the reason on the dashboard, which is item
+15's. Agreed by the user as proposed. With this item 4 is ruled.
+
+### To apply
+
+- `builder/ui-spec.md` § 7 item 4, all four points and the heading — done 2026-10-07.

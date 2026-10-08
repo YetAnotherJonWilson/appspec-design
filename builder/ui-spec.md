@@ -891,13 +891,34 @@ over one by one:
    drop its own navigation, a contract nothing has specified, and it depends on how views are
    laid out (roadmap C9). Held in § 6.
 
-**4. The public page — outline.** The page rendered without a session at an address of its own.
+**4. The public page — ruled 2026-10-07.** The page rendered without a session at an address of its own.
 Only apps that can run in viewer mode can be placed on it (item 6 enforces that when placing),
-each showing the owner's public records and other public data; nothing writes. Open: the
-address, presumably under the person's handle; what a visitor sees there when the person has no
-public page (item 2 allows that); whether a visitor who is themselves signed in to
-the wizard sees anything more than a stranger does; what a visitor sees when an app on the page
-cannot load.
+each showing the owner's public records and other public data; nothing writes. The points gone
+over one by one:
+
+1. The address — ruled 2026-10-07. Under the person's handle at the wizard's origin, with an @:
+   a wizard at `starting.place` serves the page of `maya.bsky.social` at
+   `starting.place/@maya.bsky.social`. The handle comes from the person's atproto account: sign-in
+   gives the wizard their DID, and the handle is resolved from it, never assigned by the wizard.
+   The @ keeps handles apart from the wizard's own paths. Since a handle can change, the page is
+   keyed by the DID and the handle looked up each time; whether the wizard also answers at the DID
+   so old links survive a handle change is not ruled. A custom domain or a short name of the
+   person's choosing is not in the first version.
+2. No public page at the address — ruled 2026-10-07. A plain not-found page, the same whether
+   the person turned their page off, never made one, or the handle does not exist: it says only
+   that there is no page at this address, and carries the footer door every public page has.
+   Telling the cases apart would reveal who has an account with the wizard.
+3. A signed-in visitor — ruled 2026-10-07. Sees what a stranger sees. Another person's public
+   page shows the same thing to everyone, signed in or not; only the owner sees more (item 2's
+   switch and status line). A signed-in visitor keeps the wizard's header with their own name,
+   but the page and its apps are the stranger's. An app on the page noticing the visitor and
+   reading their repo too (marking the shows they are also going to) is the social side left for
+   a later story (item 1 point 7).
+4. An app that cannot load — ruled 2026-10-07. Whether the bundle fails, the owner's PDS does
+   not answer, or a collected app's author unpublished it: the pane stays in place at its size
+   with a short note in the page's own look, the app's name and "couldn't load". No error text
+   and no button, since a visitor can do nothing about it; the other panes are unaffected. The
+   owner sees the same note on the public side and learns the reason on the dashboard (item 15).
 
 **5. Viewer mode — not discussed.** An app running with no session and no writes, for a subject
 the page hands it when it loads, so the bundle is generated once and never carries a DID of its

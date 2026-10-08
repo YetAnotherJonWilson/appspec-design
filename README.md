@@ -12,14 +12,12 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-10-07._
 
-**Next action:** `builder/ui-spec.md` § 7 item 4, the public page: its address, what a visitor
-sees when the person has no public page, whether a signed-in visitor sees more than a stranger,
-and what a visitor sees when an app cannot load. Then § 7 items 5 to 15; item 16's § 1 pass
-after item 6 (items 1 to 3 are ruled; item 3's pane layout waits on roadmap C9). After § 7,
-§§ 2 to 5.
+**Next action:** `builder/ui-spec.md` § 7 item 5, viewer mode, not yet discussed. Then § 7
+items 6 to 15; item 16's § 1 pass after item 6 (items 1 to 4 are ruled; item 3's pane layout
+waits on roadmap C9). After § 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 item 3, § 6),
+no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 items 3 and 4, § 6),
 the decisions log and this README.
 Example-run state: `examples/queue.md` *Next up*.
 
