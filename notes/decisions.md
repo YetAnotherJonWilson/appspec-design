@@ -139,6 +139,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-03 (later) — The doors card carries no "Question 1" label; the cards' words ruled; an empty-of-running-apps dashboard opens arranging; § 7 item 1 ruled
 - 2026-10-04 — A person chooses their page's background and each app carries its maker's; the landing tour's example page gets a picture background with the apps as panels (mockup 14 replaces 12); the dashboard sharing the picture is drawn, not ruled; four points stay open in roadmap C11
 - 2026-10-06 — § 7 item 2 ruled: "Dashboard" and "Public page" are the names the person sees, "personal page" the design-side name for the whole; the switch sits in the masthead, the status line is the link to the public address; the way back reads "Dashboard"; a person may have no public page, turned off and on from the status line
+- 2026-10-07 — § 7 item 3, the dashboard: the panes' order is the person's, kept as placed; the dashboard always opens on the panes; an app opened alone keeps the page's chrome; one-view panes held for a later version; item 3 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -6935,3 +6936,33 @@ the public page off, the status line reads "Public page · off · nobody can see
 to turn it on stands in place of the apps, and turning it off is done the same way from the status
 line. No settings screen. Where the choice is stored went to item 7; what a visitor sees at the
 address of a person with none stays with item 4.
+
+## 2026-10-07 — § 7 item 3, the dashboard: the panes' order is the person's, kept as placed; the dashboard always opens on the panes; an app opened alone keeps the page's chrome; one-view panes held for a later version; item 3 ruled
+
+Ruled, under `builder/ui-spec.md` § 7 item 3 point 1. The order of the panes on the dashboard is
+set by the person in arrange mode (item 6), whose handles already move an app, and is kept as
+placed: nothing reorders behind the person's back, and a newly placed app goes last. There is no
+automatic order such as most-recently-changed first; that order stays the shelf's, in arrange
+mode, where it was already the starting point. Agreed by the user as proposed.
+
+Point 2, the same day: the dashboard always opens on the panes, never on the app last used. Home
+looks the same every time; opening on the last app would be a second state to get out of, and
+item 1 already lands a returning person on the dashboard to open their app from there. An app
+seen big is opened on purpose, which is point 3's. Agreed by the user as proposed.
+
+Point 3, the same day: an app opened alone sits inside the page's chrome, not full width. Opened
+from its pane, it becomes the only pane and fills the page's body, the masthead kept above it
+with a way back to the dashboard, so the person never loses where they are, as the builder's way
+back keeps it. Full width with no chrome is what a deployed app at its own address already is.
+Agreed by the user as proposed.
+
+Point 4, the same day: a pane may be one view of an app rather than the whole app, but not in
+the first version, which places whole apps only. The case is real (a habit tracker's today view
+without its history), but a one-view pane needs the page to tell the app's bundle which view to
+open and the bundle to drop its own navigation, a contract nothing has specified, and it depends
+on how views are laid out (roadmap C9). Held in § 6. Agreed by the user as proposed. With this
+item 3 is ruled; only the panes' layout stays open, under C9.
+
+### To apply
+
+- `builder/ui-spec.md` § 7 item 3, all four points and the heading; § 6 — done 2026-10-07.

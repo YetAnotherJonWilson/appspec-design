@@ -683,6 +683,9 @@ either.
   discussed and not chosen: an "Undo" offered for a few seconds after a delete; a full undo and
   redo of every change, one step per answer, edit, delete or applied text, with the delete
   confirm then in question.
+- Whether a dashboard pane can be one view of an app rather than the whole app (§ 7 item 3
+  point 4; held here 2026-10-07). Yes in principle; it needs the page to tell the app's bundle
+  which view to open and the bundle to drop its own navigation, and waits on roadmap C9.
 
 ## 7. The personal page — `in progress` (drafted 2026-09-23; reshaped 2026-09-27)
 
@@ -866,11 +869,27 @@ it off is done the same way, from the status line on the public side. There is n
 for it. Where the choice is stored is item 7's; what a visitor sees at the address of a person who
 has none is item 4's.
 
-**3. The dashboard — outline.** Working apps in panes, each a whole app or one of its views,
-run in full as the signed-in person. Open: the layout of the panes (waits on roadmap C9); the
-order of panes; whether the dashboard opens on the panes or on the last app used; what an app
-looks like opened alone (full width, or the page's chrome around it); whether a pane can be one
-view of an app rather than the whole app.
+**3. The dashboard — ruled 2026-10-07 (the panes' layout waits on roadmap C9).** Working apps
+in panes, whole apps in the first version, run in full as the signed-in person. The points gone
+over one by one:
+
+1. The order of the panes — ruled 2026-10-07. The person sets it by arranging (item 6) and it is
+   kept as placed: a pane sits wherever its handle was dragged, nothing reorders behind the
+   person's back, and a newly placed app goes last. No automatic order; most-recently-changed
+   first stays the shelf's order in arrange mode only.
+2. What the dashboard opens on — ruled 2026-10-07. Always the panes, never the app last used:
+   home looks the same every time, and item 1 already lands a returning person on the dashboard
+   to open their app from there. An app seen big is opened on purpose (point 3).
+3. An app opened alone — ruled 2026-10-07. Inside the page's chrome, not full width: opened
+   from its pane, the app becomes the only pane and fills the page's body, with the masthead
+   kept above it and a way back to the dashboard. The person never loses where they are, as the
+   builder's way back keeps it. Full width with no chrome is what a deployed app at its own
+   address is, and that exists already.
+4. A pane as one view of an app — ruled 2026-10-07: yes, but not in the first version, which
+   places whole apps only. The case is real (a habit tracker's today view without its history),
+   but a one-view pane needs the page to tell the bundle which view to open and the bundle to
+   drop its own navigation, a contract nothing has specified, and it depends on how views are
+   laid out (roadmap C9). Held in § 6.
 
 **4. The public page — outline.** The page rendered without a session at an address of its own.
 Only apps that can run in viewer mode can be placed on it (item 6 enforces that when placing),
