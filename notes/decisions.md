@@ -141,6 +141,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-06 — § 7 item 2 ruled: "Dashboard" and "Public page" are the names the person sees, "personal page" the design-side name for the whole; the switch sits in the masthead, the status line is the link to the public address; the way back reads "Dashboard"; a person may have no public page, turned off and on from the status line
 - 2026-10-07 — § 7 item 3, the dashboard: the panes' order is the person's, kept as placed; the dashboard always opens on the panes; an app opened alone keeps the page's chrome; one-view panes held for a later version; item 3 ruled
 - 2026-10-07 (later) — § 7 item 4, the public page: the address is the handle under the wizard's origin with an @; no page at an address is one plain not-found; a signed-in visitor sees what a stranger sees; an app that cannot load is a quiet note in its pane; item 4 ruled
+- 2026-10-08 — § 7 item 5, viewer mode: the page hands the subject to the app as a DID in the frame's address; one bundle everywhere; write controls are left out, not disabled; the page derives which apps qualify; a deployed app's visitor view comes free, unsurfaced; item 5 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7003,3 +7004,40 @@ sees the same note on the public side and learns the reason on the dashboard, wh
 ### To apply
 
 - `builder/ui-spec.md` § 7 item 4, all four points and the heading — done 2026-10-07.
+
+## 2026-10-08 — § 7 item 5, viewer mode: the page hands the subject to the app as a DID in the frame's address; one bundle everywhere; write controls are left out, not disabled; the page derives which apps qualify; a deployed app's visitor view comes free, unsurfaced; item 5 ruled
+
+Ruled, under `builder/ui-spec.md` § 7 item 5 point 1. The public page loads an app's bundle
+with the page owner's DID as a query parameter on the frame's address. An app that finds a DID
+there runs in viewer mode: it reads that person's public records, holds no session and writes
+nothing. With no DID in the address it runs as usual, under whoever is signed in. The bundle is
+the same everywhere, as the author's deployed copy, on a collector's dashboard and on any public
+page; nothing is written into it for one owner. Rejected: a setting baked into the bundle at
+generation, which would mean a bundle per owner. Agreed by the user as proposed.
+
+Point 2, the same day: in viewer mode the app shows what a visitor would see, with write
+controls left out rather than disabled. An app whose views already split by audience (DQ-36
+derives that from who can write) shows its visitor view; an app with one view mixing a list and
+an add form drops the form, and the list lays out as if the form were never there. Rejected:
+disabled controls, since a grayed-out form on someone else's page invites a click that goes
+nowhere and a visitor can do nothing to enable it. A view left empty once writes are gone is
+point 3's concern. Agreed by the user as proposed.
+
+Point 3, the same day: which apps qualify is derived from the AppSpec by the page, not
+declared. An app qualifies when, with its writes dropped, at least one view still shows
+something, and every read it keeps is of public data, the owner's own public records or public
+data from elsewhere such as a feed; a read that needs a session, for private or permissioned
+data, disqualifies it. Rejected: an author-set switch, which would drift from what the app
+does. Arrange mode refusing the placement and saying why is item 6's, already ruled. Agreed by
+the user as proposed.
+
+Point 4, the same day: viewer mode outside the page comes for free, and the wizard adds
+nothing for it in the first version. The bundle is the same everywhere and reads the DID from
+its address, so a deployed app opened with a DID in its address runs as that person's visitor
+view and opened without one runs as usual; an author can hand out such a link. Not in the first
+version: a "share a visitor link" button or a mention on the deploy screen. A later story adds
+a button, not a mechanism. Agreed by the user as proposed. With this item 5 is ruled.
+
+### To apply
+
+- `builder/ui-spec.md` § 7 item 5, all four points and the heading — done 2026-10-08.

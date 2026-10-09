@@ -12,9 +12,11 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-10-07._
 
-**Next action:** `builder/ui-spec.md` § 7 item 5, viewer mode, not yet discussed. Then § 7
-items 6 to 15; item 16's § 1 pass after item 6 (items 1 to 4 are ruled; item 3's pane layout
-waits on roadmap C9). After § 7, §§ 2 to 5.
+**Next action:** `builder/ui-spec.md` § 7 item 5, viewer mode, four open points taken one at a
+time; a proposal for the first (the page hands the subject to the app as a query parameter on
+the frame's address, DID present meaning viewer mode) was put to the user and not yet answered.
+Then § 7 items 6 to 15; item 16's § 1 pass after item 6 (items 1 to 4 are ruled; item 3's pane
+layout waits on roadmap C9). After § 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
 no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 items 3 and 4, § 6),

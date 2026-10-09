@@ -920,16 +920,41 @@ over one by one:
    and no button, since a visitor can do nothing about it; the other panes are unaffected. The
    owner sees the same note on the public side and learns the reason on the dashboard (item 15).
 
-**5. Viewer mode — not discussed.** An app running with no session and no writes, for a subject
+**5. Viewer mode — ruled 2026-10-08.** An app running with no session and no writes, for a subject
 the page hands it when it loads, so the bundle is generated once and never carries a DID of its
 own. The same bundle runs as a deployed app under its author, on the dashboard under the
-collector's session, and on the public page for whichever owner the page names. Open: how the
-page hands the subject to the app (a setting the bundle reads from the page that loads it is the
-lean, not decided); what each component does when writes are gone (hidden, disabled, or shown
-as a visitor would see it, which § 1's DQ-36 audience rule already partly answers); which apps
-qualify (those whose reads are all public, and whether the AppSpec declares that or the page
-derives it); whether viewer mode is also useful outside the page, as a deployed app's visitor
-view.
+collector's session, and on the public page for whichever owner the page names. The points gone
+over one by one:
+
+1. How the page hands the subject to the app — ruled 2026-10-08. As a query parameter on the
+   frame's address: the public page loads the app's bundle with the owner's DID in the address,
+   and the app, finding a DID there, runs in viewer mode, reading that person's public records
+   with no session and no writes. With no DID in the address the app runs as usual, under
+   whoever is signed in. The bundle itself is the same everywhere; nothing is written into it
+   for one page or one person. Rejected: a setting baked into the bundle at generation, which
+   would make a bundle per owner.
+2. What each component does when writes are gone — ruled 2026-10-08. The app shows what a
+   visitor would see: write controls are left out, not disabled. An app whose views already
+   split by audience (§ 1's DQ-36 rule derives that from who can write) shows its visitor view.
+   An app with one view that mixes a list with an add form drops the form, and the list lays
+   out as if the form were never there. Rejected: disabled controls, since a grayed-out form on
+   someone else's page invites a click that goes nowhere and a visitor can do nothing to enable
+   it. A view left with nothing to show once writes are gone is point 3's concern.
+3. Which apps qualify — ruled 2026-10-08. The page works it out from the AppSpec; nothing is
+   declared. An app qualifies when, with its writes dropped, at least one view still shows
+   something, and every read it keeps is of public data: the owner's own public records, or
+   public data from elsewhere such as a feed. A read that needs a session, for private or
+   permissioned data, disqualifies it. The AppSpec already says what each component reads and
+   writes, so the page can tell. Rejected: an author-set "fine for the public page" switch,
+   which would drift from what the app does. Where the answer shows is item 6's: arrange mode
+   refuses the placement and says why.
+4. Viewer mode outside the page — ruled 2026-10-08. It comes for free and the wizard adds
+   nothing for it in the first version. Since the bundle is the same everywhere and reads the
+   DID from its address, a deployed app opened with a DID in its address runs as that person's
+   visitor view, and opened without one runs as usual; an author can hand out such a link. Not
+   in the first version: anything in the wizard that offers it, a "share a visitor link" button
+   or a mention on the deploy screen. A later story that wants it adds a button, not a
+   mechanism.
 
 **6. Arrange mode: choosing and placing apps — outline.** Where a person composes both
 arrangements from everything they have: one tile per app, own built apps and collected ones

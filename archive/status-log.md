@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-07 — § 7 items 3 and 4 ruled: the dashboard and the public page
+
+Eight points put to the user one at a time, brief by request, each agreed as proposed. The
+dashboard (item 3): panes stay in the order the person placed them, a new one last; the
+dashboard always opens on the panes; an app opened alone fills the body inside the page's
+chrome with a way back; a one-view pane is yes in principle but not in the first version, held
+in § 6 and waiting on C9. The public page (item 4): the address is the handle under the wizard's
+origin with an @ (`starting.place/@maya.bsky.social`), keyed by the DID since handles change;
+no page at an address is one plain not-found whatever the cause; a signed-in visitor sees what
+a stranger sees; an app that cannot load keeps its pane with a quiet "couldn't load" note. The
+user asked where the handle comes from (the account, via the DID) and what a signed-in visitor
+seeing more would mean (an app on Maya's page reading Jon's repo too, left for later). Two
+decisions entries with index lines. Flow, schema and example-run state untouched. Next: item 5,
+viewer mode; its first point's proposal is on the table. Uncommitted, for the user.
+
 ### 2026-10-06 — § 7 item 2 ruled: the names, the switch, and an optional public page
 
 The user asked first whether the last session had wrapped up (it had) and where "personal page"
