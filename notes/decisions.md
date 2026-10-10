@@ -142,6 +142,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-07 — § 7 item 3, the dashboard: the panes' order is the person's, kept as placed; the dashboard always opens on the panes; an app opened alone keeps the page's chrome; one-view panes held for a later version; item 3 ruled
 - 2026-10-07 (later) — § 7 item 4, the public page: the address is the handle under the wizard's origin with an @; no page at an address is one plain not-found; a signed-in visitor sees what a stranger sees; an app that cannot load is a quiet note in its pane; item 4 ruled
 - 2026-10-08 — § 7 item 5, viewer mode: the page hands the subject to the app as a DID in the frame's address; one bundle everywhere; write controls are left out, not disabled; the page derives which apps qualify; a deployed app's visitor view comes free, unsurfaced; item 5 ruled
+- 2026-10-09 — § 7 item 6, arrange mode: one mode for both pages, working on whichever the switch shows; own and collected tiles told apart by their controls; most recently changed first; an app that cannot run in viewer mode is dimmed on the public page's shelf with the reason; changes held until Done, leaving mid-arrange asks save, discard or cancel; Generate always puts the app on the dashboard, deploy and download are extras; item 6 ruled
+- 2026-10-09 (later) — § 7 item 16 applied: § 1 reworded to the page's shape in one pass (landing, sign-in, the gallery as arrange mode, Generate, the header menu, the strategy doc's identity sentence); the framing and name cards over the muted workspace on every path, ruled; item 16 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7041,3 +7043,79 @@ a button, not a mechanism. Agreed by the user as proposed. With this item 5 is r
 ### To apply
 
 - `builder/ui-spec.md` § 7 item 5, all four points and the heading — done 2026-10-08.
+
+## 2026-10-09 — § 7 item 6, arrange mode: one mode for both pages, working on whichever the switch shows; own and collected tiles told apart by their controls; most recently changed first; an app that cannot run in viewer mode is dimmed on the public page's shelf with the reason; changes held until Done, leaving mid-arrange asks save, discard or cancel; Generate always puts the app on the dashboard, deploy and download are extras; item 6 ruled
+
+Ruled, under `builder/ui-spec.md` § 7 item 6 point 1. One arrange mode serves both
+arrangements. The Arrange button works on whichever page the masthead switch shows, and the
+shelf holds the same pool either way: New app, Open a file, every app of the person's not on
+that page, and the way into the library. To arrange the other page the person flips the
+switch. Rejected: an arrange mode per page, two shelves over one pool. Agreed by the user as
+proposed.
+
+Point 2, the same day: own and collected apps are told apart by what the tile carries, not by
+a label or a section. An own app's tile has "Edit in builder" and the delete ×; a collected
+app's tile has the author's handle under its name, the pin switch and "make my own copy in the
+builder". The shelf stays one list. Rejected: two shelves or two sections; a "collected" badge
+that repeats what the controls already show. Agreed by the user as proposed.
+
+Point 3, the same day: tiles are ordered most recently changed first, as the gallery did, with
+New app and Open a file fixed at the front and the way into the library fixed at the end.
+"Changed" is the last builder edit or, for a collected app, the last collect or pin. No sorting
+controls in the first version. Rejected: alphabetical, which hides the app just worked on; own
+apps before collected, which splits one list by a difference the tiles already show. Agreed by
+the user as proposed.
+
+Point 4, the same day: an app that cannot run in viewer mode stays on the shelf while the
+public page is being arranged, dimmed, and dragging it onto the page does not take. Hovering or
+tapping the tile shows a short reason naming the read that needs the person signed in, from the
+same check item 5 point 3 describes. Rejected: hiding the tile; letting it drop and then
+failing. Agreed by the user as proposed.
+
+Point 5, the same day, raised by the user when point 1 left it open: changes are held until
+Done, which saves the page's arrangement and leaves arrange mode. Leaving any other way, by
+flipping the masthead switch, by the builder link on an app's bar, or by closing the tab, first
+asks "save your changes and continue", "continue without saving changes" or "cancel"; with
+nothing changed, nothing is asked. The user proposed the three-way question for the switch;
+the hold-until-Done rule it rests on, and the other ways of leaving, were proposed back and
+agreed. Rejected: saving each move as it happens, which shows a half-finished rearrangement on
+the public page and leaves Done nothing to mean. Agreed by the user as proposed.
+
+Point 6, the same day, found in item 16's list as reopened under item 6 and missing from item
+6's own open list: Generate always builds the app and puts it on the dashboard, the default
+outcome with no choice asked and no public address needed. The generate dialog's "what to
+produce" question becomes two optional extras, deploy to an address under the wizard's origin
+and a source download. The finished card says "On your dashboard" with a link opening the
+dashboard with the app in view, plus the deployed address when there is one. Update stays, and
+also refreshes the dashboard copy. Rejected: a dialog choosing between page and deploy, since
+the page is where every built app lives and deploy is an addition. Agreed by the user as
+proposed. With this item 6 is ruled.
+
+### To apply
+
+- `builder/ui-spec.md` § 7 item 6, all six points and the heading — done 2026-10-09.
+- `builder/ui-spec.md` § 1 items 7 and 11, the generate dialog and the finished card — done
+  2026-10-09 in item 16's pass.
+
+## 2026-10-09 (later) — § 7 item 16 applied: § 1 reworded to the page's shape in one pass; item 16 ruled
+
+An application, with one ruling at its end. Items 1 and 6 of § 7
+being ruled, the six points item 16 listed were applied to `builder/ui-spec.md` § 1 on
+2026-10-09: the landing (item 1) rewritten to the example page, the tour and the opening
+card's two doors; sign-in (item 2) reached by door, landing on the dashboard, arrange mode or
+the builder as § 7 item 1 rules; the gallery (item 3) rewritten as arrange mode's shelf; the
+finished card and After Generate (items 7 and 11) to item 6 point 6; the project picker
+dropped from the header menu and the way back named; the strategy doc's identity model given
+one sentence on when a deployed app's entity is used and when viewer mode is. Items 9, 13,
+15, 17 and 18 reworded where they named the gallery or the opening question's card. The one
+reading the pass made, first written as assumed and then ruled the same day when the user
+asked what it meant and agreed: the framing and name-and-kind cards sit over the muted
+workspace on every path, the signed-in app door included, since § 7 item 1 point 2 has the
+builder open straight away; scenario F of mockup 09 drew them over the muted gallery, which no
+longer exists as a screen. Item 16 is marked ruled; § 1 stays settled.
+
+### To apply
+
+- `builder/ui-spec.md` § 1, § 7 item 16, Appendix B rows 1 to 3 and 11 and the `ui-06` row —
+  done 2026-10-09.
+- `~/.claude/plans/wizard-strategy/app-wizard-positioning.md`, identity model — done 2026-10-09.

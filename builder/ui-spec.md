@@ -26,86 +26,99 @@ each ruling was reached is in `notes/decisions.md` (the Browser UI entries, 2026
 and `archive/status-log.md` (2026-09-12, second session). Where each item is drawn, and which
 mockup is current for it, is Appendix B. Rewritten in this form 2026-09-18; the
 list of items was drafted the same day and checked by the user on 2026-09-19; item 21 was
-added 2026-09-26. Settled 2026-09-26 with every item _ruled_.
+added 2026-09-26. Settled 2026-09-26 with every item _ruled_. Reworded 2026-10-09 in § 7 item
+16's pass to the personal page's shape: the landing, sign-in, the gallery (now arrange mode),
+Generate and the header menu; where § 7 holds the ruling, the item points to it.
 
 **Across every screen.** The app's whole state is the AppSpec; there is no separate answer
 document. Answers are nodes in it and a requirement points at the answers it came from. The
 header carries the app name at the left, with the saved mark beside it (item 10), and, at the
 right, the signed-in handle (or a sign-in button), the name of the current workflow with its
-button (item 16), and a hamburger menu holding the project picker, save to PDS, export and open a file. For a person who continued
-without signing in, the project picker and save to PDS are disabled, with a short text on hover
-saying that these need a sign-in; export and open a file work as normal. Assumed, not ruled: on a touch screen, where
-there is no hover, the same text is reachable by tapping the disabled entry. The way back from the
-builder to the personal page, which the header carries, is § 7 item 1.
+button (item 16), and a hamburger menu holding save to PDS, export, open a file and "Edit as
+text" (item 8). For a person who continued without signing in, save to PDS is disabled, with a
+short text on hover saying that it needs a sign-in; the rest work as normal. Assumed, not ruled:
+on a touch screen, where there is no hover, the same text is reachable by tapping the disabled
+entry. The way back from the builder to the page sits at the header's far left, before the app
+name, and reads "Dashboard" (§ 7 item 1 point 3); it is the one door back, and the menu holds no
+project picker. A person who continued without signing in has no page and sees no way back.
 
 ### Screens
 
 For each: what is on it, how you get there, what you can do there, how you leave.
 
-**1. Landing: a tour of the workspace, then the opening question — ruled.** Drawn in
-`mockups/ui-08-landing-tour.html`. The first screen for anyone not signed in is the workspace
-itself (item 4), muted, at desktop width, holding a small example app. The header shows the
-tool's name in place of an app name, with Sign in and a "Get started building" button at the
-right. A tour of about half a minute lights one part of the page at a time with a caption beside
-it, in this order: the app preview (a phone running the example app), the components column (a
-component slides into the preview), the person's repo (arrows carry data to the components),
-the appview, then answers and requirements (an answer appears and its requirements follow);
-then answers stay lit while the data and the components light again with their lines; then
-everything lights at once. The picture then dims and the opening question comes up centered over
-it: "What would you like to build?", labeled "Question 1", with a placeholder that rotates
-through example sentences. "Get started building" jumps to the question from any scene and fades
-out once the question shows. Answering leads to sign-in (item 2) with the answer held. A
-returning person skips the question by signing in from the header button or the link in the
-card. A person holding an exported AppSpec file skips it by the card's second link, "Have an
-AppSpec file? Open it.", in the same fine print as "Sign in to skip this" (item 9). A person who arrives already signed in never sees this screen; they land on the gallery
-(item 3). A person who is not signed in but whose browser holds an app from an earlier visit
-does not see it either: the sign-in card comes up at once over their saved app (item 2). The
-captions' words are as drawn. Assumed, not ruled: the tour plays every time a person who is
-not signed in and has no app in the browser arrives. Rejected: the question ringed by example-app pictures
-(`mockups/ui-06-landing.html` screen 1, the earlier ruling); a pitch page with a sign-in card;
-landing in the empty workspace; landing on the most recent unfinished app.
+**1. Landing: a tour of an example page, then the opening card — ruled (reshaped 2026-09-28
+under § 7 item 1).** Drawn in `mockups/ui-14-landing-picture-background.html`. The first screen
+for anyone not signed in is an example person's public page, with the header showing the tool's
+name in place of an app name and Sign in at the right. A tour, moved by arrows at the sides of
+the screen or on the keyboard with dots in the header showing where the person is, shows the
+page, its dashboard as well as the public side, and how one app was made; the scenes, their
+words and the example apps are § 7 item 1 points 6 to 9. The tour ends on the opening card, a
+choice of two doors, not a question: "Where would you like to begin?", then "Build my page from
+existing apps" and "Create an app", the app door with the hint "Put it on your page, or
+download it and deploy it elsewhere". The page door opens the sign-in card (item 2) without
+"Continue without signing in", and after sign-in the dashboard opens in arrange mode with the
+library open. The app door opens the text card "What would you like to build?", labeled
+Question 1 with a placeholder that rotates through example sentences, then the sign-in card with
+"Continue without signing in" kept, then the builder. The card's fine print reads "Already have
+a page or an app? Sign in. Saved an app as a file? Open it here.": the first link opens the
+sign-in card and lands on the dashboard, the second takes an exported AppSpec file (item 9).
+The words of the doors card and the text card are ruled as drawn (§ 7 item 1). A person who
+arrives already signed in never sees this screen; they land on the dashboard (§ 7 item 1). A
+person who is not signed in but whose browser holds an app from an earlier visit does not see
+it either: the sign-in card comes up at once over their saved app (item 2). The footer line on
+every public page is the door for a stranger arriving at someone's page (§ 7 item 1). Assumed,
+not ruled: the tour plays every time a person who is not signed in and has no app in the
+browser arrives. Rejected: the tour of the workspace with the opening question over it
+(`mockups/ui-08-landing-tour.html`, the ruling of 2026-09-19 to 2026-09-26, kept for borrowing);
+the question ringed by example-app pictures (`mockups/ui-06-landing.html` screen 1); a pitch
+page with a sign-in card; landing in the empty workspace; landing on the most recent unfinished
+app; a tour that changes scenes by itself.
 
-**2. Sign-in — ruled.** Reached as step 2 after the opening question, at once from the
-landing header's Sign in or the question card's "Sign in to skip this", or first thing for a
-person who is not signed in and whose browser holds an app from an earlier visit. One card, in the place
-and style of the opening question's card, adapted from the old builder's login dialog; drawn as
-scene 9 of `mockups/ui-08-landing-tour.html`, the scene after the question, with scenario G of
-mockup 09 framing the same scene and step 2 of mockups 05 and 06 reworded to match. Scenes 9
-to 11 are accepted as drawn, words included.
+**2. Sign-in — ruled.** Reached from the opening card's two doors (item 1): behind the page
+door without "Continue without signing in", behind the app door after the text card and with
+it; at once from the header's Sign in or the card's fine print "Already have a page or an app?
+Sign in."; or first thing for a person who is not signed in and whose browser holds an app from
+an earlier visit. One card, in the place and style of the opening card, adapted from the old
+builder's login dialog; the two cards are drawn in scene 9 of
+`mockups/ui-14-landing-picture-background.html`, and the failure states and what follows in
+scene 9 of `mockups/ui-08-landing-tour.html`, with scenario G of mockup 09 framing the same
+scene. On both cards the line under the heading is larger and brighter than fine print.
 
-The card. Heading: "Sign in to save your app in your own repo." One-line hint:
+The app door's card. Heading: "Sign in to save your app in your own repo." One-line hint:
 "Or continue without signing in, and your app is saved locally in this browser's storage." One
 box, labeled "Your handle", since a handle is all sign-in needs; the PDS-address wording is
 dropped. Under the box: "New to atproto? Make an account first." (cut to this 2026-10-03).
 Bottom row: a lone ← at the left, for rewording the opening answer
 before signing in, then "Continue without signing in" and Sign in. Nothing above the heading.
-The answer from the landing page is not repeated on the card; it sits in Answers behind.
+The answer from the text card is not repeated on the card; it sits in Answers behind.
 "Continue without signing in" stays: potential users of the old builder liked it very much,
 and the app is then kept in the browser's local storage as the old builder does.
 
-Behind the card, the move from the question to sign-in changes nothing in
-the layout. The tour's cyan region borders go, since no region is lit at rest in the working
-page; the demo app's content leaves the muted workspace; the answer just given appears in
-Answers marked as waiting; the other regions show their empty notes; the App Preview shows the
-new app at tablet width with only its own Log in button in the top right.
+The page door's card. Heading: "Sign in to build your page." Line under it: "Your page lives
+in your own repo, so it starts with a sign-in." The same box and the same line under it; the
+bottom row holds the ← and Sign in only (§ 7 item 1 point 4).
+
+Behind the card, the example page stays, muted.
 
 The three failure cases: a handle that does not resolve, a refused approval
 on the PDS, and a failed return from the PDS each bring the same card back with one plain
 sentence under the box saying what went wrong, the handle still in the box, ready to retry or
 to continue without signing in; the answer stays in Answers (scene 9's states).
 
-What follows. After sign-in, a person who answered the opening question is
-asked the framing question and the name-and-kind question (item 15) before the gallery opens,
-as scenario F of `mockups/ui-09-question-cards.html`. "Sign in to skip this" and the header's
-Sign in open the same card with Answers empty, and after sign-in that person lands on the
-gallery (item 3). "Continue without signing in" stays in the workspace: the same two questions
-follow as centered cards over the same muted workspace, the answer already in Answers, then the
-dialog card moves beside a region for the first real question (scenes 10 and 11 of mockup 08).
-This rules nothing about where the signed-in path lands after those two questions (item 3's
-open point).
+What follows. After sign-in through the app door the builder opens straight away, never
+through the dashboard (§ 7 item 1 point 2), and the framing question and the name-and-kind
+question (item 15) are asked first, as centered cards over the muted workspace, the held answer
+in Answers; then the dialog card moves beside a region for the first real question. "Continue
+without signing in" leads to the same two cards in the same place (scenes 10 and 11 of mockup
+08). After sign-in through the page door the dashboard opens in arrange mode with the library
+open; after sign-in from the fine print or the header the dashboard opens, and the person opens
+their app from its tile (§ 7 item 1). Ruled 2026-10-09: the signed-in app-door path's two
+cards sit over the muted workspace as the other path's do, since the builder opens at once;
+scenario F of `mockups/ui-09-question-cards.html`, which drew them over the muted gallery, is
+read as over the workspace.
 
-A person who continued without signing in sees no gallery: the header shows Sign in in place
-of the handle, and the menu's project picker and save to PDS are disabled (see *Across every
+A person who continued without signing in has no page: the header shows Sign in in place
+of the handle and no way back, and the menu's save to PDS is disabled (see *Across every
 screen*).
 
 A returning visitor with an app in the browser. When a person who is not signed in arrives and
@@ -114,38 +127,39 @@ once over the muted workspace, with the saved app showing behind it in place of 
 notes. The hint reads, for this case, "Or continue without signing in, and keep working on
 the app saved in this browser." "Continue without signing in" opens the workspace on that app
 with no framing or name cards, since both were answered on the earlier visit. Sign in moves the
-app to the repo as below, and the gallery opens with it as a tile.
+app to the repo as below, and the dashboard opens with it among the person's apps.
 
 When that person signs in later, the app kept in the browser is saved to the repo at once, with
-no warning, and the browser copy is cleared; the gallery then opens with it as a tile alongside
-any apps already in the repo, never in place of one. Rejected: the old builder's way, which
+no warning, and the browser copy is cleared; the dashboard then opens with it as a tile on
+arrange mode's shelf (item 3) alongside any apps already in the repo, never in place of one; it
+is not on the dashboard itself, since Generate puts an app there (item 11) and needs a sign-in.
+Rejected: the old builder's way, which
 keeps the browser project where it is and shows the repo's projects with an "unsaved changes"
 warning, leaving the save to the person.
 
-**3. Gallery — ruled.** Drawn as screen 3 of `mockups/ui-06-landing.html` (wireframe D2 of
-`mockups/ui-05-landing-login.html`). Shown after sign-in, and the home of anyone who arrives
-signed in; the landing tour is never shown to them. The header menu's project picker opens this
-screen. One tile per app, each with a thumbnail of its diagram and a "Last saved …" line; New
-app is always the first tile, and the rest follow in order of when they were last changed,
-most recent first. Clicking a tile opens the workspace for that app. A small × on a tile
-deletes the app after a confirm. Renaming happens in the workspace, since the name is an answer
-(items 15 and 17). Copying an app is not in the first version. "Open a file" follows the New app
-tile: it takes an exported AppSpec file (item 9) and opens the workspace on it as a new app in
-the repo, saved at once (item 10). It is a tile in the same style as New app; not drawn.
-The gallery is the home of a signed-in person until the personal page (§ 7) is built; then it
-becomes the arrange mode of that page (§ 7 item 6) and everything ruled here carries over. A
-tile made from someone else's document is § 7 item 11.
+**3. The gallery, now arrange mode — ruled (carried into § 7 item 6, 2026-10-09).** The
+gallery of `mockups/ui-06-landing.html` screen 3 is the dashboard's arrange mode, § 7 item 6,
+drawn as form A of `mockups/ui-13-dashboard-modes.html`; it is reached by the Arrange button
+in the wizard's header, not by a project picker, and the way back from the builder opens the
+dashboard (§ 7 item 1 point 3). What was ruled here carries over: one tile per app on the
+shelf, each with a thumbnail of its diagram and a "Last saved …" line; New app is always the
+first tile and "Open a file" the second, the person's apps follow in order of when they were
+last changed, most recent first, and the way into the library ends the list (§ 7 item 6 point
+3). Clicking an own app's tile, or its "Edit in builder", opens the builder for that app; a
+small × on the tile deletes the app after a confirm, kept apart from the × on an app's bar on
+the page, which only takes it off the page. Renaming happens in the workspace, since the name
+is an answer (items 15 and 17). Copying an own app is not in the first version. "Open a file"
+takes an exported AppSpec file (item 9) and opens the builder on it as a new app in the repo,
+saved at once (item 10). A tile made from someone else's document is § 7 item 11.
 
-A person with exactly one app in the repo sees the gallery whenever a person with several
-would: it still offers the choice between that app and a new one. A person with no apps never
-sees it empty: a person who came in through the opening question goes straight into the new
-app after the framing and name cards (the cards sit over the muted gallery, and the name card's
-button reads "Open the workspace"); a person who signed in from the header with no apps in the
-repo meets the same two cards at once, as if they had pressed New, and then the workspace.
-Rejected: the gallery opening with the new tile started; an empty gallery with a hint line.
-
-The New tile opens the framing and archetype questions as the same two cards the landing path
-asks on the return from sign-in (item 15).
+A person with no apps, or none that can run, never sees the dashboard empty: it opens already
+arranging, the shelf showing New app, Open a file and the library (§ 7 item 1 point 5). A
+person who came in through the app door goes straight into the builder (item 2) and never
+passes here. The New app tile opens the builder on a new app, with the framing and
+name-and-kind cards first, as the app door's path has them (item 15). Rejected: the gallery
+opening with the new tile started; an empty gallery with a hint line; a project picker in the
+header menu; meeting the two cards at once on signing in with no apps, as if New had been
+pressed (replaced 2026-10-03 by the dashboard already arranging).
 
 **4. Workspace — ruled.** Drawn in `mockups/ui-04-layout-d.html`, a working page. Two regions.
 
@@ -205,6 +219,9 @@ three actions: close, continue in the dialog workflow, continue in the manual wo
 **7. The finished card — ruled.** When the description is complete the last card says so and
 offers three actions: change something (drops into the manual workflow), save everything and
 close the dialogs (the workspace stands alone), or generate. Generate is enabled at the same time.
+Once the app is built (item 11) the card reads "On your dashboard", with a link that opens the
+dashboard with the app in view, and the deployed address with its link when there is one
+(§ 7 item 6 point 6).
 
 **8. The advanced panel — ruled (reopened 2026-09-23).** The AppSpec as text, for a person who
 wants to see the document they are building and change it directly. Opened from the header
@@ -237,9 +254,9 @@ shows it (item 8), not the session ledger or worklist. The file is named after t
 
 Open a file reads such a file back in, through a file picker. It has three doors: the header
 menu's "Open a file", beside Export, live for everyone on every screen that has the menu; the
-gallery's tile after New app (item 3), for a signed-in person; and the opening question card's
-fine print, "Have an AppSpec file? Open it." (item 1), for a person arriving with a file. From
-the card the opening question and the framing and name cards are skipped, since the file answers
+shelf's tile after New app (item 3), for a signed-in person; and the opening card's fine
+print, "Saved an app as a file? Open it here." (item 1), for a person arriving with a file. From
+the card the text card and the framing and name cards are skipped, since the file answers
 them, and the sign-in card (item 2) comes up over the file's app with the returning-visitor
 hint: keep working on this app in the browser, or sign in to save it to a repo. For a signed-in
 person the file opens as a new app in the repo, from any door, and is saved at once (item 10).
@@ -274,22 +291,28 @@ done are § 3 item 5. Not drawn.
 
 **11. After Generate — ruled.** The button is ruled (item 4). Clicking it when enabled opens a
 modal, the generate dialog, in the manner of the old builder's confirm. It asks the old builder's
-Generate questions, a description and an author (the app name is already the first answer), and
-one new one: what to produce, a running app at an address under the wizard's origin, a source
-download as the old builder made, or both. It then lists what will happen: the lexicons that will
-be published, named one by one, the deploy, the download; and a single button starts it. Lexicons
+Generate questions, a description and an author (the app name is already the first answer).
+Generate always builds the app and puts it on the person's dashboard: that is its outcome, with
+no choice asked and no public address needed (§ 7 item 6 point 6). Two optional extras are
+ticked on or off: deploy to an address under the wizard's origin, and a source download as the
+old builder made. The dialog then lists what will happen: the lexicons that will be published,
+named one by one, the build, the deploy, the download; and a single button starts it. Lexicons
 are published as part of generating, as the old builder did, so the list doubles as the confirm.
-When the app is deployed the same modal shows progress step by step, since a deploy can take
-time; a download alone needs no progress of its own, the browser's download UI handles it. When
-a deploy finishes the modal shows the app's address with an open link; the finished card (item 7)
-shows the same address and link from then on, and the gallery tile (item 3) gains it too. The
-personal page (§ 7) shows the app once it is built.
+The same modal shows progress step by step, since a build or deploy can take time; a download
+needs no progress of its own, the browser's download UI handles it. When it finishes the modal
+reads "On your dashboard" with a link that opens the dashboard with the app in view, and the
+deployed address with its open link when there is one; the finished card (item 7) shows the
+same from then on, and the app's tile in arrange mode (item 3) gains the address too. Rejected:
+a dialog that makes the person choose between the page and a deploy, since the page is where
+every built app lives and deploy is an addition, not an alternative.
 
-Once an app is deployed the button reads Update. Updating replaces the deployed version; the old
-one is not kept. A change that would break the records people have already written, such as a
-removed or retyped field, is warned about in the generate dialog before the person confirms.
+Once an app is built the button reads Update. Updating replaces the dashboard copy and, if the
+app is deployed, the deployed version; the old one is not kept. A change that would break the
+records people have already written, such as a removed or retyped field, is warned about in the
+generate dialog before the person confirms.
 Assumed, not ruled: the author defaults to the signed-in handle; a person who continued without
-signing in can download but not deploy, since a deployed app runs as its author's entity (§ 7);
+signing in can download only, since the dashboard needs a sign-in and a deployed app runs as its
+author's entity (§ 7);
 what the warning about breaking records checks against is the last generated AppSpec. Failures,
 the deploy service or the lexicon publish failing, are item 13's.
 
@@ -329,10 +352,10 @@ elements; none adds an element of its own. Drawn, for the two new elements, in
   the same way and is never asked. No dialog of the wizard's own, since browsers allow none there.
 - An app that cannot be opened, whether the record is missing, over the size limit (item 10),
   malformed, or from a newer version than this wizard reads, or a file that is not an AppSpec:
-  the workspace does not open. From the gallery (item 3) the tile shows the reason in place and,
-  for a repo record, Download as-is, so nothing is lost; its × still deletes. A file that will
-  not open shows the reason in place wherever it was opened from, the menu entry, the gallery
-  tile or the opening card's link (item 9), and the app already open is untouched.
+  the workspace does not open. On arrange mode's shelf (item 3) the tile shows the reason in
+  place and, for a repo record, Download as-is, so nothing is lost; its × still deletes. A file
+  that will not open shows the reason in place wherever it was opened from, the menu entry, the
+  shelf tile or the opening card's link (item 9), and the app already open is untouched.
 - A deploy or lexicon publish failing partway (item 11): the generate dialog's step list shows
   the failed step with the reason as returned, the steps before it as done, and offers Retry,
   which resumes from the failed step and leaves the steps before it done, and Close. Lexicons already published stay published and are listed as such
@@ -415,13 +438,13 @@ card is drawn.
 A question about an item that does not exist yet sits beside the column
 the item will land in (data for "is this a thing you keep several of?", answers for a further
 intent). The two questions that come before any item — the framing question (T0, advisory) and
-the archetype with the app's name (T1) — are asked on the return from sign-in, before the
-gallery opens, for a person who came in through the landing page's opening question (item 1).
-Drawn as scenario F of `mockups/ui-09-question-cards.html`: a centered card over the muted
-gallery, the held answer shown on both cards, no workflow chrome, the framing question
-skippable and the name-and-kind card not. A signed-in person who starts a new app from the
-gallery's New tile meets the same two cards in the same place, over the muted gallery, with no
-held answer shown since no opening question was asked. A person who
+the archetype with the app's name (T1) — are asked when the builder opens, before any other
+card, for a person who came in through the app door (item 1). Drawn as scenario F of
+`mockups/ui-09-question-cards.html`: a centered card, the held answer shown on both cards, no
+workflow chrome, the framing question skippable and the name-and-kind card not; drawn over the
+muted gallery, ruled 2026-10-09 as over the muted workspace on every path (item 2). A signed-in person who starts a
+new app from arrange mode's New app tile meets the same two cards in the same place, with no
+held answer shown since no text card was asked. A person who
 continued without signing in (item 2) meets the same two cards centered over the muted
 workspace, the answer already in Answers and not repeated on the card.
 
@@ -458,7 +481,7 @@ or view is edited in the diagram (item 4); a data type is edited in a form opene
 it in the diagram, never as text in place, since its fields, kinds and network lexicon need a
 form. The same forms serve the paused dialog and the manual workflow. The first answer, the
 opening question, is an answer node like any other and changes the same way; a person whose
-idea changed wholesale starts a new app from the gallery (item 3); it is never deleted (item 18). What the engine does with
+idea changed wholesale starts a new app from arrange mode's New app tile (item 3); it is never deleted (item 18). What the engine does with
 items derived from the changed one (re-ask, re-derive, mark incomplete) is § 3 item 3. Rejected:
 the first answer as read-only.
 
@@ -466,7 +489,7 @@ the first answer as read-only.
 on hover, in the manual workflow or the paused dialog, on an answer or requirement card in the
 left box, on a component tile or view tab in the diagram, and in the data type's form. It is the
 slot's × of item 4 applied to every item. There is no delete inside a dialog card, since a card
-is either unanswered or being replaced. The gallery's always-visible × (item 3) stays as drawn.
+is either unanswered or being replaced. The shelf tile's always-visible × (item 3) stays as drawn.
 Every deletion asks inline before it happens, Remove / Keep, so a stray click removes nothing;
 the confirm names what will be left incomplete when there is anything.
 
@@ -720,8 +743,8 @@ a session on the dashboard and through a supplied subject on the public page. Ap
 elsewhere are not on the page. A collected app runs as the person who collected it, writing to
 their repo, with no address or handle of its own; the author's deployed copy is untouched.
 
-The gallery (§ 1 item 3) becomes the dashboard's arrange mode (item 6), and the gallery's ruled
-behaviors carry over with it.
+The gallery (§ 1 item 3) is the dashboard's arrange mode (item 6), and the gallery's ruled
+behaviors carried over with it (2026-10-09).
 
 **1. Home and the builder — ruled 2026-10-03.** The dashboard is what a signed-in person lands on, and
 the landing tour is never shown to them. The builder opens from the arrange mode (item 6): from
@@ -761,8 +784,8 @@ ruled 2026-10-03 as drawn. On the two sign-in cards the line under the heading i
 brighter than fine print, and the line under the box is as § 1 item 2 now has it; the page
 door's card's own words, "Sign in to build your page." and "Your page lives in your own repo,
 so it starts with a sign-in.", are ruled as drawn the same day. Ruled 2026-10-03: the doors card carries no "Question 1" label, since
-a door is not an answer. Points 1, 2 and 4 below are closed by this; § 1 items 1 and 2's text
-follows in item 16's pass.
+a door is not an answer. Points 1, 2 and 4 below are closed by this; § 1 items 1 and 2 were
+reworded to it 2026-10-09 (item 16).
 
 The points gone over one by one, all closed:
 
@@ -782,7 +805,7 @@ The points gone over one by one, all closed:
    The label reads "Dashboard" (item 2, ruled 2026-10-06). Going back needs no confirm and loses nothing, since saving is automatic (§ 1 item
    10). A person who continued without signing in has no page and sees no arrow or label. The
    header menu's project picker is dropped: the arrow is the one door back, and the menu keeps
-   Save to PDS, Export and Open a file (§ 1's text follows in item 16's pass). Drawn in
+   Save to PDS, Export and Open a file (§ 1 reworded 2026-10-09, item 16). Drawn in
    `mockups/ui-04-layout-d.html`, with a knob for the label's wording.
 4. Whether sign-in is required — ruled 2026-09-28 (later): required for the page, optional for
    an app; "Continue without signing in" stays on the sign-in card behind the app door only,
@@ -956,7 +979,7 @@ over one by one:
    or a mention on the deploy screen. A later story that wants it adds a button, not a
    mechanism.
 
-**6. Arrange mode: choosing and placing apps — outline.** Where a person composes both
+**6. Arrange mode: choosing and placing apps — ruled 2026-10-09.** Where a person composes both
 arrangements from everything they have: one tile per app, own built apps and collected ones
 alike, each placeable on the dashboard, the public page, both, or neither. New app and Open a
 file are tiles here, as they were in the gallery. An own app's tile carries "Edit in builder"
@@ -973,12 +996,51 @@ per page, which could say which apps show but not where. As drawn and not ruled:
 place and its words (Arrange, Done); the controls in the wizard's dark style, not the page's
 look; the public page arranged the same way, one arrangement at a time, by the masthead's
 switch; taking an app off a page (the × on a bar) kept apart from deleting it (the × on a shelf
-tile); an app with private data refused on the public page.
+tile); an app with private data refused on the public page. The points gone over one by one:
 
-Open: whether one arrange mode
-serves both arrangements or each has its own; how own and collected apps are told apart; the
-order of tiles (the gallery's most-recently-changed first is the starting point); what an app
-that cannot run in viewer mode shows when the person tries to place it on the public page.
+1. One arrange mode or two — ruled 2026-10-09. One. The Arrange button works on whichever
+   page the masthead switch (item 2) shows, and the shelf holds the same pool either way:
+   New app, Open a file, every app of the person's not on that page, and the way into the
+   library. To arrange the other page the person flips the switch; what that does to changes
+   in hand is point 5's. Rejected: an arrange mode per page, two shelves over one pool.
+2. How own and collected apps are told apart — ruled 2026-10-09. By what the tile carries, not
+   by a label or a section. An own app's tile has "Edit in builder" and the delete ×; a
+   collected app's tile has the author's handle under its name, the pin switch (item 10) and
+   "make my own copy in the builder" (item 11). The shelf stays one list, so the person need
+   not know the difference to find an app. Rejected: two shelves or two sections; a
+   "collected" badge that repeats what the controls already show.
+3. The order of tiles — ruled 2026-10-09. Most recently changed first, as the gallery did,
+   with New app and Open a file fixed at the front and the way into the library fixed at the
+   end. "Changed" is the last time the person edited the app in the builder or, for a
+   collected app, last collected or pinned it. No sorting controls in the first version.
+   Rejected: alphabetical, which hides the app just worked on; own apps before collected,
+   which splits one list by a difference the tiles already show.
+4. An app that cannot run in viewer mode, on the public page — ruled 2026-10-09. Its tile
+   stays on the shelf while the public page is being arranged, dimmed, and dragging it onto
+   the page does not take. Hovering or tapping the dimmed tile shows a short reason in plain
+   words naming the part of the app that needs the person signed in, such as "Reads your
+   private notes, so it can't show on the public page." The reason comes from the check item 5
+   point 3 describes, so it names the actual read. Rejected: hiding the tile, which leaves the
+   person wondering where the app went; letting it drop and then failing, which puts the
+   refusal after the effort.
+5. When changes take effect, and leaving mid-arrange — ruled 2026-10-09. Changes are held
+   until Done, not saved as they happen. Done saves the page's arrangement and leaves arrange
+   mode. Leaving any other way, by flipping the masthead switch, by the builder link on an
+   app's bar, or by closing the tab, first asks what to do with the changes in hand: "save
+   your changes and continue", "continue without saving changes" or "cancel". With nothing
+   changed, nothing is asked. Rejected: saving each move as it happens, which shows a
+   half-finished rearrangement on the public page while the person is still working and
+   leaves Done nothing to mean beyond closing the shelf.
+6. What Generate means for the page — ruled 2026-10-09. Generate always builds the app and
+   puts it on the dashboard: the default outcome, no choice asked, no public address needed.
+   The generate dialog's "what to produce" question (§ 1 item 11) becomes two optional extras,
+   ticked on or off: deploy to an address under the wizard's origin, and a source download.
+   The finished card (§ 1 item 7) says "On your dashboard" with a link that opens the dashboard
+   with the app in view, plus the deployed address when there is one. Once deployed the button
+   reads Update as before, and updating also refreshes the dashboard copy. Rejected: a dialog
+   that makes the person choose between page and deploy, since the page is where every built
+   app lives and deploy is an addition, not an alternative. Applied to § 1 items 7 and 11
+   (2026-10-09, item 16).
 
 **7. Where the arrangements are stored — not discussed.** Both arrangements need to be stored
 somewhere the public page can render from without a server of the wizard's own, and with them
@@ -1067,31 +1129,26 @@ author's PDS is unreachable; a followed update fails to load; the person's own a
 from the builder while placed; a collected app's permission set no longer resolves; a visitor
 opens a public page whose owner's PDS is down.
 
-**16. What changes in § 1 — outline.** § 1 stays settled and its list is not walked again. This
-item holds the six points the page's shape touches, says where each is ruled, and is marked
-_ruled_ when all six are applied to § 1 in one pass, once items 1 and 6 of this section are
-ruled. Until then § 1 and § 7 disagree in these places and § 7 holds the newer statement.
+**16. What changes in § 1 — ruled 2026-10-09.** § 1 stays settled and its list was not walked
+again. The six points the page's shape touched were applied to § 1 in one pass on 2026-10-09,
+once items 1 and 6 of this section were ruled; § 1 and § 7 no longer disagree, and where § 7
+holds the ruling § 1 points to it. What was applied:
 
-- The landing (§ 1 item 1): the tour shows the builder and the opening question asks what to
-  build; the front door is now the page. Reopened under item 1: what a first-time visitor sees,
-  whether the tour shows the page or the builder, whether the opening question stays, and what
-  door a stranger arriving at someone's public page gets.
-- What Generate means (§ 1 items 7 and 11): an app runs on the dashboard without being
-  deployed, so a build is still needed but a public address is not. Reopened under item 6:
-  whether "on my page" is Generate's default outcome with deploy a further choice, and what the
-  finished card shows.
-- Where sign-in lands (§ 1 item 2): every "the gallery opens" becomes the dashboard or the
-  arrange mode. Rename, applied in the pass once item 1 settles where the framing and name
-  cards sit.
-- The header menu's project picker (§ 1, across every screen, and item 3): dropped, ruled
-  under item 1 point 3 (2026-09-29); the way back at the header's left is the one door, and a
-  person who continued without signing in sees no way back at all. The menu keeps Save to PDS,
-  Export and Open a file.
-- Gallery tile behavior (§ 1 item 3): what a click does and how tiles are ordered in the arrange
-  mode. Ruled under item 6.
-- The identity model (strategy: ruled 2026-05-13): a deployed app under its author's entity and
-  a public page in viewer mode coexist. Not reopened; the strategy doc gets one sentence saying
-  when each is used, in the same pass.
+- The landing (§ 1 item 1): rewritten to the example page, the tour and the opening card's two
+  doors, pointing here for the scenes and words; `ui-08`'s tour of the workspace moved to the
+  rejected list.
+- What Generate means (§ 1 items 7 and 11): Generate always puts the app on the dashboard,
+  deploy and download are optional extras, and the finished card reads "On your dashboard"
+  (item 6 point 6).
+- Where sign-in lands (§ 1 item 2): every "the gallery opens" became the dashboard, arrange
+  mode or the builder, by door; the framing and name cards sit over the muted workspace on
+  every path (ruled 2026-10-09; scenario F had drawn them over the gallery).
+- The header menu's project picker (§ 1, across every screen, and item 3): dropped; the way
+  back reads "Dashboard" and the menu keeps Save to PDS, Export, Open a file and Edit as text.
+- Gallery tile behavior (§ 1 item 3): the item now describes arrange mode's shelf, with the
+  order, the two × and the no-apps case from item 6 and item 1 point 5.
+- The identity model: one sentence added to the strategy doc's identity model saying when a
+  deployed app's own entity is used and when viewer mode is.
 
 ## Appendix A. What exists today — `not started`
 
@@ -1108,9 +1165,9 @@ items are drawn; the decisions log carries the dates.
 | § 1 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
 | Across every screen: the header | `ui-04-layout-d.html`; `ui-08-landing-tour.html` for the not-signed-in header | the header of each | `ui-01`'s header |
-| 1 Landing | `ui-14-landing-picture-background.html` (ruled 2026-10-04 under § 7 item 1, replacing `ui-12`; the § 1 text follows in item 16's pass) | scenes 1 to 9 (`#s1` to `#s9`), moved by arrows; scene 9 is the opening card with its two doors, the text card and the two sign-in cards behind them; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
-| 2 Sign-in | `ui-08-landing-tour.html` | scene 9, `#signin`; `-skip` for the no-answer path, `-back` for the returning visitor, `-2` to `-4` for the failures; scenes 10 and 11 (`#framing`, `#namekind`) after Continue; scene 12 (`#savedapp`) for the returning visitor's Continue | `ui-09` scenario G frames scene 9; step 2 of `ui-05` and `ui-06` reworded to match |
-| 3 Gallery | `ui-06-landing.html` | screen 3, and the Paths section | `ui-05` wireframe D2 |
+| 1 Landing | `ui-14-landing-picture-background.html` (ruled 2026-10-04 under § 7 item 1, replacing `ui-12`) | scenes 1 to 9 (`#s1` to `#s9`), moved by arrows; scene 9 is the opening card with its two doors, the text card and the two sign-in cards behind them; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
+| 2 Sign-in | `ui-14-landing-picture-background.html` for the two cards; `ui-08-landing-tour.html` for the rest | `ui-14` scene 9, the two sign-in cards behind the doors; `ui-08` scene 9, `#signin`: `-back` for the returning visitor, `-2` to `-4` for the failures; scenes 10 and 11 (`#framing`, `#namekind`) after Continue; scene 12 (`#savedapp`) for the returning visitor's Continue | `ui-08` scene 9's card as the one card; `-skip`, the no-answer path; `ui-09` scenario G frames scene 9; step 2 of `ui-05` and `ui-06` reworded to match |
+| 3 The gallery, now arrange mode | `ui-13-dashboard-modes.html`, form A (see § 7 item 6) | situations 2, 4 and 5 | `ui-06` screen 3 and its Paths section; `ui-05` wireframe D2 |
 | 4 Workspace | `ui-04-layout-d.html` | the working page: columns, diagram, device toggle, lock, rows and columns of a view | `ui-03` layouts A to D (D chosen); `ui-01` five columns |
 | 5 The dialog card | `ui-09-question-cards.html` | scenarios A (one small card per step) and B (a wide card for a form) | `ui-01`'s card |
 | 6 The incomplete list | `ui-02-incomplete.html` | the marks, the counts, the Generate modal, an empty column; a component whose data type was deleted (item 18) in the Components column and the modal | |
@@ -1118,7 +1175,7 @@ items are drawn; the decisions log carries the dates.
 | 8 The advanced panel | not drawn; opens over the workspace as the incomplete list does | | |
 | 9 Export and open a file | `ui-08-landing-tour.html` | the card's second link, "Open it", at `#question`; it opens the sign-in card as the returning-visitor state | the gallery's tile and the replace confirm are undrawn |
 | 10 Save to PDS | not drawn | | |
-| 11 After Generate | `ui-02-incomplete.html` | the Gate knob set to ready: the generate dialog asking, running with steps, and done with the address; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only | the finished card's and the gallery tile's link are undrawn |
+| 11 After Generate | `ui-02-incomplete.html` | the Gate knob set to ready: the generate dialog asking, running with steps, and done with the address; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only | the finished card's and the shelf tile's link, the two extras and "On your dashboard" are undrawn (2026-10-09) |
 | 12 Narrow screens | `ui-10-narrow.html` | phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel | phones 1, 3 and 4, the rejected options; the old builder's accordion |
 | 13 Errors and edge states | `ui-11-notices.html` | scenarios A and B (the engine and a search failing in the card, the chosen steps marked) and C (the network gone, an unexpected failure); scenario D is the rejected header-mark-alone form | |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
@@ -1159,7 +1216,7 @@ the arrangement switch (item 2, in `ui-14`).
 | `ui-03-wireframes.html` | layouts A to D: text on the left, a diagram on the right | D chosen and drawn as `ui-04`; A to C rejected |
 | `ui-04-layout-d.html` | layout D as a working page; deleting any item | current (items 4, 14, 16, 18, 20; the header) |
 | `ui-05-landing-login.html` | landing and sign-in wireframes A to D, from scratch | D2 chosen and drawn as `ui-06` screen 3; the rest replaced by `ui-08`; step 2 reworded 2026-09-21 |
-| `ui-06-landing.html` | the opening question ringed by example apps; step 2; the gallery | screen 1 replaced by `ui-08`; screen 3 and the Paths section current (item 3) |
+| `ui-06-landing.html` | the opening question ringed by example apps; step 2; the gallery | replaced throughout: screen 1 by `ui-08` and then `ui-14`; screen 3 and the Paths section by `ui-13` form A (item 3, 2026-10-09) |
 | `ui-07-landing-intro.html` | a self-playing intro, version A | replaced by `ui-08` (version B) |
 | `ui-08-landing-tour.html` | the tour, the opening question, the sign-in card and its states, the two questions after Continue, the saved app | scenes 1 to 8 replaced by `ui-12` (2026-09-28), kept for borrowing and for a possible first-time tour of the builder itself; scenes 9 to 12 current (item 2) |
 | `ui-09-question-cards.html` | scenarios A to G: the card runs, the four controls, the return from sign-in, the sign-in card framed | current (items 5, 15); G points at `ui-08` |

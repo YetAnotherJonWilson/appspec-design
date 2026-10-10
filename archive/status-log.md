@@ -56,6 +56,39 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-09 — § 7 item 6 ruled: arrange mode
+
+Five points put to the user one at a time. The first four agreed as proposed: one arrange mode
+for both pages, working on whichever the masthead switch shows; own and collected tiles told
+apart by their controls, one list; most recently changed first, New app and Open a file fixed
+at the front, the library at the end; an app that cannot run in viewer mode dimmed on the
+public page's shelf with the reason on hover. The fifth the user raised: flipping the switch
+mid-arrange should ask save, discard or cancel; the hold-until-Done rule it rests on was
+proposed back and agreed. Before that, a question on item 5 answered from the spec: the owner
+keeps the masthead switch on their public side, and the visitor tab opened from the status line
+has none. A sixth point was found in item 16's list, reopened under item 6 but missing from item 6's
+own open list, what Generate means for the page: agreed as proposed, Generate always puts the
+app on the dashboard and deploy and download are optional extras. One decisions entry with an
+index line. Then item 16's § 1 pass, on the user's go: § 1 reworded to the page's shape in one
+pass (the landing, sign-in, the gallery as arrange mode, the finished card and After Generate,
+the header menu's picker dropped, the strategy doc's identity sentence), Appendix B updated,
+item 16 ruled; the one reading the pass made, the framing and name cards over the muted
+workspace on every path, was ruled when the user asked what it meant. A second decisions
+entry records the pass. Flow, schema and
+example-run state untouched. Next: items 7 to 15, starting with item 7.
+
+### 2026-10-08 — § 7 item 5 ruled: viewer mode
+
+Four points put to the user one at a time, each agreed as proposed. The page hands the subject
+to the app as the owner's DID in a query parameter on the frame's address, so one bundle runs
+everywhere; write controls are left out in viewer mode, not disabled, with an audience-split app
+showing its visitor view; which apps qualify is derived from the AppSpec by the page, not
+declared, an app qualifying when something still shows with writes gone and every kept read is
+public; a deployed app's visitor view comes free from the same mechanism and the wizard adds
+nothing for it in the first version. One decisions entry with an index line. Flow, schema and
+example-run state untouched. The user committed the spec, decisions log, README and status log
+mid-session (`999217f`). Next: item 6, arrange mode; its first point's proposal is on the table.
+
 ### 2026-10-07 — § 7 items 3 and 4 ruled: the dashboard and the public page
 
 Eight points put to the user one at a time, brief by request, each agreed as proposed. The

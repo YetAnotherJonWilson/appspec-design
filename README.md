@@ -10,17 +10,14 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-07._
+_Updated 2026-10-09._
 
-**Next action:** `builder/ui-spec.md` § 7 item 5, viewer mode, four open points taken one at a
-time; a proposal for the first (the page hands the subject to the app as a query parameter on
-the frame's address, DID present meaning viewer mode) was put to the user and not yet answered.
-Then § 7 items 6 to 15; item 16's § 1 pass after item 6 (items 1 to 4 are ruled; item 3's pane
-layout waits on roadmap C9). After § 7, §§ 2 to 5.
+**Next action:** `builder/ui-spec.md` § 7 items 7 to 15, one at a time, starting with item 7,
+where the arrangements are stored (items 1 to 6 and 16 are ruled; item 3's pane layout waits on
+roadmap C9). After § 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 items 3 and 4, § 6),
-the decisions log and this README.
+no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 items 6 and 16, § 1's pass), the decisions log, this README and the status log; the strategy doc outside the repo has one new sentence.
 Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
