@@ -56,6 +56,25 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-10 — § 7 item 7 ruled: where the arrangements are stored
+
+Four questions put to the user one at a time, each agreed as proposed: an arrangement is a
+record of its own kind under a wizard lexicon, placement only, never an AppSpec; the dashboard
+arrangement readable by anyone is accepted until Spaces; not deployable in this version; the
+public page's on/off choice is a field on its arrangement record. On the second the user added
+that the person must be told, and set the rule: notify at every first save of something a person
+might think private, erring toward too many. That turned up a gap: the old builder's welcome
+notice ("data on a PDS is not yet private") had not been carried into the new spec, so it was
+added to § 2's carry-over list as item 11; a first-arrange notice went under item 7 and a
+first-collection notice under item 8, the user setting the latter's wording; all three share a
+new eighth notice element in § 1 item 21, the first-time notice, shown once per repo. Closing
+the item found two more points, agreed as proposed: a pool record lists collected apps with
+their pin settings and holds the notice flags, correcting point 1's wording; each arrangement
+stores its own background, closing that roadmap C11 question. Two decisions entries with index
+lines; roadmap C11 updated. The opening summary undercounted the ruled items, missing 10 and 12.
+Flow, schema and example-run state untouched: the new records are the wizard's, not AppSpec
+constructs. Next: item 8.
+
 ### 2026-10-09 — § 7 item 6 ruled: arrange mode
 
 Five points put to the user one at a time. The first four agreed as proposed: one arrange mode

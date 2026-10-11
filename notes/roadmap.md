@@ -454,19 +454,19 @@ session per app; or `repo:*`, which the login precedent rejects (a refused scope
 never falls back to a generic grant; § 4.9 *Login*).
 
 Open: which sign-in shape; how the page hands an app its subject, and what each component does
-in viewer mode; whether an arrangement is a record in the person's repo under a lexicon of the
-wizard's or an AppSpec of its own that references the apps it places, and whether it is also a
-deployable app; how the panes share the person's repo; what a collected app may write to the
-collector's repo and how the collector sees that; the private-data questions above.
+in viewer mode; how the panes share the person's repo; what a collected app may write to the
+collector's repo and how the collector sees that; the private-data questions above. Ruled
+2026-10-10 (`ui-spec.md` § 7 item 7): an arrangement is a record under a lexicon of the
+wizard's, never an AppSpec, and is not deployable in this version.
 
 Backgrounds, ruled 2026-10-04 (`decisions.md`). A person chooses the background of their
 page, and an app carries the background its maker gave it. A page then matches its apps only
 when the person built every app to match, or restyles each collected app to match. So most
-pages show apps as panels whose backgrounds differ from the page's. Open: whether the
-dashboard and the public page share one background or each has its own; whether a background
+pages show apps as panels whose backgrounds differ from the page's. Ruled 2026-10-10
+(`ui-spec.md` § 7 item 7 point 6): each arrangement stores its own background, so the dashboard
+and the public page may differ. Open: whether a background
 is a color only or can be a picture; whether a collector can change a collected app's
-background without making their own copy; where the choice is stored (C1 holds that an app's
-look stays out of the AppSpec). Four drawings of the tour's example page under this idea:
+background without making their own copy. Four drawings of the tour's example page under this idea:
 `mockups/looks/look-a-backgrounds.html`; the fourth, a picture, chosen and carried through the
 whole landing tour in `mockups/ui-14-landing-picture-background.html`, the landing since then.
 

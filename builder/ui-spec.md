@@ -533,10 +533,10 @@ Structure (a card's layout, where its buttons sit) is code, not theme. The butto
 styles in `mockups/ui-04-layout-d.html` are the reference look. No variation mockups before the
 first tasks.
 
-**21. The notice elements — ruled.** The page has seven ways to tell the person something,
-each for one kind of situation. A new situation is assigned to one of them; an eighth is a
-ruling. Five are ruled where their items are and named here in one place; two are new, drawn in
-`mockups/ui-11-notices.html`.
+**21. The notice elements — ruled (an eighth added 2026-10-10).** The page has eight ways to
+tell the person something, each for one kind of situation. A new situation is assigned to one of
+them; a ninth is a ruling. Five are ruled where their items are and named here in one place; two
+are new, drawn in `mockups/ui-11-notices.html`; the eighth was added for the personal page.
 
 - The item mark (item 4): a dot and border in the warning color on one item, hover or tap text
   saying what is missing and how to fix it. For a state of one item the person can fix.
@@ -560,6 +560,13 @@ ruling. Five are ruled where their items are and named here in one place; two ar
   clears; it never blocks the page. For a state the person did not cause and cannot fix in
   place: the network gone, the page in a state it did not expect. Rejected: the network gone
   shown by the header mark alone, with no banner; the button at the far right edge.
+
+- New 2026-10-10, the first-time notice: a small card over the dimmed page, a heading, one or
+  two sentences, and one or two buttons, the same layout every time so a person who saw one
+  recognizes the next; the action waits until a button is pressed; shown once per repo, never
+  again. For warning a person, the first time they do a thing, that it saves something to their
+  PDS they might think private. Its three cases: the builder's welcome notice (§ 2 item 11),
+  the first arrange (§ 7 item 7 point 2) and the first collection (§ 7 item 8). Not drawn.
 
 Nothing flashes and vanishes; there are no toasts. The warning and error colors are theme
 tokens (item 20); which one a notice uses is said per case where the case is ruled. The error
@@ -606,6 +613,11 @@ carry the code, carry the idea only, or leave it. Every item is _not discussed_ 
 9. The old state model and step navigation (`src/app/state/`, `operations/`, `navigation/`,
    `bootstrap/`): presumably replaced by the engine; to confirm.
 10. The old tests (`tests/`, `e2e/`): which carry over with their code.
+11. The welcome notice (`views/WorkspaceLayout.ts`, `showWelcomeDialog`; repeated in part by
+    `panels/GeneratePanel.ts`): shown once before a person starts building, saying the tool is
+    experimental, lexicons publish under `.temp`, and data on a PDS is not yet private. Added
+    2026-10-10 as an item of its own, since the new builder has no such notice and the user
+    wants one before any app is built; the page's own first-save notices are § 7 item 7's.
 
 Excluded: the old output generator (`export/OutputGenerator.ts`), because the generator is
 specified fresh rather than carried over (what a person sees of it is § 1 item 11); the March
@@ -1042,17 +1054,63 @@ tile); an app with private data refused on the public page. The points gone over
    app lives and deploy is an addition, not an alternative. Applied to § 1 items 7 and 11
    (2026-10-09, item 16).
 
-**7. Where the arrangements are stored — not discussed.** Both arrangements need to be stored
-somewhere the public page can render from without a server of the wizard's own, and with them
-whether the public page is on or off (item 2). Open: whether
-each arrangement is a record in the person's repo under a lexicon of the wizard's, or an AppSpec
-of its own that references the apps it places (roadmap C11 asks this of the combined page);
-whether the dashboard arrangement, if a record in a public repo, is itself readable by anyone,
-and whether that matters; whether an arrangement is also a deployable app.
+**7. Where the arrangements are stored — ruled 2026-10-10.** Both
+arrangements need to be stored somewhere the public page can render from without a server of the
+wizard's own, and with them whether the public page is on or off (item 2). The points gone over
+one by one:
 
-**8. Collecting an app — not discussed.** A person finds an app in the library and adds it to
-their pool, from which they place it (item 6). Collecting stores a reference to the author's
-document, not a copy (the version ruling, item 10). Open: where the library is browsed from (the
+1. What an arrangement is in the repo — ruled 2026-10-10. A record of its own kind, under a
+   lexicon of the wizard's, one per arrangement, holding only placement: for each pane, which app
+   (a reference to the person's own AppSpec record, or to the pool entry of a collected app,
+   point 5), where it sits, and (point 6) the page's background. A visitor's browser
+   fetches that one record and loads each app's bundle, with no server of the wizard's. Rejected:
+   an AppSpec of its own that references the apps it places (roadmap C11's question), which would
+   be empty apart from a list of pointers and would bend the linkage chain to something that is
+   not an app.
+2. The dashboard arrangement is readable by anyone — ruled 2026-10-10. Accepted until Spaces:
+   it reveals which apps the person uses and where they sit, nothing more, and the data behind
+   them is in the same public repo anyway. When Spaces are adopted it moves into one, as item
+   12's private types do. The person is told: the first time they open arrange mode signed in,
+   before anything is saved, a first-time notice (§ 1 item 21) over the shelf reads "Which apps
+   are on your dashboard, and where, is saved to your repo. Nothing on a Personal Data Server is
+   private yet, outside Spaces, which are in beta.", with one button, "Got it". Shown once per
+   repo, not per browser, so it holds across devices; shown even to a person who saw the
+   builder's welcome notice (§ 2 item 11), since a different thing is being saved. The user's
+   rule, 2026-10-10: a person is told every time an action saves something to their PDS for the
+   first time that they might think private, erring toward too many notices rather than too few;
+   the builder's welcome notice, this one and item 8's are the three.
+3. Whether an arrangement is also a deployable app — ruled 2026-10-10. Not in this version. The
+   public page already has its address under the wizard's origin; a deployed arrangement would
+   have to bundle every app on it, and since the apps' sign-in works only under the wizard's
+   origin it could only ever be a read-only copy of the public page. Anything more belongs with
+   roadmap C12's hosting questions. Nothing in the record prevents adding it later.
+4. Where the public page's on/off choice (item 2) is stored — ruled 2026-10-10. A field on the
+   public page's own arrangement record, on or off. A visitor's browser fetches that record
+   first; if the field says off, or there is no record, it shows item 4's not-found page.
+   Turning the page off keeps the arrangement as it was, so turning it back on restores it
+   unchanged. A person who has never arranged a public page has no record, so their address
+   shows not-found until they turn it on, which creates the record empty. Rejected: a separate
+   record for the switch, one more fetch for every visitor and one more thing to keep in step.
+5. The pool of collected apps — ruled 2026-10-10 (later). A collected app may sit on neither
+   arrangement, so what collecting stores (item 8) cannot live in the arrangement records. One
+   more record of the wizard's, the pool, lists each collected app: a reference to the author's
+   document and the pin switch's setting with the pinned version (item 10). The arrangements
+   point at pool entries, so the setting is held once however many pages the app is on. Own
+   built apps need no entry, since each is its own AppSpec record. The "already shown" flags of
+   the three first-time notices (§ 1 item 21) live on this record too, which is what "once per
+   repo" means.
+6. The page's background — ruled 2026-10-10 (later). A field on each arrangement record, so the
+   dashboard and the public page may differ, answering roadmap C11's question of whether they
+   share one: they need not. A collected app's own background stays with the app, as C11 rules.
+
+**8. Collecting an app — outline (the first-collection notice ruled 2026-10-10).** A person finds
+an app in the library and adds it to their pool, from which they place it (item 6). Collecting
+stores a reference to the author's document, not a copy (the version ruling, item 10). Ruled
+2026-10-10, under item 7 point 2's rule: the first time a person collects an app, at the moment
+they choose it and before it enters their pool, a first-time notice (§ 1 item 21) reads "Apps
+store your data in your Personal Data Server. Nothing on a Personal Data Server is private yet,
+outside Spaces, which are in beta.", with two buttons, "Collect" and "Not now"; later
+collections go through without it; shown once per repo. Open: where the library is browsed from (the
 arrange mode, the builder, both); what the library entry shows before collecting (the author, a
 picture, the permissions it will ask for, whether it can run in viewer mode); whether an app can
 be collected from a link.

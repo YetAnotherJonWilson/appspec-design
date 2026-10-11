@@ -144,6 +144,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-08 — § 7 item 5, viewer mode: the page hands the subject to the app as a DID in the frame's address; one bundle everywhere; write controls are left out, not disabled; the page derives which apps qualify; a deployed app's visitor view comes free, unsurfaced; item 5 ruled
 - 2026-10-09 — § 7 item 6, arrange mode: one mode for both pages, working on whichever the switch shows; own and collected tiles told apart by their controls; most recently changed first; an app that cannot run in viewer mode is dimmed on the public page's shelf with the reason; changes held until Done, leaving mid-arrange asks save, discard or cancel; Generate always puts the app on the dashboard, deploy and download are extras; item 6 ruled
 - 2026-10-09 (later) — § 7 item 16 applied: § 1 reworded to the page's shape in one pass (landing, sign-in, the gallery as arrange mode, Generate, the header menu, the strategy doc's identity sentence); the framing and name cards over the muted workspace on every path, ruled; item 16 ruled
+- 2026-10-10 — § 7 item 7 points 1 and 2: an arrangement is a record of its own kind under a wizard lexicon, holding placement only, never an AppSpec; the dashboard arrangement is readable by anyone until Spaces; the first-time notice is the eighth notice element, with three cases: the builder's welcome notice (carried, § 2 item 11), the first arrange, the first collection (§ 7 item 8); the user's rule: notify at every first save of something a person might think private, erring toward too many
+- 2026-10-10 (later) — § 7 item 7 points 3 to 6: not deployable in this version; the on/off choice is a field on the public page's arrangement record; a pool record lists collected apps with their pin settings and holds the first-time-notice flags; each arrangement stores its own background; item 7 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7119,3 +7121,56 @@ longer exists as a screen. Item 16 is marked ruled; § 1 stays settled.
 - `builder/ui-spec.md` § 1, § 7 item 16, Appendix B rows 1 to 3 and 11 and the `ui-06` row —
   done 2026-10-09.
 - `~/.claude/plans/wizard-strategy/app-wizard-positioning.md`, identity model — done 2026-10-09.
+
+## 2026-10-10 — § 7 item 7 points 1 and 2: an arrangement is a record of its own kind, placement only; readable by anyone until Spaces; the first-time notice is the eighth notice element, with three cases
+
+Ruled, under `builder/ui-spec.md` § 7 item 7 point 1. An arrangement is a record of its own
+kind in the person's repo, under a lexicon of the wizard's, one per arrangement, holding only
+placement: which app in each pane, where it sits, and for a collected app the pin switch's
+setting and pinned version. A visitor's browser fetches that one record and loads each app's
+bundle, with no server of the wizard's. Rejected: an AppSpec of its own that references the
+apps it places, roadmap C11's question, which would be empty apart from pointers. Agreed by the
+user as proposed.
+
+Point 2, the same day: the dashboard arrangement being readable by anyone is accepted until
+Spaces, since it reveals only which apps and where, and the data behind them is public in the
+same repo. The user added that the person must be told, and set the rule behind it: a person is
+told every time an action saves something to their PDS for the first time that they might
+think private, or have reason to think private, erring toward too many notices rather than too
+few. Three cases follow. The builder's welcome notice, which the old builder shows once before
+building ("data stored in Personal Data Servers is not yet private") and which the new spec had
+not carried, is added to § 2's carry-over list as item 11. The first time a person opens arrange
+mode signed in, a notice over the shelf, "Which apps are on your dashboard, and where, is saved
+to your repo. Nothing on a Personal Data Server is private yet, outside Spaces, which are in
+beta.", one button, "Got it". The first time a person collects an app from the library, before
+it enters their pool, "Apps store your data in your Personal Data Server. Nothing on a Personal
+Data Server is private yet, outside Spaces, which are in beta.", with "Collect" and "Not now";
+the user set this wording. Each is shown once per repo, not per browser, so it holds across
+devices; the user agreed with the per-repo lean. These share one form, the first-time notice,
+added to § 1 item 21 as the eighth notice element: a small card over the dimmed page, the same
+layout each time, the action waiting on a button. Points 3 (deployable or not) and 4 (where the
+on/off choice is stored) stay open.
+
+## 2026-10-10 (later) — § 7 item 7 points 3 and 4: an arrangement is not deployable in this version; the public page's on/off choice is a field on its arrangement record; item 7 ruled
+
+Point 3, under `builder/ui-spec.md` § 7 item 7: an arrangement is not a deployable app in this
+version. The public page already has its address; a deployed arrangement would bundle every app
+on it and, since sign-in works only under the wizard's origin, could only be a read-only copy of
+the public page, a small gain for generator work that belongs with roadmap C12's hosting
+questions. The record does not prevent adding it later. Agreed by the user as proposed.
+
+Point 4, the same day: the public page's on/off choice (item 2) is a field on the public page's
+own arrangement record. A visitor's browser fetches that record first and shows item 4's
+not-found page when the field says off or no record exists; turning off keeps the arrangement,
+so turning on restores it; turning on for the first time creates the record empty. Rejected: a
+separate record for the switch. Agreed by the user as proposed. Item 7 ruled.
+
+Points 5 and 6, the same day, found while closing the item. A collected app may sit on neither
+arrangement, so a pool record of the wizard's lists each collected app, a reference to the
+author's document and the pin switch's setting with the pinned version; the arrangements point at
+pool entries, so the setting is held once. Point 1's wording, which put the pin setting on the
+arrangement, is corrected to this. The three first-time notices' "already shown" flags live on
+the pool record, making "once per repo" concrete. Each arrangement record stores its own
+background, so the dashboard and the public page may differ, closing roadmap C11's open question
+of whether they share one. Agreed by the user as proposed.
+
