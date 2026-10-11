@@ -146,6 +146,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-09 (later) — § 7 item 16 applied: § 1 reworded to the page's shape in one pass (landing, sign-in, the gallery as arrange mode, Generate, the header menu, the strategy doc's identity sentence); the framing and name cards over the muted workspace on every path, ruled; item 16 ruled
 - 2026-10-10 — § 7 item 7 points 1 and 2: an arrangement is a record of its own kind under a wizard lexicon, holding placement only, never an AppSpec; the dashboard arrangement is readable by anyone until Spaces; the first-time notice is the eighth notice element, with three cases: the builder's welcome notice (carried, § 2 item 11), the first arrange, the first collection (§ 7 item 8); the user's rule: notify at every first save of something a person might think private, erring toward too many
 - 2026-10-10 (later) — § 7 item 7 points 3 to 6: not deployable in this version; the on/off choice is a field on the public page's arrangement record; a pool record lists collected apps with their pin settings and holds the first-time-notice flags; each arrangement stores its own background; item 7 ruled
+- 2026-10-10 (later still) — § 7 item 8: the library is browsed from the arrange mode only; a library entry shows the author, a picture, the permissions and whether it runs in viewer mode; no collecting from a link in the first version, held in § 6; item 8 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7174,3 +7175,22 @@ the pool record, making "once per repo" concrete. Each arrangement record stores
 background, so the dashboard and the public page may differ, closing roadmap C11's open question
 of whether they share one. Agreed by the user as proposed.
 
+## 2026-10-10 (later still) — § 7 item 8: the library is browsed from the arrange mode only; what a library entry shows; no collecting from a link for now; item 8 ruled
+
+Under `builder/ui-spec.md` § 7 item 8, the first open point: the library is browsed from the
+arrange mode only, through the way in fixed at the end of the shelf (item 6 point 3) or already
+open on arrival through the page door (item 1). The builder has no way in: it is a tool for one
+app at a time, and collecting is composing the page. Rejected: browsing from the builder, and
+from both. Ruled by the user.
+
+Point 2, the same day: a library entry shows, before collecting, the author, a picture, the
+permissions the app will ask for, and whether it can run in viewer mode, so a person knows what
+the app will do with their repo and whether it can sit on the public page before choosing it.
+Rejected: showing only the author and picture and leaving permissions to the first run. Ruled by
+the user.
+
+Point 3, the same day: no collecting from a link in the first version, held in § 6 and not
+ruled out. The shape the user had in mind is pasting a link into the library while arranging,
+inside the wizard and after sign-in; a link outside the wizard that opens it and offers to
+collect was not wanted, since it could put a collect prompt in front of someone who never went
+looking. Too tricky for a first version, the user's words. Item 8 ruled.

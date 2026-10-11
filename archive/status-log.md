@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-10 (later) — § 7 item 8 ruled: collecting an app
+
+Three points put to the user one at a time. The library is browsed from the arrange mode only,
+the builder has no way in, the user's call. A library entry shows the author, a picture, the
+permissions the app will ask for and whether it can run in viewer mode, the user's call over
+the leaner entry. Links: the user read "from a link" as pasting a link into the library while
+arranging, and said a link outside the wizard that opens it and offers to collect sounds
+dangerous; ruled out of the first version and not forever, held in § 6 with both shapes
+recorded. One decisions entry with an index line. Checking item 8 for loose ends found that the
+library's own shape, panel, screen or the shelf growing, is nowhere ruled or drawn; the user
+chose to settle it by drawing, next. Noted: the entry's wording of permissions depends on item
+9's shape. Flow, schema and example-run state untouched.
+
 ### 2026-10-10 — § 7 item 7 ruled: where the arrangements are stored
 
 Four questions put to the user one at a time, each agreed as proposed: an arrangement is a

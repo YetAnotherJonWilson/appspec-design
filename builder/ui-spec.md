@@ -721,6 +721,11 @@ either.
 - Whether a dashboard pane can be one view of an app rather than the whole app (§ 7 item 3
   point 4; held here 2026-10-07). Yes in principle; it needs the page to tell the app's bundle
   which view to open and the bundle to drop its own navigation, and waits on roadmap C9.
+- Whether an app can be collected from a link (§ 7 item 8; held here 2026-10-10). Not in the
+  first version, and not ruled out. The shape discussed: while arranging, a person pastes a link
+  into the library and the app's entry appears with Collect, inside the wizard and after sign-in.
+  A link outside the wizard that opens it and offers to collect was not wanted, since it could
+  put a collect prompt in front of someone who never went looking.
 
 ## 7. The personal page — `in progress` (drafted 2026-09-23; reshaped 2026-09-27)
 
@@ -1103,17 +1108,20 @@ one by one:
    dashboard and the public page may differ, answering roadmap C11's question of whether they
    share one: they need not. A collected app's own background stays with the app, as C11 rules.
 
-**8. Collecting an app — outline (the first-collection notice ruled 2026-10-10).** A person finds
+**8. Collecting an app — ruled 2026-10-10.** A person finds
 an app in the library and adds it to their pool, from which they place it (item 6). Collecting
 stores a reference to the author's document, not a copy (the version ruling, item 10). Ruled
 2026-10-10, under item 7 point 2's rule: the first time a person collects an app, at the moment
 they choose it and before it enters their pool, a first-time notice (§ 1 item 21) reads "Apps
 store your data in your Personal Data Server. Nothing on a Personal Data Server is private yet,
 outside Spaces, which are in beta.", with two buttons, "Collect" and "Not now"; later
-collections go through without it; shown once per repo. Open: where the library is browsed from (the
-arrange mode, the builder, both); what the library entry shows before collecting (the author, a
-picture, the permissions it will ask for, whether it can run in viewer mode); whether an app can
-be collected from a link.
+collections go through without it; shown once per repo. Ruled 2026-10-10 (later): the library
+is browsed from the arrange mode only, through the way in fixed at the end of the shelf (item 6
+point 3), or already open on arrival through the page door (item 1); the builder has no way in.
+Ruled the same day: a library entry shows, before collecting, the author, a picture, the
+permissions the app will ask for, and whether it can run in viewer mode (item 5), so a person
+knows what the app will do with their repo and whether it can sit on the public page before
+choosing it. Ruled the same day: no collecting from a link in the first version; held in § 6.
 
 **9. Sign-in and permissions for a collected app — outline.** One sign-in covers the page. Each
 collected app needs the person's consent to its own permissions, given when the app is
