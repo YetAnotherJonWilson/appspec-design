@@ -56,6 +56,22 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-11 — § 7 item 8's library drawing ruled; item 17 added; two small rulings
+
+The library drawn as `mockups/ui-15-library.html`: the way in as the last tile of the shelf's
+row, the library rising as a second deck above the row, two forms for the entries, the first
+drawing of the first-time notice, the collected app's tile arriving on the shelf, the new
+person's arrival. The user chose form B, the list with the chosen entry opened beside it, and
+confirmed every assumption the drawing's last note listed. Three of them, where the picture comes
+from, the order of entries and categories, the user wanted parked for a later ruling, so a new
+§ 7 item 17, the library's contents, holds them with the search box's scope and an author's
+description; how an app enters the library stays with the strategy ruling. Asked for other loose
+ends, the user ruled two on the spot: all three first-time notices' headings name the act, and an
+app that cannot run in viewer mode can still be collected, its shelf tile then dimming while the
+public page is arranged. Two decisions entries with index lines; Appendix B rows for item 8, item
+17, § 1 item 21 and the new file; § 2's welcome notice untouched beyond the heading rule.
+Flow, schema and example-run state untouched.
+
 ### 2026-10-10 (later) — § 7 item 8 ruled: collecting an app
 
 Three points put to the user one at a time. The library is browsed from the arrange mode only,

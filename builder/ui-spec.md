@@ -566,7 +566,12 @@ are new, drawn in `mockups/ui-11-notices.html`; the eighth was added for the per
   recognizes the next; the action waits until a button is pressed; shown once per repo, never
   again. For warning a person, the first time they do a thing, that it saves something to their
   PDS they might think private. Its three cases: the builder's welcome notice (§ 2 item 11),
-  the first arrange (§ 7 item 7 point 2) and the first collection (§ 7 item 8). Not drawn.
+  the first arrange (§ 7 item 7 point 2) and the first collection (§ 7 item 8). Drawn in
+  `mockups/ui-15-library.html` scene 3 for the first collection and ruled 2026-10-11: a card over
+  the dimmed screen, the heading naming the act and the app, "Collecting Grocery list", the two
+  sentences, the buttons at the right. Ruled 2026-10-11: all three cases' headings name the act,
+  "Collecting Grocery list" for a collection, and for the first arrange and the builder's welcome
+  a heading of the same kind, worded where those cases are specified.
 
 Nothing flashes and vanishes; there are no toasts. The warning and error colors are theme
 tokens (item 20); which one a notice uses is said per case where the case is ruled. The error
@@ -734,7 +739,8 @@ and its open questions; this section holds the screens. Same form as § 1: prese
 item _ruled_, _outline_ or _not discussed_, open points as questions, drawings in Appendix B. The
 list of items was drafted and accepted by the user on 2026-09-23 and amended on 2026-09-27, when
 the user set the shape below; items 1, 2, 5, 7, 12 and 16 are new or recast by that amendment,
-and the old combined-page item is folded into items 3 and 7. The topic closes when every item is
+and the old combined-page item is folded into items 3 and 7; item 17 was added at the user's
+direction on 2026-10-11, while ruling item 8's drawing. The topic closes when every item is
 _ruled_ or moved to § 6 by the user, and the user says close. It ships in the same version as § 1's builder (the user,
 2026-09-28).
 
@@ -1123,6 +1129,28 @@ permissions the app will ask for, and whether it can run in viewer mode (item 5)
 knows what the app will do with their repo and whether it can sit on the public page before
 choosing it. Ruled the same day: no collecting from a link in the first version; held in § 6.
 
+Drawn in `mockups/ui-15-library.html` and ruled 2026-10-11, form B. The way in is the last tile
+of the shelf's row, dashed like New app, reading "Browse the library". Choosing it makes the
+shelf grow upward: the library rises as a second deck above the "Not on your dashboard" row, the
+page behind draws back further, and the row stays where it was, so a collected app has somewhere
+to land in view and dragging from the row onto the page still works. A × at the deck's right
+closes the library; Done closes everything. The entries are a list on the left, each with its
+name, the author's name and handle, and a short mark saying whether it can go on the public page
+or is already the person's; the chosen entry opens beside the list with the picture, which is of
+the app as it looks on the author's own page, "What it will ask for" as one plain sentence per
+permission with the record kind in small type, worded by the wizard from the AppSpec and not
+written by the author, "Where it can go", and the two actions, Collect and "Make my own copy"
+(item 11), the second on every entry, collected or not. An entry already collected reads "In your
+apps" in place of Collect. After a collection the app's tile arrives at the front of the row with
+the author's handle, the pin switch (item 10) and "Make my own copy", and the library stays open.
+The first-time notice's heading names the act and the app, "Collecting Grocery list". The deck
+has a search box and no categories yet. Rejected: form A, every entry a card with everything on
+it, five across. Where the picture comes from, the order of entries, and categories are item 17's.
+Ruled 2026-10-11: an app that cannot run in viewer mode can still be collected, whichever page is
+being arranged, since collecting fills the pool and not a page; its entry says "Dashboard only"
+with the reason, and once collected its shelf tile dims while the public page is being arranged,
+under item 6 point 4.
+
 **9. Sign-in and permissions for a collected app — outline.** One sign-in covers the page. Each
 collected app needs the person's consent to its own permissions, given when the app is
 collected. Lean 2026-09-23: one client-metadata document per app under the wizard's origin, so
@@ -1216,6 +1244,17 @@ holds the ruling § 1 points to it. What was applied:
 - The identity model: one sentence added to the strategy doc's identity model saying when a
   deployed app's own entity is used and when viewer mode is.
 
+**17. The library: what is in it and how an app is found — not discussed.** Added 2026-10-11
+when item 8's drawing was ruled; the drawing shows the library's shape and leaves its contents
+open. What is settled elsewhere: an AppSpec document is listed only with its author's consent,
+with provenance labeled, and whether listing defaults to on or off is open (`big-picture.md`
+§ 4.9, the canonical library). Open here: where an entry's picture comes from, the author's
+choice or taken by the wizard at Generate, and what an app with no picture shows; how entries
+are ordered, newest first, most collected first, alphabetical, or at the person's choice; whether
+and how entries are grouped into categories for finding, and who assigns them, the author or the
+wizard; what the search box searches, names, authors or more; whether an entry carries a
+description by the author beside the wizard's permission wording.
+
 ## Appendix A. What exists today — `not started`
 
 Summary of the nine March-2026 mockups in `../atproto-app-builder/mockups/` and of the old
@@ -1251,9 +1290,9 @@ items are drawn; the decisions log carries the dates.
 | 18 Deleting an item | `ui-04-layout-d.html` | in paused or manual: the × on hover on every card, tile and tab but the first answer; the inline confirm naming what is left; the mark and hover text on a dangling item; a reset button in the knobs. The gate's side: `ui-02-incomplete.html` (item 6) | |
 | 19 Undo | not drawn; none in v1 | | |
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
-| 21 The notice elements | `ui-11-notices.html` | the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are | |
+| 21 The notice elements | `ui-11-notices.html`; `ui-15-library.html` for the first-time notice (ruled 2026-10-11) | the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are; `ui-15` scene 3 (`#b3`) for the first-time notice | |
 
-One row per item of § 7, the personal page. New drawings are expected for items 2, 4, 5, 8 and
+One row per item of § 7, the personal page. New drawings are expected for items 2, 4, 5 and
 11; the builder's header in `ui-04` carries the way back to the page (item 1
 point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the page's own masthead carries
 the arrangement switch (item 2, in `ui-14`).
@@ -1267,13 +1306,14 @@ the arrangement switch (item 2, in `ui-14`).
 | 5 Viewer mode | not drawn | | |
 | 6 Arrange mode | `ui-13-dashboard-modes.html`, form A (ruled 2026-09-30) | situations 2, 4 and 5, `#a2`, `#a4`, `#a5` | form B of the same file; `ui-06` screen 3, the gallery |
 | 7 Where the arrangements are stored | nothing to draw | | |
-| 8 Collecting an app | not drawn | | |
+| 8 Collecting an app | `ui-15-library.html`, form B (ruled 2026-10-11) | scene 1, the way in at the end of the shelf's row; scene 2, the library open as a second deck above the row, a list with the chosen entry beside it; scene 3, the first-time notice; scene 4, the collected app's tile on the shelf; scene 5, the new person through the page door; `#b1` to `#b5` | form A of the same file, entries as cards; `ui-13` situation 5's library row, a first sketch |
 | 9 Sign-in and permissions | not drawn; the PDS draws the consent screen | | |
 | 10 Versions, the pin switch | not drawn | | |
 | 11 Opening the builder from a document | not drawn | | |
 | 12 Private data | not drawn | | |
 | 13 Removing, 14 Narrow screens, 15 Errors | not drawn | | |
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
+| 17 The library's contents | not drawn; `ui-15` shows the shape with invented entries in an arbitrary order | | |
 
 | Mockup | What it holds | What stands |
 |---|---|---|
@@ -1292,4 +1332,5 @@ the arrangement switch (item 2, in `ui-14`).
 | `looks/look-a-editorial.html`, `looks/look-b-poster.html`, `looks/look-c-minimal.html` | the example public page of `ui-12` at rest, same person, apps and words, the wizard's header bar kept, drawn in three looks: A editorial (light paper, serif and sans, uneven columns, hairline rules), B playful poster (yellow dotted paper, tilted overlapping apps, thick black edges, stickers), C minimal personal site (warm paper, one serif, two calm columns, no boxes) | A chosen 2026-09-28 (§ 7 item 1 point 8) and folded into `ui-12` the same day; B and C rejected; kept as the record of the choice |
 | `looks/look-a-backgrounds.html` | look A's public page at rest, drawn four ways under the unruled idea that a person chooses their page's background and each app carries its maker's (roadmap C11): 1 her own two apps match the page and the collected app is dark; 2 a tan page with each app on its own background; 3 a dark green page; 4 a picture as the page background | option 4 chosen 2026-10-04 (§ 7 item 1 point 8) and carried into `ui-14`; 1 to 3 rejected; kept as the record of the choice |
 | `ui-14-landing-picture-background.html` | `ui-12`'s tour with one change: the page's background is a picture and each app is a panel on its own background (option 4 of `looks/look-a-backgrounds.html`), on both the public page and the dashboard; scenes, captions and cards unchanged | current (§ 1 item 1, ruled 2026-10-04 under § 7 item 1), replacing `ui-12` |
-| `ui-13-dashboard-modes.html` | the dashboard at rest and while arranging, in two forms: A, arranging in place with a shelf of what is not on the dashboard; B, a separate screen of tiles with a switch per page. Five situations: three apps at rest and arranging, one finished app, one unfinished app, a new person through the page door | form A current (§ 7 item 1 point 5, items 3 and 6; ruled 2026-09-30); form B rejected |
+| `ui-13-dashboard-modes.html` | the dashboard at rest and while arranging, in two forms: A, arranging in place with a shelf of what is not on the dashboard; B, a separate screen of tiles with a switch per page. Five situations: three apps at rest and arranging, one finished app, one unfinished app, a new person through the page door | form A current (§ 7 item 1 point 5, items 3 and 6; ruled 2026-09-30); form B rejected; its library row in situation 5 is replaced by `ui-15` |
+| `ui-15-library.html` | the library under § 7 item 8: the way in as the last tile of the shelf's row; the library opening as a second deck above the row, the page drawing back further; each entry with a picture, the author, the permissions in plain words, where it can go, Collect and "Make my own copy", in two forms, A cards with everything on them and B a list with the chosen entry opened beside it; the first-time notice of § 1 item 21 drawn for the first time; the collected app's tile arriving on the shelf with the pin switch; the new person through the page door with the library already open | form B current (§ 7 item 8, ruled 2026-10-11); form A rejected; the questions its last note raised are § 7 item 17's |

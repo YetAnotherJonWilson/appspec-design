@@ -147,6 +147,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-10 — § 7 item 7 points 1 and 2: an arrangement is a record of its own kind under a wizard lexicon, holding placement only, never an AppSpec; the dashboard arrangement is readable by anyone until Spaces; the first-time notice is the eighth notice element, with three cases: the builder's welcome notice (carried, § 2 item 11), the first arrange, the first collection (§ 7 item 8); the user's rule: notify at every first save of something a person might think private, erring toward too many
 - 2026-10-10 (later) — § 7 item 7 points 3 to 6: not deployable in this version; the on/off choice is a field on the public page's arrangement record; a pool record lists collected apps with their pin settings and holds the first-time-notice flags; each arrangement stores its own background; item 7 ruled
 - 2026-10-10 (later still) — § 7 item 8: the library is browsed from the arrange mode only; a library entry shows the author, a picture, the permissions and whether it runs in viewer mode; no collecting from a link in the first version, held in § 6; item 8 ruled
+- 2026-10-11 — § 7 item 8: the library drawing ruled, form B (a list with the chosen entry beside it); the way in a tile, the deck above the shelf's row, the picture as on the author's page, permissions worded by the wizard, the first-time notice's heading names the act, search and no categories yet, "Make my own copy" on every entry; new § 7 item 17 for the library's contents (picture source, order, categories, search scope, author's description)
+- 2026-10-11 (later) — all three first-time notices' headings name the act; an app that cannot run in viewer mode can still be collected, and its shelf tile dims while the public page is arranged
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7194,3 +7196,33 @@ ruled out. The shape the user had in mind is pasting a link into the library whi
 inside the wizard and after sign-in; a link outside the wizard that opens it and offers to
 collect was not wanted, since it could put a collect prompt in front of someone who never went
 looking. Too tricky for a first version, the user's words. Item 8 ruled.
+
+## 2026-10-11 — § 7 item 8: the library drawing ruled, form B; item 17 added for the library's contents
+
+Under `builder/ui-spec.md` § 7 item 8, `mockups/ui-15-library.html` ruled: form B, the entries as
+a list with the chosen one opened beside it. Rejected: form A, every entry a card with everything
+on it. Confirmed as drawn: the way in is a tile at the end of the shelf's row; the library rises
+as a second deck above the row rather than replacing it or covering the page; the picture is of
+the app as it looks on the author's page; permissions are worded by the wizard from the AppSpec,
+not written by the author; the first-time notice's heading names the act and the app,
+"Collecting Grocery list"; a search box and no categories yet; "Make my own copy" sits on every
+entry, collected or not. The first-time notice (§ 1 item 21) is thereby drawn and ruled for the
+first collection; the other two cases' headings are not yet worded. Ruled by the user.
+
+The same day, at the user's direction, a new § 7 item 17, the library's contents, holds what the
+drawing left open for a later ruling: where the picture comes from, how entries are ordered,
+and categories for finding apps; with them the search box's scope and whether an entry carries
+an author's description. How an app enters the library stays with the strategy ruling in
+`big-picture.md` § 4.9.
+
+## 2026-10-11 (later) — the first-time notices' headings; collecting an app that cannot run in viewer mode
+
+Under `builder/ui-spec.md` § 1 item 21: all three first-time notices' headings name the act, as
+the collection's "Collecting Grocery list" does; the first arrange's and the builder's welcome
+notice's headings are worded where those cases are specified. Ruled by the user, extending the
+narrow ruling of the same morning at the user's word.
+
+Under § 7 item 8: an app that cannot run in viewer mode can still be collected, whichever page is
+being arranged, since collecting fills the pool and not a page; its entry says "Dashboard only"
+with the reason, and once collected its shelf tile dims while the public page is being arranged,
+under item 6 point 4. The spec had implied it and not said it. Agreed by the user as proposed.

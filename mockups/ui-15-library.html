@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 15 — the library: how it opens from the shelf, what an entry shows, collecting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root {
+    --bg: #0c0c14; --paper: #16161f; --fill: #1e1e2a; --fill-2: #262634; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14); --warn: #e0b050; --ok: #6fd39a;
+    --t-fast: 180ms; --t-slow: 500ms;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
+    font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro, .notes { color: var(--ink-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro b, .notes b { color: var(--ink); font-weight: 600; }
+  .intro { margin-bottom: 1rem; }
+  .notes { margin-top: 0.6rem; }
+  .btn { display: inline-block; border: 1px solid var(--line-2); border-radius: 4px; padding: 0.3rem 0.8rem; color: var(--ink); background: var(--fill); font-size: 0.78rem; white-space: nowrap; cursor: pointer; }
+  .btn.sm { padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+  .btn.cur { border-color: var(--sel); color: var(--sel); }
+  .btn.go { background: var(--sel); border-color: var(--sel); color: var(--bg); font-weight: 600; }
+  .btn.done { background: none; border-color: var(--line); color: var(--ink-3); cursor: default; }
+  .ctl { font-size: 0.72rem; color: var(--ink-3); margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .ctl .lb { width: 4.2rem; }
+
+  /* ---- the screen ---- */
+  .screen { width: 1280px; height: 720px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+    position: relative; overflow: hidden; font-size: 0.78rem; color: var(--ink-2);
+    --p-paper: #f5f1e8; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-rule: #cfc7b8; --p-accent: #c8412a; --p-tint: #ebe4d6;
+    --serif: 'Newsreader', Georgia, serif; --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', Menlo, monospace; }
+
+  /* the wizard's header bar, signed in, arranging */
+  .hdr { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem; color: var(--ink); background: var(--paper); position: relative; z-index: 12; }
+  .hdr .name { font-weight: 600; }
+  .hdr .sp { flex: 1; }
+  .hdr .hand { color: var(--ink-2); font-size: 0.74rem; }
+  .hdr .menu { color: var(--ink-2); font-size: 1rem; }
+
+  /* ---- Maya's dashboard behind, mockup 13's drawing, arranging ---- */
+  .page { position: absolute; inset: 44px 0 0 0; background: var(--p-paper); color: var(--p-ink); font-family: var(--sans); font-size: 12px; overflow: hidden; }
+  .pg { padding: 0 72px; transform-origin: top center; transform: scale(0.8); transition: transform var(--t-slow); }
+  .lib-open .pg { transform: scale(0.62); }
+  .mast { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 44px 0 16px; border-bottom: 1px solid var(--p-ink); }
+  .mast .nm { font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: 0.95; letter-spacing: -0.02em; font-variation-settings: 'opsz' 72; }
+  .mast .nm i { font-weight: 300; }
+  .mast .meta { text-align: right; font-size: 12px; color: var(--p-ink-2); line-height: 1.6; }
+  .mast .meta .hd { color: var(--p-ink); font-weight: 500; }
+  .mast .mode { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; display: flex; gap: 18px; justify-content: flex-end; }
+  .mast .mode span { padding-bottom: 3px; border-bottom: 1px solid transparent; color: var(--p-ink-2); }
+  .mast .mode span.on { color: var(--p-ink); border-bottom-color: var(--p-accent); font-weight: 600; }
+  .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
+  .spread { display: grid; grid-template-columns: 5.2fr 3fr 3.8fr; margin-top: 70px; height: 420px; }
+  .spread > section { padding: 18px 20px 0; outline: 2px dashed #0090a3; outline-offset: -5px; position: relative; }
+  .pbar { display: flex; position: absolute; left: 5px; right: 5px; top: -42px; height: 34px; align-items: center; gap: 10px; padding: 0 12px;
+    background: var(--paper); color: var(--ink); border-radius: 6px 6px 0 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; }
+  .pbar .grip { color: var(--ink-3); font-family: var(--mono); }
+  .pbar .pn { font-weight: 600; white-space: nowrap; }
+  .pbar .own { color: var(--ink-3); font-size: 12px; white-space: nowrap; }
+  .pbar .sp { flex: 1; }
+  .pbar .lk { color: var(--sel); font-size: 12px; white-space: nowrap; }
+  .pbar .x { color: var(--ink-2); }
+  .bands h2 { margin-bottom: 12px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 30px; line-height: 1; }
+  .bands ol { list-style: none; padding: 0; }
+  .bands li { display: grid; grid-template-columns: 22px 62px 1fr auto; align-items: baseline; padding: 3px 0 5px; border-top: 1px solid var(--p-rule); }
+  .bands li:first-child { border-top: 1px solid var(--p-ink); }
+  .bands .n { font-family: var(--serif); font-weight: 300; font-size: 46px; line-height: 1; font-variation-settings: 'opsz' 72; }
+  .bands li:first-child .n { color: var(--p-accent); }
+  .bands .g { font-family: var(--serif); font-size: 22px; line-height: 1.1; font-weight: 500; }
+  .bands .m { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-ink-2); white-space: nowrap; }
+  .bands .m b { font-family: var(--serif); font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--p-ink); margin-left: 4px; }
+  .drag { font-family: var(--mono); font-size: 12px; color: var(--p-rule); align-self: center; }
+  .habits { padding-top: 64px !important; }
+  .habits h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); display: flex; justify-content: space-between; }
+  .habits h2 .priv { font-family: var(--mono); font-weight: 400; font-size: 9.5px; letter-spacing: 0.04em; text-transform: none; color: var(--p-accent); }
+  .hab { display: grid; grid-template-columns: 18px 1fr; column-gap: 12px; padding: 12px 0 11px; border-bottom: 1px solid var(--p-rule); }
+  .hab .hb { width: 13px; height: 13px; border: 1px solid var(--p-ink); margin-top: 4px; }
+  .hab .hb.on { background: var(--p-ink); box-shadow: inset 0 0 0 2px var(--p-paper); }
+  .hab .t { font-family: var(--serif); font-size: 19px; line-height: 1.15; }
+  .hab .st { display: block; font-size: 11.5px; color: var(--p-ink-2); }
+  .shows .box { background: var(--p-tint); padding: 18px 22px 16px; border-top: 6px solid var(--p-ink); }
+  .shows h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1; }
+  .shows .by { font-family: var(--mono); font-size: 10.5px; color: var(--p-ink-2); margin: 6px 0 12px; }
+  .shows .by span { color: var(--p-accent); }
+  .shows .gig { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; padding: 11px 0; border-top: 1px dashed #b9ae99; }
+  .shows .d { font-family: var(--mono); text-align: center; line-height: 1; border: 1px solid var(--p-ink); padding: 5px 0 6px; background: var(--p-paper); }
+  .shows .d .dd { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; }
+  .shows .d .wk, .shows .d .mo { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .shows .a { font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.15; }
+  .shows .v { display: block; font-size: 12px; color: var(--p-ink-2); margin-top: 3px; }
+  .shows .rs { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; padding: 2px 7px; margin-top: 3px; background: var(--p-ink); color: var(--p-paper); }
+  .shows .rs.maybe { background: none; color: var(--p-ink); border: 1px solid var(--p-ink); padding: 1px 6px; }
+  .empty { margin-top: 70px; height: 240px; border: 2px dashed #0090a3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+  .empty .e1 { font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--p-ink); }
+  .empty .e2 { font-size: 15px; color: var(--p-ink-2); max-width: 560px; }
+
+  /* ---- the shelf, mockup 13's, and the way into the library ---- */
+  .shelf { position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 1px solid var(--sel); box-shadow: 0 -12px 36px rgba(0,0,0,0.35);
+    padding: 12px 20px 14px; z-index: 5; color: var(--ink); }
+  .shelf .sh { display: flex; align-items: baseline; gap: 10px; font-size: 0.72rem; color: var(--ink-2); margin-bottom: 8px; }
+  .shelf .sh b { color: var(--ink); font-weight: 600; font-size: 0.8rem; }
+  .shelf .sh .sp { flex: 1; }
+  .tiles { display: flex; gap: 10px; }
+  .tl { width: 196px; height: 100px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--fill); padding: 8px 10px; display: flex; flex-direction: column; font-size: 0.72rem; }
+  .tl.new { border-style: dashed; align-items: center; justify-content: center; color: var(--ink-2); background: none; font-size: 0.8rem; }
+  .tl.way { border-style: dashed; border-color: var(--sel); color: var(--sel); background: none; align-items: center; justify-content: center; text-align: center; font-size: 0.8rem; gap: 4px; cursor: pointer; }
+  .tl.way small { color: var(--ink-3); font-size: 0.66rem; line-height: 1.3; }
+  .tl.way.open { border-color: var(--line); color: var(--ink-3); cursor: default; }
+  .tl.arrived { border-color: var(--sel); box-shadow: 0 0 0 3px var(--sel-dim); }
+  .tl .nm { font-weight: 600; color: var(--ink); font-size: 0.8rem; display: flex; gap: 6px; }
+  .tl .nm .grip { color: var(--ink-3); font-family: var(--mono); font-weight: 400; }
+  .tl .mt { color: var(--ink-3); font-size: 0.68rem; line-height: 1.35; }
+  .tl .ac { margin-top: auto; display: flex; gap: 10px; align-items: center; }
+  .tl .ac .lk { color: var(--sel); font-size: 0.68rem; cursor: pointer; }
+  .tl .ac .x { margin-left: auto; color: var(--ink-3); cursor: pointer; }
+  .pin { display: inline-flex; align-items: center; gap: 5px; font-size: 0.64rem; color: var(--ink-3); margin-top: 2px; }
+  .pin i { width: 20px; height: 11px; border-radius: 6px; border: 1px solid var(--line-2); position: relative; display: inline-block; }
+  .pin i::after { content: ''; position: absolute; top: 1px; left: 1px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
+
+  /* ---- the library, a second deck above the shelf's row ---- */
+  .lib { margin: -12px -20px 12px; padding: 12px 20px 14px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .lib .lh { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .lib .lh b { color: var(--ink); font-weight: 600; font-size: 0.86rem; }
+  .lib .lh span { color: var(--ink-2); font-size: 0.72rem; }
+  .lib .lh .sp { flex: 1; }
+  .lib .lh .find { width: 260px; border: 1px solid var(--line-2); border-radius: 4px; padding: 3px 8px; color: var(--ink-3); font-size: 0.72rem; background: var(--paper); }
+  .lib .lh .close { color: var(--ink-2); font-size: 0.72rem; cursor: pointer; }
+  .lib .lh .close b { color: var(--ink-2); font-size: 0.9rem; font-weight: 400; margin-left: 4px; }
+
+  /* the picture: the app as the author's page shows it, small */
+  .pic { background: var(--p-paper); color: var(--p-ink); border-radius: 4px; padding: 8px 10px; font-family: var(--sans); overflow: hidden; position: relative; }
+  .pic .pt { font-family: var(--serif); font-size: 13px; line-height: 1.1; margin-bottom: 5px; }
+  .pic .pt.it { font-style: italic; }
+  .pic .pt.caps { font-family: var(--sans); font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; border-bottom: 1.5px solid var(--p-ink); padding-bottom: 3px; }
+  .pic i { display: block; height: 4px; background: var(--p-rule); border-radius: 2px; margin-top: 4px; }
+  .pic i.dk { background: var(--p-ink); }
+  .pic.tint { background: var(--p-tint); border-top: 3px solid var(--p-ink); }
+  .pic.dark { background: #2b2a33; color: #e9e4d8; }
+  .pic.dark i { background: #5a5868; }
+  .pic.dark i.dk { background: #e9e4d8; }
+  .pic .lock { position: absolute; right: 8px; top: 7px; font-size: 9px; color: var(--p-accent); font-family: var(--mono); }
+
+  /* form A: entries as cards, everything on the card */
+  .cards { display: flex; gap: 10px; }
+  .en { width: 240px; height: 256px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--fill); padding: 9px 11px 10px; display: flex; flex-direction: column; gap: 5px; font-size: 0.7rem; color: var(--ink-2); }
+  .en .pic { height: 64px; }
+  .en .nm { font-weight: 600; color: var(--ink); font-size: 0.82rem; margin-top: 2px; }
+  .en .by { color: var(--ink-3); font-size: 0.68rem; margin-top: -3px; }
+  .en .by b { color: var(--ink-2); font-weight: 500; }
+  .en ul { list-style: none; padding: 0; margin-top: 2px; }
+  .en li { padding-left: 11px; position: relative; line-height: 1.35; }
+  .en li::before { content: '·'; position: absolute; left: 2px; color: var(--ink-3); }
+  .en li code, .det code { font-family: var(--mono); font-size: 0.62rem; color: var(--ink-3); }
+  .where { font-size: 0.68rem; margin-top: 1px; }
+  .where.ok { color: var(--ok); }
+  .where.no { color: var(--warn); }
+  .en .ac { margin-top: auto; display: flex; gap: 10px; align-items: center; }
+  .en .ac .lk { color: var(--sel); font-size: 0.68rem; cursor: pointer; }
+  .en .ac .have { color: var(--ok); font-size: 0.7rem; }
+  .en.chosen { border-color: var(--sel); }
+
+  /* form B: a list with the chosen entry opened beside it */
+  .split { display: grid; grid-template-columns: 300px 1fr; gap: 16px; height: 262px; }
+  .list { border-right: 1px solid var(--line); padding-right: 14px; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 4px; font-size: 0.74rem; color: var(--ink); cursor: pointer; }
+  .row .by { color: var(--ink-3); font-size: 0.66rem; display: block; }
+  .row .mk { font-size: 0.62rem; }
+  .row .mk.ok { color: var(--ok); }
+  .row .mk.no { color: var(--warn); }
+  .row .mk.have { color: var(--ink-3); }
+  .row.cur { background: var(--fill-2); outline: 1px solid var(--line-2); }
+  .det { display: grid; grid-template-columns: 300px 1fr; gap: 20px; }
+  .det .pic { height: 150px; }
+  .det .pic .pt { font-size: 22px; }
+  .det .pic .pt.caps { font-size: 10px; }
+  .det .pic i { height: 6px; margin-top: 7px; }
+  .det h3 { color: var(--ink); font-size: 1.05rem; font-weight: 600; line-height: 1.2; }
+  .det .by { color: var(--ink-2); font-size: 0.74rem; margin: 1px 0 10px; }
+  .det .by b { color: var(--ink); font-weight: 500; }
+  .det h4 { font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin: 8px 0 3px; }
+  .det ul { list-style: none; padding: 0; }
+  .det li { font-size: 0.74rem; color: var(--ink); padding-left: 12px; position: relative; line-height: 1.4; }
+  .det li::before { content: '·'; position: absolute; left: 2px; color: var(--ink-3); }
+  .det .where { font-size: 0.74rem; }
+  .det .ac { display: flex; gap: 14px; align-items: center; margin-top: 12px; }
+  .det .ac .lk { color: var(--sel); font-size: 0.74rem; cursor: pointer; }
+  .det .ac .have { color: var(--ok); font-size: 0.78rem; }
+
+  /* the first-time notice, § 1 item 21's eighth element, drawn for the first time */
+  .veil { position: absolute; inset: 0; background: rgba(5,5,10,0.62); z-index: 20; display: flex; align-items: center; justify-content: center; }
+  .ftn { width: 440px; background: var(--paper); border: 1px solid var(--line-2); border-radius: 8px; box-shadow: 0 24px 80px rgba(0,0,0,0.7); padding: 18px 22px 16px; color: var(--ink); }
+  .ftn h3 { font-size: 0.98rem; font-weight: 600; margin-bottom: 6px; }
+  .ftn p { font-size: 0.82rem; color: var(--ink-2); line-height: 1.5; }
+  .ftn .row2 { display: flex; gap: 8px; margin-top: 14px; justify-content: flex-end; }
+</style>
+</head>
+<body>
+<h1>Mockup 15 — the library: how it opens from the shelf, what an entry shows, and collecting</h1>
+<div class="intro">
+  <p><b>Ruled 2026-10-11: form B, the list with the chosen entry opened beside it; form A is rejected and kept for the record.</b> Confirmed the same day: the way in is a tile; the deck rises above the row; the picture is of the app as it looks on the author's page; permissions are worded by the wizard from the AppSpec; the first-time notice's heading names the act and the app; a search box and no categories yet; "Make my own copy" on every entry. Where the picture comes from, the order of entries and categories are § 7 item 17's to rule. Drawn 2026-10-10 under § 7 item 8. What the drawing follows: the library is browsed from the
+  arrange mode only, through the way in fixed at the end of the shelf, or already open on arrival through the page door (ruled 2026-10-10); an entry shows, before collecting, the author,
+  a picture, the permissions the app will ask for, and whether it can run in viewer mode (ruled the same day); the first collection shows a first-time notice with Collect and Not now
+  (ruled the same day); collecting puts the app in the pool, from which it is placed (item 6). Maya's dashboard and shelf are mockup 13's; the library entries are invented examples;
+  every word is a first draft. Two forms for the entries, five scenes.</p>
+</div>
+
+<div class="ctl"><span class="lb">Form</span><span id="forms"></span></div>
+<div class="ctl"><span class="lb">Scene</span><span id="sits"></span></div>
+<div class="screen" id="scr"></div>
+<div class="ctl"><span id="which"></span></div>
+
+<div class="notes"><b>How it opens.</b> The way in is the last tile of the shelf's row, dashed like New app, reading "Browse the library". Choosing it makes the shelf grow upward: a
+  second deck rises above the "Not on your dashboard" row and the page behind draws back a little further. The row stays where it was, so a collected app has somewhere to land in
+  view, and dragging from the row onto the page still works with the library open. A × at the deck's right closes it; Done closes everything. Not drawn: a sheet that covers the
+  page and hides the shelf, which would make collecting and placing two separate trips.</div>
+<div class="notes"><b>What an entry shows, form A.</b> Each entry is a card with everything on it: a picture of the app as it looks on its author's page; the app's name; the author, name
+  and handle; what it will ask for, as one plain sentence per permission with the record kind in small type; where it can go, "Can show on your public page" or "Dashboard only" with the
+  read that keeps it off, found by the check of item 5 point 3; and the two actions, Collect and "Make my own copy" (item 11). An app already collected says so in place of Collect.</div>
+<div class="notes"><b>Form B.</b> The same entries as a list on the left, name, author and the where-it-can-go mark; the chosen one opens beside it with the picture larger and the
+  permissions as a list under a heading. Form A shows five entries at once with everything; form B shows more names but one entry's details at a time.</div>
+<div class="notes"><b>Collecting.</b> Scene 3: Maya chooses Collect on the Grocery list and, this being her first collection, the first-time notice (§ 1 item 21, drawn here for the first time)
+  comes over the dimmed screen: a small card, a heading, the two ruled sentences, Collect and Not now; nothing happens until one is pressed. Scene 4: after Collect, the Grocery list's
+  tile arrives at the front of the shelf's row (most recently changed first, item 6 point 3) with the author's handle, the pin switch (item 10) and "Make my own copy", and the library
+  entry now reads "In your apps". The library stays open, since she may want another.</div>
+<div class="notes"><b>Assumed in the drawing when first made, each confirmed 2026-10-11 except where § 7 item 17 now holds the question.</b> The way in is a tile, not a button in the shelf's heading. The deck rises above the row rather than
+  replacing it. The picture is of the app as it looks on the author's own page; where it comes from, the author's choice or taken by the wizard at Generate, is not said. Permissions are
+  worded by the wizard from the AppSpec, not written by the author. The first-time notice's heading names the act and the app, "Collecting Grocery list"; the ruling gave the sentences
+  and the buttons, not a heading. The library has a search box and no categories; the order of entries is not drawn. "Make my own copy" sits on every entry, collected or not. How an
+  app enters the library is another item's.</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const FORMS = [['A', 'A · entries as cards, everything on the card'], ['B', 'B · a list, the chosen entry opened beside it']];
+const SITS = ['1 The shelf, the way in at its end', '2 The library open', '3 Collecting: the first-time notice', '4 Collected: the tile arrives on the shelf', '5 First time, through the page door'];
+let form = 'B', sit = 1;
+
+/* Maya's dashboard behind, arranging */
+const bands = `<section class="bands">
+  <div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Favorite bands</span><span class="own">yours · also on the public page</span><span class="sp"></span><span class="lk">Edit in builder</span><span class="x">×</span></div>
+  <h2>Favorite bands</h2>
+  <ol>${[['Stereolab', 2019], ['Broadcast', 2021], ['Cate Le Bon', 2023], ['Arthur Russell', 2024]].map((b, i) =>
+    `<li><span class="drag">⋮⋮</span><span class="n">${i + 1}</span><span class="g">${b[0]}</span><span class="m">since<b>${b[1]}</b></span></li>`).join('')}</ol>
+</section>`;
+const habits = `<section class="habits">
+  <div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Habits</span><span class="own">private</span><span class="sp"></span><span class="lk">Edit in builder</span><span class="x">×</span></div>
+  <h2>Habits <span class="priv">only you see this</span></h2>
+  ${[['Practice cello', '12-day streak', 1], ['Walk before work', '3 days', 1], ['No phone after ten', 'missed yesterday', 0]].map(h =>
+    `<div class="hab"><span class="hb${h[2] ? ' on' : ''}"></span><span><div class="t">${h[0]}</div><span class="st">${h[1]}</span></span></div>`).join('')}
+</section>`;
+const shows = `<section class="shows">
+  <div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Upcoming shows</span><span class="sp"></span><span class="lk">Make my own copy</span><span class="x">×</span></div>
+  <div class="box"><h2>Upcoming shows</h2><div class="by">made by <span>@tomas.example.social</span></div>
+    ${[['Thu', 8, 'Oct', 'Cate Le Bon', 'Union Chapel', 'going'], ['Sat', 24, 'Oct', 'Stereolab', 'Roundhouse', 'going']].map(g =>
+      `<div class="gig"><span class="d"><span class="wk">${g[0]}</span><span class="dd">${g[1]}</span><span class="mo">${g[2]}</span></span><span><span class="a">${g[3]}</span><span class="v">${g[4]}</span></span><span class="rs">${g[5]}</span></div>`).join('')}
+  </div>
+</section>`;
+
+function header() {
+  return `<div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn go sm">Done</span><span class="hand">@maya.example.social</span><span class="menu">≡</span></div>`;
+}
+function page(body) {
+  return `<div class="page"><div class="pg">
+    <header class="mast"><div><div class="nm">Maya <i>Lindqvist</i></div></div>
+      <div class="meta"><div class="hd">@maya.example.social</div><div class="mode"><span class="on">Dashboard</span><span>Public page</span></div></div></header>
+    <div class="sub-rule"></div>${body}</div></div>`;
+}
+const three = `<div class="spread">${bands}${habits}${shows}</div>`;
+const empty = (a, b) => `<div class="empty"><div class="e1">${a}</div><div class="e2">${b}</div></div>`;
+
+/* the library's entries: invented examples */
+const LIB = [
+  { name: 'Upcoming shows', by: '@tomas.example.social', who: 'Tomás Rivera', pic: 'tint', title: 'Upcoming shows', caps: false,
+    perms: ['Writes the shows you plan to see <code>tomas.shows.gig</code>', 'Reads public event listings'], viewer: true, have: true },
+  { name: 'Grocery list', by: '@sam.example.social', who: 'Sam Okafor', pic: '', title: 'Groceries', caps: true,
+    perms: ['Writes your grocery items <code>sam.grocery.item</code>'], viewer: true },
+  { name: 'Recent posts', by: '@noor.example.social', who: 'Noor Haddad', pic: 'dark', title: 'Recent posts', caps: false,
+    perms: ['Reads your public Bluesky posts', 'Writes nothing'], viewer: true },
+  { name: 'Journal', by: '@lee.example.social', who: 'Lee Park', pic: '', title: 'Journal', it: true,
+    perms: ['Writes your journal entries, kept private <code>lee.journal.entry</code>'], viewer: false, why: 'reads your private journal entries' },
+  { name: 'Meditation timer', by: '@priya.example.social', who: 'Priya Nair', pic: 'tint', title: 'Sit', it: true,
+    perms: ['Writes your finished sessions <code>priya.meditate.session</code>'], viewer: true },
+];
+const pic = (e, big) => `<div class="pic ${e.pic}">${e.viewer ? '' : '<span class="lock">private</span>'}<div class="pt${e.caps ? ' caps' : ''}${e.it ? ' it' : ''}">${e.title}</div><i class="dk" style="width:55%"></i><i style="width:85%"></i><i style="width:70%"></i>${big ? '<i style="width:80%"></i><i class="dk" style="width:40%"></i><i style="width:66%"></i>' : ''}</div>`;
+const where = e => e.viewer ? `<div class="where ok">✓ Can show on your public page</div>` : `<div class="where no">Dashboard only · ${e.why}</div>`;
+const haveOf = (e, had) => e.have || (had && e.name === 'Grocery list');
+
+function cards(had, chosen) {
+  return `<div class="cards">${LIB.map(e => `<div class="en${chosen === e.name ? ' chosen' : ''}">${pic(e)}<div class="nm">${e.name}</div><div class="by">by <b>${e.who}</b> ${e.by}</div>
+    <ul>${e.perms.map(p => `<li>${p}</li>`).join('')}</ul>${where(e)}
+    <div class="ac">${haveOf(e, had) ? '<span class="have">✓ In your apps</span>' : '<span class="btn sm">Collect</span>'}<span class="lk">Make my own copy</span></div></div>`).join('')}</div>`;
+}
+function split(had, chosen) {
+  const cur = LIB.find(e => e.name === (chosen || 'Grocery list'));
+  return `<div class="split"><div class="list">${LIB.map(e => `<div class="row${e === cur ? ' cur' : ''}"><span>${e.name}<span class="by">by ${e.who} · ${e.by}</span></span>
+      <span class="mk ${haveOf(e, had) ? 'have' : e.viewer ? 'ok' : 'no'}">${haveOf(e, had) ? 'in your apps' : e.viewer ? 'public page ✓' : 'dashboard only'}</span></div>`).join('')}</div>
+    <div class="det">${pic(cur, true)}<div><h3>${cur.name}</h3><div class="by">by <b>${cur.who}</b> · ${cur.by}</div>
+      <h4>What it will ask for</h4><ul>${cur.perms.map(p => `<li>${p}</li>`).join('')}</ul>
+      <h4>Where it can go</h4>${where(cur)}
+      <div class="ac">${haveOf(cur, had) ? '<span class="have">✓ In your apps</span>' : '<span class="btn go sm">Collect</span>'}<span class="lk">Make my own copy</span></div></div></div></div>`;
+}
+function library(had, chosen) {
+  return `<div class="lib"><div class="lh"><b>The library</b><span>apps other people have made · each runs on your own data</span><span class="sp"></span><span class="find">Search the library…</span><span class="close">Close<b>×</b></span></div>
+    ${form === 'A' ? cards(had, chosen) : split(had, chosen)}</div>`;
+}
+const tReading = `<div class="tl"><div class="nm"><span class="grip">⋮⋮</span>Reading log</div><div class="mt">yours · on the public page only</div><div class="ac"><span class="lk">Edit in builder</span><span class="x" title="Delete this app">×</span></div></div>`;
+const tGrocery = `<div class="tl arrived"><div class="nm"><span class="grip">⋮⋮</span>Grocery list</div><div class="mt">by @sam.example.social</div><div class="mt"><span class="pin"><i></i>stay on this version</span></div><div class="ac"><span class="lk">Make my own copy</span><span class="x" title="Remove from your apps">×</span></div></div>`;
+const way = open => open ? `<div class="tl way open">The library is open above<small>close it with the × at its right</small></div>` : `<div class="tl way" id="way">Browse the library ›<small>apps other people have made</small></div>`;
+
+function shelf(tiles, libOpen, had, chosen, hint) {
+  return `<div class="shelf">${libOpen ? library(had, chosen) : ''}
+    <div class="sh"><b>Not on your dashboard</b><span>${hint || 'drag one up to place it'}</span></div>
+    <div class="tiles"><div class="tl new">+ New app</div><div class="tl new">Open a file</div>${tiles}${way(libOpen)}</div></div>`;
+}
+const notice = `<div class="veil"><div class="ftn"><h3>Collecting Grocery list</h3>
+  <p>Apps store your data in your Personal Data Server. Nothing on a Personal Data Server is private yet, outside Spaces, which are in beta.</p>
+  <div class="row2"><span class="btn">Not now</span><span class="btn go">Collect</span></div></div></div>`;
+
+function render() {
+  const scr = $('scr'); let html, open = true, say;
+  if (sit === 1) { open = false; html = page(three) + shelf(tReading, false); say = 'arranging, the library closed: the way in is the last tile of the shelf\'s row'; }
+  if (sit === 2) { html = page(three) + shelf(tReading, true); say = 'the library open: the shelf has grown upward, the row still at the bottom; Upcoming shows is already hers'; }
+  if (sit === 3) { html = page(three) + shelf(tReading, true, false, 'Grocery list') + notice; say = 'Collect pressed for the first time: the first-time notice over the dimmed screen, nothing collected until Collect is pressed again'; }
+  if (sit === 4) { html = page(three) + shelf(tGrocery + tReading, true, true, 'Grocery list'); say = 'collected: the tile arrives at the front of the row with the pin switch; the entry reads In your apps; the library stays open'; }
+  if (sit === 5) { html = page(empty('Your page is empty.', 'Add an app from the library below, or make one of your own.')) + shelf('', true, false, null, 'nothing here yet'); say = 'a new person through the page door: arranging, the library already open, Upcoming shows not yet hers'; }
+  if (sit === 5) html = html.replace('✓ In your apps', '<span class="btn sm">Collect</span>').replace('in your apps', 'public page ✓').replace('class="mk have"', 'class="mk ok"');
+  scr.className = 'screen' + (open ? ' lib-open' : '');
+  scr.innerHTML = header() + html;
+  const w = $('way'); if (w && sit === 1) w.onclick = () => { sit = 2; render(); };
+  const c = scr.querySelector('.close'); if (c) c.onclick = () => { sit = 1; render(); };
+  $('which').textContent = `form ${form}, scene ${sit}: ${say}` + (sit === 1 ? ' · click the tile to open the library' : sit === 2 ? ' · Close returns to scene 1' : '');
+  document.querySelectorAll('#forms .btn').forEach((b, i) => b.classList.toggle('cur', FORMS[i][0] === form));
+  document.querySelectorAll('#sits .btn').forEach((b, i) => b.classList.toggle('cur', i + 1 === sit));
+  history.replaceState(null, '', '#' + form.toLowerCase() + sit);
+}
+FORMS.forEach(f => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = f[1]; b.onclick = () => { form = f[0]; render(); }; $('forms').appendChild(b); $('forms').append(' '); });
+SITS.forEach((s, i) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = s; b.onclick = () => { sit = i + 1; render(); }; $('sits').appendChild(b); $('sits').append(' '); });
+const h = location.hash.match(/^#([ab])([1-5])$/); if (h) { form = h[1].toUpperCase(); sit = +h[2]; }
+render();
+</script>
+</body>
+</html>
