@@ -453,11 +453,13 @@ person consents to exactly that app's permissions when collecting it and the pag
 session per app; or `repo:*`, which the login precedent rejects (a refused scope fails loudly,
 never falls back to a generic grant; § 4.9 *Login*).
 
-Open: which sign-in shape; how the page hands an app its subject, and what each component does
-in viewer mode; how the panes share the person's repo; what a collected app may write to the
-collector's repo and how the collector sees that; the private-data questions above. Ruled
-2026-10-10 (`ui-spec.md` § 7 item 7): an arrangement is a record under a lexicon of the
-wizard's, never an AppSpec, and is not deployable in this version.
+Open: what a collected app may write to the collector's repo and how the collector sees that;
+the private-data questions above. Ruled 2026-10-12 (`ui-spec.md` § 7 item 9): one client-metadata
+document per app under the wizard's origin, own apps included; consent at collecting, in a popup;
+a refusal leaves the app out of the pool. Ruled 2026-10-08 (item 5): the subject is handed as a
+query parameter and each component's viewer-mode behavior is set there. Ruled 2026-10-10 (item
+7): an arrangement is a record under a lexicon of the wizard's, never an AppSpec, and is not
+deployable in this version.
 
 Backgrounds, ruled 2026-10-04 (`decisions.md`). A person chooses the background of their
 page, and an app carries the background its maker gave it. A page then matches its apps only

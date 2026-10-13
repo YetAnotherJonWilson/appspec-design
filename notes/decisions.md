@@ -149,6 +149,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-10 (later still) — § 7 item 8: the library is browsed from the arrange mode only; a library entry shows the author, a picture, the permissions and whether it runs in viewer mode; no collecting from a link in the first version, held in § 6; item 8 ruled
 - 2026-10-11 — § 7 item 8: the library drawing ruled, form B (a list with the chosen entry beside it); the way in a tile, the deck above the shelf's row, the picture as on the author's page, permissions worded by the wizard, the first-time notice's heading names the act, search and no categories yet, "Make my own copy" on every entry; new § 7 item 17 for the library's contents (picture source, order, categories, search scope, author's description)
 - 2026-10-11 (later) — all three first-time notices' headings name the act; an app that cannot run in viewer mode can still be collected, and its shelf tile dims while the public page is arranged
+- 2026-10-12 — § 7 item 9: one client-metadata document per app under the wizard's origin, own apps as well as collected; one connection per app; consent at collecting (at Generate for own apps), in a popup; a refusal leaves the app out of the pool; a permission added by the author after consent is asked for again from the pane; item 9 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7226,3 +7227,30 @@ Under § 7 item 8: an app that cannot run in viewer mode can still be collected,
 being arranged, since collecting fills the pool and not a page; its entry says "Dashboard only"
 with the reason, and once collected its shelf tile dims while the public page is being arranged,
 under item 6 point 4. The spec had implied it and not said it. Agreed by the user as proposed.
+
+## 2026-10-12 — § 7 item 9: sign-in and permissions for an app on the dashboard; item 9 ruled
+
+Under `builder/ui-spec.md` § 7 item 9, walked as four questions. The shape: one client-metadata
+document per app under the wizard's origin, written at Generate, so the person consents to exactly
+that app's permissions and the page holds one connection per app; the lean of 2026-09-23 stands,
+and at the user's word it applies to the person's own apps as well as collected ones, since the
+builder's sign-in does not cover an app's own record kinds. Rejected: one document for the whole
+page, growing an entry per published app, under which every pane would run with every collected
+app's permissions; and the wildcard grant, already refused by the login precedent. When: at
+collecting, where the person has just read "What it will ask for"; at Generate for own apps.
+Rejected: at first placing on the dashboard. How: a popup from the press of Collect, so arrange
+mode's held changes survive; sign-in stays a full-page trip. Refusal: the app does not enter the
+pool, one line under Collect says so, Collect can be pressed again. Rejected: entering the pool
+unusable as item 12 does for a missing Space, since that is an app the server cannot serve and
+this is one the person turned down. Each point ruled by the user on the recommendation.
+
+Pointed onward: a connection lost later (new device, cleared browser, revocation) to item 15's
+list; whether the server re-shows the consent screen for an app it has granted before is
+assumed, not verified.
+
+Then, on the loose ends: a permission the author adds after consent (a followed app, item 10)
+is asked for again from the pane, which shows "needs a new permission" with a button that
+reopens the consent popup; ruled by the user as proposed. Three notes added without a new
+ruling: the first-time notice precedes the popup; a deployed app has a second client file at its
+own address; and § 1 item 11's Generate dialog gains the permission as a step in its list, with
+a refusal there leaving the app built and placed but asking again from its pane.

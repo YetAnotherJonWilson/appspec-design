@@ -296,8 +296,12 @@ Generate always builds the app and puts it on the person's dashboard: that is it
 no choice asked and no public address needed (§ 7 item 6 point 6). Two optional extras are
 ticked on or off: deploy to an address under the wizard's origin, and a source download as the
 old builder made. The dialog then lists what will happen: the lexicons that will be published,
-named one by one, the build, the deploy, the download; and a single button starts it. Lexicons
-are published as part of generating, as the old builder did, so the list doubles as the confirm.
+named one by one, the build, the permission the app will ask for, the deploy, the download; and
+a single button starts it. Lexicons are published as part of generating, as the old builder did,
+so the list doubles as the confirm. The permission step opens the server's consent screen in a
+popup, as collecting an app does (§ 7 item 9), since the app runs on the dashboard as the person
+and needs its own grant; refused, the app is still built and placed, and its pane shows "needs a
+new permission" with a button that asks again (§ 7 item 9 point 5).
 The same modal shows progress step by step, since a build or deploy can take time; a download
 needs no progress of its own, the browser's download UI handles it. When it finishes the modal
 reads "On your dashboard" with a link that opens the dashboard with the app in view, and the
@@ -1151,14 +1155,50 @@ being arranged, since collecting fills the pool and not a page; its entry says "
 with the reason, and once collected its shelf tile dims while the public page is being arranged,
 under item 6 point 4.
 
-**9. Sign-in and permissions for a collected app — outline.** One sign-in covers the page. Each
-collected app needs the person's consent to its own permissions, given when the app is
-collected. Lean 2026-09-23: one client-metadata document per app under the wizard's origin, so
-consent names exactly that app's permissions and the page holds one session per app; the
-alternatives (one client whose declared scopes grow per app; the `repo:*` wildcard) and the
-check behind the lean are in roadmap C11. Open: which shape; what the consent screen shows
-(the PDS draws it; what the app's permission set says); what happens on the page when consent
-is refused.
+**9. Sign-in and permissions for an app on the dashboard — ruled 2026-10-12.** One sign-in
+covers the page: it restores the page's own connection to the person's server, for arrangements,
+the pool and their AppSpec documents. Every app that runs as the person on the dashboard, their
+own or collected, needs a grant of its own permissions besides, and the server honors only a
+grant the asking client declared in advance in a small public file at the client's address. The
+points gone over one by one:
+
+1. The shape — ruled 2026-10-12. One such file per app, under the wizard's origin, written when
+   the app is generated: the app's name as the client name, its permissions as the wizard words
+   them from the AppSpec, the same words the library entry shows under "What it will ask for".
+   The page holds one connection per app, kept in the browser and renewed quietly, and hands each
+   pane its own. Applies to the person's own apps as to collected ones. Rejected: one file for the
+   whole page that lists every app in the library, so that collecting widens a single connection
+   and every pane runs with every collected app's permissions; and the wildcard grant, which the
+   login precedent refuses (`big-picture.md` § 4.9 *Login*). An app that is also deployed has a
+   second such file at its own address, for the copy that runs there as the author's entity
+   (strategy: identity model), so one app the person both deploys and keeps on the dashboard
+   has two client identities.
+2. When consent is asked — ruled 2026-10-12. At collecting, straight after the person has read
+   "What it will ask for" on the library entry; for the person's own apps, at Generate, which
+   also places the app. Rejected: at first placing on the dashboard, which would open the consent
+   in the middle of a drag, away from the entry that explained the permissions. An app that sits
+   in the pool unplaced, or placed only on the public page in viewer mode, holds a grant it does
+   not use; item 13 drops the connection when the app leaves the pool.
+3. How the consent screen is shown — ruled 2026-10-12. In a popup window opened from the press of
+   Collect, on the server's own consent screen, which the server draws: the app's name as the
+   heading, its permissions, Allow or Deny. No password, since the server knows the person from
+   sign-in. On a first collection the first-time notice (item 8) comes first, and its Collect
+   opens the popup. The page stays in arrange mode underneath and the window closes on Allow; then the
+   tile arrives at the front of the shelf's row as item 8 says. Sign-in itself stays a full-page
+   trip (§ 1 item 2).
+4. Consent refused — ruled 2026-10-12. Deny, or closing the window unanswered, leaves the app out
+   of the pool: the library entry stays open, one line under Collect says the permission was not
+   granted, and Collect can be pressed again. Rejected: the app entering the pool unusable with
+   the reason, as item 12 does for a missing Space; that is an app the server cannot serve, this
+   is one the person turned down. Not drawn yet: the line under Collect (Appendix B).
+5. Permissions that grow after consent — ruled 2026-10-12. A followed app (item 10) may gain a
+   permission when its author regenerates it, and the person's grant then no longer covers it.
+   The pane shows "needs a new permission" with a button that opens the consent popup again, and
+   runs with the grant it has until then. A pinned app does not change, so it never meets this.
+
+A connection lost later, on a new device, after a cleared browser, or revoked at the server, is
+item 15's. Assumed, not verified: whether the server shows the full consent screen again for an
+app it has granted before, or only confirms the earlier grant.
 
 **10. Versions: follow by default, the pin switch — ruled.** A collected app follows its author's
 later versions. Beside each collected app a switch, "stay on this version", pins it to the
@@ -1220,8 +1260,10 @@ confirm with the warning in its sentence.
 
 **15. Errors and edge states — not discussed.** The author unpublished or deleted the app; the
 author's PDS is unreachable; a followed update fails to load; the person's own app is deleted
-from the builder while placed; a collected app's permission set no longer resolves; a visitor
-opens a public page whose owner's PDS is down.
+from the builder while placed; a collected app's permission set no longer resolves; an app's
+connection is lost on a new device, after a cleared browser, or by revocation at the server
+(item 9); a pinned version asks a permission the author has since dropped from the app's file
+(item 9 point 5); a visitor opens a public page whose owner's PDS is down.
 
 **16. What changes in § 1 — ruled 2026-10-09.** § 1 stays settled and its list was not walked
 again. The six points the page's shape touched were applied to § 1 in one pass on 2026-10-09,
@@ -1307,7 +1349,7 @@ the arrangement switch (item 2, in `ui-14`).
 | 6 Arrange mode | `ui-13-dashboard-modes.html`, form A (ruled 2026-09-30) | situations 2, 4 and 5, `#a2`, `#a4`, `#a5` | form B of the same file; `ui-06` screen 3, the gallery |
 | 7 Where the arrangements are stored | nothing to draw | | |
 | 8 Collecting an app | `ui-15-library.html`, form B (ruled 2026-10-11) | scene 1, the way in at the end of the shelf's row; scene 2, the library open as a second deck above the row, a list with the chosen entry beside it; scene 3, the first-time notice; scene 4, the collected app's tile on the shelf; scene 5, the new person through the page door; `#b1` to `#b5` | form A of the same file, entries as cards; `ui-13` situation 5's library row, a first sketch |
-| 9 Sign-in and permissions | not drawn; the PDS draws the consent screen | | |
+| 9 Sign-in and permissions | not drawn; the PDS draws the consent screen | wanted: the line under Collect after a refusal (point 4) and the pane's "needs a new permission" (point 5), both small additions to `ui-15` and `ui-13` | |
 | 10 Versions, the pin switch | not drawn | | |
 | 11 Opening the builder from a document | not drawn | | |
 | 12 Private data | not drawn | | |

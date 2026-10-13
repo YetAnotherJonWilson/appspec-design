@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-12 — § 7 item 9 ruled: sign-in and permissions for an app on the dashboard
+
+Item 9 prepared from roadmap C11's note and the login precedent, then walked as four questions.
+The user ruled: one client-metadata document per app under the wizard's origin, own apps as
+well as collected, one connection per app; consent at collecting, at Generate for own apps;
+the server's consent screen in a popup from the press of Collect, sign-in itself staying a
+full-page trip; a refusal leaves the app out of the pool with a line under Collect. Asked for
+loose ends, the user ruled a fifth point: a permission the author adds after consent is asked
+for again from the pane, which shows "needs a new permission" with a button. Three notes added
+without a ruling: the first-time notice precedes the popup, a deployed app has a second client
+file at its own address, and § 1 item 11's Generate dialog lists the permission as a step. Item
+15 gains two cases, Appendix B names the two small drawings wanted, roadmap C11's open list
+drops what is now ruled, one decisions entry with its index line. Flow, schema and example-run
+state untouched.
+
 ### 2026-10-11 — § 7 item 8's library drawing ruled; item 17 added; two small rulings
 
 The library drawn as `mockups/ui-15-library.html`: the way in as the last tile of the shelf's
