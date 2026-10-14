@@ -150,6 +150,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-11 — § 7 item 8: the library drawing ruled, form B (a list with the chosen entry beside it); the way in a tile, the deck above the shelf's row, the picture as on the author's page, permissions worded by the wizard, the first-time notice's heading names the act, search and no categories yet, "Make my own copy" on every entry; new § 7 item 17 for the library's contents (picture source, order, categories, search scope, author's description)
 - 2026-10-11 (later) — all three first-time notices' headings name the act; an app that cannot run in viewer mode can still be collected, and its shelf tile dims while the public page is arranged
 - 2026-10-12 — § 7 item 9: one client-metadata document per app under the wizard's origin, own apps as well as collected; one connection per app; consent at collecting (at Generate for own apps), in a popup; a refusal leaves the app out of the pool; a permission added by the author after consent is asked for again from the pane; item 9 ruled
+- 2026-10-13 — § 7 item 11: the copy records its origin, shown as a header mark; the builder opens on the workspace at rest, not the finished card; the collected app stays in the pool beside the copy; item 11 ruled; item 18 added for a first-time tour of the builder
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7254,3 +7255,28 @@ reopens the consent popup; ruled by the user as proposed. Three notes added with
 ruling: the first-time notice precedes the popup; a deployed app has a second client file at its
 own address; and § 1 item 11's Generate dialog gains the permission as a step in its list, with
 a refusal there leaving the app built and placed but asking again from its pane.
+
+## 2026-10-13 — § 7 item 11: making your own copy of a collected app; item 11 ruled
+
+Under `builder/ui-spec.md` § 7 item 11, the three points left open on 2026-09-23. (1) The copy
+records where it came from: the author, the address of the source document and the version
+copied; ruled yes by the user outright, as the library's provenance labeling suggested. The
+record is a fact about the document, not a link: the copy follows nobody. (2) On opening, the
+builder shows the workspace at rest, the map full and no card open, rather than the finished
+card (§ 1 item 7): that card is the dialog's ending and this person never ran the dialog, and
+generating is not the first act with someone else's design, looking around and changing things
+is. The origin shows as a header mark, "Made from" and the author's handle, with the source in
+its popover; an existing element, so no notice and no ninth element. (3) The collected app stays
+in the pool beside the copy, nothing swapped or removed: the collected app follows its author
+and holds the person's consent and version choice, the copy follows nobody, and swapping would
+discard that relationship unasked. A person who wants the copy in the original's place removes
+the original in the arrange mode, whose effects item 13 rules. Points 2 and 3 ruled by the user
+on the recommendation. Item 11 ruled; § 7's remaining items are 13, 14, 15 and 17.
+
+Then, on the user's question of how a person facing the workspace at rest knows what they can
+do next: the copy opens in the manual workflow, so the header, the Generate button and the
+columns' forms are the next actions, as § 1 item 16 already has it; added to item 11. Whether
+a person who has never seen the builder gets a tour of it first, when, and whether `ui-08`'s
+workspace tour serves or is updated, is a ruling of its own at the user's direction: § 7 item
+18, added so that § 7 cannot close without it (§ 6 was tried first and is for what the spec will
+not decide).

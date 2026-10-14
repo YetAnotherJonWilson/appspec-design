@@ -10,17 +10,15 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-12._
+_Updated 2026-10-13._
 
-**Next action:** `builder/ui-spec.md` § 7 item 11, making your own copy of a collected app in the
-builder. Then items 13, 14, 15 and 17, the library's contents (picture source, order,
-categories); items 1 to 10, 12 and 16 are ruled; item 3's pane layout waits on roadmap C9. After
-§ 7, §§ 2 to 5.
+**Next action:** `builder/ui-spec.md` § 7 item 13, removing an app from the page. Then items 14,
+15, 17, the library's contents (picture source, order, categories), and 18, a first-time tour of
+the builder; items 1 to 12 and 16 are ruled; item 3's pane layout waits on roadmap C9. After § 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 1 item 11, § 7
-items 9 and 15, Appendix B), the decisions log, roadmap C11, the status log and this README. Example-run state: `examples/queue.md`
-*Next up*.
+no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 item 11
+ruled, item 18 added), the decisions log, roadmap C11, the status log and this README. Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5

@@ -56,6 +56,23 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-13 — § 7 item 11 ruled: making your own copy of a collected app; item 18 added
+
+Item 11's three open points walked and ruled: the copy records its origin (author, source
+document, version), shown in the builder as a "Made from" header mark rather than a one-time
+notice; the builder opens on the workspace at rest in the manual workflow, not the finished
+card, since this person never ran the dialog; the collected app stays in the pool beside the
+copy, nothing swapped, removal being item 13's. The user asked how a person facing the workspace
+at rest knows what to do next: the header's workflow name and switch, the enabled Generate
+button and the columns' forms, as § 1 item 16 has it, added to item 11. Whether a person who has
+never seen the builder gets a tour of it first the user wanted decided, not parked, so it became
+§ 7 item 18 (tried in § 6 first and moved). Appendix B gains item 18's row and item 11's wanted
+drawings; one decisions entry with its index line; the README's next action is item 13. Flow,
+schema and example-run state untouched; noted that the copy's origin (author, source document,
+version) is a fact stored in the AppSpec document and `schema/v0.md` has no field for it yet;
+at the user's direction roadmap C11 gained a list of what the schema and lexicons must gain from
+§ 7's rulings, so such a gap is carried on a working surface, not only here.
+
 ### 2026-10-12 — § 7 item 9 ruled: sign-in and permissions for an app on the dashboard
 
 Item 9 prepared from roadmap C11's note and the login precedent, then walked as four questions.

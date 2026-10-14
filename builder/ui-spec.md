@@ -744,7 +744,8 @@ item _ruled_, _outline_ or _not discussed_, open points as questions, drawings i
 list of items was drafted and accepted by the user on 2026-09-23 and amended on 2026-09-27, when
 the user set the shape below; items 1, 2, 5, 7, 12 and 16 are new or recast by that amendment,
 and the old combined-page item is folded into items 3 and 7; item 17 was added at the user's
-direction on 2026-10-11, while ruling item 8's drawing. The topic closes when every item is
+direction on 2026-10-11, while ruling item 8's drawing, and item 18 on 2026-10-13, while ruling
+item 11. The topic closes when every item is
 _ruled_ or moved to § 6 by the user, and the user says close. It ships in the same version as § 1's builder (the user,
 2026-09-28).
 
@@ -1209,7 +1210,7 @@ notice that the author changed the app. Ruled 2026-09-23 (the option of asking a
 time was considered and not taken: the person cannot yet judge, and it adds a dialog to every
 collection).
 
-**11. Making it your own: opening the builder from an existing document — outline.** "Make my
+**11. Making it your own: opening the builder from an existing document — ruled 2026-10-13.** "Make my
 own copy in the builder" is offered in two places, the same action in both (ruled 2026-09-23):
 beside a collected app in the arrange mode, and on the app's entry in the library, so a person
 can go straight to the builder without collecting first. The builder opens with the author's
@@ -1218,10 +1219,34 @@ requirements, data types, components and views all present, edited as any app is
 adopts the author's published data types, so records the person saved while using the collected
 app still read; changing a type's fields publishes a new type under the person's namespace, as
 for any type they author. The result is theirs: a tile in the arrange mode, placeable on either
-arrangement, deployable, following nobody. Open: whether the copy records where it came from
-(the library's provenance labeling suggests yes); what the builder shows first on opening a
-filled map (the finished card, § 1 item 7, or the workspace at rest); whether the collected app
-stays in the pool beside the copy.
+arrangement, deployable, following nobody.
+
+The three points left open on 2026-09-23 were ruled 2026-10-13:
+
+- The copy records where it came from: the author and the address of the document it was made
+  from, and the version copied. The copy's tile in the arrange mode and its library entry, if
+  the person lists it, show the origin, as the library's provenance labeling does for every
+  entry (item 17). The record is a fact about the document, not a link that follows the author:
+  the copy follows nobody, whatever the original does later.
+- On opening, the builder shows the workspace at rest, the map full and no card open. Not the
+  finished card (§ 1 item 7): that card is the dialog's ending, and this person never ran the
+  dialog; showing it would claim a conversation that did not happen, and generating is not the
+  natural first act with someone else's design, looking around and changing things is. The
+  builder opens in the manual workflow (§ 1 item 16), the header naming it with "Switch to
+  dialog workflow" beside it, so what can be done next is what the screen at rest already
+  offers: the columns open their forms on a click, the Generate button is enabled since a
+  published document is complete, and the switch hands the person to the wizard. Whether a
+  person who has never seen the builder is shown a tour of it first is item 18. In place of
+  a card, the origin is shown as a header mark (§ 1 item 21's element for the standing state of the app):
+  "Made from" and the author's handle beside the app name, the source document and version in
+  its popover. It stays as long as the document records its origin, so no notice is needed and
+  no new element is added.
+- The collected app stays in the pool beside the copy; nothing is swapped or removed. The two
+  are different things: the collected app follows its author and holds the person's consent and
+  version choice (items 9 and 10), the copy follows nobody. A person who wants the copy in the
+  original's place removes the original in the arrange mode, one act, whose effects item 13
+  rules. The two share data types, so records keep reading in both. The origin shown on the
+  copy's tile keeps the two tiles apart.
 
 **12. Private data — ruled.** In a public atproto repo every record is readable by anyone, so
 until Spaces are adopted "private" on the page means only "not placed on the public page". The
@@ -1297,6 +1322,18 @@ and how entries are grouped into categories for finding, and who assigns them, t
 wizard; what the search box searches, names, authors or more; whether an entry carries a
 description by the author beside the wizard's permission wording.
 
+**18. A first-time tour of the builder — not discussed.** Added 2026-10-13 when item 11 was
+ruled: a person who came in through the page door and pressed "Make my own copy" reaches the
+workspace at rest, map full and no card open, having never seen the builder; the thought of a
+tour has sat in item 1's text since 2026-09-28, where `ui-08`'s tour of the workspace is kept
+for it. Open: whether the builder gets a tour at all, or the screen at rest is enough with the
+header naming the workflow, the Generate button and the columns' forms; when it is shown, on
+the first opening of the builder whatever the way in, or only on a filled map (item 11), or
+never for someone who arrived through the app door's Question 1; its shape, `ui-08`'s scenes as
+they are, updated to the ruled workspace, or the first-time notice (§ 1 item 21) with a few
+sentences instead of scenes; and how it is dismissed and not shown again, once per repo as the
+first-time notices are, or per browser for a person not signed in.
+
 ## Appendix A. What exists today — `not started`
 
 Summary of the nine March-2026 mockups in `../atproto-app-builder/mockups/` and of the old
@@ -1351,11 +1388,12 @@ the arrangement switch (item 2, in `ui-14`).
 | 8 Collecting an app | `ui-15-library.html`, form B (ruled 2026-10-11) | scene 1, the way in at the end of the shelf's row; scene 2, the library open as a second deck above the row, a list with the chosen entry beside it; scene 3, the first-time notice; scene 4, the collected app's tile on the shelf; scene 5, the new person through the page door; `#b1` to `#b5` | form A of the same file, entries as cards; `ui-13` situation 5's library row, a first sketch |
 | 9 Sign-in and permissions | not drawn; the PDS draws the consent screen | wanted: the line under Collect after a refusal (point 4) and the pane's "needs a new permission" (point 5), both small additions to `ui-15` and `ui-13` | |
 | 10 Versions, the pin switch | not drawn | | |
-| 11 Opening the builder from a document | not drawn | | |
+| 11 Opening the builder from a document | not drawn | wanted: the "Made from" header mark and its popover in `ui-04`, and the copy's tile with its origin beside the collected app's in `ui-13` (ruled 2026-10-13) | |
 | 12 Private data | not drawn | | |
 | 13 Removing, 14 Narrow screens, 15 Errors | not drawn | | |
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
 | 17 The library's contents | not drawn; `ui-15` shows the shape with invented entries in an arbitrary order | | |
+| 18 A first-time tour of the builder | not drawn; `ui-08` scenes 1 to 8 are the old tour of the workspace, kept for it | | |
 
 | Mockup | What it holds | What stands |
 |---|---|---|

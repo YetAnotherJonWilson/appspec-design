@@ -481,6 +481,19 @@ ownership is a separate path, the fork: the person takes the author's AppSpec in
 and from then on their page runs their own app, which follows nobody. Both live next to the
 collected app on the page: "stay on this version" and "make my own copy in the builder".
 
+**What the schema and the wizard's lexicons must gain from § 7's rulings** (list opened
+2026-10-13 so that a UI ruling with a data side is not forgotten; a ruling that adds one is
+added here the same day, and an entry leaves when `schema/v0.md` or the lexicon holds it):
+
+- A field in the AppSpec document naming a copy's origin: the author, the source document's
+  address and the version copied (§ 7 item 11, 2026-10-13). `schema/v0.md` has none.
+- The arrangement record's lexicon: per pane, which app and where it sits, plus the page's
+  background; the public page's on/off field on its own record (§ 7 item 7, 2026-10-10).
+- The pool entry of a collected app: the reference to the author's document, the pin switch's
+  setting with the pinned version, and the consent state (§ 7 items 7, 9 and 10).
+- The private mark on a data type, and its Space, once C6 is adopted (§ 7 item 12). The schema
+  carries only the unforced "owner-only readable fields" note today.
+
 ### C12. The generator and its deploy service: AppSpec → running app — `idea` (captured 2026-09-25, out of the item 11 ruling)
 
 **Blocked on:** C4 step 5 (the browser UI) far enough along to have a Generate button to put it
