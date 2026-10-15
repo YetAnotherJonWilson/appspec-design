@@ -1309,8 +1309,46 @@ app, the sentence saying what goes and what stays. The points gone over one by o
    for a plain message. Deleting unticks deploy (§ 1 item 11): the app's address under the
    wizard's origin stops serving, and the sentence covers that.
 
-**14. Narrow screens — not discussed.** Both arrangements and an opened app on a phone. Ties to
-§ 1 item 12 and roadmap C10.
+**14. Narrow screens — ruled 2026-10-14.** Below the phone breakpoint the page is one column, on
+both arrangements, and it ships in the first version. Drawn in `mockups/ui-16-narrow-page.html`,
+five phones. The points gone over one by one:
+
+1. The panes — ruled 2026-10-14. One column, the panes stacked in placed order (item 3 point 1)
+   at full width, each at the height its app needs, the page scrolling as a whole. Rejected: a
+   swipe deck, one pane per screen, and tabs across the top, one app at a time; both hide all but
+   one app, and seeing the whole page at a glance is what the panes are for.
+2. How an app lays itself out inside a pane — ruled 2026-10-14. By the pane's width, never by
+   the device. On a phone every pane is phone-wide, so an app shows the layout it would show on
+   a phone; a narrow pane on a desktop shows the same. The device toggle of roadmap C10 therefore
+   previews pane widths too, with nothing added for it.
+3. An app opened alone — ruled 2026-10-14. Nothing new: as item 3 point 3 rules, it fills the
+   body under the masthead with the way back kept, and on a phone that is the whole screen under
+   a thin masthead.
+4. The masthead — ruled 2026-10-14. Stacked: the name, the handle, then the Dashboard / Public
+   page switch and its status line below them at full width. The switch always shows to the
+   owner, as item 2 says.
+5. Arranging on a phone — ruled 2026-10-14. It works, with two acts: dragging a pane's handle up
+   or down in the column, and the shelf as a sheet rising from the bottom, which adds an app at
+   the end of the column or removes one from the pool by its tile's ×. A pane's bar × takes it
+   off the page as on desktop (item 13). There is no sideways placement, since there is one
+   column. Rejected: arranging desktop-only in the first version with a note on the phone saying
+   so, less to build but a page that is not whole on every device.
+6. The visitor's view — ruled 2026-10-14. The same column, no switch, the footer door at the
+   end, as items 2 and 4 already say.
+7. The breakpoint and shipping — ruled 2026-10-14. The phone layout ships in the first version,
+   unlike the builder's accordion (§ 1 item 12), whose shipping is a release decision. Assumed,
+   not ruled: the breakpoint is the builder's, 767px.
+
+Left out on purpose: the library on a phone, which belongs with item 17, and item 15's error
+notes, which are in the page's own look and stack like any pane. As drawn and not ruled, each a
+question: the dashboard side's status line reads "Only you see this"; the masthead on an app
+opened alone folds to one line, the way back at the left and the name small at the right; the
+wizard's header on a phone keeps its name, the Arrange button and the menu, and moves the
+handle into the menu; the shelf is a sheet of fixed height with a pull bar, scrolling inside
+itself, its tiles rows rather than cards, New app and Open a file sharing one row; an Add link
+on a shelf tile stands in for dragging it up, since a drag from a sheet into a scrolling column
+is awkward on a phone, and dragging still works; the arranging controls stay in the wizard's
+dark style, as on desktop.
 
 **15. Errors and edge states — not discussed.** The author unpublished or deleted the app; the
 author's PDS is unreachable; a followed update fails to load; the person's own app is deleted
@@ -1410,7 +1448,7 @@ the arrangement switch (item 2, in `ui-14`).
 | 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-14-landing-picture-background.html` for the landing and the opening card (points 1, 2, 4, 8, 9; `ui-12` is its record); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob for the label's wording; scene 9 of `ui-12`; situations 3 and 4 of `ui-13` | |
 | 2 The two arrangements and the switch | `ui-14-landing-picture-background.html` for the switch and the status line; `ui-04-layout-d.html` for the way back's label | the masthead's right side in every scene; the stranger's view (`#visitor`) for the visitor's masthead without it; the Way back knob | |
 | 3 The dashboard | `ui-13-dashboard-modes.html` at rest, in mockup 12's look; the layout of the panes is not ruled | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
-| 4 The public page | not drawn | | |
+| 4 The public page | `ui-16-narrow-page.html` at phone width only; not drawn at desktop width beyond `ui-14`'s tour | phones 2 and 3, the owner's and the stranger's views | |
 | 5 Viewer mode | not drawn | | |
 | 6 Arrange mode | `ui-13-dashboard-modes.html`, form A (ruled 2026-09-30) | situations 2, 4 and 5, `#a2`, `#a4`, `#a5` | form B of the same file; `ui-06` screen 3, the gallery |
 | 7 Where the arrangements are stored | nothing to draw | | |
@@ -1420,7 +1458,8 @@ the arrangement switch (item 2, in `ui-14`).
 | 11 Opening the builder from a document | not drawn | wanted: the "Made from" header mark and its popover in `ui-04`, and the copy's tile with its origin beside the collected app's in `ui-13` (ruled 2026-10-13) | |
 | 12 Private data | not drawn | | |
 | 13 Removing an app | not drawn; `ui-13` has the two × marks | wanted: the two confirm sentences on a shelf tile, Remove / Keep and Delete / Keep, in `ui-13` (ruled 2026-10-14) | |
-| 14 Narrow screens, 15 Errors | not drawn | | |
+| 14 Narrow screens | `ui-16-narrow-page.html` (ruled 2026-10-14) | phones 1 to 5: the dashboard, the public page as the owner and as a stranger see it, an app opened alone, arranging with the shelf as a sheet | |
+| 15 Errors | not drawn | | |
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
 | 17 The library's contents | not drawn; `ui-15` shows the shape with invented entries in an arbitrary order | | |
 | 18 A first-time tour of the builder | not drawn; `ui-08` scenes 1 to 8 are the old tour of the workspace, kept for it | | |
@@ -1444,3 +1483,4 @@ the arrangement switch (item 2, in `ui-14`).
 | `ui-14-landing-picture-background.html` | `ui-12`'s tour with one change: the page's background is a picture and each app is a panel on its own background (option 4 of `looks/look-a-backgrounds.html`), on both the public page and the dashboard; scenes, captions and cards unchanged | current (§ 1 item 1, ruled 2026-10-04 under § 7 item 1), replacing `ui-12` |
 | `ui-13-dashboard-modes.html` | the dashboard at rest and while arranging, in two forms: A, arranging in place with a shelf of what is not on the dashboard; B, a separate screen of tiles with a switch per page. Five situations: three apps at rest and arranging, one finished app, one unfinished app, a new person through the page door | form A current (§ 7 item 1 point 5, items 3 and 6; ruled 2026-09-30); form B rejected; its library row in situation 5 is replaced by `ui-15` |
 | `ui-15-library.html` | the library under § 7 item 8: the way in as the last tile of the shelf's row; the library opening as a second deck above the row, the page drawing back further; each entry with a picture, the author, the permissions in plain words, where it can go, Collect and "Make my own copy", in two forms, A cards with everything on them and B a list with the chosen entry opened beside it; the first-time notice of § 1 item 21 drawn for the first time; the collected app's tile arriving on the shelf with the pin switch; the new person through the page door with the library already open | form B current (§ 7 item 8, ruled 2026-10-11); form A rejected; the questions its last note raised are § 7 item 17's |
+| `ui-16-narrow-page.html` | the personal page below the phone breakpoint, five phones: the dashboard at rest, the public page as the owner sees it and as a stranger sees it, an app opened alone, and the dashboard while arranging with the shelf as a sheet; one column of panes in placed order, each app laid out by its pane's width; mockup 14's page, look and background, mockup 13's arranging controls | current (§ 7 item 14, ruled 2026-10-14); its assumed-not-ruled list is item 14's |

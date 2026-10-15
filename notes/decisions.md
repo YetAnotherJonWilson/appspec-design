@@ -152,6 +152,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-12 — § 7 item 9: one client-metadata document per app under the wizard's origin, own apps as well as collected; one connection per app; consent at collecting (at Generate for own apps), in a popup; a refusal leaves the app out of the pool; a permission added by the author after consent is asked for again from the pane; item 9 ruled
 - 2026-10-13 — § 7 item 11: the copy records its origin, shown as a header mark; the builder opens on the workspace at rest, not the finished card; the collected app stays in the pool beside the copy; item 11 ruled; item 18 added for a first-time tour of the builder
 - 2026-10-14 — § 7 item 13: the page × only unplaces, the shelf × removes from the pool and so from every page, with an inline confirm; records are never deleted and come back on re-collecting; the permission is revoked, forgotten anyway if revocation fails; deleting an own app unticks deploy; item 13 ruled
+- 2026-10-14 (later) — § 7 item 14: the page on a phone is one column of panes in placed order, each app laid out by its pane's width, never by the device; the masthead stacks with the switch below the handle; an app opened alone fills the screen under a thin masthead; arranging works on a phone with reorder by handle and the shelf as a sheet; ships in the first version; drawn in `ui-16`; item 14 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7295,3 +7296,19 @@ their own, and the confirm says so. (5) The confirm before deleting an own app i
 confirm with the warning in its sentence, no dialog, so § 1 item 21 stands; deleting unticks
 deploy and the address stops serving. All five ruled by the user on the recommendation. Item 6's
 drawn-not-ruled list loses the point this settles. § 7's remaining items are 14, 15, 17 and 18.
+
+## 2026-10-14 (later) — § 7 item 14: the personal page on a phone; item 14 ruled
+
+Under `builder/ui-spec.md` § 7 item 14, seven points proposed by the session and all agreed by
+the user in one reply. (1) Both arrangements are one column below the phone breakpoint, the
+panes in placed order at full width, each at its own height, the page scrolling as a whole; a
+swipe deck and tabs rejected. (2) An app lays itself out by its pane's width, never by the
+device, so roadmap C10's toggle previews pane widths for free. (3) An app opened alone is item 3
+point 3 on a phone, nothing new. (4) The masthead stacks, the switch and its status line below
+the handle. (5) Arranging works on a phone: reorder by a pane's handle in the column, the shelf
+as a sheet from the bottom that adds at the end or removes from the pool; desktop-only arranging
+rejected. (6) The visitor's view is the same column with the footer door. (7) The breakpoint is
+assumed to be the builder's 767px; the user added that the phone layout ships in the first
+version, where § 1 item 12 left the builder's accordion to a release decision. Drawn the same
+day in `mockups/ui-16-narrow-page.html`, five phones; what the drawing assumes beyond the seven
+points is listed in the item as not ruled. § 7's remaining items are 15, 17 and 18.

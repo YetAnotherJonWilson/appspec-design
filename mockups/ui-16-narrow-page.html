@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 16 — the personal page on a phone: both arrangements, an app opened alone, arranging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root {
+    --bg: #0c0c14; --paper: #16161f; --fill: #1e1e2a; --fill-2: #262634; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14);
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
+    font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro, .notes { color: var(--ink-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro b, .notes b { color: var(--ink); font-weight: 600; }
+  .intro { margin-bottom: 1.2rem; }
+  .notes { margin-top: 0.6rem; }
+  .btn { display: inline-block; border: 1px solid var(--line-2); border-radius: 4px; padding: 0.3rem 0.8rem; color: var(--ink); background: var(--fill); font-size: 0.78rem; white-space: nowrap; cursor: pointer; }
+  .btn.sm { padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+  .btn.go { background: var(--sel); border-color: var(--sel); color: var(--bg); font-weight: 600; }
+
+  /* ---- the row of phones ---- */
+  .row { display: flex; gap: 22px; align-items: flex-start; overflow-x: auto; padding-bottom: 1rem; }
+  .ph { flex: 0 0 auto; width: 375px; }
+  .ph .cap { font-size: 0.78rem; color: var(--ink-2); margin: 0 0 8px 4px; min-height: 2.6em; }
+  .ph .cap b { color: var(--ink); font-weight: 600; display: block; }
+  .frame { width: 375px; height: 740px; border: 7px solid #2a2a38; border-radius: 34px; background: var(--paper); position: relative; overflow: hidden;
+    font-size: 0.78rem; color: var(--ink-2);
+    --serif: 'Newsreader', Georgia, serif; --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', Menlo, monospace;
+    --p-ink: #f6efe0; --p-ink-2: #d9cfe0; --p-rule: rgba(246,239,224,0.35); --p-accent: #ffc27a; }
+  .frame .notch { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 110px; height: 22px; background: #2a2a38; border-radius: 0 0 14px 14px; z-index: 20; }
+
+  /* the wizard's header bar, compact */
+  .hdr { height: 58px; padding: 22px 14px 0; display: flex; align-items: center; gap: 10px; color: var(--ink); background: var(--paper); border-bottom: 1px solid var(--line); position: relative; z-index: 12; font-size: 0.8rem; }
+  .hdr .name { font-weight: 600; }
+  .hdr .sp { flex: 1; }
+  .hdr .menu { color: var(--ink-2); font-size: 1rem; }
+  .hdr .skip { color: var(--sel); font-size: 0.74rem; }
+
+  /* the page, scrolling as a whole under the header */
+  .page { position: absolute; inset: 58px 0 0 0; overflow-y: auto; color: var(--p-ink); font-family: var(--sans); font-size: 12px; padding: 0 16px 24px;
+    background:
+      radial-gradient(120% 30% at 20% 104%, #15172a 0 60%, transparent 60.3%),
+      radial-gradient(110% 28% at 85% 106%, #1e2140 0 60%, transparent 60.3%),
+      linear-gradient(180deg, #232a55 0%, #5b4a85 30%, #c9697a 58%, #f0a56b 80%, #f6cf94 100%);
+    background-attachment: local; }
+  .page::-webkit-scrollbar { width: 0; }
+
+  /* the masthead, stacked: name, handle, then the switch and its status line at full width */
+  .mast { padding: 22px 0 10px; border-bottom: 1px solid var(--p-ink); }
+  .mast .nm { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 0.98; letter-spacing: -0.02em; font-variation-settings: 'opsz' 72; }
+  .mast .nm i { font-weight: 300; }
+  .mast .hd { font-size: 12px; font-weight: 500; margin-top: 6px; }
+  .mast .mode { margin-top: 12px; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; display: flex; gap: 18px; }
+  .mast .mode span { padding-bottom: 3px; border-bottom: 1px solid transparent; color: var(--p-ink-2); }
+  .mast .mode span.on { color: var(--p-ink); border-bottom-color: var(--p-accent); font-weight: 600; }
+  .mast .seen { font-size: 11.5px; color: var(--p-ink-2); margin-top: 6px; }
+  .mast .seen .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--p-accent); margin-right: 6px; vertical-align: 1px; }
+  .mast .seen u { text-decoration-color: var(--p-rule); }
+  .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
+
+  /* the one column: panes stacked in placed order, each at the height its app needs */
+  .col { display: flex; flex-direction: column; gap: 18px; margin-top: 22px; transition: transform 400ms; }
+  .col > section { position: relative; padding: 18px 20px 20px; }
+  /* each app carries the colors its maker gave it */
+  .bands { --p-paper: #f5f1e8; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-rule: #cfc7b8; --p-accent: #c8412a; }
+  .reading { --p-paper: #dde5df; --p-ink: #1b2421; --p-ink-2: #5c6a64; --p-rule: #b7c4bc; --p-accent: #2f6f5e; }
+  .habits { --p-paper: #e3dfec; --p-ink: #201c2b; --p-ink-2: #655f75; --p-rule: #c3bdd2; --p-accent: #6a4fb3; }
+  .shows { --p-paper: #1b1a17; --p-ink: #f1ead9; --p-ink-2: #a59d8d; --p-rule: #4b463e; --p-accent: #e3b23c; }
+  .col > section, .solo > section { background: var(--p-paper); color: var(--p-ink); }
+
+  /* app 1: Favorite bands, at phone width */
+  .bands h2 { margin-bottom: 10px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 28px; line-height: 1; letter-spacing: -0.01em; }
+  .bands ol { list-style: none; padding: 0; }
+  .bands li { display: grid; grid-template-columns: 44px 1fr; column-gap: 10px; align-items: baseline; padding: 6px 0 7px; border-top: 1px solid var(--p-rule); }
+  .bands li.d { grid-template-columns: 18px 44px 1fr; }
+  .bands li:first-child { border-top: 1px solid var(--p-ink); }
+  .bands .n { font-family: var(--serif); font-weight: 300; font-size: 36px; line-height: 1; font-variant-numeric: lining-nums; font-variation-settings: 'opsz' 72; }
+  .bands li:first-child .n { color: var(--p-accent); }
+  .bands .g { font-family: var(--serif); font-size: 21px; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; display: block; }
+  .bands .m { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-ink-2); margin-top: 2px; }
+  .bands .m b { font-family: var(--serif); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--p-ink); margin-left: 4px; }
+  .drag { font-family: var(--mono); font-size: 12px; color: var(--p-rule); align-self: center; }
+  .addl { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--p-rule); }
+  .addl .inp { flex: 1; font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--p-ink-2); border-bottom: 1px solid var(--p-ink); padding-bottom: 3px; white-space: nowrap; overflow: hidden; }
+  .addl .abtn { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--p-paper); background: var(--p-ink); padding: 5px 10px; }
+
+  /* app 2: Reading log; app 3: Habits */
+  .reading h2, .habits h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); display: flex; justify-content: space-between; align-items: baseline; }
+  .habits h2 .priv { font-family: var(--mono); font-weight: 400; font-size: 9.5px; letter-spacing: 0.04em; text-transform: none; color: var(--p-accent); }
+  .reading article { padding: 9px 0 8px; border-bottom: 1px solid var(--p-rule); }
+  .reading .t { font-family: var(--serif); font-size: 19px; line-height: 1.15; }
+  .reading .stars { color: var(--p-accent); font-size: 11px; letter-spacing: 0.1em; margin-right: 8px; }
+  .reading .stars s { color: var(--p-rule); text-decoration: none; }
+  .reading .st { font-size: 11.5px; color: var(--p-ink-2); }
+  .hab { display: grid; grid-template-columns: 18px 1fr; column-gap: 12px; align-items: start; padding: 11px 0 10px; border-bottom: 1px solid var(--p-rule); }
+  .hab .hb { width: 13px; height: 13px; border: 1px solid var(--p-ink); margin-top: 4px; }
+  .hab .hb.on { background: var(--p-ink); box-shadow: inset 0 0 0 2px var(--p-paper); }
+  .hab .t { font-family: var(--serif); font-size: 19px; line-height: 1.15; }
+  .hab .st { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 1px; }
+
+  /* app 4: Upcoming shows, collected */
+  .shows { border-top: 6px solid var(--p-accent); }
+  .shows h2 { font-family: var(--serif); font-weight: 700; font-size: 24px; line-height: 1; letter-spacing: -0.015em; font-variation-settings: 'opsz' 40; }
+  .shows .by { font-family: var(--mono); font-size: 10.5px; color: var(--p-ink-2); margin: 6px 0 10px; }
+  .shows .by span { color: var(--p-accent); }
+  .shows .gig { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: start; padding: 10px 0; border-top: 1px dashed var(--p-rule); }
+  .shows .d { font-family: var(--mono); text-align: center; line-height: 1; border: 1px solid var(--p-ink-2); padding: 5px 0 6px; }
+  .shows .d .dd { display: block; font-family: var(--serif); font-size: 24px; font-weight: 500; font-variation-settings: 'opsz' 60; }
+  .shows .d .wk, .shows .d .mo { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .shows .d .wk { margin-bottom: 2px; color: var(--p-ink-2); }
+  .shows .d .mo { margin-top: 2px; }
+  .shows .a { font-family: var(--serif); font-size: 17px; font-weight: 500; line-height: 1.15; }
+  .shows .v { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 3px; }
+  .shows .rs { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; margin-top: 3px; background: var(--p-ink); color: var(--p-paper); }
+  .shows .rs.maybe { background: none; color: var(--p-ink); border: 1px solid var(--p-ink); padding: 1px 6px; }
+
+  .foot { margin-top: 28px; font-size: 11.5px; color: var(--p-ink-2); text-align: center; }
+  .foot .mk { font-family: var(--mono); font-size: 10.5px; }
+  .foot u { color: var(--p-ink); }
+
+  /* ---- phone 4: an app opened alone. The masthead folds to one line with the way back; the app fills the body ---- */
+  .solo .mast { display: flex; align-items: baseline; gap: 12px; padding: 14px 0 10px; }
+  .solo .mast .back { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--p-ink); font-weight: 600; }
+  .solo .mast .sp { flex: 1; }
+  .solo .mast .who { font-family: var(--serif); font-size: 15px; color: var(--p-ink-2); }
+  .solo .mast .who i { font-weight: 300; }
+  .solo > section { margin: 14px -16px 0; min-height: 600px; padding: 20px 20px 24px; }
+  .solo .bands h2 { font-size: 34px; }
+  .solo .bands .n { font-size: 44px; }
+  .solo .bands .g { font-size: 24px; }
+  .solo .bands li { padding: 9px 0 10px; }
+
+  /* ---- phone 5: arranging. Bars on the panes in the wizard's style; the shelf a sheet from the bottom ---- */
+  .arr .col { transform: scale(0.94); transform-origin: top center; }
+  .arr .col > section { outline: 2px dashed #0090a3; outline-offset: -4px; margin-top: 30px; }
+  .arr .col > section:first-child { margin-top: 10px; }
+  .pbar { position: absolute; left: 0; right: 0; top: -34px; height: 32px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+    background: var(--paper); color: var(--ink); border-radius: 6px 6px 0 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 12.5px; }
+  .pbar .grip { color: var(--ink-3); font-family: var(--mono); cursor: grab; }
+  .pbar .pn { font-weight: 600; white-space: nowrap; }
+  .pbar .sp { flex: 1; }
+  .pbar .lk { color: var(--sel); font-size: 11.5px; white-space: nowrap; }
+  .pbar .x { color: var(--ink-2); }
+  /* the pane being moved */
+  .arr .lift { box-shadow: 0 16px 40px rgba(0,0,0,0.5); transform: translateY(-6px); outline-color: var(--sel); }
+  .arr .lift .pbar { background: #1f2a30; }
+  .arr .lift .pbar .grip { color: var(--sel); }
+  .gap { height: 0; border-top: 2px dashed var(--sel); margin: 10px 6px -8px; opacity: 0.8; }
+  .arr .page { padding-bottom: 300px; }
+
+  .shelf { position: absolute; left: 0; right: 0; bottom: 0; height: 262px; background: var(--paper); border-top: 1px solid var(--sel); border-radius: 16px 16px 0 0; box-shadow: 0 -12px 36px rgba(0,0,0,0.45);
+    padding: 10px 14px 14px; z-index: 5; color: var(--ink); overflow: hidden; }
+  .shelf .pull { width: 36px; height: 4px; border-radius: 2px; background: var(--line-2); margin: 0 auto 10px; }
+  .shelf .sh { display: flex; align-items: baseline; gap: 8px; font-size: 0.7rem; color: var(--ink-2); margin-bottom: 8px; }
+  .shelf .sh b { color: var(--ink); font-weight: 600; font-size: 0.78rem; }
+  .tiles { display: flex; flex-direction: column; gap: 6px; }
+  .tl { border: 1px solid var(--line-2); border-radius: 6px; background: var(--fill); padding: 8px 10px; display: flex; align-items: center; gap: 10px; font-size: 0.72rem; min-height: 40px; }
+  .tl.new { border-style: dashed; color: var(--ink-2); background: none; font-size: 0.76rem; justify-content: center; }
+  .tl .grip { color: var(--ink-3); font-family: var(--mono); }
+  .tl .nm { font-weight: 600; color: var(--ink); font-size: 0.78rem; }
+  .tl .mt { color: var(--ink-3); font-size: 0.66rem; line-height: 1.3; }
+  .tl .sp { flex: 1; }
+  .tl .lk { color: var(--sel); font-size: 0.66rem; white-space: nowrap; }
+  .tl .x { color: var(--ink-3); }
+  .tl.libway { justify-content: space-between; color: var(--ink); }
+  .tl.libway .mt { color: var(--ink-2); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+</style>
+</head>
+<body>
+<h1>Mockup 16 — the personal page on a phone</h1>
+<div class="intro">
+  <p><b>Drawn 2026-10-14 for § 7 item 14 of the UI spec, from the proposal the user agreed to that day.</b> Five phones, one per situation: Maya's dashboard, her public page as she sees it,
+  her public page as a stranger sees it, one app opened alone, and the dashboard while arranging. Below the phone breakpoint the page becomes one column: the panes stack in placed order at full width,
+  each at the height its app needs, and the page scrolls as a whole (each phone here scrolls). Every app lays itself out by its pane's width, so on a phone each shows its phone layout.
+  The page, apps, look and background are mockup 14's; the arranging controls are mockup 13's form A. Every word is a first draft.</p>
+</div>
+
+<div class="row">
+
+  <!-- phone 1: the dashboard at rest -->
+  <div class="ph"><div class="cap"><b>1 Dashboard, at rest</b>one column, placed order, add lines present; the switch and status line below the handle</div>
+  <div class="frame"><div class="notch"></div>
+    <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn sm">Arrange</span><span class="menu">≡</span></div>
+    <div class="page">
+      <header class="mast"><div class="nm">Maya <i>Lindqvist</i></div><div class="hd">@maya.example.social</div>
+        <div class="mode"><span class="on">Dashboard</span><span>Public page</span></div>
+        <div class="seen">Only you see this</div></header>
+      <div class="sub-rule"></div>
+      <div class="col">
+        <section class="bands"><h2>Favorite bands</h2><ol>
+          <li class="d"><span class="drag">⋮⋮</span><span class="n">1</span><span><span class="g">Stereolab</span><span class="m">since<b>2019</b></span></span></li>
+          <li class="d"><span class="drag">⋮⋮</span><span class="n">2</span><span><span class="g">Broadcast</span><span class="m">since<b>2021</b></span></span></li>
+          <li class="d"><span class="drag">⋮⋮</span><span class="n">3</span><span><span class="g">Cate Le Bon</span><span class="m">since<b>2023</b></span></span></li>
+          <li class="d"><span class="drag">⋮⋮</span><span class="n">4</span><span><span class="g">Arthur Russell</span><span class="m">since<b>2024</b></span></span></li></ol>
+          <div class="addl"><span class="inp">Add a band…</span><span class="abtn">Add</span></div></section>
+        <section class="habits"><h2>Habits <span class="priv">only you see this</span></h2>
+          <div class="hab"><span class="hb on"></span><span><div class="t">Practice cello</div><span class="st">12-day streak</span></span></div>
+          <div class="hab"><span class="hb on"></span><span><div class="t">Walk before work</div><span class="st">3 days</span></span></div>
+          <div class="hab"><span class="hb"></span><span><div class="t">No phone after ten</div><span class="st">missed yesterday</span></span></div>
+          <div class="addl"><span class="inp">Add a habit…</span><span class="abtn">Add</span></div></section>
+        <section class="shows"><h2>Upcoming shows</h2><div class="by">made by <span>@tomas.example.social</span></div>
+          <div class="gig"><span class="d"><span class="wk">Thu</span><span class="dd">8</span><span class="mo">Oct</span></span><span><span class="a">Cate Le Bon</span><span class="v">Union Chapel</span></span><span class="rs">going</span></div>
+          <div class="gig"><span class="d"><span class="wk">Sat</span><span class="dd">24</span><span class="mo">Oct</span></span><span><span class="a">Stereolab</span><span class="v">Roundhouse</span></span><span class="rs">going</span></div>
+          <div class="gig"><span class="d"><span class="wk">Fri</span><span class="dd">13</span><span class="mo">Nov</span></span><span><span class="a">Kelly Lee Owens</span><span class="v">EartH</span></span><span class="rs maybe">maybe</span></div>
+          <div class="addl"><span class="inp">Add a show…</span><span class="abtn">Add</span></div></section>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- phone 2: the public page, the owner looking -->
+  <div class="ph"><div class="cap"><b>2 Public page, the owner looking</b>the same column of the public apps in viewer mode; the status line is the link to the address</div>
+  <div class="frame"><div class="notch"></div>
+    <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn sm">Arrange</span><span class="menu">≡</span></div>
+    <div class="page">
+      <header class="mast"><div class="nm">Maya <i>Lindqvist</i></div><div class="hd">@maya.example.social</div>
+        <div class="mode"><span>Dashboard</span><span class="on">Public page</span></div>
+        <div class="seen"><span class="dot"></span><u>Public page · anyone can see this</u></div></header>
+      <div class="sub-rule"></div>
+      <div class="col">
+        <section class="bands"><h2>Favorite bands</h2><ol>
+          <li><span class="n">1</span><span><span class="g">Stereolab</span><span class="m">since<b>2019</b></span></span></li>
+          <li><span class="n">2</span><span><span class="g">Broadcast</span><span class="m">since<b>2021</b></span></span></li>
+          <li><span class="n">3</span><span><span class="g">Cate Le Bon</span><span class="m">since<b>2023</b></span></span></li>
+          <li><span class="n">4</span><span><span class="g">Arthur Russell</span><span class="m">since<b>2024</b></span></span></li></ol></section>
+        <section class="reading"><h2>Reading log</h2>
+          <article><div class="t">The Left Hand of Darkness</div><span class="stars">★★★★★</span><span class="st">finished last week</span></article>
+          <article><div class="t">Piranesi</div><span class="stars">★★★★<s>★</s></span><span class="st">reading now</span></article></section>
+        <section class="shows"><h2>Upcoming shows</h2><div class="by">made by <span>@tomas.example.social</span></div>
+          <div class="gig"><span class="d"><span class="wk">Thu</span><span class="dd">8</span><span class="mo">Oct</span></span><span><span class="a">Cate Le Bon</span><span class="v">Union Chapel</span></span><span class="rs">going</span></div>
+          <div class="gig"><span class="d"><span class="wk">Sat</span><span class="dd">24</span><span class="mo">Oct</span></span><span><span class="a">Stereolab</span><span class="v">Roundhouse</span></span><span class="rs">going</span></div>
+          <div class="gig"><span class="d"><span class="wk">Fri</span><span class="dd">13</span><span class="mo">Nov</span></span><span><span class="a">Kelly Lee Owens</span><span class="v">EartH</span></span><span class="rs maybe">maybe</span></div></section>
+      </div>
+      <footer class="foot"><span class="mk">Made on AppSpec wizard</span> · <u>Make your own page</u></footer>
+    </div>
+  </div></div>
+
+  <!-- phone 3: the public page, a stranger looking -->
+  <div class="ph"><div class="cap"><b>3 Public page, a stranger looking</b>no switch, no status line; the footer door at the end of the column</div>
+  <div class="frame"><div class="notch"></div>
+    <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="skip">Make your own page</span><span class="menu">≡</span></div>
+    <div class="page">
+      <header class="mast"><div class="nm">Maya <i>Lindqvist</i></div><div class="hd">@maya.example.social</div></header>
+      <div class="sub-rule"></div>
+      <div class="col">
+        <section class="bands"><h2>Favorite bands</h2><ol>
+          <li><span class="n">1</span><span><span class="g">Stereolab</span><span class="m">since<b>2019</b></span></span></li>
+          <li><span class="n">2</span><span><span class="g">Broadcast</span><span class="m">since<b>2021</b></span></span></li>
+          <li><span class="n">3</span><span><span class="g">Cate Le Bon</span><span class="m">since<b>2023</b></span></span></li>
+          <li><span class="n">4</span><span><span class="g">Arthur Russell</span><span class="m">since<b>2024</b></span></span></li></ol></section>
+        <section class="reading"><h2>Reading log</h2>
+          <article><div class="t">The Left Hand of Darkness</div><span class="stars">★★★★★</span><span class="st">finished last week</span></article>
+          <article><div class="t">Piranesi</div><span class="stars">★★★★<s>★</s></span><span class="st">reading now</span></article></section>
+        <section class="shows"><h2>Upcoming shows</h2><div class="by">made by <span>@tomas.example.social</span></div>
+          <div class="gig"><span class="d"><span class="wk">Thu</span><span class="dd">8</span><span class="mo">Oct</span></span><span><span class="a">Cate Le Bon</span><span class="v">Union Chapel</span></span><span class="rs">going</span></div>
+          <div class="gig"><span class="d"><span class="wk">Sat</span><span class="dd">24</span><span class="mo">Oct</span></span><span><span class="a">Stereolab</span><span class="v">Roundhouse</span></span><span class="rs">going</span></div>
+          <div class="gig"><span class="d"><span class="wk">Fri</span><span class="dd">13</span><span class="mo">Nov</span></span><span><span class="a">Kelly Lee Owens</span><span class="v">EartH</span></span><span class="rs maybe">maybe</span></div></section>
+      </div>
+      <footer class="foot"><span class="mk">Made on AppSpec wizard</span> · <u>Make your own page</u></footer>
+    </div>
+  </div></div>
+
+  <!-- phone 4: an app opened alone -->
+  <div class="ph"><div class="cap"><b>4 An app opened alone</b>the masthead folds to one line holding the way back; the app fills the body (item 3 point 3)</div>
+  <div class="frame"><div class="notch"></div>
+    <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn sm">Arrange</span><span class="menu">≡</span></div>
+    <div class="page solo">
+      <header class="mast"><span class="back">← Dashboard</span><span class="sp"></span><span class="who">Maya <i>Lindqvist</i></span></header>
+      <section class="bands"><h2>Favorite bands</h2><ol>
+        <li class="d"><span class="drag">⋮⋮</span><span class="n">1</span><span><span class="g">Stereolab</span><span class="m">since<b>2019</b></span></span></li>
+        <li class="d"><span class="drag">⋮⋮</span><span class="n">2</span><span><span class="g">Broadcast</span><span class="m">since<b>2021</b></span></span></li>
+        <li class="d"><span class="drag">⋮⋮</span><span class="n">3</span><span><span class="g">Cate Le Bon</span><span class="m">since<b>2023</b></span></span></li>
+        <li class="d"><span class="drag">⋮⋮</span><span class="n">4</span><span><span class="g">Arthur Russell</span><span class="m">since<b>2024</b></span></span></li>
+        <li class="d"><span class="drag">⋮⋮</span><span class="n">5</span><span><span class="g">Alice Coltrane</span><span class="m">since<b>today</b></span></span></li></ol>
+        <div class="addl"><span class="inp">Add a band…</span><span class="abtn">Add</span></div></section>
+    </div>
+  </div></div>
+
+  <!-- phone 5: arranging -->
+  <div class="ph"><div class="cap"><b>5 Arranging the dashboard</b>a bar on each pane, Habits lifted by its handle to go below Upcoming shows; the shelf a sheet from the bottom</div>
+  <div class="frame arr"><div class="notch"></div>
+    <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn go sm">Done</span><span class="menu">≡</span></div>
+    <div class="page">
+      <header class="mast"><div class="nm">Maya <i>Lindqvist</i></div><div class="hd">@maya.example.social</div>
+        <div class="mode"><span class="on">Dashboard</span><span>Public page</span></div>
+        <div class="seen">Only you see this</div></header>
+      <div class="sub-rule"></div>
+      <div class="col">
+        <section class="bands"><div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Favorite bands</span><span class="sp"></span><span class="lk">Edit in builder</span><span class="x">×</span></div>
+          <h2>Favorite bands</h2><ol>
+          <li class="d"><span class="drag">⋮⋮</span><span class="n">1</span><span><span class="g">Stereolab</span><span class="m">since<b>2019</b></span></span></li>
+          <li class="d"><span class="drag">⋮⋮</span><span class="n">2</span><span><span class="g">Broadcast</span><span class="m">since<b>2021</b></span></span></li></ol></section>
+        <section class="habits lift"><div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Habits</span><span class="sp"></span><span class="lk">Edit in builder</span><span class="x">×</span></div>
+          <h2>Habits <span class="priv">only you see this</span></h2>
+          <div class="hab"><span class="hb on"></span><span><div class="t">Practice cello</div><span class="st">12-day streak</span></span></div>
+          <div class="hab"><span class="hb on"></span><span><div class="t">Walk before work</div><span class="st">3 days</span></span></div></section>
+        <section class="shows"><div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Upcoming shows</span><span class="sp"></span><span class="lk">Make my own copy</span><span class="x">×</span></div>
+          <h2>Upcoming shows</h2><div class="by">made by <span>@tomas.example.social</span></div>
+          <div class="gig"><span class="d"><span class="wk">Thu</span><span class="dd">8</span><span class="mo">Oct</span></span><span><span class="a">Cate Le Bon</span><span class="v">Union Chapel</span></span><span class="rs">going</span></div></section>
+        <div class="gap"></div>
+      </div>
+    </div>
+    <div class="shelf"><div class="pull"></div>
+      <div class="sh"><b>Not on your dashboard</b><span>Add puts one at the end of the page</span></div>
+      <div class="tiles">
+        <div class="two"><div class="tl new">+ New app</div><div class="tl new">Open a file</div></div>
+        <div class="tl"><span class="grip">⋮⋮</span><span><div class="nm">Reading log</div><div class="mt">yours · on the public page only</div></span><span class="sp"></span><span class="lk">Add</span><span class="lk">Edit in builder</span><span class="x" title="Delete this app">×</span></div>
+        <div class="tl"><span class="grip">⋮⋮</span><span><div class="nm">Grocery list</div><div class="mt">by @sam.example.social · collected</div></span><span class="sp"></span><span class="lk">Add</span><span class="x" title="Remove this app">×</span></div>
+        <div class="tl libway"><span><div class="nm">Browse the library ›</div><div class="mt">apps other people have made</div></span></div>
+      </div>
+    </div>
+  </div></div>
+
+</div>
+
+<div class="notes"><b>What the drawing says, point by point of item 14.</b>
+  (1) Both arrangements are one column, the panes in placed order at full width, each at its own height; the page scrolls as a whole. A swipe deck and tabs were the alternatives, each hiding all but one app, and were not taken.
+  (2) An app lays itself out by its pane's width, never by the device: here every pane is phone-wide, so Favorite bands puts the year under the name and the shows app keeps its three columns because they fit. The same would happen in a narrow pane on a desktop.
+  (3) An app opened alone fills the body under the masthead with the way back kept, as item 3 point 3 rules; on a phone that is the whole screen.
+  (4) The masthead stacks: name, handle, then the Dashboard / Public page switch and its status line at full width. The switch always shows to the owner.
+  (5) Arranging works on a phone with two acts: dragging a pane's handle up or down in the column (Habits is mid-move here, the cyan line its landing place), and the shelf as a sheet from the bottom, each tile adding its app at the end of the column by Add, or removing it from the pool by ×. A pane's bar × takes it off the page as on desktop.
+  (6) A stranger sees the same column with no switch and the footer door; nothing new.
+  (7) The breakpoint is the builder's, 767px, assumed not ruled; the phone layout ships in the first version (the user, 2026-10-14).</div>
+<div class="notes"><b>Assumed in the drawing and not ruled, each one a question.</b> On the dashboard side the status line reads "Only you see this", a counterpart to the public side's line that no ruling has worded.
+  The masthead on an app opened alone folds to one line, the way back at the left and the name small at the right. The wizard's header on a phone keeps its name, the Arrange button and the menu, and moves the handle into the menu.
+  The shelf is a sheet of fixed height with a pull bar, scrolling inside itself, and its tiles are rows rather than cards; New app and Open a file share one row. Tapping Add on a shelf tile replaces dragging it up, since a drag from a sheet into a scrolling column is awkward on a phone; dragging still works.
+  The arranging controls stay in the wizard's dark style, as on desktop.</div>
+<script>document.querySelector('.arr .page').scrollTop = 250;</script>
+</body>
+</html>

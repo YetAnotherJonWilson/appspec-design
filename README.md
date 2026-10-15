@@ -12,14 +12,14 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-10-14._
 
-**Next action:** `builder/ui-spec.md` § 7 item 14, narrow screens: both arrangements and an
-opened app on a phone (ties to § 1 item 12 and roadmap C10). Then items 15, 17, the library's
-contents (picture source, order, categories), and 18, a first-time tour of the builder; items 1
-to 13 and 16 are ruled; item 3's pane layout waits on roadmap C9. After § 7, §§ 2 to 5.
+**Next action:** `builder/ui-spec.md` § 7 item 15, errors and edge states on the personal page.
+Then item 17, the library's contents (picture source, order, categories), and 18, a first-time
+tour of the builder; items 1 to 14 and 16 are ruled (14 on 2026-10-14, drawn in `ui-16`); item 3's
+pane layout waits on roadmap C9. After § 7, §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 item 13
-ruled, Appendix B), the decisions log, the status log and this README. Example-run state:
+no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 item 14
+ruled, Appendix B), `mockups/ui-16-narrow-page.html`, the decisions log, roadmap C10 and this README. Example-run state:
 `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted

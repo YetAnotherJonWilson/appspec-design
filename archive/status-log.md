@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-14 (later) — § 7 item 14 ruled and drawn: the personal page on a phone
+
+The session proposed seven points for item 14 and the user agreed to all in one reply, adding
+that the phone layout ships in the first version: one column of panes in placed order on both
+arrangements, each app laid out by its pane's width and never by the device, an opened app as
+item 3 point 3 on a phone, the masthead stacked with the switch below the handle, arranging by
+handle in the column with the shelf as a sheet, the visitor's view unchanged, the breakpoint
+assumed to be the builder's 767px. A search for an earlier phone or tablet drawing of the page
+found only the builder's (`ui-10`) and the tour's cartoon devices, so `ui-16-narrow-page.html`
+was drawn new, five phones, and checked headless. The item lists what the drawing assumes beyond
+the seven points as not ruled. One decisions entry with its index line; Appendix B rows for
+item 14, the mockup and item 4's phone view; roadmap C10 notes the pane-width rule; the README's
+next action is item 15. Flow, schema and example-run state untouched: nothing new is stored.
+
 ### 2026-10-14 — § 7 item 13 ruled: removing an app from the page
 
 Item 13's five questions walked one at a time and ruled on the recommendation: removal never

@@ -389,6 +389,8 @@ tablet, or tablet and mobile) and back out, and the icon turns the lock off; the
 (ruled 2026-09-16). Left open here: what the default breakpoints are, whether the generated app's
 own breakpoints should follow the same defaults so the preview is honest, and whether the three
 layouts of a new view start identical (the mockup assumes so).
+Ruled 2026-10-14 (UI spec § 7 item 14 point 2): an app on the personal page lays itself out by
+its pane's width, never by the device, so the toggle's widths are also what a pane shows.
 
 ### C11. The personal page: the home of a signed-in person, where their apps run — `idea` (captured 2026-09-23; reshaped 2026-09-27; folds in the combine-apps direction captured 2026-09-17 out of the landing-page ruling)
 
