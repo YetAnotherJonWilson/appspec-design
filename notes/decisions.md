@@ -151,6 +151,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-11 (later) — all three first-time notices' headings name the act; an app that cannot run in viewer mode can still be collected, and its shelf tile dims while the public page is arranged
 - 2026-10-12 — § 7 item 9: one client-metadata document per app under the wizard's origin, own apps as well as collected; one connection per app; consent at collecting (at Generate for own apps), in a popup; a refusal leaves the app out of the pool; a permission added by the author after consent is asked for again from the pane; item 9 ruled
 - 2026-10-13 — § 7 item 11: the copy records its origin, shown as a header mark; the builder opens on the workspace at rest, not the finished card; the collected app stays in the pool beside the copy; item 11 ruled; item 18 added for a first-time tour of the builder
+- 2026-10-14 — § 7 item 13: the page × only unplaces, the shelf × removes from the pool and so from every page, with an inline confirm; records are never deleted and come back on re-collecting; the permission is revoked, forgotten anyway if revocation fails; deleting an own app unticks deploy; item 13 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7280,3 +7281,17 @@ a person who has never seen the builder gets a tour of it first, when, and wheth
 workspace tour serves or is updated, is a ruling of its own at the user's direction: § 7 item
 18, added so that § 7 cannot close without it (§ 6 was tried first and is for what the spec will
 not decide).
+
+## 2026-10-14 — § 7 item 13: removing an app from the page; item 13 ruled
+
+Under `builder/ui-spec.md` § 7 item 13, the five questions taken one at a time. (1) Removal never
+deletes the person's records; they stay in the repo, and no deletion of records is offered in
+this version. (2) Taking an app off a page and removing it from the pool are two acts, as the
+arrange mode drew them: the page × unplaces and asks nothing, the shelf × removes from the pool,
+and so from both pages, after an inline confirm. (3) The app's connection is revoked at the
+server and then forgotten; if revocation fails it is forgotten anyway. (4) Re-collecting is a
+fresh collection, consent asked again, pin back at follow, unplaced; the records come back on
+their own, and the confirm says so. (5) The confirm before deleting an own app is the inline
+confirm with the warning in its sentence, no dialog, so § 1 item 21 stands; deleting unticks
+deploy and the address stops serving. All five ruled by the user on the recommendation. Item 6's
+drawn-not-ruled list loses the point this settles. § 7's remaining items are 14, 15, 17 and 18.

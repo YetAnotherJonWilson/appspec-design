@@ -1023,8 +1023,9 @@ The same button puts it all away. Rejected: form B, a separate screen of tiles w
 per page, which could say which apps show but not where. As drawn and not ruled: the button's
 place and its words (Arrange, Done); the controls in the wizard's dark style, not the page's
 look; the public page arranged the same way, one arrangement at a time, by the masthead's
-switch; taking an app off a page (the × on a bar) kept apart from deleting it (the × on a shelf
-tile); an app with private data refused on the public page. The points gone over one by one:
+switch; an app with private data refused on the public page. Taking an app off a page (the ×
+on a bar) kept apart from deleting it (the × on a shelf tile) is ruled in item 13. The points
+gone over one by one:
 
 1. One arrange mode or two — ruled 2026-10-09. One. The Arrange button works on whichever
    page the masthead switch (item 2) shows, and the shelf holds the same pool either way:
@@ -1271,14 +1272,42 @@ page and the builder are built as if Spaces will be adopted (ruled 2026-09-27), 
 Whether a person is told about Spaces anywhere else on the page than at the refusal is open;
 the disclaimer wording is item 15's or the notice elements' (§ 1 item 21) to place.
 
-**13. Removing an app from the page — not discussed.** Open: whether removing from the pool
-deletes the person's records for it (the lean from § 1 item 18's delete rules is no: records
-stay on the PDS, the tile goes); whether taking an app off an arrangement is the same act as
-removing it from the pool; whether consent is revoked; whether a removed app can be re-collected
-with its records intact. Also open, raised by the user 2026-09-30: the confirm before deleting an
-app should warn that the delete is permanent and say what is lost, and whether it is a dialog
-(which would amend § 1 item 21, where the modal is never for a plain message) or the inline
-confirm with the warning in its sentence.
+**13. Removing an app from the page — ruled 2026-10-14.** Two acts, as the arrange mode draws
+them (item 6): the × on an app's bar on the page only takes it off that page, and the × on a
+shelf tile removes the app for good, from the pool for a collected app and by deletion for an
+own app, and so from both pages at once, since the arrangements point at pool entries (item 7
+point 5). The page × asks nothing, since the app is one drag away on the shelf; the shelf ×
+asks inline first (§ 1 item 21), Remove / Keep for a collected app, Delete / Keep for an own
+app, the sentence saying what goes and what stays. The points gone over one by one:
+
+1. The person's records — ruled 2026-10-14. Removal never deletes them: the records stay in the
+   person's repo under the app's collections, and the wizard offers no deletion of them in this
+   version. Rejected: a second choice on the confirm, "Remove and delete my records", a mass
+   delete across the app's collections, slow and hard to undo.
+2. Off a page against out of the pool — ruled 2026-10-14. Different acts, above. Merging them
+   would mean an app could not leave the public page without leaving the dashboard too, when
+   the pool was ruled so that an app may sit on neither (item 7 point 5).
+3. The app's permission — ruled 2026-10-14. When an app leaves the pool, the page asks the
+   person's server to revoke that app's connection and then forgets its own copy, in that
+   order; if the revocation fails the page forgets the connection anyway and the removal goes
+   through. A grant that outlives the app would be a surprise the person could find only in
+   their server's settings, after "What it will ask for" tied it to the app being on their page
+   (items 8 and 9). An own app deleted from the shelf takes the same path, since it holds a
+   connection of its own (item 9 point 1). Assumed, not verified: that the server offers a
+   revocation call the page can make from the browser.
+4. Collecting a removed app again — ruled 2026-10-14. A fresh collection: consent is asked
+   again (point 3), the pin switch (item 10) is back at follow, and the app arrives on the
+   shelf unplaced. The person's records come back on their own, since the re-collected app
+   reads the same collections. The removal confirm says so: "Removes Grocery list from your
+   apps. Your records stay on your server; collect it again to see them." Rejected: keeping the
+   removed pool entry aside so that re-collecting restores the pin setting and placements, a
+   hidden store of removed apps for little gain.
+5. The confirm before deleting an own app — ruled 2026-10-14, closing the user's question of
+   2026-09-30. The inline confirm, as every deletion has (§ 1 item 18), with the warning in its
+   sentence: "Deletes Grocery list for good, its file and its deployed copy. Records made with
+   it stay on your server." Delete / Keep. No dialog, so § 1 item 21 stands, the modal never
+   for a plain message. Deleting unticks deploy (§ 1 item 11): the app's address under the
+   wizard's origin stops serving, and the sentence covers that.
 
 **14. Narrow screens — not discussed.** Both arrangements and an opened app on a phone. Ties to
 § 1 item 12 and roadmap C10.
@@ -1390,7 +1419,8 @@ the arrangement switch (item 2, in `ui-14`).
 | 10 Versions, the pin switch | not drawn | | |
 | 11 Opening the builder from a document | not drawn | wanted: the "Made from" header mark and its popover in `ui-04`, and the copy's tile with its origin beside the collected app's in `ui-13` (ruled 2026-10-13) | |
 | 12 Private data | not drawn | | |
-| 13 Removing, 14 Narrow screens, 15 Errors | not drawn | | |
+| 13 Removing an app | not drawn; `ui-13` has the two × marks | wanted: the two confirm sentences on a shelf tile, Remove / Keep and Delete / Keep, in `ui-13` (ruled 2026-10-14) | |
+| 14 Narrow screens, 15 Errors | not drawn | | |
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
 | 17 The library's contents | not drawn; `ui-15` shows the shape with invented entries in an arbitrary order | | |
 | 18 A first-time tour of the builder | not drawn; `ui-08` scenes 1 to 8 are the old tour of the workspace, kept for it | | |

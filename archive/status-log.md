@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-14 — § 7 item 13 ruled: removing an app from the page
+
+Item 13's five questions walked one at a time and ruled on the recommendation: removal never
+deletes the person's records; the page × only unplaces with no confirm and the shelf × removes
+from the pool, and so from both pages, after an inline confirm, as the arrange mode drew them;
+the app's connection is revoked at the server then forgotten, forgotten anyway if revocation
+fails; re-collecting is a fresh collection whose records come back on their own, the confirm
+saying so; the confirm before deleting an own app is the inline confirm with the warning in its
+sentence, no dialog, and deleting unticks deploy. The user asked what the revocation assumption
+meant and accepted it as marked unverified. Item 6's drawn-not-ruled list loses the point this
+settles; Appendix B wants the two confirm sentences in `ui-13`. One decisions entry with its
+index line; the README's next action is item 14. Flow, schema, roadmap C11 and example-run state
+untouched: nothing new is stored, the pool entry goes.
+
 ### 2026-10-13 — § 7 item 11 ruled: making your own copy of a collected app; item 18 added
 
 Item 11's three open points walked and ruled: the copy records its origin (author, source
