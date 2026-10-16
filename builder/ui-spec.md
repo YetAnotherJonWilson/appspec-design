@@ -1111,7 +1111,10 @@ one by one:
 5. The pool of collected apps — ruled 2026-10-10 (later). A collected app may sit on neither
    arrangement, so what collecting stores (item 8) cannot live in the arrangement records. One
    more record of the wizard's, the pool, lists each collected app: a reference to the author's
-   document and the pin switch's setting with the pinned version (item 10). The arrangements
+   document, the version the page runs, and the pin switch's setting (item 10). Ruled 2026-10-15
+   (item 15 case 2): every entry carries a version, written at collecting, moved forward when a
+   followed app takes a newer version, frozen by the pin; so any browser can load the app from
+   the person's own repo when the author's server is unreachable. The arrangements
    point at pool entries, so the setting is held once however many pages the app is on. Own
    built apps need no entry, since each is its own AppSpec record. The "already shown" flags of
    the three first-time notices (§ 1 item 21) live on this record too, which is what "once per
@@ -1199,13 +1202,16 @@ points gone over one by one:
    runs with the grant it has until then. A pinned app does not change, so it never meets this.
 
 A connection lost later, on a new device, after a cleared browser, or revoked at the server, is
-item 15's. Assumed, not verified: whether the server shows the full consent screen again for an
+ruled in item 15 case 5. Assumed, not verified: whether the server shows the full consent screen again for an
 app it has granted before, or only confirms the earlier grant.
 
 **10. Versions: follow by default, the pin switch — ruled.** A collected app follows its author's
 later versions. Beside each collected app a switch, "stay on this version", pins it to the
 version the person has; it flips either way at any time, changes only which version the page
-loads, and never touches the person's records. An update whose permissions widen cannot run
+loads, and never touches the person's records. The switch is a setting over the version the
+pool entry always records (item 7 point 5, 2026-10-15): follow moves that version forward, pin
+holds it. A pin is still the author's app, at a chosen version, and ends when the author removes
+the app (item 15 case 1). An update whose permissions widen cannot run
 under the old consent: the page stops, shows what changed, and asks; that stop is also the
 notice that the author changed the app. Ruled 2026-09-23 (the option of asking at collection
 time was considered and not taken: the person cannot yet judge, and it adds a dialog to every
@@ -1248,6 +1254,9 @@ The three points left open on 2026-09-23 were ruled 2026-10-13:
   original's place removes the original in the arrange mode, one act, whose effects item 13
   rules. The two share data types, so records keep reading in both. The origin shown on the
   copy's tile keeps the two tiles apart.
+- Which version is copied — ruled 2026-10-15 (item 15 case 4): from the shelf tile, the version
+  in the pool entry (item 7 point 5), so a person who pinned for an older design keeps it; from
+  the library entry, which has no pool entry, the author's latest.
 
 **12. Private data — ruled.** In a public atproto repo every record is readable by anyone, so
 until Spaces are adopted "private" on the page means only "not placed on the public page". The
@@ -1269,8 +1278,9 @@ page and the builder are built as if Spaces will be adopted (ruled 2026-09-27), 
   § 4.9 *Login*). The app still runs; the features that need the private type show as
   unavailable, with the reason.
 
-Whether a person is told about Spaces anywhere else on the page than at the refusal is open;
-the disclaimer wording is item 15's or the notice elements' (§ 1 item 21) to place.
+The disclaimer is a standing line under the private switch in the data type's form, and Spaces
+are named nowhere else on the page than the first-time notices and the refusal (item 15 case 7,
+2026-10-15).
 
 **13. Removing an app from the page — ruled 2026-10-14.** Two acts, as the arrange mode draws
 them (item 6): the × on an app's bar on the page only takes it off that page, and the × on a
@@ -1350,12 +1360,76 @@ on a shelf tile stands in for dragging it up, since a drag from a sheet into a s
 is awkward on a phone, and dragging still works; the arranging controls stay in the wizard's
 dark style, as on desktop.
 
-**15. Errors and edge states — not discussed.** The author unpublished or deleted the app; the
-author's PDS is unreachable; a followed update fails to load; the person's own app is deleted
-from the builder while placed; a collected app's permission set no longer resolves; an app's
-connection is lost on a new device, after a cleared browser, or by revocation at the server
-(item 9); a pinned version asks a permission the author has since dropped from the app's file
-(item 9 point 5); a visitor opens a public page whose owner's PDS is down.
+**15. Errors and edge states — ruled 2026-10-15.** One shape for every pane that cannot
+run on the dashboard: the pane stays in place at its size, in the page's own look, showing the
+app's name, one sentence saying why, and at most one action; on a phone it stacks like any pane
+(item 14). On the public page the same pane shows only the name and "couldn't load", as item 4
+point 4 rules, since a visitor can do nothing. The other panes are unaffected. The cases gone
+over one by one:
+
+1. The author removed a collected app — ruled 2026-10-15. The note reads "The author removed
+   this app", the action Remove from your apps, which takes item 13's path. A pinned version
+   ends with the app: a pin is a reference to the author's document at a chosen version (item 7
+   point 5), not a document of the person's, so when the author withdraws the app there is
+   nothing left to point at. The wizard stops serving the bundle everywhere, as item 13 point 5
+   says for the deployed copy; keeping bundles that someone pinned would be a hosting promise
+   for roadmap C12 if it ever comes up. A person who wanted to keep a version had the copy
+   (item 11) for that.
+2. The author's server unreachable, or a newer version that fails to load — ruled 2026-10-15.
+   The author's server is consulted only to follow, to learn of a newer version; the bundle
+   comes from the wizard's origin and a collected app reads the collector's repo. So the page
+   runs the version recorded in the pool entry (item 7 point 5) and shows nothing, and tries
+   again on the next load; a newer version whose bundle fails is treated the same, the record
+   left alone. "Couldn't load" shows only when the recorded version itself fails, with no
+   action, since the person can do nothing about it. The version is in the pool record, not
+   the browser, so a new device or a cleared browser has it too.
+3. The person's own app deleted while placed — struck 2026-10-15. The only delete of an app is
+   the shelf ×, which item 13 rules: one act, gone from the pool and both pages together.
+   Nothing can be placed and deleted at once.
+4. A pinned version asks a permission the author has since dropped — ruled 2026-10-15. The
+   app's one permission file (item 9 point 1) is rewritten at each regeneration, so the older
+   bundle asks for something the server no longer sees declared and the grant no longer covers
+   what it runs; the person cannot fix it, since the declaration is the author's. The note
+   reads "This version asks for something the author no longer offers", the action Follow the
+   latest version, which flips the pin to follow and loads the latest, item 9 point 5 taking
+   over if that set is wider than the grant. A person who pinned for the older design makes a
+   copy from the shelf tile, which copies the version in the pool record (item 11) and gets a
+   permission file of its own declaring what that design needs. Rejected: a permission file
+   per version, which would make every version a new client and ask consent on every update,
+   undoing item 9 point 5; a file holding the union of every version's permissions, which
+   would overstate what the app does. Assumed, not verified: whether the server refuses the
+   whole grant or only the undeclared part; the note is the same either way.
+5. A connection lost — ruled 2026-10-15. On a new device or after a cleared browser, sign-in
+   restores the page's own connection and the page then tries each app's quietly. If the
+   server re-issues an approved grant without its screen (item 9's open assumption), nothing
+   shows. If it needs its screen, a banner (§ 1 item 21) reads "Your apps need to reconnect on
+   this device" with one button, Reconnect, which opens each app's consent popup in turn, and
+   the panes show "not connected" with no action of their own until their turn. One app revoked
+   at the server shows "not connected" on its pane alone, with Reconnect for that app, and no
+   banner. The page's own connection revoked is a sign-out: the sign-in card of § 1 item 2. An
+   app placed only on the public page runs in viewer mode with no connection and never shows
+   any of this.
+6. A visitor opens a public page whose owner's server is down — ruled 2026-10-15. The
+   arrangement record cannot be fetched, and the wizard can tell no answer from no record. A
+   page of the not-found page's shape (item 4 point 2) with the sentence "This page can't be
+   reached right now" and the footer door; no retry button, since reloading is the retry. It
+   reveals nothing item 4 point 2 hides: a handle resolving to a server is public in atproto
+   whether or not the person uses the wizard, and not-found would send a visitor away for good
+   from a page that is only briefly dark. An app's own reads failing once the record is fetched
+   is item 4 point 4's pane, not this case.
+7. Where the Spaces disclaimer sits, deferred from item 12 — ruled 2026-10-15. Standing text,
+   in the old builder's manner: in the data type's form, under the private switch, a line shown
+   whenever the switch is on, "Private data is experimental. It needs a Personal Data Server
+   that runs Spaces, which are in beta, and may change." Every time, not once, since
+   experimental status is a standing fact about the type. Not a first-time notice: that element
+   warns that a save is less private than the person might think, and this warning is the
+   reverse, so using it would widen the element's definition. Nowhere else: a person meets
+   Spaces in the two first-time notices that name them (items 7 and 8), this line, and the
+   app's own refusal on a server without Spaces (item 12), where the feature shows as
+   unavailable with the reason inside the app and the pane needs no note.
+
+Not drawn yet: the pane notes, the banner on the dashboard, the "can't be reached" page and the
+line under the private switch (Appendix B).
 
 **16. What changes in § 1 — ruled 2026-10-09.** § 1 stays settled and its list was not walked
 again. The six points the page's shape touched were applied to § 1 in one pass on 2026-10-09,
@@ -1459,7 +1533,7 @@ the arrangement switch (item 2, in `ui-14`).
 | 12 Private data | not drawn | | |
 | 13 Removing an app | not drawn; `ui-13` has the two × marks | wanted: the two confirm sentences on a shelf tile, Remove / Keep and Delete / Keep, in `ui-13` (ruled 2026-10-14) | |
 | 14 Narrow screens | `ui-16-narrow-page.html` (ruled 2026-10-14) | phones 1 to 5: the dashboard, the public page as the owner and as a stranger see it, an app opened alone, arranging with the shelf as a sheet | |
-| 15 Errors | not drawn | | |
+| 15 Errors | not drawn | wanted: a pane note on the dashboard and its "couldn't load" twin on the public page, the reconnect banner, the "can't be reached" page, the line under the private switch in the type's form (ruled 2026-10-15) | |
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
 | 17 The library's contents | not drawn; `ui-15` shows the shape with invented entries in an arbitrary order | | |
 | 18 A first-time tour of the builder | not drawn; `ui-08` scenes 1 to 8 are the old tour of the workspace, kept for it | | |

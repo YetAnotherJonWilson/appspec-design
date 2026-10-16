@@ -153,6 +153,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-13 — § 7 item 11: the copy records its origin, shown as a header mark; the builder opens on the workspace at rest, not the finished card; the collected app stays in the pool beside the copy; item 11 ruled; item 18 added for a first-time tour of the builder
 - 2026-10-14 — § 7 item 13: the page × only unplaces, the shelf × removes from the pool and so from every page, with an inline confirm; records are never deleted and come back on re-collecting; the permission is revoked, forgotten anyway if revocation fails; deleting an own app unticks deploy; item 13 ruled
 - 2026-10-14 (later) — § 7 item 14: the page on a phone is one column of panes in placed order, each app laid out by its pane's width, never by the device; the masthead stacks with the switch below the handle; an app opened alone fills the screen under a thin masthead; arranging works on a phone with reorder by handle and the shelf as a sheet; ships in the first version; drawn in `ui-16`; item 14 ruled
+- 2026-10-15 — § 7 item 15: one shape for a pane that cannot run, the page's look, one sentence, one action, "couldn't load" alone on the public side; a pin is a collected app and ends when the author removes it; the pool entry always records a version, so an unreachable author's server costs nothing; an own app cannot be deleted while placed (struck); a pinned version left without its permission gets a note and Follow the latest, a copy from the tile takes the pool entry's version; lost connections reconnect by banner or per pane; an owner's server down gives a "can't be reached" page; the Spaces disclaimer is a standing line under the private switch; item 15 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7312,3 +7313,31 @@ assumed to be the builder's 767px; the user added that the phone layout ships in
 version, where § 1 item 12 left the builder's accordion to a release decision. Drawn the same
 day in `mockups/ui-16-narrow-page.html`, five phones; what the drawing assumes beyond the seven
 points is listed in the item as not ruled. § 7's remaining items are 15, 17 and 18.
+
+## 2026-10-15 — § 7 item 15: errors and edge states on the personal page; item 15 ruled
+
+Under `builder/ui-spec.md` § 7 item 15, a shape for every case and then seven cases, one at a
+time, each proposed by the session and ruled by the user. The shape: a pane that cannot run stays
+in place at its size, in the page's own look, with the app's name, one sentence and at most one
+action on the dashboard, and only "couldn't load" on the public page. (1) The author removed a
+collected app: "The author removed this app", Remove from your apps. The user asked whether a pin
+is more like a copy or a collected app; by items 7, 10 and 11 it is a reference to the author's
+document at a version, so it ends with the app, and the wizard does not keep serving a deleted
+author's bundle. (2) The author's server unreachable, or a newer version failing to load: run the
+recorded version, no note; "couldn't load" only when that fails. The user asked what happens on a
+cleared browser or a new device, which moved the recorded version out of the browser and into the
+pool entry: every collected app's entry now carries a version, written at collecting, moved by
+follow, frozen by pin (item 7 point 5 amended; roadmap C11's data list updated). (3) An own app
+deleted while placed: struck, since the only delete is the shelf × and item 13 already rules it.
+(4) A pinned version asking a permission the author dropped: the user confirmed that the older
+bundle genuinely needs the older grant and nothing on the person's side can restore it; "This
+version asks for something the author no longer offers", Follow the latest version; a copy from
+the shelf tile takes the pool entry's version, from the library entry the latest (item 11
+amended); a per-version permission file and a union file rejected. (5) A connection lost: quiet
+reconnect if the server re-issues without a screen, else a banner with one Reconnect that runs
+the popups in turn; one revoked app reconnects from its own pane; the page's own connection
+revoked is a sign-out. (6) An owner's server down for a visitor: the not-found page's shape with
+"This page can't be reached right now", which hides nothing item 4 point 2 hides. (7) The Spaces
+disclaimer, deferred from item 12: a standing line under the private switch, in the old builder's
+manner, not a first-time notice; Spaces named nowhere else. Nothing drawn yet. § 7's remaining
+items are 17 and 18.

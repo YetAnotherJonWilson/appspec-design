@@ -491,8 +491,9 @@ added here the same day, and an entry leaves when `schema/v0.md` or the lexicon 
   address and the version copied (§ 7 item 11, 2026-10-13). `schema/v0.md` has none.
 - The arrangement record's lexicon: per pane, which app and where it sits, plus the page's
   background; the public page's on/off field on its own record (§ 7 item 7, 2026-10-10).
-- The pool entry of a collected app: the reference to the author's document, the pin switch's
-  setting with the pinned version, and the consent state (§ 7 items 7, 9 and 10).
+- The pool entry of a collected app: the reference to the author's document, the version the
+  page runs (always present: written at collecting, moved by follow, frozen by pin; § 7 item 15
+  case 2, 2026-10-15), the pin switch's setting, and the consent state (§ 7 items 7, 9 and 10).
 - The private mark on a data type, and its Space, once C6 is adopted (§ 7 item 12). The schema
   carries only the unforced "owner-only readable fields" note today.
 

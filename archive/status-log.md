@@ -56,6 +56,23 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-15 — § 7 item 15 ruled: errors and edge states on the personal page
+
+Item 15 walked one case at a time: a shape for every pane that cannot run (the page's look, one
+sentence, one action on the dashboard; "couldn't load" alone on the public page), then seven
+cases. Two of the user's questions changed the outcome: whether a pin is a copy or a collected
+app (a collected app, so it ends when the author removes the app), and what a cleared browser
+or new device does to a remembered version (moved it into the pool entry, which now always
+carries a version). An own app deleted while placed was struck, since item 13 already covers
+the only delete. A pinned version left without its permission gets a note and Follow the
+latest; a copy from the shelf tile takes the pool entry's version. Lost connections reconnect
+by a banner or per pane; an owner's server down gives a visitor a "can't be reached" page; the
+Spaces disclaimer is a standing line under the private switch. Items 7, 9, 10, 11 and 12
+amended to match; Appendix B lists item 15's wanted drawings; one decisions entry with its
+index line; roadmap C11's data list carries the pool entry's version. The README's next action
+is item 17. Flow, schema and example-run state untouched: the pool entry is the page's record,
+tracked in C11 until a lexicon holds it.
+
 ### 2026-10-14 (later) — § 7 item 14 ruled and drawn: the personal page on a phone
 
 The session proposed seven points for item 14 and the user agreed to all in one reply, adding
