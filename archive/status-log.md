@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-16 — § 7 item 17 ruled: the library's contents
+
+Item 17 walked one question at a time, each a lean the user held without amendment: the
+wizard takes the entry's picture at listing and after each Generate, rendering a
+dashboard-only app empty on its panel background and showing the name there when no picture
+exists; newest listed first with no sort control; no categories; search over the name, the
+author, the author's description and the permission sentences; the author's description is
+the AppSpec's own; and the library on a phone follows item 14's one column, which item 14 had
+set aside for here. Other orders and categories are held in § 6; Appendix B lists item 17's
+wanted drawings; one decisions entry with its index line; roadmap C11's data list carries the
+listing's side (picture, date, search index, no collection count). The README's next action
+is item 18. Flow, schema and example-run state untouched: `app.description` already exists in
+the schema and the listing is the library's record, tracked in C11 until a lexicon holds it.
+
 ### 2026-10-15 — § 7 item 15 ruled: errors and edge states on the personal page
 
 Item 15 walked one case at a time: a shape for every pane that cannot run (the page's look, one

@@ -735,6 +735,13 @@ either.
   into the library and the app's entry appears with Collect, inside the wizard and after sign-in.
   A link outside the wizard that opens it and offers to collect was not wanted, since it could
   put a collect prompt in front of someone who never went looking.
+- Whether the library gains other orders (§ 7 item 17 point 2; held here 2026-10-16). Newest
+  first is the one order in the first version. The shapes discussed: most collected first, once
+  the library counts collections; a sort control for the person's own choice.
+- Whether the library gains categories (§ 7 item 17 point 3; held here 2026-10-16). None in the
+  first version; the trigger is the list outgrowing scrolling and search. The shape discussed:
+  the wizard deriving them from the record kinds the AppSpec names, which it already reads for
+  the permission sentences, rather than the author picking from a list.
 
 ## 7. The personal page — `in progress` (drafted 2026-09-23; reshaped 2026-09-27)
 
@@ -1349,7 +1356,7 @@ five phones. The points gone over one by one:
    unlike the builder's accordion (§ 1 item 12), whose shipping is a release decision. Assumed,
    not ruled: the breakpoint is the builder's, 767px.
 
-Left out on purpose: the library on a phone, which belongs with item 17, and item 15's error
+Left out on purpose: the library on a phone, which item 17 point 6 rules, and item 15's error
 notes, which are in the page's own look and stack like any pane. As drawn and not ruled, each a
 question: the dashboard side's status line reads "Only you see this"; the masthead on an app
 opened alone folds to one line, the way back at the left and the name small at the right; the
@@ -1452,16 +1459,51 @@ holds the ruling § 1 points to it. What was applied:
 - The identity model: one sentence added to the strategy doc's identity model saying when a
   deployed app's own entity is used and when viewer mode is.
 
-**17. The library: what is in it and how an app is found — not discussed.** Added 2026-10-11
-when item 8's drawing was ruled; the drawing shows the library's shape and leaves its contents
-open. What is settled elsewhere: an AppSpec document is listed only with its author's consent,
-with provenance labeled, and whether listing defaults to on or off is open (`big-picture.md`
-§ 4.9, the canonical library). Open here: where an entry's picture comes from, the author's
-choice or taken by the wizard at Generate, and what an app with no picture shows; how entries
-are ordered, newest first, most collected first, alphabetical, or at the person's choice; whether
-and how entries are grouped into categories for finding, and who assigns them, the author or the
-wizard; what the search box searches, names, authors or more; whether an entry carries a
-description by the author beside the wizard's permission wording.
+**17. The library: what is in it and how an app is found — ruled 2026-10-16.** Added 2026-10-11
+when item 8's drawing was ruled; the drawing shows the library's shape and left its contents
+open. Settled elsewhere: an AppSpec document is listed only with its author's consent, with
+provenance labeled, and whether listing defaults to on or off is open (`big-picture.md` § 4.9,
+the canonical library). The points, gone over one by one:
+
+1. The picture — ruled 2026-10-16. The wizard takes it, at the moment the author lists the app
+   and again after each Generate while the app stays listed, so it never lags the app; it shows
+   the app as it looks on the author's own page (item 8). The author neither uploads one nor
+   replaces the wizard's. A dashboard-only app has no public page to take it from, so the wizard
+   renders the app with no data on its own panel background, and none of the author's data
+   appears. An app with no picture yet shows its name set on that panel background. Rejected: a
+   picture the author uploads or chooses, and an author's replacement for the wizard's; both add
+   a step and a moderation question to listing.
+2. Order — ruled 2026-10-16. Newest listed first, one order, no sort control in the first
+   version. Most collected first needs a count the library does not have: a collection is a
+   reference in the collector's own repo (item 8), so counting means gathering, and every count
+   is zero at launch. Alphabetical helps only someone who already knows the name, which search
+   covers. Held in § 6: most collected first, and the person's own choice of order.
+3. Categories — ruled 2026-10-16. None in the first version, as item 8 draws, so nobody assigns
+   them; a short list with a search box finds things while the library is small. Held in § 6:
+   categories once the list outgrows scrolling and search. Rejected for the first version: a
+   fixed set the author picks from when listing; the wizard assigning them from the start.
+4. Search — ruled 2026-10-16. The box searches the app's name, the author's name and handle,
+   the author's description (point 5) and the words of the permission sentences the wizard
+   writes from the AppSpec, so "recipes" finds an app whose permission sentence names recipes
+   though its name does not. It does not search the AppSpec body, whose field names and ids
+   would match oddly. Rejected: names and authors only, which makes a browse by subject
+   impossible without categories; the whole AppSpec text.
+5. The author's description — ruled 2026-10-16. An entry carries one, and it is the AppSpec's
+   own optional description, written in the builder (`schema/v0.md`, `app.description`), shown
+   under the app's name in the opened entry. Nothing is written at listing. The wizard's
+   permission wording stays its own block, which the author cannot edit, so the author's pitch
+   and the wizard's account of what the app touches are always told apart. An app without a
+   description shows nothing in that spot. Rejected: a separate blurb typed at listing, a second
+   text to keep in step with the first; no author text at all.
+6. On a phone — ruled 2026-10-16 (set aside here by item 14). Item 14's one-column rule: the
+   list fills the screen with the search box at the top; tapping an entry opens it as a full
+   screen with a way back to the list; Collect and "Make my own copy" work there as on the
+   desktop; closing the library returns to the shelf. The entry's picture is the app's phone
+   layout, since on a phone every pane is phone-wide (item 14 point 2). Rejected: the entry as a
+   sheet over the list; the library desktop-only in the first version, which item 14 rejected
+   for arranging.
+
+Not drawn.
 
 **18. A first-time tour of the builder — not discussed.** Added 2026-10-13 when item 11 was
 ruled: a person who came in through the page door and pressed "Make my own copy" reaches the
@@ -1535,7 +1577,7 @@ the arrangement switch (item 2, in `ui-14`).
 | 14 Narrow screens | `ui-16-narrow-page.html` (ruled 2026-10-14) | phones 1 to 5: the dashboard, the public page as the owner and as a stranger see it, an app opened alone, arranging with the shelf as a sheet | |
 | 15 Errors | not drawn | wanted: a pane note on the dashboard and its "couldn't load" twin on the public page, the reconnect banner, the "can't be reached" page, the line under the private switch in the type's form (ruled 2026-10-15) | |
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
-| 17 The library's contents | not drawn; `ui-15` shows the shape with invented entries in an arbitrary order | | |
+| 17 The library's contents | not drawn; `ui-15` shows the shape with invented entries in an arbitrary order | wanted: the entry's picture on its panel background with and without a picture, the opened entry with the author's description under the name, the library on a phone (ruled 2026-10-16) | |
 | 18 A first-time tour of the builder | not drawn; `ui-08` scenes 1 to 8 are the old tour of the workspace, kept for it | | |
 
 | Mockup | What it holds | What stands |

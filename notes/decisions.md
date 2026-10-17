@@ -154,6 +154,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-14 — § 7 item 13: the page × only unplaces, the shelf × removes from the pool and so from every page, with an inline confirm; records are never deleted and come back on re-collecting; the permission is revoked, forgotten anyway if revocation fails; deleting an own app unticks deploy; item 13 ruled
 - 2026-10-14 (later) — § 7 item 14: the page on a phone is one column of panes in placed order, each app laid out by its pane's width, never by the device; the masthead stacks with the switch below the handle; an app opened alone fills the screen under a thin masthead; arranging works on a phone with reorder by handle and the shelf as a sheet; ships in the first version; drawn in `ui-16`; item 14 ruled
 - 2026-10-15 — § 7 item 15: one shape for a pane that cannot run, the page's look, one sentence, one action, "couldn't load" alone on the public side; a pin is a collected app and ends when the author removes it; the pool entry always records a version, so an unreachable author's server costs nothing; an own app cannot be deleted while placed (struck); a pinned version left without its permission gets a note and Follow the latest, a copy from the tile takes the pool entry's version; lost connections reconnect by banner or per pane; an owner's server down gives a "can't be reached" page; the Spaces disclaimer is a standing line under the private switch; item 15 ruled
+- 2026-10-16 — § 7 item 17: the wizard takes the entry's picture at listing and after each Generate, an empty render for a dashboard-only app, the name on the panel background when there is none; newest first, no sort control; no categories; search over name, author, description and the permission sentences; the author's description is the AppSpec's own; the library on a phone follows item 14's one column; item 17 ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7341,3 +7342,21 @@ revoked is a sign-out. (6) An owner's server down for a visitor: the not-found p
 disclaimer, deferred from item 12: a standing line under the private switch, in the old builder's
 manner, not a first-time notice; Spaces named nowhere else. Nothing drawn yet. § 7's remaining
 items are 17 and 18.
+
+## 2026-10-16 — § 7 item 17: the library's contents; item 17 ruled
+
+Under `builder/ui-spec.md` § 7 item 17, six points, each proposed by the session as a lean and
+held by the user without amendment. (1) The picture: the wizard takes it when the author lists
+the app and again after each Generate while listed; the author neither uploads nor replaces it;
+a dashboard-only app is rendered empty on its panel background so none of the author's data
+shows; no picture yet shows the name on that background. (2) Order: newest listed first, one
+order, no sort control; most collected first and the person's choice held in § 6, since a
+collection is a reference in the collector's repo and counting means gathering. (3) Categories:
+none, nobody assigns them; held in § 6 until the list outgrows scrolling and search, with the
+wizard deriving them from record kinds as the shape discussed. (4) Search: name, author's name
+and handle, the author's description and the permission sentences' words; not the AppSpec body.
+(5) The author's description: the AppSpec's own optional `app.description`, written in the
+builder, shown under the name; nothing written at listing; the permission wording stays the
+wizard's block. (6) On a phone, set aside here by item 14: one column, the list full screen, an
+entry opened full screen with a way back, the picture the phone layout. Nothing drawn. Roadmap
+C11's data list gains the listing's side. § 7's remaining item is 18.

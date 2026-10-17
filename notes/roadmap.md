@@ -496,6 +496,11 @@ added here the same day, and an entry leaves when `schema/v0.md` or the lexicon 
   case 2, 2026-10-15), the pin switch's setting, and the consent state (§ 7 items 7, 9 and 10).
 - The private mark on a data type, and its Space, once C6 is adopted (§ 7 item 12). The schema
   carries only the unforced "owner-only readable fields" note today.
+- The library's listing of an app: the picture the wizard took and when, retaken after each
+  Generate; the listing date, which orders the list; and the search index over the name, the
+  author's name and handle, the AppSpec's `app.description` and the permission sentences (§ 7
+  item 17, 2026-10-16). No collection count: a collection is a reference in the collector's own
+  repo, so a count would mean gathering, held in `ui-spec.md` § 6.
 
 ### C12. The generator and its deploy service: AppSpec → running app — `idea` (captured 2026-09-25, out of the item 11 ruling)
 
