@@ -33,7 +33,8 @@ Generate and the header menu; where § 7 holds the ruling, the item points to it
 **Across every screen.** The app's whole state is the AppSpec; there is no separate answer
 document. Answers are nodes in it and a requirement points at the answers it came from. The
 header carries the app name at the left, with the saved mark beside it (item 10), and, at the
-right, the signed-in handle (or a sign-in button), the name of the current workflow with its
+right, the signed-in handle (or a sign-in button), a "?" opening a short help menu whose one
+entry is "Watch the tour again" (§ 7 item 18), the name of the current workflow with its
 button (item 16), and a hamburger menu holding save to PDS, export, open a file and "Edit as
 text" (item 8). For a person who continued without signing in, save to PDS is disabled, with a
 short text on hover saying that it needs a sign-in; the rest work as normal. Assumed, not ruled:
@@ -130,7 +131,8 @@ with no framing or name cards, since both were answered on the earlier visit. Si
 app to the repo as below, and the dashboard opens with it among the person's apps.
 
 When that person signs in later, the app kept in the browser is saved to the repo at once, with
-no warning, and the browser copy is cleared; the dashboard then opens with it as a tile on
+no warning, and the browser copy is cleared, the builder tour's "already shown" flag going with
+it (§ 7 item 18); the dashboard then opens with it as a tile on
 arrange mode's shelf (item 3) alongside any apps already in the repo, never in place of one; it
 is not on the dashboard itself, since Generate puts an app there (item 11) and needs a sign-in.
 Rejected: the old builder's way, which
@@ -537,10 +539,11 @@ Structure (a card's layout, where its buttons sit) is code, not theme. The butto
 styles in `mockups/ui-04-layout-d.html` are the reference look. No variation mockups before the
 first tasks.
 
-**21. The notice elements — ruled (an eighth added 2026-10-10).** The page has eight ways to
-tell the person something, each for one kind of situation. A new situation is assigned to one of
-them; a ninth is a ruling. Five are ruled where their items are and named here in one place; two
-are new, drawn in `mockups/ui-11-notices.html`; the eighth was added for the personal page.
+**21. The notice elements — ruled (an eighth added 2026-10-10, a ninth 2026-10-17).** The page
+has nine ways to tell the person something, each for one kind of situation. A new situation is
+assigned to one of them; a tenth is a ruling. Five are ruled where their items are and named here
+in one place; two are new, drawn in `mockups/ui-11-notices.html`; the eighth was added for the
+personal page; the ninth is the tour.
 
 - The item mark (item 4): a dot and border in the warning color on one item, hover or tap text
   saying what is missing and how to fix it. For a state of one item the person can fix.
@@ -576,6 +579,10 @@ are new, drawn in `mockups/ui-11-notices.html`; the eighth was added for the per
   sentences, the buttons at the right. Ruled 2026-10-11: all three cases' headings name the act,
   "Collecting Grocery list" for a collection, and for the first arrange and the builder's welcome
   a heading of the same kind, worded where those cases are specified.
+- New 2026-10-17, the tour: the screen itself muted, one part lit at a time with a sentence
+  saying what it is for, stepped by arrows with Skip always there, shown once and replayable on
+  purpose. For teaching a person a screen the first time they see it. Its two cases: the landing
+  tour (item 1) and the builder's tour (§ 7 item 18).
 
 Nothing flashes and vanishes; there are no toasts. The warning and error colors are theme
 tokens (item 20); which one a notice uses is said per case where the case is ruled. The error
@@ -626,7 +633,8 @@ carry the code, carry the idea only, or leave it. Every item is _not discussed_ 
     `panels/GeneratePanel.ts`): shown once before a person starts building, saying the tool is
     experimental, lexicons publish under `.temp`, and data on a PDS is not yet private. Added
     2026-10-10 as an item of its own, since the new builder has no such notice and the user
-    wants one before any app is built; the page's own first-save notices are § 7 item 7's.
+    wants one before any app is built; the page's own first-save notices are § 7 item 7's. On a
+    first opening it comes after the builder's tour (§ 7 item 18).
 
 Excluded: the old output generator (`export/OutputGenerator.ts`), because the generator is
 specified fresh rather than carried over (what a person sees of it is § 1 item 11); the March
@@ -793,7 +801,7 @@ public side, and how one app was made; the opening question stays, worded "What 
 to build?" ("What will you build?" was checked the same day and is LEGO Fortnite's tagline, so
 not used); the footer line on every public page is the stranger's door, for now, and its removal
 may one day be part of a paid offering. `ui-08`'s tour of the workspace is kept for borrowing
-and for a possible first-time tour of the builder itself, a thought, not ruled. Ruled 2026-10-04:
+and as the starting point of the builder's own tour (item 18). Ruled 2026-10-04:
 `mockups/ui-14-landing-picture-background.html` replaces `ui-12` as the landing, the same tour
 with the example page's background a picture and each app a panel on its own background (point 8);
 `ui-12` is kept as the record of the tour's rulings.
@@ -1124,8 +1132,8 @@ one by one:
    the person's own repo when the author's server is unreachable. The arrangements
    point at pool entries, so the setting is held once however many pages the app is on. Own
    built apps need no entry, since each is its own AppSpec record. The "already shown" flags of
-   the three first-time notices (§ 1 item 21) live on this record too, which is what "once per
-   repo" means.
+   the three first-time notices (§ 1 item 21) and of the builder's tour (item 18) live on this
+   record too, which is what "once per repo" means.
 6. The page's background — ruled 2026-10-10 (later). A field on each arrangement record, so the
    dashboard and the public page may differ, answering roadmap C11's question of whether they
    share one: they need not. A collected app's own background stays with the app, as C11 rules.
@@ -1505,17 +1513,30 @@ the canonical library). The points, gone over one by one:
 
 Not drawn.
 
-**18. A first-time tour of the builder — not discussed.** Added 2026-10-13 when item 11 was
-ruled: a person who came in through the page door and pressed "Make my own copy" reaches the
-workspace at rest, map full and no card open, having never seen the builder; the thought of a
-tour has sat in item 1's text since 2026-09-28, where `ui-08`'s tour of the workspace is kept
-for it. Open: whether the builder gets a tour at all, or the screen at rest is enough with the
-header naming the workflow, the Generate button and the columns' forms; when it is shown, on
-the first opening of the builder whatever the way in, or only on a filled map (item 11), or
-never for someone who arrived through the app door's Question 1; its shape, `ui-08`'s scenes as
-they are, updated to the ruled workspace, or the first-time notice (§ 1 item 21) with a few
-sentences instead of scenes; and how it is dismissed and not shown again, once per repo as the
-first-time notices are, or per browser for a person not signed in.
+**18. A first-time tour of the builder — ruled 2026-10-17.** The builder gets a tour. It is
+shown once, on the first opening of the builder whatever the way in: a new app from the landing's
+opening question, New app or Open a file in arrange mode, or "Make my own copy" (item 11). It
+runs before the welcome notice (§ 2 item 11), so the person knows what the screen is before
+being warned about what its first save does. Its shape is the old workspace tour's, not a card
+of sentences: the person's own workspace is on screen, muted, and the tour lights one part at a
+time with a sentence saying what it is for, the header with the workflow's name and the switch,
+the five columns of the map, the app preview, Generate, and the sentences on the Personal Data
+Server and the AppView, repeating the landing tour on purpose; lighting regions does not depend
+on content, so it reads the same over a near-empty map and a full one. It is stepped by arrows,
+forward and back, as the landing tour is, with Skip always there. Dismissed by Skip at any
+scene or by the last scene's forward arrow, which reads as a finish; either way the workspace is
+left as it was and the welcome notice comes up next if it is due. Skipping counts as seen. Not
+shown again: once per repo for a signed-in person, the flag on the record that holds the three
+first-time notices' flags (item 7 point 5); once per browser for a person who continued without
+signing in, the flag kept with the app the browser holds and moved to the repo with the app on
+sign-in (§ 1 item 2). Seen again on purpose from a new header control, "?" at the header's
+right beside the handle, opening a short menu whose first and for now only entry is "Watch the
+tour again"; it takes help links later if they come. The tour's last scene says it is there.
+Rejected: no tour, the screen at rest and the welcome notice being enough; shown only on a filled
+map, or never for the opening-question arrival; the first-time notice's form with a few
+sentences, since that form is ruled for warning before a first save; timed scenes; per browser
+for everyone; a skip not counting as seen; the replay as an entry in the header menu, which
+holds actions on the document. Not drawn; `ui-08` scenes 1 to 8 are the starting point.
 
 ## Appendix A. What exists today — `not started`
 
@@ -1578,7 +1599,7 @@ the arrangement switch (item 2, in `ui-14`).
 | 15 Errors | not drawn | wanted: a pane note on the dashboard and its "couldn't load" twin on the public page, the reconnect banner, the "can't be reached" page, the line under the private switch in the type's form (ruled 2026-10-15) | |
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
 | 17 The library's contents | not drawn; `ui-15` shows the shape with invented entries in an arbitrary order | wanted: the entry's picture on its panel background with and without a picture, the opened entry with the author's description under the name, the library on a phone (ruled 2026-10-16) | |
-| 18 A first-time tour of the builder | not drawn; `ui-08` scenes 1 to 8 are the old tour of the workspace, kept for it | | |
+| 18 A first-time tour of the builder | not drawn; `ui-08` scenes 1 to 8 are the old tour of the workspace, the starting point | wanted: the muted workspace with one part lit and its sentence, the arrows and Skip, the last scene naming the "?" menu, the header's "?" and its menu | |
 
 | Mockup | What it holds | What stands |
 |---|---|---|

@@ -155,6 +155,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-14 (later) — § 7 item 14: the page on a phone is one column of panes in placed order, each app laid out by its pane's width, never by the device; the masthead stacks with the switch below the handle; an app opened alone fills the screen under a thin masthead; arranging works on a phone with reorder by handle and the shelf as a sheet; ships in the first version; drawn in `ui-16`; item 14 ruled
 - 2026-10-15 — § 7 item 15: one shape for a pane that cannot run, the page's look, one sentence, one action, "couldn't load" alone on the public side; a pin is a collected app and ends when the author removes it; the pool entry always records a version, so an unreachable author's server costs nothing; an own app cannot be deleted while placed (struck); a pinned version left without its permission gets a note and Follow the latest, a copy from the tile takes the pool entry's version; lost connections reconnect by banner or per pane; an owner's server down gives a "can't be reached" page; the Spaces disclaimer is a standing line under the private switch; item 15 ruled
 - 2026-10-16 — § 7 item 17: the wizard takes the entry's picture at listing and after each Generate, an empty render for a dashboard-only app, the name on the panel background when there is none; newest first, no sort control; no categories; search over name, author, description and the permission sentences; the author's description is the AppSpec's own; the library on a phone follows item 14's one column; item 17 ruled
+- 2026-10-17 — § 7 item 18: the builder gets a tour, once on first opening whatever the way in, before the welcome notice; the old tour's lit-region form over the person's own workspace, stepped by arrows, Skip always, PDS and AppView sentences kept; once per repo, per browser when not signed in, a skip counts; replayed from a new "?" help control in the header; item 18 ruled, § 7 has no unruled item
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7360,3 +7361,26 @@ builder, shown under the name; nothing written at listing; the permission wordin
 wizard's block. (6) On a phone, set aside here by item 14: one column, the list full screen, an
 entry opened full screen with a way back, the picture the phone layout. Nothing drawn. Roadmap
 C11's data list gains the listing's side. § 7's remaining item is 18.
+
+## 2026-10-17 — § 7 item 18: a first-time tour of the builder; item 18 ruled
+
+Under `builder/ui-spec.md` § 7 item 18, the four open points taken one at a time, each proposed by
+the session and ruled by the user. (1) Whether at all: the session proposed no tour, the screen at
+rest and the welcome notice being enough; the user ruled that the builder gets a tour. (2) When:
+on the first opening of the builder whatever the way in, before the welcome notice (§ 2 item 11);
+only on a filled map and never for the opening-question arrival rejected. (3) Shape: the old
+workspace tour's form over the person's own workspace, one part lit at a time with a sentence,
+not a first-time notice of a few sentences, since that form is ruled for warning before a first
+save; stepped by arrows as the landing tour is (the session had wrongly recalled the landing tour
+as timed; it moves by arrows, ruled 2026-09-28); the user kept the Personal Data Server and
+AppView sentences, repeating the landing tour on purpose. (4) Dismissal: Skip or the last scene's
+arrow, a skip counting as seen; once per repo on the pool record beside the three notices' flags,
+once per browser for a person not signed in with the flag moving to the repo on sign-in. The user
+wanted a replay; the session surveyed where tools put it (a "?" help control with its own menu,
+at the header's right or in a corner, is the common pattern; Settings rarer; the header menu
+rejected here since it holds actions on the document) and the user agreed to a "?" at the
+header's right with "Watch the tour again" as its one entry, named by the tour's last scene.
+Propagated: the header's controls (§ 1, across every screen), § 1 item 2's sign-in hand-over, § 1
+item 21 (the tour as the ninth element, its two cases the landing tour and this), § 2 item 11's
+order, § 7 item 7 point 5's flags, Appendix B, roadmap C11's data list. Not drawn. Every item of
+§ 7 is now ruled; the topic closes when the user says close.

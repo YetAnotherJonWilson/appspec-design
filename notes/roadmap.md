@@ -501,6 +501,9 @@ added here the same day, and an entry leaves when `schema/v0.md` or the lexicon 
   author's name and handle, the AppSpec's `app.description` and the permission sentences (§ 7
   item 17, 2026-10-16). No collection count: a collection is a reference in the collector's own
   repo, so a count would mean gathering, held in `ui-spec.md` § 6.
+- The "already shown" flag of the builder's tour, beside the three first-time notices' flags on
+  the pool record, and the same flag kept in the browser for a person not signed in, moved to the
+  repo on sign-in (§ 7 item 18, 2026-10-17).
 
 ### C12. The generator and its deploy service: AppSpec → running app — `idea` (captured 2026-09-25, out of the item 11 ruling)
 

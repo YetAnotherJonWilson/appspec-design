@@ -10,16 +10,17 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-16._
+_Updated 2026-10-17._
 
-**Next action:** `builder/ui-spec.md` § 7 item 18, a first-time tour of the builder; items 1 to 17
-are ruled (17 on 2026-10-16, not drawn); item 3's pane layout waits on roadmap C9. After § 7,
-§§ 2 to 5.
+**Next action:** `builder/ui-spec.md` § 7 is fully ruled (item 18, the builder's tour, on
+2026-10-17; nothing drawn for 17 or 18); the user has not yet said close. On close, confirm or
+drop one propagation past the ruling: the tour added as the ninth notice element in § 1 item 21.
+Then §§ 2 to 5. Item 3's pane layout waits on roadmap C9.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: the spec (§ 7 item 17
-ruled, § 6 and item 14 amended), the decisions log, roadmap C11 and this README. Example-run
-state: `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main, pending the user's commit: the spec (item 18 and its
+propagations), the decisions log, roadmap C11's data list, this README and the status log.
+Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5

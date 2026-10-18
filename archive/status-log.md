@@ -56,6 +56,22 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-17 — § 7 item 18 ruled: a first-time tour of the builder
+
+Item 18 walked one question at a time. The session proposed no tour; the user ruled a tour.
+Then, each proposed and held: shown once on the first opening whatever the way in, before the
+welcome notice; the old workspace tour's lit-region form over the person's own workspace,
+stepped by arrows as the landing tour is (the session had wrongly recalled the landing tour as
+timed), with the Personal Data Server and AppView sentences kept at the user's direction;
+dismissed by Skip or the last arrow, a skip counting as seen, once per repo on the pool record
+and per browser when not signed in, the flag moving on sign-in. The user wanted a replay and
+asked where tools put it; a "?" help control at the header's right with "Watch the tour again"
+was agreed over the header menu. Propagated into the header's controls, § 1 items 2 and 21 (the
+tour as the ninth notice element, flagged for the user to confirm), § 2 item 11, § 7 items 1 and
+7, Appendix B, roadmap C11's data list; one decisions entry with its index line. § 7 has no
+unruled item; the README's next action is the user's close. Flow, schema and example-run state
+untouched.
+
 ### 2026-10-16 — § 7 item 17 ruled: the library's contents
 
 Item 17 walked one question at a time, each a lean the user held without amendment: the
