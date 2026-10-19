@@ -759,8 +759,8 @@ item _ruled_, _outline_ or _not discussed_, open points as questions, drawings i
 list of items was drafted and accepted by the user on 2026-09-23 and amended on 2026-09-27, when
 the user set the shape below; items 1, 2, 5, 7, 12 and 16 are new or recast by that amendment,
 and the old combined-page item is folded into items 3 and 7; item 17 was added at the user's
-direction on 2026-10-11, while ruling item 8's drawing, and item 18 on 2026-10-13, while ruling
-item 11. The topic closes when every item is
+direction on 2026-10-11, while ruling item 8's drawing, item 18 on 2026-10-13, while ruling
+item 11, and item 19 on 2026-10-18, when the user asked where tablet widths were covered. The topic closes when every item is
 _ruled_ or moved to § 6 by the user, and the user says close. It ships in the same version as § 1's builder (the user,
 2026-09-28).
 
@@ -867,10 +867,12 @@ The points gone over one by one, all closed:
    app library, and it runs on her data all the same." (reworded 2026-10-03, since the dashboard
    it now sits on shows four apps); scene 8 stays as drawn. The panel in scene
    7 is titled "How 'Favorite bands' was made" and no more, since the caption already says the
-   rest. The masthead of the example page carries the switch between Dashboard and Public page
-   in every scene, Public page marked in scenes 1 to 3 and Dashboard from scene 4 to the end; the line "Public page
-   · anyone can see this" is left to the stranger's view. The other words stand as drawn for
-   now. The cards' words are ruled 2026-10-03 (the paragraph above).
+   rest. The switch between Dashboard and Public page shows in every scene, Public page marked in
+   scenes 1 to 3 and Dashboard from scene 4 to the end, with its status line beside it; since
+   2026-10-18 both belong in the wizard's header, not the example page's masthead (item 2), and
+   the stranger's view has neither. How the tour's header, which carries the visitor's Sign in
+   and the scene dots, also shows Maya's switch is settled on the drawing. The other words stand
+   as drawn for now. The cards' words are ruled 2026-10-03 (the paragraph above).
 7. The example apps — ruled 2026-10-02: three, as drawn, and all three read only Maya's own
    repo. No app that needs a gathering service (a server collecting records from many people's
    repos) is shown, deliberately: the tour's promise is "her own data, in an account she owns,
@@ -890,8 +892,8 @@ The points gone over one by one, all closed:
    since they were near invisible; an add line under the habits, so every app that can be added
    to shows one; and the pulsing ring on the Dashboard switch in scene 4 removed, since it was
    not clear what it pointed out. How the tour shows the move from the public page to the
-   dashboard, ruled 2026-10-03: a drawn pointer presses the switch. Scene 3 keeps the masthead
-   lit so the switch can be read as Public page; scene 4 arrives still on the public page, the
+   dashboard, ruled 2026-10-03: a drawn pointer presses the switch. Scene 3 keeps the switch
+   lit so it can be read as Public page; scene 4 arrives still on the public page, the
    pointer comes up and presses Dashboard, the underline moves across, and only then do the
    handles, add lines and habit tracker appear and the caption come in. The tour changes sides
    once: the dashboard is held from scene 4 to the end, the opening card included, and the band
@@ -918,22 +920,35 @@ The points gone over one by one, all closed:
    scene's motion plays on arrival and holds. A version that changed scenes by itself every few
    seconds was drawn first and rejected; `ui-12` no longer carries it.
 
-**2. The two arrangements and the switch between them — ruled 2026-10-06.** The two
+**2. The two arrangements and the switch between them — ruled 2026-10-06; the switch moved to the header 2026-10-18.** The two
 arrangements are called "Dashboard" and "Public page" to the person; "personal page" is the
 design notes' name for the whole, the two arrangements and their shared pool of apps, and is
-never shown to a person. The switch sits in the page's own masthead, not the wizard's header
-bar, as `mockups/ui-14-landing-picture-background.html` draws it: at the right under the handle,
-the two names with an underline that slides between them, and above it a status line, "Public
-page · anyone can see this" on the public side. The owner, signed in and looking at their public
-side, keeps the switch and the status line; the status line is itself the link to the public
-address, opened in a new tab, and that is how the owner sees the page as a visitor does. A
-visitor's view has no switch and keeps the footer door (item 1). The builder's way back (item 1
-point 3) reads "Dashboard". A person may have no public page at all. The switch always shows.
-On the public side of a person who has turned the public page off, the status line reads "Public
-page · off · nobody can see this" and a control to turn it on stands in place of the apps; turning
-it off is done the same way, from the status line on the public side. There is no settings screen
-for it. Where the choice is stored is item 7's; what a visitor sees at the address of a person who
-has none is item 4's.
+never shown to a person.
+
+The owner's controls live in the wizard's header, and nothing under the header differs between
+the owner and a visitor (ruled 2026-10-18). The switch, the two names with an underline that
+slides between them, sits in the wizard's dark header bar above the page, with a status line
+beside it: "Only you see this" on the dashboard side, "Public page · anyone can see this" on the
+public side, and "Public page · off · nobody can see this" when the public page is turned off.
+The page's own masthead holds the name and the handle and nothing else, the same on both
+arrangements and to everyone. The owner's public side is rendered as a visitor's is, in viewer
+mode with no session (item 5), so what the owner sees under the header is the visitor's page,
+footer door included. The public side's status line is also the link to the public address,
+opened in a new tab, as a second way to look. The precedent is the admin bar of WordPress and its
+peers: a thin bar of the owner's controls over an otherwise unchanged public page. Rejected: the
+switch and the status line in the page's masthead (the ruling of 2026-10-06, drawn in
+`mockups/ui-14-landing-picture-background.html`), which made the masthead read differently to
+the owner and to a visitor and left the owner guessing what the public sees; showing the owner
+only the exact public view, in place or in a new tab, which leaves no way back and no way to
+arrange. A visitor's view, signed in or not, has no switch and no status line and keeps the
+footer door (item 1). The builder's way back (item 1 point 3) reads "Dashboard". A person may
+have no public page at all; the switch always shows. On the public side of a person who has
+turned the public page off, a control to turn it on stands in place of the apps; turning it off
+is done the same way, from the status line. There is no settings screen for it. How the header
+holds the switch on a phone, a second row or a segmented control in place of the wizard's name,
+is decided on item 14's drawing. Where the choice is stored is item 7's; what a visitor sees at
+the address of a person who has none is item 4's. Not yet redrawn: the drawings of items 1, 3,
+6, 8 and 14 still place the switch in the masthead.
 
 **3. The dashboard — ruled 2026-10-07 (the panes' layout waits on roadmap C9).** Working apps
 in panes, whole apps in the first version, run in full as the signed-in person. The points gone
@@ -975,8 +990,8 @@ over one by one:
    that there is no page at this address, and carries the footer door every public page has.
    Telling the cases apart would reveal who has an account with the wizard.
 3. A signed-in visitor — ruled 2026-10-07. Sees what a stranger sees. Another person's public
-   page shows the same thing to everyone, signed in or not; only the owner sees more (item 2's
-   switch and status line). A signed-in visitor keeps the wizard's header with their own name,
+   page shows the same thing to everyone, signed in or not; only the owner sees more, and only in the
+   wizard's header (item 2's switch and status line); the page under the header is the same. A signed-in visitor keeps the wizard's header with their own name,
    but the page and its apps are the stranger's. An app on the page noticing the visitor and
    reading their repo too (marking the shows they are also going to) is the social side left for
    a later story (item 1 point 7).
@@ -1037,13 +1052,13 @@ is not on the page: New app, Open a file, the person's other apps and the way in
 The same button puts it all away. Rejected: form B, a separate screen of tiles with a switch
 per page, which could say which apps show but not where. As drawn and not ruled: the button's
 place and its words (Arrange, Done); the controls in the wizard's dark style, not the page's
-look; the public page arranged the same way, one arrangement at a time, by the masthead's
+look; the public page arranged the same way, one arrangement at a time, by the header's
 switch; an app with private data refused on the public page. Taking an app off a page (the ×
 on a bar) kept apart from deleting it (the × on a shelf tile) is ruled in item 13. The points
 gone over one by one:
 
 1. One arrange mode or two — ruled 2026-10-09. One. The Arrange button works on whichever
-   page the masthead switch (item 2) shows, and the shelf holds the same pool either way:
+   page the header switch (item 2) shows, and the shelf holds the same pool either way:
    New app, Open a file, every app of the person's not on that page, and the way into the
    library. To arrange the other page the person flips the switch; what that does to changes
    in hand is point 5's. Rejected: an arrange mode per page, two shelves over one pool.
@@ -1069,7 +1084,7 @@ gone over one by one:
    refusal after the effort.
 5. When changes take effect, and leaving mid-arrange — ruled 2026-10-09. Changes are held
    until Done, not saved as they happen. Done saves the page's arrangement and leaves arrange
-   mode. Leaving any other way, by flipping the masthead switch, by the builder link on an
+   mode. Leaving any other way, by flipping the header switch, by the builder link on an
    app's bar, or by closing the tab, first asks what to do with the changes in hand: "save
    your changes and continue", "continue without saving changes" or "cancel". With nothing
    changed, nothing is asked. Rejected: saving each move as it happens, which shows a
@@ -1349,27 +1364,28 @@ five phones. The points gone over one by one:
 3. An app opened alone — ruled 2026-10-14. Nothing new: as item 3 point 3 rules, it fills the
    body under the masthead with the way back kept, and on a phone that is the whole screen under
    a thin masthead.
-4. The masthead — ruled 2026-10-14. Stacked: the name, the handle, then the Dashboard / Public
-   page switch and its status line below them at full width. The switch always shows to the
-   owner, as item 2 says.
+4. The masthead — ruled 2026-10-14, amended 2026-10-18. Stacked: the name, then the handle, and
+   nothing else, since the switch and its status line moved to the wizard's header (item 2). How
+   the header holds them on a phone, a second row or a segmented control in place of the wizard's
+   name, is drawn both ways and ruled on the drawing. The switch always shows to the owner.
 5. Arranging on a phone — ruled 2026-10-14. It works, with two acts: dragging a pane's handle up
    or down in the column, and the shelf as a sheet rising from the bottom, which adds an app at
    the end of the column or removes one from the pool by its tile's ×. A pane's bar × takes it
    off the page as on desktop (item 13). There is no sideways placement, since there is one
    column. Rejected: arranging desktop-only in the first version with a note on the phone saying
    so, less to build but a page that is not whole on every device.
-6. The visitor's view — ruled 2026-10-14. The same column, no switch, the footer door at the
-   end, as items 2 and 4 already say.
+6. The visitor's view — ruled 2026-10-14. The same column, no switch and no status line, the
+   footer door at the end, as items 2 and 4 say.
 7. The breakpoint and shipping — ruled 2026-10-14. The phone layout ships in the first version,
    unlike the builder's accordion (§ 1 item 12), whose shipping is a release decision. Assumed,
    not ruled: the breakpoint is the builder's, 767px.
 
 Left out on purpose: the library on a phone, which item 17 point 6 rules, and item 15's error
 notes, which are in the page's own look and stack like any pane. As drawn and not ruled, each a
-question: the dashboard side's status line reads "Only you see this"; the masthead on an app
+question: the masthead on an app
 opened alone folds to one line, the way back at the left and the name small at the right; the
 wizard's header on a phone keeps its name, the Arrange button and the menu, and moves the
-handle into the menu; the shelf is a sheet of fixed height with a pull bar, scrolling inside
+handle into the menu (to be redrawn with the switch, point 4); the shelf is a sheet of fixed height with a pull bar, scrolling inside
 itself, its tiles rows rather than cards, New app and Open a file sharing one row; an Add link
 on a shelf tile stands in for dragging it up, since a drag from a sheet into a scrolling column
 is awkward on a phone, and dragging still works; the arranging controls stay in the wizard's
@@ -1538,6 +1554,18 @@ sentences, since that form is ruled for warning before a first save; timed scene
 for everyone; a skip not counting as seen; the replay as an entry in the header menu, which
 holds actions on the document. Not drawn; `ui-08` scenes 1 to 8 are the starting point.
 
+**19. Tablet widths — not discussed.** Added 2026-10-18 at the user's direction. Every ruling
+and drawing for the wizard's own screens, the builder and the personal page, covers two cases:
+above the phone breakpoint (§ 1 item 4's layout D; items 3 and 4 here) and below it (§ 1 item 12's
+accordion; item 14's one column), with 767px assumed as the line. Nothing says what either screen
+does at the widths between a phone and a desktop, and no mockup draws them. Tablet appears today
+only as a preview width inside the builder's device toggle (§ 1 item 4; roadmap C9 and C10), which
+is about the generated app, not the wizard. Open: whether layout D holds at tablet width or
+something folds (the diagram under the text, the knobs away); whether the page's panes reflow or
+the one column starts higher; whether there is a second breakpoint at all, and where; and what
+touch does to the hover-only parts, the item marks' text (§ 1 item 4), the × on hover (§ 1 item
+18) and the pane bars (item 6). Not drawn.
+
 ## Appendix A. What exists today — `not started`
 
 Summary of the nine March-2026 mockups in `../atproto-app-builder/mockups/` and of the old
@@ -1577,13 +1605,13 @@ items are drawn; the decisions log carries the dates.
 
 One row per item of § 7, the personal page. New drawings are expected for items 2, 4, 5 and
 11; the builder's header in `ui-04` carries the way back to the page (item 1
-point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the page's own masthead carries
-the arrangement switch (item 2, in `ui-14`).
+point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the arrangement switch and its
+status line belong in the page's wizard header (item 2, 2026-10-18), where no drawing yet has them.
 
 | § 7 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
 | 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-14-landing-picture-background.html` for the landing and the opening card (points 1, 2, 4, 8, 9; `ui-12` is its record); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob for the label's wording; scene 9 of `ui-12`; situations 3 and 4 of `ui-13` | |
-| 2 The two arrangements and the switch | `ui-14-landing-picture-background.html` for the switch and the status line; `ui-04-layout-d.html` for the way back's label | the masthead's right side in every scene; the stranger's view (`#visitor`) for the visitor's masthead without it; the Way back knob | |
+| 2 The two arrangements and the switch | not drawn in the header; `ui-04-layout-d.html` for the way back's label | wanted: the wizard's header with the switch and the status line on each side, the page's masthead with the name and handle only, at desktop width in `ui-13` and on a phone in `ui-16` both ways (point 4 of item 14); the Way back knob | `ui-14`'s masthead switch and status line (2026-10-18), in every scene and the stranger's view; `ui-13`, `ui-15` and `ui-16`'s mastheads likewise |
 | 3 The dashboard | `ui-13-dashboard-modes.html` at rest, in mockup 12's look; the layout of the panes is not ruled | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
 | 4 The public page | `ui-16-narrow-page.html` at phone width only; not drawn at desktop width beyond `ui-14`'s tour | phones 2 and 3, the owner's and the stranger's views | |
 | 5 Viewer mode | not drawn | | |
@@ -1600,6 +1628,7 @@ the arrangement switch (item 2, in `ui-14`).
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
 | 17 The library's contents | not drawn; `ui-15` shows the shape with invented entries in an arbitrary order | wanted: the entry's picture on its panel background with and without a picture, the opened entry with the author's description under the name, the library on a phone (ruled 2026-10-16) | |
 | 18 A first-time tour of the builder | not drawn; `ui-08` scenes 1 to 8 are the old tour of the workspace, the starting point | wanted: the muted workspace with one part lit and its sentence, the arrows and Skip, the last scene naming the "?" menu, the header's "?" and its menu | |
+| 19 Tablet widths | not drawn; nothing is drawn between the phone and desktop widths for either screen | | |
 
 | Mockup | What it holds | What stands |
 |---|---|---|
@@ -1617,7 +1646,7 @@ the arrangement switch (item 2, in `ui-14`).
 | `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: an opening with the page muted and the arrow pulsing, the page, her repo, the dashboard, her adding a record, a collected app, how one app was made, then the opening card: two doors, page or app, with the text question and the sign-in cards behind them; the stranger's view of a public page with its footer door; the page in look A throughout; the tour moved by arrows | replaced by `ui-14` (2026-10-04), kept as the record of the tour's rulings; its scenes, words and cards are `ui-14`'s |
 | `looks/look-a-editorial.html`, `looks/look-b-poster.html`, `looks/look-c-minimal.html` | the example public page of `ui-12` at rest, same person, apps and words, the wizard's header bar kept, drawn in three looks: A editorial (light paper, serif and sans, uneven columns, hairline rules), B playful poster (yellow dotted paper, tilted overlapping apps, thick black edges, stickers), C minimal personal site (warm paper, one serif, two calm columns, no boxes) | A chosen 2026-09-28 (§ 7 item 1 point 8) and folded into `ui-12` the same day; B and C rejected; kept as the record of the choice |
 | `looks/look-a-backgrounds.html` | look A's public page at rest, drawn four ways under the unruled idea that a person chooses their page's background and each app carries its maker's (roadmap C11): 1 her own two apps match the page and the collected app is dark; 2 a tan page with each app on its own background; 3 a dark green page; 4 a picture as the page background | option 4 chosen 2026-10-04 (§ 7 item 1 point 8) and carried into `ui-14`; 1 to 3 rejected; kept as the record of the choice |
-| `ui-14-landing-picture-background.html` | `ui-12`'s tour with one change: the page's background is a picture and each app is a panel on its own background (option 4 of `looks/look-a-backgrounds.html`), on both the public page and the dashboard; scenes, captions and cards unchanged | current (§ 1 item 1, ruled 2026-10-04 under § 7 item 1), replacing `ui-12` |
-| `ui-13-dashboard-modes.html` | the dashboard at rest and while arranging, in two forms: A, arranging in place with a shelf of what is not on the dashboard; B, a separate screen of tiles with a switch per page. Five situations: three apps at rest and arranging, one finished app, one unfinished app, a new person through the page door | form A current (§ 7 item 1 point 5, items 3 and 6; ruled 2026-09-30); form B rejected; its library row in situation 5 is replaced by `ui-15` |
-| `ui-15-library.html` | the library under § 7 item 8: the way in as the last tile of the shelf's row; the library opening as a second deck above the row, the page drawing back further; each entry with a picture, the author, the permissions in plain words, where it can go, Collect and "Make my own copy", in two forms, A cards with everything on them and B a list with the chosen entry opened beside it; the first-time notice of § 1 item 21 drawn for the first time; the collected app's tile arriving on the shelf with the pin switch; the new person through the page door with the library already open | form B current (§ 7 item 8, ruled 2026-10-11); form A rejected; the questions its last note raised are § 7 item 17's |
-| `ui-16-narrow-page.html` | the personal page below the phone breakpoint, five phones: the dashboard at rest, the public page as the owner sees it and as a stranger sees it, an app opened alone, and the dashboard while arranging with the shelf as a sheet; one column of panes in placed order, each app laid out by its pane's width; mockup 14's page, look and background, mockup 13's arranging controls | current (§ 7 item 14, ruled 2026-10-14); its assumed-not-ruled list is item 14's |
+| `ui-14-landing-picture-background.html` | `ui-12`'s tour with one change: the page's background is a picture and each app is a panel on its own background (option 4 of `looks/look-a-backgrounds.html`), on both the public page and the dashboard; scenes, captions and cards unchanged | current (§ 1 item 1, ruled 2026-10-04 under § 7 item 1), replacing `ui-12`; its masthead switch and status line replaced by the header placement (§ 7 item 2, 2026-10-18), not yet redrawn |
+| `ui-13-dashboard-modes.html` | the dashboard at rest and while arranging, in two forms: A, arranging in place with a shelf of what is not on the dashboard; B, a separate screen of tiles with a switch per page. Five situations: three apps at rest and arranging, one finished app, one unfinished app, a new person through the page door | form A current (§ 7 item 1 point 5, items 3 and 6; ruled 2026-09-30); form B rejected; its library row in situation 5 is replaced by `ui-15`; its masthead switch replaced by the header placement (item 2, 2026-10-18), not yet redrawn |
+| `ui-15-library.html` | the library under § 7 item 8: the way in as the last tile of the shelf's row; the library opening as a second deck above the row, the page drawing back further; each entry with a picture, the author, the permissions in plain words, where it can go, Collect and "Make my own copy", in two forms, A cards with everything on them and B a list with the chosen entry opened beside it; the first-time notice of § 1 item 21 drawn for the first time; the collected app's tile arriving on the shelf with the pin switch; the new person through the page door with the library already open | form B current (§ 7 item 8, ruled 2026-10-11); form A rejected; the questions its last note raised are § 7 item 17's; its masthead switch replaced by the header placement (item 2, 2026-10-18), not yet redrawn |
+| `ui-16-narrow-page.html` | the personal page below the phone breakpoint, five phones: the dashboard at rest, the public page as the owner sees it and as a stranger sees it, an app opened alone, and the dashboard while arranging with the shelf as a sheet; one column of panes in placed order, each app laid out by its pane's width; mockup 14's page, look and background, mockup 13's arranging controls | current (§ 7 item 14, ruled 2026-10-14); its assumed-not-ruled list is item 14's; its masthead switch and status line replaced by the header placement (item 2, 2026-10-18), the header to be redrawn both ways |

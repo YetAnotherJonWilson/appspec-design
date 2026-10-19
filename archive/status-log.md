@@ -56,6 +56,23 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-18 — § 7 item 2 reshaped: the owner's controls move to the header; item 19 added
+
+Before closing § 7 the user asked which drawings were still wanted (listed from Appendix B), kept
+the tour's one-paragraph entry in § 1 item 21, and raised two things. Tablet widths: nothing in
+the spec or roadmap covers the wizard's own screens between a phone and a desktop, so item 19
+was added as not discussed. The owner's view of their public page: the switch and status line
+in the page's masthead made the page itself read differently to the owner and a visitor; the
+user proposed, from a page builder seen on the web, that the owner's controls live in a header
+and everything under it be the visitor's page exactly, and the session confirmed the pattern
+(the WordPress admin bar and its peers). Ruled and written into item 2: the switch and its
+status line move to the wizard's header, the masthead is the name and handle only, the owner's
+public side renders in viewer mode, "Only you see this" ruled for the dashboard side, the
+new-tab link kept as a second way to look; the phone header's shape is left to item 14's
+drawing, both ways. Reworded: items 1, 4, 6 and 14, Appendix B's item 2 row and four mockup
+rows. One decisions entry with its index line. The README's next action is the drawing pass.
+Flow, schema and example-run state untouched.
+
 ### 2026-10-17 — § 7 item 18 ruled: a first-time tour of the builder
 
 Item 18 walked one question at a time. The session proposed no tour; the user ruled a tour.

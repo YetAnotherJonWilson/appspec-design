@@ -10,17 +10,18 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-17._
+_Updated 2026-10-18._
 
-**Next action:** `builder/ui-spec.md` § 7 is fully ruled (item 18, the builder's tour, on
-2026-10-17; nothing drawn for 17 or 18); the user has not yet said close. On close, confirm or
-drop one propagation past the ruling: the tour added as the ninth notice element in § 1 item 21.
-Then §§ 2 to 5. Item 3's pane layout waits on roadmap C9.
+**Next action:** the drawing pass for `builder/ui-spec.md` § 7 item 2, reshaped 2026-10-18
+(the switch and its status line move from the page's masthead to the wizard's header). Appendix
+B's item 2 row lists what is wanted: the desktop pair in `ui-13`, the phone header both ways in
+`ui-16` for the user to rule as drawn, then `ui-14` and `ui-15` brought in line. After that, the
+other wanted drawings (Appendix B, items 9 to 18) or the user's close of § 7; item 19, tablet
+widths, is not discussed. Then §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: the spec (item 18 and its
-propagations), the decisions log, roadmap C11's data list, this README and the status log.
-Example-run state: `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main, pending the user's commit: the spec, the decisions
+log, this README and the status log. Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5

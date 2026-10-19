@@ -156,6 +156,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-15 — § 7 item 15: one shape for a pane that cannot run, the page's look, one sentence, one action, "couldn't load" alone on the public side; a pin is a collected app and ends when the author removes it; the pool entry always records a version, so an unreachable author's server costs nothing; an own app cannot be deleted while placed (struck); a pinned version left without its permission gets a note and Follow the latest, a copy from the tile takes the pool entry's version; lost connections reconnect by banner or per pane; an owner's server down gives a "can't be reached" page; the Spaces disclaimer is a standing line under the private switch; item 15 ruled
 - 2026-10-16 — § 7 item 17: the wizard takes the entry's picture at listing and after each Generate, an empty render for a dashboard-only app, the name on the panel background when there is none; newest first, no sort control; no categories; search over name, author, description and the permission sentences; the author's description is the AppSpec's own; the library on a phone follows item 14's one column; item 17 ruled
 - 2026-10-17 — § 7 item 18: the builder gets a tour, once on first opening whatever the way in, before the welcome notice; the old tour's lit-region form over the person's own workspace, stepped by arrows, Skip always, PDS and AppView sentences kept; once per repo, per browser when not signed in, a skip counts; replayed from a new "?" help control in the header; item 18 ruled, § 7 has no unruled item
+- 2026-10-18 — § 7 item 2 reshaped: the owner's controls, the Dashboard / Public page switch and its status line, move from the page's masthead to the wizard's header, and nothing under the header differs between the owner and a visitor; the owner's public side renders in viewer mode; "Only you see this" ruled for the dashboard side; item 19, tablet widths, added as not discussed
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7384,3 +7385,29 @@ Propagated: the header's controls (§ 1, across every screen), § 1 item 2's sig
 item 21 (the tour as the ninth element, its two cases the landing tour and this), § 2 item 11's
 order, § 7 item 7 point 5's flags, Appendix B, roadmap C11's data list. Not drawn. Every item of
 § 7 is now ruled; the topic closes when the user says close.
+
+## 2026-10-18 — § 7 item 2 reshaped: the owner's controls move to the header; item 19 added
+
+Raised by the user while checking the drawings before closing § 7: a signed-in owner looking at
+their public page did not see it as a visitor does, since the switch and the status line sat in
+the page's own masthead (item 2, ruled 2026-10-06), and so part of the page itself read
+differently to the owner and to the public, leaving the owner to guess what the public sees. The
+user had seen a page builder solve it by giving the owner a header and keeping everything under
+it identical to the visitor's view, and asked for the session's read. The session confirmed the
+pattern: the WordPress admin bar, Tumblr and Substack on an author's own blog, and the preview
+bar of editor-based builders all keep the owner's controls outside the page. Ruled by the user:
+the switch and its status line move into the wizard's header; the masthead holds the name and
+the handle only, the same to everyone; the owner's public side is rendered in viewer mode with no
+session (item 5) so it is literally the visitor's page, footer door included; the public side's
+status line stays the link to the public address in a new tab as a second way to look; the
+dashboard side's line "Only you see this", drawn in the phone mockup and unruled, is ruled.
+Rejected: the masthead placement; showing the owner only the exact public view, in place or in a
+new tab, since neither leaves a way back or a way to arrange. Left to the drawing of item 14: the
+header's shape on a phone, the switch as a second row or as a segmented control in place of the
+wizard's name, to be drawn both ways and ruled as drawn. Propagation still to do: item 1 point 6
+(the tour scenes' masthead), item 4 point 3, item 14 points 4 and 6 and its unruled list, Appendix
+B, and the drawings in `ui-13`, `ui-14`, `ui-15` and `ui-16`. No data side: where the public page's
+on-off choice lives is unchanged (item 7). The same session added § 7 item 19, tablet widths, as
+not discussed, after the user asked where the widths between a phone and a desktop were covered
+for the wizard's own screens and found they were not, in either the spec or the roadmap. The user
+kept the tour's one-paragraph entry in § 1 item 21 covering both tours.
