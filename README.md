@@ -10,18 +10,18 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-18._
+_Updated 2026-10-19._
 
-**Next action:** the drawing pass for `builder/ui-spec.md` § 7 item 2, reshaped 2026-10-18
-(the switch and its status line move from the page's masthead to the wizard's header). Appendix
-B's item 2 row lists what is wanted: the desktop pair in `ui-13`, the phone header both ways in
-`ui-16` for the user to rule as drawn, then `ui-14` and `ui-15` brought in line. After that, the
-other wanted drawings (Appendix B, items 9 to 18) or the user's close of § 7; item 19, tablet
-widths, is not discussed. Then §§ 2 to 5.
+**Next action:** the user's eye on `mockups/ui-13-dashboard-modes.html`, redrawn 2026-10-18 for
+`builder/ui-spec.md` § 7 item 2 (the switch in the wizard's header; form A, situations 1 and 2,
+the Side control). Its notes list what is assumed. Then the rest of Appendix B's item 2
+row: the phone header both ways in `ui-16`, ruled as drawn, then `ui-14` and `ui-15` brought in
+line. After that, the other wanted drawings (Appendix B, items 9 to 18) or the user's close of
+§ 7; item 19, tablet widths, is not discussed. Then §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: the spec, the decisions
-log, this README and the status log. Example-run state: `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main, pending the user's commit: `ui-13`, the spec (item 2 and
+Appendix B), this README and the status log. Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5

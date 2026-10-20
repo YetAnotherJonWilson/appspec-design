@@ -42,6 +42,22 @@
   .hdr .sp { flex: 1; }
   .hdr .hand { color: var(--ink-2); font-size: 0.74rem; }
   .hdr .menu { color: var(--ink-2); font-size: 1rem; }
+  /* the owner's controls, in the header since 2026-10-18 (§ 7 item 2): the switch, two words with an underline that slides, and the status line beside it */
+  .hdr .sep { width: 1px; height: 18px; background: var(--line-2); }
+  .hdr .mode { display: flex; gap: 16px; font-size: 0.76rem; letter-spacing: 0.02em; }
+  .hdr .mode span { position: relative; padding: 2px 0 3px; color: var(--ink-2); cursor: pointer; }
+  .hdr .mode span::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--sel); transform: scaleX(0); transition: transform 450ms cubic-bezier(.4,0,.2,1); }
+  .hdr .mode .md::after { transform-origin: 100% 50%; }
+  .hdr .mode .mp::after { transform-origin: 0 50%; }
+  .screen.dash .hdr .mode .md, .screen.pub .hdr .mode .mp, .screen.off .hdr .mode .mp { color: var(--ink); font-weight: 600; }
+  .screen.dash .hdr .mode .md::after, .screen.pub .hdr .mode .mp::after, .screen.off .hdr .mode .mp::after { transform: scaleX(1); }
+  .hdr .stat { color: var(--ink-3); font-size: 0.72rem; white-space: nowrap; }
+  .hdr .stat .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); margin-right: 6px; vertical-align: 1px; }
+  .screen.pub .hdr .stat .dot { background: var(--sel); }
+  .screen.off .hdr .stat .dot { background: none; border: 1px solid var(--ink-3); }
+  .hdr .stat u { text-decoration-style: dotted; text-underline-offset: 3px; color: var(--ink-2); cursor: pointer; }
+  .hdr .stat .ext { font-size: 0.66rem; margin-left: 3px; }
+  .hdr .stat .tog { margin-left: 10px; color: var(--ink-3); cursor: pointer; }
 
   /* ---- Maya's dashboard: look A, as mockup 12 draws it ---- */
   .page { position: absolute; inset: 44px 0 0 0; background: var(--p-paper); color: var(--p-ink); font-family: var(--sans); font-size: 12px; overflow: hidden; }
@@ -52,9 +68,6 @@
   .mast .nm i { font-weight: 300; }
   .mast .meta { text-align: right; font-size: 12px; color: var(--p-ink-2); line-height: 1.6; }
   .mast .meta .hd { color: var(--p-ink); font-weight: 500; }
-  .mast .mode { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; display: flex; gap: 18px; justify-content: flex-end; }
-  .mast .mode span { padding-bottom: 3px; border-bottom: 1px solid transparent; color: var(--p-ink-2); }
-  .mast .mode span.on { color: var(--p-ink); border-bottom-color: var(--p-accent); font-weight: 600; }
   .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
 
   .spread { display: grid; grid-template-columns: 5.2fr 3fr 3.8fr; margin-top: 34px; height: 420px; transition: margin var(--t-slow); }
@@ -102,6 +115,27 @@
   .shows .v { display: block; font-size: 12px; color: var(--p-ink-2); margin-top: 3px; }
   .shows .rs { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; margin-top: 3px; background: var(--p-ink); color: var(--p-paper); }
   .shows .rs.maybe { background: none; color: var(--p-ink); border: 1px solid var(--p-ink); padding: 1px 6px; }
+
+  /* app 4: Reading log, on the public page only */
+  .reading h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); }
+  .bk { padding: 11px 0 10px; border-bottom: 1px solid var(--p-rule); }
+  .bk .t { font-family: var(--serif); font-size: 19px; line-height: 1.15; }
+  .bk .au { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 1px; }
+  .bk .fin { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.04em; color: var(--p-accent); margin-left: 8px; }
+
+  /* the public side, as a visitor sees it: viewer mode, no writes, the footer door at the end (§ 7 items 2, 4, 5) */
+  .screen.pub .drag, .screen.pub .addl { display: none; }
+  .screen.pub .bands li { grid-template-columns: 62px 1fr auto; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 0; height: 46px; display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--p-ink); font-size: 11.5px; color: var(--p-ink-2); }
+  .foot .mk { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--p-ink); }
+  .foot u { text-decoration-color: var(--p-accent); text-underline-offset: 3px; text-decoration-thickness: 1px; color: var(--p-ink); cursor: pointer; }
+  .arr .foot { display: none; }
+  /* the public page turned off: a control to turn it on stands in place of the apps */
+  .offbody { margin-top: 70px; height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+  .offbody .e1 { font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--p-ink); }
+  .offbody .e2 { font-size: 15px; color: var(--p-ink-2); max-width: 560px; }
+  .offbody .abtn { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--p-paper); background: var(--p-ink); padding: 7px 14px; margin-top: 8px; }
 
   /* ---- form A: arranging in place ---- */
   .arr .spread { margin-top: 70px; }
@@ -170,17 +204,24 @@
   dashboard's <em>arrange mode</em>, where each app is placed on the dashboard, the public page, both or neither, and where New app, Open a file and "Edit in builder" live.
   Drawn here for the first time: what arranging looks like, how a person gets in and out of it, and what the dashboard does when there is little or nothing to run.
   Two forms, five situations. Maya's page and look are mockup 12's; the library entries are invented examples; every word is a first draft.</p>
+  <p><b>Redrawn 2026-10-18 (§ 7 item 2): the Dashboard / Public page switch and its status line moved from the page's masthead into the wizard's header.</b> The masthead holds the name and the handle only, the same to everyone.
+  The <em>Side</em> control below shows the header on each side, in situations 1 and 2: the dashboard, the public page as the owner sees it (the visitor's page in viewer mode, footer door included), and the public page turned off.</p>
 </div>
 
 <div class="ctl"><span class="lb">Form</span><span id="forms"></span></div>
 <div class="ctl"><span class="lb">Situation</span><span id="sits"></span></div>
+<div class="ctl"><span class="lb">Side</span><span id="sides"></span></div>
 <div class="screen" id="scr"></div>
 <div class="ctl"><span id="which"></span></div>
 
 <div class="notes"><b>Form A, arranging in place.</b> The Arrange button in the wizard's header turns the dashboard itself into the place where arranging is done. The page draws back a little,
   each app gets a bar with a handle for moving it, "Edit in builder" on an own app, and a × that takes it off the dashboard without deleting it. A shelf rises from the bottom holding
   everything that is not on the dashboard: New app, Open a file, the person's other apps, and a way into the library. An app is placed by dragging it up from the shelf. Done puts
-  everything away. The switch in the masthead still works while arranging, so the public page is arranged the same way, one arrangement at a time.</div>
+  everything away. The switch in the header still works while arranging, so the public page is arranged the same way, one arrangement at a time.</div>
+<div class="notes"><b>The header, redrawn 2026-10-18.</b> Left to right: the wizard's name, a thin rule, the switch (two words, the underline sliding between them in the wizard's accent), and the status line:
+  "Only you see this" on the dashboard side; "Public page · anyone can see this" on the public side, which is also the link to the public address, opened in a new tab; "Public page · off · nobody can see this" when the page is turned off.
+  Then Arrange or Done, the handle, and the menu, as before. Under the header the owner's public side is the visitor's page: no add lines, no drag handles, the Habits app absent since its data is private, the Reading log present since it is on the public page only,
+  and the footer door at the end. When the page is off, a control to turn it on stands where the apps would be; turning it off is from the status line.</div>
 <div class="notes"><b>Form B, a separate screen of tiles — rejected.</b> The same button opens a screen in the wizard's own dark style, the gallery of § 1 item 3 with two switches on each tile:
   Dashboard and Public page. The dashboard itself never changes shape; it is only ever used. Both arrangements are set from the one screen. What this form cannot do by itself is say
   <em>where</em> on the page an app goes: order and position would need either the order of the tiles to stand for it, or handles on the dashboard after all.</div>
@@ -191,7 +232,10 @@
   4 One app, not finished: an app cannot run on the page until it has been built (§ 7 item 16, "What Generate means"), so the dashboard has nothing to show. Drawn as opening straight into arranging, the app's
   tile saying what is left and offering "Continue in builder".
   5 First time, through the page door: no apps at all; arranging opens with the library open, as ruled 2026-09-28.</div>
-<div class="notes"><b>Assumed in the drawing and not ruled, each one a question.</b> The button sits in the wizard's header and reads Arrange, then Done. The arranging controls are in the wizard's dark style, not the page's look, since they are the wizard speaking.
+<div class="notes"><b>Assumed in the drawing and not ruled, each one a question.</b> In the header: the switch sits just right of the wizard's name, parted from it by a thin rule, with the status line after it rather than under it; the underline is the wizard's accent, not the page's;
+  the public side's status line shows a small ↗ to say it opens a new tab; "turn off" stands as a dim word after the status line on the public side, and the turned-off page's control reads "Turn on my public page".
+  Arranging on the public side: the shelf reads "Not on your public page" and holds Habits with the note that private data cannot go there, the drop refused rather than the tile hidden.
+  Earlier: the button sits in the wizard's header and reads Arrange, then Done. The arranging controls are in the wizard's dark style, not the page's look, since they are the wizard speaking.
   The Habits app cannot be switched onto the public page because its data is private (form B shows the switch struck out; form A would refuse the drop). A collected app carries "Make my own copy" where an own app carries "Edit in builder".
   Deleting an app (the × in form B, the × on a shelf tile in form A) is a different act from taking it off a page (the × on a bar in form A). A dashboard with nothing able to run opens in arranging by itself.</div>
 
@@ -199,7 +243,8 @@
 const $ = id => document.getElementById(id);
 const FORMS = [['A', 'A · arranging in place, with a shelf'], ['B', 'B · a separate screen of tiles (rejected)']];
 const SITS = ['1 At rest, three apps', '2 Arranging, three apps', '3 At rest, one finished app', '4 One app, not finished', '5 First time, through the page door'];
-let form = 'A', sit = 1;
+let form = 'A', sit = 1, side = 'dash';
+const SIDES = [['dash', 'Dashboard'], ['pub', 'Public page, the owner looking'], ['off', 'Public page, turned off']];
 
 const bands = `<section class="bands">
   <div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Favorite bands</span><span class="own">yours · also on the public page</span><span class="sp"></span><span class="lk">Edit in builder</span><span class="x" title="Take off the dashboard">×</span></div>
@@ -213,6 +258,12 @@ const habits = `<section class="habits">
   <h2>Habits <span class="priv">only you see this</span></h2>
   ${[['Practice cello', '12-day streak', 1], ['Walk before work', '3 days', 1], ['No phone after ten', 'missed yesterday', 0], ['Write to a friend', 'weekly', 0]].map(h =>
     `<div class="hab"><span class="hb${h[2] ? ' on' : ''}"></span><span><div class="t">${h[0]}</div><span class="st">${h[1]}</span></span></div>`).join('')}
+</section>`;
+const reading = `<section class="reading">
+  <div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Reading log</span><span class="own">yours · on the public page only</span><span class="sp"></span><span class="lk">Edit in builder</span><span class="x" title="Take off the public page">×</span></div>
+  <h2>Reading log</h2>
+  ${[['The Employees', 'Olga Ravn', 'Oct'], ['Pond', 'Claire-Louise Bennett', 'Sep'], ['Flights', 'Olga Tokarczuk', 'Aug'], ['The Door', 'Magda Szabó', 'reading']].map(b =>
+    `<div class="bk"><div class="t">${b[0]}<span class="fin">${b[2]}</span></div><span class="au">${b[1]}</span></div>`).join('')}
 </section>`;
 const shows = `<section class="shows">
   <div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Upcoming shows</span><span class="sp"></span><span class="lk">Make my own copy</span><span class="x" title="Take off the dashboard">×</span></div>
@@ -230,13 +281,17 @@ const thumb = dim => `<div class="th${dim ? ' dim' : ''}"><i></i><i style="width
 function header(arranging) {
   const b = arranging ? (form === 'A' ? '<span class="btn go sm" id="tog">Done</span>' : '<span class="btn go sm" id="tog">← Back to my dashboard</span>')
                       : '<span class="btn sm" id="tog">Arrange</span>';
-  return `<div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span>${b}<span class="hand">@maya.example.social</span><span class="menu">≡</span></div>`;
+  const stat = side === 'dash' ? '<span class="dot"></span>Only you see this'
+             : side === 'pub' ? '<span class="dot"></span><u>Public page · anyone can see this<span class="ext">↗</span></u><span class="tog">turn off</span>'
+             : '<span class="dot"></span>Public page · off · nobody can see this';
+  const sw = form === 'A' ? `<span class="sep"></span><span class="mode" id="mode"><span class="md">Dashboard</span><span class="mp">Public page</span></span><span class="stat">${stat}</span>` : '';
+  return `<div class="hdr"><span class="name">AppSpec wizard</span>${sw}<span class="sp"></span>${b}<span class="hand">@maya.example.social</span><span class="menu">≡</span></div>`;
 }
-function page(body) {
+function page(body, foot) {
   return `<div class="page"><div class="pg">
     <header class="mast"><div><div class="nm">Maya <i>Lindqvist</i></div></div>
-      <div class="meta"><div class="hd">@maya.example.social</div><div class="mode"><span class="on">Dashboard</span><span>Public page</span></div></div></header>
-    <div class="sub-rule"></div>${body}</div></div>`;
+      <div class="meta"><div class="hd">@maya.example.social</div></div></header>
+    <div class="sub-rule"></div>${body}</div>${foot ? '<footer class="foot"><span><span class="mk">Made on AppSpec wizard</span> · <u>Make your own page</u></span></footer>' : ''}</div>`;
 }
 const spread = (inner, cols) => `<div class="spread"${cols ? ` style="grid-template-columns:${cols}"` : ''}>${inner}</div>`;
 const empty = (a, b) => `<div class="empty"><div class="e1">${a}</div><div class="e2">${b}</div></div>`;
@@ -247,10 +302,11 @@ function shelf(tiles, libOpen) {
     ? `<div class="sh"><b>The library</b><span>apps other people have made · each runs on your own data</span><span class="sp"></span><span>Search…</span></div>
        <div class="tiles">${LIB.map(l => `<div class="tl"><div class="nm"><span class="grip">⋮⋮</span>${l[0]}</div><div class="mt">by ${l[1]}</div><div class="ac"><span class="lk">Add to my dashboard</span></div></div>`).join('')}</div>`
     : '';
-  return `<div class="shelf"><div class="sh"><b>Not on your dashboard</b><span>${tiles === tUnfinished ? 'nothing here can be placed yet' : 'drag one up to place it'}</span><span class="sp"></span>${libOpen ? '' : '<span class="btn sm">Browse the library ›</span>'}</div>
+  return `<div class="shelf"><div class="sh"><b>Not on your ${side === 'dash' ? 'dashboard' : 'public page'}</b><span>${tiles === tUnfinished ? 'nothing here can be placed yet' : tiles === tHabits ? 'private data cannot go on the public page' : 'drag one up to place it'}</span><span class="sp"></span>${libOpen ? '' : '<span class="btn sm">Browse the library ›</span>'}</div>
     <div class="tiles"><div class="tl new">+ New app</div><div class="tl new">Open a file</div>${tiles}</div>${lib}</div>`;
 }
 const tReading = `<div class="tl"><div class="nm"><span class="grip">⋮⋮</span>Reading log</div><div class="mt">yours · on the public page only</div><div class="ac"><span class="lk">Edit in builder</span><span class="x" title="Delete this app">×</span></div></div>`;
+const tHabits = `<div class="tl"><div class="nm">Habits</div><div class="mt warn">private · can't go on the public page</div><div class="mt">it stays on your dashboard</div><div class="ac"><span class="lk">Edit in builder</span><span class="x" title="Delete this app">×</span></div></div>`;
 const tUnfinished = `<div class="tl"><div class="nm">Favorite bands</div><div class="mt warn">not finished · 3 things left</div><div class="mt">it can go on your page once it is built</div><div class="ac"><span class="lk">Continue in builder</span><span class="x" title="Delete this app">×</span></div></div>`;
 
 /* form B's tiles */
@@ -271,11 +327,19 @@ function gallery(tiles, libOpen) {
 
 function render() {
   const scr = $('scr'); let html, arranging = false, say;
-  const three = spread(bands + habits + shows), one = spread(bands, '5.2fr 6.8fr');
-  if (sit === 1) { html = page(three); say = 'at rest: what a person with three apps lands on after sign-in'; }
+  if (form === 'B' || sit > 2) side = 'dash';
+  const three = spread(bands + habits + shows), one = spread(bands, '5.2fr 6.8fr'), pubThree = spread(bands + reading + shows);
+  const offBody = `<div class="offbody"><div class="e1">Your public page is off.</div><div class="e2">Nobody can see it at @maya.example.social. Turn it on and the apps you have placed there show to anyone.</div><span class="abtn">Turn on my public page</span></div>`;
+  if (sit === 1) {
+    if (side === 'dash') { html = page(three); say = 'at rest: what a person with three apps lands on after sign-in; the header says only she sees this'; }
+    if (side === 'pub') { html = page(pubThree, true); say = 'the owner looking at her public page: the visitor\'s page in viewer mode under the header, footer door included'; }
+    if (side === 'off') { html = page(offBody); say = 'the public page turned off: the control to turn it on stands where the apps would be'; }
+  }
   if (sit === 3) { html = page(one); say = 'at rest: one finished app, running; the rest of the page bare'; }
   if (form === 'A') {
-    if (sit === 2) { arranging = true; html = page(three) + shelf(tReading); say = 'arranging in place: a bar on each app, the shelf holding what is not on the dashboard'; }
+    if (sit === 2 && side === 'dash') { arranging = true; html = page(three) + shelf(tReading); say = 'arranging in place: a bar on each app, the shelf holding what is not on the dashboard'; }
+    if (sit === 2 && side === 'pub') { arranging = true; html = page(pubThree) + shelf(tHabits); say = 'arranging the public page the same way; Habits waits on the shelf and cannot be dropped'; }
+    if (sit === 2 && side === 'off') { arranging = true; html = page(offBody) + shelf(tHabits); say = 'arranging a public page that is off: it can be arranged before it is turned on'; }
     if (sit === 4) { arranging = true; html = page(empty('Nothing is running here yet.', 'Your one app is not finished. Once it is built it can go on your page.')) + shelf(tUnfinished); say = 'nothing can run, so the dashboard opens already arranging'; }
     if (sit === 5) { arranging = true; html = page(empty('Your page is empty.', 'Add an app from the library below, or make one of your own.')) + shelf('', true); say = 'a new person through the page door: arranging, the library open'; }
   } else {
@@ -283,17 +347,20 @@ function render() {
     if (sit === 4) { arranging = true; html = gallery(gtile('Favorite bands', '', -1, -1, true, 'not finished · 3 things left')); say = 'nothing can run, so this screen opens in place of an empty dashboard'; }
     if (sit === 5) { arranging = true; html = gallery('', true); say = 'a new person through the page door: this screen, the library open'; }
   }
-  scr.className = 'screen' + (arranging && form === 'A' ? ' arr' : '');
+  scr.className = 'screen ' + side + (arranging && form === 'A' ? ' arr' : '');
   scr.innerHTML = header(arranging) + html;
   const t = $('tog'); t.onclick = () => { if (sit === 1) sit = 2; else if (sit === 2) sit = 1; render(); };
-  $('which').textContent = `form ${form}, situation ${sit}: ${say}` + (sit <= 2 ? ' · the header button switches between 1 and 2' : '');
+  const m = $('mode'); if (m) { m.querySelector('.md').onclick = () => { side = 'dash'; render(); }; m.querySelector('.mp').onclick = () => { if (side === 'dash') side = 'pub'; render(); }; }
+  $('which').textContent = `form ${form}, situation ${sit}, ${SIDES.find(x => x[0] === side)[1].toLowerCase()}: ${say}` + (sit <= 2 ? ' · the header button switches between 1 and 2; the header switch changes side' : '');
   document.querySelectorAll('#forms .btn').forEach((b, i) => b.classList.toggle('cur', FORMS[i][0] === form));
   document.querySelectorAll('#sits .btn').forEach((b, i) => b.classList.toggle('cur', i + 1 === sit));
-  history.replaceState(null, '', '#' + form.toLowerCase() + sit);
+  document.querySelectorAll('#sides .btn').forEach((b, i) => { b.classList.toggle('cur', SIDES[i][0] === side); b.classList.toggle('ghost', form === 'B' || sit > 2); });
+  history.replaceState(null, '', '#' + form.toLowerCase() + sit + (side === 'dash' ? '' : '-' + side));
 }
+SIDES.forEach(x => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = x[1]; b.onclick = () => { side = x[0]; render(); }; $('sides').appendChild(b); $('sides').append(' '); });
 FORMS.forEach(f => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = f[1]; b.onclick = () => { form = f[0]; render(); }; $('forms').appendChild(b); $('forms').append(' '); });
 SITS.forEach((s, i) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = s; b.onclick = () => { sit = i + 1; render(); }; $('sits').appendChild(b); $('sits').append(' '); });
-const h = location.hash.match(/^#([ab])([1-5])$/); if (h) { form = h[1].toUpperCase(); sit = +h[2]; }
+const h = location.hash.match(/^#([ab])([1-5])(?:-(pub|off))?$/); if (h) { form = h[1].toUpperCase(); sit = +h[2]; if (h[3]) side = h[3]; }
 render();
 </script>
 </body>

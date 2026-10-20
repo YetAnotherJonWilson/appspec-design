@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-18 (later) — `ui-13` redrawn: the switch and status line in the header
+
+The first step of item 2's drawing pass, one file at a time by the user's choice so later
+drawings follow whatever the first settles. `ui-13`: the Dashboard / Public page switch and its
+status line moved from the masthead into the wizard's header, the masthead cut to name and
+handle, and a Side control added to situations 1 and 2 showing the dashboard, the owner's public
+side (the visitor's page in viewer mode, Habits absent, a Reading log present, the footer door)
+and the public page turned off (the turn-on control in place of the apps). Arranging on the
+public side draws the shelf with Habits refused. Assumed and not ruled, listed in the mockup's
+notes: the switch's place right of the wizard's name with the status line beside it, the cyan
+underline, the ↗ and the dim "turn off", the turned-off page's words. Spec: item 2's redrawn
+line, Appendix B's item 2 and `ui-13` rows. No ruling; flow, schema and example-run state
+untouched. Next: the user's eye on `ui-13`, then `ui-16` both ways.
+
 ### 2026-10-18 — § 7 item 2 reshaped: the owner's controls move to the header; item 19 added
 
 Before closing § 7 the user asked which drawings were still wanted (listed from Appendix B), kept
