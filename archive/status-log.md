@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-20 — `ui-13` ruled; the phone header drawn and ruled; the status line made one control
+
+The user accepted `ui-13` as drawn and had its assumed list moved into the spec as ruled (item 2's
+header details, item 6's Arrange / Done button, dark style and shelf titles; the rest was ruled
+already). Then the phone header, drawn both ways in `ui-16`: the user preferred the segmented
+control but asked whether the public side put four tappable things too close. After precedents
+(Notion's publish panel, the share dialogs of Figma and Google Docs, the Published badge of Framer
+and Webflow) the user ruled the status line one control at every width, opening a panel with the
+Public page switch, "Open my public page" and "Copy link"; "turn off" in the menu was ruled out as
+something a person would have to hunt for. `ui-13` gained the popover, `ui-16` lost the second-row
+form and gained the sheet and the turned-off phone; the address in both follows item 4 point 1.
+Spec items 2, 6 and 14 and Appendix B; `notes/decisions.md` entries for both days. No data side;
+flow, schema and example-run state untouched.
+
 ### 2026-10-18 (later) — `ui-13` redrawn: the switch and status line in the header
 
 The first step of item 2's drawing pass, one file at a time by the user's choice so later

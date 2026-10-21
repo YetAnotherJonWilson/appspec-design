@@ -157,6 +157,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-16 — § 7 item 17: the wizard takes the entry's picture at listing and after each Generate, an empty render for a dashboard-only app, the name on the panel background when there is none; newest first, no sort control; no categories; search over name, author, description and the permission sentences; the author's description is the AppSpec's own; the library on a phone follows item 14's one column; item 17 ruled
 - 2026-10-17 — § 7 item 18: the builder gets a tour, once on first opening whatever the way in, before the welcome notice; the old tour's lit-region form over the person's own workspace, stepped by arrows, Skip always, PDS and AppView sentences kept; once per repo, per browser when not signed in, a skip counts; replayed from a new "?" help control in the header; item 18 ruled, § 7 has no unruled item
 - 2026-10-18 — § 7 item 2 reshaped: the owner's controls, the Dashboard / Public page switch and its status line, move from the page's masthead to the wizard's header, and nothing under the header differs between the owner and a visitor; the owner's public side renders in viewer mode; "Only you see this" ruled for the dashboard side; item 19, tablet widths, added as not discussed
+- 2026-10-19 — `ui-13`'s header ruled as drawn at desktop width: the switch right of the wizard's name behind a thin rule, the status line after it, the underline in the wizard's accent; the Arrange / Done button and the wizard's dark style for arranging; the shelf titled for the side being arranged
+- 2026-10-20 — § 7 item 2: the status line is one control opening a panel with the Public page switch, "Open my public page" and "Copy link" (a popover on desktop, a sheet on a phone), replacing the inline link and the dim "turn off"; item 14 point 4: the phone header is a segmented control in place of the wizard's name, the second-row form rejected
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7411,3 +7413,45 @@ on-off choice lives is unchanged (item 7). The same session added § 7 item 19, 
 not discussed, after the user asked where the widths between a phone and a desktop were covered
 for the wizard's own screens and found they were not, in either the spec or the roadmap. The user
 kept the tour's one-paragraph entry in § 1 item 21 covering both tours.
+
+## 2026-10-19 — `ui-13`'s header ruled as drawn; the arrange-mode details with it
+
+The user looked at `ui-13`, redrawn the day before with the switch and status line in the
+wizard's header, and accepted it, then asked that the mockup's assumed-not-ruled list be moved
+into the spec as ruled. Ruled under § 7 item 2, at desktop width: the switch sits just right of
+the wizard's name, parted by a thin rule, with the status line after it on the same row; the
+sliding underline is the wizard's accent, not the page's; the public side's status line ends in
+↗ and opens the address in a new tab, with "turn off" as a dim word after it (superseded the next
+day, below); the turned-off page's control reads "Turn on my public page". Ruled under item 6:
+the button in the wizard's header reads Arrange, then Done; the arranging controls are in the
+wizard's dark style, since they are the wizard speaking; the shelf is titled "Not on your
+dashboard" or "Not on your public page" for the side being arranged. The rest of the mockup's
+list was already ruled under items 6, 12 and 13 and item 1 point 5. The user also asked whether
+`ui-13`'s plain page background was a problem, since the picture background was chosen since;
+answered no and recorded: `ui-13` draws the header and arranging, `ui-14` draws the background.
+No data side.
+
+## 2026-10-20 — § 7 item 2: the status line is one control with a panel; item 14 point 4: the phone header ruled
+
+The phone header was drawn both ways in `ui-16` the day before, a second row under the wizard's
+name and a segmented control in its place. The user preferred the look of the segmented control
+but asked whether the public side put four tappable things too close together: the two switch
+words, the status line's link and "turn off". The session agreed the caption's two small links
+would misfire and first proposed moving "turn off" into the header's menu; the user ruled that
+out, since a person wanting to turn their page off must not have to hunt for it, and asked for
+precedents. The session named the shared pattern of Notion's publish panel, the share dialogs of
+Figma and Google Docs, and the "Published" badge of Framer and Webflow: one status control in the
+header opens a panel holding the link and the on-off switch together, and the control is a
+switch, not a verb. Ruled by the user, at every width: the status line is one control that opens
+a panel in the wizard's style, a popover on desktop and a sheet on a phone, with three rows, the
+Public page switch with the address under it, "Open my public page" in a new tab, and "Copy
+link"; the turned-off page's body control stays as a second way to turn it on. This supersedes
+the 2026-10-19 ruling of the status line as the link with ↗ and the dim "turn off". Item 14
+point 4 ruled: the segmented control in place of the wizard's name, the lit segment tinted in the
+wizard's accent, the status line under it opening the sheet; the second-row form rejected. Drawn:
+`ui-13` gained the popover, opened by the line or by the Side control's last button; `ui-16` lost
+the second-row form and gained phones 6 and 7, the sheet open and the public page turned off. The
+address in both reads as item 4 point 1 rules, the wizard's origin then @handle. Propagation
+still to do: `ui-14` and `ui-15` still place the switch in the masthead. No data side: where the
+on-off choice lives is unchanged (item 7), and "Copy link" copies the address item 4 point 1
+already gives.

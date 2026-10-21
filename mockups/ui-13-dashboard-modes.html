@@ -55,9 +55,23 @@
   .hdr .stat .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); margin-right: 6px; vertical-align: 1px; }
   .screen.pub .hdr .stat .dot { background: var(--sel); }
   .screen.off .hdr .stat .dot { background: none; border: 1px solid var(--ink-3); }
-  .hdr .stat u { text-decoration-style: dotted; text-underline-offset: 3px; color: var(--ink-2); cursor: pointer; }
-  .hdr .stat .ext { font-size: 0.66rem; margin-left: 3px; }
-  .hdr .stat .tog { margin-left: 10px; color: var(--ink-3); cursor: pointer; }
+  /* the status line is one control (ruled 2026-10-20): it opens the status popover, three rows with room to hit */
+  .hdr .stat { position: relative; cursor: pointer; padding: 6px 0; }
+  .hdr .stat .chev { color: var(--ink-3); margin-left: 4px; font-size: 0.8rem; }
+  .hdr .stat.open .chev { color: var(--ink); }
+  .pop { position: absolute; top: 34px; left: -12px; width: 330px; background: var(--paper); border: 1px solid var(--line-2); border-radius: 8px; padding: 10px 14px 8px; box-shadow: 0 14px 40px rgba(0,0,0,0.5); z-index: 40; cursor: default; }
+  .pop::before { content: ''; position: absolute; top: -6px; left: 20px; width: 10px; height: 10px; background: var(--paper); border-left: 1px solid var(--line-2); border-top: 1px solid var(--line-2); transform: rotate(45deg); }
+  .pop h3 { font-size: 0.8rem; font-weight: 600; margin-bottom: 2px; color: var(--ink); }
+  .pop .srow { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; border-top: 1px solid var(--line); }
+  .pop .srow:first-of-type { border-top: 0; }
+  .pop .srow .t { font-weight: 600; font-size: 0.8rem; color: var(--ink); }
+  .pop .srow .s { display: block; font-size: 0.68rem; color: var(--ink-2); margin-top: 1px; white-space: normal; }
+  .pop .srow .sp { flex: 1; }
+  .pop .srow .ext { color: var(--sel); font-size: 0.84rem; }
+  .pop .isw { width: 38px; height: 23px; border-radius: 12px; background: var(--sel); position: relative; flex: 0 0 auto; }
+  .pop .isw::after { content: ''; position: absolute; top: 3px; right: 3px; width: 17px; height: 17px; border-radius: 50%; background: #fff; }
+  .pop .isw.off { background: var(--line-2); }
+  .pop .isw.off::after { right: auto; left: 3px; }
 
   /* ---- Maya's dashboard: look A, as mockup 12 draws it ---- */
   .page { position: absolute; inset: 44px 0 0 0; background: var(--p-paper); color: var(--p-ink); font-family: var(--sans); font-size: 12px; overflow: hidden; }
@@ -205,7 +219,8 @@
   Drawn here for the first time: what arranging looks like, how a person gets in and out of it, and what the dashboard does when there is little or nothing to run.
   Two forms, five situations. Maya's page and look are mockup 12's; the library entries are invented examples; every word is a first draft.</p>
   <p><b>Redrawn 2026-10-18 (§ 7 item 2): the Dashboard / Public page switch and its status line moved from the page's masthead into the wizard's header.</b> The masthead holds the name and the handle only, the same to everyone.
-  The <em>Side</em> control below shows the header on each side, in situations 1 and 2: the dashboard, the public page as the owner sees it (the visitor's page in viewer mode, footer door included), and the public page turned off.</p>
+  The <em>Side</em> control below shows the header on each side, in situations 1 and 2: the dashboard, the public page as the owner sees it (the visitor's page in viewer mode, footer door included), and the public page turned off;
+  its last button opens the status popover (ruled 2026-10-20), which the status line itself also opens.</p>
 </div>
 
 <div class="ctl"><span class="lb">Form</span><span id="forms"></span></div>
@@ -232,8 +247,8 @@
   4 One app, not finished: an app cannot run on the page until it has been built (§ 7 item 16, "What Generate means"), so the dashboard has nothing to show. Drawn as opening straight into arranging, the app's
   tile saying what is left and offering "Continue in builder".
   5 First time, through the page door: no apps at all; arranging opens with the library open, as ruled 2026-09-28.</div>
-<div class="notes"><b>Assumed in the drawing and not ruled, each one a question.</b> In the header: the switch sits just right of the wizard's name, parted from it by a thin rule, with the status line after it rather than under it; the underline is the wizard's accent, not the page's;
-  the public side's status line shows a small ↗ to say it opens a new tab; "turn off" stands as a dim word after the status line on the public side, and the turned-off page's control reads "Turn on my public page".
+<div class="notes"><b>Ruled as drawn 2026-10-19 (§ 7 items 2 and 6; the rest was ruled under items 6, 12 and 13 before).</b> In the header: the switch sits just right of the wizard's name, parted from it by a thin rule, with the status line after it rather than under it; the underline is the wizard's accent, not the page's;
+  the turned-off page's control reads "Turn on my public page". Superseded 2026-10-20: the ↗ in the status line and "turn off" as a dim word after it; the status line is now one control, ending in ›, that opens the status popover with the Public page switch, "Open my public page" and "Copy link", the same three rows as the phone's sheet in mockup 16.
   Arranging on the public side: the shelf reads "Not on your public page" and holds Habits with the note that private data cannot go there, the drop refused rather than the tile hidden.
   Earlier: the button sits in the wizard's header and reads Arrange, then Done. The arranging controls are in the wizard's dark style, not the page's look, since they are the wizard speaking.
   The Habits app cannot be switched onto the public page because its data is private (form B shows the switch struck out; form A would refuse the drop). A collected app carries "Make my own copy" where an own app carries "Edit in builder".
@@ -243,7 +258,7 @@
 const $ = id => document.getElementById(id);
 const FORMS = [['A', 'A · arranging in place, with a shelf'], ['B', 'B · a separate screen of tiles (rejected)']];
 const SITS = ['1 At rest, three apps', '2 Arranging, three apps', '3 At rest, one finished app', '4 One app, not finished', '5 First time, through the page door'];
-let form = 'A', sit = 1, side = 'dash';
+let form = 'A', sit = 1, side = 'dash', pop = false;
 const SIDES = [['dash', 'Dashboard'], ['pub', 'Public page, the owner looking'], ['off', 'Public page, turned off']];
 
 const bands = `<section class="bands">
@@ -281,10 +296,14 @@ const thumb = dim => `<div class="th${dim ? ' dim' : ''}"><i></i><i style="width
 function header(arranging) {
   const b = arranging ? (form === 'A' ? '<span class="btn go sm" id="tog">Done</span>' : '<span class="btn go sm" id="tog">← Back to my dashboard</span>')
                       : '<span class="btn sm" id="tog">Arrange</span>';
-  const stat = side === 'dash' ? '<span class="dot"></span>Only you see this'
-             : side === 'pub' ? '<span class="dot"></span><u>Public page · anyone can see this<span class="ext">↗</span></u><span class="tog">turn off</span>'
-             : '<span class="dot"></span>Public page · off · nobody can see this';
-  const sw = form === 'A' ? `<span class="sep"></span><span class="mode" id="mode"><span class="md">Dashboard</span><span class="mp">Public page</span></span><span class="stat">${stat}</span>` : '';
+  const words = side === 'dash' ? 'Only you see this' : side === 'pub' ? 'Public page · anyone can see this' : 'Public page · off · nobody can see this';
+  const on = side === 'pub';
+  const popover = pop ? `<div class="pop"><h3>Public page</h3>
+      <div class="srow"><span><span class="t">Public page</span><span class="s">${on ? 'anyone can see it at starting.place/@maya.example.social' : 'off · nobody can see it; turn it on and the apps placed there show to anyone'}</span></span><span class="sp"></span><span class="isw${on ? '' : ' off'}"></span></div>
+      <div class="srow"><span><span class="t">Open my public page</span><span class="s">in a new tab${on ? '' : ' · it will say the page is off'}</span></span><span class="sp"></span><span class="ext">↗</span></div>
+      <div class="srow"><span><span class="t">Copy link</span><span class="s">starting.place/@maya.example.social</span></span><span class="sp"></span></div></div>` : '';
+  const stat = `<span class="dot"></span>${words}<span class="chev">›</span>${popover}`;
+  const sw = form === 'A' ? `<span class="sep"></span><span class="mode" id="mode"><span class="md">Dashboard</span><span class="mp">Public page</span></span><span class="stat${pop ? ' open' : ''}" id="stat">${stat}</span>` : '';
   return `<div class="hdr"><span class="name">AppSpec wizard</span>${sw}<span class="sp"></span>${b}<span class="hand">@maya.example.social</span><span class="menu">≡</span></div>`;
 }
 function page(body, foot) {
@@ -328,8 +347,9 @@ function gallery(tiles, libOpen) {
 function render() {
   const scr = $('scr'); let html, arranging = false, say;
   if (form === 'B' || sit > 2) side = 'dash';
+  if (form === 'B' || sit > 2) pop = false;
   const three = spread(bands + habits + shows), one = spread(bands, '5.2fr 6.8fr'), pubThree = spread(bands + reading + shows);
-  const offBody = `<div class="offbody"><div class="e1">Your public page is off.</div><div class="e2">Nobody can see it at @maya.example.social. Turn it on and the apps you have placed there show to anyone.</div><span class="abtn">Turn on my public page</span></div>`;
+  const offBody = `<div class="offbody"><div class="e1">Your public page is off.</div><div class="e2">Nobody can see it at starting.place/@maya.example.social. Turn it on and the apps you have placed there show to anyone.</div><span class="abtn">Turn on my public page</span></div>`;
   if (sit === 1) {
     if (side === 'dash') { html = page(three); say = 'at rest: what a person with three apps lands on after sign-in; the header says only she sees this'; }
     if (side === 'pub') { html = page(pubThree, true); say = 'the owner looking at her public page: the visitor\'s page in viewer mode under the header, footer door included'; }
@@ -351,16 +371,19 @@ function render() {
   scr.innerHTML = header(arranging) + html;
   const t = $('tog'); t.onclick = () => { if (sit === 1) sit = 2; else if (sit === 2) sit = 1; render(); };
   const m = $('mode'); if (m) { m.querySelector('.md').onclick = () => { side = 'dash'; render(); }; m.querySelector('.mp').onclick = () => { if (side === 'dash') side = 'pub'; render(); }; }
+  const st = $('stat'); if (st) { st.onclick = e => { if (e.target.closest('.pop')) return; pop = !pop; render(); }; }
+  $('popb').classList.toggle('cur', pop);
   $('which').textContent = `form ${form}, situation ${sit}, ${SIDES.find(x => x[0] === side)[1].toLowerCase()}: ${say}` + (sit <= 2 ? ' · the header button switches between 1 and 2; the header switch changes side' : '');
   document.querySelectorAll('#forms .btn').forEach((b, i) => b.classList.toggle('cur', FORMS[i][0] === form));
   document.querySelectorAll('#sits .btn').forEach((b, i) => b.classList.toggle('cur', i + 1 === sit));
   document.querySelectorAll('#sides .btn').forEach((b, i) => { b.classList.toggle('cur', SIDES[i][0] === side); b.classList.toggle('ghost', form === 'B' || sit > 2); });
-  history.replaceState(null, '', '#' + form.toLowerCase() + sit + (side === 'dash' ? '' : '-' + side));
+  history.replaceState(null, '', '#' + form.toLowerCase() + sit + (side === 'dash' ? '' : '-' + side) + (pop ? '-pop' : ''));
 }
 SIDES.forEach(x => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = x[1]; b.onclick = () => { side = x[0]; render(); }; $('sides').appendChild(b); $('sides').append(' '); });
+{ const b = document.createElement('span'); b.className = 'btn sm'; b.id = 'popb'; b.textContent = 'the status popover, open'; b.onclick = () => { pop = !pop; render(); }; $('sides').appendChild(b); }
 FORMS.forEach(f => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = f[1]; b.onclick = () => { form = f[0]; render(); }; $('forms').appendChild(b); $('forms').append(' '); });
 SITS.forEach((s, i) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = s; b.onclick = () => { sit = i + 1; render(); }; $('sits').appendChild(b); $('sits').append(' '); });
-const h = location.hash.match(/^#([ab])([1-5])(?:-(pub|off))?$/); if (h) { form = h[1].toUpperCase(); sit = +h[2]; if (h[3]) side = h[3]; }
+const h = location.hash.match(/^#([ab])([1-5])(?:-(pub|off))?(-pop)?$/); if (h) { form = h[1].toUpperCase(); sit = +h[2]; if (h[3]) side = h[3]; pop = !!h[4]; }
 render();
 </script>
 </body>
