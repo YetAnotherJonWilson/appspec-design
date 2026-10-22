@@ -38,6 +38,31 @@
   .hdr { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem; color: var(--ink); background: var(--paper); position: relative; z-index: 12; }
   .hdr .name { font-weight: 600; }
   .hdr .sp { flex: 1; }
+  .hdr .hand { color: var(--ink-2); font-size: 0.74rem; }
+  .hdr .menu { color: var(--ink-2); font-size: 1rem; }
+  /* the owner's controls, in the header since 2026-10-18 (§ 7 item 2), as mockup 13 draws them: the switch, two words with an underline that slides, and the status line beside it,
+     one control that opens the status popover (ruled 2026-10-20; the popover is drawn in mockup 13). In the tour they show from scene 4 on, where the story signs Maya in; before that,
+     and in the stranger's view, the header is the visitor's and has none of them */
+  .hdr .own { display: none; }
+  .screen.owner .hdr .own { display: contents; }
+  .screen.owner .hdr .own > * { animation: fadein var(--t-slow); }
+  .screen.owner .hdr #hsign { display: none; }
+  @keyframes fadein { from { opacity: 0; } }
+  .hdr .sep { width: 1px; height: 18px; background: var(--line-2); }
+  .hdr .mode { display: flex; gap: 16px; font-size: 0.76rem; letter-spacing: 0.02em; }
+  .hdr .mode span { position: relative; padding: 2px 0 3px; color: var(--ink-2); cursor: pointer; transition: color var(--t-fast); }
+  /* the underline moves from one word to the other: it draws in toward the left under Public page as it grows leftward under Dashboard */
+  .hdr .mode span::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--sel); transform: scaleX(0); transition: transform 450ms cubic-bezier(.4,0,.2,1); }
+  .hdr .mode .md::after { transform-origin: 100% 50%; }
+  .hdr .mode .mp::after { transform-origin: 0 50%; }
+  .screen.dash .hdr .mode .md, .screen:not(.dash) .hdr .mode .mp { color: var(--ink); font-weight: 600; }
+  .screen.dash .hdr .mode .md::after, .screen:not(.dash) .hdr .mode .mp::after { transform: scaleX(1); }
+  .hdr .stat { color: var(--ink-3); font-size: 0.72rem; white-space: nowrap; padding: 6px 0; cursor: pointer; }
+  .hdr .stat .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--sel); margin-right: 6px; vertical-align: 1px; }
+  .screen.dash .hdr .stat .dot { background: var(--ink-3); }
+  .hdr .stat .chev { color: var(--ink-3); margin-left: 4px; font-size: 0.8rem; }
+  .hdr .stat .wd, .screen.dash .hdr .stat .wp { display: none; }
+  .screen.dash .hdr .stat .wd { display: inline; }
   .skip { font-size: 0.9rem; font-weight: 700; color: var(--bg); background: var(--sel); border: 1px solid var(--sel); border-radius: 6px;
     padding: 0.35rem 1.1rem; cursor: pointer; box-shadow: 0 0 0 3px var(--sel-dim); transition: opacity var(--t-fast), filter var(--t-fast); }
   .skip:hover { filter: brightness(1.15); }
@@ -85,22 +110,10 @@
     transition: opacity var(--t-slow), filter var(--t-slow); }
   .mast .nm { font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: 0.95; letter-spacing: -0.02em; font-variation-settings: 'opsz' 72; }
   .mast .nm i { font-weight: 300; }
-  .mast .meta { text-align: right; font-size: 12px; color: var(--p-ink-2); line-height: 1.6; position: relative; }
-  .mast .seen { transition: opacity var(--t-slow); }
+  .mast .meta { text-align: right; font-size: 12px; color: var(--p-ink-2); line-height: 1.6; }
   .mast .meta .hd { color: var(--p-ink); font-weight: 500; }
-  .mast .meta .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--p-accent); margin-right: 6px; vertical-align: 1px; }
-  .mast .mode { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; display: flex; gap: 18px; justify-content: flex-end; position: absolute; right: 0; bottom: 0; opacity: 0; transition: opacity var(--t-slow) 300ms; }
-  .mast .mode span { padding-bottom: 3px; border-bottom: 1px solid transparent; color: var(--p-ink-2); }
-  .mast .mode span { transition: color var(--t-fast); }
-  .screen:not(.dash) .mast .mode .mp, .screen.dash .mast .mode .md { color: var(--p-ink); font-weight: 600; }
-  /* the underline moves from one word to the other: it draws in toward the left under Public page as it grows leftward under Dashboard */
-  .mast .mode span { position: relative; }
-  .mast .mode span::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--p-accent); transform: scaleX(0); transition: transform 450ms cubic-bezier(.4,0,.2,1); }
-  .mast .mode .md::after { transform-origin: 100% 50%; }
-  .mast .mode .mp::after { transform-origin: 0 50%; }
-  .screen:not(.dash) .mast .mode .mp::after, .screen.dash .mast .mode .md::after { transform: scaleX(1); }
-  /* Maya's pointer: it presses the switch, so the change of side has a visible cause */
-  .ptr { position: absolute; z-index: 7; width: 28px; height: 28px; opacity: 0; pointer-events: none; transform-origin: 0 0;
+  /* Maya's pointer: it presses the switch in the header, so the change of side has a visible cause */
+  .ptr { position: absolute; z-index: 13; width: 28px; height: 28px; opacity: 0; pointer-events: none; transform-origin: 0 0;
     transition: left 900ms cubic-bezier(.3,.1,.2,1), top 900ms cubic-bezier(.3,.1,.2,1), opacity 300ms, transform 120ms; }
   .ptr svg { display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); }
   .ptr.in { opacity: 1; }
@@ -108,9 +121,6 @@
   .ptr::before { content: ''; position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--p-accent); opacity: 0; }
   .ptr.click::before { animation: click 500ms ease-out; }
   @keyframes click { 0% { opacity: 0.9; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.7); } }
-  /* the switch shows in every scene of the tour; only a stranger's view keeps the public line */
-  .screen.tour .mast .mode { opacity: 1; }
-  .screen.tour .mast .seen { opacity: 0; }
   .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
   .beacon::after { content: ''; position: absolute; inset: -8px -12px; border: 2px solid var(--p-accent); border-radius: 4px; pointer-events: none; animation: beacon 1.5s ease-out infinite; }
   @keyframes beacon { 0% { box-shadow: 0 0 0 0 rgba(200,65,42,0.55); } 100% { box-shadow: 0 0 0 16px rgba(200,65,42,0); } }
@@ -318,15 +328,13 @@
 <h2>The tour, then the opening question</h2>
 <div class="sub">Opens on scene 1 and waits. Scenes and words as in mockup 12.</div>
 <div class="screen tour" id="s1">
-  <div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="dots" id="dots"></span><span class="sp"></span><span class="btn ghost sm" id="hsign">Sign in</span><span class="skip" id="skip">Make your own page</span></div>
+  <div class="hdr"><span class="name">AppSpec wizard</span><span class="own"><span class="sep"></span><span class="mode" id="mode"><span class="md">Dashboard</span><span class="mp">Public page</span></span><span class="stat"><span class="dot"></span><span class="wd">Only you see this</span><span class="wp">Public page · anyone can see this</span><span class="chev">›</span></span></span><span class="sp"></span><span class="dots" id="dots"></span><span class="sp"></span><span class="btn ghost sm" id="hsign">Sign in</span><span class="own"><span class="hand">@maya.example.social</span><span class="menu">≡</span></span><span class="skip" id="skip">Make your own page</span></div>
 
   <div class="page">
     <header class="mast" id="who">
       <div><div class="nm">Maya <i>Lindqvist</i></div></div>
       <div class="meta">
         <div class="hd">@maya.example.social</div>
-        <div class="seen"><span class="dot"></span>Public page · anyone can see this</div>
-        <div class="mode" id="mode"><span class="md">Dashboard</span><span class="mp">Public page</span></div>
       </div>
     </header>
     <div class="sub-rule"></div>
@@ -468,6 +476,12 @@
   In the tour, what is not lit fades into the picture instead of into the paper; the ring around a lit app and the lines from the repo card are cream, since vermilion is lost against the sunset.
   The opening scene shows the picture at full strength behind the words. A panel now ends where its content ends, so the add lines take no room on the public page.</div>
 <div class="notes"><b>Accepted as drawn, 2026-10-04:</b> the cream rings and repo lines, the opening scene's picture at full strength, the habit tracker on lilac, no blur behind the captions, and the panels ending where their content ends.</div>
+<div class="notes"><b>Redrawn 2026-10-21 (§ 7 item 2, ruled 2026-10-18 and 2026-10-20).</b> The Dashboard / Public page switch and its status line are out of the masthead and in the wizard's header, as mockup 13 draws them at desktop width:
+  right of the wizard's name, parted by a thin rule, the underline in the wizard's accent, the status line after it on the same row, ending in › since it opens the status popover (drawn in mockup 13, not here).
+  The masthead holds the name and the handle only, the same in every scene and to the stranger. The stranger's view (#visitor) has no switch and no status line.
+  Chosen in the drawing, not ruled: the tour's header is the visitor's own (Sign in, the dots, Make your own page) through scenes 1 to 3, where the page is shown as anyone sees it; at scene 4,
+  where the caption signs Maya in, her controls appear in it, the switch, the status line and her handle in place of Sign in, and the pointer presses Dashboard there. The dots and the button stay, being the tour's.
+  The other way, her controls in the header from scene 1, would put the owner's switch beside a Sign in button.</div>
 <div class="notes"><b>Not changed.</b> The scenes and their captions, the pointer pressing the switch, the builder's workspace in scene 7, the opening card and the cards behind its doors, the arrows and dots, and the stranger's view.
   Their rulings are recorded under mockup 12. #visitor, #question, #qtext, #qsignapp, #qsignpage and #s1 to #s9 work as there.</div>
 </section>
@@ -515,9 +529,9 @@ function wideArrows() {
   wide(d.r, d.cy + 10, l.x, l.cy, 'list');         /* the record feeds the list */
 }
 /* from scene 6 on the dashboard stays, with the band she added in scene 5 still on the list */
-function held() { screen.classList.add('dash'); $('newband').classList.add('held'); $('newband').style.display = ''; }
+function held() { screen.classList.add('dash', 'owner'); $('newband').classList.add('held'); $('newband').style.display = ''; }
 function resetPicture() {
-  screen.classList.remove('dash', 'visitor', 'q', 'first'); screen.classList.add('tour'); lit([]); svg.innerHTML = ''; repo.classList.remove('in'); made.classList.remove('in');
+  screen.classList.remove('dash', 'owner', 'visitor', 'q', 'first'); screen.classList.add('tour'); lit([]); svg.innerHTML = ''; repo.classList.remove('in'); made.classList.remove('in');
   ['c1','c2','c3','c4','c5','c6','v1','v2','tab'].forEach(id => $(id).classList.remove('in', 'hot')); [...$('wsov').children].filter(n => n.tagName !== 'defs').forEach(n => n.remove()); $('newband').style.display = 'none'; $('newband').classList.remove('held'); $('binp').textContent = 'Add a band…'; $('binp').classList.remove('typed');
   $('ptr').classList.remove('in', 'down', 'click'); $('baddl').classList.remove('beacon'); veil.classList.remove('in'); sheet.classList.remove('in'); skip.classList.remove('gone'); cap.classList.remove('in'); card('qdoors'); if (rot) { clearInterval(rot); rot = null; }
 }
@@ -540,10 +554,10 @@ const SCENES = [
   { name: 'The page', run() { lit(PANES.concat(['who'])); caption('This is Maya’s page. Three small apps, all running live, all hers.', CAP.band); } },
   { name: 'Her repo', run() { lit(['p1','who'], true); caption('Each one reads her own data, kept in an account she owns, not on our servers. She can take it anywhere.', CAP.p1);
       at(900, () => { repo.classList.add('in'); at(300, repoLines); }); } },
-  { name: 'Dashboard', run(wasDash) { lit(['p1','p2','who']);
+  { name: 'Dashboard', run(wasDash) { lit(['p1','p2','who']); screen.classList.add('owner');
       const turn = () => { screen.classList.add('dash'); caption('Signed in, she sees the private side of the same page: the same apps, now editable, and one more that only she sees.', CAP.dash); };
       if (wasDash) turn(); else press($('mode').querySelector('.md'), turn); } },
-  { name: 'She adds a band', run() { screen.classList.add('dash'); lit(['p1','who']);
+  { name: 'She adds a band', run() { screen.classList.add('dash', 'owner'); lit(['p1','who']);
       caption('She adds a band. It is saved straight to her own repo, and the page shows it at once.', CAP.p1);
       at(800, () => $('baddl').classList.add('beacon')); at(2400, typeBand); at(2400 + 60 * 14 + 500, () => $('baddl').classList.remove('beacon')); } },
   { name: 'From the library', run() { held(); lit(['p3'], true); caption('She made three of these. The fourth she added from our app library, and it runs on her data all the same.', CAP.p3); } },

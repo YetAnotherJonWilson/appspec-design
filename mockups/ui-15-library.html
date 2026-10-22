@@ -41,6 +41,16 @@
   .hdr .sp { flex: 1; }
   .hdr .hand { color: var(--ink-2); font-size: 0.74rem; }
   .hdr .menu { color: var(--ink-2); font-size: 1rem; }
+  /* the owner's controls, in the header since 2026-10-18 (§ 7 item 2), as mockup 13 draws them: the switch, two words with an underline that slides, and the status line beside it, one control that opens the status popover (ruled 2026-10-20; the popover is drawn in mockup 13) */
+  .hdr .sep { width: 1px; height: 18px; background: var(--line-2); }
+  .hdr .mode { display: flex; gap: 16px; font-size: 0.76rem; letter-spacing: 0.02em; }
+  .hdr .mode span { position: relative; padding: 2px 0 3px; color: var(--ink-2); }
+  .hdr .mode span::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--sel); transform: scaleX(0); }
+  .hdr .mode .md { color: var(--ink); font-weight: 600; }
+  .hdr .mode .md::after { transform: scaleX(1); }
+  .hdr .stat { color: var(--ink-3); font-size: 0.72rem; white-space: nowrap; padding: 6px 0; }
+  .hdr .stat .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); margin-right: 6px; vertical-align: 1px; }
+  .hdr .stat .chev { color: var(--ink-3); margin-left: 4px; font-size: 0.8rem; }
 
   /* ---- Maya's dashboard behind, mockup 13's drawing, arranging ---- */
   .page { position: absolute; inset: 44px 0 0 0; background: var(--p-paper); color: var(--p-ink); font-family: var(--sans); font-size: 12px; overflow: hidden; }
@@ -51,9 +61,6 @@
   .mast .nm i { font-weight: 300; }
   .mast .meta { text-align: right; font-size: 12px; color: var(--p-ink-2); line-height: 1.6; }
   .mast .meta .hd { color: var(--p-ink); font-weight: 500; }
-  .mast .mode { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; display: flex; gap: 18px; justify-content: flex-end; }
-  .mast .mode span { padding-bottom: 3px; border-bottom: 1px solid transparent; color: var(--p-ink-2); }
-  .mast .mode span.on { color: var(--p-ink); border-bottom-color: var(--p-accent); font-weight: 600; }
   .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
   .spread { display: grid; grid-template-columns: 5.2fr 3fr 3.8fr; margin-top: 70px; height: 420px; }
   .spread > section { padding: 18px 20px 0; outline: 2px dashed #0090a3; outline-offset: -5px; position: relative; }
@@ -206,7 +213,7 @@
   arrange mode only, through the way in fixed at the end of the shelf, or already open on arrival through the page door (ruled 2026-10-10); an entry shows, before collecting, the author,
   a picture, the permissions the app will ask for, and whether it can run in viewer mode (ruled the same day); the first collection shows a first-time notice with Collect and Not now
   (ruled the same day); collecting puts the app in the pool, from which it is placed (item 6). Maya's dashboard and shelf are mockup 13's; the library entries are invented examples;
-  every word is a first draft. Two forms for the entries, five scenes.</p>
+  every word is a first draft. Two forms for the entries, five scenes. Redrawn 2026-10-21 (item 2, ruled 2026-10-18 and 2026-10-20): the Dashboard / Public page switch and its status line are in the wizard's header, as mockup 13 draws them, and the masthead holds the name and the handle only.</p>
 </div>
 
 <div class="ctl"><span class="lb">Form</span><span id="forms"></span></div>
@@ -261,12 +268,12 @@ const shows = `<section class="shows">
 </section>`;
 
 function header() {
-  return `<div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn go sm">Done</span><span class="hand">@maya.example.social</span><span class="menu">≡</span></div>`;
+  return `<div class="hdr"><span class="name">AppSpec wizard</span><span class="sep"></span><span class="mode"><span class="md">Dashboard</span><span class="mp">Public page</span></span><span class="stat"><span class="dot"></span>Only you see this<span class="chev">›</span></span><span class="sp"></span><span class="btn go sm">Done</span><span class="hand">@maya.example.social</span><span class="menu">≡</span></div>`;
 }
 function page(body) {
   return `<div class="page"><div class="pg">
     <header class="mast"><div><div class="nm">Maya <i>Lindqvist</i></div></div>
-      <div class="meta"><div class="hd">@maya.example.social</div><div class="mode"><span class="on">Dashboard</span><span>Public page</span></div></div></header>
+      <div class="meta"><div class="hd">@maya.example.social</div></div></header>
     <div class="sub-rule"></div>${body}</div></div>`;
 }
 const three = `<div class="spread">${bands}${habits}${shows}</div>`;

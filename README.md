@@ -10,18 +10,18 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-20._
+_Updated 2026-10-21._
 
-**Next action:** bring `mockups/ui-14-landing-picture-background.html` and `ui-15-library.html` in
-line with `builder/ui-spec.md` § 7 item 2: the switch and status line out of the masthead and into
-the wizard's header, as `ui-13` draws it at desktop width (ruled 2026-10-19 and 2026-10-20, the
-status line one control opening the status popover). After that, the other wanted drawings
-(Appendix B, items 9 to 18) or the user's close of § 7; item 19, tablet widths, is not discussed.
+**Next action:** the user's look at `mockups/ui-14-landing-picture-background.html` scenes 3 to 4
+and `ui-15-library.html`, redrawn 2026-10-21 with the switch and status line in the wizard's
+header (§ 7 item 2), and a ruling on the one choice the redraw made: the landing tour's header is
+the visitor's through scene 3 and Maya's from scene 4 (recorded under item 2, item 1's to rule).
+After that, the other wanted drawings (Appendix B, items 9 to 18) or the user's close of § 7.
 Then §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: `ui-13` and `ui-16`, the
-spec (items 2, 6 and 14, Appendix B), the decisions log, this README and the status log. Example-run state: `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main, pending the user's commit: `ui-14` and `ui-15`, the
+spec (item 2, Appendix B), this README and the status log. Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5

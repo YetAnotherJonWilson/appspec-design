@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-21 — `ui-14` and `ui-15` brought in line: the switch and status line in the header
+
+The two drawings that still placed the Dashboard / Public page switch in the page's masthead
+were redrawn to the header placement of § 7 item 2 (ruled 2026-10-18 and 2026-10-20), as `ui-13`
+draws it at desktop width: the switch right of the wizard's name behind a thin rule, the status
+line after it ending in ›, the masthead with the name and handle only, the stranger's view with
+neither. `ui-15` was a straight move. `ui-14`'s tour needed a choice, since its header is the
+visitor's own: the drawing keeps that header through scene 3 and swaps in Maya's at scene 4, where
+the caption signs her in, the pointer pressing Dashboard there. Recorded as open under item 2 for
+item 1 to rule; the alternative, her controls beside Sign in from scene 1, is named and not
+drawn. Spec item 2 and Appendix B; no ruling made, so no decisions entry. No data side; flow,
+schema and example-run state untouched.
+
 ### 2026-10-20 — `ui-13` ruled; the phone header drawn and ruled; the status line made one control
 
 The user accepted `ui-13` as drawn and had its assumed list moved into the spec as ruled (item 2's
