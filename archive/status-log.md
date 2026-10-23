@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-22 — `ui-17`: the tour with Maya's header throughout, drawn as an option
+
+The user found `ui-14`'s header swap at scene 4 possibly confusing and asked what else there
+was. Four options were named: the swap given a cause (the pointer pressing Sign in first);
+Maya's header through the whole tour with Sign in beside it; Maya's header throughout with the
+tour's controls out of the header; two bars, the visitor's over Maya's framed screen. The user
+asked to see the third in a new mockup, the current ones left alone until a ruling: `ui-17`,
+`ui-14` copied, Maya's header in every scene and the dots, Sign in and "Make your own page" in a
+floating strip at the bottom of the page. Spec item 2 and Appendix B name the options; no ruling.
+No data side; flow, schema and example-run state untouched.
+
 ### 2026-10-21 — `ui-14` and `ui-15` brought in line: the switch and status line in the header
 
 The two drawings that still placed the Dashboard / Public page switch in the page's masthead
