@@ -10,19 +10,18 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-22._
+_Updated 2026-10-23._
 
-**Next action:** the user's ruling on whose header the landing tour shows (§ 7 item 2, item 1's
-to rule): `mockups/ui-14-landing-picture-background.html` swaps the visitor's header for Maya's at
-scene 4; `ui-17-tour-owner-header.html`, drawn 2026-10-22 at the user's request, keeps Maya's
-header throughout with the tour's controls in a strip over the page. Two more options are named
-in the spec, not drawn. Then the other wanted drawings (Appendix B, items 9 to 18) or the user's
-close of § 7.
-Then §§ 2 to 5.
+**Next action:** the placement of the landing tour's strip (§ 7 item 1 point 10, opened
+2026-10-23): the tour's header is ruled Maya's throughout, with the dots, Sign in and "Make your
+own page" in a strip floating at the foot of the page (`mockups/ui-17-tour-owner-header.html`,
+now the landing); the strip crowds some of the tour's elements and is to be moved, in `ui-17`,
+with the user. Then the other wanted drawings (Appendix B, items 9 to 18) or the user's
+close of § 7. Then §§ 2 to 5.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, pending the user's commit: `ui-17`, the spec (item 2,
-Appendix B), this README and the status log. Example-run state: `examples/queue.md` *Next up*.
+no task is `walled`. Uncommitted on main, for the user's commit: `ui-18`, `ui-17`'s intro, the
+spec (items 1 and 2, Appendix B), the decisions and status logs, this README. Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5

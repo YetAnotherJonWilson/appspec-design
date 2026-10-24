@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-23 — `ui-18` drawn; the tour's header ruled: Maya's throughout, the controls in a strip
+
+The user asked for the fourth option drawn: `ui-18`, two bars, the visitor's header across the
+top and Maya's whole screen framed and scaled down beneath it, with a "Maya's screen" label and
+a knob to hide it. Then ruled § 7 item 2 for the tour: option 2, `ui-17`'s pattern, Maya's
+header in every scene and the dots, Sign in and "Make your own page" in a strip floating at the
+foot of the page; `ui-17` replaces `ui-14` as the landing. Rejected: `ui-14`'s swap at scene 4,
+`ui-18`'s two bars, and the undrawn swap given a cause. Left open on purpose as item 1 point 10,
+for a session of its own: where exactly the strip sits, since as drawn it crowds some of the
+tour's elements. Decisions entry added; spec items 1 and 2 and Appendix B updated; the two
+mockups' intros say what stands. No data side; flow, schema and example-run state untouched.
+
 ### 2026-10-22 — `ui-17`: the tour with Maya's header throughout, drawn as an option
 
 The user found `ui-14`'s header swap at scene 4 possibly confusing and asked what else there

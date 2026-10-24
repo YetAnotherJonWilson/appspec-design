@@ -159,6 +159,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-18 — § 7 item 2 reshaped: the owner's controls, the Dashboard / Public page switch and its status line, move from the page's masthead to the wizard's header, and nothing under the header differs between the owner and a visitor; the owner's public side renders in viewer mode; "Only you see this" ruled for the dashboard side; item 19, tablet widths, added as not discussed
 - 2026-10-19 — `ui-13`'s header ruled as drawn at desktop width: the switch right of the wizard's name behind a thin rule, the status line after it, the underline in the wizard's accent; the Arrange / Done button and the wizard's dark style for arranging; the shelf titled for the side being arranged
 - 2026-10-20 — § 7 item 2: the status line is one control opening a panel with the Public page switch, "Open my public page" and "Copy link" (a popover on desktop, a sheet on a phone), replacing the inline link and the dim "turn off"; item 14 point 4: the phone header is a segmented control in place of the wizard's name, the second-row form rejected
+- 2026-10-23 — § 7 item 2: the landing tour shows Maya's header in every scene, the tour's controls in a strip at the foot of the page (`ui-17`, replacing `ui-14` as the landing); the strip's placement left open as item 1 point 10
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7455,3 +7456,22 @@ address in both reads as item 4 point 1 rules, the wizard's origin then @handle.
 still to do: `ui-14` and `ui-15` still place the switch in the masthead. No data side: where the
 on-off choice lives is unchanged (item 7), and "Copy link" copies the address item 4 point 1
 already gives.
+
+## 2026-10-23 — § 7 item 2: the landing tour shows Maya's header throughout; the tour's controls move to a strip
+
+The redraw of `ui-14` on 2026-10-21, which moved the switch into the wizard's header, raised a
+question the 2026-10-18 ruling had not: whose header does the tour show, since the tour's header
+carries the visitor's Sign in and the scene dots while the switch is the owner's. `ui-14` kept
+the visitor's header through scene 3 and swapped in Maya's at scene 4, where the caption signs
+her in. The user found the swap possibly confusing (2026-10-22) and asked for alternatives.
+Drawn: `ui-17` (2026-10-22), Maya's header in every scene and the dots, Sign in and "Make your
+own page" in a strip floating at the foot of the page in the arrows' style; `ui-18`
+(2026-10-23), two bars, the visitor's header across the top and Maya's whole screen framed and
+scaled down beneath it. Named only: the swap given a cause, the pointer pressing Sign in before
+Dashboard. Ruled by the user: `ui-17`'s pattern. The header is Maya's from scene 1, Public page
+marked through scene 3 and the pointer pressing Dashboard at scene 4 as before; the tour's own
+controls leave the header for the strip, which keeps the dots alone once the opening card is up.
+`ui-17` replaces `ui-14` as the landing's drawing. Rejected: the swap at scene 4; the two bars,
+which shrink the page and show the wizard's name twice; the swap given a cause, undrawn. Left
+open on purpose, as item 1 point 10, for a session of its own: where exactly the strip sits, since
+as drawn it crowds some of the tour's elements. No data side.
