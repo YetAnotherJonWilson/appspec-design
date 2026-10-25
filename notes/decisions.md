@@ -160,6 +160,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-19 — `ui-13`'s header ruled as drawn at desktop width: the switch right of the wizard's name behind a thin rule, the status line after it, the underline in the wizard's accent; the Arrange / Done button and the wizard's dark style for arranging; the shelf titled for the side being arranged
 - 2026-10-20 — § 7 item 2: the status line is one control opening a panel with the Public page switch, "Open my public page" and "Copy link" (a popover on desktop, a sheet on a phone), replacing the inline link and the dim "turn off"; item 14 point 4: the phone header is a segmented control in place of the wizard's name, the second-row form rejected
 - 2026-10-23 — § 7 item 2: the landing tour shows Maya's header in every scene, the tour's controls in a strip at the foot of the page (`ui-17`, replacing `ui-14` as the landing); the strip's placement left open as item 1 point 10
+- 2026-10-24 — § 7 item 1 point 10: the tour's strip sits in the bottom right corner, inset like the arrows, and is light, a near-white pill with dark text; the caption band and the repo card keep left of it; centered, footer-aligned and dark rejected
+- 2026-10-24 (later) — § 7 item 1 point 6: scene 2 of the landing tour has no caption; it repeated scene 1's sentence, and the page shows with its panes lit alone
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7456,6 +7458,33 @@ address in both reads as item 4 point 1 rules, the wizard's origin then @handle.
 still to do: `ui-14` and `ui-15` still place the switch in the masthead. No data side: where the
 on-off choice lives is unchanged (item 7), and "Copy link" copies the address item 4 point 1
 already gives.
+
+## 2026-10-24 (later) — § 7 item 1 point 6: scene 2 of the landing tour has no caption
+
+Scene 2, the page with its three panes lit, carried the same sentence as scene 1, "This is Maya's
+page. Three small apps, all running live, all hers.", in the caption band at the foot. The user
+asked to see the scene without it and ruled it so: scene 1 says the sentence across the middle,
+scene 2 shows the page and nothing else over it. The foot's caption band is then scene 7's alone,
+run from the page's left edge since the strip ruling earlier the same day. `ui-17` draws it. No
+data side.
+
+## 2026-10-24 — § 7 item 1 point 10: the tour's strip sits bottom right and is light
+
+Left open on 2026-10-23: where the strip of the tour's controls sits, since centered at the foot
+it crowded some of the tour's elements. Measured in every scene with a headless browser: the
+centered strip overlapped the caption band of scenes 2 and 7 and cut across the repo card of
+scene 3; nothing else came near it. Tried: right-aligned to the page's footer, which still clipped
+the corner of both; then inset from the edge as the arrows are, with the caption band run from the
+page's left edge and the repo card moved a little left, which clears everything. Ruled by the
+user: that placement, and the strip light rather than dark, a neutral near-white pill with dark
+text, the dots dark, Sign in dark-outlined, "Make your own page" in the accent as before. Why
+bottom right: the strip is furniture, and the tour's furniture lives at the edges while the middle
+is for what the tour shows. Why light: the strip sits over the hills, the picture's darkest part,
+where a dark pill did not stand out; it is the one piece of furniture holding a call to action, so
+it alone leaves the arrows' dark style. Rejected: centered; right-aligned to the footer; the dark
+pill in the corner. `ui-17` draws it with a Strip knob, light the default, dark kept as the
+record. Also noted, not ruled: the tour's skip is the "Make your own page" button, so named since
+`ui-12`; the user left it as is. Item 1 has no open point. No data side.
 
 ## 2026-10-23 — § 7 item 2: the landing tour shows Maya's header throughout; the tour's controls move to a strip
 

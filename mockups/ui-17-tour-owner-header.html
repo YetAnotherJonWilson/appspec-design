@@ -64,10 +64,20 @@
   .skip { font-size: 0.9rem; font-weight: 700; color: var(--bg); background: var(--sel); border: 1px solid var(--sel); border-radius: 6px;
     padding: 0.35rem 1.1rem; cursor: pointer; box-shadow: 0 0 0 3px var(--sel-dim); transition: opacity var(--t-fast), filter var(--t-fast); }
   .skip:hover { filter: brightness(1.15); }
-  /* the tour's own furniture, out of the header: a strip floating at the bottom of the page with the dots, Sign in and Make your own page; the arrows stay at the sides */
-  .tourbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 12; display: flex; align-items: center; gap: 0.9rem; padding: 0.35rem 0.5rem 0.35rem 1rem;
+  /* the tour's own furniture, out of the header: a strip floating in the bottom right corner of the page, inset 13px like the arrows, with the dots, Sign in and Make your own page.
+     Bottom right because the foot's center is where the band caption (scenes 2 and 7) and the repo card (scene 3) sit; the strip is 425px wide, so both are kept left of x 844: the band caption spans the page's left edge to 813, the repo card ends at 808 */
+  .tourbar { position: absolute; right: 13px; bottom: 14px; z-index: 12; display: flex; align-items: center; gap: 0.9rem; padding: 0.35rem 0.5rem 0.35rem 1rem;
     background: rgba(8,8,14,0.88); border: 1px solid var(--line-2); border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); backdrop-filter: blur(4px); }
   .tourbar .tsep { width: 1px; height: 18px; background: var(--line-2); }
+  /* the Strip knob: light, a neutral near-white pill with dark text, ruled 2026-10-24 because the dark pill sits over the darkest part of the picture, the hills, and does not stand out there; dark is kept as the record.
+     The dots go dark on light, Sign in becomes a dark-outlined button, Make your own page keeps its cyan */
+  .screen.light .tourbar { background: rgba(247,247,250,0.96); border-color: rgba(0,0,0,0.18); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+  .screen.light .tourbar .tsep { background: rgba(0,0,0,0.18); }
+  .screen.light .tourbar .dots i { background: rgba(20,20,30,0.28); }
+  .screen.light .tourbar .dots i.seen { background: rgba(20,20,30,0.55); }
+  .screen.light .tourbar .dots i.on { background: #14141e; }
+  .screen.light .tourbar #tsign { color: #14141e; border-color: #14141e; background: none; }
+  .screen.light .tourbar .skip { box-shadow: 0 0 0 3px rgba(0,229,255,0.22); }
   .screen.visitor .tourbar { display: none; }
   .screen.q .tourbar .tsep, .screen.q .tourbar #tsign, .screen.q .tourbar #skip { display: none; }
   .screen.q .tourbar { padding-right: 1rem; }
@@ -224,7 +234,7 @@
   @keyframes pop { from { transform: scale(0.92); opacity: 0; } }
 
   /* scene 2: the repo card, set in the page's own type, and the lines from it */
-  .repo { position: absolute; left: 596px; top: 586px; width: 232px; padding: 10px 14px 11px; background: var(--p-paper); border: 1px solid var(--p-ink); z-index: 6; color: var(--p-ink);
+  .repo { position: absolute; left: 576px; top: 586px; width: 232px; padding: 10px 14px 11px; background: var(--p-paper); border: 1px solid var(--p-ink); z-index: 6; color: var(--p-ink);
     font-family: var(--serif); font-size: 17px; line-height: 1.15; opacity: 0; transform: translateY(8px); transition: opacity 400ms, transform 400ms; box-shadow: 0 0 0 2px var(--p-accent), 0 10px 30px rgba(0,0,0,0.25); }
   .repo.in { opacity: 1; transform: none; }
   .repo .t { font-family: var(--mono); font-size: 9.5px; color: var(--p-ink-2); margin-top: 5px; line-height: 1.4; }
@@ -282,7 +292,7 @@
     box-shadow: 0 12px 36px rgba(0,0,0,0.5); color: #fff; transition: opacity 400ms, transform 400ms; }
   .cap.in { opacity: 1; transform: none; }
   .cap::before { content: ''; display: block; width: 32px; height: 3px; background: var(--sel); margin: 0 0 8px; border-radius: 2px; }
-  .cap.band { left: 280px; width: 720px; max-width: none; bottom: 60px; top: auto; text-align: center; padding: 0.9rem 2rem 1rem; }
+  .cap.band { left: 73px; width: 740px; max-width: none; bottom: 60px; top: auto; text-align: center; padding: 0.9rem 2rem 1rem; }
   .cap.band::before { margin: 0 auto 8px; }
   .cap.mid { left: 50%; top: 50%; transform: translate(-50%, -46%); width: 840px; max-width: none; text-align: center; font-size: 1.7rem; padding: 1.2rem 2rem 1.3rem; }
   .cap.mid.in { transform: translate(-50%, -50%); }
@@ -323,7 +333,7 @@
 <body>
 <h1>Mockup 17 — the landing tour with Maya's header throughout, the tour's controls floating over the page</h1>
 <div class="intro">
-  <p><b>Ruled 2026-10-23 (§ 7 item 2): this is the landing, replacing mockup 14.</b> Where exactly the strip sits is still open (§ 7 item 1 point 10): as drawn it is too close to some of the tour's elements, and its placement is to be worked out here. Drawn 2026-10-22 as an option. Mockup 14's tour, redrawn one way to answer a question the header ruling raised (§ 7 item 2, 2026-10-18): whose header does the tour show?
+  <p><b>Ruled 2026-10-23 (§ 7 item 2): this is the landing, replacing mockup 14.</b> <b>Ruled 2026-10-24 (§ 7 item 1 point 10): the strip sits in the bottom right corner, inset like the arrows, and is light.</b> Drawn centered at the foot on 2026-10-22, it ran into the band caption of scenes 2 and 7 and the repo card of scene 3; right-aligned to the footer it still clipped both. In the corner the two foot elements keep left of it: the band caption spans from the page's left edge (centered before), the repo card sits 20px further left. Light, a neutral near-white pill with dark text, the dots dark, Sign in dark-outlined, Make your own page cyan as before, because the dark pill sat over the hills, the picture's darkest part, and did not stand out there. The Strip knob keeps the dark one as the record; add -dark to any hash (#s2-dark) to open on it. Scene 2 has no caption (ruled the same day, item 1 point 6): it repeated scene 1's sentence, so the page shows with its panes lit alone, and the caption band at the foot is scene 7's only. Drawn 2026-10-22 as an option. Mockup 14's tour, redrawn one way to answer a question the header ruling raised (§ 7 item 2, 2026-10-18): whose header does the tour show?
   Mockup 14 as redrawn 2026-10-21 shows the visitor's own header through scene 3 and swaps in Maya's at scene 4. Here the header is Maya's from scene 1, the switch, the status line and
   her handle, and the tour's own furniture, the dots, Sign in and "Make your own page", leaves the header for a strip floating at the bottom of the page, beside the arrows in look and weight.
   The screen then reads as Maya's screen with the tour laid over it; the visitor's own header is never drawn during the tour. The stranger's view (#visitor) is unchanged: the visitor's header, Sign in, no strip.
@@ -474,7 +484,7 @@
 </div>
 
 <div class="ctl" id="bar">
-  <span class="btn sm" id="replay">From the top</span><span class="sep"></span><span id="scenes"></span><span class="sep"></span><span class="btn sm" id="vis">as a stranger sees Maya's page</span><span class="sep"></span><span id="which"></span>
+  <span class="btn sm" id="replay">From the top</span><span class="sep"></span><span id="scenes"></span><span class="sep"></span><span class="btn sm" id="vis">as a stranger sees Maya's page</span><span class="sep"></span><span class="lbl">Strip:</span><span class="btn sm" id="klight">light</span><span class="btn sm" id="kdark">dark</span><span class="sep"></span><span id="which"></span>
 </div>
 
 <div class="notes"><b>What changes from mockup 12.</b> The page's background is a picture, and the masthead and the footer line are set in cream on it. The apps are panels with their own colors:
@@ -484,8 +494,8 @@
   The opening scene shows the picture at full strength behind the words. A panel now ends where its content ends, so the add lines take no room on the public page.</div>
 <div class="notes"><b>Accepted as drawn, 2026-10-04:</b> the cream rings and repo lines, the opening scene's picture at full strength, the habit tracker on lilac, no blur behind the captions, and the panels ending where their content ends.</div>
 <div class="notes"><b>What this drawing changes from mockup 14.</b> The header is Maya's in every scene of the tour: the switch under "Public page" through scene 3, with the status line reading
-  "Public page · anyone can see this", and the pointer pressing Dashboard at scene 4 as before. The dots, Sign in and "Make your own page" sit in a strip at the bottom of the page, in the arrows' dark
-  style; at scene 9 the strip keeps the dots only, since the opening card has the sign-in. The strip covers the page's footer line, which the tour dims anyway. What it costs: the person watching has
+  "Public page · anyone can see this", and the pointer pressing Dashboard at scene 4 as before. The dots, Sign in and "Make your own page" sit in a strip in the bottom right corner of the page, in the arrows' dark
+  style; at scene 9 the strip keeps the dots only, since the opening card has the sign-in. The strip sits over the right end of the page's footer line, which the tour dims anyway; the footer's own words are at the left, clear of it. What it costs: the person watching has
   no header of their own until the tour ends, and Sign in sits low on the page rather than where every other screen puts it.</div>
 <div class="notes"><b>Not changed.</b> The scenes and their captions, the pointer pressing the switch, the builder's workspace in scene 7, the opening card and the cards behind its doors, the arrows and dots, and the stranger's view.
   Their rulings are recorded under mockup 12. #visitor, #question, #qtext, #qsignapp, #qsignpage and #s1 to #s9 work as there.</div>
@@ -556,7 +566,7 @@ function press(el, then) {
 }
 const SCENES = [
   { name: 'Opening', run() { screen.classList.add('first'); lit([]); caption('This is Maya’s page. Three small apps, all running live, all hers.', CAP.mid); } },
-  { name: 'The page', run() { lit(PANES.concat(['who'])); caption('This is Maya’s page. Three small apps, all running live, all hers.', CAP.band); } },
+  { name: 'The page', run() { lit(PANES.concat(['who'])); } },   /* no caption, ruled 2026-10-24: scene 1 says the sentence */
   { name: 'Her repo', run() { lit(['p1','who'], true); caption('Each one reads her own data, kept in an account she owns, not on our servers. She can take it anywhere.', CAP.p1);
       at(900, () => { repo.classList.add('in'); at(300, repoLines); }); } },
   { name: 'Dashboard', run(wasDash) { lit(['p1','p2','who']);
@@ -605,7 +615,11 @@ $('next').onclick = () => goto(cur + 1);
 document.addEventListener('keydown', e => { if (cur < 0 || e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') { e.preventDefault(); goto(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); goto(cur - 1); } });
 skip.onclick = () => goto(SCENES.length - 1);
 $('foot').querySelector('u').onclick = () => { seen = 0; goto(0); };
-const h = location.hash.replace('#', '');
+/* the Strip knob: light (ruled 2026-10-24, the default) or dark (as drawn 2026-10-22, kept as the record); 'dark' in the hash sets it */
+function strip(light) { screen.classList.toggle('light', light); $('kdark').classList.toggle('cur', !light); $('klight').classList.toggle('cur', light); }
+$('kdark').onclick = () => strip(false); $('klight').onclick = () => strip(true);
+strip(!/dark/.test(location.hash));
+const h = location.hash.replace('#', '').replace(/-?(light|dark)/, '');
 if (h === 'visitor') visitor(); else if (h === 'question') goto(SCENES.length - 1, true); else if (['qtext','qsignapp','qsignpage'].includes(h)) { goto(SCENES.length - 1, true); card(h); } else if (/^s[1-9]$/.test(h)) { seen = +h[1] - 1; goto(+h[1] - 1, true); } else goto(0);
 </script>
 </body>

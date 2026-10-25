@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-24 — the tour's strip placed and made light; scene 2's caption dropped
+
+The strip of the landing tour's controls, left open 2026-10-23 as § 7 item 1 point 10, was
+measured against every scene with a headless browser: centered at the foot it overlapped the
+caption band of scenes 2 and 7 and the repo card of scene 3. Right-aligned to the footer still
+clipped both; inset like the arrows, with the caption band run from the page's left edge and the
+repo card moved a little left, cleared everything. The user ruled that placement, then a light
+strip over the dark hills, a near-white pill with dark text, drawn behind a Strip knob with dark
+kept as the record. Scene 2's caption, the same sentence as scene 1's, was removed on the user's
+try and ruled gone (point 6). Noted, left as is: the tour's skip is the "Make your own page"
+button. Two decisions entries; spec items 1 and 2 and Appendix B updated; `ui-17`'s intro says
+what stands. No data side; flow, schema and example-run state untouched.
+
 ### 2026-10-23 — `ui-18` drawn; the tour's header ruled: Maya's throughout, the controls in a strip
 
 The user asked for the fourth option drawn: `ui-18`, two bars, the visitor's header across the

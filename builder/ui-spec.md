@@ -789,7 +789,7 @@ their repo, with no address or handle of its own; the author's deployed copy is 
 The gallery (§ 1 item 3) is the dashboard's arrange mode (item 6), and the gallery's ruled
 behaviors carried over with it (2026-10-09).
 
-**1. Home and the builder — ruled 2026-10-03; point 10 open since 2026-10-23.** The dashboard is what a signed-in person lands on, and
+**1. Home and the builder — ruled 2026-10-03; point 10 ruled 2026-10-24.** The dashboard is what a signed-in person lands on, and
 the landing tour is never shown to them. The builder opens from the arrange mode (item 6): from
 an own app's tile, or from New app and Open a file. The builder's header carries a way back to
 the page at the left, in place of a switch between spaces.
@@ -830,7 +830,7 @@ so it starts with a sign-in.", are ruled as drawn the same day. Ruled 2026-10-03
 a door is not an answer. Points 1, 2 and 4 below are closed by this; § 1 items 1 and 2 were
 reworded to it 2026-10-09 (item 16).
 
-The points gone over one by one, all closed but point 10:
+The points gone over one by one, all closed:
 
 1. What follows the opening card — ruled 2026-09-28 (later), see the paragraph above: each
    door leads to the sign-in card of § 1 item 2 over the muted example page, the page door
@@ -867,11 +867,14 @@ The points gone over one by one, all closed but point 10:
    app library, and it runs on her data all the same." (reworded 2026-10-03, since the dashboard
    it now sits on shows four apps); scene 8 stays as drawn. The panel in scene
    7 is titled "How 'Favorite bands' was made" and no more, since the caption already says the
-   rest. The switch between Dashboard and Public page shows in every scene, Public page marked in
+   rest. Scene 2 has no caption (ruled 2026-10-24): it repeated scene 1's sentence, "This is
+   Maya's page. Three small apps, all running live, all hers.", which scene 1 says across the
+   middle; scene 2 shows the page with its three panes lit and nothing else over it. The caption
+   band at the foot is then scene 7's alone. The switch between Dashboard and Public page shows in every scene, Public page marked in
    scenes 1 to 3 and Dashboard from scene 4 to the end, with its status line beside it; since
    2026-10-18 both belong in the wizard's header, not the example page's masthead (item 2), and
    the stranger's view has neither. The tour's header is Maya's in every scene, and the tour's own controls
-   sit in a strip at the foot of the page (ruled 2026-10-23 under item 2; its placement, point 10). The other words stand
+   sit in a light strip in the bottom right corner of the page (ruled 2026-10-23 under item 2; its place and color, point 10). The other words stand
    as drawn for now. The cards' words are ruled 2026-10-03 (the paragraph above).
 7. The example apps — ruled 2026-10-02: three, as drawn, and all three read only Maya's own
    repo. No app that needs a gathering service (a server collecting records from many people's
@@ -919,10 +922,19 @@ The points gone over one by one, all closed but point 10:
    sides of the screen or on the keyboard, dots show where they are (in the strip, point 10), and
    each scene's motion plays on arrival and holds. A version that changed scenes by itself every
    few seconds was drawn first and rejected; `ui-12` no longer carries it.
-10. Where the strip of the tour's controls sits — open (2026-10-23). The pattern is ruled (item
-   2): the dots, Sign in and "Make your own page" in a strip floating over the foot of the page.
-   As `ui-17` draws it, centered at the bottom, the strip sits too close to some of the tour's
-   elements; its exact placement is to be worked out in a session of its own, in `ui-17`.
+10. Where the strip of the tour's controls sits, and its color — ruled 2026-10-24. The strip
+   floats in the bottom right corner of the page, inset from the edge as the arrows are, and it is
+   light: a neutral near-white pill with dark text, the dots dark on it, Sign in a dark-outlined
+   button, "Make your own page" in the wizard's accent as before. Bottom right because the foot's
+   center is where the tour's own content sits, the caption band of scene 7 and the repo card of
+   scene 3, and the corner is empty in every scene; the tour's furniture lives at the edges, as the
+   arrows do, and the middle is for what the tour shows. Light because the strip sits over the
+   picture's darkest part, the hills, where a dark pill does not stand out; it is the one piece of
+   tour furniture holding a call to action, so it alone leaves the arrows' dark style. The two
+   foot elements keep left of it: the caption band runs from the page's left edge rather than
+   centered, and the repo card sits a little further left. Rejected: centered at the foot, where
+   it ran into the caption band and the repo card; right-aligned to the page's footer, which still
+   clipped both; the dark pill in the corner. Drawn in `ui-17`, with a knob for the dark one.
 
 **2. The two arrangements and the switch between them — ruled 2026-10-06; the switch moved to the header 2026-10-18; the status line made one control 2026-10-20.** The two
 arrangements are called "Dashboard" and "Public page" to the person; "personal page" is the
@@ -974,11 +986,12 @@ and 8, `ui-14` and `ui-15`: the masthead holds the name and the handle only, the
 has neither control. On the landing tour, ruled 2026-10-23: the header is Maya's in every scene, the switch, the
 status line and her handle, Public page marked through scene 3 and the pointer pressing Dashboard
 at scene 4; the tour's own controls, the dots, Sign in and "Make your own page", sit in a strip
-floating at the foot of the page in the arrows' style, the dots alone once the opening card is
-up. Drawn in `mockups/ui-17-tour-owner-header.html`, which replaces `ui-14` as the tour's drawing.
+floating in the bottom right corner of the page, light on the dark hills, the dots alone once the
+opening card is up (its place and color ruled 2026-10-24, item 1 point 10). Drawn in
+`mockups/ui-17-tour-owner-header.html`, which replaces `ui-14` as the tour's drawing.
 Rejected: the visitor's header through scene 3 swapped for Maya's at scene 4 (`ui-14`); two bars,
 the visitor's header over Maya's framed screen (`mockups/ui-18-tour-two-bars.html`); the swap
-given a cause, not drawn. Where exactly the strip sits is open (item 1 point 10).
+given a cause, not drawn.
 
 **3. The dashboard — ruled 2026-10-07 (the panes' layout waits on roadmap C9).** Working apps
 in panes, whole apps in the first version, run in full as the signed-in person. The points gone
@@ -1617,7 +1630,7 @@ items are drawn; the decisions log carries the dates.
 | § 1 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
 | Across every screen: the header | `ui-04-layout-d.html`; `ui-08-landing-tour.html` for the not-signed-in header | the header of each | `ui-01`'s header |
-| 1 Landing | `ui-17-tour-owner-header.html` (ruled 2026-10-23 under § 7 item 2, replacing `ui-14`; the strip's placement still to settle, item 1 point 10) | scenes 1 to 9 (`#s1` to `#s9`), moved by arrows; scene 9 is the opening card with its two doors, the text card and the two sign-in cards behind them; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
+| 1 Landing | `ui-17-tour-owner-header.html` (ruled 2026-10-23 under § 7 item 2, replacing `ui-14`; the strip's place and color ruled 2026-10-24, item 1 point 10) | scenes 1 to 9 (`#s1` to `#s9`), moved by arrows; scene 9 is the opening card with its two doors, the text card and the two sign-in cards behind them; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
 | 2 Sign-in | `ui-14-landing-picture-background.html` for the two cards; `ui-08-landing-tour.html` for the rest | `ui-14` scene 9, the two sign-in cards behind the doors; `ui-08` scene 9, `#signin`: `-back` for the returning visitor, `-2` to `-4` for the failures; scenes 10 and 11 (`#framing`, `#namekind`) after Continue; scene 12 (`#savedapp`) for the returning visitor's Continue | `ui-08` scene 9's card as the one card; `-skip`, the no-answer path; `ui-09` scenario G frames scene 9; step 2 of `ui-05` and `ui-06` reworded to match |
 | 3 The gallery, now arrange mode | `ui-13-dashboard-modes.html`, form A (see § 7 item 6) | situations 2, 4 and 5 | `ui-06` screen 3 and its Paths section; `ui-05` wireframe D2 |
 | 4 Workspace | `ui-04-layout-d.html` | the working page: columns, diagram, device toggle, lock, rows and columns of a view | `ui-03` layouts A to D (D chosen); `ui-01` five columns |
@@ -1647,7 +1660,7 @@ status line belong in the page's wizard header (item 2, 2026-10-18), drawn in `u
 
 | § 7 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
-| 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-17-tour-owner-header.html` for the landing and the opening card (points 1, 2, 4, 8, 9; `ui-14` and `ui-12` are its record; the strip's placement, point 10, still wanted); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob for the label's wording; scene 9 of `ui-12`; situations 3 and 4 of `ui-13` | |
+| 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-17-tour-owner-header.html` for the landing and the opening card (points 1, 2, 4, 8, 9 and 10; `ui-14` and `ui-12` are its record); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob for the label's wording; scene 9 of `ui-12`; situations 3 and 4 of `ui-13` | |
 | 2 The two arrangements and the switch | `ui-13-dashboard-modes.html` at desktop width (ruled as drawn 2026-10-19; the status popover 2026-10-20; the page in mockup 12's look, the picture background being `ui-14`'s); `ui-16-narrow-page.html` on a phone (ruled 2026-10-20); `ui-04-layout-d.html` for the way back's label | `ui-13` situations 1 and 2 with the Side control: the header with the switch and the status line on the dashboard side, the public side and the turned-off side, the status popover by the Side control's last button, the masthead with the name and handle only, the owner's public side as the visitor's page with the footer door; `ui-16` phones 1, 2, 4 and 5 for the phone header, 6 for the status sheet, 7 for the turned-off page. `ui-17` and `ui-15`, every scene, for the same header on the landing tour and over the library. Still wanted: the Way back knob | `ui-14`'s masthead switch and status line (2026-10-18), in every scene and the stranger's view; `ui-15` and `ui-16`'s mastheads likewise |
 | 3 The dashboard | `ui-13-dashboard-modes.html` at rest, in mockup 12's look; the layout of the panes is not ruled | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
 | 4 The public page | `ui-16-narrow-page.html` at phone width only; not drawn at desktop width beyond `ui-14`'s tour | phones 2 and 3, the owner's and the stranger's views | |
@@ -1687,5 +1700,5 @@ status line belong in the page's wizard header (item 2, 2026-10-18), drawn in `u
 | `ui-13-dashboard-modes.html` | the dashboard at rest and while arranging, in two forms: A, arranging in place with a shelf of what is not on the dashboard; B, a separate screen of tiles with a switch per page. Five situations: three apps at rest and arranging, one finished app, one unfinished app, a new person through the page door. Since 2026-10-18 the switch and its status line are in the wizard's header, and situations 1 and 2 show three sides: the dashboard, the owner's public page as the visitor sees it, and the public page turned off; since 2026-10-20 the status line opens the status popover, the switch, "Open my public page" and "Copy link" | form A current (§ 7 item 1 point 5, items 2, 3 and 6; ruled 2026-09-30, header redrawn 2026-10-18 and ruled 2026-10-19, the popover 2026-10-20); form B rejected; its library row in situation 5 is replaced by `ui-15` |
 | `ui-15-library.html` | the library under § 7 item 8: the way in as the last tile of the shelf's row; the library opening as a second deck above the row, the page drawing back further; each entry with a picture, the author, the permissions in plain words, where it can go, Collect and "Make my own copy", in two forms, A cards with everything on them and B a list with the chosen entry opened beside it; the first-time notice of § 1 item 21 drawn for the first time; the collected app's tile arriving on the shelf with the pin switch; the new person through the page door with the library already open | form B current (§ 7 item 8, ruled 2026-10-11); form A rejected; the questions its last note raised are § 7 item 17's; its masthead switch moved into the wizard's header (item 2, 2026-10-18; redrawn 2026-10-21) |
 | `ui-16-narrow-page.html` | the personal page below the phone breakpoint, seven phones: the dashboard at rest, the public page as the owner sees it and as a stranger sees it, an app opened alone, and the dashboard while arranging with the shelf as a sheet; one column of panes in placed order, each app laid out by its pane's width; mockup 14's page, look and background, mockup 13's arranging controls; since 2026-10-20 two more phones, the status sheet open and the public page turned off | current (§ 7 item 14, ruled 2026-10-14); its assumed-not-ruled list is item 14's; the switch and status line in the wizard's header since 2026-10-19, ruled 2026-10-20 as a segmented control with the status line opening the status sheet (item 14 point 4), phones 6 and 7 added for the sheet and the turned-off page; the second-row header rejected |
-| `ui-17-tour-owner-header.html` | `ui-14`'s tour drawn one other way for the question its redraw raised, whose header the tour shows: Maya's header in every scene, the switch, the status line and her handle, and the tour's own controls, the dots, Sign in and "Make your own page", in a strip floating at the bottom of the page in the arrows' style; the stranger's view unchanged | current (ruled 2026-10-23 under § 7 item 2), replacing `ui-14` as the landing; the strip's exact placement is open (item 1 point 10) and is to be worked out here |
+| `ui-17-tour-owner-header.html` | `ui-14`'s tour drawn one other way for the question its redraw raised, whose header the tour shows: Maya's header in every scene, the switch, the status line and her handle, and the tour's own controls, the dots, Sign in and "Make your own page", in a strip floating in the bottom right corner of the page, light, with a knob for the dark one first drawn; the stranger's view unchanged | current (ruled 2026-10-23 under § 7 item 2; the strip's place and color 2026-10-24, item 1 point 10), replacing `ui-14` as the landing; the centered and the dark strip rejected |
 | `ui-18-tour-two-bars.html` | `ui-14`'s tour drawn a third way for the same question: two bars, the visitor's own header across the top in every scene, the wizard's name, the dots, Sign in and "Make your own page", and Maya's whole screen framed and scaled down beneath it, her header with the switch, the status line and her handle over her page, a small "Maya's screen" label over the frame's corner (a knob turns it off); the arrows in the margins outside the frame; the stranger's view unchanged | rejected 2026-10-23 (§ 7 item 2); kept as the record of the choice |
