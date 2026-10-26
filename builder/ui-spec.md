@@ -1625,8 +1625,8 @@ builder's panel/dialog code; what each offers as a starting point.
 One row per item of § 1, giving the mockup that is current for it and the place on that page.
 A mockup named as replaced is kept for the record and is not to be built from. The second table
 reads the other way: each file in `mockups/`, what it holds, and what stands. That third table is
-the single ledger of each mockup's standing; the files stay where they are, never sorted into
-folders or renamed, since a verdict is per scene and the logs link the paths.
+the single ledger of each mockup's standing, in place of folders by standing, since a verdict is
+per scene and the logs link the paths; a mockup is not renamed without discussion (2026-10-25).
 `scripts/check-mockup-ledger.sh`, run from the accretion gate, holds the table to the files: every
 file has a row, every file a row names exists, a changed mockup's row changes with it, and every
 row the change could have touched is marked checked in the session's status-log entry. The
