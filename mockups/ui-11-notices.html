@@ -306,6 +306,7 @@ $('scn').onchange = e => { scn = e.target.value; i = 0; show(); };
 $('next').onclick = () => { i = Math.min(i + 1, SC[scn].length - 1); show(); };
 $('prev').onclick = () => { i = Math.max(i - 1, 0); show(); };
 $('markBtn').onclick = () => $('mark').classList.toggle('open');
+document.addEventListener('click', e => { if (!e.target.closest('#mark')) $('mark').classList.remove('open'); }); /* a popover closes on a click outside it (ruled 2026-10-26, every popover) */
 $('edge').onchange = e => document.body.classList.toggle('edge', e.target.checked);
 window.addEventListener('resize', show);
 /* #B2 opens scenario B at step 2 (for screenshots) */

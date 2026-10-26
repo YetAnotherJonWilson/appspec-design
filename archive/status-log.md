@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-26 — popovers close on an outside click; the three drawings reviewed
+
+The user looked at the 2026-10-25 drawings: `ui-15` scene 6 and `ui-04`'s Opened-from knob as
+drawn; `ui-13` situations 6 and 7 as drawn except the delete confirm's words, "its file and its
+deployed copy", which name things a person does not know, and the open question whether deleting
+an own app needs a stronger confirm than one inline button (§ 7 item 13 point 5 awaits the
+ruling). Ruled: every popover closes on a click anywhere outside it, recorded under § 1 item 21's
+header mark and applied to the three popovers drawn, `ui-04`'s Made-from mark, `ui-11`'s saved
+mark and `ui-13`'s status popover. Mockup rows: `ui-01` checked; `ui-03` checked; `ui-06`
+checked; `ui-15` checked; `ui-17` checked. On branch `page-drawings`. No data side.
+
 ### 2026-10-25 (later) — § 7 items 9, 11 and 13 drawn: the refused line, the copy and its mark, the shelf's two confirms
 
 The first of the remaining personal-page drawings (Appendix B's wanted list), the three that were

@@ -405,6 +405,7 @@ function render() {
   const t = $('tog'); t.onclick = () => { if (sit === 1) sit = 2; else if (sit === 2) sit = 1; render(); };
   const m = $('mode'); if (m) { m.querySelector('.md').onclick = () => { side = 'dash'; render(); }; m.querySelector('.mp').onclick = () => { if (side === 'dash') side = 'pub'; render(); }; }
   const st = $('stat'); if (st) { st.onclick = e => { if (e.target.closest('.pop')) return; pop = !pop; render(); }; }
+  if (!document.body.dataset.outside) { document.body.dataset.outside = 1; document.addEventListener('click', e => { if (pop && !e.target.closest('#stat, #popb')) { pop = false; render(); } }); } /* a popover closes on a click outside it (ruled 2026-10-26, every popover) */
   $('popb').classList.toggle('cur', pop);
   $('which').textContent = `form ${form}, situation ${sit}, ${SIDES.find(x => x[0] === side)[1].toLowerCase()}: ${say}` + (sit <= 2 ? ' · the header button switches between 1 and 2; the header switch changes side' : '');
   document.querySelectorAll('#forms .btn').forEach((b, i) => b.classList.toggle('cur', FORMS[i][0] === form));

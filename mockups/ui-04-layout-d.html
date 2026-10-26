@@ -819,6 +819,7 @@ setDlg('components'); setFlow('dialog'); refreshIncomplete(); renderBand();
   document.querySelectorAll('input[name="back"]').forEach(function(r){ r.addEventListener('change', function(){ document.body.dataset.back = r.value; }); });
   document.querySelectorAll('input[name="origin"]').forEach(function(r){ r.addEventListener('change', function(){ document.body.dataset.origin = r.value; document.getElementById('omark').classList.remove('open'); if (r.value === 'copy') setFlow('manual'); }); });
   document.getElementById('omarkBtn').addEventListener('click', function(){ document.getElementById('omark').classList.toggle('open'); });
+  document.addEventListener('click', function(e){ if (!e.target.closest('#omark')) document.getElementById('omark').classList.remove('open'); }); /* a popover closes on a click outside it (ruled 2026-10-26, every popover) */
   if (/^#copy/.test(location.hash)) { const r = document.querySelector('input[name="origin"][value="copy"]'); r.checked = true; r.dispatchEvent(new Event('change')); if (location.hash === '#copy-pop') document.getElementById('omark').classList.add('open'); }
 </script>
 </body>
