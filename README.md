@@ -12,14 +12,15 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-10-25._
 
-**Next action:** the other wanted drawings for the personal page (`builder/ui-spec.md` Appendix B,
-§ 7 items 9 to 18) or the user's close of § 7. Then §§ 2 to 5. The landing tour is ruled;
-`mockups/ui-17-tour-owner-header.html` is the landing as it stands.
+**Next action:** the user's look at the three personal-page drawings made 2026-10-25 (§ 7 items
+9, 11 and 13: `mockups/ui-13-dashboard-modes.html` situations 6 and 7, `ui-15-library.html` scene 6,
+`ui-04-layout-d.html`'s Opened-from knob), then the five drawings still wanted (`builder/ui-spec.md`
+Appendix B: items 4, 5, 15, 17 and 18) or the user's close of § 7. Then §§ 2 to 5. The landing
+tour is ruled; `mockups/ui-17-tour-owner-header.html` is the landing as it stands.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Awaiting the user's merge: branch `mockup-ledger` (Appendix B's cleanup pass,
-`scripts/check-mockup-ledger.sh` wired into the accretion check, this README, the status log).
-Example-run state: `examples/queue.md` *Next up*.
+no task is `walled`. Awaiting the user's merge: branch `page-drawings` (the three drawings, the
+spec's Appendix B, this README, the status log). Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5

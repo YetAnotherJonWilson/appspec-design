@@ -51,6 +51,15 @@
   body[data-back="page"] .hdr .back .lbl::before { content: 'Page'; }
   .hdr .name { font-weight: 600; font-size: 0.95rem; }
   .hdr .name small { color: var(--color-text-3); font-weight: 400; margin-left: var(--space-2); }
+  /* § 7 item 11 (ruled 2026-10-13): a copy made from someone else's document carries its origin as a header mark, § 1 item 21's element for the standing state of the app; the source document and version in its popover */
+  .omark { display: none; position: relative; }
+  body[data-origin="copy"] .omark { display: inline-block; }
+  .omark > button { background: none; border: none; color: var(--color-text-3); font-size: var(--font-size-xs); cursor: pointer; padding: 0.1rem 0.4rem; border-radius: var(--radius-sm); }
+  .omark > button:hover { background: var(--color-elevated); color: var(--color-text-2); }
+  .omark .pop { display: none; position: absolute; top: 1.6rem; left: 0; width: 340px; background: var(--color-elevated); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 0.6rem 0.75rem; font-size: var(--font-size-sm); color: var(--color-text-2); z-index: 9; line-height: 1.45; }
+  .omark.open .pop { display: block; }
+  .omark .pop b { color: var(--color-text); font-weight: 600; }
+  .omark .pop .src { font-family: ui-monospace, Menlo, monospace; font-size: var(--font-size-xs); color: var(--color-text-3); margin: 0.3rem 0; word-break: break-all; }
   .hdr .spacer { flex: 1; }
   .btn { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2);
     padding: 0.35rem 0.8rem; border-radius: 5px; font-size: var(--font-size-sm); cursor: pointer; }
@@ -268,7 +277,7 @@
   .incomplete b { color: var(--color-warn); font-weight: 600; }
 </style>
 </head>
-<body data-flow="dialog" data-back="mypage">
+<body data-flow="dialog" data-back="mypage" data-origin="none">
 
 <div class="knobs">
   <span><b>Mockup 04 — layout D, detailed.</b> <small>Round five ruled 2026-09-15. Same grocery-list app as the wireframes. The header's handle is the wizard user; the diagram's containers are named for whose data they hold.</small></span>
@@ -277,11 +286,15 @@
     <label><input type="radio" name="flow" value="paused"> paused (click an item → lines)</label>
     <label><input type="radio" name="flow" value="manual"> manual (drag tiles, edit layout)</label></span>
   <span><small><b>Deleting (item 18, ruled 2026-09-24):</b> in paused or manual, hover any item for its ×; every deletion asks first and names what it leaves incomplete; only the item goes, except that a requirement goes with its last answer; what is left pointing at it gets the mark. The first answer has no ×. <button class="btn" id="resetBtn" style="padding:0 0.4rem;font-size:0.7rem">reset</button></small></span>
-  <span><b>Way back (§ 7 item 1 point 3, ruled 2026-09-29: left, always to the dashboard, no confirm; the label a stand-in until item 2 names the dashboard)</b>
+  <span><b>Way back (§ 7 item 1 point 3, ruled 2026-09-29: left, always to the dashboard, no confirm; the label "Dashboard" ruled 2026-10-06 under item 2; the other three kept as the record)</b>
     <label><input type="radio" name="back" value="mypage" checked> ← Dashboard</label>
     <label><input type="radio" name="back" value="handle"> ← jon.bsky.social</label>
     <label><input type="radio" name="back" value="page"> ← Page</label>
     <label><input type="radio" name="back" value="arrow"> ← alone</label></span>
+  <span><b>Opened from (§ 7 item 11, ruled 2026-10-13)</b>
+    <label><input type="radio" name="origin" value="none" checked> an app of jon's own</label>
+    <label><input type="radio" name="origin" value="copy"> a copy made from Sam's Grocery list: the manual workflow, no card, the "Made from" mark beside the name (click it for the popover)</label>
+    <small>The map is this file's, so its unfinished items keep their marks; a copy of a published document would have none and Generate enabled.</small></span>
   <span><b>Dialog is about</b>
     <label><input type="radio" name="dlg" value="requirements"> a requirement</label>
     <label><input type="radio" name="dlg" value="components" checked> a component</label>
@@ -292,6 +305,10 @@
 <header class="hdr">
   <a class="back" href="#" title="Back to your page"><span class="arr">&#8592;</span><span class="lbl"></span></a><span class="sep">/</span>
   <div class="name">Grocery List <small>grocery.appspec.json</small></div>
+  <span class="omark" id="omark"><button id="omarkBtn" title="Where this app came from">Made from @sam.example.social</button>
+    <div class="pop"><b>Made from Sam Okafor's Grocery list</b><div>@sam.example.social · version 4, published 2026-10-02</div>
+      <div class="src">at://did:plc:…sam/app.appspec.document/3kx2…</div>
+      <div>Your copy follows nobody: what Sam changes later doesn't reach it. It uses Sam's published data types, so records you saved with the collected app still read here.</div></div></span>
   <span class="mode">workflow: <span id="modeLbl">dialog</span><button class="reenter" id="resumeBtn" title="Return to the dialog exactly where it was">Resume</button><button class="reenter" id="toDialogBtn" title="Let the wizard pick up from the AppSpec as it stands">Switch to dialog workflow</button></span>
   <div class="spacer"></div>
   <button class="btn" title="signed in as jon.bsky.social">jon.bsky.social</button>
@@ -800,6 +817,9 @@ setDlg('components'); setFlow('dialog'); refreshIncomplete(); renderBand();
 </script>
 <script>
   document.querySelectorAll('input[name="back"]').forEach(function(r){ r.addEventListener('change', function(){ document.body.dataset.back = r.value; }); });
+  document.querySelectorAll('input[name="origin"]').forEach(function(r){ r.addEventListener('change', function(){ document.body.dataset.origin = r.value; document.getElementById('omark').classList.remove('open'); if (r.value === 'copy') setFlow('manual'); }); });
+  document.getElementById('omarkBtn').addEventListener('click', function(){ document.getElementById('omark').classList.toggle('open'); });
+  if (/^#copy/.test(location.hash)) { const r = document.querySelector('input[name="origin"][value="copy"]'); r.checked = true; r.dispatchEvent(new Event('change')); if (location.hash === '#copy-pop') document.getElementById('omark').classList.add('open'); }
 </script>
 </body>
 </html>

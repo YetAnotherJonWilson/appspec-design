@@ -183,6 +183,18 @@
   .tl .ac { margin-top: auto; display: flex; gap: 10px; align-items: center; }
   .tl .ac .lk { color: var(--sel); font-size: 0.68rem; cursor: pointer; }
   .tl .ac .x { margin-left: auto; color: var(--ink-3); cursor: pointer; }
+  /* added 2026-10-25: the collected tile's pin switch (mockup 15's), and the inline confirm the shelf × asks, in the tile's place (§ 7 item 13) */
+  .pin { display: inline-flex; align-items: center; gap: 5px; font-size: 0.64rem; color: var(--ink-3); margin-top: 2px; }
+  .pin i { width: 20px; height: 11px; border-radius: 6px; border: 1px solid var(--line-2); position: relative; display: inline-block; }
+  .pin i::after { content: ''; position: absolute; top: 1px; left: 1px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
+  .tl.cf { width: 318px; border-color: #e0b050; background: var(--fill-2); }
+  .tl.cf .s { color: var(--ink); font-size: 0.72rem; line-height: 1.4; }
+  .tl.cf .s b { font-weight: 600; }
+  .btn.warn { border-color: #e0b050; color: #e0b050; }
+  /* added 2026-10-25: a note on a running pane, in the page's own look (§ 7 item 9 point 5), in item 15's shape: the name, one sentence, one action */
+  .pnote { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; font-family: var(--sans); font-size: 11.5px; line-height: 1.35; color: var(--p-ink); background: var(--p-tint); border-left: 3px solid var(--p-accent); padding: 7px 10px; margin-bottom: 14px; }
+  .pnote b { font-weight: 600; }
+  .pnote .abtn { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--p-paper); background: var(--p-ink); padding: 4px 8px; white-space: nowrap; cursor: pointer; }
 
   /* ---- form B: a separate screen of tiles ---- */
   .gal { position: absolute; inset: 44px 0 0 0; background: var(--bg); padding: 26px 48px; color: var(--ink); }
@@ -221,11 +233,14 @@
   <p><b>Redrawn 2026-10-18 (§ 7 item 2): the Dashboard / Public page switch and its status line moved from the page's masthead into the wizard's header.</b> The masthead holds the name and the handle only, the same to everyone.
   The <em>Side</em> control below shows the header on each side, in situations 1 and 2: the dashboard, the public page as the owner sees it (the visitor's page in viewer mode, footer door included), and the public page turned off;
   its last button opens the status popover (ruled 2026-10-20), which the status line itself also opens.</p>
+  <p><b>Added 2026-10-25: situations 6 and 7, form A only.</b> Situation 6 draws the copy a person made of a collected app beside the original on the shelf (§ 7 item 11, ruled 2026-10-13), and, through the <em>Confirm</em> control, the two inline confirms the shelf × asks (item 13, ruled 2026-10-14).
+  Situation 7 draws a collected app whose author's latest version asks a permission the person has not granted (item 9 point 5, ruled 2026-10-12). The words are first drafts except the two confirm sentences, which are item 13's.</p>
 </div>
 
 <div class="ctl"><span class="lb">Form</span><span id="forms"></span></div>
 <div class="ctl"><span class="lb">Situation</span><span id="sits"></span></div>
 <div class="ctl"><span class="lb">Side</span><span id="sides"></span></div>
+<div class="ctl"><span class="lb">Confirm</span><span id="cfs"></span></div>
 <div class="screen" id="scr"></div>
 <div class="ctl"><span id="which"></span></div>
 
@@ -247,6 +262,9 @@
   4 One app, not finished: an app cannot run on the page until it has been built (§ 7 item 16, "What Generate means"), so the dashboard has nothing to show. Drawn as opening straight into arranging, the app's
   tile saying what is left and offering "Continue in builder".
   5 First time, through the page door: no apps at all; arranging opens with the library open, as ruled 2026-09-28.</div>
+<div class="notes"><b>Situation 6, a copy beside its original (added 2026-10-25).</b> Maya pressed "Make my own copy" on the collected Upcoming shows and came back from the builder. The copy's tile sits at the front of the shelf, most recently changed first, reading "yours · made from @tomas.example.social" with Edit in builder and a ×; the collected original stays beside it with "by @tomas.example.social", the pin switch and "Make my own copy". The origin line is what keeps the two tiles apart, as the ruling says; nothing is swapped or removed.
+  <b>The Confirm control</b> shows what the shelf × asks, in the tile's own place, the tile widening to hold the sentence (§ 1 item 21's inline confirm): on the collected tile, "Removes Upcoming shows from your apps. Your records stay on your server; collect it again to see them." with Remove / Keep; on an own tile, "Deletes Reading log for good, its file and its deployed copy. Records made with it stay on your server." with Delete / Keep. The × on a page bar asks nothing. Assumed, not ruled: the confirm in the tile's place rather than under it; the tile widening; the warning color on the border and the word.</div>
+<div class="notes"><b>Situation 7, a collected app needs a new permission (added 2026-10-25).</b> At rest. Tomás regenerated Upcoming shows with a permission Maya's grant does not cover. The pane runs as before and carries a note above the app, in the page's own look rather than the wizard's dark chrome, since there is no bar at rest: the app's name, one sentence, and one button, "Review and allow", which opens the server's consent window (not drawn; the server draws it). The note follows item 15's shape for a pane that cannot run, so a person meets one shape of pane note. Assumed, not ruled: the note's place above the app inside the pane; its words; the button's label.</div>
 <div class="notes"><b>Ruled as drawn 2026-10-19 (§ 7 items 2 and 6; the rest was ruled under items 6, 12 and 13 before).</b> In the header: the switch sits just right of the wizard's name, parted from it by a thin rule, with the status line after it rather than under it; the underline is the wizard's accent, not the page's;
   the turned-off page's control reads "Turn on my public page". Superseded 2026-10-20: the ↗ in the status line and "turn off" as a dim word after it; the status line is now one control, ending in ›, that opens the status popover with the Public page switch, "Open my public page" and "Copy link", the same three rows as the phone's sheet in mockup 16.
   Arranging on the public side: the shelf reads "Not on your public page" and holds Habits with the note that private data cannot go there, the drop refused rather than the tile hidden.
@@ -257,8 +275,9 @@
 <script>
 const $ = id => document.getElementById(id);
 const FORMS = [['A', 'A · arranging in place, with a shelf'], ['B', 'B · a separate screen of tiles (rejected)']];
-const SITS = ['1 At rest, three apps', '2 Arranging, three apps', '3 At rest, one finished app', '4 One app, not finished', '5 First time, through the page door'];
-let form = 'A', sit = 1, side = 'dash', pop = false;
+const SITS = ['1 At rest, three apps', '2 Arranging, three apps', '3 At rest, one finished app', '4 One app, not finished', '5 First time, through the page door', '6 A copy beside its original; the shelf × asks', '7 A collected app needs a new permission'];
+let form = 'A', sit = 1, side = 'dash', pop = false, cf = 'none';
+const CFS = [['rm', 'the collected tile\'s ×: Remove / Keep'], ['del', 'an own tile\'s ×: Delete / Keep']];
 const SIDES = [['dash', 'Dashboard'], ['pub', 'Public page, the owner looking'], ['off', 'Public page, turned off']];
 
 const bands = `<section class="bands">
@@ -326,6 +345,13 @@ function shelf(tiles, libOpen) {
 }
 const tReading = `<div class="tl"><div class="nm"><span class="grip">⋮⋮</span>Reading log</div><div class="mt">yours · on the public page only</div><div class="ac"><span class="lk">Edit in builder</span><span class="x" title="Delete this app">×</span></div></div>`;
 const tHabits = `<div class="tl"><div class="nm">Habits</div><div class="mt warn">private · can't go on the public page</div><div class="mt">it stays on your dashboard</div><div class="ac"><span class="lk">Edit in builder</span><span class="x" title="Delete this app">×</span></div></div>`;
+/* situation 6: the copy, the collected original, and the two confirms in a tile's place (§ 7 items 11 and 13) */
+const tCopy = `<div class="tl"><div class="nm"><span class="grip">⋮⋮</span>Upcoming shows</div><div class="mt">yours · made from @tomas.example.social</div><div class="ac"><span class="lk">Edit in builder</span><span class="x" title="Delete this app">×</span></div></div>`;
+const tShows = `<div class="tl"><div class="nm"><span class="grip">⋮⋮</span>Upcoming shows</div><div class="mt">by @tomas.example.social</div><div class="mt"><span class="pin"><i></i>stay on this version</span></div><div class="ac"><span class="lk">Make my own copy</span><span class="x" title="Remove from your apps">×</span></div></div>`;
+const cfRemove = `<div class="tl cf"><div class="s">Removes <b>Upcoming shows</b> from your apps. Your records stay on your server; collect it again to see them.</div><div class="ac"><span class="btn sm warn">Remove</span><span class="btn sm">Keep</span></div></div>`;
+const cfDelete = `<div class="tl cf"><div class="s">Deletes <b>Reading log</b> for good, its file and its deployed copy. Records made with it stay on your server.</div><div class="ac"><span class="btn sm warn">Delete</span><span class="btn sm">Keep</span></div></div>`;
+/* situation 7: the pane's note when the author's latest version asks more than the grant covers (§ 7 item 9 point 5) */
+const showsNote = shows.replace('<div class="box">', `<div class="pnote"><span><b>Upcoming shows</b> needs a new permission since the author's last update; it runs as before until you allow it.</span><span class="abtn">Review and allow</span></div><div class="box">`);
 const tUnfinished = `<div class="tl"><div class="nm">Favorite bands</div><div class="mt warn">not finished · 3 things left</div><div class="mt">it can go on your page once it is built</div><div class="ac"><span class="lk">Continue in builder</span><span class="x" title="Delete this app">×</span></div></div>`;
 
 /* form B's tiles */
@@ -346,6 +372,8 @@ function gallery(tiles, libOpen) {
 
 function render() {
   const scr = $('scr'); let html, arranging = false, say;
+  if (sit >= 6) form = 'A';
+  if (sit !== 6) cf = 'none';
   if (form === 'B' || sit > 2) side = 'dash';
   if (form === 'B' || sit > 2) pop = false;
   const three = spread(bands + habits + shows), one = spread(bands, '5.2fr 6.8fr'), pubThree = spread(bands + reading + shows);
@@ -362,6 +390,11 @@ function render() {
     if (sit === 2 && side === 'off') { arranging = true; html = page(offBody) + shelf(tHabits); say = 'arranging a public page that is off: it can be arranged before it is turned on'; }
     if (sit === 4) { arranging = true; html = page(empty('Nothing is running here yet.', 'Your one app is not finished. Once it is built it can go on your page.')) + shelf(tUnfinished); say = 'nothing can run, so the dashboard opens already arranging'; }
     if (sit === 5) { arranging = true; html = page(empty('Your page is empty.', 'Add an app from the library below, or make one of your own.')) + shelf('', true); say = 'a new person through the page door: arranging, the library open'; }
+    if (sit === 6) { arranging = true; html = page(spread(bands + habits, '5.2fr 6.8fr')) + shelf(tCopy + (cf === 'rm' ? cfRemove : tShows) + (cf === 'del' ? cfDelete : tReading));
+      say = cf === 'rm' ? 'the × on the collected tile: the inline confirm in its place, Remove / Keep, the sentence saying what goes and what stays'
+          : cf === 'del' ? 'the × on an own tile: Delete / Keep, the sentence naming the file and the deployed copy'
+          : 'arranging: the copy Maya made of Upcoming shows at the front of the shelf with its origin, the collected original beside it with its pin switch; the Confirm control shows what each × asks'; }
+    if (sit === 7) { html = page(spread(bands + habits + showsNote)); say = 'at rest: the author\'s latest version of Upcoming shows asks a permission Maya has not granted; the pane says so in the page\'s look and runs as before; the button opens the server\'s consent window'; }
   } else {
     if (sit === 2) { arranging = true; html = gallery(gtile('Favorite bands', 'yours', 1, 1, true) + gtile('Habits', 'yours · private data', 1, -1, true) + gtile('Reading log', 'yours', 0, 1, true) + gtile('Upcoming shows', 'by @tomas.example.social', 1, 1, false)); say = 'the separate screen: one tile per app, a switch for each page'; }
     if (sit === 4) { arranging = true; html = gallery(gtile('Favorite bands', '', -1, -1, true, 'not finished · 3 things left')); say = 'nothing can run, so this screen opens in place of an empty dashboard'; }
@@ -376,14 +409,16 @@ function render() {
   $('which').textContent = `form ${form}, situation ${sit}, ${SIDES.find(x => x[0] === side)[1].toLowerCase()}: ${say}` + (sit <= 2 ? ' · the header button switches between 1 and 2; the header switch changes side' : '');
   document.querySelectorAll('#forms .btn').forEach((b, i) => b.classList.toggle('cur', FORMS[i][0] === form));
   document.querySelectorAll('#sits .btn').forEach((b, i) => b.classList.toggle('cur', i + 1 === sit));
-  document.querySelectorAll('#sides .btn').forEach((b, i) => { b.classList.toggle('cur', SIDES[i][0] === side); b.classList.toggle('ghost', form === 'B' || sit > 2); });
-  history.replaceState(null, '', '#' + form.toLowerCase() + sit + (side === 'dash' ? '' : '-' + side) + (pop ? '-pop' : ''));
+  document.querySelectorAll('#sides .btn').forEach((b, i) => { if (!SIDES[i]) return; b.classList.toggle('cur', SIDES[i][0] === side); b.classList.toggle('ghost', form === 'B' || sit > 2); });
+  document.querySelectorAll('#cfs .btn').forEach((b, i) => { b.classList.toggle('cur', CFS[i][0] === cf); b.classList.toggle('ghost', sit !== 6); });
+  history.replaceState(null, '', '#' + form.toLowerCase() + sit + (side === 'dash' ? '' : '-' + side) + (pop ? '-pop' : '') + (cf === 'none' ? '' : '-' + cf));
 }
+CFS.forEach(x => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = x[1]; b.onclick = () => { sit = 6; cf = cf === x[0] ? 'none' : x[0]; render(); }; $('cfs').appendChild(b); $('cfs').append(' '); });
 SIDES.forEach(x => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = x[1]; b.onclick = () => { side = x[0]; render(); }; $('sides').appendChild(b); $('sides').append(' '); });
 { const b = document.createElement('span'); b.className = 'btn sm'; b.id = 'popb'; b.textContent = 'the status popover, open'; b.onclick = () => { pop = !pop; render(); }; $('sides').appendChild(b); }
 FORMS.forEach(f => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = f[1]; b.onclick = () => { form = f[0]; render(); }; $('forms').appendChild(b); $('forms').append(' '); });
 SITS.forEach((s, i) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = s; b.onclick = () => { sit = i + 1; render(); }; $('sits').appendChild(b); $('sits').append(' '); });
-const h = location.hash.match(/^#([ab])([1-5])(?:-(pub|off))?(-pop)?$/); if (h) { form = h[1].toUpperCase(); sit = +h[2]; if (h[3]) side = h[3]; pop = !!h[4]; }
+const h = location.hash.match(/^#([ab])([1-7])(?:-(pub|off))?(-pop)?(?:-(rm|del))?$/); if (h) { form = h[1].toUpperCase(); sit = +h[2]; if (h[3]) side = h[3]; pop = !!h[4]; if (h[5]) cf = h[5]; }
 render();
 </script>
 </body>

@@ -197,6 +197,10 @@
   .det .ac { display: flex; gap: 14px; align-items: center; margin-top: 12px; }
   .det .ac .lk { color: var(--sel); font-size: 0.74rem; cursor: pointer; }
   .det .ac .have { color: var(--ok); font-size: 0.78rem; }
+  /* added 2026-10-25: the line under Collect after the server's consent was refused (§ 7 item 9 point 4) */
+  .refused { color: var(--warn); font-size: 0.72rem; line-height: 1.4; margin-top: 8px; }
+  .en .refused { font-size: 0.66rem; margin-top: 4px; }
+  .en.chosen { height: auto; min-height: 256px; }
 
   /* the first-time notice, § 1 item 21's eighth element, drawn for the first time */
   .veil { position: absolute; inset: 0; background: rgba(5,5,10,0.62); z-index: 20; display: flex; align-items: center; justify-content: center; }
@@ -213,7 +217,8 @@
   arrange mode only, through the way in fixed at the end of the shelf, or already open on arrival through the page door (ruled 2026-10-10); an entry shows, before collecting, the author,
   a picture, the permissions the app will ask for, and whether it can run in viewer mode (ruled the same day); the first collection shows a first-time notice with Collect and Not now
   (ruled the same day); collecting puts the app in the pool, from which it is placed (item 6). Maya's dashboard and shelf are mockup 13's; the library entries are invented examples;
-  every word is a first draft. Two forms for the entries, five scenes. Redrawn 2026-10-21 (item 2, ruled 2026-10-18 and 2026-10-20): the Dashboard / Public page switch and its status line are in the wizard's header, as mockup 13 draws them, and the masthead holds the name and the handle only.</p>
+  every word is a first draft. Two forms for the entries, five scenes. Redrawn 2026-10-21 (item 2, ruled 2026-10-18 and 2026-10-20): the Dashboard / Public page switch and its status line are in the wizard's header, as mockup 13 draws them, and the masthead holds the name and the handle only.
+  Scene 6 added 2026-10-25 (§ 7 item 9 point 4, ruled 2026-10-12): Collect refused, the line under Collect.</p>
 </div>
 
 <div class="ctl"><span class="lb">Form</span><span id="forms"></span></div>
@@ -234,6 +239,7 @@
   comes over the dimmed screen: a small card, a heading, the two ruled sentences, Collect and Not now; nothing happens until one is pressed. Scene 4: after Collect, the Grocery list's
   tile arrives at the front of the shelf's row (most recently changed first, item 6 point 3) with the author's handle, the pin switch (item 10) and "Make my own copy", and the library
   entry now reads "In your apps". The library stays open, since she may want another.</div>
+<div class="notes"><b>Scene 6, Collect refused (added 2026-10-25).</b> Maya pressed Collect, the server's consent window opened (not drawn; the server draws it, § 7 item 9 point 3), and she pressed Deny or closed it. The app is not in her apps: the entry stays open, one line under Collect says the permission was not granted, and Collect can be pressed again. Nothing arrives on the shelf and the library stays open. Assumed, not ruled: the line's words; the warning color.</div>
 <div class="notes"><b>Assumed in the drawing when first made, each confirmed 2026-10-11 except where § 7 item 17 now holds the question.</b> The way in is a tile, not a button in the shelf's heading. The deck rises above the row rather than
   replacing it. The picture is of the app as it looks on the author's own page; where it comes from, the author's choice or taken by the wizard at Generate, is not said. Permissions are
   worded by the wizard from the AppSpec, not written by the author. The first-time notice's heading names the act and the app, "Collecting Grocery list"; the ruling gave the sentences
@@ -243,8 +249,9 @@
 <script>
 const $ = id => document.getElementById(id);
 const FORMS = [['A', 'A · entries as cards, everything on the card'], ['B', 'B · a list, the chosen entry opened beside it']];
-const SITS = ['1 The shelf, the way in at its end', '2 The library open', '3 Collecting: the first-time notice', '4 Collected: the tile arrives on the shelf', '5 First time, through the page door'];
-let form = 'B', sit = 1;
+const SITS = ['1 The shelf, the way in at its end', '2 The library open', '3 Collecting: the first-time notice', '4 Collected: the tile arrives on the shelf', '5 First time, through the page door', '6 Collect refused: the line under Collect'];
+let form = 'B', sit = 1, refused = false;
+const ref = e => refused && e.name === 'Grocery list' ? '<div class="refused">The permission wasn\'t granted, so the app wasn\'t collected. Collect asks again.</div>' : '';
 
 /* Maya's dashboard behind, arranging */
 const bands = `<section class="bands">
@@ -299,7 +306,7 @@ const haveOf = (e, had) => e.have || (had && e.name === 'Grocery list');
 function cards(had, chosen) {
   return `<div class="cards">${LIB.map(e => `<div class="en${chosen === e.name ? ' chosen' : ''}">${pic(e)}<div class="nm">${e.name}</div><div class="by">by <b>${e.who}</b> ${e.by}</div>
     <ul>${e.perms.map(p => `<li>${p}</li>`).join('')}</ul>${where(e)}
-    <div class="ac">${haveOf(e, had) ? '<span class="have">✓ In your apps</span>' : '<span class="btn sm">Collect</span>'}<span class="lk">Make my own copy</span></div></div>`).join('')}</div>`;
+    <div class="ac">${haveOf(e, had) ? '<span class="have">✓ In your apps</span>' : '<span class="btn sm">Collect</span>'}<span class="lk">Make my own copy</span></div>${ref(e)}</div>`).join('')}</div>`;
 }
 function split(had, chosen) {
   const cur = LIB.find(e => e.name === (chosen || 'Grocery list'));
@@ -308,7 +315,7 @@ function split(had, chosen) {
     <div class="det">${pic(cur, true)}<div><h3>${cur.name}</h3><div class="by">by <b>${cur.who}</b> · ${cur.by}</div>
       <h4>What it will ask for</h4><ul>${cur.perms.map(p => `<li>${p}</li>`).join('')}</ul>
       <h4>Where it can go</h4>${where(cur)}
-      <div class="ac">${haveOf(cur, had) ? '<span class="have">✓ In your apps</span>' : '<span class="btn go sm">Collect</span>'}<span class="lk">Make my own copy</span></div></div></div></div>`;
+      <div class="ac">${haveOf(cur, had) ? '<span class="have">✓ In your apps</span>' : '<span class="btn go sm">Collect</span>'}<span class="lk">Make my own copy</span></div>${ref(cur)}</div></div></div>`;
 }
 function library(had, chosen) {
   return `<div class="lib"><div class="lh"><b>The library</b><span>apps other people have made · each runs on your own data</span><span class="sp"></span><span class="find">Search the library…</span><span class="close">Close<b>×</b></span></div>
@@ -329,6 +336,8 @@ const notice = `<div class="veil"><div class="ftn"><h3>Collecting Grocery list</
 
 function render() {
   const scr = $('scr'); let html, open = true, say;
+  refused = sit === 6;
+  if (sit === 6) { html = page(three) + shelf(tReading, true, false, 'Grocery list'); say = 'Deny pressed in the server\'s consent window, or the window closed: the entry still open, one line under Collect, Collect pressable again; nothing on the shelf'; }
   if (sit === 1) { open = false; html = page(three) + shelf(tReading, false); say = 'arranging, the library closed: the way in is the last tile of the shelf\'s row'; }
   if (sit === 2) { html = page(three) + shelf(tReading, true); say = 'the library open: the shelf has grown upward, the row still at the bottom; Upcoming shows is already hers'; }
   if (sit === 3) { html = page(three) + shelf(tReading, true, false, 'Grocery list') + notice; say = 'Collect pressed for the first time: the first-time notice over the dimmed screen, nothing collected until Collect is pressed again'; }
@@ -346,7 +355,7 @@ function render() {
 }
 FORMS.forEach(f => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = f[1]; b.onclick = () => { form = f[0]; render(); }; $('forms').appendChild(b); $('forms').append(' '); });
 SITS.forEach((s, i) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = s; b.onclick = () => { sit = i + 1; render(); }; $('sits').appendChild(b); $('sits').append(' '); });
-const h = location.hash.match(/^#([ab])([1-5])$/); if (h) { form = h[1].toUpperCase(); sit = +h[2]; }
+const h = location.hash.match(/^#([ab])([1-6])$/); if (h) { form = h[1].toUpperCase(); sit = +h[2]; }
 render();
 </script>
 </body>

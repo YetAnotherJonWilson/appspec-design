@@ -56,6 +56,30 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-25 (later) — § 7 items 9, 11 and 13 drawn: the refused line, the copy and its mark, the shelf's two confirms
+
+The first of the remaining personal-page drawings (Appendix B's wanted list), the three that were
+small additions to existing mockups. `ui-15` scene 6 (`#b6`): Collect refused in the server's
+consent window, the entry still open, one line under Collect, Collect pressable again (item 9
+point 4). `ui-13` situation 6 (`#a6`): the copy Maya made of a collected app at the front of the
+shelf, "yours · made from @tomas…" on its tile, the collected original beside it with its pin
+switch (item 11); the new Confirm control (`#a6-rm`, `#a6-del`) shows the inline confirm in the
+tile's place with item 13's two ruled sentences, Remove / Keep and Delete / Keep. `ui-13`
+situation 7 (`#a7`): a collected app whose author's latest version asks more than the grant
+covers, a note above the running app in the page's look with one button, "Review and allow",
+in item 15's pane-note shape (item 9 point 5). `ui-04`: an Opened-from knob (`#copy`,
+`#copy-pop`) puts the builder in the manual workflow with no card and the "Made from
+@sam.example.social" mark beside the app name, its popover holding the source document, the
+version and that the copy follows nobody (item 11); the Way back knob now records "Dashboard" as
+ruled 2026-10-06 and the other three wordings as the record. Assumed, not ruled, each noted in
+the mockup: the confirm in the tile's place and the tile widening; the pane note's place, words
+and button label; the refused line's words. Fixed in passing: `ui-13`'s render loop threw at its
+end since the popover button joined the Side row (2026-10-20), so the state after it never
+applied. Spec: item 9 point 4's "not drawn yet" dropped; Appendix B's wanted list is now items 4,
+5, 15, 17 and 18; rows 1, 9, 11, 13 and the `ui-04`, `ui-13`, `ui-15` rows updated. Mockup rows:
+`ui-17` checked; `ui-01` checked; `ui-03` checked; `ui-06` checked. On branch `page-drawings` for the user's merge, with the README and this log.
+No data side.
+
 ### 2026-10-25 — Appendix B made the mockups' single ledger; the mockup-ledger gate added
 
 The user proposed sorting `mockups/` into folders by standing. Found: Appendix B's third table
@@ -69,8 +93,9 @@ the § 7 intro, the `ui-06` and `ui-12` rows). New: `scripts/check-mockup-ledger
 accretion check, silent unless a mockup or a row changed: every file has a row, every named file
 exists, a changed mockup's row changes, and the rows a change could have touched are marked
 checked here. Mockup rows: `look-a-editorial` checked; `ui-05` checked; `ui-07` checked; `ui-09`
-checked; `ui-13` checked; `ui-14` checked; `ui-17` checked. On branch `mockup-ledger` for the
-user's merge, since it changes the gate. No data side; flow, schema and example-run state untouched.
+checked; `ui-13` checked; `ui-14` checked; `ui-17` checked. Done on branch `mockup-ledger`, since
+it changes the gate; the user merged it the same day. No data side; flow, schema and example-run
+state untouched.
 
 ### 2026-10-24 — the tour's strip placed and made light; scene 2's caption dropped
 
