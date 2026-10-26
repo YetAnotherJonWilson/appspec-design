@@ -60,9 +60,12 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 The user looked at the 2026-10-25 drawings: `ui-15` scene 6 and `ui-04`'s Opened-from knob as
 drawn; `ui-13` situations 6 and 7 as drawn except the delete confirm's words, "its file and its
-deployed copy", which name things a person does not know, and the open question whether deleting
-an own app needs a stronger confirm than one inline button (§ 7 item 13 point 5 awaits the
-ruling). Ruled: every popover closes on a click anywhere outside it, recorded under § 1 item 21's
+deployed copy", which named things a person does not know. Ruled (§ 7 item 13 point 5): the
+sentence now reads "Deletes Reading log for good. It will be erased from your App collection on
+your Personal Data Server, and it will stop working here. Records you made with it stay on your
+server."; deleting an own app also asks the person to type the app's name, Delete disabled until
+it matches, own apps only, since a removed collected app comes back by collecting again; `#a6-del`
+redrawn. Ruled: every popover closes on a click anywhere outside it, recorded under § 1 item 21's
 header mark and applied to the three popovers drawn, `ui-04`'s Made-from mark, `ui-11`'s saved
 mark and `ui-13`'s status popover. Mockup rows: `ui-01` checked; `ui-03` checked; `ui-06`
 checked; `ui-15` checked; `ui-17` checked. On branch `page-drawings`. No data side.
