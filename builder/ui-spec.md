@@ -1046,6 +1046,15 @@ over one by one:
    and no button, since a visitor can do nothing about it; the other panes are unaffected. The
    owner sees the same note on the public side and learns the reason on the dashboard (item 15).
 
+Drawn in `mockups/ui-20-public-page.html` at desktop width and ruled as drawn 2026-10-26: the
+page at its address under three headers, the not-found page, and point 4's pane as a knob
+(Appendix B). Ruled with it, each about the thing drawn: a signed-in visitor's header is the
+wizard's name, their own handle and their menu, with nothing between, and the way to their own
+dashboard is in that menu; the not-found page reads "There's no page at this address." with the
+address under it in the wizard's mono, as the "can't be reached" page of item 15 does; the
+browser's address bar in the drawing is a drawing device, not the wizard's. Not drawn: a phone,
+which is item 14's; whether the wizard also answers at the DID stays unruled (point 1).
+
 **5. Viewer mode — ruled 2026-10-08.** An app running with no session and no writes, for a subject
 the page hands it when it loads, so the bundle is generated once and never carries a DID of its
 own. The same bundle runs as a deployed app under its author, on the dashboard under the
@@ -1675,7 +1684,7 @@ decisions log carries the dates.
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
 | 21 The notice elements | `ui-11-notices.html`; `ui-15-library.html` for the first-time notice (ruled 2026-10-11) | the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are; `ui-15` scene 3 (`#b3`) for the first-time notice | |
 
-One row per item of § 7, the personal page. New drawings are wanted for items 4, 5, 17 and
+One row per item of § 7, the personal page. New drawings are wanted for items 5, 17 and
 18; the builder's header in `ui-04` carries the way back
 to the page (item 1 point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the
 arrangement switch and its status line belong in the page's wizard header (item 2, 2026-10-18),
@@ -1686,7 +1695,7 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-17-tour-owner-header.html` for the landing and the opening card (points 1, 2, 4, 8, 9 and 10; `ui-14` and `ui-12` are its record); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob with "Dashboard" ruled and the three other wordings kept as the record; scene 9 of `ui-17`; situations 3 and 4 of `ui-13` | |
 | 2 The two arrangements and the switch | `ui-13-dashboard-modes.html` at desktop width (ruled as drawn 2026-10-19; the status popover 2026-10-20; the page in mockup 12's look, the picture background being `ui-14`'s); `ui-16-narrow-page.html` on a phone (ruled 2026-10-20); `ui-04-layout-d.html` for the way back's label | `ui-13` situations 1 and 2 with the Side control: the header with the switch and the status line on the dashboard side, the public side and the turned-off side, the status popover by the Side control's last button, the masthead with the name and handle only, the owner's public side as the visitor's page with the footer door; `ui-16` phones 1, 2, 4 and 5 for the phone header, 6 for the status sheet, 7 for the turned-off page. `ui-17` and `ui-15`, every scene, for the same header on the landing tour and over the library. Still wanted: the Way back knob | `ui-14`'s masthead switch and status line (2026-10-18), in every scene and the stranger's view; `ui-15` and `ui-16`'s mastheads likewise |
 | 3 The dashboard | `ui-13-dashboard-modes.html` at rest, in mockup 12's look; the layout of the panes is not ruled | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
-| 4 The public page | `ui-16-narrow-page.html` at phone width only; not drawn at desktop width beyond `ui-17`'s tour | phones 2 and 3, the owner's and the stranger's views | |
+| 4 The public page | `ui-20-public-page.html` at desktop width (ruled as drawn 2026-10-26); `ui-16-narrow-page.html` on a phone; `ui-19-pane-errors.html` for point 4's first drawing | `ui-20` scene 1 with the Who's looking control, `#s1-stranger`, `#s1-tomas`, `#s1-maya`: the page at its address under the stranger's, a signed-in visitor's and the owner's header, the Address bar knob, `-dead` for the pane that couldn't load; scene 2 with the Cause control, `#s2-off`, `#s2-none`, `#s2-nohandle`: the not-found page, the same in every case. `ui-16` phones 2 and 3, the owner's and the stranger's views; `ui-19` scene 2 | |
 | 5 Viewer mode | not drawn | | |
 | 6 Arrange mode | `ui-13-dashboard-modes.html`, form A (ruled 2026-09-30) | situations 2, 4 and 5, `#a2`, `#a4`, `#a5` | form B of the same file; `ui-06` screen 3, the gallery |
 | 7 Where the arrangements are stored | nothing to draw | | |
@@ -1726,3 +1735,4 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | `ui-17-tour-owner-header.html` | `ui-14`'s tour drawn one other way for the question its redraw raised, whose header the tour shows: Maya's header in every scene, the switch, the status line and her handle, and the tour's own controls, the dots, Sign in and "Make your own page", in a strip floating in the bottom right corner of the page, light, with a knob for the dark one first drawn; the stranger's view unchanged | current (ruled 2026-10-23 under § 7 item 2; the strip's place and color 2026-10-24, item 1 point 10), replacing `ui-14` as the landing; the centered and the dark strip rejected |
 | `ui-18-tour-two-bars.html` | `ui-14`'s tour drawn a third way for the same question: two bars, the visitor's own header across the top in every scene, the wizard's name, the dots, Sign in and "Make your own page", and Maya's whole screen framed and scaled down beneath it, her header with the switch, the status line and her handle over her page, a small "Maya's screen" label over the frame's corner (a knob turns it off); the arrows in the margins outside the frame; the stranger's view unchanged | rejected 2026-10-23 (§ 7 item 2); kept as the record of the choice |
 | `ui-19-pane-errors.html` | § 7 item 15's errors and edge states on Maya's page as mockup 17 draws it, the picture background and each app a panel on its own colors: the pane that cannot run on the dashboard, the same shape in each of item 15's cases (the author removed the app, the recorded version fails to load, a pinned version asks a dropped permission, one app revoked at the server), its "couldn't load" twin on the public page, the reconnect banner with every pane not connected, the "can't be reached" page a visitor gets when the owner's server is down, in the wizard's own plain style since nothing of the owner's can be read, and the builder's data type form with the standing line under the private switch | current (§ 7 item 15, ruled as drawn 2026-10-26; item 12's line) |
+| `ui-20-public-page.html` | § 7 item 4's public page at a desktop width, on Maya's page as mockup 17 draws it: the page at its address under three headers, a stranger's with Sign in, a signed-in visitor's with their own handle and menu, and the owner's with the switch, the status line and Arrange, the page under each the same, in viewer mode with the footer door; the browser's address bar drawn over the screen as a knob; the pane that couldn't load as a knob, mockup 19's shape; the not-found page, one sentence and the footer door, the same whether the page is off, never made or the handle unknown | current (§ 7 item 4, ruled as drawn 2026-10-26) |

@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-26 (later) — § 7 item 4 drawn at desktop width and ruled as drawn
+
+The second of the remaining personal-page drawings: § 7 item 4, the public page at desktop
+width, drawn as `ui-20-public-page.html` on mockup 17's page. Scene 1, the page at its address
+under three headers swapped by a Who's looking control, a stranger's with Sign in, a signed-in
+visitor's with their own handle and menu, the owner's with the switch, the status line and
+Arrange, the page under each the same, in viewer mode with the footer door; an Address bar knob
+drawing the browser's bar over the screen; a knob making one pane the "couldn't load" note of
+mockup 19. Scene 2, the not-found page, "There's no page at this address." with the address under
+it and the footer door, a Cause control changing only the caption, since the page is the same
+whether the page is off, never made or the handle unknown. Ruled as drawn the same day, the
+assumptions with it, written into item 4: the signed-in visitor's header and the way home in
+their menu, the not-found sentence and the address under it, the address bar as a drawing device.
+Appendix B's wanted list is now items 5, 17 and 18. No data side.
+
 ### 2026-10-26 — popovers close on an outside click; the three drawings reviewed
 
 The user looked at the 2026-10-25 drawings: `ui-15` scene 6 and `ui-04`'s Opened-from knob as

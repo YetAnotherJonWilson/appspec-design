@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 20 — the public page at desktop width (§ 7 item 4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root {
+    --bg: #0c0c14; --paper: #16161f; --fill: #1e1e2a; --fill-2: #262634; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14);
+    --t-fast: 180ms; --t-slow: 500ms;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
+    font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro, .notes { color: var(--ink-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro b, .notes b { color: var(--ink); font-weight: 600; }
+  .intro { margin-bottom: 1rem; }
+  .notes { margin-top: 0.6rem; }
+  .btn { display: inline-block; border: 1px solid var(--line-2); border-radius: 4px; padding: 0.3rem 0.8rem; color: var(--ink); background: var(--fill); font-size: 0.78rem; white-space: nowrap; cursor: pointer; }
+  .btn.ghost { background: none; color: var(--ink-2); }
+  .btn.sm { padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+  .btn.cur { border-color: var(--sel); color: var(--sel); }
+  .ctl { font-size: 0.72rem; color: var(--ink-3); margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .ctl .lb { width: 5.6rem; }
+
+  /* ---- the browser's own address bar, drawn above the screen so the address (point 1) is in the picture; not the wizard's ---- */
+  .frame { width: 1280px; }
+  .addr { height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #2a2a36; border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; color: var(--ink-3); font-size: 0.72rem; }
+  .addr .nav { letter-spacing: 0.2em; color: var(--ink-3); }
+  .addr .url { flex: 1; max-width: 520px; height: 22px; border-radius: 11px; background: #1a1a24; display: flex; align-items: center; padding: 0 12px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 0.72rem; color: var(--ink-2); }
+  .addr .url b { color: var(--ink); font-weight: 500; }
+  .addr .url .lock { color: var(--ink-3); margin-right: 8px; font-size: 0.66rem; }
+  .frame.noaddr .addr { display: none; }
+  .frame.noaddr .screen { border-radius: 6px; }
+
+  /* ---- the screen ---- */
+  .screen { width: 1280px; height: 720px; background: var(--paper); border: 1px solid var(--line); border-radius: 0 0 6px 6px;
+    position: relative; overflow: hidden; font-size: 0.78rem; color: var(--ink-2);
+    /* the page's own colors, for the masthead and the colophon over the picture (mockup 17's) */
+    --p-ink: #f6efe0; --p-ink-2: #d9cfe0; --p-rule: rgba(246,239,224,0.35); --p-accent: #ffc27a;
+    --serif: 'Newsreader', Georgia, serif; --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', Menlo, monospace; }
+
+  /* the wizard's header bar (§ 7 item 2), as mockup 13 draws it; three headers over one page */
+  .hdr { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem; color: var(--ink); background: var(--paper); position: relative; z-index: 12; }
+  .hdr .name { font-weight: 600; }
+  .hdr .sp { flex: 1; }
+  .hdr .hand { color: var(--ink-2); font-size: 0.74rem; }
+  .hdr .menu { color: var(--ink-2); font-size: 1rem; }
+  .hdr .sep { width: 1px; height: 18px; background: var(--line-2); }
+  .hdr .mode { display: flex; gap: 16px; font-size: 0.76rem; letter-spacing: 0.02em; }
+  .hdr .mode span { position: relative; padding: 2px 0 3px; color: var(--ink-2); }
+  .hdr .mode span::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--sel); transform: scaleX(0); }
+  .hdr .mode .mp { color: var(--ink); font-weight: 600; }
+  .hdr .mode .mp::after { transform: scaleX(1); }
+  .hdr .stat { color: var(--ink-3); font-size: 0.72rem; white-space: nowrap; padding: 6px 0; }
+  .hdr .stat .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--sel); margin-right: 6px; vertical-align: 1px; }
+  .hdr .stat .chev { color: var(--ink-3); margin-left: 4px; font-size: 0.8rem; }
+
+  /* ---- Maya's page: look A's type and layout over the picture she chose as her background, each app a panel on its own colors (ruled 2026-10-04; mockup 17 draws it) ---- */
+  .page { position: absolute; inset: 44px 0 0 0; color: var(--p-ink); padding: 0 72px; font-family: var(--sans); font-size: 12px; overflow: hidden;
+    background:
+      radial-gradient(120% 60% at 20% 118%, #15172a 0 60%, transparent 60.3%),
+      radial-gradient(110% 55% at 85% 120%, #1e2140 0 60%, transparent 60.3%),
+      linear-gradient(180deg, #232a55 0%, #5b4a85 36%, #c9697a 62%, #f0a56b 80%, #f6cf94 100%); }
+  .mast { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 44px 0 16px; border-bottom: 1px solid var(--p-ink); }
+  .mast .nm { font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: 0.95; letter-spacing: -0.02em; font-variation-settings: 'opsz' 72; }
+  .mast .nm i { font-weight: 300; }
+  .mast .meta { text-align: right; font-size: 12px; color: var(--p-ink-2); line-height: 1.6; }
+  .mast .meta .hd { color: var(--p-ink); font-weight: 500; }
+  .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
+  .spread { display: grid; grid-template-columns: 5.2fr 3fr 3.8fr; column-gap: 22px; align-items: start; margin-top: 28px; min-height: 420px; }
+  .spread > section { position: relative; }
+  /* each app carries the colors its maker gave it */
+  .bands { --p-paper: #f5f1e8; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-rule: #cfc7b8; --p-accent: #c8412a; padding: 22px 24px 20px; }
+  .reading { --p-paper: #dde5df; --p-ink: #1b2421; --p-ink-2: #5c6a64; --p-rule: #b7c4bc; --p-accent: #2f6f5e; padding: 16px 20px 14px; margin-top: 36px; }
+  .shows .box { --p-paper: #1b1a17; --p-ink: #f1ead9; --p-ink-2: #a59d8d; --p-rule: #4b463e; --p-accent: #e3b23c; }
+  .bands, .reading, .shows .box { background: var(--p-paper); color: var(--p-ink); }
+
+  /* app 1: Favorite bands, in viewer mode: the list lays out as if the add line and the handles were never there (item 5 point 2) */
+  .bands h2 { margin-bottom: 18px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 30px; line-height: 1; letter-spacing: -0.01em; }
+  .bands ol { list-style: none; padding: 0; }
+  .bands li { display: grid; grid-template-columns: 62px 1fr auto; align-items: baseline; padding: 6px 0 8px; border-top: 1px solid var(--p-rule); }
+  .bands li:first-child { border-top: 1px solid var(--p-ink); }
+  .bands .n { font-family: var(--serif); font-weight: 300; font-size: 46px; line-height: 1; font-variant-numeric: lining-nums; font-variation-settings: 'opsz' 72; }
+  .bands li:first-child .n { color: var(--p-accent); }
+  .bands .g { font-family: var(--serif); font-size: 24px; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; }
+  .bands .m { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-ink-2); white-space: nowrap; }
+  .bands .m b { font-family: var(--serif); font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--p-ink); margin-left: 4px; }
+
+  /* app 2: the Reading log, on the public page only */
+  .reading h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); }
+  .bk { padding: 9px 0 8px; border-bottom: 1px solid var(--p-rule); }
+  .bk:last-child { border-bottom: 0; }
+  .bk .t { font-family: var(--serif); font-size: 18px; line-height: 1.15; font-style: italic; }
+  .bk .au { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 1px; }
+  .bk .fin { font-family: var(--mono); font-style: normal; font-size: 9.5px; letter-spacing: 0.04em; color: var(--p-accent); margin-left: 8px; }
+
+  /* app 3: Upcoming shows, collected from Tomás */
+  .shows .box { padding: 18px 22px 16px; border-top: 6px solid var(--p-accent); }
+  .shows h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -0.015em; font-variation-settings: 'opsz' 40; }
+  .shows .by { font-family: var(--mono); font-size: 10.5px; color: var(--p-ink-2); margin: 6px 0 12px; }
+  .shows .by span { color: var(--p-accent); }
+  .shows .gig { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: start; padding: 11px 0; border-top: 1px dashed var(--p-rule); }
+  .shows .d { font-family: var(--mono); text-align: center; line-height: 1; border: 1px solid var(--p-ink); padding: 5px 0 6px; background: var(--p-paper); }
+  .shows .d .dd { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; font-variation-settings: 'opsz' 60; }
+  .shows .d .wk, .shows .d .mo { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .shows .d .wk { margin-bottom: 2px; color: var(--p-ink-2); }
+  .shows .d .mo { margin-top: 2px; }
+  .shows .a { font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.15; }
+  .shows .v { display: block; font-size: 12px; color: var(--p-ink-2); margin-top: 3px; }
+  .shows .rs { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; margin-top: 3px; background: var(--p-accent); color: var(--p-paper); }
+  .shows .rs.maybe { background: none; color: var(--p-ink); border: 1px solid var(--p-ink); padding: 1px 6px; }
+
+  /* the pane that cannot load (point 4), the shape mockup 19 draws: in place, at its size, the page's look, the name and "couldn't load" */
+  .dead { min-height: 300px; background: rgba(246,239,224,0.1); border: 1px solid var(--p-rule); padding: 18px 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: var(--p-ink); }
+  .dead h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.05; letter-spacing: -0.01em; color: var(--p-ink); opacity: 0.8; }
+  .dead .why { font-family: var(--sans); font-size: 12.5px; line-height: 1.4; color: var(--p-ink-2); }
+
+  /* the footer door, on every public page: the colophon */
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 0; height: 46px; display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--p-ink); font-size: 11.5px; color: var(--p-ink-2); }
+  .foot .mk { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--p-ink); }
+  .foot u { text-decoration-color: var(--p-accent); text-underline-offset: 3px; text-decoration-thickness: 1px; color: var(--p-ink); cursor: pointer; }
+
+  /* the not-found page (point 2): the wizard's own plain page, one sentence and the footer door, nothing else; the same whatever the cause */
+  .plain { position: absolute; inset: 44px 0 0 0; background: var(--bg); padding: 0 72px; --p-ink: var(--ink); --p-ink-2: var(--ink-2); --p-accent: var(--sel); }
+  .plain .dark { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding-bottom: 46px; }
+  .plain .e1 { font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--ink); }
+  .plain .e2 { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<h1>Mockup 20 — the public page at desktop width</h1>
+<div class="intro">
+  <p><b>Drawn 2026-10-26 for § 7 item 4 (ruled 2026-10-07), the last of its four points already drawn in mockup 19, and ruled as drawn the same day.</b> Maya's public page as the page itself renders it at a desktop width, at its own address, with nothing under the wizard's header differing by who is looking (item 2, 2026-10-18).
+  Two scenes. Scene 1 is the page, and the <em>Who's looking</em> control swaps the header only: a stranger, with Sign in; a visitor signed in to the wizard, Tomás, with his own handle and menu and no switch or status line, since the page is not his; and Maya, the owner, with the switch, the status line and Arrange.
+  The page under each is the same: Favorite bands in viewer mode with its add line and drag handles gone, the Reading log, Upcoming shows, and the footer door. The <em>Address bar</em> knob draws the browser's own bar over the screen so the address, the handle under the wizard's origin with an @, is in the picture.
+  The <em>One app</em> knob makes Upcoming shows the pane that cannot load, point 4's quiet note, the shape mockup 19's scene 2 draws. Scene 2 is the not-found page, point 2: the <em>Cause</em> control changes nothing on the screen, since the page is the same whether Maya turned her page off, never made one, or the handle does not exist; it only changes the caption.
+  The page is mockup 17's: her picture as the background, each app a panel on its own colors (ruled 2026-10-04); the headers are mockup 13's and mockup 17's; the not-found page is the shape mockup 19's scene 4 reuses.</p>
+</div>
+
+<div class="ctl"><span class="lb">Scene</span><span id="scenes"></span></div>
+<div class="ctl"><span class="lb">Who's looking</span><span id="whos"></span></div>
+<div class="ctl"><span class="lb">Cause</span><span id="causes"></span></div>
+<div class="ctl"><span class="lb">Knobs</span><span id="knobs"></span></div>
+<div class="frame" id="frame"><div class="addr"><span class="nav">‹ › ↻</span><span class="url" id="url"></span><span class="sp"></span></div><div class="screen" id="scr"></div></div>
+<div class="ctl"><span id="which"></span></div>
+
+<div class="notes"><b>Scene 1, the page.</b> The arrangement Maya composed for her public page (item 6), rendered without a session for whoever opens the address: three apps in viewer mode (item 5), each showing her public records live from her server, nothing writing. Favorite bands is the same app that runs on her dashboard with an add line and drag handles; here the list lays out as if they were never there (item 5 point 2). The Reading log is on the public page only. Upcoming shows is collected from Tomás and runs here with Maya as its subject. The footer door, "Made on AppSpec wizard · Make your own page", stands on every public page (item 1).</div>
+<div class="notes"><b>Who's looking.</b> Point 3: a signed-in visitor sees what a stranger sees. The three headers are the only difference. The stranger's is mockup 17's, the wizard's name and Sign in. Tomás's keeps the wizard's header with his own handle and menu; the page under it is Maya's, so there is no switch and no status line (item 2), and the way to his own dashboard is <em>assumed</em> to be in his menu, not drawn, since nothing rules it. Maya's is mockup 13's public side: the switch with Public page marked, the status line that opens the status popover (drawn in mockup 13), Arrange, her handle and her menu.</div>
+<div class="notes"><b>The address bar.</b> Point 1: the page of @maya.example.social at a wizard at starting.place is starting.place/@maya.example.social. The bar is the browser's, not the wizard's; it is drawn so the address is in the picture, and the knob takes it away. The wizard's own paths, starting.place/library, never start with an @.</div>
+<div class="notes"><b>One app can't load.</b> Point 4, as mockup 19's scene 2 draws it: the pane keeps its place and size in the page's look, with the app's name and "couldn't load", no sentence and no button, since a visitor can do nothing; the other panes are unaffected. Whoever is looking sees the same pane; the owner learns the reason on the dashboard (item 15).</div>
+<div class="notes"><b>Scene 2, no page at this address.</b> Point 2: a plain not-found page in the wizard's own style, "There's no page at this address.", the address under it, and the footer door, nothing else. The same page whether Maya turned her public page off, never made one, or there is no such handle, since telling the cases apart would reveal who has an account with the wizard. The header is the visitor's; a signed-in visitor would see their own, as in scene 1. Its "can't be reached" twin, for an owner's server that is down, is mockup 19's scene 4.</div>
+<div class="notes"><b>Ruled as drawn 2026-10-26, each about the thing drawn:</b> the browser's address bar as a drawing device only; a signed-in visitor's header as the wizard's name, their handle and their menu with nothing between, and the way to their own dashboard in that menu; the not-found sentence's exact words, "There's no page at this address."; the address shown under the sentence in the wizard's mono, as mockup 19's scene 4 does. Not drawn: a phone, which is mockup 16's phones 2 and 3; whether the wizard also answers at the DID (point 1, unruled).</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const SCENES = ['1 The page, at its address', '2 No page at this address'];
+const WHOS = [['stranger', 'a stranger'], ['tomas', 'a signed-in visitor, Tomás'], ['maya', 'the owner, Maya']];
+const CAUSES = [['off', 'Maya turned her page off'], ['none', 'Maya never made one'], ['nohandle', 'no such handle']];
+let scene = 1, who = 'stranger', cause = 'off', addr = true, deadOne = false;
+
+const bands = `<section class="bands"><h2>Favorite bands</h2>
+  <ol>${[['Stereolab', 2019], ['Broadcast', 2021], ['Cate Le Bon', 2023], ['Arthur Russell', 2024]].map((b, i) =>
+    `<li><span class="n">${i + 1}</span><span class="g">${b[0]}</span><span class="m">since<b>${b[1]}</b></span></li>`).join('')}</ol></section>`;
+const reading = `<section class="reading"><h2>Reading log</h2>
+  ${[['The Employees', 'Olga Ravn', 'Oct'], ['Pond', 'Claire-Louise Bennett', 'Sep'], ['Flights', 'Olga Tokarczuk', 'Aug'], ['The Door', 'Magda Szabó', 'reading']].map(b =>
+    `<div class="bk"><div class="t">${b[0]}<span class="fin">${b[2]}</span></div><span class="au">${b[1]}</span></div>`).join('')}</section>`;
+const shows = `<section class="shows"><div class="box"><h2>Upcoming shows</h2><div class="by">made by <span>@tomas.example.social</span></div>
+  ${[['Thu', 8, 'Oct', 'Cate Le Bon', 'Union Chapel', 'going'], ['Sat', 24, 'Oct', 'Stereolab', 'Roundhouse', 'going'], ['Fri', 13, 'Nov', 'Kelly Lee Owens', 'EartH', 'maybe']].map(g =>
+    `<div class="gig"><span class="d"><span class="wk">${g[0]}</span><span class="dd">${g[1]}</span><span class="mo">${g[2]}</span></span><span><span class="a">${g[3]}</span><span class="v">${g[4]}</span></span><span class="rs${g[5] === 'maybe' ? ' maybe' : ''}">${g[5]}</span></div>`).join('')}</div></section>`;
+const dead = `<section class="dead"><h2>Upcoming shows</h2><div class="why">couldn't load</div></section>`;
+
+function header(kind) {
+  if (kind === 'stranger') return `<div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="btn sm">Sign in</span></div>`;
+  if (kind === 'tomas') return `<div class="hdr"><span class="name">AppSpec wizard</span><span class="sp"></span><span class="hand">@tomas.example.social</span><span class="menu">≡</span></div>`;
+  return `<div class="hdr"><span class="name">AppSpec wizard</span><span class="sep"></span><span class="mode"><span class="md">Dashboard</span><span class="mp">Public page</span></span><span class="stat"><span class="dot"></span>Public page · anyone can see this<span class="chev">›</span></span><span class="sp"></span><span class="btn sm">Arrange</span><span class="hand">@maya.example.social</span><span class="menu">≡</span></div>`;
+}
+const foot = `<footer class="foot"><span><span class="mk">Made on AppSpec wizard</span> · <u>Make your own page</u></span></footer>`;
+function page(body) {
+  return `<div class="page"><header class="mast"><div><div class="nm">Maya <i>Lindqvist</i></div></div><div class="meta"><div class="hd">@maya.example.social</div></div></header>
+    <div class="sub-rule"></div><div class="spread">${body}</div>${foot}</div>`;
+}
+const notFound = (handle) => `<div class="plain"><div class="dark"><div class="e1">There's no page at this address.</div><div class="e2">starting.place/@${handle}</div></div>${foot}</div>`;
+
+const WHO_SAY = { stranger: 'a stranger: the visitor\'s header with Sign in', tomas: 'Tomás, signed in: his own handle and menu in the header, no switch and no status line; the page is Maya\'s', maya: 'Maya, the owner: the switch, the status line and Arrange in the header; under it, exactly the visitor\'s page' };
+const CAUSE_SAY = { off: 'Maya turned her public page off', none: 'Maya has an account but never turned a public page on', nohandle: 'there is no such handle; the page gives nothing away' };
+
+function render() {
+  const scr = $('scr'); let html, say;
+  const handle = scene === 2 && cause === 'nohandle' ? 'maya.lindqvist.example' : 'maya.example.social';
+  if (scene === 1) { html = header(who) + page(bands + reading + (deadOne ? dead : shows)); say = WHO_SAY[who] + (deadOne ? '; Upcoming shows couldn\'t load, the name and two words in the page\'s look, nothing more' : ''); }
+  if (scene === 2) { html = header(who === 'maya' ? 'stranger' : who) + notFound(handle); say = 'no page at this address, ' + CAUSE_SAY[cause] + ': one plain page, the same in every case, with the footer door' + (who === 'maya' ? '; drawn with the stranger\'s header, since the owner looking at her own turned-off page is mockup 13\'s' : ''); }
+  $('frame').className = 'frame' + (addr ? '' : ' noaddr');
+  $('url').innerHTML = `<span class="lock">🔒</span>starting.place/<b>@${handle}</b>`;
+  scr.innerHTML = html;
+  $('which').textContent = `scene ${scene}: ${say}`;
+  document.querySelectorAll('#scenes .btn').forEach((b, i) => b.classList.toggle('cur', i + 1 === scene));
+  document.querySelectorAll('#whos .btn').forEach((b, i) => b.classList.toggle('cur', WHOS[i][0] === who));
+  document.querySelectorAll('#causes .btn').forEach((b, i) => { b.classList.toggle('cur', scene === 2 && CAUSES[i][0] === cause); b.classList.toggle('ghost', scene !== 2); });
+  document.querySelectorAll('#knobs .btn').forEach(b => { const k = b.dataset.k; b.classList.toggle('cur', k === 'addr' ? addr : deadOne); b.classList.toggle('ghost', k === 'dead' && scene !== 1); });
+  history.replaceState(null, '', '#s' + scene + '-' + (scene === 1 ? who + (deadOne ? '-dead' : '') : cause));
+}
+SCENES.forEach((s, i) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = s; b.onclick = () => { scene = i + 1; render(); }; $('scenes').appendChild(b); $('scenes').append(' '); });
+WHOS.forEach(x => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = x[1]; b.onclick = () => { who = x[0]; render(); }; $('whos').appendChild(b); $('whos').append(' '); });
+CAUSES.forEach(x => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = x[1]; b.onclick = () => { scene = 2; cause = x[0]; render(); }; $('causes').appendChild(b); $('causes').append(' '); });
+[['addr', 'Address bar'], ['dead', 'One app can\'t load']].forEach(x => { const b = document.createElement('span'); b.className = 'btn sm'; b.dataset.k = x[0]; b.textContent = x[1]; b.onclick = () => { if (x[0] === 'addr') addr = !addr; else { scene = 1; deadOne = !deadOne; } render(); }; $('knobs').appendChild(b); $('knobs').append(' '); });
+const h = location.hash.match(/^#s([12])-(stranger|tomas|maya|off|none|nohandle)(-dead)?$/);
+if (h) { scene = +h[1]; if (scene === 1) { who = h[2]; deadOne = !!h[3]; } else cause = h[2]; }
+render();
+</script>
+</body>
+</html>
