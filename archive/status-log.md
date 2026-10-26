@@ -69,7 +69,17 @@ border and button in the error color, red, where the remove confirm keeps the wa
 `#a6-del` redrawn. Ruled: every popover closes on a click anywhere outside it, recorded under § 1 item 21's
 header mark and applied to the three popovers drawn, `ui-04`'s Made-from mark, `ui-11`'s saved
 mark and `ui-13`'s status popover. Mockup rows: `ui-01` checked; `ui-03` checked; `ui-06`
-checked; `ui-15` checked; `ui-17` checked. On branch `page-drawings`. No data side.
+checked; `ui-15` checked; `ui-17` checked. Done on branch `page-drawings`; the user merged it into
+main and pushed the same day. Also set that day: no Claude attribution line in commit messages
+(the four branch commits were rewritten without it), and the user approves each commit message's
+wording before it is written. Later the same day, on main (work goes on main again; the branch
+habit of 2026-10-25 was drift from the merge-gate rule, and the README, the memory index and the
+commit-message note now say so): § 7 item 15 drawn as `ui-19-pane-errors.html`, five scenes, the
+pane that cannot run in each case, its public twin, the reconnect banner, the "can't be reached"
+page and the line under the private switch, on mockup 17's page, the picture background and the
+app panels, after a first draft on mockup 13's plain paper was caught by the user; ruled as drawn the
+same day, the assumptions with it, written into item 15. Mockup rows: `ui-13` checked; `ui-11` checked; `ui-16` checked; `ui-04` checked;
+`ui-12` checked; `ui-14` checked; `ui-17` checked. No data side.
 
 ### 2026-10-25 (later) — § 7 items 9, 11 and 13 drawn: the refused line, the copy and its mark, the shelf's two confirms
 

@@ -10,17 +10,19 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-25._
+_Updated 2026-10-26._
 
-**Next action:** the user's look at the three personal-page drawings made 2026-10-25 (§ 7 items
-9, 11 and 13: `mockups/ui-13-dashboard-modes.html` situations 6 and 7, `ui-15-library.html` scene 6,
-`ui-04-layout-d.html`'s Opened-from knob), then the five drawings still wanted (`builder/ui-spec.md`
-Appendix B: items 4, 5, 15, 17 and 18) or the user's close of § 7. Then §§ 2 to 5. The landing
-tour is ruled; `mockups/ui-17-tour-owner-header.html` is the landing as it stands.
+**Next action:** the four personal-page drawings still wanted, `builder/ui-spec.md` Appendix
+B's list for § 7: items 4 (the public page at desktop width), 5 (viewer mode), 17 (the
+library's contents) and 18 (the builder's first-time tour), each a new mockup. Or the user's
+close of § 7. Then §§ 2 to 5. The landing tour is ruled; `mockups/ui-17-tour-owner-header.html`
+is the landing as it stands.
 
-Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Awaiting the user's merge: branch `page-drawings` (the three drawings, the
-spec's Appendix B, this README, the status log). Example-run state: `examples/queue.md` *Next up*.
+Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
+no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
+`mockups/ui-19-pane-errors.html` (new), `builder/ui-spec.md`, `archive/status-log.md` and this
+file. Work goes on main; the user approves each commit message, then commits. Branches only for the task pipeline and
+for rule or process changes. Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5

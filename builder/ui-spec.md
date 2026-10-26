@@ -1518,8 +1518,16 @@ over one by one:
    app's own refusal on a server without Spaces (item 12), where the feature shows as
    unavailable with the reason inside the app and the pane needs no note.
 
-Not drawn yet: the pane notes, the banner on the dashboard, the "can't be reached" page and the
-line under the private switch (Appendix B).
+Drawn in `mockups/ui-19-pane-errors.html` and ruled as drawn 2026-10-26: the pane note in
+cases 1, 2, 4 and 5, its twin on the public page, the banner, the "can't be reached" page and
+the line under the private switch (Appendix B). Ruled with it, each about the thing drawn: the
+pane that cannot run keeps its place and size but not the app's colors, and over the picture
+background it is a faint panel in the page's cream with the name as a heading in the page's
+serif and the sentence under it; the "can't be reached" page is the wizard's own plain page
+without the owner's picture, since nothing of the owner's can be read, with the visitor's
+header and the address under the sentence; the private-data line sits straight under the
+switch's row in the data type's form. Not drawn: a phone, where a pane that cannot run stacks
+like any other (item 14).
 
 **16. What changes in § 1 — ruled 2026-10-09.** § 1 stays settled and its list was not walked
 again. The six points the page's shape touched were applied to § 1 in one pass on 2026-10-09,
@@ -1667,7 +1675,7 @@ decisions log carries the dates.
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
 | 21 The notice elements | `ui-11-notices.html`; `ui-15-library.html` for the first-time notice (ruled 2026-10-11) | the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are; `ui-15` scene 3 (`#b3`) for the first-time notice | |
 
-One row per item of § 7, the personal page. New drawings are wanted for items 4, 5, 15, 17 and
+One row per item of § 7, the personal page. New drawings are wanted for items 4, 5, 17 and
 18; the builder's header in `ui-04` carries the way back
 to the page (item 1 point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the
 arrangement switch and its status line belong in the page's wizard header (item 2, 2026-10-18),
@@ -1689,7 +1697,7 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | 12 Private data | not drawn | | |
 | 13 Removing an app | `ui-13-dashboard-modes.html` | situation 6 with the Confirm control, `#a6-rm` and `#a6-del`: the inline confirm in the tile's place, Remove / Keep on the collected tile and, on an own tile, the sentence, the typed name and Delete / Keep (ruled 2026-10-26); the × on every page bar and shelf tile throughout | |
 | 14 Narrow screens | `ui-16-narrow-page.html` (ruled 2026-10-14; the header 2026-10-20) | phones 1 to 5: the dashboard, the public page as the owner and as a stranger see it, an app opened alone, arranging with the shelf as a sheet; 6 and 7, the status sheet and the turned-off page | the second-row header, drawn 2026-10-19 |
-| 15 Errors | not drawn | wanted: a pane note on the dashboard and its "couldn't load" twin on the public page, the reconnect banner, the "can't be reached" page, the line under the private switch in the type's form (ruled 2026-10-15) | |
+| 15 Errors | `ui-19-pane-errors.html` (ruled as drawn 2026-10-26) | scene 1 with the Case control, `#s1-c1`, `#s1-c2`, `#s1-c4`, `#s1-c5`: the pane that cannot run, in place at its size in the page's look, the name, the sentence and the one action of each case; scene 2, `#s2`, its twin on the public page, the name and "couldn't load"; scene 3, `#s3`, the reconnect banner with every pane not connected; scene 4, `#s4`, the "can't be reached" page a visitor gets; scene 5, `#s5`, the line under the private switch in the data type's form, `#s5-off` with the switch off | `ui-13` situation 7, the same pane shape on a running app |
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
 | 17 The library's contents | not drawn; `ui-15` shows the shape with invented entries in an arbitrary order | wanted: the entry's picture on its panel background with and without a picture, the opened entry with the author's description under the name, the library on a phone (ruled 2026-10-16) | |
 | 18 A first-time tour of the builder | not drawn; `ui-08` scenes 1 to 8 are the old tour of the workspace, the starting point | wanted: the muted workspace with one part lit and its sentence, the arrows and Skip, the last scene naming the "?" menu, the header's "?" and its menu | |
@@ -1717,3 +1725,4 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | `ui-16-narrow-page.html` | the personal page below the phone breakpoint, seven phones: the dashboard at rest, the public page as the owner sees it and as a stranger sees it, an app opened alone, and the dashboard while arranging with the shelf as a sheet; one column of panes in placed order, each app laid out by its pane's width; mockup 14's page, look and background, mockup 13's arranging controls; since 2026-10-20 two more phones, the status sheet open and the public page turned off | current (§ 7 item 14, ruled 2026-10-14); its assumed-not-ruled list is item 14's; the switch and status line in the wizard's header since 2026-10-19, ruled 2026-10-20 as a segmented control with the status line opening the status sheet (item 14 point 4), phones 6 and 7 added for the sheet and the turned-off page; the second-row header rejected |
 | `ui-17-tour-owner-header.html` | `ui-14`'s tour drawn one other way for the question its redraw raised, whose header the tour shows: Maya's header in every scene, the switch, the status line and her handle, and the tour's own controls, the dots, Sign in and "Make your own page", in a strip floating in the bottom right corner of the page, light, with a knob for the dark one first drawn; the stranger's view unchanged | current (ruled 2026-10-23 under § 7 item 2; the strip's place and color 2026-10-24, item 1 point 10), replacing `ui-14` as the landing; the centered and the dark strip rejected |
 | `ui-18-tour-two-bars.html` | `ui-14`'s tour drawn a third way for the same question: two bars, the visitor's own header across the top in every scene, the wizard's name, the dots, Sign in and "Make your own page", and Maya's whole screen framed and scaled down beneath it, her header with the switch, the status line and her handle over her page, a small "Maya's screen" label over the frame's corner (a knob turns it off); the arrows in the margins outside the frame; the stranger's view unchanged | rejected 2026-10-23 (§ 7 item 2); kept as the record of the choice |
+| `ui-19-pane-errors.html` | § 7 item 15's errors and edge states on Maya's page as mockup 17 draws it, the picture background and each app a panel on its own colors: the pane that cannot run on the dashboard, the same shape in each of item 15's cases (the author removed the app, the recorded version fails to load, a pinned version asks a dropped permission, one app revoked at the server), its "couldn't load" twin on the public page, the reconnect banner with every pane not connected, the "can't be reached" page a visitor gets when the owner's server is down, in the wizard's own plain style since nothing of the owner's can be read, and the builder's data type form with the standing line under the private switch | current (§ 7 item 15, ruled as drawn 2026-10-26; item 12's line) |
