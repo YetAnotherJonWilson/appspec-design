@@ -1061,13 +1061,29 @@ own. The same bundle runs as a deployed app under its author, on the dashboard u
 collector's session, and on the public page for whichever owner the page names. The points gone
 over one by one:
 
-1. How the page hands the subject to the app — ruled 2026-10-08. As a query parameter on the
-   frame's address: the public page loads the app's bundle with the owner's DID in the address,
-   and the app, finding a DID there, runs in viewer mode, reading that person's public records
-   with no session and no writes. With no DID in the address the app runs as usual, under
-   whoever is signed in. The bundle itself is the same everywhere; nothing is written into it
-   for one page or one person. Rejected: a setting baked into the bundle at generation, which
-   would make a bundle per owner.
+1. How the page hands the subject to the app — ruled 2026-10-08; the parameter's form
+   2026-10-26. As a query parameter on the frame's address, named `subject`: the public page
+   loads the app's bundle with the owner's DID in it, `…/favorite-bands?subject=did:plc:…`, and
+   the app, finding a subject there, runs in viewer mode, reading that person's public records
+   with no session and no writes. The parameter takes a handle as well as a DID: the page
+   always passes the DID, since the page is keyed by it and handles change, and a person
+   writing the link by hand (point 4) writes the handle, `…?subject=maya.example.social`, which
+   the app resolves to a DID first, one more request, with the same resolution it has for
+   sign-in; a handle that does not resolve is "couldn't load". The address has no slash before
+   the `?`. With no subject in the address the app runs as usual, under whoever is signed in.
+   The bundle itself is the same everywhere; nothing is written into it for one page, one
+   person or one path, and its asset links are relative, so the folder runs wherever it is
+   copied. Why the query and not a path segment such as `…/favorite-bands/@maya.example.social`:
+   a static file server ignores the query and serves the same file, so the bundle needs nothing
+   from its host; a path segment needs a rewrite rule on every host, absolute asset links
+   written at generation, and the app knowing where it is mounted, which ties the bundle to one
+   path and makes deploying it elsewhere harder, and deploying elsewhere is to stay as simple as
+   copying a folder. Rejected: a setting baked into the bundle at generation, which would make a
+   bundle per owner; the path segment, for the reasons above; the hash fragment, which collides
+   with an app's own in-page routing; the page telling the frame its subject by message after
+   it loads, which costs point 4's free link; the DID alone, which no one writes by hand.
+   Deployed apps live under the wizard's origin at `starting.place/apps/{handle}/{app}`, the
+   author's handle then the app's name, ruled 2026-10-26 as the drawing's pattern.
 2. What each component does when writes are gone — ruled 2026-10-08. The app shows what a
    visitor would see: write controls are left out, not disabled. An app whose views already
    split by audience (§ 1's DQ-36 rule derives that from who can write) shows its visitor view.
@@ -1085,11 +1101,27 @@ over one by one:
    refuses the placement and says why.
 4. Viewer mode outside the page — ruled 2026-10-08. It comes for free and the wizard adds
    nothing for it in the first version. Since the bundle is the same everywhere and reads the
-   DID from its address, a deployed app opened with a DID in its address runs as that person's
-   visitor view, and opened without one runs as usual; an author can hand out such a link. Not
+   subject from its address, a deployed app opened with a handle or a DID in its address runs
+   as that person's visitor view, and opened without one runs as usual; an author can hand out
+   such a link, written by hand with the handle (point 1). Not
    in the first version: anything in the wizard that offers it, a "share a visitor link" button
    or a mention on the deploy screen. A later story that wants it adds a button, not a
    mechanism.
+
+Drawn in `mockups/ui-21-viewer-mode.html` and ruled as drawn 2026-10-26, every scene: not a screen of
+its own but three scenes, the four points over the page's own apps. Scene 1, point 2: Favorite bands,
+one view mixing the list with an add line, and the Profile, two views split by audience, each as its
+owner sees it and in viewer mode side by side. Scene 2, points 1 and 4: the same bundle at four
+addresses, two in panes and two opened on its own, running as whoever is signed in with no DID in
+the address and in viewer mode with one. Scene 3, point 3: the page's reckoning from the AppSpec as
+a table, and arrange mode's dimmed tile with its reason as the one place the answer shows. Ruled
+from the drawing 2026-10-26 (point 1): the parameter's name and that it takes a handle or a DID,
+the address without a slash before the `?`, and the deployed app's path pattern. Ruled with the
+drawing, each about the thing drawn: a deployed app opened on its own is its panel on the wizard's
+dark ground, nothing of the wizard's around it; the mixed view's list, with its add line and
+handles gone, lays out as drawn, the numbers at the left edge; the reckoning and the "running as"
+strips are drawing devices, not screens. The Profile's look is the drawing's, not a ruling on
+example #10.
 
 **6. Arrange mode: choosing and placing apps — ruled 2026-10-09.** Where a person composes both
 arrangements from everything they have: one tile per app, own built apps and collected ones
@@ -1696,7 +1728,7 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | 2 The two arrangements and the switch | `ui-13-dashboard-modes.html` at desktop width (ruled as drawn 2026-10-19; the status popover 2026-10-20; the page in mockup 12's look, the picture background being `ui-14`'s); `ui-16-narrow-page.html` on a phone (ruled 2026-10-20); `ui-04-layout-d.html` for the way back's label | `ui-13` situations 1 and 2 with the Side control: the header with the switch and the status line on the dashboard side, the public side and the turned-off side, the status popover by the Side control's last button, the masthead with the name and handle only, the owner's public side as the visitor's page with the footer door; `ui-16` phones 1, 2, 4 and 5 for the phone header, 6 for the status sheet, 7 for the turned-off page. `ui-17` and `ui-15`, every scene, for the same header on the landing tour and over the library. Still wanted: the Way back knob | `ui-14`'s masthead switch and status line (2026-10-18), in every scene and the stranger's view; `ui-15` and `ui-16`'s mastheads likewise |
 | 3 The dashboard | `ui-13-dashboard-modes.html` at rest, in mockup 12's look; the layout of the panes is not ruled | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
 | 4 The public page | `ui-20-public-page.html` at desktop width (ruled as drawn 2026-10-26); `ui-16-narrow-page.html` on a phone; `ui-19-pane-errors.html` for point 4's first drawing | `ui-20` scene 1 with the Who's looking control, `#s1-stranger`, `#s1-tomas`, `#s1-maya`: the page at its address under the stranger's, a signed-in visitor's and the owner's header, the Address bar knob, `-dead` for the pane that couldn't load; scene 2 with the Cause control, `#s2-off`, `#s2-none`, `#s2-nohandle`: the not-found page, the same in every case. `ui-16` phones 2 and 3, the owner's and the stranger's views; `ui-19` scene 2 | |
-| 5 Viewer mode | not drawn | | |
+| 5 Viewer mode | `ui-21-viewer-mode.html` (ruled as drawn 2026-10-26, every scene; the addresses in scene 2 ruled the same day, point 1) | scene 1 with the App control, `#s1-bands`, `#s1-prof`: an app as its owner sees it and in viewer mode, the mixed view with its add line and handles gone, the audience-split app showing its visitor view; scene 2, `#s2`: one bundle at four addresses, with and without a subject, the page passing the DID and the hand-written link the handle, in a pane and on its own; scene 3, `#s3`: the reckoning from the AppSpec and the dimmed tile with its reason. The refusal itself is `ui-13` situation 5 (item 6) | |
 | 6 Arrange mode | `ui-13-dashboard-modes.html`, form A (ruled 2026-09-30) | situations 2, 4 and 5, `#a2`, `#a4`, `#a5` | form B of the same file; `ui-06` screen 3, the gallery |
 | 7 Where the arrangements are stored | nothing to draw | | |
 | 8 Collecting an app | `ui-15-library.html`, form B (ruled 2026-10-11) | scene 1, the way in at the end of the shelf's row; scene 2, the library open as a second deck above the row, a list with the chosen entry beside it; scene 3, the first-time notice; scene 4, the collected app's tile on the shelf; scene 5, the new person through the page door; `#b1` to `#b5` | form A of the same file, entries as cards; `ui-13` situation 5's library row, a first sketch |
@@ -1730,9 +1762,10 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | `looks/look-a-backgrounds.html` | look A's public page at rest, drawn four ways under the unruled idea that a person chooses their page's background and each app carries its maker's (roadmap C11): 1 her own two apps match the page and the collected app is dark; 2 a tan page with each app on its own background; 3 a dark green page; 4 a picture as the page background | option 4 chosen 2026-10-04 (§ 7 item 1 point 8) and carried into `ui-14`; 1 to 3 rejected; kept as the record of the choice |
 | `ui-14-landing-picture-background.html` | `ui-12`'s tour with one change: the page's background is a picture and each app is a panel on its own background (option 4 of `looks/look-a-backgrounds.html`), on both the public page and the dashboard; scenes, captions and cards unchanged | current (§ 1 item 1, ruled 2026-10-04 under § 7 item 1), replacing `ui-12`; its masthead switch and status line moved into the wizard's header (§ 7 item 2, 2026-10-18; redrawn 2026-10-21); replaced as the tour's drawing by `ui-17` 2026-10-23, since its header swap at scene 4 was rejected; kept as the record of the picture background's ruling |
 | `ui-13-dashboard-modes.html` | the dashboard at rest and while arranging, in two forms: A, arranging in place with a shelf of what is not on the dashboard; B, a separate screen of tiles with a switch per page. Five situations: three apps at rest and arranging, one finished app, one unfinished app, a new person through the page door. Since 2026-10-18 the switch and its status line are in the wizard's header, and situations 1 and 2 show three sides: the dashboard, the owner's public page as the visitor sees it, and the public page turned off; since 2026-10-20 the status line opens the status popover, the switch, "Open my public page" and "Copy link"; since 2026-10-25 situations 6 and 7: the copy's tile beside its original on the shelf, the two inline confirms the shelf × asks (the delete one with its typed name and in the error color since 2026-10-26), and a pane whose app needs a new permission; the status popover closes on an outside click since 2026-10-26 | form A current (§ 7 item 1 point 5, items 2, 3 and 6; ruled 2026-09-30, header redrawn 2026-10-18 and ruled 2026-10-19, the popover 2026-10-20; situations 6 and 7 drawn 2026-10-25 for items 9, 11 and 13, not yet ruled); form B rejected; its library row in situation 5 is replaced by `ui-15` |
-| `ui-15-library.html` | the library under § 7 item 8: the way in as the last tile of the shelf's row; the library opening as a second deck above the row, the page drawing back further; each entry with a picture, the author, the permissions in plain words, where it can go, Collect and "Make my own copy", in two forms, A cards with everything on them and B a list with the chosen entry opened beside it; the first-time notice of § 1 item 21 drawn for the first time; the collected app's tile arriving on the shelf with the pin switch; the new person through the page door with the library already open; since 2026-10-25 scene 6, Collect refused, the line under Collect | form B current (§ 7 item 8, ruled 2026-10-11); form A rejected; the questions its last note raised are § 7 item 17's; its masthead switch moved into the wizard's header (item 2, 2026-10-18; redrawn 2026-10-21); scene 6 drawn 2026-10-25 for item 9 point 4, not yet ruled |
+| `ui-15-library.html` | the library under § 7 item 8: the way in as the last tile of the shelf's row; the library opening as a second deck above the row, the page drawing back further; each entry with a picture, the author, the permissions in plain words, where it can go, Collect and "Make my own copy", in two forms, A cards with everything on them and B a list with the chosen entry opened beside it; the first-time notice of § 1 item 21 drawn for the first time; the collected app's tile arriving on the shelf with the pin switch; the new person through the page door with the library already open; since 2026-10-25 scene 6, Collect refused, the line under Collect | form B current (§ 7 item 8, ruled 2026-10-11); form A rejected; the questions its last note raised are § 7 item 17's; its masthead switch moved into the wizard's header (item 2, 2026-10-18; redrawn 2026-10-21); scene 6 drawn 2026-10-25 for item 9 point 4 and ruled as drawn 2026-10-26 |
 | `ui-16-narrow-page.html` | the personal page below the phone breakpoint, seven phones: the dashboard at rest, the public page as the owner sees it and as a stranger sees it, an app opened alone, and the dashboard while arranging with the shelf as a sheet; one column of panes in placed order, each app laid out by its pane's width; mockup 14's page, look and background, mockup 13's arranging controls; since 2026-10-20 two more phones, the status sheet open and the public page turned off | current (§ 7 item 14, ruled 2026-10-14); its assumed-not-ruled list is item 14's; the switch and status line in the wizard's header since 2026-10-19, ruled 2026-10-20 as a segmented control with the status line opening the status sheet (item 14 point 4), phones 6 and 7 added for the sheet and the turned-off page; the second-row header rejected |
 | `ui-17-tour-owner-header.html` | `ui-14`'s tour drawn one other way for the question its redraw raised, whose header the tour shows: Maya's header in every scene, the switch, the status line and her handle, and the tour's own controls, the dots, Sign in and "Make your own page", in a strip floating in the bottom right corner of the page, light, with a knob for the dark one first drawn; the stranger's view unchanged | current (ruled 2026-10-23 under § 7 item 2; the strip's place and color 2026-10-24, item 1 point 10), replacing `ui-14` as the landing; the centered and the dark strip rejected |
 | `ui-18-tour-two-bars.html` | `ui-14`'s tour drawn a third way for the same question: two bars, the visitor's own header across the top in every scene, the wizard's name, the dots, Sign in and "Make your own page", and Maya's whole screen framed and scaled down beneath it, her header with the switch, the status line and her handle over her page, a small "Maya's screen" label over the frame's corner (a knob turns it off); the arrows in the margins outside the frame; the stranger's view unchanged | rejected 2026-10-23 (§ 7 item 2); kept as the record of the choice |
 | `ui-19-pane-errors.html` | § 7 item 15's errors and edge states on Maya's page as mockup 17 draws it, the picture background and each app a panel on its own colors: the pane that cannot run on the dashboard, the same shape in each of item 15's cases (the author removed the app, the recorded version fails to load, a pinned version asks a dropped permission, one app revoked at the server), its "couldn't load" twin on the public page, the reconnect banner with every pane not connected, the "can't be reached" page a visitor gets when the owner's server is down, in the wizard's own plain style since nothing of the owner's can be read, and the builder's data type form with the standing line under the private switch | current (§ 7 item 15, ruled as drawn 2026-10-26; item 12's line) |
 | `ui-20-public-page.html` | § 7 item 4's public page at a desktop width, on Maya's page as mockup 17 draws it: the page at its address under three headers, a stranger's with Sign in, a signed-in visitor's with their own handle and menu, and the owner's with the switch, the status line and Arrange, the page under each the same, in viewer mode with the footer door; the browser's address bar drawn over the screen as a knob; the pane that couldn't load as a knob, mockup 19's shape; the not-found page, one sentence and the footer door, the same whether the page is off, never made or the handle unknown | current (§ 7 item 4, ruled as drawn 2026-10-26) |
+| `ui-21-viewer-mode.html` | viewer mode, § 7 item 5, in three scenes: an app as its owner sees it beside the same app in viewer mode, Favorite bands and the Profile; the same bundle at four addresses, two in panes of the page and two opened on its own, as whoever is signed in or in viewer mode by whether a subject is in the address, the page passing the DID and a hand-written link the handle; the page's reckoning of which apps qualify, as a table, and arrange mode's dimmed tile with its reason. The apps are mockup 13's and 20's, the page's ground mockup 17's; the addresses ruled 2026-10-26 (item 5 point 1), the "running as" strips a drawing device | current (§ 7 item 5), ruled as drawn 2026-10-26, every scene |

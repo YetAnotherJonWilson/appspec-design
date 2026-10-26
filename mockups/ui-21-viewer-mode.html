@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 21 — viewer mode (§ 7 item 5)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root {
+    --bg: #0c0c14; --paper: #16161f; --fill: #1e1e2a; --fill-2: #262634; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14); --warn: #e3b23c;
+    --serif: 'Newsreader', Georgia, serif; --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', Menlo, monospace;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
+    font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro, .notes { color: var(--ink-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro b, .notes b { color: var(--ink); font-weight: 600; }
+  .intro { margin-bottom: 1rem; }
+  .notes { margin-top: 0.6rem; }
+  .btn { display: inline-block; border: 1px solid var(--line-2); border-radius: 4px; padding: 0.3rem 0.8rem; color: var(--ink); background: var(--fill); font-size: 0.78rem; white-space: nowrap; cursor: pointer; }
+  .btn.ghost { background: none; color: var(--ink-2); }
+  .btn.sm { padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+  .btn.cur { border-color: var(--sel); color: var(--sel); }
+  .ctl { font-size: 0.72rem; color: var(--ink-3); margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .ctl .lb { width: 5.6rem; }
+
+  /* ---- the stage: 1280 wide, as the other desktop mockups; its height follows the scene ---- */
+  .stage { width: 1280px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 22px 24px 26px; font-size: 0.78rem; color: var(--ink-2); }
+  .stage h3 { font-size: 0.78rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .stage .cap { font-size: 0.72rem; color: var(--ink-3); margin-bottom: 12px; min-height: 1.1rem; }
+
+  /* a frame: the thing the page (or the browser) loads the bundle into, with its address drawn above; the address is a drawing device, as mockup 20's bar is */
+  .frames { display: grid; gap: 22px; }
+  .frames.two { grid-template-columns: 1fr 1fr; }
+  .frames.four { grid-template-columns: 1fr 1fr; }
+  .fr { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+  .fr .ad { min-height: 30px; display: flex; align-items: center; gap: 8px; padding: 5px 10px; background: #2a2a36; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.7rem; color: var(--ink-3); white-space: nowrap; overflow: hidden; }
+  .fr .ad .k { font-family: var(--sans); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); flex: none; }
+  .fr .ad .u { color: var(--ink-2); white-space: normal; word-break: break-all; line-height: 1.35; }
+  .fr .ad .u b { color: var(--ink); font-weight: 500; }
+  .fr .ad .u .did { color: var(--sel); font-weight: 500; }
+  .fr .who { display: flex; align-items: center; gap: 8px; line-height: 1.35; padding: 6px 10px; font-size: 0.7rem; color: var(--ink-3); border-bottom: 1px solid var(--line); background: var(--paper); }
+  .fr .who .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sel); flex: none; }
+  .fr .who .dot.off { background: var(--line-2); }
+  .fr .who b { color: var(--ink); font-weight: 500; }
+  .fr .body { padding: 18px 20px 20px; min-height: 300px; flex: 1; }
+  /* the page's ground under a pane: mockup 17's picture, so a pane reads as a pane */
+  .fr .body.onpage { background: linear-gradient(180deg, #5b4a85 0%, #c9697a 55%, #f0a56b 100%); padding: 24px 28px; }
+  .fr .body.ondash { background: linear-gradient(180deg, #2a2f52 0%, #4a4a7a 100%); padding: 24px 28px; }
+
+  /* ---- the apps, each on its maker's colors, as mockups 13 and 20 draw them ---- */
+  .app { background: var(--p-paper); color: var(--p-ink); font-family: var(--sans); font-size: 12px; }
+  .bands { --p-paper: #f5f1e8; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-rule: #cfc7b8; --p-accent: #c8412a; padding: 22px 24px 20px; }
+  .bands h2 { margin-bottom: 14px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 30px; line-height: 1; letter-spacing: -0.01em; }
+  .bands ol { list-style: none; padding: 0; }
+  .bands li { display: grid; grid-template-columns: 22px 62px 1fr auto; align-items: baseline; padding: 4px 0 6px; border-top: 1px solid var(--p-rule); }
+  .bands li:first-child { border-top: 1px solid var(--p-ink); }
+  .bands .drag { font-family: var(--mono); font-size: 12px; color: var(--p-rule); align-self: center; }
+  .bands .n { font-family: var(--serif); font-weight: 300; font-size: 44px; line-height: 1; font-variant-numeric: lining-nums; font-variation-settings: 'opsz' 72; }
+  .bands li:first-child .n { color: var(--p-accent); }
+  .bands .g { font-family: var(--serif); font-size: 22px; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; }
+  .bands .m { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-ink-2); white-space: nowrap; }
+  .bands .m b { font-family: var(--serif); font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--p-ink); margin-left: 4px; }
+  .bands .addl { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--p-rule); }
+  .bands .addl .inp { flex: 1; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--p-ink-2); border-bottom: 1px solid var(--p-ink); padding-bottom: 3px; white-space: nowrap; overflow: hidden; }
+  .bands .addl .abtn { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--p-paper); background: var(--p-ink); padding: 5px 10px; }
+  /* viewer mode: the handles and the add line are gone, and the list lays out as if they were never there (point 2) */
+  .bands.view li { grid-template-columns: 62px 1fr auto; padding: 6px 0 8px; }
+  .bands.view .drag, .bands.view .addl { display: none; }
+
+  /* the Profile, example #10's audience-split app: one display component in both views, the edit form in the owner's only */
+  .prof { --p-paper: #e9e4f2; --p-ink: #221c33; --p-ink-2: #6a6280; --p-rule: #c2b8d6; --p-accent: #6b3fa0; padding: 22px 24px 20px; }
+  .prof .dn { font-family: var(--serif); font-size: 34px; line-height: 1; letter-spacing: -0.02em; font-variation-settings: 'opsz' 72; }
+  .prof .loc { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-accent); margin: 8px 0 12px; }
+  .prof .bio { font-family: var(--serif); font-size: 16px; line-height: 1.35; max-width: 34em; }
+  .prof .edit { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--p-ink); display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  .prof .edit .lbl { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-ink-2); }
+  .prof .edit .fld { font-family: var(--serif); font-size: 15px; border-bottom: 1px solid var(--p-ink); padding: 2px 0 3px; }
+  .prof .edit .fld.tall { grid-column: 1 / -1; min-height: 44px; }
+  .prof .edit .sv { grid-column: 1 / -1; justify-self: start; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--p-paper); background: var(--p-ink); padding: 5px 12px; }
+  .prof .vw { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; color: var(--p-ink-2); margin-bottom: 10px; }
+
+  /* Habits, the app that cannot go: private reads */
+  .habits { --p-paper: #dde5df; --p-ink: #1b2421; --p-ink-2: #5c6a64; --p-rule: #b7c4bc; --p-accent: #2f6f5e; padding: 18px 20px 16px; }
+  .habits h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); display: flex; justify-content: space-between; align-items: baseline; }
+  .habits h2 .priv { font-family: var(--mono); font-weight: 400; font-size: 9.5px; letter-spacing: 0.04em; text-transform: none; color: var(--p-accent); }
+  .hab { display: grid; grid-template-columns: 18px 1fr; column-gap: 12px; align-items: start; padding: 10px 0 9px; border-bottom: 1px solid var(--p-rule); }
+  .hab .hb { width: 13px; height: 13px; border: 1px solid var(--p-ink); margin-top: 4px; }
+  .hab .hb.on { background: var(--p-ink); box-shadow: inset 0 0 0 2px var(--p-paper); }
+  .hab .t { font-family: var(--serif); font-size: 18px; line-height: 1.15; }
+  .hab .st { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 1px; }
+
+  /* ---- scene 3: the page's reckoning, drawn as a table; a drawing device, not a screen ---- */
+  .reck { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+  .reck th { text-align: left; font-weight: 500; color: var(--ink-3); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 10px; border-bottom: 1px solid var(--line-2); }
+  .reck td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+  .reck td.app { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .reck .c { font-family: var(--mono); font-size: 0.7rem; color: var(--ink); }
+  .reck .r { color: var(--ink-2); }
+  .reck .w { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--ink-3); }
+  .reck .gone { color: var(--ink-3); font-style: italic; }
+  .reck .yes { color: var(--sel); font-weight: 600; }
+  .reck .no { color: var(--warn); font-weight: 600; }
+  .reck .why { display: block; color: var(--ink-2); font-weight: 400; margin-top: 2px; max-width: 30em; }
+  .reck tr.pick td { background: var(--sel-dim); }
+  /* where the answer shows: arrange mode's dimmed tile with its reason, mockup 13's shelf tile */
+  .shelf { margin-top: 20px; padding-bottom: 64px; display: flex; gap: 14px; align-items: flex-start; }
+  .tl { width: 232px; background: var(--fill); border: 1px solid var(--line-2); border-radius: 6px; padding: 10px 12px; color: var(--ink); font-size: 12px; position: relative; }
+  .tl .nm { font-weight: 600; }
+  .tl .mt { color: var(--ink-3); font-size: 11px; margin-top: 2px; }
+  .tl .mt.warn { color: var(--warn); }
+  .tl.dim { opacity: 0.5; }
+  .tl.dim.hov { opacity: 0.5; }
+  .tip { position: absolute; left: 0; top: calc(100% + 8px); width: 232px; background: var(--fill-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 8px 10px; font-size: 11.5px; color: var(--ink); line-height: 1.4; opacity: 1; }
+  .tip::before { content: ''; position: absolute; left: 18px; top: -5px; width: 8px; height: 8px; background: var(--fill-2); border-left: 1px solid var(--line-2); border-top: 1px solid var(--line-2); transform: rotate(45deg); }
+  .shelf .note { font-size: 0.72rem; color: var(--ink-3); max-width: 40em; padding-top: 6px; }
+
+  .nothing { font-size: 0.72rem; color: var(--ink-3); margin-top: 14px; }
+</style>
+</head>
+<body>
+<h1>Mockup 21 — viewer mode</h1>
+<div class="intro">
+  <p><b>Drawn 2026-10-26 for § 7 item 5 (ruled 2026-10-08) and ruled as drawn the same day, every scene.</b> Not a screen of its own: viewer mode is how one bundle behaves when the page, or an address, hands it a subject and takes its writes away. Three scenes draw the four points.
+  Scene 1 is point 2, what a component does when writes are gone: the <em>App</em> control shows Favorite bands, one view mixing a list with an add line, and the Profile, example #10's two views split by audience, each as its owner sees it and in viewer mode, side by side.
+  Scene 2 is points 1 and 4, the subject in the address: the same Favorite bands bundle loaded at four addresses, two in panes of the page and two opened on their own as a deployed app, running as whoever is signed in when no DID is in the address and in viewer mode when one is.
+  Scene 3 is point 3, which apps qualify: the page's reckoning from each app's AppSpec, drawn as a table, and the one place the answer shows, arrange mode's dimmed tile with its reason (item 6 point 4, mockup 13).
+  The apps are on their makers' colors as mockups 13 and 20 draw them; the page's ground under a pane is mockup 17's picture. The addresses were ruled from the drawing the same day (item 5 point 1): the parameter is <code>subject</code>, a handle or a DID, the page passing the DID and a hand-written link the handle, no slash before the <code>?</code>, deployed apps at <code>/apps/{handle}/{app}</code>. The "running as" strip above each frame is a drawing device, as mockup 20's bar is.</p>
+</div>
+
+<div class="ctl"><span class="lb">Scene</span><span id="scenes"></span></div>
+<div class="ctl"><span class="lb">App</span><span id="apps"></span></div>
+<div class="stage" id="stage"></div>
+<div class="ctl"><span id="which"></span></div>
+
+<div class="notes"><b>Scene 1, writes gone.</b> Point 2: the app shows what a visitor would see; write controls are left out, not disabled. Favorite bands has one view that mixes the list with an add line, and the drag handles that reorder her records; in viewer mode the add line and the handles are gone and the list lays out as if they were never there, the numbers moving to the left edge, the rows a little taller. The Profile already splits its views by audience (DQ-36 derives that from who can write): the owner's view is the display plus the edit form, the visitor's is the display alone, so viewer mode is simply the visitor's view. Nothing is grayed out in either; a grayed-out form on someone else's page invites a click that goes nowhere.</div>
+<div class="notes"><b>Scene 2, the subject in the address.</b> Point 1: the page loads the bundle in a frame with the owner's DID as the <code>subject</code> query parameter; finding a subject there, the app runs in viewer mode, reading that person's public records with no session and no writes; finding none, it runs as usual under whoever is signed in. The parameter takes a handle as well: the page always passes the DID, and a person writing the link by hand writes the handle, which the app resolves first. The four frames are the same bundle, nothing written into it for one page or one person: Maya's dashboard loads it without a DID and it runs as Maya; Tomás, who collected it, loads it on his dashboard without a DID and it runs as Tomás, with his bands; Maya's public page loads it with her DID and it shows her bands to anyone; and the deployed app, point 4, opened at its own address with her handle in it, shows the same visitor view, while opened without one it runs as whoever signs in. The wizard adds nothing for point 4, no "share a visitor link" button and no mention on the deploy screen; an author who wants it writes the address by hand. Why a query and not a path segment: a static file server ignores the query and serves the same file, so the bundle needs nothing from its host and runs wherever its folder is copied; a path segment would need a rewrite rule, absolute asset links and the app knowing its mount point.</div>
+<div class="notes"><b>Scene 3, which apps qualify.</b> Point 3: nothing is declared; the page works it out from the AppSpec, which already says what each component reads and writes. Drop the writes; if at least one view still shows something and every read it keeps is of public data, the owner's own public records or public data from elsewhere, the app qualifies. A read that needs a session, private or permissioned data, disqualifies it. The table is the reckoning, a drawing device, not a screen; the one place the answer shows is arrange mode (item 6 point 4): the tile stays on the shelf, dimmed, dragging it does not take, and hovering shows the reason in plain words naming the actual read. The reason is composed from the check, so it names the read: "Reads your private habits, so it can't show on the public page."</div>
+<div class="notes"><b>Ruled from the drawing 2026-10-26 (point 1):</b> the parameter's name and that it takes a handle or a DID; no slash before the <code>?</code>; deployed apps at <code>starting.place/apps/{handle}/{app}</code>. <b>Ruled as drawn the same day, every scene:</b> a deployed app opened on its own is its panel on the wizard's dark ground, nothing of the wizard's around it; the mixed view's list lays out as drawn once the add line and handles are gone. The "running as" strips and the reckoning are drawing devices, not screens; the Profile's look is the drawing's, not a ruling on example #10. Not drawn: a phone (item 14); the deploy screen (§ 1 item 11), which this item leaves untouched.</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const SCENES = ['1 Writes gone', '2 The subject in the address', '3 Which apps qualify'];
+const APPS = [['bands', 'Favorite bands, one mixed view'], ['prof', 'Profile, views split by audience']];
+let scene = 1, app = 'bands';
+
+const MAYA = [['Stereolab', 2019], ['Broadcast', 2021], ['Cate Le Bon', 2023], ['Arthur Russell', 2024]];
+const TOMAS = [['Kelly Lee Owens', 2020], ['Stereolab', 2022], ['Caroline', 2024]];
+function bands(list, view) {
+  return `<section class="app bands${view ? ' view' : ''}"><h2>Favorite bands</h2>
+  <ol>${list.map((b, i) => `<li><span class="drag">⋮⋮</span><span class="n">${i + 1}</span><span class="g">${b[0]}</span><span class="m">since<b>${b[1]}</b></span></li>`).join('')}</ol>
+  <div class="addl"><span class="inp">Add a band…</span><span class="abtn">Add</span></div></section>`;
+}
+function profile(owner) {
+  return `<section class="app prof"><div class="vw">${owner ? 'v-owner · display + edit' : 'v-public · display'}</div>
+  <div class="dn">Maya Lindqvist</div><div class="loc">Göteborg</div>
+  <div class="bio">Cellist, sometime archivist. Keeps lists so she can stop keeping them in her head.</div>
+  ${owner ? `<div class="edit"><div><div class="lbl">Display name</div><div class="fld">Maya Lindqvist</div></div><div><div class="lbl">Location</div><div class="fld">Göteborg</div></div>
+    <div class="tall"><div class="lbl">Bio</div><div class="fld">Cellist, sometime archivist. Keeps lists so she can stop keeping them in her head.</div></div><span class="sv">Save</span></div>` : ''}</section>`;
+}
+const habits = `<section class="app habits"><h2>Habits <span class="priv">only you see this</span></h2>
+  ${[['Practice cello', '12-day streak', 1], ['Walk before work', '3 days', 1], ['No phone after ten', 'missed yesterday', 0]].map(h =>
+    `<div class="hab"><span class="hb${h[2] ? ' on' : ''}"></span><span><div class="t">${h[0]}</div><span class="st">${h[1]}</span></span></div>`).join('')}</section>`;
+
+const DID = 'did:plc:4kx7wq2m…';
+function frame(addr, who, body, ground) {
+  return `<div class="fr"><div class="ad"><span class="k">frame</span><span class="u">${addr}</span></div>
+    <div class="who"><span class="dot${who.off ? ' off' : ''}"></span><span>${who.text}</span></div><div class="body${ground ? ' ' + ground : ''}">${body}</div></div>`;
+}
+
+function scene1() {
+  const isB = app === 'bands';
+  const left = isB ? bands(MAYA, false) : profile(true), right = isB ? bands(MAYA, true) : profile(false);
+  return `<h3>${isB ? 'Favorite bands' : 'The Profile'}: as Maya sees it, and in viewer mode</h3>
+    <div class="cap">${isB ? 'one view that mixes the list with an add line and handles; in viewer mode the add line and the handles are gone, and the list lays out as if they were never there' : 'two views split by audience and no navigation between them (example #10, DQ-36); viewer mode is the visitor\'s view, the display without the edit form'}</div>
+    <div class="frames two">
+      ${frame(`starting.place/@maya.example.social <b>· dashboard</b>`, { text: `running as <b>Maya</b>, signed in · reads and writes her repo` }, left, 'ondash')}
+      ${frame(`starting.place/@maya.example.social <b>· public page</b>`, { off: true, text: `viewer mode · subject <b>@maya.example.social</b> · no session, no writes` }, right, 'onpage')}
+    </div>`;
+}
+function scene2() {
+  const dep = 'starting.place/apps/maya.example.social/favorite-bands';
+  return `<h3>One bundle, four addresses</h3>
+    <div class="cap">with no subject in the address the app runs as whoever is signed in; with one, a DID from the page or a handle written by hand, it runs in viewer mode for that person; nothing is written into the bundle for any of them</div>
+    <div class="frames four">
+      ${frame(`${dep}`, { text: `in a pane on Maya's dashboard · running as <b>Maya</b>` }, bands(MAYA, false), 'ondash')}
+      ${frame(`${dep}`, { text: `in a pane on Tomás's dashboard, collected · running as <b>Tomás</b>, his bands` }, bands(TOMAS, false), 'ondash')}
+      ${frame(`${dep}<b>?subject=</b><span class="did">${DID}</span>`, { off: true, text: `in a pane on Maya's public page · viewer mode, subject <b>Maya</b>` }, bands(MAYA, true), 'onpage')}
+      ${frame(`${dep}<b>?subject=</b><span class="did">maya.example.social</span>`, { off: true, text: `the deployed app, opened on its own at a link written by hand with the handle (point 4) · viewer mode, subject <b>Maya</b>, the handle resolved first, no sign-in asked` }, bands(MAYA, true), '')}
+    </div>
+    <div class="nothing">Nothing in the wizard offers the fourth address: no "share a visitor link" button, no line on the deploy screen. An author who wants to hand it out writes it by hand, with the handle; the page's own frames carry the DID, since the page is keyed by it and handles change. Opened without the parameter, the deployed app asks for sign-in and runs as usual.</div>`;
+}
+function scene3() {
+  const rows = [
+    ['Favorite bands', [['band-list', 'reads her bands, public records'], ['add-band', 'writes a band', 1], ['reorder', 'writes the order', 1]], 'the list', 'yes', 'what is left reads her own public records'],
+    ['Profile', [['profile-display', 'reads her profile, a public record'], ['profile-edit', 'writes the profile', 1]], 'the display, v-public', 'yes', 'the visitor view is already a view of its own'],
+    ['Upcoming shows', [['show-list', 'reads her shows, public records'], ['venue-feed', 'reads a public feed'], ['rsvp', 'writes a reply', 1]], 'the list with the feed', 'yes', 'both reads are public: her records and a feed anyone can fetch'],
+    ['Habits', [['habit-list', 'reads her habits, private records'], ['tick', 'writes a tick', 1]], 'the list', 'no', 'Reads your private habits, so it can\'t show on the public page.'],
+    ['Quick note', [['note-form', 'writes a note', 1]], 'nothing', 'no', 'Nothing is left to show once writes are gone, so it can\'t show on the public page.'],
+  ];
+  return `<h3>The page's reckoning, from each app's AppSpec</h3>
+    <div class="cap">drop every write; keep the app if a view still shows something and every read it keeps is public; the last column is the reason arrange mode shows, composed from the check. A drawing device, not a screen.</div>
+    <table class="reck"><tr><th>App</th><th>Components, as the AppSpec says</th><th>Still showing with writes gone</th><th>Qualifies</th></tr>
+    ${rows.map(r => `<tr${r[3] === 'no' ? ' class="pick"' : ''}><td class="app">${r[0]}</td><td>${r[1].map(c => `<div><span class="c">${c[0]}</span> <span class="${c[2] ? 'w' : 'r'}">${c[1]}</span></div>`).join('')}</td>
+      <td class="${r[2] === 'nothing' ? 'gone' : ''}">${r[2]}</td><td><span class="${r[3]}">${r[3]}</span><span class="why">${r[4]}</span></td></tr>`).join('')}</table>
+    <div class="shelf">
+      <div class="tl dim hov"><div class="nm">Habits</div><div class="mt warn">private · can't go on the public page</div><div class="mt">it stays on your dashboard</div>
+        <div class="tip">Reads your private habits, so it can't show on the public page.</div></div>
+      <div class="tl dim"><div class="nm">Quick note</div><div class="mt warn">can't go on the public page</div><div class="mt">it stays on your dashboard</div></div>
+      <div class="note">Where the answer shows, and the only place: arranging the public page (mockup 13, situation 5), the tile stays on the shelf, dimmed, and will not drop onto the page; hovering or tapping it shows the reason. The first tile is drawn hovered. The author sets no switch and sees no verdict in the builder.</div>
+    </div>`;
+}
+
+const SAY = { 1: { bands: 'Favorite bands as Maya sees it on her dashboard, with the handles and the add line, and in viewer mode on her public page, the list alone, laid out as if the form were never there', prof: 'the Profile\'s owner view, display and edit form, and its visitor view, the display alone; viewer mode picks the visitor view' },
+  2: 'the same bundle at four addresses: no subject, it runs as whoever is signed in, Maya or Tomás; a subject, the DID from the page or the handle written by hand, it runs in viewer mode for that person, in a pane of the page or opened on its own',
+  3: 'the reckoning from the AppSpec, five apps, two refused, and the dimmed tile in arrange mode where the refusal shows' };
+
+function render() {
+  $('stage').innerHTML = scene === 1 ? scene1() : scene === 2 ? scene2() : scene3();
+  $('which').textContent = `scene ${scene}: ${scene === 1 ? SAY[1][app] : SAY[scene]}`;
+  document.querySelectorAll('#scenes .btn').forEach((b, i) => b.classList.toggle('cur', i + 1 === scene));
+  document.querySelectorAll('#apps .btn').forEach((b, i) => { b.classList.toggle('cur', scene === 1 && APPS[i][0] === app); b.classList.toggle('ghost', scene !== 1); });
+  history.replaceState(null, '', '#s' + scene + (scene === 1 ? '-' + app : ''));
+}
+SCENES.forEach((s, i) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = s; b.onclick = () => { scene = i + 1; render(); }; $('scenes').appendChild(b); $('scenes').append(' '); });
+APPS.forEach(x => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = x[1]; b.onclick = () => { scene = 1; app = x[0]; render(); }; $('apps').appendChild(b); $('apps').append(' '); });
+const h = location.hash.match(/^#s([123])(?:-(bands|prof))?$/);
+if (h) { scene = +h[1]; if (h[2]) app = h[2]; }
+render();
+</script>
+</body>
+</html>

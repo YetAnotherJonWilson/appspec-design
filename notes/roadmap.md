@@ -459,7 +459,11 @@ Open: what a collected app may write to the collector's repo and how the collect
 the private-data questions above. Ruled 2026-10-12 (`ui-spec.md` § 7 item 9): one client-metadata
 document per app under the wizard's origin, own apps included; consent at collecting, in a popup;
 a refusal leaves the app out of the pool. Ruled 2026-10-08 (item 5): the subject is handed as a
-query parameter and each component's viewer-mode behavior is set there. Ruled 2026-10-10 (item
+query parameter and each component's viewer-mode behavior is set there; 2026-10-26, the
+parameter is `subject`, a handle or a DID, the page passing the DID, and deployed apps live at
+`/apps/{handle}/{app}` under the wizard's origin, which is the generator's to honor (C12): the
+bundle reads `subject` from its query, resolves a handle first, and keeps its asset links
+relative so the folder runs wherever it is copied. Ruled 2026-10-10 (item
 7): an arrangement is a record under a lexicon of the wizard's, never an AppSpec, and is not
 deployable in this version.
 

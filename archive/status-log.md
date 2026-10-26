@@ -56,6 +56,34 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-26 (evening) — § 7 item 5 drawn and ruled as drawn; the subject parameter ruled
+
+The third of the remaining personal-page drawings: § 7 item 5, viewer mode, drawn as
+`ui-21-viewer-mode.html`, not a screen of its own but three scenes over the page's own apps. Scene
+1, point 2, with an App control: Favorite bands, one view mixing the list with an add line and
+handles, as Maya sees it and in viewer mode with the add line and handles gone and the list laid
+out as if they were never there; the Profile, example #10's two views split by audience, the
+owner's with the edit form and the visitor's without. Scene 2, points 1 and 4: the same bundle at
+four addresses, in a pane on Maya's dashboard and on Tomás's, running as each, and with a DID in
+the address on Maya's public page and opened on its own as the deployed app, in viewer mode.
+Scene 3, point 3: the page's reckoning from each app's AppSpec as a table, five apps, two refused,
+and arrange mode's dimmed tile with its reason, mockup 13's, as the one place the answer shows.
+Awaiting the user's look. The user then questioned the drawing's invented address,
+`…/favorite-bands/?subject=did:plc:…`, and the alternatives were gone over: a path segment, a
+hash fragment, a message from the page, a handle in place of the DID. Ruled (item 5 point 1,
+`decisions.md`): the query parameter, named `subject`, a handle or a DID, the page passing the DID
+and a hand-written link the handle; no slash before the `?`; deployed apps at
+`/apps/{handle}/{app}` under the wizard's origin. Why: the page's own frames are nearly all the
+traffic, and the bundle must run wherever its folder is copied, which a query asks nothing of the
+host for and a path segment does. Scene 2 redrawn. Data side: the generator's, written into
+roadmap C11 with a pointer to C12. The user then ruled every scene as drawn, the assumptions
+with it, written into item 5: the deployed app on its own as its panel on the wizard's dark
+ground, the mixed view's layout, the strips and the reckoning as drawing devices. Appendix B's
+wanted list is now items 17 and 18. Last, the decisions log cleaned up: its tail put back in
+date order, and the rulings of 2026-10-25 and 2026-10-26 that had entries only here and in the
+spec given theirs, five entries with index lines; the `ui-15` row's "not yet ruled" corrected.
+Mockup rows: `ui-13` checked; `ui-17` checked; `ui-20` checked; `ui-15` checked.
+
 ### 2026-10-26 (later) — § 7 item 4 drawn at desktop width and ruled as drawn
 
 The second of the remaining personal-page drawings: § 7 item 4, the public page at desktop

@@ -162,6 +162,13 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-23 — § 7 item 2: the landing tour shows Maya's header in every scene, the tour's controls in a strip at the foot of the page (`ui-17`, replacing `ui-14` as the landing); the strip's placement left open as item 1 point 10
 - 2026-10-24 — § 7 item 1 point 10: the tour's strip sits in the bottom right corner, inset like the arrows, and is light, a near-white pill with dark text; the caption band and the repo card keep left of it; centered, footer-aligned and dark rejected
 - 2026-10-24 (later) — § 7 item 1 point 6: scene 2 of the landing tour has no caption; it repeated scene 1's sentence, and the page shows with its panes lit alone
+- 2026-10-25 — Appendix B's third table is the mockups' single ledger; no folders by standing, no renames or moves without discussion; the ledger gate added
+- 2026-10-26 — § 7 item 13 point 5: the delete confirm's sentence reworded, a typed name for own apps only, Delete disabled until it matches, the confirm in the error color
+- 2026-10-26 — every popover closes on a click anywhere outside it (§ 1 item 21's header mark; applied to `ui-04`, `ui-11`, `ui-13`)
+- 2026-10-26 — the 2026-10-25 drawings (`ui-15` scene 6, `ui-04`'s Opened-from knob, `ui-13` situations 6 and 7) and § 7 item 15's `ui-19` ruled as drawn, the assumptions with them
+- 2026-10-26 (later) — § 7 item 4 ruled as drawn in `ui-20`: the signed-in visitor's header and the way home in their menu, the not-found sentence and the address under it, the address bar a drawing device
+- 2026-10-26 — § 7 item 5 point 1: the subject parameter is `subject`, takes a handle or a DID, the page passing the DID and a hand-written link the handle; no slash before the `?`; deployed apps at `/apps/{handle}/{app}`; a path segment, a hash fragment and a message from the page rejected
+- 2026-10-26 (later) — § 7 item 5 ruled as drawn in `ui-21`, every scene: a deployed app on its own is its panel on the wizard's dark ground; the mixed view's list lays out as drawn with its writes gone; the strips and the reckoning are drawing devices
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7459,14 +7466,24 @@ still to do: `ui-14` and `ui-15` still place the switch in the masthead. No data
 on-off choice lives is unchanged (item 7), and "Copy link" copies the address item 4 point 1
 already gives.
 
-## 2026-10-24 (later) — § 7 item 1 point 6: scene 2 of the landing tour has no caption
+## 2026-10-23 — § 7 item 2: the landing tour shows Maya's header throughout; the tour's controls move to a strip
 
-Scene 2, the page with its three panes lit, carried the same sentence as scene 1, "This is Maya's
-page. Three small apps, all running live, all hers.", in the caption band at the foot. The user
-asked to see the scene without it and ruled it so: scene 1 says the sentence across the middle,
-scene 2 shows the page and nothing else over it. The foot's caption band is then scene 7's alone,
-run from the page's left edge since the strip ruling earlier the same day. `ui-17` draws it. No
-data side.
+The redraw of `ui-14` on 2026-10-21, which moved the switch into the wizard's header, raised a
+question the 2026-10-18 ruling had not: whose header does the tour show, since the tour's header
+carries the visitor's Sign in and the scene dots while the switch is the owner's. `ui-14` kept
+the visitor's header through scene 3 and swapped in Maya's at scene 4, where the caption signs
+her in. The user found the swap possibly confusing (2026-10-22) and asked for alternatives.
+Drawn: `ui-17` (2026-10-22), Maya's header in every scene and the dots, Sign in and "Make your
+own page" in a strip floating at the foot of the page in the arrows' style; `ui-18`
+(2026-10-23), two bars, the visitor's header across the top and Maya's whole screen framed and
+scaled down beneath it. Named only: the swap given a cause, the pointer pressing Sign in before
+Dashboard. Ruled by the user: `ui-17`'s pattern. The header is Maya's from scene 1, Public page
+marked through scene 3 and the pointer pressing Dashboard at scene 4 as before; the tour's own
+controls leave the header for the strip, which keeps the dots alone once the opening card is up.
+`ui-17` replaces `ui-14` as the landing's drawing. Rejected: the swap at scene 4; the two bars,
+which shrink the page and show the wizard's name twice; the swap given a cause, undrawn. Left
+open on purpose, as item 1 point 10, for a session of its own: where exactly the strip sits, since
+as drawn it crowds some of the tour's elements. No data side.
 
 ## 2026-10-24 — § 7 item 1 point 10: the tour's strip sits bottom right and is light
 
@@ -7486,21 +7503,106 @@ pill in the corner. `ui-17` draws it with a Strip knob, light the default, dark 
 record. Also noted, not ruled: the tour's skip is the "Make your own page" button, so named since
 `ui-12`; the user left it as is. Item 1 has no open point. No data side.
 
-## 2026-10-23 — § 7 item 2: the landing tour shows Maya's header throughout; the tour's controls move to a strip
+## 2026-10-24 (later) — § 7 item 1 point 6: scene 2 of the landing tour has no caption
 
-The redraw of `ui-14` on 2026-10-21, which moved the switch into the wizard's header, raised a
-question the 2026-10-18 ruling had not: whose header does the tour show, since the tour's header
-carries the visitor's Sign in and the scene dots while the switch is the owner's. `ui-14` kept
-the visitor's header through scene 3 and swapped in Maya's at scene 4, where the caption signs
-her in. The user found the swap possibly confusing (2026-10-22) and asked for alternatives.
-Drawn: `ui-17` (2026-10-22), Maya's header in every scene and the dots, Sign in and "Make your
-own page" in a strip floating at the foot of the page in the arrows' style; `ui-18`
-(2026-10-23), two bars, the visitor's header across the top and Maya's whole screen framed and
-scaled down beneath it. Named only: the swap given a cause, the pointer pressing Sign in before
-Dashboard. Ruled by the user: `ui-17`'s pattern. The header is Maya's from scene 1, Public page
-marked through scene 3 and the pointer pressing Dashboard at scene 4 as before; the tour's own
-controls leave the header for the strip, which keeps the dots alone once the opening card is up.
-`ui-17` replaces `ui-14` as the landing's drawing. Rejected: the swap at scene 4; the two bars,
-which shrink the page and show the wizard's name twice; the swap given a cause, undrawn. Left
-open on purpose, as item 1 point 10, for a session of its own: where exactly the strip sits, since
-as drawn it crowds some of the tour's elements. No data side.
+Scene 2, the page with its three panes lit, carried the same sentence as scene 1, "This is Maya's
+page. Three small apps, all running live, all hers.", in the caption band at the foot. The user
+asked to see the scene without it and ruled it so: scene 1 says the sentence across the middle,
+scene 2 shows the page and nothing else over it. The foot's caption band is then scene 7's alone,
+run from the page's left edge since the strip ruling earlier the same day. `ui-17` draws it. No
+data side.
+
+## 2026-10-25 — Appendix B's third table is the mockups' single ledger; no folders, no renames
+
+The user proposed sorting `mockups/` into folders by standing. Found: the third table of
+`builder/ui-spec.md` Appendix B already carries the verdict per file and per scene, which folders
+cannot, since a verdict is per scene (mockup 8 is replaced for scenes 1 to 8 and current for 9 to
+12), and a move would stale every path the logs link. Ruled: no folders by standing; the third
+table is the one ledger of each mockup's standing; a mockup is not renamed or moved without
+discussion. The user also caught the table's `ui-08` row as stale, and the pass fixed it with the
+rows the `ui-14` to `ui-17` replacement had left behind. `scripts/check-mockup-ledger.sh`, run
+from the accretion gate, now holds the table to the files. No data side.
+
+## 2026-10-26 — § 7 item 13 point 5: the delete confirm's sentence, a typed name, the error color
+
+Looking at `ui-13` situation 6 as drawn 2026-10-25, the user rejected the confirm's words, "its
+file and its deployed copy", which named things a person does not know. Ruled: the sentence
+reads "Deletes Grocery list for good. It will be erased from your App collection on your Personal
+Data Server, and it will stop working here. Records you made with it stay on your server."; under
+it a field, "Type Grocery list to confirm", with Delete disabled until the name matches, and Keep.
+The typed name is for own apps only: deleting destroys the design itself, while a removed
+collected app comes back by collecting again, so Remove / Keep stays one press. The confirm's
+border and its Delete button are in the error color, red, where the remove confirm keeps the
+warning color, since this is the more destructive act. No dialog; § 1 item 21 stands. `#a6-del`
+redrawn. No data side.
+
+## 2026-10-26 — every popover closes on a click outside it
+
+Ruled while reviewing the three popovers drawn by then, `ui-04`'s Made-from mark, `ui-11`'s saved
+mark and `ui-13`'s status popover: every popover, the header mark's and the status popover of
+§ 7 item 2 included, closes on a click anywhere outside it. Recorded under § 1 item 21's header
+mark and applied to all three drawings. No data side.
+
+## 2026-10-26 — the drawings of 2026-10-25 and item 15's ruled as drawn
+
+The user looked at the three small additions drawn 2026-10-25 and ruled them as drawn: `ui-15`
+scene 6, Collect refused, the line under Collect with the entry still open (§ 7 item 9 point 4);
+`ui-04`'s Opened-from knob, the builder opened on a copy in the manual workflow with the "Made
+from" mark beside the app name and its popover (item 11); `ui-13` situations 6 and 7, the copy's
+tile with its origin, the inline confirms in the tile's place, and the pane note with "Review and
+allow" for a permission that grew (items 11, 13 and 9 point 5), except the delete confirm's words,
+ruled separately the same day. Later that day § 7 item 15 was drawn as `ui-19-pane-errors.html`
+on mockup 17's page, after a first draft on mockup 13's plain paper was caught by the user, and
+ruled as drawn, the assumptions with it: the pane that cannot run keeps its place and size but
+not the app's colors, a faint panel in the page's cream with the name as a heading in the page's
+serif and the sentence under it; the "can't be reached" page is the wizard's own plain page
+without the owner's picture, with the visitor's header and the address under the sentence; the
+private-data line sits straight under the switch's row in the data type's form. No data side.
+
+## 2026-10-26 (later) — § 7 item 4 ruled as drawn in `ui-20`
+
+The public page at desktop width, drawn as `ui-20-public-page.html` on mockup 17's page: the page
+at its address under three headers, the not-found page, and point 4's pane as a knob. Ruled as
+drawn, each about the thing drawn: a signed-in visitor's header is the wizard's name, their own
+handle and their menu, with nothing between, and the way to their own dashboard is in that menu;
+the not-found page reads "There's no page at this address." with the address under it in the
+wizard's mono, as item 15's "can't be reached" page does; the browser's address bar in the drawing
+is a drawing device, not the wizard's. Not drawn: a phone, which is item 14's; whether the wizard
+also answers at the DID stays unruled (point 1). No data side.
+
+## 2026-10-26 — § 7 item 5 point 1: the subject parameter's form; deployed apps' path
+
+Raised by the user looking at `ui-21`'s scene 2, where the drawing invented
+`…/favorite-bands/?subject=did:plc:…`: the slash before the `?` is not a pattern they know, and
+whether a query parameter is right at all. Gone over: a query parameter, a path segment
+(`…/favorite-bands/@maya.example.social`), a hash fragment, the page telling the frame its subject
+by message, and a handle in place of the DID. What decided it is where the traffic comes from and
+where the bundle must run. The traffic is the page's own: the dashboard loads the frame without a
+subject, the public page with the owner's DID; a hand-written link (point 4) is the only outside
+traffic, and no one writes a DID by hand. The bundle must run wherever it is copied, since
+deploying a generated app outside the wizard is to stay as simple as copying a folder: a static
+file server ignores the query and serves the same file, while a path segment needs a rewrite rule
+on the host, asset links written as absolute paths at generation and the app knowing its own mount
+point, which ties the bundle to one path. Ruled: the query parameter, named `subject`, taking a
+handle or a DID; the page always passes the DID, since the page is keyed by it and handles change;
+a person writing the link writes the handle, which the app resolves first with the resolution it
+already has for sign-in, a handle that does not resolve being "couldn't load"; no slash before
+the `?`; and deployed apps under the wizard's origin at `starting.place/apps/{handle}/{app}`, the
+drawing's pattern, which the user liked. Rejected: the path segment, for its cost to deploying
+elsewhere; the hash fragment, which collides with an app's own in-page routing; the message from
+the page, which loses point 4's free link; the DID alone. `ui-21` scene 2 redrawn: the page's
+frames pass the DID, the hand-written link the handle. Data side: the generator's, carried on
+roadmap C11 and C12, the bundle reading `subject` from its query, accepting either form, with
+relative asset links.
+
+## 2026-10-26 (later) — § 7 item 5 ruled as drawn in `ui-21`, every scene
+
+After the addresses were ruled, the user ruled the whole of `ui-21-viewer-mode.html` as drawn.
+Ruled with it, each about the thing drawn: a deployed app opened on its own, point 4, is its panel
+on the wizard's dark ground with nothing of the wizard's around it, the first drawing of a deployed
+app; the mixed view's list, point 2, lays out as drawn once the add line and the handles are gone,
+the numbers at the left edge and the rows a little taller, as if the form were never there; the
+"running as" strips of scenes 1 and 2 and the reckoning table of scene 3 are drawing devices, not
+screens the page shows; arrange mode's dimmed tile with its reason stays `ui-13`'s drawing. The
+Profile's look is the drawing's and rules nothing about example #10. Item 5 has no open point.
+Appendix B's wanted list for § 7 is items 17 and 18. No data side beyond the earlier entry's.
