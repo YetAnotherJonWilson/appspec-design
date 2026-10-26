@@ -64,8 +64,9 @@ deployed copy", which named things a person does not know. Ruled (§ 7 item 13 p
 sentence now reads "Deletes Reading log for good. It will be erased from your App collection on
 your Personal Data Server, and it will stop working here. Records you made with it stay on your
 server."; deleting an own app also asks the person to type the app's name, Delete disabled until
-it matches, own apps only, since a removed collected app comes back by collecting again; `#a6-del`
-redrawn. Ruled: every popover closes on a click anywhere outside it, recorded under § 1 item 21's
+it matches, own apps only, since a removed collected app comes back by collecting again, and its
+border and button in the error color, red, where the remove confirm keeps the warning yellow;
+`#a6-del` redrawn. Ruled: every popover closes on a click anywhere outside it, recorded under § 1 item 21's
 header mark and applied to the three popovers drawn, `ui-04`'s Made-from mark, `ui-11`'s saved
 mark and `ui-13`'s status popover. Mockup rows: `ui-01` checked; `ui-03` checked; `ui-06`
 checked; `ui-15` checked; `ui-17` checked. On branch `page-drawings`. No data side.
