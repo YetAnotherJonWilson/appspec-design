@@ -81,7 +81,7 @@ it; at once from the header's Sign in or the card's fine print "Already have a p
 Sign in."; or first thing for a person who is not signed in and whose browser holds an app from
 an earlier visit. One card, in the place and style of the opening card, adapted from the old
 builder's login dialog; the two cards are drawn in scene 9 of
-`mockups/ui-14-landing-picture-background.html`, and the failure states and what follows in
+`mockups/ui-17-tour-owner-header.html`, and the failure states and what follows in
 scene 9 of `mockups/ui-08-landing-tour.html`, with scenario G of mockup 09 framing the same
 scene. On both cards the line under the heading is larger and brighter than fine print.
 
@@ -1624,14 +1624,19 @@ builder's panel/dialog code; what each offers as a starting point.
 
 One row per item of § 1, giving the mockup that is current for it and the place on that page.
 A mockup named as replaced is kept for the record and is not to be built from. The second table
-reads the other way: each file in `mockups/`, what it holds, and what stands. Kept current as
-items are drawn; the decisions log carries the dates.
+reads the other way: each file in `mockups/`, what it holds, and what stands. That third table is
+the single ledger of each mockup's standing; the files stay where they are, never sorted into
+folders or renamed, since a verdict is per scene and the logs link the paths.
+`scripts/check-mockup-ledger.sh`, run from the accretion gate, holds the table to the files: every
+file has a row, every file a row names exists, a changed mockup's row changes with it, and every
+row the change could have touched is marked checked in the session's status-log entry. The
+decisions log carries the dates.
 
 | § 1 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
 | Across every screen: the header | `ui-04-layout-d.html`; `ui-08-landing-tour.html` for the not-signed-in header | the header of each | `ui-01`'s header |
 | 1 Landing | `ui-17-tour-owner-header.html` (ruled 2026-10-23 under § 7 item 2, replacing `ui-14`; the strip's place and color ruled 2026-10-24, item 1 point 10) | scenes 1 to 9 (`#s1` to `#s9`), moved by arrows; scene 9 is the opening card with its two doors, the text card and the two sign-in cards behind them; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
-| 2 Sign-in | `ui-14-landing-picture-background.html` for the two cards; `ui-08-landing-tour.html` for the rest | `ui-14` scene 9, the two sign-in cards behind the doors; `ui-08` scene 9, `#signin`: `-back` for the returning visitor, `-2` to `-4` for the failures; scenes 10 and 11 (`#framing`, `#namekind`) after Continue; scene 12 (`#savedapp`) for the returning visitor's Continue | `ui-08` scene 9's card as the one card; `-skip`, the no-answer path; `ui-09` scenario G frames scene 9; step 2 of `ui-05` and `ui-06` reworded to match |
+| 2 Sign-in | `ui-17-tour-owner-header.html` for the two cards; `ui-08-landing-tour.html` for the rest | `ui-17` scene 9, the two sign-in cards behind the doors; `ui-08` scene 9, `#signin`: `-back` for the returning visitor, `-2` to `-4` for the failures; scenes 10 and 11 (`#framing`, `#namekind`) after Continue; scene 12 (`#savedapp`) for the returning visitor's Continue | `ui-08` scene 9's card as the one card; `-skip`, the no-answer path; `ui-09` scenario G frames scene 9; step 2 of `ui-05` and `ui-06` reworded to match |
 | 3 The gallery, now arrange mode | `ui-13-dashboard-modes.html`, form A (see § 7 item 6) | situations 2, 4 and 5 | `ui-06` screen 3 and its Paths section; `ui-05` wireframe D2 |
 | 4 Workspace | `ui-04-layout-d.html` | the working page: columns, diagram, device toggle, lock, rows and columns of a view | `ui-03` layouts A to D (D chosen); `ui-01` five columns |
 | 5 The dialog card | `ui-09-question-cards.html` | scenarios A (one small card per step) and B (a wide card for a form) | `ui-01`'s card |
@@ -1652,18 +1657,18 @@ items are drawn; the decisions log carries the dates.
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
 | 21 The notice elements | `ui-11-notices.html`; `ui-15-library.html` for the first-time notice (ruled 2026-10-11) | the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are; `ui-15` scene 3 (`#b3`) for the first-time notice | |
 
-One row per item of § 7, the personal page. New drawings are expected for items 2, 4, 5 and
-11; the builder's header in `ui-04` carries the way back to the page (item 1
-point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the arrangement switch and its
-status line belong in the page's wizard header (item 2, 2026-10-18), drawn in `ui-13`, `ui-14`,
-`ui-15` and `ui-16`.
+One row per item of § 7, the personal page. New drawings are wanted for items 4, 5, 9, 11, 13,
+15, 17 and 18, and item 2's Way back knob; the builder's header in `ui-04` carries the way back
+to the page (item 1 point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the
+arrangement switch and its status line belong in the page's wizard header (item 2, 2026-10-18),
+drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 
 | § 7 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
-| 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-17-tour-owner-header.html` for the landing and the opening card (points 1, 2, 4, 8, 9 and 10; `ui-14` and `ui-12` are its record); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob for the label's wording; scene 9 of `ui-12`; situations 3 and 4 of `ui-13` | |
+| 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-17-tour-owner-header.html` for the landing and the opening card (points 1, 2, 4, 8, 9 and 10; `ui-14` and `ui-12` are its record); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob for the label's wording; scene 9 of `ui-17`; situations 3 and 4 of `ui-13` | |
 | 2 The two arrangements and the switch | `ui-13-dashboard-modes.html` at desktop width (ruled as drawn 2026-10-19; the status popover 2026-10-20; the page in mockup 12's look, the picture background being `ui-14`'s); `ui-16-narrow-page.html` on a phone (ruled 2026-10-20); `ui-04-layout-d.html` for the way back's label | `ui-13` situations 1 and 2 with the Side control: the header with the switch and the status line on the dashboard side, the public side and the turned-off side, the status popover by the Side control's last button, the masthead with the name and handle only, the owner's public side as the visitor's page with the footer door; `ui-16` phones 1, 2, 4 and 5 for the phone header, 6 for the status sheet, 7 for the turned-off page. `ui-17` and `ui-15`, every scene, for the same header on the landing tour and over the library. Still wanted: the Way back knob | `ui-14`'s masthead switch and status line (2026-10-18), in every scene and the stranger's view; `ui-15` and `ui-16`'s mastheads likewise |
 | 3 The dashboard | `ui-13-dashboard-modes.html` at rest, in mockup 12's look; the layout of the panes is not ruled | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
-| 4 The public page | `ui-16-narrow-page.html` at phone width only; not drawn at desktop width beyond `ui-14`'s tour | phones 2 and 3, the owner's and the stranger's views | |
+| 4 The public page | `ui-16-narrow-page.html` at phone width only; not drawn at desktop width beyond `ui-17`'s tour | phones 2 and 3, the owner's and the stranger's views | |
 | 5 Viewer mode | not drawn | | |
 | 6 Arrange mode | `ui-13-dashboard-modes.html`, form A (ruled 2026-09-30) | situations 2, 4 and 5, `#a2`, `#a4`, `#a5` | form B of the same file; `ui-06` screen 3, the gallery |
 | 7 Where the arrangements are stored | nothing to draw | | |
@@ -1687,13 +1692,13 @@ status line belong in the page's wizard header (item 2, 2026-10-18), drawn in `u
 | `ui-03-wireframes.html` | layouts A to D: text on the left, a diagram on the right | D chosen and drawn as `ui-04`; A to C rejected |
 | `ui-04-layout-d.html` | layout D as a working page; deleting any item | current (items 4, 14, 16, 18, 20; the header) |
 | `ui-05-landing-login.html` | landing and sign-in wireframes A to D, from scratch | D2 chosen and drawn as `ui-06` screen 3; the rest replaced by `ui-08`; step 2 reworded 2026-09-21 |
-| `ui-06-landing.html` | the opening question ringed by example apps; step 2; the gallery | replaced throughout: screen 1 by `ui-08` and then `ui-14`; screen 3 and the Paths section by `ui-13` form A (item 3, 2026-10-09) |
+| `ui-06-landing.html` | the opening question ringed by example apps; step 2; the gallery | replaced throughout: screen 1 by `ui-08`, then `ui-14`, then `ui-17`; screen 3 and the Paths section by `ui-13` form A (item 3, 2026-10-09) |
 | `ui-07-landing-intro.html` | a self-playing intro, version A | replaced by `ui-08` (version B) |
-| `ui-08-landing-tour.html` | the tour, the opening question, the sign-in card and its states, the two questions after Continue, the saved app | scenes 1 to 8 replaced by `ui-12` (2026-09-28), kept for borrowing and for a possible first-time tour of the builder itself; scenes 9 to 12 current (item 2) |
+| `ui-08-landing-tour.html` | the tour, the opening question, the sign-in card and its states, the two questions after Continue, the saved app | scenes 1 to 8 replaced as the landing by `ui-12` (2026-09-28) and since 2026-10-17 the starting point for the builder's own first-time tour, § 7 item 18, which takes their lit-region form; scenes 9 to 12 current (§ 1 item 2) |
 | `ui-09-question-cards.html` | scenarios A to G: the card runs, the four controls, the return from sign-in, the sign-in card framed | current (items 5, 15); G points at `ui-08` |
 | `ui-10-narrow.html` | four phones, one per option for how the diagram behaves on a phone; the device-toggle side question as a knob | phone 2 current (item 12); phones 1, 3 and 4 rejected |
 | `ui-11-notices.html` | the two new notice elements of item 21 in the situations of item 13: the card in place with the engine failing (A) and a search failing (B), the banner for the network gone and an unexpected failure (C), and the header mark alone as the alternative for the network case (D); the saved mark of item 10 drawn as far as these scenes need | current (items 13, 21); A step 3, B step 2, D and the right-edge knob rejected |
-| `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: an opening with the page muted and the arrow pulsing, the page, her repo, the dashboard, her adding a record, a collected app, how one app was made, then the opening card: two doors, page or app, with the text question and the sign-in cards behind them; the stranger's view of a public page with its footer door; the page in look A throughout; the tour moved by arrows | replaced by `ui-14` (2026-10-04), kept as the record of the tour's rulings; its scenes, words and cards are `ui-14`'s |
+| `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: an opening with the page muted and the arrow pulsing, the page, her repo, the dashboard, her adding a record, a collected app, how one app was made, then the opening card: two doors, page or app, with the text question and the sign-in cards behind them; the stranger's view of a public page with its footer door; the page in look A throughout; the tour moved by arrows | replaced by `ui-14` (2026-10-04) and in turn by `ui-17` (2026-10-23), kept as the record of the tour's rulings; its scenes, words and cards are `ui-17`'s |
 | `looks/look-a-editorial.html`, `looks/look-b-poster.html`, `looks/look-c-minimal.html` | the example public page of `ui-12` at rest, same person, apps and words, the wizard's header bar kept, drawn in three looks: A editorial (light paper, serif and sans, uneven columns, hairline rules), B playful poster (yellow dotted paper, tilted overlapping apps, thick black edges, stickers), C minimal personal site (warm paper, one serif, two calm columns, no boxes) | A chosen 2026-09-28 (§ 7 item 1 point 8) and folded into `ui-12` the same day; B and C rejected; kept as the record of the choice |
 | `looks/look-a-backgrounds.html` | look A's public page at rest, drawn four ways under the unruled idea that a person chooses their page's background and each app carries its maker's (roadmap C11): 1 her own two apps match the page and the collected app is dark; 2 a tan page with each app on its own background; 3 a dark green page; 4 a picture as the page background | option 4 chosen 2026-10-04 (§ 7 item 1 point 8) and carried into `ui-14`; 1 to 3 rejected; kept as the record of the choice |
 | `ui-14-landing-picture-background.html` | `ui-12`'s tour with one change: the page's background is a picture and each app is a panel on its own background (option 4 of `looks/look-a-backgrounds.html`), on both the public page and the dashboard; scenes, captions and cards unchanged | current (§ 1 item 1, ruled 2026-10-04 under § 7 item 1), replacing `ui-12`; its masthead switch and status line moved into the wizard's header (§ 7 item 2, 2026-10-18; redrawn 2026-10-21); replaced as the tour's drawing by `ui-17` 2026-10-23, since its header swap at scene 4 was rejected; kept as the record of the picture background's ruling |

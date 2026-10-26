@@ -10,17 +10,16 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-24._
+_Updated 2026-10-25._
 
 **Next action:** the other wanted drawings for the personal page (`builder/ui-spec.md` Appendix B,
-§ 7 items 9 to 18) or the user's close of § 7. Then §§ 2 to 5. The landing tour's strip is ruled
-(§ 7 item 1 point 10, 2026-10-24: bottom right, light) and item 1 has no open point;
+§ 7 items 9 to 18) or the user's close of § 7. Then §§ 2 to 5. The landing tour is ruled;
 `mockups/ui-17-tour-owner-header.html` is the landing as it stands.
 
 Nothing blocks it. The decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`. Uncommitted on main, for the user's commit: `ui-17`, the spec (item 1
-points 6 and 10, item 2, Appendix B), the decisions and status logs, this README. Example-run
-state: `examples/queue.md` *Next up*.
+no task is `walled`. Awaiting the user's merge: branch `mockup-ledger` (Appendix B's cleanup pass,
+`scripts/check-mockup-ledger.sh` wired into the accretion check, this README, the status log).
+Example-run state: `examples/queue.md` *Next up*.
 
 Also in flight: the process redesign (`notes/process-efficiency.md`, "In progress"), drafted
 and dry-run, not yet run on a real task. The build (`builder/README.md`): steps 1–4 done, step 5
@@ -73,6 +72,7 @@ private, and leaves open the option of a private remote (`gh repo create --priva
 - `builder/` — the C4 build process: the five-step plan + the findings log (`builder/README.md`); the code itself lives in the sibling `../appspec-wizard` repo
 - `archive/` — history, moved verbatim when an item closes: `status-log.md` (session entries), `decisions-queue-resolved.md`, `open-questions-resolved.md`, `queue-history.md` (retired *Next up* progress notes), `wizard-flow-updates.md` (the flow doc's dated update log — new entries append there, not to the flow doc)
 - `scripts/check-accretion.sh` — mechanical accretion and size check on the resume surfaces; run by `/wrap-up`'s final gate
+- `scripts/check-mockup-ledger.sh` — holds Appendix B's third table (`builder/ui-spec.md`) to the files in `mockups/`; run from the accretion check, silent unless a mockup or a row changed
 - `.claude/hooks/remind-succinct.py` — run by `.claude/settings.json` before each answer; adds a one-line reminder to keep replies succinct, never blocks
 - `scripts/check-queue-status.sh` — every co-spec's status token against its queue row, plus idea files with no co-spec; the coordinator step for parallel sessions (`examples/ideas/README.md`)
 - `examples/ideas/` — the app-idea list (roadmap B): one cleaned-up idea per file under `TEMPLATE.md`; `README.md` there holds the idea→co-spec loop and the parallel-session rules

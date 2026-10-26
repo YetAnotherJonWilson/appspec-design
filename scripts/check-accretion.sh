@@ -41,5 +41,9 @@ idx=$(grep -c '^- 20' notes/decisions.md)
 ent=$(grep -c '^## 20' notes/decisions.md)
 [ "$idx" -eq "$ent" ] || flag "notes/decisions.md index has $idx line(s) for $ent entrie(s) — add the missing index line(s)"
 
+# mockups: Appendix B's third table in builder/ui-spec.md is the ledger of what stands;
+# silent unless a mockup or a row changed this session (see the script for the rule).
+sh scripts/check-mockup-ledger.sh || fail=1
+
 [ "$fail" -eq 0 ] && echo "OK: no accretion on the resume surfaces (Current status ${w}w; Next up ${nu}w; DQ preamble ${pre}w; Slate cells short; queue/OQ clean; decisions index ${idx}/${ent})"
 exit $fail

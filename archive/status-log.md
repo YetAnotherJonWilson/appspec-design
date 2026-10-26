@@ -56,6 +56,22 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-25 — Appendix B made the mockups' single ledger; the mockup-ledger gate added
+
+The user proposed sorting `mockups/` into folders by standing. Found: Appendix B's third table
+already carries the verdict per file and per scene, which folders cannot (mockup 8 is replaced
+for scenes 1 to 8 and current for 9 to 12), and a move would stale the paths the logs link. Ruled:
+no folders, no renames without discussion, the third table is the ledger. The user also caught the
+table's `ui-08` row as stale: its scenes 1 to 8 became the starting point of the builder's own
+tour when § 7 item 18 was ruled 2026-10-17. A cleanup pass fixed that row and the others the
+tour's `ui-14` → `ui-17` replacement had left behind (§ 1 item 2's row and body, § 7 items 1 and 4,
+the § 7 intro, the `ui-06` and `ui-12` rows). New: `scripts/check-mockup-ledger.sh`, run from the
+accretion check, silent unless a mockup or a row changed: every file has a row, every named file
+exists, a changed mockup's row changes, and the rows a change could have touched are marked
+checked here. Mockup rows: `look-a-editorial` checked; `ui-05` checked; `ui-07` checked; `ui-09`
+checked; `ui-13` checked; `ui-14` checked; `ui-17` checked. On branch `mockup-ledger` for the
+user's merge, since it changes the gate. No data side; flow, schema and example-run state untouched.
+
 ### 2026-10-24 — the tour's strip placed and made light; scene 2's caption dropped
 
 The strip of the landing tour's controls, left open 2026-10-23 as § 7 item 1 point 10, was
