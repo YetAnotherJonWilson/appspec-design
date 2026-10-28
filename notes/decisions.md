@@ -169,6 +169,8 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-26 (later) — § 7 item 4 ruled as drawn in `ui-20`: the signed-in visitor's header and the way home in their menu, the not-found sentence and the address under it, the address bar a drawing device
 - 2026-10-26 — § 7 item 5 point 1: the subject parameter is `subject`, takes a handle or a DID, the page passing the DID and a hand-written link the handle; no slash before the `?`; deployed apps at `/apps/{handle}/{app}`; a path segment, a hash fragment and a message from the page rejected
 - 2026-10-26 (later) — § 7 item 5 ruled as drawn in `ui-21`, every scene: a deployed app on its own is its panel on the wizard's dark ground; the mixed view's list lays out as drawn with its writes gone; the strips and the reckoning are drawing devices
+- 2026-10-27 — § 7 item 17 point 1 reshaped: nothing of the author's data in the library unless the author chooses it; listing and its picture chosen in the generate dialog as a third extra, asked again at every Generate; the picture none, the wizard's empty render or one with the author's data taken at that Generate; an author's own image held in § 6; § 1 item 11 gains the listing extra
+- 2026-10-27 (later) — § 7 item 17 ruled as drawn in `ui-22`, every scene: the listing date on each row, the line under the picture, the name in the app's serif without one, the generate dialog's shape with the picture choice under the listing tick, the header kept above the library on a phone; § 7's one undrawn item is 18
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7606,3 +7608,45 @@ the numbers at the left edge and the rows a little taller, as if the form were n
 screens the page shows; arrange mode's dimmed tile with its reason stays `ui-13`'s drawing. The
 Profile's look is the drawing's and rules nothing about example #10. Item 5 has no open point.
 Appendix B's wanted list for § 7 is items 17 and 18. No data side beyond the earlier entry's.
+
+## 2026-10-27 — § 7 item 17 point 1 reshaped: the author chooses the picture; listing joins the generate dialog
+
+Raised by the user looking at `ui-22-library-contents.html`: the 2026-10-16 ruling had the wizard
+take the entry's picture from the author's own page by itself, which put the author's data in the
+library as the default, and the user ruled that as a principle an author's data appears there only
+by the author's choice. Gone over: the picture generated from the AppSpec, which the old ruling's
+dashboard-only case already did; the author providing their own image; the choice standing across
+Generates against being asked each time; and where listing itself happens, which the spec had
+never placed. Ruled: the picture is one of three, chosen by the author, no picture, the wizard's
+picture (the generated app rendered with no data on its own panel background, following the
+AppSpec), or a picture with the author's own data taken at that Generate from the app in its pane
+on their page; the choice is made where listing is chosen; listing is a third optional extra in
+the generate dialog (§ 1 item 11) beside deploy and the download, the session's placement, since
+the dialog already holds the extras and comes up at every Generate; the dialog asks again at every
+Generate, listing and picture both, so a picture of the author's data is a consent given each
+time, never carried over; the author's own image is out of the first version, held in § 6.
+Rejected: the wizard taking the picture by itself, the 2026-10-16 ruling; a standing choice;
+the own-data picture taken at Generate rather than at listing, which the user corrected. The
+"no picture yet" state of the first drawing goes, since the wizard's picture exists from the
+Generate that lists the app; the name on the panel background now draws the author's "no
+picture" choice. Propagated: item 17 point 1, § 1 item 11 (the third extra, asked again on
+Update), § 6, Appendix B, roadmap C11's listing line; `ui-22` redrawn with the four cases as the
+wizard's picture, the author's own data, no picture and no description, and a fourth scene, the
+generate dialog with the listing extra, the first drawing of § 1 item 11's dialog.
+
+## 2026-10-27 (later) — § 7 item 17 ruled as drawn in `ui-22`, every scene
+
+After point 1 was reshaped and the mockup redrawn, the user ruled the whole of
+`ui-22-library-contents.html` as drawn. Ruled with it, each about the thing drawn: the listing
+date under each name in the list, in the form "listed Oct 24", "listed today"; the one line under
+the picture saying what it is, "Shown with no data" or "Rosa's own page", so the wizard's render
+and an author's data are told apart; the name set in the app's own serif on the panel background
+when the author chose no picture; the generate dialog's shape, the first drawing of § 1 item 11's
+dialog, the description and author fields, the three extras as ticks, the picture choice indented
+under the listing tick with the wizard's picture previewed beside its option and the own-data
+option saying when the picture is taken, the list of what will happen ending with the listing,
+Cancel and Generate; the search narrowing as typed with a count line and the matched words lit;
+on a phone the wizard's header kept above the library, "‹ Library" as the way back and Collect a
+full-width button. The entries and their looks are the drawing's and rule nothing about any
+example. Item 17 has no open point. Appendix B's wanted list for § 7 is item 18 alone. No data
+side beyond the earlier entry's.

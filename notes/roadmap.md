@@ -500,10 +500,12 @@ added here the same day, and an entry leaves when `schema/v0.md` or the lexicon 
   case 2, 2026-10-15), the pin switch's setting, and the consent state (§ 7 items 7, 9 and 10).
 - The private mark on a data type, and its Space, once C6 is adopted (§ 7 item 12). The schema
   carries only the unforced "owner-only readable fields" note today.
-- The library's listing of an app: the picture the wizard took and when, retaken after each
-  Generate; the listing date, which orders the list; and the search index over the name, the
-  author's name and handle, the AppSpec's `app.description` and the permission sentences (§ 7
-  item 17, 2026-10-16). No collection count: a collection is a reference in the collector's own
+- The library's listing of an app: whether it is listed and which picture, chosen at each
+  Generate (none, the wizard's empty render, or one with the author's data, 2026-10-27); the
+  picture itself and when it was made, the wizard's remade at each Generate, the author's taken
+  at the Generate that chose it; the listing date, which orders the list; and the search index
+  over the name, the author's name and handle, the AppSpec's `app.description` and the
+  permission sentences (§ 7 item 17, 2026-10-16). No collection count: a collection is a reference in the collector's own
   repo, so a count would mean gathering, held in `ui-spec.md` § 6.
 - The "already shown" flag of the builder's tour, beside the three first-time notices' flags on
   the pool record, and the same flag kept in the browser for a person not signed in, moved to the

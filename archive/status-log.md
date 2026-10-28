@@ -56,6 +56,25 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-27 — § 7 item 17 drawn; point 1 reshaped; `ui-22` ruled as drawn
+
+The last drawing but one for the personal page: § 7 item 17, the library's contents, drawn as
+`ui-22-library-contents.html` on mockup 15's deck over Maya's page in mockup 17's look: the list
+newest first with the listing date on each row, the opened entry in four cases chosen by a
+control, a search for "recipes" that finds two apps neither named for it, and three phones. The
+user then questioned point 1's picture, taken by the wizard from the author's own page, and ruled
+as a principle that an author's data appears in the library only by the author's choice. Gone
+over: the picture generated from the AppSpec, the author's own image, a standing choice against
+asking each time, and where listing happens, which the spec had never placed. Ruled (point 1
+reshaped, `decisions.md` 2026-10-27): the picture is none, the wizard's empty render or one with
+the author's data taken at that Generate; listing and its picture are a third optional extra in
+the generate dialog (§ 1 item 11), asked again at every Generate; the author's own image held in
+§ 6. Propagated: § 1 item 11, § 6, Appendix B, roadmap C11's listing line. `ui-22` redrawn with
+the four cases as the wizard's picture, the author's own data, no picture and no description, and
+a fourth scene, the generate dialog with the listing extra, the first drawing of item 11's dialog;
+ruled as drawn, every scene, the assumptions of its last note with it. Appendix B's wanted list
+for § 7 is item 18 alone. Mockup rows: `ui-22` added; the ledger check reviewed no other row.
+
 ### 2026-10-26 (evening) — § 7 item 5 drawn and ruled as drawn; the subject parameter ruled
 
 The third of the remaining personal-page drawings: § 7 item 5, viewer mode, drawn as

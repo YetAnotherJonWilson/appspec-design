@@ -295,11 +295,13 @@ done are § 3 item 5. Not drawn.
 modal, the generate dialog, in the manner of the old builder's confirm. It asks the old builder's
 Generate questions, a description and an author (the app name is already the first answer).
 Generate always builds the app and puts it on the person's dashboard: that is its outcome, with
-no choice asked and no public address needed (§ 7 item 6 point 6). Two optional extras are
-ticked on or off: deploy to an address under the wizard's origin, and a source download as the
-old builder made. The dialog then lists what will happen: the lexicons that will be published,
-named one by one, the build, the permission the app will ask for, the deploy, the download; and
-a single button starts it. Lexicons are published as part of generating, as the old builder did,
+no choice asked and no public address needed (§ 7 item 6 point 6). Three optional extras are
+ticked on or off: deploy to an address under the wizard's origin, a source download as the
+old builder made, and listing in the library, which when ticked asks which picture the entry
+shows, none, the wizard's or one with the author's data (§ 7 item 17 point 1). The dialog then
+lists what will happen: the lexicons that will be published, named one by one, the build, the
+permission the app will ask for, the deploy, the download, the listing; and a single button
+starts it. Lexicons are published as part of generating, as the old builder did,
 so the list doubles as the confirm. The permission step opens the server's consent screen in a
 popup, as collecting an app does (§ 7 item 9), since the app runs on the dashboard as the person
 and needs its own grant; refused, the app is still built and placed, and its pane shows "needs a
@@ -313,7 +315,8 @@ a dialog that makes the person choose between the page and a deploy, since the p
 every built app lives and deploy is an addition, not an alternative.
 
 Once an app is built the button reads Update. Updating replaces the dashboard copy and, if the
-app is deployed, the deployed version; the old one is not kept. A change that would break the
+app is deployed, the deployed version; the old one is not kept. The three extras are asked again
+each time, the listing and its picture included. A change that would break the
 records people have already written, such as a removed or retyped field, is warned about in the
 generate dialog before the person confirms.
 Assumed, not ruled: the author defaults to the signed-in handle; a person who continued without
@@ -752,6 +755,9 @@ either.
   first version; the trigger is the list outgrowing scrolling and search. The shape discussed:
   the wizard deriving them from the record kinds the AppSpec names, which it already reads for
   the permission sentences, rather than the author picking from a list.
+- Whether an author can provide their own image for the library (§ 7 item 17 point 1; held here
+  2026-10-27). Not in the first version, where the picture is none, the wizard's empty render or
+  one with the author's data, chosen at Generate; an upload adds a step and a moderation question.
 
 ## 7. The personal page — `in progress` (drafted 2026-09-23; reshaped 2026-09-27)
 
@@ -1597,14 +1603,21 @@ open. Settled elsewhere: an AppSpec document is listed only with its author's co
 provenance labeled, and whether listing defaults to on or off is open (`big-picture.md` § 4.9,
 the canonical library). The points, gone over one by one:
 
-1. The picture — ruled 2026-10-16. The wizard takes it, at the moment the author lists the app
-   and again after each Generate while the app stays listed, so it never lags the app; it shows
-   the app as it looks on the author's own page (item 8). The author neither uploads one nor
-   replaces the wizard's. A dashboard-only app has no public page to take it from, so the wizard
-   renders the app with no data on its own panel background, and none of the author's data
-   appears. An app with no picture yet shows its name set on that panel background. Rejected: a
-   picture the author uploads or chooses, and an author's replacement for the wizard's; both add
-   a step and a moderation question to listing.
+1. The picture — ruled 2026-10-16; reshaped 2026-10-27. Nothing of the author's data appears
+   in the library unless the author chooses it. Listing is chosen in the generate dialog (§ 1
+   item 11), a third optional extra beside deploy and the download, and with it the picture,
+   one of three: no picture; the wizard's picture, the generated app rendered with no data on
+   its own panel background, which follows the AppSpec and is remade at each Generate; or a
+   picture with the author's own data, taken at the end of that Generate from the app as it
+   runs in its pane on the author's page. The dialog asks again at every Generate, the listing
+   and the picture both, so a picture with the author's data is taken only when chosen again.
+   The author neither uploads one nor replaces the wizard's. An entry with no picture shows its
+   name set on the panel background. Assumed, not ruled: the listing and its picture change
+   only at a Generate, there being no other place to change them. Rejected 2026-10-27: the
+   wizard taking the picture from the author's page by itself, the 2026-10-16 ruling, since it
+   put the author's data in the library by default; a standing choice carried across
+   Generates, since a picture of the author's data is a consent given each time. Rejected for
+   the first version: a picture the author uploads, held in § 6.
 2. Order — ruled 2026-10-16. Newest listed first, one order, no sort control in the first
    version. Most collected first needs a count the library does not have: a collection is a
    reference in the collector's own repo (item 8), so counting means gathering, and every count
@@ -1635,7 +1648,12 @@ the canonical library). The points, gone over one by one:
    sheet over the list; the library desktop-only in the first version, which item 14 rejected
    for arranging.
 
-Not drawn.
+Drawn in `mockups/ui-22-library-contents.html` (2026-10-26; redrawn 2026-10-27 under point 1's
+reshaping) and ruled as drawn 2026-10-27, every scene, the assumptions of its last note with it:
+the listing date on each row; the line under the picture saying what it is; the name in the app's
+own serif when there is no picture; the generate dialog's shape, the extras as ticks with the
+picture choice under the listing tick and the wizard's picture previewed beside its option; the
+wizard's header kept above the library on a phone, with "‹ Library" as the way back.
 
 **18. A first-time tour of the builder — ruled 2026-10-17.** The builder gets a tour. It is
 shown once, on the first opening of the builder whatever the way in: a new app from the landing's
@@ -1740,7 +1758,7 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | 14 Narrow screens | `ui-16-narrow-page.html` (ruled 2026-10-14; the header 2026-10-20) | phones 1 to 5: the dashboard, the public page as the owner and as a stranger see it, an app opened alone, arranging with the shelf as a sheet; 6 and 7, the status sheet and the turned-off page | the second-row header, drawn 2026-10-19 |
 | 15 Errors | `ui-19-pane-errors.html` (ruled as drawn 2026-10-26) | scene 1 with the Case control, `#s1-c1`, `#s1-c2`, `#s1-c4`, `#s1-c5`: the pane that cannot run, in place at its size in the page's look, the name, the sentence and the one action of each case; scene 2, `#s2`, its twin on the public page, the name and "couldn't load"; scene 3, `#s3`, the reconnect banner with every pane not connected; scene 4, `#s4`, the "can't be reached" page a visitor gets; scene 5, `#s5`, the line under the private switch in the data type's form, `#s5-off` with the switch off | `ui-13` situation 7, the same pane shape on a running app |
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
-| 17 The library's contents | not drawn; `ui-15` shows the shape with invented entries in an arbitrary order | wanted: the entry's picture on its panel background with and without a picture, the opened entry with the author's description under the name, the library on a phone (ruled 2026-10-16) | |
+| 17 The library's contents | `ui-22-library-contents.html` (drawn 2026-10-26, redrawn and ruled as drawn 2026-10-27); `ui-15-library.html` for the deck's shape | scene 1 with the Entry control, `#s1-plans`, `#s1-bakes`, `#s1-birds`, `#s1-grocery`: the list newest first with the listing date on each row, and the opened entry in its four cases, the wizard's picture, the app rendered with no data on its panel background, with the description under the author; a picture with the author's own data, their choice at listing; no picture, the name alone on the panel background; and no description; scene 2, `#s2`, the search for "recipes" narrowing the list to two apps neither named for it, the matched words lit; scene 3, `#s3`, three phones: the list filling the screen with the search box at the top, an entry opened full screen with the way back and the picture at phone width, and a dashboard-only entry the same way; scene 4, `#s4`, the generate dialog with the listing extra ticked and the three picture choices, the first drawing of § 1 item 11's dialog | |
 | 18 A first-time tour of the builder | not drawn; `ui-08` scenes 1 to 8 are the old tour of the workspace, the starting point | wanted: the muted workspace with one part lit and its sentence, the arrows and Skip, the last scene naming the "?" menu, the header's "?" and its menu | |
 | 19 Tablet widths | not drawn; nothing is drawn between the phone and desktop widths for either screen | | |
 
@@ -1769,3 +1787,4 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | `ui-19-pane-errors.html` | § 7 item 15's errors and edge states on Maya's page as mockup 17 draws it, the picture background and each app a panel on its own colors: the pane that cannot run on the dashboard, the same shape in each of item 15's cases (the author removed the app, the recorded version fails to load, a pinned version asks a dropped permission, one app revoked at the server), its "couldn't load" twin on the public page, the reconnect banner with every pane not connected, the "can't be reached" page a visitor gets when the owner's server is down, in the wizard's own plain style since nothing of the owner's can be read, and the builder's data type form with the standing line under the private switch | current (§ 7 item 15, ruled as drawn 2026-10-26; item 12's line) |
 | `ui-20-public-page.html` | § 7 item 4's public page at a desktop width, on Maya's page as mockup 17 draws it: the page at its address under three headers, a stranger's with Sign in, a signed-in visitor's with their own handle and menu, and the owner's with the switch, the status line and Arrange, the page under each the same, in viewer mode with the footer door; the browser's address bar drawn over the screen as a knob; the pane that couldn't load as a knob, mockup 19's shape; the not-found page, one sentence and the footer door, the same whether the page is off, never made or the handle unknown | current (§ 7 item 4, ruled as drawn 2026-10-26) |
 | `ui-21-viewer-mode.html` | viewer mode, § 7 item 5, in three scenes: an app as its owner sees it beside the same app in viewer mode, Favorite bands and the Profile; the same bundle at four addresses, two in panes of the page and two opened on its own, as whoever is signed in or in viewer mode by whether a subject is in the address, the page passing the DID and a hand-written link the handle; the page's reckoning of which apps qualify, as a table, and arrange mode's dimmed tile with its reason. The apps are mockup 13's and 20's, the page's ground mockup 17's; the addresses ruled 2026-10-26 (item 5 point 1), the "running as" strips a drawing device | current (§ 7 item 5), ruled as drawn 2026-10-26, every scene |
+| `ui-22-library-contents.html` | § 7 item 17's contents of the library, on mockup 15's deck in form B over Maya's page as mockup 17 draws it: the list newest listed first with the listing date on each row; the opened entry with the picture, the author's description under the author and the wizard's permission block under that, in four cases chosen by a control, the wizard's picture, the app rendered with no data on its panel background, a picture with the author's own data by their choice, no picture, the name on the panel background, and an app with no description; a search for "recipes" that finds two apps by their description and their permission sentence, the matched words lit; the library on a phone, three phones, the list full screen with the search box at the top, an entry opened full screen with the way back and the picture at phone width, and a dashboard-only entry; and the generate dialog of § 1 item 11, drawn for the first time, with the listing extra ticked and the three picture choices under it. The entries are invented examples | current (§ 7 item 17, ruled as drawn 2026-10-27, every scene, its last note's assumptions with it); drawn 2026-10-26 and redrawn 2026-10-27 under point 1's reshaping |

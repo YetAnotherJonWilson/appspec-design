@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 22 — the library's contents: the picture, the order, search, the author's description, and the library on a phone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root {
+    --bg: #0c0c14; --paper: #16161f; --fill: #1e1e2a; --fill-2: #262634; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14); --warn: #e0b050; --ok: #6fd39a;
+    --serif: 'Newsreader', Georgia, serif; --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', Menlo, monospace;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
+    font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro, .notes { color: var(--ink-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro b, .notes b { color: var(--ink); font-weight: 600; }
+  .intro { margin-bottom: 1rem; }
+  .notes { margin-top: 0.6rem; }
+  .btn { display: inline-block; border: 1px solid var(--line-2); border-radius: 4px; padding: 0.3rem 0.8rem; color: var(--ink); background: var(--fill); font-size: 0.78rem; white-space: nowrap; cursor: pointer; }
+  .btn.sm { padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+  .btn.cur { border-color: var(--sel); color: var(--sel); }
+  .btn.go { background: var(--sel); border-color: var(--sel); color: var(--bg); font-weight: 600; }
+  .ctl { font-size: 0.72rem; color: var(--ink-3); margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .ctl .lb { width: 4.2rem; }
+
+  /* ---- the desktop screen, mockup 15's: the wizard's header, Maya's page behind drawn back, the shelf with the library as a second deck ---- */
+  .screen { width: 1280px; height: 800px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; position: relative; overflow: hidden; font-size: 0.78rem; color: var(--ink-2); }
+  .hdr { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem; color: var(--ink); background: var(--paper); position: relative; z-index: 12; }
+  .hdr .name { font-weight: 600; }
+  .hdr .sp { flex: 1; }
+  .hdr .hand { color: var(--ink-2); font-size: 0.74rem; }
+  .hdr .menu { color: var(--ink-2); font-size: 1rem; }
+  .hdr .sep { width: 1px; height: 18px; background: var(--line-2); }
+  .hdr .mode { display: flex; gap: 16px; font-size: 0.76rem; letter-spacing: 0.02em; }
+  .hdr .mode span { position: relative; padding: 2px 0 3px; color: var(--ink-2); }
+  .hdr .mode .md { color: var(--ink); font-weight: 600; }
+  .hdr .mode .md::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--sel); }
+  .hdr .stat { color: var(--ink-3); font-size: 0.72rem; white-space: nowrap; }
+  .hdr .stat .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); margin-right: 6px; vertical-align: 1px; }
+  .hdr .stat .chev { margin-left: 4px; font-size: 0.8rem; }
+
+  /* Maya's page behind, mockup 17's look: her picture as the ground, each app a panel on its own colors; drawn back as mockup 15 draws it */
+  .page { position: absolute; inset: 44px 0 0 0; overflow: hidden; background: linear-gradient(180deg, #5b4a85 0%, #c9697a 55%, #f0a56b 100%); font-family: var(--sans); color: #f6efe0; }
+  .pg { padding: 0 72px; transform-origin: top center; transform: scale(0.62); }
+  .mast { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 44px 0 16px; border-bottom: 1px solid rgba(246,239,224,0.6); }
+  .mast .nm { font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: 0.95; letter-spacing: -0.02em; font-variation-settings: 'opsz' 72; }
+  .mast .nm i { font-weight: 300; }
+  .mast .hd { font-size: 12px; opacity: 0.85; }
+  .spread { display: grid; grid-template-columns: 5.2fr 3fr 3.8fr; gap: 28px; margin-top: 70px; height: 420px; }
+  .spread > section { position: relative; outline: 2px dashed #0090a3; outline-offset: -5px; }
+  .pbar { display: flex; position: absolute; left: 5px; right: 5px; top: -42px; height: 34px; align-items: center; gap: 10px; padding: 0 12px; background: var(--paper); color: var(--ink); border-radius: 6px 6px 0 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; }
+  .pbar .grip { color: var(--ink-3); font-family: var(--mono); }
+  .pbar .pn { font-weight: 600; }
+  .pbar .own { color: var(--ink-3); font-size: 12px; }
+  .pbar .sp { flex: 1; }
+  .pbar .lk { color: var(--sel); font-size: 12px; }
+  .pbar .x { color: var(--ink-2); }
+  .panel { background: var(--p-paper); color: var(--p-ink); height: 100%; padding: 18px 20px; }
+  .bands { --p-paper: #f5f1e8; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-rule: #cfc7b8; --p-accent: #c8412a; }
+  .bands h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 30px; line-height: 1; margin-bottom: 12px; }
+  .bands li { list-style: none; display: grid; grid-template-columns: 62px 1fr auto; align-items: baseline; padding: 4px 0 6px; border-top: 1px solid var(--p-rule); }
+  .bands li:first-child { border-top-color: var(--p-ink); }
+  .bands .n { font-family: var(--serif); font-weight: 300; font-size: 44px; line-height: 1; }
+  .bands li:first-child .n { color: var(--p-accent); }
+  .bands .g { font-family: var(--serif); font-size: 22px; font-weight: 500; }
+  .bands .m { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-ink-2); }
+  .habits { --p-paper: #dde5df; --p-ink: #1b2421; --p-ink-2: #5c6a64; --p-rule: #b7c4bc; --p-accent: #2f6f5e; }
+  .habits h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); }
+  .hab { display: grid; grid-template-columns: 18px 1fr; column-gap: 12px; padding: 10px 0 9px; border-bottom: 1px solid var(--p-rule); }
+  .hab .hb { width: 13px; height: 13px; border: 1px solid var(--p-ink); margin-top: 4px; }
+  .hab .hb.on { background: var(--p-ink); box-shadow: inset 0 0 0 2px var(--p-paper); }
+  .hab .t { font-family: var(--serif); font-size: 18px; line-height: 1.15; }
+  .hab .st { display: block; font-size: 11.5px; color: var(--p-ink-2); }
+  .shows { --p-paper: #ebe4d6; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-accent: #c8412a; border-top: 6px solid #1b1a17; }
+  .shows h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1; }
+  .shows .by { font-family: var(--mono); font-size: 10.5px; color: var(--p-ink-2); margin: 6px 0 12px; }
+  .shows .by span { color: var(--p-accent); }
+  .gig { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; padding: 11px 0; border-top: 1px dashed #b9ae99; align-items: center; }
+  .gig .d { font-family: var(--mono); text-align: center; line-height: 1; border: 1px solid var(--p-ink); padding: 5px 0 6px; background: #f5f1e8; }
+  .gig .d .dd { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; }
+  .gig .d .wk, .gig .d .mo { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .gig .a { font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.15; }
+  .gig .v { display: block; font-size: 12px; color: var(--p-ink-2); margin-top: 3px; }
+  .gig .rs { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; padding: 2px 7px; background: var(--p-ink); color: var(--p-paper); }
+
+  /* the shelf, mockup 13's, and the library deck above its row, mockup 15's form B */
+  .shelf { position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 1px solid var(--sel); box-shadow: 0 -12px 36px rgba(0,0,0,0.35); padding: 12px 20px 14px; z-index: 5; color: var(--ink); }
+  .shelf .sh { display: flex; align-items: baseline; gap: 10px; font-size: 0.72rem; color: var(--ink-2); margin-bottom: 8px; }
+  .shelf .sh b { color: var(--ink); font-weight: 600; font-size: 0.8rem; }
+  .tiles { display: flex; gap: 10px; }
+  .tl { width: 196px; height: 72px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--fill); padding: 8px 10px; display: flex; flex-direction: column; font-size: 0.72rem; }
+  .tl.new { border-style: dashed; align-items: center; justify-content: center; color: var(--ink-2); background: none; font-size: 0.8rem; }
+  .tl.way { border-style: dashed; border-color: var(--line); color: var(--ink-3); background: none; align-items: center; justify-content: center; text-align: center; font-size: 0.78rem; }
+  .tl.way small { font-size: 0.66rem; line-height: 1.3; }
+  .tl .nm { font-weight: 600; color: var(--ink); font-size: 0.8rem; }
+  .tl .mt { color: var(--ink-3); font-size: 0.68rem; line-height: 1.35; }
+  .tl .ac { margin-top: auto; display: flex; gap: 10px; }
+  .tl .ac .lk { color: var(--sel); font-size: 0.68rem; }
+  .tl .ac .x { margin-left: auto; color: var(--ink-3); }
+  .lib { margin: -12px -20px 12px; padding: 12px 20px 14px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .lib .lh { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .lib .lh b { color: var(--ink); font-weight: 600; font-size: 0.86rem; }
+  .lib .lh span { color: var(--ink-2); font-size: 0.72rem; }
+  .lib .lh .sp { flex: 1; }
+  .find { width: 260px; border: 1px solid var(--line-2); border-radius: 4px; padding: 3px 8px; color: var(--ink-3); font-size: 0.72rem; background: var(--paper); display: flex; gap: 6px; align-items: center; }
+  .find.on { border-color: var(--sel); color: var(--ink); }
+  .find .cx { margin-left: auto; color: var(--ink-3); }
+  .lib .lh .close { color: var(--ink-2); font-size: 0.72rem; cursor: pointer; }
+  .lib .lh .close b { color: var(--ink-2); font-size: 0.9rem; font-weight: 400; margin-left: 4px; }
+  .split { display: grid; grid-template-columns: 330px 1fr; gap: 16px; height: 350px; }
+  .list { border-right: 1px solid var(--line); padding-right: 14px; display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
+  .list .cnt { font-size: 0.66rem; color: var(--ink-3); padding: 0 8px 4px; }
+  .row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 3px 8px; border-radius: 4px; font-size: 0.74rem; color: var(--ink); cursor: pointer; }
+  .row .by { color: var(--ink-3); font-size: 0.64rem; display: block; }
+  .row .mk { font-size: 0.62rem; text-align: right; }
+  .row .mk.ok { color: var(--ok); }
+  .row .mk.no { color: var(--warn); }
+  .row .mk.have { color: var(--ink-3); }
+  .row .mk small { display: block; color: var(--ink-3); font-size: 0.6rem; }
+  .row.cur { background: var(--fill-2); outline: 1px solid var(--line-2); }
+  .det { display: grid; grid-template-columns: 320px 1fr; gap: 20px; overflow: hidden; }
+  .det h3 { color: var(--ink); font-size: 1.05rem; font-weight: 600; line-height: 1.2; }
+  .det .by { color: var(--ink-2); font-size: 0.74rem; margin: 1px 0 6px; }
+  .det .by b { color: var(--ink); font-weight: 500; }
+  .det .desc { color: var(--ink); font-size: 0.8rem; line-height: 1.45; margin: 0 0 6px; max-width: 34em; }
+  .det .desc.none { color: var(--ink-3); font-style: italic; font-size: 0.7rem; }
+  .det h4 { font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin: 8px 0 3px; }
+  .det ul { list-style: none; padding: 0; }
+  .det li { font-size: 0.74rem; color: var(--ink); padding-left: 12px; position: relative; line-height: 1.4; }
+  .det li::before { content: '·'; position: absolute; left: 2px; color: var(--ink-3); }
+  code { font-family: var(--mono); font-size: 0.62rem; color: var(--ink-3); }
+  .where { font-size: 0.74rem; }
+  .where.ok { color: var(--ok); }
+  .where.no { color: var(--warn); }
+  .det .ac { display: flex; gap: 14px; align-items: center; margin-top: 12px; }
+  .det .ac .lk { color: var(--sel); font-size: 0.74rem; cursor: pointer; }
+  .det .ac .have { color: var(--ok); font-size: 0.78rem; }
+  .det .took { font-size: 0.64rem; color: var(--ink-3); margin-top: 5px; }
+  mark { background: rgba(0,229,255,0.22); color: inherit; border-radius: 2px; padding: 0 1px; }
+
+  /* ---- the picture: the app as its author's page shows it, the pane and a little of the author's ground around it (point 1) ---- */
+  .pic { border-radius: 4px; overflow: hidden; position: relative; height: 170px; padding: 12px; font-family: var(--sans); }
+  .pic .pane { height: 100%; background: var(--p-paper); color: var(--p-ink); padding: 12px 14px; overflow: hidden; }
+  .pic .lock { position: absolute; right: 8px; top: 7px; font-size: 9px; color: #fff; background: rgba(0,0,0,0.45); padding: 1px 6px; border-radius: 3px; font-family: var(--mono); }
+  .pic .pane .ttl { font-family: var(--serif); font-size: 19px; line-height: 1.05; margin-bottom: 7px; }
+  .pic .pane .ttl.it { font-style: italic; }
+  .pic .pane .ttl.caps { font-family: var(--sans); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; border-bottom: 1.5px solid var(--p-ink); padding-bottom: 4px; }
+  .pic .pane .ln { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; padding: 3px 0; border-top: 1px solid var(--p-rule); font-size: 11.5px; }
+  .pic .pane .ln .k { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-ink-2); }
+  .pic .pane .ln .v { font-family: var(--serif); font-size: 13.5px; }
+  .pic .pane .ln .r { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-ink-2); }
+  .pic .pane .bx { display: inline-block; width: 10px; height: 10px; border: 1px solid var(--p-ink); vertical-align: -1px; margin-right: 6px; }
+  .pic .pane .bx.on { background: var(--p-ink); box-shadow: inset 0 0 0 2px var(--p-paper); }
+  .pic .pane .big { font-family: var(--serif); font-weight: 300; font-size: 44px; line-height: 1; letter-spacing: -0.02em; }
+  .pic .pane .sm { font-size: 10px; color: var(--p-ink-2); letter-spacing: 0.08em; text-transform: uppercase; }
+  .pic .pane .post { font-family: var(--serif); font-size: 12.5px; line-height: 1.3; padding: 5px 0; border-top: 1px solid var(--p-rule); }
+  .pic .pane .post .w { display: block; font-family: var(--mono); font-size: 9px; color: var(--p-ink-2); margin-top: 2px; }
+  /* the two cases with nothing to show: rendered with no data, and no picture yet */
+  .pic .pane .nodata { font-family: var(--serif); font-style: italic; font-size: 13px; color: var(--p-ink-2); margin-top: 10px; }
+  .pic .pane.nameonly { display: flex; align-items: center; justify-content: center; }
+  .pic .pane.nameonly .ttl { margin: 0; font-size: 24px; }
+  .pic.plain { padding: 0; }
+
+  /* ---- scene 4: the generate dialog over the muted workspace ---- */
+  .dlg { height: 800px; }
+  .ws { position: absolute; inset: 44px 0 0 0; display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 16px; padding: 20px; opacity: 0.35; }
+  .ws .col { border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .ws .col b { display: block; color: var(--ink); font-size: 0.78rem; margin-bottom: 10px; }
+  .ws .col i { display: block; height: 34px; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 8px; }
+  .veil { position: absolute; inset: 0; background: rgba(5,5,10,0.55); z-index: 20; display: flex; align-items: center; justify-content: center; }
+  .gd { width: 620px; background: var(--paper); border: 1px solid var(--line-2); border-radius: 8px; box-shadow: 0 24px 80px rgba(0,0,0,0.7); padding: 18px 22px 16px; color: var(--ink); }
+  .gd h3 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; }
+  .gd .f { display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: start; margin-bottom: 8px; font-size: 0.76rem; }
+  .gd .f label { color: var(--ink-3); padding-top: 4px; }
+  .gd .in { border: 1px solid var(--line-2); border-radius: 4px; padding: 4px 8px; background: var(--fill); color: var(--ink); line-height: 1.4; }
+  .gd .ex { margin: 12px 0 10px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .gd .tk { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; padding: 4px 0; }
+  .gd .tk .mt { color: var(--ink-3); font-size: 0.68rem; margin-left: 4px; }
+  .gd .bx { width: 13px; height: 13px; border: 1px solid var(--line-2); border-radius: 3px; display: inline-block; flex: none; }
+  .gd .bx.on { background: var(--sel); border-color: var(--sel); box-shadow: inset 0 0 0 2px var(--paper); }
+  .gd .pc { margin: 4px 0 2px 21px; padding-left: 10px; border-left: 2px solid var(--line); }
+  .gd .op { display: grid; grid-template-columns: 14px 1fr auto; gap: 8px 10px; align-items: center; padding: 6px 8px; border-radius: 5px; font-size: 0.74rem; }
+  .gd .op.on { background: var(--fill-2); }
+  .gd .op b { display: block; font-weight: 600; color: var(--ink); }
+  .gd .op span { display: block; color: var(--ink-3); font-size: 0.68rem; line-height: 1.35; max-width: 34em; }
+  .gd .rd { width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--line-2); display: inline-block; }
+  .gd .rd.on { border-color: var(--sel); box-shadow: inset 0 0 0 3px var(--paper); background: var(--sel); }
+  .gd .mini { width: 130px; height: 76px; border-radius: 3px; padding: 5px; overflow: hidden; font-family: var(--sans); }
+  .gd .mini .pane { height: 100%; background: var(--p-paper); color: var(--p-ink); padding: 5px 7px; font-size: 6px; overflow: hidden; }
+  .gd .mini .ttl { font-family: var(--serif); font-size: 9px; margin-bottom: 2px; }
+  .gd .mini .ttl.it { font-style: italic; }
+  .gd .mini .nodata { font-family: var(--serif); font-style: italic; font-size: 6.5px; color: var(--p-ink-2); }
+  .gd .mini .ln { display: grid; grid-template-columns: auto 1fr; gap: 4px; border-top: 1px solid var(--p-rule); padding: 2px 0; margin-top: 6px !important; }
+  .gd .mini .ln .k { font-family: var(--mono); font-size: 5px; text-transform: uppercase; color: var(--p-ink-2); }
+  .gd .mini .ln .v { font-family: var(--serif); font-size: 6.5px; }
+  .gd .wh { font-size: 0.74rem; color: var(--ink-2); }
+  .gd .wh b { color: var(--ink); font-weight: 600; display: block; margin-bottom: 4px; }
+  .gd .wh ol { padding-left: 18px; }
+  .gd .wh li { padding: 1px 0; }
+  .gd .row2 { display: flex; gap: 8px; margin-top: 14px; justify-content: flex-end; }
+
+  /* ---- the phones, mockup 16's frame ---- */
+  .phones { display: flex; gap: 22px; align-items: flex-start; }
+  .ph { flex: 0 0 auto; width: 375px; }
+  .ph .cap { font-size: 0.78rem; color: var(--ink-2); margin: 0 0 8px 4px; min-height: 2.6em; }
+  .ph .cap b { color: var(--ink); font-weight: 600; display: block; }
+  .frame { width: 375px; height: 740px; border: 7px solid #2a2a38; border-radius: 34px; background: var(--paper); position: relative; overflow: hidden; font-size: 0.78rem; color: var(--ink-2); display: flex; flex-direction: column; }
+  .frame .notch { position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 110px; height: 22px; background: #2a2a38; border-radius: 0 0 14px 14px; z-index: 20; }
+  .phdr { padding: 22px 14px 0; color: var(--ink); border-bottom: 1px solid var(--line); font-size: 0.8rem; flex: none; }
+  .phdr .r1, .phdr .r2 { display: flex; align-items: center; gap: 10px; }
+  .phdr .r1 { height: 34px; }
+  .phdr .r2 { height: 22px; margin-top: -4px; }
+  .phdr .sp { flex: 1; }
+  .phdr .menu { color: var(--ink-2); font-size: 1rem; }
+  .phdr .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 5px; overflow: hidden; font-size: 0.72rem; }
+  .phdr .seg span { padding: 4px 9px; color: var(--ink-2); }
+  .phdr .seg span.on { background: var(--sel-dim); color: var(--sel); font-weight: 600; }
+  .phdr .stat { color: var(--ink-3); font-size: 0.68rem; display: flex; align-items: center; gap: 6px; }
+  .phdr .stat .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
+  .plib { flex: 1; overflow: hidden; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; }
+  .plib .top { display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px; }
+  .plib .top b { font-size: 0.92rem; font-weight: 600; }
+  .plib .top span { color: var(--ink-2); font-size: 0.68rem; }
+  .plib .top .sp { flex: 1; }
+  .plib .top .close { color: var(--ink-2); font-size: 1.1rem; }
+  .plib .top .back { color: var(--sel); font-size: 0.8rem; }
+  .plib .find { width: auto; margin: 0 14px 8px; padding: 7px 10px; font-size: 0.78rem; }
+  .plib .rows { overflow: hidden; padding: 0 8px; }
+  .plib .row { padding: 9px 8px; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 0.82rem; }
+  .plib .row .by { font-size: 0.68rem; }
+  .plib .row .mk { font-size: 0.66rem; }
+  .plib .row .chev { color: var(--ink-3); }
+  .plib .ent { padding: 0 14px 14px; overflow: hidden; }
+  .plib .ent .pic { height: 210px; margin-bottom: 4px; }
+  .plib .ent .took { font-size: 0.68rem; color: var(--ink-3); margin-bottom: 10px; }
+  .plib .ent h3 { color: var(--ink); font-size: 1.1rem; font-weight: 600; line-height: 1.2; }
+  .plib .ent .by { color: var(--ink-2); font-size: 0.76rem; margin: 1px 0 8px; }
+  .plib .ent .by b { color: var(--ink); font-weight: 500; }
+  .plib .ent .desc { color: var(--ink); font-size: 0.84rem; line-height: 1.45; margin-bottom: 6px; }
+  .plib .ent h4 { font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin: 10px 0 3px; }
+  .plib .ent ul { list-style: none; padding: 0; }
+  .plib .ent li { font-size: 0.78rem; color: var(--ink); padding-left: 12px; position: relative; line-height: 1.4; }
+  .plib .ent li::before { content: '·'; position: absolute; left: 2px; color: var(--ink-3); }
+  .plib .ent .where { font-size: 0.78rem; }
+  .plib .ac { display: flex; gap: 14px; align-items: center; margin-top: 14px; }
+  .plib .ac .btn { padding: 0.45rem 1rem; font-size: 0.82rem; }
+  .plib .ac .lk { color: var(--sel); font-size: 0.78rem; }
+  /* the pane at phone width: the app's phone layout, Favorite bands' rule in mockup 16 */
+  .plib .pic .pane .ln { grid-template-columns: auto 1fr auto; }
+  .plib .pic .pane .ttl { font-size: 24px; }
+</style>
+</head>
+<body>
+<h1>Mockup 22 — the library's contents: the picture, the order, search, the author's description, and the library on a phone</h1>
+<div class="intro">
+  <p><b>Ruled as drawn 2026-10-27, every scene, the assumptions of the last note with it.</b> Drawn 2026-10-26 under § 7 item 17 (ruled 2026-10-16) and redrawn 2026-10-27 under point 1's reshaping, on mockup 15's library, form B. What the drawing follows: <b>the picture</b> is the author's choice, made in the generate dialog where listing is chosen and asked again at every Generate: no picture; the wizard's picture, the generated app rendered with no data on its own panel background, with a little of the author's page ground around it; or a picture with the author's own data, taken at that Generate from the app in its pane on the author's page. Nothing of the author's data appears in the library unless the author chooses it. An entry with no picture shows its name set on the panel background (point 1). <b>The order</b> is newest listed first, one order, no sort control (point 2); <b>no categories</b> (point 3). <b>Search</b> covers the name, the author's name and handle, the author's description and the words of the permission sentences, not the AppSpec body (point 4). <b>The author's description</b> is the AppSpec's own, shown under the name in the opened entry; an app without one shows nothing in that spot (point 5). <b>On a phone</b> the list fills the screen with the search box at the top, an entry opens as a full screen with a way back, and the picture is the app's phone layout (point 6). Maya's page behind is mockup 17's; the entries are invented examples; every word is a first draft. Scene 1 has an Entry control for the four cases of the picture and the description; scene 4 is the generate dialog, § 1 item 11's, drawn for the first time, with the listing extra and the picture choice.</p>
+</div>
+
+<div class="ctl"><span class="lb">Scene</span><span id="scenes"></span></div>
+<div class="ctl" id="entryctl"><span class="lb">Entry</span><span id="entries"></span></div>
+<div id="stage"></div>
+<div class="ctl"><span id="which"></span></div>
+
+<div class="notes"><b>Scene 1, the library open, newest first.</b> The list runs from the app listed today down to the one listed a month ago, with the listing date under each name, since it is what orders the list. The chosen entry opens beside it: the picture, the name, the author, the author's description in a sentence or two, then the wizard's own block, "What it will ask for", and "Where it can go", and the two actions. Four entries show the four cases. <b>Weeknight plans</b>: the wizard's picture, the app rendered with no data on its own panel background, its empty state and none of Ana's data; the ordinary case. <b>Sunday bakes</b>: Rosa chose a picture with her own data at listing, so the entry shows her bakes as her page shows them. <b>Bird list</b>: Kofi chose no picture; the name set on the panel background. <b>Grocery list</b>: no description in the AppSpec, so nothing sits between the author and the permissions block. Journal, dashboard only, has the wizard's picture like any other entry; what sets it apart is "Where it can go".</div>
+<div class="notes"><b>Scene 2, search.</b> Maya types "recipes". The list narrows to two apps, neither named for recipes: Sunday bakes, whose author's description says it, and Weeknight plans, whose permission sentence does, which is the ruling's own example. The matched words are lit in the opened entry so she can see why it came up.</div>
+<div class="notes"><b>Scene 3, on a phone.</b> Phone 1: the library fills the screen under the wizard's header, the search box at the top, the list below it, × closing it back to the shelf sheet (mockup 16 phone 5). Phone 2: an entry tapped open as a full screen with "‹ Library" as the way back, the picture the app's phone layout, since every pane is phone-wide there, then the same contents as on the desktop, Collect and "Make my own copy" at the end. Phone 3: the dashboard-only entry, the same screen with "Dashboard only" in its place.</div>
+<div class="notes"><b>Scene 4, the generate dialog.</b> Ana presses Generate on Weeknight plans. The dialog is § 1 item 11's, drawn here for the first time from its words: the description and the author, the three optional extras ticked on or off, deploy, the download and "List in the library", and under the listing tick the picture, one of three: the wizard's picture, shown as it will look; a picture with her own data, to be taken from her page when this Generate finishes; or no picture. The list of what will happen ends with the listing, and one button starts it. On every later Generate the dialog asks the same, so a picture of her data is taken only when she chooses it again.</div>
+<div class="notes"><b>Assumed in the drawing when made, each ruled as drawn 2026-10-27.</b> The listing date on each row, and its form, "listed Oct 24", "listed today". The line under the picture saying what it is, "Shown with no data" or "Rosa's own page", so a browsing person can tell the wizard's render from an author's data. The name on the empty panel is set in the app's own serif, as the panel's type would set it. The generate dialog's shape beyond item 11's words: the extras as ticks with the picture choice indented under the listing tick, the wizard's picture previewed small beside its option, the own-data option saying when the picture is taken, no picture last; its description and author fields; the dialog in the wizard's dark style over the muted workspace. The picture's framing: the pane and a little of the author's page ground around it, so the panel reads as a panel, not the whole page. The description is set in the wizard's type under the author, a shade brighter than the permissions. An app without a description leaves the spot empty rather than saying so. Search narrows as she types, with a count line above the rows and the matched words lit in the opened entry. On a phone the wizard's header stays above the library; the way back reads "‹ Library"; Collect is a full-width button. "In your apps" on Upcoming shows, as in mockup 15.</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const SCENES = ['1 The library open, newest first', '2 Search: "recipes"', '3 On a phone', '4 Listing: the generate dialog'];
+const CASES = [['plans', 'Weeknight plans · the wizard\'s picture, no data'], ['bakes', 'Sunday bakes · a picture with the author\'s own data'], ['birds', 'Bird list · no picture, the author\'s choice'], ['grocery', 'Grocery list · no description']];
+let scene = 1, entry = 'plans';
+
+/* the library's entries: invented examples, newest listed first */
+const LIB = [
+  { id: 'birds', name: 'Bird list', who: 'Kofi Mensah', by: '@kofi.example.social', listed: 'today', desc: 'Every bird I have seen this year, by where I saw it.', perms: ['Writes the birds you record <code>kofi.birds.sighting</code>'], viewer: true, nopic: true,
+    p: { paper: '#eef3e6', ink: '#1f2a17', ink2: '#5f6e55', rule: '#c9d4bd', ground: 'linear-gradient(160deg, #3c5a3a, #8aa66e)' } },
+  { id: 'plans', name: 'Weeknight plans', who: 'Ana Costa', by: '@ana.example.social', listed: 'Oct 24', desc: 'What we are cooking this week, and the recipes each night comes from. Plan on Sunday, shop once.', perms: ['Writes the recipes you save <code>ana.kitchen.recipe</code>', 'Writes the nights you plan <code>ana.kitchen.night</code>'], viewer: true,
+    p: { paper: '#fbf4e4', ink: '#2a2418', ink2: '#7a6f5a', rule: '#dccfb0', ground: '#d9c7a8' } },
+  { id: 'grocery', name: 'Grocery list', who: 'Sam Okafor', by: '@sam.example.social', listed: 'Oct 21', desc: null, perms: ['Writes your grocery items <code>sam.grocery.item</code>'], viewer: true,
+    p: { paper: '#ffffff', ink: '#111111', ink2: '#777777', rule: '#dddddd', ground: '#efefef' } },
+  { id: 'journal', name: 'Journal', who: 'Lee Park', by: '@lee.example.social', listed: 'Oct 17', desc: 'A page a day, kept to yourself.', perms: ['Writes your journal entries, kept private <code>lee.journal.entry</code>'], viewer: false, why: 'reads your private journal entries',
+    p: { paper: '#f7f2ea', ink: '#2c2620', ink2: '#8a7f72', rule: '#e0d6c8', ground: 'linear-gradient(180deg, #1f2740, #3a3f66)' } },
+  { id: 'posts', name: 'Recent posts', who: 'Noor Haddad', by: '@noor.example.social', listed: 'Oct 12', desc: 'Your last few Bluesky posts, as a strip for your page.', perms: ['Reads your public Bluesky posts', 'Writes nothing'], viewer: true,
+    p: { paper: '#2b2a33', ink: '#e9e4d8', ink2: '#9a94a8', rule: '#4a4858', ground: '#c9c3d6' } },
+  { id: 'bakes', name: 'Sunday bakes', who: 'Rosa Ferreira', by: '@rosa.example.social', listed: 'Oct 8', desc: 'The breads and cakes I bake on Sundays, with the recipes I used.', perms: ['Writes your bakes <code>rosa.bakes.entry</code>'], viewer: true, own: true,
+    p: { paper: '#fff3ec', ink: '#3b1f14', ink2: '#8c6a5c', rule: '#ead5ca', ground: 'linear-gradient(160deg, #7a3b2e, #c98b6a)' } },
+  { id: 'sit', name: 'Meditation timer', who: 'Priya Nair', by: '@priya.example.social', listed: 'Oct 3', desc: 'Sit, breathe, and keep the count.', perms: ['Writes your finished sessions <code>priya.meditate.session</code>'], viewer: true,
+    p: { paper: '#e8ecef', ink: '#1a2229', ink2: '#66727c', rule: '#c8d0d6', ground: '#9fb1bd' } },
+  { id: 'shows', name: 'Upcoming shows', who: 'Tomás Rivera', by: '@tomas.example.social', listed: 'Sep 28', desc: 'Shows I am going to, from the venues\' own listings, with a going or maybe mark on each.', perms: ['Writes the shows you plan to see <code>tomas.shows.gig</code>', 'Reads public event listings'], viewer: true, have: true, own: true,
+    p: { paper: '#ebe4d6', ink: '#1b1a17', ink2: '#6f695f', rule: '#cfc7b8', ground: 'linear-gradient(180deg, #2a2f52, #4a4a7a)' } },
+];
+
+/* what each app's pane shows in its picture: the wizard's picture is the app rendered with no data, its empty state; an author who chose a picture with their own data shows that data as their page shows it */
+const DRAW = {
+  birds: () => '',
+  plans: () => `<div class="ttl it">This week</div><div class="nodata">Nothing planned yet.</div><div class="ln" style="margin-top:12px"><span class="k">Mon</span><span class="v" style="color:var(--p-ink-2)">Add a night…</span><span></span></div>`,
+  grocery: () => `<div class="ttl caps">Groceries</div><div class="nodata">Nothing on the list.</div><div class="ln" style="grid-template-columns:1fr;margin-top:12px"><span class="v" style="color:var(--p-ink-2)"><span class="bx"></span>Add an item…</span></div>`,
+  journal: () => `<div class="ttl it">Journal</div><div class="nodata">Nothing written yet. Today's page is below.</div><div class="ln" style="margin-top:14px"><span class="k">Today</span><span class="v" style="color:var(--p-ink-2)">Write…</span><span></span></div>`,
+  posts: () => `<div class="ttl caps">Recent posts</div><div class="nodata">No posts to show yet.</div>`,
+  bakes: () => `<div class="ttl it">Sunday bakes</div>${[['Oct 5', 'Seeded sourdough'], ['Sep 28', 'Lemon drizzle'], ['Sep 21', 'Focaccia']].map(r => `<div class="ln"><span class="k">${r[0]}</span><span class="v">${r[1]}</span><span></span></div>`).join('')}`,
+  sit: () => `<div class="sm">Sit</div><div class="big">00:00</div><div class="sm" style="margin-top:8px">No sessions yet</div>`,
+  shows: () => `<div class="ttl" style="font-weight:700">Upcoming shows</div><div class="ln"><span class="k">Thu 8</span><span class="v">Cate Le Bon · Union Chapel</span><span class="r">going</span></div><div class="ln"><span class="k">Sat 24</span><span class="v">Stereolab · Roundhouse</span><span class="r">going</span></div>`,
+};
+function pic(e) {
+  const v = `--p-paper:${e.p.paper};--p-ink:${e.p.ink};--p-ink-2:${e.p.ink2};--p-rule:${e.p.rule}`;
+  if (e.nopic) return `<div><div class="pic plain" style="background:${e.p.paper}"><div class="pane nameonly" style="${v}"><div class="ttl it">${e.name}</div></div></div><div class="took">No picture</div></div>`;
+  const lock = e.viewer ? '' : '<span class="lock">private</span>';
+  const took = e.own ? `${e.who.split(' ')[0]}'s own page` : 'Shown with no data';
+  return `<div><div class="pic" style="background:${e.p.ground}">${lock}<div class="pane" style="${v}">${DRAW[e.id]()}</div></div><div class="took">${took}</div></div>`;
+}
+const hl = (s, q) => q ? s.replace(new RegExp(`(${q})`, 'ig'), '<mark>$1</mark>') : s;
+const matches = (e, q) => !q || [e.name, e.who, e.by, e.desc || '', ...e.perms].join(' ').toLowerCase().includes(q.toLowerCase());
+const where = e => e.viewer ? `<div class="where ok">✓ Can show on your public page</div>` : `<div class="where no">Dashboard only · ${e.why}</div>`;
+const mark = e => e.have ? '<span class="mk have">in your apps</span>' : e.viewer ? '<span class="mk ok">public page ✓</span>' : '<span class="mk no">dashboard only</span>';
+
+/* ---- the desktop ---- */
+function header() {
+  return `<div class="hdr"><span class="name">AppSpec wizard</span><span class="sep"></span><span class="mode"><span class="md">Dashboard</span><span>Public page</span></span><span class="stat"><span class="dot"></span>Only you see this<span class="chev">›</span></span><span class="sp"></span><span class="btn go sm">Done</span><span class="hand">@maya.example.social</span><span class="menu">≡</span></div>`;
+}
+const page = `<div class="page"><div class="pg">
+  <header class="mast"><div class="nm">Maya <i>Lindqvist</i></div><div class="hd">@maya.example.social</div></header>
+  <div class="spread">
+    <section><div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Favorite bands</span><span class="own">yours · also on the public page</span><span class="sp"></span><span class="lk">Edit in builder</span><span class="x">×</span></div>
+      <div class="panel bands"><h2>Favorite bands</h2><ol>${[['Stereolab', 2019], ['Broadcast', 2021], ['Cate Le Bon', 2023], ['Arthur Russell', 2024]].map((b, i) => `<li><span class="n">${i + 1}</span><span class="g">${b[0]}</span><span class="m">since ${b[1]}</span></li>`).join('')}</ol></div></section>
+    <section><div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Habits</span><span class="own">private</span><span class="sp"></span><span class="lk">Edit in builder</span><span class="x">×</span></div>
+      <div class="panel habits"><h2>Habits</h2>${[['Practice cello', '12-day streak', 1], ['Walk before work', '3 days', 1], ['No phone after ten', 'missed yesterday', 0]].map(h => `<div class="hab"><span class="hb${h[2] ? ' on' : ''}"></span><span><div class="t">${h[0]}</div><span class="st">${h[1]}</span></span></div>`).join('')}</div></section>
+    <section><div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Upcoming shows</span><span class="sp"></span><span class="lk">Make my own copy</span><span class="x">×</span></div>
+      <div class="panel shows"><h2>Upcoming shows</h2><div class="by">made by <span>@tomas.example.social</span></div>
+      ${[['Thu', 8, 'Oct', 'Cate Le Bon', 'Union Chapel'], ['Sat', 24, 'Oct', 'Stereolab', 'Roundhouse']].map(g => `<div class="gig"><span class="d"><span class="wk">${g[0]}</span><span class="dd">${g[1]}</span><span class="mo">${g[2]}</span></span><span><span class="a">${g[3]}</span><span class="v">${g[4]}</span></span><span class="rs">going</span></div>`).join('')}</div></section>
+  </div></div></div>`;
+
+function detail(cur, q) {
+  return `<div class="det">${pic(cur)}<div><h3>${hl(cur.name, q)}</h3><div class="by">by <b>${hl(cur.who, q)}</b> · ${hl(cur.by, q)}</div>
+    ${cur.desc ? `<div class="desc">${hl(cur.desc, q)}</div>` : ''}
+    <h4>What it will ask for</h4><ul>${cur.perms.map(p => `<li>${hl(p, q)}</li>`).join('')}</ul>
+    <h4>Where it can go</h4>${where(cur)}
+    <div class="ac">${cur.have ? '<span class="have">✓ In your apps</span>' : '<span class="btn go sm">Collect</span>'}<span class="lk">Make my own copy</span></div></div></div>`;
+}
+function library(q, curId) {
+  const shown = LIB.filter(e => matches(e, q));
+  const cur = LIB.find(e => e.id === curId) || shown[0];
+  const rows = shown.map(e => `<div class="row${e === cur ? ' cur' : ''}" data-id="${e.id}"><span>${e.name}<span class="by">by ${e.who} · ${e.by}</span></span><span>${mark(e)}<span class="mk"><small>listed ${e.listed}</small></span></span></div>`).join('');
+  const count = q ? `<div class="cnt">${shown.length} apps match "${q}"</div>` : '';
+  return `<div class="lib"><div class="lh"><b>The library</b><span>apps other people have made · each runs on your own data</span><span class="sp"></span>
+      <span class="find${q ? ' on' : ''}">${q ? `${q}<span style="border-left:1px solid var(--ink);height:12px"></span><span class="cx">×</span>` : 'Search the library…'}</span><span class="close">Close<b>×</b></span></div>
+    <div class="split"><div class="list">${count}${rows}</div>${detail(cur, q)}</div></div>`;
+}
+function desktop(q, curId) {
+  return `<div class="screen">${header()}${page}
+    <div class="shelf">${library(q, curId)}
+      <div class="sh"><b>Not on your dashboard</b><span>drag one up to place it</span></div>
+      <div class="tiles"><div class="tl new">+ New app</div><div class="tl new">Open a file</div>
+        <div class="tl"><div class="nm">Reading log</div><div class="mt">yours · on the public page only</div><div class="ac"><span class="lk">Edit in builder</span><span class="x">×</span></div></div>
+        <div class="tl way">The library is open above<small>close it with the × at its right</small></div></div></div></div>`;
+}
+
+/* ---- the phones ---- */
+function phdr() {
+  return `<div class="notch"></div><div class="phdr"><div class="r1"><span class="seg"><span class="on">Dashboard</span><span>Public page</span></span><span class="sp"></span><span class="btn go sm">Done</span><span class="menu">≡</span></div><div class="r2"><span class="stat"><span class="dot"></span>Only you see this ›</span></div></div>`;
+}
+function phoneList() {
+  return `<div class="frame">${phdr()}<div class="plib"><div class="top"><b>The library</b><span>apps other people have made</span><span class="sp"></span><span class="close">×</span></div>
+    <div class="find">Search the library…</div>
+    <div class="rows">${LIB.map(e => `<div class="row"><span>${e.name}<span class="by">by ${e.who} · listed ${e.listed}</span></span><span>${mark(e)}<span class="mk"><span class="chev">›</span></span></span></div>`).join('')}</div></div></div>`;
+}
+function phoneEntry(id) {
+  const e = LIB.find(x => x.id === id);
+  return `<div class="frame">${phdr()}<div class="plib"><div class="top"><span class="back">‹ Library</span><span class="sp"></span><span class="close">×</span></div>
+    <div class="ent">${pic(e)}<h3>${e.name}</h3><div class="by">by <b>${e.who}</b> · ${e.by}</div>${e.desc ? `<div class="desc">${e.desc}</div>` : ''}
+      <h4>What it will ask for</h4><ul>${e.perms.map(p => `<li>${p}</li>`).join('')}</ul>
+      <h4>Where it can go</h4>${where(e)}
+      <div class="ac"><span class="btn go">Collect</span><span class="lk">Make my own copy</span></div></div></div></div>`;
+}
+function phones() {
+  return `<div class="phones">
+    <div class="ph"><div class="cap"><b>1 The list</b>the library filling the screen under the wizard's header, the search box at the top; × returns to the shelf sheet</div>${phoneList()}</div>
+    <div class="ph"><div class="cap"><b>2 An entry opened</b>a full screen with the way back; the picture is the app's phone layout; Collect and Make my own copy at the end</div>${phoneEntry('plans')}</div>
+    <div class="ph"><div class="cap"><b>3 A dashboard-only entry</b>the same screen with the empty render and Dashboard only in its place</div>${phoneEntry('journal')}</div>
+  </div>`;
+}
+
+/* ---- scene 4: the generate dialog, § 1 item 11's, over Ana's muted workspace; drawn from its words ---- */
+function dialog() {
+  const plans = LIB.find(e => e.id === 'plans');
+  const v = `--p-paper:${plans.p.paper};--p-ink:${plans.p.ink};--p-ink-2:${plans.p.ink2};--p-rule:${plans.p.rule}`;
+  return `<div class="screen dlg"><div class="hdr"><span class="name">Weeknight plans</span><span class="hand" style="color:var(--ok)">saved</span><span class="sp"></span><span class="hand">?</span><span class="hand">Dialog</span><span class="hand">@ana.example.social</span><span class="menu">≡</span></div>
+    <div class="ws"><div class="col"><b>Answers</b><i></i><i></i><i></i></div><div class="col"><b>Requirements</b><i></i><i></i><i></i><i></i></div><div class="col wide"><b>App</b><i></i><i></i></div></div>
+    <div class="veil"><div class="gd">
+      <h3>Generate Weeknight plans</h3>
+      <div class="f"><label>Description</label><div class="in">What we are cooking this week, and the recipes each night comes from. Plan on Sunday, shop once.</div></div>
+      <div class="f"><label>Author</label><div class="in">@ana.example.social</div></div>
+      <div class="ex">
+        <div class="tk"><span class="bx on"></span>Deploy to an address <span class="mt">starting.place/apps/ana.example.social/weeknight-plans</span></div>
+        <div class="tk"><span class="bx"></span>Download the source</div>
+        <div class="tk"><span class="bx on"></span>List in the library <span class="mt">so other people can collect it</span></div>
+        <div class="pc">
+          <div class="op on"><span class="rd on"></span><div><b>The wizard's picture</b><span>the app with no data on its own background; remade at each Generate</span></div><div class="mini" style="background:${plans.p.ground}"><div class="pane" style="${v}">${DRAW.plans()}</div></div></div>
+          <div class="op"><span class="rd"></span><div><b>A picture with my own data</b><span>taken from your page when this Generate finishes; nothing of yours is shown unless you choose this, each time</span></div></div>
+          <div class="op"><span class="rd"></span><div><b>No picture</b><span>the entry shows the app's name</span></div></div>
+        </div>
+      </div>
+      <div class="wh"><b>What will happen</b><ol><li>Publish 2 lexicons: <code>ana.kitchen.recipe</code>, <code>ana.kitchen.night</code></li><li>Build the app and put it on your dashboard</li><li>Ask your server for the app's permission</li><li>Deploy it to its address</li><li>List it in the library with the wizard's picture</li></ol></div>
+      <div class="row2"><span class="btn">Cancel</span><span class="btn go">Generate</span></div>
+    </div></div></div>`;
+}
+
+function render() {
+  const st = $('stage'); let say;
+  $('entryctl').style.display = scene === 1 ? '' : 'none';
+  if (scene === 1) { st.innerHTML = desktop('', entry); say = { plans: 'Weeknight plans: the wizard\'s picture, the app rendered with no data on its own panel background; Ana\'s description under her name, the permissions as the wizard\'s block', bakes: 'Sunday bakes: Rosa chose a picture with her own data at listing, so her bakes show as her page shows them', birds: 'Bird list: Kofi chose no picture; the name set on the panel background', grocery: 'Grocery list: no description in its AppSpec, so nothing between the author and What it will ask for' }[entry]; }
+  if (scene === 2) { st.innerHTML = desktop('recipes', 'plans'); say = 'search: "recipes" narrows the list to two apps, neither named for recipes; the matched words lit in the opened entry'; }
+  if (scene === 3) { st.innerHTML = phones(); say = 'on a phone: the list full screen, an entry full screen with the way back, the picture at phone width'; }
+  if (scene === 4) { st.innerHTML = dialog(); say = 'Ana generating Weeknight plans: List in the library ticked, and under it the picture, one of three; asked again at every Generate'; }
+  st.querySelectorAll('.row[data-id]').forEach(r => r.onclick = () => { if (scene === 1) { entry = r.dataset.id; render(); } });
+  $('which').textContent = `scene ${scene}: ${say}` + (scene === 1 ? ' · click a row to open it' : '');
+  document.querySelectorAll('#scenes .btn').forEach((b, i) => b.classList.toggle('cur', i + 1 === scene));
+  document.querySelectorAll('#entries .btn').forEach((b, i) => b.classList.toggle('cur', CASES[i][0] === entry));
+  history.replaceState(null, '', '#s' + scene + (scene === 1 ? '-' + entry : ''));
+}
+SCENES.forEach((s, i) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = s; b.onclick = () => { scene = i + 1; render(); }; $('scenes').appendChild(b); $('scenes').append(' '); });
+CASES.forEach(c => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = c[1]; b.onclick = () => { entry = c[0]; render(); }; $('entries').appendChild(b); $('entries').append(' '); });
+const h = location.hash.match(/^#s([1234])(?:-([a-z]+))?$/); if (h) { scene = +h[1]; if (h[2]) entry = h[2]; }
+render();
+</script>
+</body>
+</html>
