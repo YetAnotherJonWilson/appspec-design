@@ -56,6 +56,35 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-28 — § 7 item 18 drawn: the builder's first-time tour, `ui-23`
+
+The last personal-page drawing wanted: § 7 item 18, the builder's first-time tour, drawn as
+`ui-23-builder-tour.html` over layout D (mockup 04), taking mockup 08's scenes 1 to 8 as the
+starting point the ruling named. The workspace under a veil, one part lit at a time in the
+wizard's accent with its sentence beside it, ten scenes stepped by arrows at the screen's sides
+with the dots and Skip in a strip at the bottom center: the header, the whole map, Answers,
+Requirements, the repo, the AppView, Components, the App Preview, Generate, and the "?" menu, new
+at the header's right beside the handle, open on "Watch the tour again"; the forward arrow reads
+"Finish ›" on the last scene. The sentences for the repo, the AppView and Components are the
+landing tour's, word for word. The four ways in are a knob, two near-empty maps and two full
+ones, the copy with its "Made from" mark and manual workflow, since lighting regions does not
+depend on content. After Finish or Skip, the welcome notice (§ 2 item 11) in the first-time
+notice's form, drawn for the first time, then the workspace at rest where "?" works. Not yet ruled
+as drawn; the assumed-not-ruled list is on the page. Rendered in headless Chrome to check the
+scenes. Spec: item 18's drawn line, the § 7 table row, the `ui-23` row and `ui-08`'s. Mockup rows:
+`ui-23` added; `ui-08` changed; `ui-05` checked; `ui-06` checked; `ui-07` checked; `ui-09`
+checked; `ui-12` checked.
+
+Later the same day, at the user's look at `ui-23`: the welcome notice's sentence on the temporary
+name reworded after the old builder's; a welcome scene added before the header, since neither
+earlier tour had one, the forward arrow pulsing there as on the landing tour; then the tour's
+ground changed from the person's own workspace to the example grocery app, item 18 re-ruled
+(decisions.md 2026-10-28) and the four-ways-in knob gone with it, the App Preview showing the app
+rendered on a phone, and mockup 08's three moving pieces back as scenes, the dotted lines from
+the requirements to the data, the lit arrows from the data to the components, and the component
+tiles flying into the phone before the app runs; thirteen scenes. Spec: item 18's text and drawn
+line, the § 7 row, the `ui-23` row.
+
 ### 2026-10-27 — § 7 item 17 drawn; point 1 reshaped; `ui-22` ruled as drawn
 
 The last drawing but one for the personal page: § 7 item 17, the library's contents, drawn as

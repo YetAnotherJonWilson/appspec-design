@@ -7650,3 +7650,19 @@ on a phone the wizard's header kept above the library, "‹ Library" as the way 
 full-width button. The entries and their looks are the drawing's and rule nothing about any
 example. Item 17 has no open point. Appendix B's wanted list for § 7 is item 18 alone. No data
 side beyond the earlier entry's.
+
+## 2026-10-28 — § 7 item 18: the tour's ground is the example app, not the person's own workspace
+
+At the user's look at `ui-23`, the builder's first-time tour. The ruling of 2026-10-17 put the
+person's own workspace on screen under the tour, lighting regions not depending on content. The
+user: the person's app may have no components or anything, so go back to the example grocery app
+as the background, with sample items in every section and the app rendered on a phone in the App
+Preview, as the landing tour (mockup 08) had. Also at the user's direction: a welcome scene before
+the header, which neither earlier tour had; and the landing tour's three moving pieces back, as
+scenes of their own: dotted lines between the requirements and the data, between those two
+scenes, captioned "Requirements will help describe your data."; the arrows between the data and
+the components after the Components scene, captioned "Use components to display data from your
+PDS or an AppView."; and the components animation on the App Preview scene, "Watch your app take
+shape". The drawing's knob for the four ways in goes, since the ground no longer varies by the
+way in; the tour is still shown on the first opening whatever the way in. Item 18's text carries
+the re-ruling; the mockup is not yet ruled as drawn. No data side.

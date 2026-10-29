@@ -10,19 +10,19 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-27._
+_Updated 2026-10-28._
 
-**Next action:** the one personal-page drawing still wanted, `builder/ui-spec.md` Appendix B's
-list for § 7: item 18 (the builder's first-time tour), a new mockup; `ui-08` scenes 1 to 8 are
-its starting point. Or the user's close of § 7. Then §§ 2 to 5. Item 17 is drawn and ruled as
-drawn (`mockups/ui-22-library-contents.html`, 2026-10-27), its point 1 reshaped the same day:
-the author chooses the library picture in the generate dialog, asked again at every Generate.
+**Next action:** the user's look at `mockups/ui-23-builder-tour.html`, § 7 item 18's first-time
+tour of the builder, drawn 2026-10-28 and reworked the same day at the user's look (the example app
+as its ground, item 18 re-ruled; a welcome scene; the three moving scenes), not yet ruled as drawn;
+its assumed-not-ruled list is on the page. With it ruled, Appendix B's wanted list for § 7 is empty, and the user's close of § 7 is
+next, then §§ 2 to 5.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
 no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
-`mockups/ui-22-library-contents.html` (new), `builder/ui-spec.md`, `notes/decisions.md`,
-`notes/roadmap.md`, `archive/status-log.md` and this file. Work goes on main; the user approves each commit message, then commits. Branches only for the task pipeline and
-for rule or process changes. Example-run state: `examples/queue.md` *Next up*.
+`mockups/ui-23-builder-tour.html` (new), `builder/ui-spec.md`, `notes/decisions.md`,
+`archive/status-log.md` and this file. Work goes on main; the user approves each commit message, then commits. Branches only for
+the task pipeline and for rule or process changes. Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
 
