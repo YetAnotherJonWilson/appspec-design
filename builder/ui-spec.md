@@ -583,7 +583,10 @@ personal page; the ninth is the tour.
   the dimmed screen, the heading naming the act and the app, "Collecting Grocery list", the two
   sentences, the buttons at the right. Ruled 2026-10-11: all three cases' headings name the act,
   "Collecting Grocery list" for a collection, and for the first arrange and the builder's welcome
-  a heading of the same kind, worded where those cases are specified.
+  a heading of the same kind, worded where those cases are specified. The builder's welcome
+  notice, the fullest of the three, sets a small heading over each of its two paragraphs, adds a
+  line on the "?" menu, and carries "‹ Back to tour" at the left of its button row (ruled
+  2026-10-29, § 2 item 11).
 - New 2026-10-17, the tour: the screen itself muted, one part lit at a time with a sentence
   saying what it is for, stepped by arrows with Skip always there, shown once and replayable on
   purpose. For teaching a person a screen the first time they see it. Its two cases: the landing
@@ -639,7 +642,16 @@ carry the code, carry the idea only, or leave it. Every item is _not discussed_ 
     experimental, lexicons publish under `.temp`, and data on a PDS is not yet private. Added
     2026-10-10 as an item of its own, since the new builder has no such notice and the user
     wants one before any app is built; the page's own first-save notices are § 7 item 7's. On a
-    first opening it comes after the builder's tour (§ 7 item 18).
+    first opening it comes after the builder's tour (§ 7 item 18). Ruled 2026-10-29 as drawn in
+    `mockups/ui-23-builder-tour.html`, in § 1 item 21's form: the heading "Building Grocery list";
+    two paragraphs, each under a small heading, "Experimental data": "The data types the app
+    builder makes for you are published under a temporary name, which marks them as a draft you
+    are free to change while you prototype.", and "PDS data is not yet private": "What your app
+    saves to a Personal Data Server is not private yet: anyone who knows where to look can read
+    it." (the old notice's sentence calling the tool experimental is gone; the heading carries
+    it); a third line, set larger, "Watch the tour again anytime from the ? menu.", with the "?"
+    drawn as the header's button; and a button row with "‹ Back to tour" at the left, arrow and
+    words one link returning to the tour at the scene Skip left, and "Got it" at the right.
 
 Excluded: the old output generator (`export/OutputGenerator.ts`), because the generator is
 specified fresh rather than carried over (what a person sees of it is § 1 item 11); the March
@@ -1655,7 +1667,7 @@ own serif when there is no picture; the generate dialog's shape, the extras as t
 picture choice under the listing tick and the wizard's picture previewed beside its option; the
 wizard's header kept above the library on a phone, with "‹ Library" as the way back.
 
-**18. A first-time tour of the builder — ruled 2026-10-17.** The builder gets a tour. It is
+**18. A first-time tour of the builder — ruled 2026-10-17; ruled as drawn 2026-10-29.** The builder gets a tour. It is
 shown once, on the first opening of the builder whatever the way in: a new app from the landing's
 opening question, New app or Open a file in arrange mode, or "Make my own copy" (item 11). It
 runs before the welcome notice (§ 2 item 11), so the person knows what the screen is before
@@ -1668,12 +1680,18 @@ app, not the person's own, which may have nothing in it yet (re-ruled 2026-10-28
 person's own workspace, which lighting regions alone would have read the same over): every
 section has something in it, the App Preview shows the app rendered on a phone, and three scenes
 move as the landing tour's did, dotted lines from the requirements to the data, the arrows
-between the data and the components lit with data on the move, and the components flying into
-the phone, where the app then runs. The person's own workspace is back when the tour ends. It is
-stepped by arrows,
-forward and back, as the landing tour is, with Skip always there. Dismissed by Skip at any
-scene or by the last scene's forward arrow, which reads as a finish; either way the workspace is
-left as it was and the welcome notice comes up next if it is due. Skipping counts as seen. Not
+between the data and the components lit with data on the move, and one component tile flying
+from the Components box into the phone, with Components and the App Preview lit together as the
+landing tour's scene 2 had it, where the app then runs (one tile, not three, ruled 2026-10-29;
+the scene's sentence "Place the components you've built and watch your app take shape."). The
+person's own workspace is back when the tour ends. It is stepped by arrows, forward and back, as
+the landing tour is, with "Skip tour" on every scene but the last: a dark pill at the top right
+under the header, drawn as the arrows are, apart from the dots and the forward arrow so that it
+is not taken for Next (ruled 2026-10-29; the landing tour's filled accent button and quiet gray
+text rejected). Dismissed by Skip at any scene or by the last scene's forward arrow, which reads
+as a finish; either way the workspace is left as it was and the welcome notice comes up next if
+it is due, offering "‹ Back to tour" for a person who took Skip for Next, which returns to the
+scene Skip left (2026-10-29). Skipping counts as seen. Not
 shown again: once per repo for a signed-in person, the flag on the record that holds the three
 first-time notices' flags (item 7 point 5); once per browser for a person who continued without
 signing in, the flag kept with the app the browser holds and moved to the repo with the app on
@@ -1684,7 +1702,7 @@ Rejected: no tour, the screen at rest and the welcome notice being enough; shown
 map, or never for the opening-question arrival; the first-time notice's form with a few
 sentences, since that form is ruled for warning before a first save; timed scenes; per browser
 for everyone; a skip not counting as seen; the replay as an entry in the header menu, which
-holds actions on the document. Drawn in `mockups/ui-23-builder-tour.html` (2026-10-28, reworked the same day) over layout D with the example grocery app as its ground, thirteen scenes stepped by the arrows, a welcome over the veiled workspace, then one part at a time with the three moving scenes among them, the welcome notice after; not yet ruled as drawn, its assumptions listed on the page.
+holds actions on the document. Drawn in `mockups/ui-23-builder-tour.html` (2026-10-28, reworked the same day and again 2026-10-29 at the user's looks) over layout D with the example grocery app as its ground, thirteen scenes stepped by the arrows, a welcome over the veiled workspace, then one part at a time with the three moving scenes among them, the welcome notice after; ruled as drawn 2026-10-29, every scene, the page's assumptions with it: "?" between the handle and the ☰ menu, the arrows at the screen's sides with the forward one pulsing on the welcome scene, the dots in a strip at the bottom center, the scene order and the thirteen sentences, the veil with the lit region rising above it in the accent, the dialog card held back until after the welcome notice, and the "?" menu as a small popover with one entry. The switch from the example app back to the person's own workspace at Finish or Skip is not drawn.
 
 **19. Tablet widths — not discussed.** Added 2026-10-18 at the user's direction. Every ruling
 and drawing for the wizard's own screens, the builder and the personal page, covers two cases:
@@ -1740,8 +1758,8 @@ decisions log carries the dates.
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
 | 21 The notice elements | `ui-11-notices.html`; `ui-15-library.html` for the first-time notice (ruled 2026-10-11) | the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are; `ui-15` scene 3 (`#b3`) for the first-time notice | |
 
-One row per item of § 7, the personal page. New drawings are wanted for items 5, 17 and
-18; the builder's header in `ui-04` carries the way back
+One row per item of § 7, the personal page. No new drawing is wanted: every item's drawing is
+ruled as drawn, item 18's the last (2026-10-29); the builder's header in `ui-04` carries the way back
 to the page (item 1 point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the
 arrangement switch and its status line belong in the page's wizard header (item 2, 2026-10-18),
 drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
@@ -1765,7 +1783,7 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | 15 Errors | `ui-19-pane-errors.html` (ruled as drawn 2026-10-26) | scene 1 with the Case control, `#s1-c1`, `#s1-c2`, `#s1-c4`, `#s1-c5`: the pane that cannot run, in place at its size in the page's look, the name, the sentence and the one action of each case; scene 2, `#s2`, its twin on the public page, the name and "couldn't load"; scene 3, `#s3`, the reconnect banner with every pane not connected; scene 4, `#s4`, the "can't be reached" page a visitor gets; scene 5, `#s5`, the line under the private switch in the data type's form, `#s5-off` with the switch off | `ui-13` situation 7, the same pane shape on a running app |
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
 | 17 The library's contents | `ui-22-library-contents.html` (drawn 2026-10-26, redrawn and ruled as drawn 2026-10-27); `ui-15-library.html` for the deck's shape | scene 1 with the Entry control, `#s1-plans`, `#s1-bakes`, `#s1-birds`, `#s1-grocery`: the list newest first with the listing date on each row, and the opened entry in its four cases, the wizard's picture, the app rendered with no data on its panel background, with the description under the author; a picture with the author's own data, their choice at listing; no picture, the name alone on the panel background; and no description; scene 2, `#s2`, the search for "recipes" narrowing the list to two apps neither named for it, the matched words lit; scene 3, `#s3`, three phones: the list filling the screen with the search box at the top, an entry opened full screen with the way back and the picture at phone width, and a dashboard-only entry the same way; scene 4, `#s4`, the generate dialog with the listing extra ticked and the three picture choices, the first drawing of § 1 item 11's dialog | |
-| 18 A first-time tour of the builder | `ui-23-builder-tour.html` (drawn 2026-10-28 and reworked the same day, not yet ruled as drawn) | scenes 1 to 13 (`#s1` to `#s13`), moved by arrows, over layout D with the example grocery app as the ground, the App Preview a phone: scene 1 a welcome with nothing lit; scene 6 the dotted lines from the requirements to the data; scene 10 the lit arrows from the data to the components; scene 11 the component tiles flying into the phone and the app running; `#after` the welcome notice, `#rest` the workspace with the "?" menu | `ui-08` scenes 1 to 8, the old tour of the workspace, the starting point |
+| 18 A first-time tour of the builder | `ui-23-builder-tour.html` (drawn 2026-10-28, reworked the same day and 2026-10-29, ruled as drawn 2026-10-29) | scenes 1 to 13 (`#s1` to `#s13`), moved by arrows, over layout D with the example grocery app as the ground, the App Preview a phone: scene 1 a welcome with nothing lit; scene 6 the dotted lines from the requirements to the data; scene 10 the lit arrows from the data to the components; scene 11 the Item list tile flying into the phone and the app running; "Skip tour" at the top right; `#after` the welcome notice with "‹ Back to tour", `#rest` the workspace with the "?" menu | `ui-08` scenes 1 to 8, the old tour of the workspace, the starting point |
 | 19 Tablet widths | not drawn; nothing is drawn between the phone and desktop widths for either screen | | |
 
 | Mockup | What it holds | What stands |
@@ -1794,4 +1812,4 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | `ui-20-public-page.html` | § 7 item 4's public page at a desktop width, on Maya's page as mockup 17 draws it: the page at its address under three headers, a stranger's with Sign in, a signed-in visitor's with their own handle and menu, and the owner's with the switch, the status line and Arrange, the page under each the same, in viewer mode with the footer door; the browser's address bar drawn over the screen as a knob; the pane that couldn't load as a knob, mockup 19's shape; the not-found page, one sentence and the footer door, the same whether the page is off, never made or the handle unknown | current (§ 7 item 4, ruled as drawn 2026-10-26) |
 | `ui-21-viewer-mode.html` | viewer mode, § 7 item 5, in three scenes: an app as its owner sees it beside the same app in viewer mode, Favorite bands and the Profile; the same bundle at four addresses, two in panes of the page and two opened on its own, as whoever is signed in or in viewer mode by whether a subject is in the address, the page passing the DID and a hand-written link the handle; the page's reckoning of which apps qualify, as a table, and arrange mode's dimmed tile with its reason. The apps are mockup 13's and 20's, the page's ground mockup 17's; the addresses ruled 2026-10-26 (item 5 point 1), the "running as" strips a drawing device | current (§ 7 item 5), ruled as drawn 2026-10-26, every scene |
 | `ui-22-library-contents.html` | § 7 item 17's contents of the library, on mockup 15's deck in form B over Maya's page as mockup 17 draws it: the list newest listed first with the listing date on each row; the opened entry with the picture, the author's description under the author and the wizard's permission block under that, in four cases chosen by a control, the wizard's picture, the app rendered with no data on its panel background, a picture with the author's own data by their choice, no picture, the name on the panel background, and an app with no description; a search for "recipes" that finds two apps by their description and their permission sentence, the matched words lit; the library on a phone, three phones, the list full screen with the search box at the top, an entry opened full screen with the way back and the picture at phone width, and a dashboard-only entry; and the generate dialog of § 1 item 11, drawn for the first time, with the listing extra ticked and the three picture choices under it. The entries are invented examples | current (§ 7 item 17, ruled as drawn 2026-10-27, every scene, its last note's assumptions with it); drawn 2026-10-26 and redrawn 2026-10-27 under point 1's reshaping |
-| `ui-23-builder-tour.html` | § 7 item 18's first-time tour of the builder, over layout D (mockup 04) at 1280 × 760 with the example grocery app as its ground and the App Preview showing the app rendered on a phone: the workspace under a veil, a welcome with nothing lit and a centered sentence, then one part lit at a time in the wizard's accent with a sentence beside it, thirteen scenes stepped by the arrows at the screen's sides with the dots and Skip in a strip at the bottom center: the welcome, the header, the whole map, Answers, Requirements, the requirements joined to the data by dotted lines, the repo, the AppView, Components, the data joined to the components by the lit arrows with their labels and running dots, the App Preview with the component tiles flying into the phone and the app running, Generate, and the "?" menu open on "Watch the tour again", the forward arrow pulsing on the first scene and reading "Finish ›" on the last; the sentences of scenes 7 to 9 the landing tour's, mockup 08's, word for word, the moving scenes mockup 08's traces, arrows and flying tile; after Finish or Skip the welcome notice (§ 2 item 11) in the first-time notice's form, "Building Grocery list", one button, then the workspace at rest where "?" works | drawn 2026-10-28 under § 7 item 18 (ruled 2026-10-17) and reworked the same day at the user's look: the ground changed from the person's own workspace to the example app (item 18 re-ruled), the welcome scene and the three moving scenes added; not yet ruled as drawn; its assumed-not-ruled list is on the page |
+| `ui-23-builder-tour.html` | § 7 item 18's first-time tour of the builder, over layout D (mockup 04) at 1280 × 760 with the example grocery app as its ground and the App Preview showing the app rendered on a phone: the workspace under a veil, a welcome with nothing lit and a centered sentence, then one part lit at a time in the wizard's accent with a sentence beside it, thirteen scenes stepped by the arrows at the screen's sides with the dots in a strip at the bottom center and "Skip tour" a dark pill at the top right on every scene but the last: the welcome, the header, the whole map, Answers, Requirements, the requirements joined to the data by dotted lines, the repo, the AppView, Components, the data joined to the components by the lit arrows with their labels and running dots, Components and the App Preview lit together with the Item list tile flying into the phone and the app running, Generate, and the "?" menu open on "Watch the tour again", the forward arrow pulsing on the first scene and reading "Finish ›" on the last; the sentences of scenes 7 to 9 the landing tour's, mockup 08's, word for word, the moving scenes mockup 08's traces, arrows and flying tile; after Finish or Skip the welcome notice (§ 2 item 11) in the first-time notice's form, "Building Grocery list", two headed paragraphs, a line on the "?" menu, "‹ Back to tour" and "Got it", then the workspace at rest where "?" works | drawn 2026-10-28 under § 7 item 18 (ruled 2026-10-17) and reworked the same day at the user's look: the ground changed from the person's own workspace to the example app (item 18 re-ruled), the welcome scene and the three moving scenes added; reworked again 2026-10-29 at the user's look, one tile instead of three, "Skip tour" moved and redrawn, the notice's headings, third line and way back; current (§ 7 item 18, ruled as drawn 2026-10-29, every scene, the assumptions with it) |

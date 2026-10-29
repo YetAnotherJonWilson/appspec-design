@@ -56,6 +56,25 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-29 — `ui-23` reworked at the user's look and ruled as drawn; § 7's drawings complete
+
+The user's look at `ui-23-builder-tour.html`. Scene 11 redrawn: one tile, the Item list, flies
+from the Components box into the phone with Components and the App Preview lit together, as
+mockup 08's scene 2, in place of three tiles from three directions; the list's place empty until
+it lands; the sentence reworded to "Place the components you've built and watch your app take
+shape." The welcome notice reshaped: a small heading over each paragraph, "Experimental data" and
+"PDS data is not yet private", the first paragraph reworded without the sentence calling the
+wizard experimental, a larger third line "Watch the tour again anytime from the ? menu." with the
+"?" drawn as the header's button, and "‹ Back to tour" at the left of the button row for a
+person who took Skip for Next. Skip, which read as Next in the filled accent, became "Skip tour",
+tried as quiet text in the strip (too faint), then moved to the top right under the header as a
+dark pill in the arrows' style, off the last scene where the "?" popover opens there; the bottom
+right corner and a color of its own set aside. The changes ruled, then the whole ruled as drawn,
+every scene, the page's assumptions with it. Propagated to `builder/ui-spec.md` (items 18, 11 and
+21, both Appendix B tables, the § 7 wanted-list note, which had still named items 5 and 17) and
+to `notes/decisions.md` (two entries). Every item of § 7 now has a ruled drawing. No data side.
+`ui-08` checked: its ledger row still holds, scenes 1 to 8 the starting point for `ui-23`. Uncommitted for the user: the mockup, the spec, decisions, the README and this file.
+
 ### 2026-10-28 — § 7 item 18 drawn: the builder's first-time tour, `ui-23`
 
 The last personal-page drawing wanted: § 7 item 18, the builder's first-time tour, drawn as

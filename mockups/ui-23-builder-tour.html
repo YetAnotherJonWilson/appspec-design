@@ -641,14 +641,10 @@
           opacity 350ms,
           transform 350ms;
       }
-      /* on the App Preview scene the phone starts bare and each component appears as its tile lands */
-      .phone.bare .inst {
+      /* on the App Preview scene the item list is missing until its tile lands */
+      .app .inst.out {
         opacity: 0;
         transform: scale(0.92);
-      }
-      .phone.bare .inst.in {
-        opacity: 1;
-        transform: none;
       }
       .app .prof {
         display: flex;
@@ -1092,19 +1088,30 @@
       .dots i.seen {
         background: var(--ink-3);
       }
+      /* Skip is a dark pill at the top right under the header, drawn as the arrows and the dots strip are, away from the dots and the forward arrow so it is not taken for Next; on the last scene the forward arrow is Finish and Skip is not shown */
       .skip {
+        display: none;
+        position: absolute;
+        top: 58px;
+        right: 18px;
+        z-index: 45;
         font-size: 0.9rem;
-        font-weight: 700;
-        color: var(--bg);
-        background: var(--sel);
-        border: 1px solid var(--sel);
-        border-radius: 6px;
-        padding: 0.3rem 1.1rem;
+        color: #fff;
+        padding: 0.38rem 1rem;
         cursor: pointer;
-        box-shadow: 0 0 0 3px var(--sel-dim);
+        background: rgba(8, 8, 14, 0.88);
+        border: 1px solid var(--line-2);
+        border-radius: 999px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(4px);
+        transition: border-color var(--t-fast);
+        user-select: none;
       }
       .skip:hover {
-        filter: brightness(1.15);
+        border-color: var(--ink-3);
+      }
+      .screen.tour:not(.last) .skip {
+        display: block;
       }
 
       /* after the tour: the welcome notice, § 2 item 11 in § 1 item 21's first-time-notice form (mockup 15 scene 3) */
@@ -1137,11 +1144,53 @@
         line-height: 1.5;
         margin-bottom: 0.45rem;
       }
+      .notice h4 {
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+        color: var(--color-text);
+        margin: 0.7rem 0 0.15rem;
+      }
+      /* the third line is set larger, and its "?" is drawn as the header's button, in the accent */
+      .notice p.again {
+        font-size: var(--font-size-base);
+        color: var(--color-text);
+        margin-top: 0.8rem;
+      }
+      .notice p.again .q {
+        display: inline-block;
+        font-weight: 700;
+        color: var(--color-accent);
+        border: var(--line-thin) solid var(--color-accent);
+        border-radius: var(--radius-sm);
+        padding: 0 0.45rem;
+        line-height: 1.35;
+      }
       .notice .row {
         display: flex;
-        justify-content: flex-end;
+        align-items: center;
         gap: 0.5rem;
-        margin-top: 0.8rem;
+        margin-top: 0.9rem;
+      }
+      /* the way back into the tour for a person who took Skip for Next: arrow and words one link */
+      .notice .back {
+        margin-right: auto;
+        font-size: var(--font-size-sm);
+        color: var(--color-text-2);
+        cursor: pointer;
+        background: none;
+        border: 0;
+        padding: 0.3rem 0.2rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .notice .back b {
+        font-size: 1.1rem;
+        font-weight: 400;
+        line-height: 1;
+      }
+      .notice .back:hover {
+        color: var(--color-text);
       }
     </style>
   </head>
@@ -1153,8 +1202,9 @@
     <div class="intro">
       <p>
         <b
-          >Drawn 2026-10-28 under § 7 item 18 (ruled 2026-10-17); not yet ruled
-          as drawn.</b
+          >Drawn 2026-10-28 under § 7 item 18 (ruled 2026-10-17), reworked
+          2026-10-29 at the user's look and ruled as drawn the same day, every
+          scene, the assumptions below with it.</b
         >
         The tour is shown once, on the first opening of the builder whatever the
         way in, and before the welcome notice. Its shape is the old workspace
@@ -1168,9 +1218,10 @@
         App Preview shows the app rendered on a phone. Three scenes move, as
         mockup 08's did: dotted lines run from the requirements to the data
         types, the arrows between the data types and the components light up
-        with data on the move, and the components fly into the phone, where the
-        app then runs. It is stepped by arrows, forward and back, with Skip
-        always there; the last scene's forward arrow reads as a finish. Skip or
+        with data on the move, and a component tile flies from the Components box
+        into the phone, where the app then runs. It is stepped by arrows, forward
+        and back, with "Skip tour" at the top right on every scene but the
+        last, whose forward arrow reads as a finish. Skip or
         Finish leaves the person's own workspace as it was, and the welcome
         notice (§ 2 item 11) comes up next if it is due.
         The last scene names the "?" menu, new at the header's right beside the
@@ -1390,24 +1441,30 @@
       <div class="cap" id="cap"></div>
       <div class="arrow prev" id="prev" title="Back (←)">‹</div>
       <div class="arrow next" id="next" title="Next (→)">›</div>
-      <div class="tourbar">
-        <span class="dots" id="dots"></span><span class="tsep"></span
-        ><span class="skip" id="skip">Skip</span>
-      </div>
+      <div class="tourbar"><span class="dots" id="dots"></span></div>
+      <span class="skip" id="skip">Skip tour</span>
 
       <!-- after the tour: the welcome notice, if due -->
       <div class="notice" id="notice">
         <h3>Building <span id="noticeName">Grocery list</span></h3>
+        <h4>Experimental data</h4>
         <p>
-          This wizard is experimental. The data types it makes for your app are
-          published under a temporary name, which marks them as a draft you are
-          free to change while you prototype.
+          The data types the app builder makes for you are published under a
+          temporary name, which marks them as a draft you are free to change
+          while you prototype.
         </p>
+        <h4>PDS data is not yet private</h4>
         <p>
           What your app saves to a Personal Data Server is not private yet:
           anyone who knows where to look can read it.
         </p>
+        <p class="again">
+          Watch the tour again anytime from the <span class="q">?</span> menu.
+        </p>
         <div class="row">
+          <button class="back" id="backToTour" title="Back to the tour">
+            <b>&#8249;</b>Back to tour
+          </button>
           <button class="btn primary" id="gotIt">Got it</button>
         </div>
       </div>
@@ -1426,17 +1483,21 @@
       7 the person's repo. 8 the AppView. 9 Components. 10 the two data boxes
       and Components lit together, the three arrows between them drawn in the
       accent with their labels, list, create and profile, and a bright dot
-      running along each. 11 the App Preview: the phone starts bare, the three
-      component tiles fly from the Components box to their places on it, the
-      profile header, the add-item form and the item list, each appearing as
-      its tile lands, then the app runs, "Apples" typed and added and Eggs
-      ticked off. 12 Generate. 13 the "?" menu, the button alone lit and its
+      running along each. 11 Components and the App Preview lit together, as
+      mockup 08's scene 2: the phone shows the app with the item list's place
+      empty, the Item list tile flies from the Components box to that place,
+      the list appears there as it lands, lit, then the app runs, "Apples"
+      typed and added and Eggs ticked off. 12 Generate. 13 the "?" menu, the button alone lit and its
       menu open on "Watch the tour again". The sentences of scenes 7, 8 and 9
       are the landing tour's own, mockup 08, word for word; the three moving
       scenes are mockup 08's traces, arrows and flying tile over layout D. The
       arrows sit at the screen's sides as on the landing tour (mockup 17); the
-      dots and Skip sit in a strip at the bottom center, since the bottom right
-      corner is Generate's. The back arrow is dimmed on scene 1 and the forward
+      dots sit in a strip at the bottom center, since the bottom right corner
+      is Generate's; "Skip tour" is a dark pill at the top right under the
+      header, drawn as the arrows and the strip are, away from the dots and the
+      forward arrow and not the landing tour's filled accent button, so that it
+      is not taken for Next, and it is not shown on the last scene, where the
+      forward arrow is Finish. The back arrow is dimmed on scene 1 and the forward
       arrow pulses there, as on the landing tour; on scene 13 the forward arrow
       becomes "Finish ›".
     </div>
@@ -1445,7 +1506,10 @@
       furniture away and leaves the workspace as it was. When the welcome notice
       is due it comes up next, in the first-time notice's form (§ 1 item 21): a
       card over the dimmed page, the heading naming the act and the app, two
-      sentences, one button. "Got it" leaves the workspace at rest. From rest,
+      headed paragraphs, a third line pointing at the "?" menu, and a row with
+      "‹ Back to tour" at the left, arrow and words one link returning to the
+      scene Skip or Finish left, and "Got it" at the right. "Got it" leaves the
+      workspace at rest. From rest,
       "?" opens its menu and "Watch the tour again" starts the tour at scene 1.
     </div>
     <div class="notes">
@@ -1457,24 +1521,31 @@
       person's own workspace is back; this page shows the grocery app for both.
     </div>
     <div class="notes">
-      <b>Assumed in the drawing, not ruled.</b> Where "?" sits: between the
+      <b>Ruled 2026-10-29</b> at the user's look: scene 11's one tile with
+      Components and the App Preview lit together and its sentence; "Skip
+      tour" as a dark pill at the top right, off the last scene; the welcome
+      notice's two paragraph headings, its first paragraph's wording, the line
+      on the "?" menu and "‹ Back to tour".
+    </div>
+    <div class="notes">
+      <b>Ruled with the drawing, 2026-10-29.</b> Where "?" sits: between the
       handle and the ☰ menu. The tour's furniture: the arrows at the screen's
-      sides, the forward one pulsing on the welcome scene, the dots and Skip in
-      a strip at the bottom center, the forward arrow reading "Finish ›" on the
+      sides, the forward one pulsing on the welcome scene, the dots in a strip
+      at the bottom center, the forward arrow reading "Finish ›" on the
       last scene. The scene order, a welcome
       over the veiled workspace with nothing lit, then left to right with the
       whole map lit once before its parts and the two joining scenes, and the
       thirteen sentences, three of them the landing tour's and two the user's
       own words. The three moving scenes as drawn, mockup 08's pieces over
       layout D. The example app as the tour's ground is ruled (§ 7 item 18,
-      re-ruled 2026-10-28), the switch from it back to the person's own
-      workspace at Finish or Skip not drawn. The muting: a veil over everything with the lit
+      re-ruled 2026-10-28); the switch from it back to the person's own
+      workspace at Finish or Skip is not drawn. The muting: a veil over everything with the lit
       region rising above it, lifted a little, in the wizard's accent, in place
       of mockup 08's grayscale on each region. The dialog card is held back
       while the tour runs and comes up after the tour and the welcome notice.
-      The welcome notice's wording and heading, "Building Grocery list", and its
-      one button. The "?" menu's form, a small popover under the button with one
-      entry.
+      The welcome notice's heading, "Building Grocery list", and its second
+      paragraph's wording. The "?" menu's form, a small popover under the
+      button with one entry.
     </div>
 
     <script>
@@ -1578,16 +1649,14 @@
         },
         {
           name: 'App Preview',
-          lit: ['rg-view'],
-          text: 'Watch your app take shape: the components you place here are the app, at every screen size.',
+          lit: ['rg-comps', 'rg-view'],
+          text: "Place the components you've built and watch your app take shape.",
           pos: at('left:40px; top:300px; max-width:500px;'),
           run() {
-            phone.classList.add('bare');
-            flyTile('c3', 'i-prof', GROW + 200);
-            flyTile('c1', 'i-form', GROW + 1300);
-            flyTile('c2', 'i-list', GROW + 2400);
-            after(GROW + 3500, () => plist.classList.add('glow'));
-            phonePlay(GROW + 3800);
+            $('i-list').classList.add('out');
+            flyTile('c2', 'i-list', GROW + 400);
+            after(GROW + 1400, () => plist.classList.add('glow'));
+            phonePlay(GROW + 1900);
           },
         },
         {
@@ -1812,12 +1881,9 @@
         plist.innerHTML = '';
         BASE.forEach(([t, d]) => plist.appendChild(li(t, d)));
         pinp.textContent = '';
-        phone.classList.remove('bare');
         plist.classList.remove('glow');
         pbtn.classList.remove('press');
-        ['i-prof', 'i-form', 'i-list'].forEach((id) =>
-          $(id).classList.remove('in'),
-        );
+        $('i-list').classList.remove('out');
       }
       function phonePlay(d) {
         const word = 'Apples';
@@ -1833,7 +1899,7 @@
         });
         after(d + 2100, () => plist.children[1].classList.add('done'));
       }
-      /* a tile flies from the Components box to its place on the phone, and the rendered component appears where it lands */
+      /* a tile flies from the Components box to its place on the phone, as on mockup 08, and the rendered component appears where it lands */
       function flyTile(tileId, instId, d) {
         after(d, () => {
           const tile = byId(tileId),
@@ -1850,7 +1916,7 @@
           });
           after(950, () => {
             fly.classList.remove('show');
-            $(instId).classList.add('in');
+            $(instId).classList.remove('out');
           });
         });
       }
@@ -1886,6 +1952,7 @@
         );
         $('prev').classList.toggle('off', cur === 0);
         const last = cur === SCENES.length - 1;
+        screen.classList.toggle('last', last);
         $('next').classList.toggle('fin', last);
         $('next').classList.toggle('pulse', state === 'tour' && cur === 0);
         $('next').textContent = last ? 'Finish ›' : '›';
@@ -1987,6 +2054,7 @@
         cur === SCENES.length - 1 ? finish() : goto(cur + 1);
       $('skip').onclick = finish;
       $('gotIt').onclick = rest;
+      $('backToTour').onclick = () => goto(cur); // back to the scene Skip or Finish left
       $('helpBtn').onclick = () => {
         if (state !== 'tour') help.classList.toggle('open');
       };

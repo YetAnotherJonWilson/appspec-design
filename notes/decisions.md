@@ -171,6 +171,9 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-26 (later) — § 7 item 5 ruled as drawn in `ui-21`, every scene: a deployed app on its own is its panel on the wizard's dark ground; the mixed view's list lays out as drawn with its writes gone; the strips and the reckoning are drawing devices
 - 2026-10-27 — § 7 item 17 point 1 reshaped: nothing of the author's data in the library unless the author chooses it; listing and its picture chosen in the generate dialog as a third extra, asked again at every Generate; the picture none, the wizard's empty render or one with the author's data taken at that Generate; an author's own image held in § 6; § 1 item 11 gains the listing extra
 - 2026-10-27 (later) — § 7 item 17 ruled as drawn in `ui-22`, every scene: the listing date on each row, the line under the picture, the name in the app's serif without one, the generate dialog's shape with the picture choice under the listing tick, the header kept above the library on a phone; § 7's one undrawn item is 18
+- 2026-10-28 — § 7 item 18: the tour's ground is the example grocery app, not the person's own workspace, which may be near empty; a welcome scene before the header; mockup 08's three moving pieces back as scenes, the dotted lines, the lit arrows and the components flying into the phone; the drawing's four-ways-in knob gone
+- 2026-10-29 — § 7 item 18 and § 2 item 11 at the user's look at `ui-23`: one tile flies into the phone with Components and the App Preview lit together, its caption reworded; "Skip tour" a dark pill at the top right, off the last scene; the welcome notice's two paragraph headings, its first paragraph reworded, a line on the "?" menu and "‹ Back to tour"
+- 2026-10-29 (later) — § 7 item 18 ruled as drawn in `ui-23`, every scene, the assumptions with it: the "?" button's place, the tour's furniture, the scene order and sentences, the veil; Appendix B's wanted list for § 7 is empty
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7666,3 +7669,48 @@ PDS or an AppView."; and the components animation on the App Preview scene, "Wat
 shape". The drawing's knob for the four ways in goes, since the ground no longer varies by the
 way in; the tour is still shown on the first opening whatever the way in. Item 18's text carries
 the re-ruling; the mockup is not yet ruled as drawn. No data side.
+
+## 2026-10-29 — § 7 item 18 and § 2 item 11: the tour's App Preview scene, Skip, and the welcome notice's shape
+
+At the user's look at `ui-23` as reworked 2026-10-28. Ruled, each about the thing drawn:
+
+- Scene 11, the App Preview: one component tile, the Item list, flies from the Components box into
+  the phone, with Components and the App Preview lit together, as the landing tour's scene 2
+  (mockup 08) had it; the three tiles flying in from different directions are out. The phone shows
+  the app with the list's place empty until the tile lands, and the list appears there, lit, before
+  the app runs. Its caption: "Place the components you've built and watch your app take shape."
+- Skip reads "Skip tour" and is a dark pill at the top right of the screen under the header, drawn
+  as the tour's arrows and dots strip are, out of the dots strip, so that it is not taken for Next.
+  Not shown on the last scene, where the forward arrow is Finish and the "?" menu's popover opens
+  in its place. Rejected: the landing tour's filled accent button, which read as Next in the
+  corner of the eye; quiet gray text there, too hard to see. Set aside, not tried: the bottom right
+  corner, which is Generate's, and a color of its own.
+- The welcome notice (§ 2 item 11, in § 1 item 21's form): the heading "Building Grocery list";
+  a small heading over each of its two paragraphs, "Experimental data" and "PDS data is not yet
+  private"; the first paragraph reworded to "The data types the app builder makes for you are
+  published under a temporary name, which marks them as a draft you are free to change while you
+  prototype.", the sentence calling the wizard experimental gone; the second unchanged, "What your
+  app saves to a Personal Data Server is not private yet: anyone who knows where to look can read
+  it."; a third line, set larger, "Watch the tour again anytime from the ? menu.", its "?" drawn
+  as the header's button in the accent; and a way back into the tour for a person who took Skip for
+  Next, "‹ Back to tour" at the left of the button row, arrow and words one link, returning to the
+  scene Skip or Finish left, with "Got it" at the right.
+
+These changes are ruled; the mockup as a whole is not yet ruled as drawn, its assumed-not-ruled
+list on the page. No data side: Back to tour changes nothing about the tour counting as seen.
+
+## 2026-10-29 (later) — § 7 item 18 ruled as drawn in `ui-23`, every scene
+
+After the day's changes, the user ruled the whole of `ui-23-builder-tour.html` as drawn, every
+scene and the two states after it. Ruled with it, from the page's assumed-not-ruled list, each
+about the thing drawn: "?" between the handle and the ☰ menu; the tour's furniture, the arrows at
+the screen's sides with the forward one pulsing on the welcome scene, the dots in a strip at the
+bottom center, the forward arrow reading "Finish ›" on the last scene; the scene order, a welcome
+over the veiled workspace with nothing lit, then left to right with the whole map lit once before
+its parts and the two joining scenes; the thirteen sentences; the three moving scenes as drawn,
+mockup 08's pieces over layout D; the muting, a veil over everything with the lit region rising
+above it in the wizard's accent; the dialog card held back while the tour runs and coming up after
+the welcome notice; the welcome notice's heading and second paragraph; the "?" menu's form, a
+small popover with one entry. The switch from the example app back to the person's own workspace
+at Finish or Skip is not drawn and stays as item 18's text has it. Item 18 has no open point.
+Appendix B's wanted list for § 7 is empty; every item of § 7 has a ruled drawing. No data side.
