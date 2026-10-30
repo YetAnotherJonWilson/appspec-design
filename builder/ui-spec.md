@@ -933,8 +933,9 @@ The points gone over one by one, all closed:
    chosen; the other three rejected. Carried through the whole tour in `ui-14`, which replaces
    `ui-12` as the landing; accepted as drawn there: cream rings and repo lines, the picture at
    full strength in the opening scene, the habit tracker on pale lilac, no blur behind the
-   captions, panels ending where their content ends. The dashboard shares the picture in the
-   drawing only; whether it does is open (roadmap C11).
+   captions, panels ending where their content ends. The dashboard shares the picture: the
+   first version asks for one background and applies it to both arrangements (item 7 point 6,
+   ruled 2026-10-30).
    Also ruled 2026-10-02 (later): the reading log stays on the dashboard and the habit tracker
    slides in beneath it in the same column, rather than taking its place; the dashboard is the
    public page plus what only she sees, which is what scene 4's caption says, now worded "the
