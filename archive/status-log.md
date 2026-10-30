@@ -56,6 +56,33 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-10-30 — § 7 item 19 drawn and ruled: one line at 1024px; `ui-24` and `ui-25`; § 7 settled
+
+Item 19, tablet widths, stood not discussed when the user asked to close § 7. The user asked about
+standard breakpoints and chose one line and two layouts over a tablet band. The ruled drawings
+were rendered headless with their fixed widths overridden: 768px broke every desktop screen, 1024px
+held, the phone layout held stretched to 1023px. Two pages drawn as the real thing, by two
+subagents in parallel: `ui-24-builder-responsive.html` (layout D over mockup 10's phone 2, one
+media query at 1024px) and `ui-25-page-responsive.html` (mockup 13's dashboard and mockup 20's
+public page over mockup 16's phones, the header's switch working, `#public` for the public side).
+The user's look at `ui-24`: the phone arrows redrawn as elbows; the preview kept at its frame's
+width and scaled down whole with the percentage in its header; the preview lane measured at 38%
+of the tablet frame at 1024px, a flexible column measured short, and at the user's direction the
+text column folds to a rail, the headings with counts, whenever the lane would be narrower than the
+frame (windows under about 1370px), opening as a drawer over the diagram. Ruled as drawn, the
+assumptions with it, and § 7 settled. Propagated to `builder/ui-spec.md` (item 19 rewritten as
+ruled; § 1 item 12 and § 7 item 14 point 7's 767px replaced; § 7's header and closing sentence;
+the Where-we-are paragraph; both Appendix B tables), `notes/decisions.md` (one entry) and
+`notes/roadmap.md` C10 (the pane widths). Item 19's two open points ruled later the same day
+(decisions, second entry): one background for both sides in the first version, every person's
+own, `ui-25`'s dashboard redrawn on the public side's background; without hover, whatever hover
+reveals is shown by default, recorded under § 1 items 1 and 18. A third ruling: the builder's
+accordion ships in the first version, since a portrait tablet now gets it (§ 1 item 12, § 7 item
+14 point 7, item 19; decisions, third entry). No data side. Appendix B row 2's stale
+"still wanted" note for the way-back knob removed, the knob having been drawn 2026-10-25.
+Mockup rows: `ui-04` checked; `ui-10` checked; `ui-13` checked; `ui-16` checked; `ui-20` checked; `ui-14` checked; `looks/look-a-backgrounds` checked.
+Uncommitted for the user: the two mockups, the spec, decisions, the roadmap, the README and this file.
+
 ### 2026-10-29 — `ui-23` reworked at the user's look and ruled as drawn; § 7's drawings complete
 
 The user's look at `ui-23-builder-tour.html`. Scene 11 redrawn: one tile, the Item list, flies

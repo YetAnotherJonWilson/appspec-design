@@ -10,19 +10,20 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-29._
+_Updated 2026-10-30._
 
-**Next action:** the user's close of § 7, the personal page, then §§ 2 to 5. Every item of § 7
-has a ruled drawing: `mockups/ui-23-builder-tour.html`, item 18's first-time tour of the builder,
-was reworked 2026-10-29 at the user's look (one tile flying into the phone; "Skip tour" a dark pill
-at the top right; the welcome notice's headings, third line and "‹ Back to tour") and ruled as
-drawn the same day, every scene, its assumptions with it. Appendix B's wanted list for § 7 is
-empty.
+**Next action:** § 2 of `builder/ui-spec.md`, what to carry over from the old builder, the first
+of §§ 2 to 5, all `not started`. § 7, the personal page, settled 2026-10-30: its last item, 19,
+breakpoints, was drawn as two real pages, `mockups/ui-24-builder-responsive.html` and
+`mockups/ui-25-page-responsive.html`, and ruled as drawn: one line at 1024px, no tablet layout;
+its two open points ruled the same day, one background for both sides in the first version, and
+hover's reveals shown by default where there is no hover; the builder's accordion ships in the
+first version. No point of § 7 awaits the user.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
-`mockups/ui-23-builder-tour.html`, `builder/ui-spec.md`, `notes/decisions.md` (the two 2026-10-29
-entries and the index lines for 2026-10-28 and 2026-10-29), `archive/status-log.md` and this file. Work goes on main; the user approves each commit message,
+no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit: the
+two new mockups, `builder/ui-spec.md`, `notes/decisions.md`, `notes/roadmap.md`,
+`archive/status-log.md` and this file. Work goes on main; the user approves each commit message,
 then commits. Branches only for the task pipeline and for rule or process changes. Example-run
 state: `examples/queue.md` *Next up*.
 

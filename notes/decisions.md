@@ -174,6 +174,9 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-28 — § 7 item 18: the tour's ground is the example grocery app, not the person's own workspace, which may be near empty; a welcome scene before the header; mockup 08's three moving pieces back as scenes, the dotted lines, the lit arrows and the components flying into the phone; the drawing's four-ways-in knob gone
 - 2026-10-29 — § 7 item 18 and § 2 item 11 at the user's look at `ui-23`: one tile flies into the phone with Components and the App Preview lit together, its caption reworded; "Skip tour" a dark pill at the top right, off the last scene; the welcome notice's two paragraph headings, its first paragraph reworded, a line on the "?" menu and "‹ Back to tour"
 - 2026-10-29 (later) — § 7 item 18 ruled as drawn in `ui-23`, every scene, the assumptions with it: the "?" button's place, the tour's furniture, the scene order and sentences, the veil; Appendix B's wanted list for § 7 is empty
+- 2026-10-30 — § 7 item 19 ruled as drawn in `ui-24` and `ui-25`: one line at 1024px for every screen, the phone layout below it and the desktop layout above, no tablet layout; the builder's preview scaled whole to its lane and its text column folded to a rail when the lane would be narrower than the tablet frame; § 7 settled
+- 2026-10-30 (later) — item 19's two open points: the first version asks for one background and applies it to both the dashboard and the public page, every person choosing their own, the mockups' looks examples only; on a screen without hover, whatever hover reveals is shown by default
+- 2026-10-30 (third) — the builder's accordion (§ 1 item 12) ships in the first version, since with the line at 1024px it is also what a portrait tablet gets
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7714,3 +7717,73 @@ the welcome notice; the welcome notice's heading and second paragraph; the "?" m
 small popover with one entry. The switch from the example app back to the person's own workspace
 at Finish or Skip is not drawn and stays as item 18's text has it. Item 18 has no open point.
 Appendix B's wanted list for § 7 is empty; every item of § 7 has a ruled drawing. No data side.
+
+## 2026-10-30 — § 7 item 19 ruled as drawn in `ui-24` and `ui-25`: one line at 1024px; § 7 settled
+
+Item 19 had been the one item of § 7 without a ruling or a drawing. The user asked whether phone,
+tablet and desktop have standard breakpoints (768px and 992px or 1024px are the common lines;
+Material's 600px and 840px) and proposed one line and two layouts for the first version rather
+than a tablet band, which would want a third drawing of every screen. The ruled drawings were
+rendered headless at both candidate widths with their fixed widths overridden: at 768px every
+desktop screen broke (the builder's diagram and preview off the right edge, the page's panes
+colliding), at 1024px all three held, and the phone layout stretched to 1023px held. Two pages
+were then drawn as the real thing, each the builder or the personal page filling the browser with
+one media query: `ui-24-builder-responsive.html` (layout D above the line, mockup 10's phone 2
+below) and `ui-25-page-responsive.html` (mockup 13's dashboard and mockup 20's public page above,
+mockup 16's phones below, the header's switch working).
+
+The user's look at `ui-24` found two defects of the drawing, the phone arrows not lining up at wide
+widths and the preview clipped rather than shown, and one of the plan: at 1024px layout D's preview
+lane shows the 480px tablet frame at 38%. The arrows became elbows; the preview keeps its frame
+and is scaled down whole, the percentage in its header. For the lane, a flexible text column
+measured short (55% at 1024px even at 200px, the floor for readable cards), so the user chose a
+fold: the column becomes a rail, the two headings with their counts, whenever the lane would
+otherwise be narrower than the tablet frame, which is windows under about 1370px; a heading opens
+the column as a drawer over the diagram. With the fold the tablet preview is full size from about
+1150px and 86% at 1024px.
+
+Ruled 2026-10-30, as drawn, the assumptions with it: the line at 1024px for the wizard's every
+screen, replacing the 767px assumed in § 1 item 12 and § 7 item 14 point 7; no tablet layout;
+the scaled preview and the folded column as `ui-24` draws them, the rail's look and the drawer
+included; the phone's card with the desktop card's controls; one set of records at both widths;
+the page's header sticky. The apps' own breakpoints are untouched: an app lays itself out by its
+pane's width (item 14 point 2), and with three panes side by side every pane is phone-width at
+any window width (about 380, 220 and 280px at 1024; 460, 265 and 335 at 1280), which roadmap C10
+now records. Open under item 19, asked of the user: whether the dashboard has one look at both
+widths, since the desktop drawing keeps mockup 12's plain look (2026-10-19) and the phone drawing
+mockup 14's picture background (2026-10-20); and what touch does to the hover-only parts on a
+landscape tablet. With item 19 ruled, § 7 is settled, every item ruled and drawn, at the user's
+word of 2026-10-29 to close it. Data side: none; the line is the wizard's, not the documents'.
+
+## 2026-10-30 (later) — One background for both sides in the first version; without hover, hover's reveals shown by default
+
+The two points left open under § 7 item 19 that morning. The dashboard's look: asked whether it
+mattered beyond the mockup, answered yes, since it is what gets built, and that the dashboard's
+look had never been ruled, `ui-13`'s plain paper being a drawing device (2026-10-19) and the
+dashboard sharing the picture "drawn, not ruled" (2026-10-04). The user restated the intent: app
+builders decide the look of their apps, and every person chooses the background of their own
+pages and dashboard; no one background is the wizard's for everyone. Ruled: the first version asks
+for one background and writes it to both arrangement records (item 7 point 6's two fields stay,
+for a later version to let the sides differ), so the dashboard and the public page look the same,
+and the line of item 19 changes the layout and never the look. `ui-25` redrawn with the dashboard
+on the public side's background at both widths, the Habits pane on the phone drawing's lilac.
+Recorded under item 7 point 6, item 19, Appendix B rows 3 and `ui-25`, and roadmap C11. Data
+side: none new; the two fields of 2026-10-10 are written alike.
+
+Touch: of the three hover-only parts named, two were already covered, the item marks and disabled
+controls ruled "hover or tap" under § 1 item 21 and arrange mode's pane bars always shown. For the
+rest the user ruled a general rule over a tap rule: on a screen without hover, whatever hover
+reveals is shown by default. So a landscape tablet, on the desktop layout, always shows the delete
+× of § 1 item 18 and item 4's slot ×, the item marks' text and the disabled controls' reasons,
+and the sign-in text under the disabled save of § 1 item 1, whose tap assumption this replaces.
+Recorded under item 19 and § 1 items 1 and 18. Item 19 has no open point. No data side.
+
+## 2026-10-30 (third) — The builder's accordion ships in the first version
+
+A loose end of the line at 1024px: § 1 item 12 and § 7 item 14 point 7 had left whether the
+builder's phone layout ships in the first version as a release decision, which at 767px touched
+phones alone. At 1024px a portrait tablet gets the phone layout too, so a builder without it would
+have nothing to show under the line. The user ruled that the accordion ships in the first version.
+Recorded under § 1 item 12, § 7 item 14 point 7 and item 19. In passing, Appendix B's row for the
+four background drawings no longer calls the chosen-background idea unruled; it was ruled
+2026-10-04. No data side.

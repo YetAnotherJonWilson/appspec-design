@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<!-- UI mockup 25: the personal page as a real page, with one breakpoint. At 1024px and wider, the desktop page of mockup 13 (dashboard) and mockup 20 (public side); below 1024px, the phone page of mockup 16. The header's Dashboard / Public page switch works; #public in the address opens on the public side. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya Lindqvist — AppSpec wizard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root {
+    --bg: #0c0c14; --paper: #16161f; --fill: #1e1e2a; --fill-2: #262634; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14);
+    --t-fast: 180ms; --t-slow: 500ms;
+    --serif: 'Newsreader', Georgia, serif; --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', Menlo, monospace;
+  }
+  html, body { min-height: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.5; }
+  .btn { display: inline-block; border: 1px solid var(--line-2); border-radius: 4px; padding: 0.3rem 0.8rem; color: var(--ink); background: var(--fill); font-size: 0.78rem; white-space: nowrap; cursor: pointer; }
+  .btn.sm { padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+
+  /* the one breakpoint: 1024px and wider is the desktop page; below it, the phone page */
+  .desktop, .phone { min-height: 100vh; display: flex; flex-direction: column; }
+  @media (min-width: 1024px) { .phone { display: none; } }
+  @media (max-width: 1023px) { .desktop { display: none; } }
+  /* the two sides, one shown at a time by the header's switch */
+  body[data-side="dash"] .page.pub, body[data-side="pub"] .page.dash { display: none; }
+  .page { flex: 1; display: flex; flex-direction: column; color: var(--p-ink); font-family: var(--sans); font-size: 12px; }
+
+  /* ================= the desktop page: mockup 13's dashboard, mockup 20's public side ================= */
+
+  /* the wizard's header bar, signed in: the switch and the status line beside it (§ 7 item 2) */
+  .desktop .hdr { position: sticky; top: 0; flex: 0 0 auto; height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem; color: var(--ink); background: var(--paper); z-index: 12; font-size: 0.78rem; }
+  .desktop .hdr .name { font-weight: 600; }
+  .desktop .hdr .sp { flex: 1; }
+  .desktop .hdr .hand { color: var(--ink-2); font-size: 0.74rem; }
+  .desktop .hdr .menu { color: var(--ink-2); font-size: 1rem; }
+  .desktop .hdr .sep { width: 1px; height: 18px; background: var(--line-2); }
+  .desktop .hdr .mode { display: flex; gap: 16px; font-size: 0.76rem; letter-spacing: 0.02em; }
+  .desktop .hdr .mode span { position: relative; padding: 2px 0 3px; color: var(--ink-2); cursor: pointer; user-select: none; }
+  .desktop .hdr .mode span::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--sel); transform: scaleX(0); transition: transform 450ms cubic-bezier(.4,0,.2,1); }
+  .desktop .hdr .mode .md::after { transform-origin: 100% 50%; }
+  .desktop .hdr .mode .mp::after { transform-origin: 0 50%; }
+  body[data-side="dash"] .desktop .mode .md, body[data-side="pub"] .desktop .mode .mp { color: var(--ink); font-weight: 600; }
+  body[data-side="dash"] .desktop .mode .md::after, body[data-side="pub"] .desktop .mode .mp::after { transform: scaleX(1); }
+  .desktop .hdr .stat { position: relative; color: var(--ink-3); font-size: 0.72rem; white-space: nowrap; padding: 6px 0; cursor: pointer; }
+  .desktop .hdr .stat .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); margin-right: 6px; vertical-align: 1px; }
+  body[data-side="pub"] .desktop .stat .dot { background: var(--sel); }
+  .desktop .hdr .stat .chev { color: var(--ink-3); margin-left: 4px; font-size: 0.8rem; }
+
+  /* the content column: mockup 13's 72px margins, 1280px wide at most, fluid below that */
+  .desktop .pg { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 72px; }
+  .desktop .mast { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 44px 0 16px; border-bottom: 1px solid var(--p-ink); }
+  .desktop .mast .nm { font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: 0.95; letter-spacing: -0.02em; font-variation-settings: 'opsz' 72; }
+  .desktop .mast .nm i { font-weight: 300; }
+  .desktop .mast .meta { text-align: right; font-size: 12px; color: var(--p-ink-2); line-height: 1.6; }
+  .desktop .mast .meta .hd { color: var(--p-ink); font-weight: 500; }
+  .desktop .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
+  .desktop .spread { display: grid; grid-template-columns: 5.2fr 3fr 3.8fr; min-height: 420px; }
+  .desktop .spread > section { position: relative; }
+
+  /* ---- the dashboard: the person's one chosen background, the same as the public side's, each app a panel on its own colors (ruled 2026-10-30) ---- */
+  .desktop .page.dash { --p-ink: #f6efe0; --p-ink-2: #d9cfe0; --p-rule: rgba(246,239,224,0.35); --p-accent: #ffc27a;
+    background:
+      radial-gradient(120% 60% at 20% 118%, #15172a 0 60%, transparent 60.3%),
+      radial-gradient(110% 55% at 85% 120%, #1e2140 0 60%, transparent 60.3%),
+      linear-gradient(180deg, #232a55 0%, #5b4a85 36%, #c9697a 62%, #f0a56b 80%, #f6cf94 100%); }
+  .desktop .dash .spread { column-gap: 22px; align-items: start; margin-top: 28px; padding-bottom: 46px; }
+  .desktop .dash .bands { --p-paper: #f5f1e8; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-rule: #cfc7b8; --p-accent: #c8412a; padding: 22px 24px 20px; }
+  .desktop .dash .habits { --p-paper: #e3dfec; --p-ink: #201c2b; --p-ink-2: #655f75; --p-rule: #c3bdd2; --p-accent: #6a4fb3; padding: 16px 20px 14px; margin-top: 36px; }
+  .desktop .dash .shows .box { --p-paper: #1b1a17; --p-ink: #f1ead9; --p-ink-2: #a59d8d; --p-rule: #4b463e; --p-accent: #e3b23c; border-top-color: var(--p-accent); }
+  .desktop .dash .bands, .desktop .dash .habits, .desktop .dash .shows .box { background: var(--p-paper); color: var(--p-ink); }
+  .desktop .dash .shows .gig { border-top-color: var(--p-rule); }
+
+  /* app 1: Favorite bands */
+  .desktop .bands h2 { margin-bottom: 12px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 30px; line-height: 1; letter-spacing: -0.01em; }
+  .desktop .bands ol { list-style: none; padding: 0; }
+  .desktop .bands li { display: grid; grid-template-columns: 22px 62px 1fr auto; align-items: baseline; padding: 3px 0 5px; border-top: 1px solid var(--p-rule); }
+  .desktop .bands li:first-child { border-top: 1px solid var(--p-ink); }
+  .desktop .bands .n { font-family: var(--serif); font-weight: 300; font-size: 46px; line-height: 1; font-variant-numeric: lining-nums; font-variation-settings: 'opsz' 72; }
+  .desktop .bands li:first-child .n { color: var(--p-accent); }
+  .desktop .bands .g { font-family: var(--serif); font-size: 22px; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; }
+  .desktop .bands .m { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-ink-2); white-space: nowrap; }
+  .desktop .bands .m b { font-family: var(--serif); font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--p-ink); margin-left: 4px; }
+  .desktop .drag { font-family: var(--mono); font-size: 12px; color: var(--p-rule); align-self: center; }
+  .desktop .addl { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--p-rule); }
+  .desktop .addl .inp { flex: 1; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--p-ink-2); border-bottom: 1px solid var(--p-ink); padding-bottom: 3px; white-space: nowrap; overflow: hidden; }
+  .desktop .addl .abtn { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--p-paper); background: var(--p-ink); padding: 5px 10px; }
+
+  /* app 2: Habits, on the dashboard only */
+  .desktop .habits h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .desktop .habits h2 .priv { font-family: var(--mono); font-weight: 400; font-size: 9.5px; letter-spacing: 0.04em; text-transform: none; color: var(--p-accent); text-align: right; }
+  .desktop .hab { display: grid; grid-template-columns: 18px 1fr; column-gap: 12px; align-items: start; padding: 12px 0 11px; border-bottom: 1px solid var(--p-rule); }
+  .desktop .hab .hb { width: 13px; height: 13px; border: 1px solid var(--p-ink); margin-top: 4px; }
+  .desktop .hab .hb.on { background: var(--p-ink); box-shadow: inset 0 0 0 2px var(--p-paper); }
+  .desktop .hab .t { font-family: var(--serif); font-size: 19px; line-height: 1.15; }
+  .desktop .hab .st { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 1px; }
+
+  /* app 3: Upcoming shows, collected from Tomás */
+  .desktop .shows .box { background: var(--p-tint); padding: 18px 22px 16px; border-top: 6px solid var(--p-ink); }
+  .desktop .shows h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -0.015em; font-variation-settings: 'opsz' 40; }
+  .desktop .shows .by { font-family: var(--mono); font-size: 10.5px; color: var(--p-ink-2); margin: 6px 0 12px; }
+  .desktop .shows .by span { color: var(--p-accent); }
+  .desktop .shows .gig { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: start; padding: 11px 0; border-top: 1px dashed #b9ae99; }
+  .desktop .shows .d { font-family: var(--mono); text-align: center; line-height: 1; border: 1px solid var(--p-ink); padding: 5px 0 6px; background: var(--p-paper); }
+  .desktop .shows .d .dd { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; font-variation-settings: 'opsz' 60; }
+  .desktop .shows .d .wk, .desktop .shows .d .mo { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .desktop .shows .d .wk { margin-bottom: 2px; color: var(--p-ink-2); }
+  .desktop .shows .d .mo { margin-top: 2px; }
+  .desktop .shows .a { font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.15; }
+  .desktop .shows .v { display: block; font-size: 12px; color: var(--p-ink-2); margin-top: 3px; }
+  .desktop .shows .rs { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; margin-top: 3px; background: var(--p-ink); color: var(--p-paper); }
+  .desktop .shows .rs.maybe { background: none; color: var(--p-ink); border: 1px solid var(--p-ink); padding: 1px 6px; }
+
+  /* app 4: Reading log, on the public page only */
+  .desktop .reading h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); }
+  .desktop .bk { padding: 9px 0 8px; border-bottom: 1px solid var(--p-rule); }
+  .desktop .bk:last-child { border-bottom: 0; }
+  .desktop .bk .t { font-family: var(--serif); font-size: 18px; line-height: 1.15; font-style: italic; }
+  .desktop .bk .au { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 1px; }
+  .desktop .bk .fin { font-family: var(--mono); font-style: normal; font-size: 9.5px; letter-spacing: 0.04em; color: var(--p-accent); margin-left: 8px; }
+
+  /* ---- the public side, the owner looking: her picture as the background, each app a panel on its own colors, the footer door (mockup 20) ---- */
+  .desktop .page.pub { --p-ink: #f6efe0; --p-ink-2: #d9cfe0; --p-rule: rgba(246,239,224,0.35); --p-accent: #ffc27a;
+    background:
+      radial-gradient(120% 60% at 20% 118%, #15172a 0 60%, transparent 60.3%),
+      radial-gradient(110% 55% at 85% 120%, #1e2140 0 60%, transparent 60.3%),
+      linear-gradient(180deg, #232a55 0%, #5b4a85 36%, #c9697a 62%, #f0a56b 80%, #f6cf94 100%); }
+  .desktop .pub .spread { column-gap: 22px; align-items: start; margin-top: 28px; padding-bottom: 46px; }
+  .desktop .pub .bands { --p-paper: #f5f1e8; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-rule: #cfc7b8; --p-accent: #c8412a; padding: 22px 24px 20px; }
+  .desktop .pub .reading { --p-paper: #dde5df; --p-ink: #1b2421; --p-ink-2: #5c6a64; --p-rule: #b7c4bc; --p-accent: #2f6f5e; padding: 16px 20px 14px; margin-top: 36px; }
+  .desktop .pub .shows .box { --p-paper: #1b1a17; --p-ink: #f1ead9; --p-ink-2: #a59d8d; --p-rule: #4b463e; --p-accent: #e3b23c; border-top-color: var(--p-accent); }
+  .desktop .pub .bands, .desktop .pub .reading, .desktop .pub .shows .box { background: var(--p-paper); color: var(--p-ink); }
+  /* in viewer mode the list lays out as if the add line and the handles were never there (item 5 point 2) */
+  .desktop .pub .bands h2 { margin-bottom: 18px; }
+  .desktop .pub .bands li { grid-template-columns: 62px 1fr auto; padding: 6px 0 8px; }
+  .desktop .pub .bands .g { font-size: 24px; }
+  .desktop .pub .shows .gig { border-top-color: var(--p-rule); }
+  .desktop .pub .shows .rs { background: var(--p-accent); }
+  .desktop .pub .shows .rs.maybe { background: none; }
+  .desktop .foot { margin-top: auto; height: 46px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--p-ink); font-size: 11.5px; color: var(--p-ink-2); }
+  .desktop .foot .mk { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--p-ink); }
+  .desktop .foot u { text-decoration-color: var(--p-accent); text-underline-offset: 3px; text-decoration-thickness: 1px; color: var(--p-ink); cursor: pointer; }
+
+  /* ================= the phone page: mockup 16's phones 1 and 2 ================= */
+
+  /* the wizard's header, compact: a segmented control in place of the wizard's name, the status line one control under it (ruled 2026-10-20) */
+  .phone .hdr { position: sticky; top: 0; flex: 0 0 auto; padding: max(8px, env(safe-area-inset-top)) 14px 0; color: var(--ink); background: var(--paper); border-bottom: 1px solid var(--line); z-index: 12; font-size: 0.8rem; }
+  .phone .hdr .r1, .phone .hdr .r2 { display: flex; align-items: center; gap: 10px; }
+  .phone .hdr .r1 { height: 34px; }
+  .phone .hdr .r2 { height: 22px; margin-top: -4px; }
+  .phone .hdr .sp { flex: 1; }
+  .phone .hdr .menu { color: var(--ink-2); font-size: 1rem; }
+  .phone .hdr .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 5px; overflow: hidden; font-size: 0.72rem; }
+  .phone .hdr .seg span { padding: 4px 9px; color: var(--ink-2); cursor: pointer; user-select: none; }
+  .phone .hdr .seg span.on { background: var(--sel-dim); color: var(--sel); font-weight: 600; }
+  .phone .hdr .stat { color: var(--ink-3); font-size: 0.68rem; white-space: nowrap; display: flex; align-items: center; gap: 6px; height: 22px; cursor: pointer; }
+  .phone .hdr .stat .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
+  body[data-side="pub"] .phone .stat .dot { background: var(--sel); }
+  .phone .hdr .stat .chev { color: var(--ink-3); font-size: 0.8rem; margin-left: -2px; }
+
+  /* the page, scrolling as a whole under the header, over her picture */
+  .phone .page { padding: 0 16px 24px; --p-ink: #f6efe0; --p-ink-2: #d9cfe0; --p-rule: rgba(246,239,224,0.35); --p-accent: #ffc27a;
+    background:
+      radial-gradient(120% 30% at 20% 104%, #15172a 0 60%, transparent 60.3%),
+      radial-gradient(110% 28% at 85% 106%, #1e2140 0 60%, transparent 60.3%),
+      linear-gradient(180deg, #232a55 0%, #5b4a85 30%, #c9697a 58%, #f0a56b 80%, #f6cf94 100%); }
+
+  /* the masthead, stacked: the name, then the handle, nothing else */
+  .phone .mast { padding: 22px 0 10px; border-bottom: 1px solid var(--p-ink); }
+  .phone .mast .nm { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 0.98; letter-spacing: -0.02em; font-variation-settings: 'opsz' 72; }
+  .phone .mast .nm i { font-weight: 300; }
+  .phone .mast .hd { font-size: 12px; font-weight: 500; margin-top: 6px; }
+  .phone .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
+
+  /* the one column: panes stacked in placed order, each at the height its app needs */
+  .phone .col { display: flex; flex-direction: column; gap: 18px; margin-top: 22px; }
+  .phone .col > section { position: relative; padding: 18px 20px 20px; background: var(--p-paper); color: var(--p-ink); }
+  .phone .bands { --p-paper: #f5f1e8; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-rule: #cfc7b8; --p-accent: #c8412a; }
+  .phone .reading { --p-paper: #dde5df; --p-ink: #1b2421; --p-ink-2: #5c6a64; --p-rule: #b7c4bc; --p-accent: #2f6f5e; }
+  .phone .habits { --p-paper: #e3dfec; --p-ink: #201c2b; --p-ink-2: #655f75; --p-rule: #c3bdd2; --p-accent: #6a4fb3; }
+  .phone .shows { --p-paper: #1b1a17; --p-ink: #f1ead9; --p-ink-2: #a59d8d; --p-rule: #4b463e; --p-accent: #e3b23c; }
+
+  /* app 1: Favorite bands, at phone width: the year under the name */
+  .phone .bands h2 { margin-bottom: 10px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 28px; line-height: 1; letter-spacing: -0.01em; }
+  .phone .bands ol { list-style: none; padding: 0; }
+  .phone .bands li { display: grid; grid-template-columns: 44px 1fr; column-gap: 10px; align-items: baseline; padding: 6px 0 7px; border-top: 1px solid var(--p-rule); }
+  .phone .bands li.d { grid-template-columns: 18px 44px 1fr; }
+  .phone .bands li:first-child { border-top: 1px solid var(--p-ink); }
+  .phone .bands .n { font-family: var(--serif); font-weight: 300; font-size: 36px; line-height: 1; font-variant-numeric: lining-nums; font-variation-settings: 'opsz' 72; }
+  .phone .bands li:first-child .n { color: var(--p-accent); }
+  .phone .bands .g { font-family: var(--serif); font-size: 21px; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; display: block; }
+  .phone .bands .m { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-ink-2); margin-top: 2px; }
+  .phone .bands .m b { font-family: var(--serif); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--p-ink); margin-left: 4px; }
+  .phone .drag { font-family: var(--mono); font-size: 12px; color: var(--p-rule); align-self: center; }
+  .phone .addl { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--p-rule); }
+  .phone .addl .inp { flex: 1; font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--p-ink-2); border-bottom: 1px solid var(--p-ink); padding-bottom: 3px; white-space: nowrap; overflow: hidden; }
+  .phone .addl .abtn { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--p-paper); background: var(--p-ink); padding: 5px 10px; }
+
+  /* app 2: Habits; app 4: Reading log */
+  .phone .reading h2, .phone .habits h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); display: flex; justify-content: space-between; align-items: baseline; }
+  .phone .habits h2 .priv { font-family: var(--mono); font-weight: 400; font-size: 9.5px; letter-spacing: 0.04em; text-transform: none; color: var(--p-accent); }
+  .phone .hab { display: grid; grid-template-columns: 18px 1fr; column-gap: 12px; align-items: start; padding: 11px 0 10px; border-bottom: 1px solid var(--p-rule); }
+  .phone .hab .hb { width: 13px; height: 13px; border: 1px solid var(--p-ink); margin-top: 4px; }
+  .phone .hab .hb.on { background: var(--p-ink); box-shadow: inset 0 0 0 2px var(--p-paper); }
+  .phone .hab .t { font-family: var(--serif); font-size: 19px; line-height: 1.15; }
+  .phone .hab .st { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 1px; }
+  .phone .bk { padding: 9px 0 8px; border-bottom: 1px solid var(--p-rule); }
+  .phone .bk .t { font-family: var(--serif); font-size: 19px; line-height: 1.15; }
+  .phone .bk .au { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 1px; }
+  .phone .bk .fin { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.04em; color: var(--p-accent); margin-left: 8px; }
+
+  /* app 3: Upcoming shows, collected */
+  .phone .shows { border-top: 6px solid var(--p-accent); }
+  .phone .shows h2 { font-family: var(--serif); font-weight: 700; font-size: 24px; line-height: 1; letter-spacing: -0.015em; font-variation-settings: 'opsz' 40; }
+  .phone .shows .by { font-family: var(--mono); font-size: 10.5px; color: var(--p-ink-2); margin: 6px 0 10px; }
+  .phone .shows .by span { color: var(--p-accent); }
+  .phone .shows .gig { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: start; padding: 10px 0; border-top: 1px dashed var(--p-rule); }
+  .phone .shows .d { font-family: var(--mono); text-align: center; line-height: 1; border: 1px solid var(--p-ink-2); padding: 5px 0 6px; }
+  .phone .shows .d .dd { display: block; font-family: var(--serif); font-size: 24px; font-weight: 500; font-variation-settings: 'opsz' 60; }
+  .phone .shows .d .wk, .phone .shows .d .mo { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .phone .shows .d .wk { margin-bottom: 2px; color: var(--p-ink-2); }
+  .phone .shows .d .mo { margin-top: 2px; }
+  .phone .shows .a { font-family: var(--serif); font-size: 17px; font-weight: 500; line-height: 1.15; }
+  .phone .shows .v { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 3px; }
+  .phone .shows .rs { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; margin-top: 3px; background: var(--p-ink); color: var(--p-paper); }
+  .phone .shows .rs.maybe { background: none; color: var(--p-ink); border: 1px solid var(--p-ink); padding: 1px 6px; }
+
+  /* the footer door at the end of the column */
+  .phone .foot { margin-top: 28px; font-size: 11.5px; color: var(--p-ink-2); text-align: center; }
+  .phone .foot .mk { font-family: var(--mono); font-size: 10.5px; }
+  .phone .foot u { color: var(--p-ink); }
+</style>
+</head>
+<body data-side="dash">
+
+<!-- the desktop page, 1024px and wider -->
+<div class="desktop">
+  <header class="hdr">
+    <span class="name">AppSpec wizard</span>
+    <span class="sep"></span>
+    <span class="mode"><span class="md" data-side="dash">Dashboard</span><span class="mp" data-side="pub">Public page</span></span>
+    <span class="stat"><span class="dot"></span><span class="words">Only you see this</span><span class="chev">›</span></span>
+    <span class="sp"></span>
+    <span class="btn sm">Arrange</span>
+    <span class="hand">@maya.example.social</span>
+    <span class="menu">≡</span>
+  </header>
+  <div class="page dash"></div>
+  <div class="page pub"></div>
+</div>
+
+<!-- the phone page, below 1024px -->
+<div class="phone">
+  <header class="hdr">
+    <div class="r1"><span class="seg"><span class="on" data-side="dash">Dashboard</span><span data-side="pub">Public page</span></span><span class="sp"></span><span class="btn sm">Arrange</span><span class="menu">≡</span></div>
+    <div class="r2"><span class="stat"><span class="dot"></span><span class="words">Only you see this</span><span class="chev">›</span></span></div>
+  </header>
+  <div class="page dash"></div>
+  <div class="page pub"></div>
+</div>
+
+<script>
+/* Maya's records, the same on both sides and at both widths */
+const BANDS = [['Stereolab', 2019], ['Broadcast', 2021], ['Cate Le Bon', 2023], ['Arthur Russell', 2024]];
+const HABITS = [['Practice cello', '12-day streak', 1], ['Walk before work', '3 days', 1], ['No phone after ten', 'missed yesterday', 0], ['Write to a friend', 'weekly', 0]];
+const READING = [['The Employees', 'Olga Ravn', 'Oct'], ['Pond', 'Claire-Louise Bennett', 'Sep'], ['Flights', 'Olga Tokarczuk', 'Aug'], ['The Door', 'Magda Szabó', 'reading']];
+const SHOWS = [['Thu', 8, 'Oct', 'Cate Le Bon', 'Union Chapel', 'going'], ['Sat', 24, 'Oct', 'Stereolab', 'Roundhouse', 'going'], ['Fri', 13, 'Nov', 'Kelly Lee Owens', 'EartH', 'maybe']];
+
+const addl = `<div class="addl"><span class="inp">Add a band…</span><span class="abtn">Add</span></div>`;
+const habits = `<section class="habits"><h2>Habits <span class="priv">only you see this</span></h2>${HABITS.map(h =>
+  `<div class="hab"><span class="hb${h[2] ? ' on' : ''}"></span><span><div class="t">${h[0]}</div><span class="st">${h[1]}</span></span></div>`).join('')}</section>`;
+const reading = `<section class="reading"><h2>Reading log</h2>${READING.map(b =>
+  `<div class="bk"><div class="t">${b[0]}<span class="fin">${b[2]}</span></div><span class="au">${b[1]}</span></div>`).join('')}</section>`;
+const gigs = SHOWS.map(g =>
+  `<div class="gig"><span class="d"><span class="wk">${g[0]}</span><span class="dd">${g[1]}</span><span class="mo">${g[2]}</span></span><span><span class="a">${g[3]}</span><span class="v">${g[4]}</span></span><span class="rs${g[5] === 'maybe' ? ' maybe' : ''}">${g[5]}</span></div>`).join('');
+const by = `<div class="by">made by <span>@tomas.example.social</span></div>`;
+
+/* the desktop page */
+const dBands = viewer => `<section class="bands"><h2>Favorite bands</h2><ol>${BANDS.map((b, i) =>
+  `<li>${viewer ? '' : '<span class="drag">⋮⋮</span>'}<span class="n">${i + 1}</span><span class="g">${b[0]}</span><span class="m">since<b>${b[1]}</b></span></li>`).join('')}</ol>${viewer ? '' : addl}</section>`;
+const dShows = `<section class="shows"><div class="box"><h2>Upcoming shows</h2>${by}${gigs}</div></section>`;
+const dMast = `<header class="mast"><div><div class="nm">Maya <i>Lindqvist</i></div></div><div class="meta"><div class="hd">@maya.example.social</div></div></header><div class="sub-rule"></div>`;
+const dFoot = `<footer class="foot"><span><span class="mk">Made on AppSpec wizard</span> · <u>Make your own page</u></span></footer>`;
+document.querySelector('.desktop .page.dash').innerHTML = `<div class="pg">${dMast}<div class="spread">${dBands(false)}${habits}${dShows}</div></div>`;
+document.querySelector('.desktop .page.pub').innerHTML = `<div class="pg">${dMast}<div class="spread">${dBands(true)}${reading}${dShows}</div>${dFoot}</div>`;
+
+/* the phone page */
+const pBands = viewer => `<section class="bands"><h2>Favorite bands</h2><ol>${BANDS.map((b, i) =>
+  `<li${viewer ? '' : ' class="d"'}>${viewer ? '' : '<span class="drag">⋮⋮</span>'}<span class="n">${i + 1}</span><span><span class="g">${b[0]}</span><span class="m">since<b>${b[1]}</b></span></span></li>`).join('')}</ol>${viewer ? '' : addl}</section>`;
+const pShows = `<section class="shows"><h2>Upcoming shows</h2>${by}${gigs}</section>`;
+const pMast = `<header class="mast"><div class="nm">Maya <i>Lindqvist</i></div><div class="hd">@maya.example.social</div></header><div class="sub-rule"></div>`;
+const pFoot = `<footer class="foot"><span class="mk">Made on AppSpec wizard</span> · <u>Make your own page</u></footer>`;
+document.querySelector('.phone .page.dash').innerHTML = `${pMast}<div class="col">${pBands(false)}${habits}${pShows}</div>`;
+document.querySelector('.phone .page.pub').innerHTML = `${pMast}<div class="col">${pBands(true)}${reading}${pShows}</div>${pFoot}`;
+
+/* the switch in the header: the one control that works; #public in the address opens on the public side */
+function setSide(side) {
+  document.body.dataset.side = side;
+  const words = side === 'pub' ? 'Public page · anyone can see this' : 'Only you see this';
+  document.querySelectorAll('.stat .words').forEach(e => { e.textContent = words; });
+  document.querySelectorAll('.seg span').forEach(e => e.classList.toggle('on', e.dataset.side === side));
+  const want = side === 'pub' ? '#public' : '';
+  if (location.hash !== want) history.replaceState(null, '', location.pathname + location.search + want);
+}
+document.querySelectorAll('[data-side]').forEach(e => { if (e !== document.body) e.addEventListener('click', () => setSide(e.dataset.side)); });
+const fromHash = () => setSide(location.hash === '#public' ? 'pub' : 'dash');
+window.addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>

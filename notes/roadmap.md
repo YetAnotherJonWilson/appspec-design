@@ -390,7 +390,10 @@ tablet, or tablet and mobile) and back out, and the icon turns the lock off; the
 own breakpoints should follow the same defaults so the preview is honest, and whether the three
 layouts of a new view start identical (the mockup assumes so).
 Ruled 2026-10-14 (UI spec § 7 item 14 point 2): an app on the personal page lays itself out by
-its pane's width, never by the device, so the toggle's widths are also what a pane shows.
+its pane's width, never by the device, so the toggle's widths are also what a pane shows. The
+wizard's own line is 1024px (§ 7 item 19, 2026-10-30) and is not the apps'; with three panes
+side by side every pane is phone-width at any window width, about 380, 220 and 280px at 1024 and
+460, 265 and 335 at 1280, which is the basis for the default breakpoints left open here.
 
 ### C11. The personal page: the home of a signed-in person, where their apps run — `idea` (captured 2026-09-23; reshaped 2026-09-27; folds in the combine-apps direction captured 2026-09-17 out of the landing-page ruling)
 
@@ -472,7 +475,8 @@ page, and an app carries the background its maker gave it. A page then matches i
 when the person built every app to match, or restyles each collected app to match. So most
 pages show apps as panels whose backgrounds differ from the page's. Ruled 2026-10-10
 (`ui-spec.md` § 7 item 7 point 6): each arrangement stores its own background, so the dashboard
-and the public page may differ. Open: whether a background
+and the public page may differ; ruled 2026-10-30 that the first version asks for one background
+and writes it to both, the fields kept for a later version. Open: whether a background
 is a color only or can be a picture; whether a collector can change a collected app's
 background without making their own copy. Four drawings of the tour's example page under this idea:
 `mockups/looks/look-a-backgrounds.html`; the fourth, a picture, chosen and carried through the

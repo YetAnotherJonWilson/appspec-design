@@ -6,10 +6,10 @@ only once a section is **settled**; nothing here is a task yet._
 
 **Where we are:** every topic has a scope list, accepted as drafted 2026-09-19 (§ 7's on
 2026-09-23). § 1 is settled (2026-09-26): its twenty-one items are current-state statements,
-every one ruled, and Appendix B says where each is drawn. § 7's items are written the same way
-and are being worked through in order. Work order: § 7 (the personal page, the other mockup-led
-topic), then §§ 2 to 5. The round-by-round history lives in `notes/decisions.md`. A topic closes
-only when its list is checked off and the user says so.
+every one ruled, and Appendix B says where each is drawn. § 7 is settled the same way
+(2026-10-30): its nineteen items ruled and drawn. Work order now: §§ 2 to 5, in order. The
+round-by-round history lives in `notes/decisions.md`. A topic closes only when its list is
+checked off and the user says so.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.
@@ -37,9 +37,8 @@ right, the signed-in handle (or a sign-in button), a "?" opening a short help me
 entry is "Watch the tour again" (§ 7 item 18), the name of the current workflow with its
 button (item 16), and a hamburger menu holding save to PDS, export, open a file and "Edit as
 text" (item 8). For a person who continued without signing in, save to PDS is disabled, with a
-short text on hover saying that it needs a sign-in; the rest work as normal. Assumed, not ruled:
-on a touch screen, where there is no hover, the same text is reachable by tapping the disabled
-entry. The way back from the builder to the page sits at the header's far left, before the app
+short text on hover saying that it needs a sign-in; the rest work as normal. On a screen without
+hover the text is shown under the entry by default (§ 7 item 19, ruled 2026-10-30). The way back from the builder to the page sits at the header's far left, before the app
 name, and reads "Dashboard" (§ 7 item 1 point 3); it is the one door back, and the menu holds no
 project picker. A person who continued without signing in has no page and sees no way back.
 
@@ -333,11 +332,14 @@ the view with its tabs and the device toggle above it; the desktop and tablet la
 scaled down to the panel's width. The thin trace lines are not drawn. Opening a card opens the
 panel it belongs to, with the card at the panel's top; the card's region is lit inside the panel
 and the rest of the panel muted. Built after the desktop layout as its own tasks; the column
-shell and the card stay independent of layout so the accordion is a layout swap. Whether it
-ships in the first version is a release decision. Drawn as phone 2 of
-`mockups/ui-10-narrow.html`; phones 1, 3 and 4 are the rejected options. Assumed, not ruled: the
-breakpoint is the old builder's, 767px; on a phone the toggle starts at mobile rather than
-item 4's tablet; the manual workflow's drag and drop works in the stacked diagram as on desktop.
+shell and the card stay independent of layout so the accordion is a layout swap. It ships in
+the first version (ruled 2026-10-30), since with the line at 1024px it is also what a portrait
+tablet gets. Drawn as phone 2 of
+`mockups/ui-10-narrow.html`; phones 1, 3 and 4 are the rejected options. The breakpoint is
+1024px (§ 7 item 19, ruled 2026-10-30), and above it the desktop layout folds its text column and
+scales its preview to fit, as that item says. Assumed, not ruled: on a phone the toggle starts at
+mobile rather than item 4's tablet; the manual workflow's drag and drop works in the stacked
+diagram as on desktop.
 
 **13. Errors and edge states — ruled.** Each case is shown with one of item 21's notice
 elements; none adds an element of its own. Drawn, for the two new elements, in
@@ -495,7 +497,8 @@ items derived from the changed one (re-ask, re-derive, mark incomplete) is § 3 
 the first answer as read-only.
 
 **18. Deleting an item — ruled.** Delete lives where the item is edited (item 17): a small × shown
-on hover, in the manual workflow or the paused dialog, on an answer or requirement card in the
+on hover, and always on a screen without hover (§ 7 item 19, ruled 2026-10-30), in the manual
+workflow or the paused dialog, on an answer or requirement card in the
 left box, on a component tile or view tab in the diagram, and in the data type's form. It is the
 slot's × of item 4 applied to every item. There is no delete inside a dialog card, since a card
 is either unanswered or being replaced. The shelf tile's always-visible × (item 3) stays as drawn.
@@ -771,7 +774,7 @@ either.
   2026-10-27). Not in the first version, where the picture is none, the wizard's empty render or
   one with the author's data, chosen at Generate; an upload adds a step and a moderation question.
 
-## 7. The personal page — `in progress` (drafted 2026-09-23; reshaped 2026-09-27)
+## 7. The personal page — `settled` (2026-10-30; drafted 2026-09-23; reshaped 2026-09-27)
 
 The home of a signed-in person, and the place their apps run. Roadmap C11 holds the direction
 and its open questions; this section holds the screens. Same form as § 1: present tense, each
@@ -780,9 +783,9 @@ list of items was drafted and accepted by the user on 2026-09-23 and amended on 
 the user set the shape below; items 1, 2, 5, 7, 12 and 16 are new or recast by that amendment,
 and the old combined-page item is folded into items 3 and 7; item 17 was added at the user's
 direction on 2026-10-11, while ruling item 8's drawing, item 18 on 2026-10-13, while ruling
-item 11, and item 19 on 2026-10-18, when the user asked where tablet widths were covered. The topic closes when every item is
-_ruled_ or moved to § 6 by the user, and the user says close. It ships in the same version as § 1's builder (the user,
-2026-09-28).
+item 11, and item 19 on 2026-10-18, when the user asked where tablet widths were covered. Settled
+2026-10-30 with every item _ruled_, item 19 the last, at the user's word. It ships in the same
+version as § 1's builder (the user, 2026-09-28).
 
 **Across the page.** After sign-in the personal page is home; the builder is a tool opened from
 it for one app at a time. The page has two arrangements of working apps, composed by the person
@@ -1258,6 +1261,12 @@ one by one:
 6. The page's background — ruled 2026-10-10 (later). A field on each arrangement record, so the
    dashboard and the public page may differ, answering roadmap C11's question of whether they
    share one: they need not. A collected app's own background stays with the app, as C11 rules.
+   Ruled 2026-10-30: the first version asks for one background and writes it to both
+   arrangements, so the dashboard and the public page look the same; the two fields stay, for a
+   later version to let them differ. The user's intent, stated the same day: app builders decide
+   the look of their apps, and every person chooses the background of their own pages; no one
+   background is the wizard's for everyone, and the mockups' cream paper and Maya's picture are
+   two examples of a chosen background, not a fixed look.
 
 **8. Collecting an app — ruled 2026-10-10.** A person finds
 an app in the library and adds it to their pool, from which they place it (item 6). Collecting
@@ -1495,8 +1504,8 @@ five phones. The points gone over one by one:
 6. The visitor's view — ruled 2026-10-14. The same column, no switch and no status line, the
    footer door at the end, as items 2 and 4 say.
 7. The breakpoint and shipping — ruled 2026-10-14. The phone layout ships in the first version,
-   unlike the builder's accordion (§ 1 item 12), whose shipping is a release decision. Assumed,
-   not ruled: the breakpoint is the builder's, 767px.
+   as does the builder's accordion (§ 1 item 12, ruled 2026-10-30). The breakpoint is 1024px,
+   the builder's (item 19, ruled 2026-10-30).
 
 Left out on purpose: the library on a phone, which item 17 point 6 rules, and item 15's error
 notes, which are in the page's own look and stack like any pane. As drawn and not ruled, each a
@@ -1704,17 +1713,36 @@ sentences, since that form is ruled for warning before a first save; timed scene
 for everyone; a skip not counting as seen; the replay as an entry in the header menu, which
 holds actions on the document. Drawn in `mockups/ui-23-builder-tour.html` (2026-10-28, reworked the same day and again 2026-10-29 at the user's looks) over layout D with the example grocery app as its ground, thirteen scenes stepped by the arrows, a welcome over the veiled workspace, then one part at a time with the three moving scenes among them, the welcome notice after; ruled as drawn 2026-10-29, every scene, the page's assumptions with it: "?" between the handle and the ☰ menu, the arrows at the screen's sides with the forward one pulsing on the welcome scene, the dots in a strip at the bottom center, the scene order and the thirteen sentences, the veil with the lit region rising above it in the accent, the dialog card held back until after the welcome notice, and the "?" menu as a small popover with one entry. The switch from the example app back to the person's own workspace at Finish or Skip is not drawn.
 
-**19. Tablet widths — not discussed.** Added 2026-10-18 at the user's direction. Every ruling
-and drawing for the wizard's own screens, the builder and the personal page, covers two cases:
-above the phone breakpoint (§ 1 item 4's layout D; items 3 and 4 here) and below it (§ 1 item 12's
-accordion; item 14's one column), with 767px assumed as the line. Nothing says what either screen
-does at the widths between a phone and a desktop, and no mockup draws them. Tablet appears today
-only as a preview width inside the builder's device toggle (§ 1 item 4; roadmap C9 and C10), which
-is about the generated app, not the wizard. Open: whether layout D holds at tablet width or
-something folds (the diagram under the text, the knobs away); whether the page's panes reflow or
-the one column starts higher; whether there is a second breakpoint at all, and where; and what
-touch does to the hover-only parts, the item marks' text (§ 1 item 4), the × on hover (§ 1 item
-18) and the pane bars (item 6). Not drawn.
+**19. Breakpoints — ruled 2026-10-30.** One line and two layouts for every screen of the wizard,
+the builder and the personal page alike: the phone layout below 1024px, the desktop layout at
+1024px and above. No tablet layout in the first version; a tablet in portrait gets the phone
+layout, in landscape the desktop one. The line replaces the 767px assumed in § 1 item 12 and in
+item 14 point 7, and the builder's accordion ships in the first version with it (§ 1 item 12),
+since nothing else would serve a screen under the line. Chosen over 768px because every desktop screen broke there in its drawing, the
+builder's diagram and preview off the right edge and the page's panes colliding, while the phone
+layout stretched to 1023px held; and because a portrait tablet is a touch device, which the phone
+layout already serves. Two rules for the builder, whose layout D has a fixed middle: the App
+Preview keeps its frame's width, 480px for the tablet frame, and is shown scaled down whole when
+its lane is narrower, the percentage in the frame's header; and the Answers and Requirements
+column folds to a rail, the two headings with their counts and the incomplete mark, whenever the
+lane would otherwise be narrower than the tablet frame, which is windows under about 1370px. A
+heading on the rail opens the column as a drawer over the diagram, with a close; a click on the
+diagram closes it; the rail keeps its place under the drawer. With the fold the tablet preview is
+at full size from about 1150px and at 86% at 1024px; the desktop frame, wider, is scaled at every
+width. An app in a pane of the page lays itself out by the pane's width (item 14 point 2), so this
+line is the wizard's own, not the apps'; their default breakpoints stay roadmap C10's. Drawn in
+`mockups/ui-24-builder-responsive.html` and `mockups/ui-25-page-responsive.html`, each the real
+page with the one media query so resizing shows the switch, and ruled as drawn, the assumptions
+with them: the phone's card carries the desktop card's controls; the rail's look and the drawer;
+one set of records at both widths; the page's header sticky. The page's background is the
+person's own at both widths (item 7 point 6), so the line changes the layout and never the look;
+`ui-25` draws the dashboard on the same background as the public side since 2026-10-30, the
+earlier plain paper of `ui-13` having been a drawing device. Touch, ruled 2026-10-30: on a screen
+without hover, whatever hover reveals is shown by default. So on a landscape tablet, which gets
+the desktop layout, the delete × of § 1 item 18 and item 4's slot × are always shown in the
+manual workflow and the paused dialog, the item marks' text and the disabled controls' reasons
+(§ 1 item 21) are shown by default, and the sign-in text on the disabled save (§ 1 item 1) is
+shown under it. Arrange mode's pane bars (item 6) are always shown and are untouched.
 
 ## Appendix A. What exists today — `not started`
 
@@ -1759,7 +1787,7 @@ decisions log carries the dates.
 | 21 The notice elements | `ui-11-notices.html`; `ui-15-library.html` for the first-time notice (ruled 2026-10-11) | the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are; `ui-15` scene 3 (`#b3`) for the first-time notice | |
 
 One row per item of § 7, the personal page. No new drawing is wanted: every item's drawing is
-ruled as drawn, item 18's the last (2026-10-29); the builder's header in `ui-04` carries the way back
+ruled as drawn, item 19's the last (2026-10-30); the builder's header in `ui-04` carries the way back
 to the page (item 1 point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the
 arrangement switch and its status line belong in the page's wizard header (item 2, 2026-10-18),
 drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
@@ -1767,8 +1795,8 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | § 7 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
 | 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-17-tour-owner-header.html` for the landing and the opening card (points 1, 2, 4, 8, 9 and 10; `ui-14` and `ui-12` are its record); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob with "Dashboard" ruled and the three other wordings kept as the record; scene 9 of `ui-17`; situations 3 and 4 of `ui-13` | |
-| 2 The two arrangements and the switch | `ui-13-dashboard-modes.html` at desktop width (ruled as drawn 2026-10-19; the status popover 2026-10-20; the page in mockup 12's look, the picture background being `ui-14`'s); `ui-16-narrow-page.html` on a phone (ruled 2026-10-20); `ui-04-layout-d.html` for the way back's label | `ui-13` situations 1 and 2 with the Side control: the header with the switch and the status line on the dashboard side, the public side and the turned-off side, the status popover by the Side control's last button, the masthead with the name and handle only, the owner's public side as the visitor's page with the footer door; `ui-16` phones 1, 2, 4 and 5 for the phone header, 6 for the status sheet, 7 for the turned-off page. `ui-17` and `ui-15`, every scene, for the same header on the landing tour and over the library. Still wanted: the Way back knob | `ui-14`'s masthead switch and status line (2026-10-18), in every scene and the stranger's view; `ui-15` and `ui-16`'s mastheads likewise |
-| 3 The dashboard | `ui-13-dashboard-modes.html` at rest, in mockup 12's look; the layout of the panes is not ruled | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
+| 2 The two arrangements and the switch | `ui-13-dashboard-modes.html` at desktop width (ruled as drawn 2026-10-19; the status popover 2026-10-20; the page in mockup 12's look, the picture background being `ui-14`'s); `ui-16-narrow-page.html` on a phone (ruled 2026-10-20); `ui-04-layout-d.html` for the way back's label | `ui-13` situations 1 and 2 with the Side control: the header with the switch and the status line on the dashboard side, the public side and the turned-off side, the status popover by the Side control's last button, the masthead with the name and handle only, the owner's public side as the visitor's page with the footer door; `ui-16` phones 1, 2, 4 and 5 for the phone header, 6 for the status sheet, 7 for the turned-off page. `ui-17` and `ui-15`, every scene, for the same header on the landing tour and over the library; `ui-04`'s Way back knob records "Dashboard" with the three other wordings (2026-10-25) | `ui-14`'s masthead switch and status line (2026-10-18), in every scene and the stranger's view; `ui-15` and `ui-16`'s mastheads likewise |
+| 3 The dashboard | `ui-13-dashboard-modes.html` at rest, its plain paper a drawing device; `ui-25-page-responsive.html` for the dashboard on the person's own background (2026-10-30); the layout of the panes is not ruled | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
 | 4 The public page | `ui-20-public-page.html` at desktop width (ruled as drawn 2026-10-26); `ui-16-narrow-page.html` on a phone; `ui-19-pane-errors.html` for point 4's first drawing | `ui-20` scene 1 with the Who's looking control, `#s1-stranger`, `#s1-tomas`, `#s1-maya`: the page at its address under the stranger's, a signed-in visitor's and the owner's header, the Address bar knob, `-dead` for the pane that couldn't load; scene 2 with the Cause control, `#s2-off`, `#s2-none`, `#s2-nohandle`: the not-found page, the same in every case. `ui-16` phones 2 and 3, the owner's and the stranger's views; `ui-19` scene 2 | |
 | 5 Viewer mode | `ui-21-viewer-mode.html` (ruled as drawn 2026-10-26, every scene; the addresses in scene 2 ruled the same day, point 1) | scene 1 with the App control, `#s1-bands`, `#s1-prof`: an app as its owner sees it and in viewer mode, the mixed view with its add line and handles gone, the audience-split app showing its visitor view; scene 2, `#s2`: one bundle at four addresses, with and without a subject, the page passing the DID and the hand-written link the handle, in a pane and on its own; scene 3, `#s3`: the reckoning from the AppSpec and the dimmed tile with its reason. The refusal itself is `ui-13` situation 5 (item 6) | |
 | 6 Arrange mode | `ui-13-dashboard-modes.html`, form A (ruled 2026-09-30) | situations 2, 4 and 5, `#a2`, `#a4`, `#a5` | form B of the same file; `ui-06` screen 3, the gallery |
@@ -1784,7 +1812,7 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
 | 17 The library's contents | `ui-22-library-contents.html` (drawn 2026-10-26, redrawn and ruled as drawn 2026-10-27); `ui-15-library.html` for the deck's shape | scene 1 with the Entry control, `#s1-plans`, `#s1-bakes`, `#s1-birds`, `#s1-grocery`: the list newest first with the listing date on each row, and the opened entry in its four cases, the wizard's picture, the app rendered with no data on its panel background, with the description under the author; a picture with the author's own data, their choice at listing; no picture, the name alone on the panel background; and no description; scene 2, `#s2`, the search for "recipes" narrowing the list to two apps neither named for it, the matched words lit; scene 3, `#s3`, three phones: the list filling the screen with the search box at the top, an entry opened full screen with the way back and the picture at phone width, and a dashboard-only entry the same way; scene 4, `#s4`, the generate dialog with the listing extra ticked and the three picture choices, the first drawing of § 1 item 11's dialog | |
 | 18 A first-time tour of the builder | `ui-23-builder-tour.html` (drawn 2026-10-28, reworked the same day and 2026-10-29, ruled as drawn 2026-10-29) | scenes 1 to 13 (`#s1` to `#s13`), moved by arrows, over layout D with the example grocery app as the ground, the App Preview a phone: scene 1 a welcome with nothing lit; scene 6 the dotted lines from the requirements to the data; scene 10 the lit arrows from the data to the components; scene 11 the Item list tile flying into the phone and the app running; "Skip tour" at the top right; `#after` the welcome notice with "‹ Back to tour", `#rest` the workspace with the "?" menu | `ui-08` scenes 1 to 8, the old tour of the workspace, the starting point |
-| 19 Tablet widths | not drawn; nothing is drawn between the phone and desktop widths for either screen | | |
+| 19 Breakpoints | `ui-24-builder-responsive.html` and `ui-25-page-responsive.html` (drawn and ruled as drawn 2026-10-30) | the builder, and the personal page with its Dashboard / Public page switch working, each as one page with one media query at 1024px: layout D or the ruled phone accordion; mockup 13's dashboard and mockup 20's public page, or mockup 16's phone column; resize the window to see the switch | |
 
 | Mockup | What it holds | What stands |
 |---|---|---|
@@ -1801,7 +1829,7 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | `ui-11-notices.html` | the two new notice elements of item 21 in the situations of item 13 (the saved mark's popover closes on an outside click since 2026-10-26): the card in place with the engine failing (A) and a search failing (B), the banner for the network gone and an unexpected failure (C), and the header mark alone as the alternative for the network case (D); the saved mark of item 10 drawn as far as these scenes need | current (items 13, 21); A step 3, B step 2, D and the right-edge knob rejected |
 | `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: an opening with the page muted and the arrow pulsing, the page, her repo, the dashboard, her adding a record, a collected app, how one app was made, then the opening card: two doors, page or app, with the text question and the sign-in cards behind them; the stranger's view of a public page with its footer door; the page in look A throughout; the tour moved by arrows | replaced by `ui-14` (2026-10-04) and in turn by `ui-17` (2026-10-23), kept as the record of the tour's rulings; its scenes, words and cards are `ui-17`'s |
 | `looks/look-a-editorial.html`, `looks/look-b-poster.html`, `looks/look-c-minimal.html` | the example public page of `ui-12` at rest, same person, apps and words, the wizard's header bar kept, drawn in three looks: A editorial (light paper, serif and sans, uneven columns, hairline rules), B playful poster (yellow dotted paper, tilted overlapping apps, thick black edges, stickers), C minimal personal site (warm paper, one serif, two calm columns, no boxes) | A chosen 2026-09-28 (§ 7 item 1 point 8) and folded into `ui-12` the same day; B and C rejected; kept as the record of the choice |
-| `looks/look-a-backgrounds.html` | look A's public page at rest, drawn four ways under the unruled idea that a person chooses their page's background and each app carries its maker's (roadmap C11): 1 her own two apps match the page and the collected app is dark; 2 a tan page with each app on its own background; 3 a dark green page; 4 a picture as the page background | option 4 chosen 2026-10-04 (§ 7 item 1 point 8) and carried into `ui-14`; 1 to 3 rejected; kept as the record of the choice |
+| `looks/look-a-backgrounds.html` | look A's public page at rest, drawn four ways under the idea, ruled 2026-10-04, that a person chooses their page's background and each app carries its maker's (roadmap C11): 1 her own two apps match the page and the collected app is dark; 2 a tan page with each app on its own background; 3 a dark green page; 4 a picture as the page background | option 4 chosen 2026-10-04 (§ 7 item 1 point 8) and carried into `ui-14`; 1 to 3 rejected; kept as the record of the choice |
 | `ui-14-landing-picture-background.html` | `ui-12`'s tour with one change: the page's background is a picture and each app is a panel on its own background (option 4 of `looks/look-a-backgrounds.html`), on both the public page and the dashboard; scenes, captions and cards unchanged | current (§ 1 item 1, ruled 2026-10-04 under § 7 item 1), replacing `ui-12`; its masthead switch and status line moved into the wizard's header (§ 7 item 2, 2026-10-18; redrawn 2026-10-21); replaced as the tour's drawing by `ui-17` 2026-10-23, since its header swap at scene 4 was rejected; kept as the record of the picture background's ruling |
 | `ui-13-dashboard-modes.html` | the dashboard at rest and while arranging, in two forms: A, arranging in place with a shelf of what is not on the dashboard; B, a separate screen of tiles with a switch per page. Five situations: three apps at rest and arranging, one finished app, one unfinished app, a new person through the page door. Since 2026-10-18 the switch and its status line are in the wizard's header, and situations 1 and 2 show three sides: the dashboard, the owner's public page as the visitor sees it, and the public page turned off; since 2026-10-20 the status line opens the status popover, the switch, "Open my public page" and "Copy link"; since 2026-10-25 situations 6 and 7: the copy's tile beside its original on the shelf, the two inline confirms the shelf × asks (the delete one with its typed name and in the error color since 2026-10-26), and a pane whose app needs a new permission; the status popover closes on an outside click since 2026-10-26 | form A current (§ 7 item 1 point 5, items 2, 3 and 6; ruled 2026-09-30, header redrawn 2026-10-18 and ruled 2026-10-19, the popover 2026-10-20; situations 6 and 7 drawn 2026-10-25 for items 9, 11 and 13, not yet ruled); form B rejected; its library row in situation 5 is replaced by `ui-15` |
 | `ui-15-library.html` | the library under § 7 item 8: the way in as the last tile of the shelf's row; the library opening as a second deck above the row, the page drawing back further; each entry with a picture, the author, the permissions in plain words, where it can go, Collect and "Make my own copy", in two forms, A cards with everything on them and B a list with the chosen entry opened beside it; the first-time notice of § 1 item 21 drawn for the first time; the collected app's tile arriving on the shelf with the pin switch; the new person through the page door with the library already open; since 2026-10-25 scene 6, Collect refused, the line under Collect | form B current (§ 7 item 8, ruled 2026-10-11); form A rejected; the questions its last note raised are § 7 item 17's; its masthead switch moved into the wizard's header (item 2, 2026-10-18; redrawn 2026-10-21); scene 6 drawn 2026-10-25 for item 9 point 4 and ruled as drawn 2026-10-26 |
@@ -1813,3 +1841,5 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | `ui-21-viewer-mode.html` | viewer mode, § 7 item 5, in three scenes: an app as its owner sees it beside the same app in viewer mode, Favorite bands and the Profile; the same bundle at four addresses, two in panes of the page and two opened on its own, as whoever is signed in or in viewer mode by whether a subject is in the address, the page passing the DID and a hand-written link the handle; the page's reckoning of which apps qualify, as a table, and arrange mode's dimmed tile with its reason. The apps are mockup 13's and 20's, the page's ground mockup 17's; the addresses ruled 2026-10-26 (item 5 point 1), the "running as" strips a drawing device | current (§ 7 item 5), ruled as drawn 2026-10-26, every scene |
 | `ui-22-library-contents.html` | § 7 item 17's contents of the library, on mockup 15's deck in form B over Maya's page as mockup 17 draws it: the list newest listed first with the listing date on each row; the opened entry with the picture, the author's description under the author and the wizard's permission block under that, in four cases chosen by a control, the wizard's picture, the app rendered with no data on its panel background, a picture with the author's own data by their choice, no picture, the name on the panel background, and an app with no description; a search for "recipes" that finds two apps by their description and their permission sentence, the matched words lit; the library on a phone, three phones, the list full screen with the search box at the top, an entry opened full screen with the way back and the picture at phone width, and a dashboard-only entry; and the generate dialog of § 1 item 11, drawn for the first time, with the listing extra ticked and the three picture choices under it. The entries are invented examples | current (§ 7 item 17, ruled as drawn 2026-10-27, every scene, its last note's assumptions with it); drawn 2026-10-26 and redrawn 2026-10-27 under point 1's reshaping |
 | `ui-23-builder-tour.html` | § 7 item 18's first-time tour of the builder, over layout D (mockup 04) at 1280 × 760 with the example grocery app as its ground and the App Preview showing the app rendered on a phone: the workspace under a veil, a welcome with nothing lit and a centered sentence, then one part lit at a time in the wizard's accent with a sentence beside it, thirteen scenes stepped by the arrows at the screen's sides with the dots in a strip at the bottom center and "Skip tour" a dark pill at the top right on every scene but the last: the welcome, the header, the whole map, Answers, Requirements, the requirements joined to the data by dotted lines, the repo, the AppView, Components, the data joined to the components by the lit arrows with their labels and running dots, Components and the App Preview lit together with the Item list tile flying into the phone and the app running, Generate, and the "?" menu open on "Watch the tour again", the forward arrow pulsing on the first scene and reading "Finish ›" on the last; the sentences of scenes 7 to 9 the landing tour's, mockup 08's, word for word, the moving scenes mockup 08's traces, arrows and flying tile; after Finish or Skip the welcome notice (§ 2 item 11) in the first-time notice's form, "Building Grocery list", two headed paragraphs, a line on the "?" menu, "‹ Back to tour" and "Got it", then the workspace at rest where "?" works | drawn 2026-10-28 under § 7 item 18 (ruled 2026-10-17) and reworked the same day at the user's look: the ground changed from the person's own workspace to the example app (item 18 re-ruled), the welcome scene and the three moving scenes added; reworked again 2026-10-29 at the user's look, one tile instead of three, "Skip tour" moved and redrawn, the notice's headings, third line and way back; current (§ 7 item 18, ruled as drawn 2026-10-29, every scene, the assumptions with it) |
+| `ui-24-builder-responsive.html` | § 7 item 19's builder: layout D (mockup 04, its default state, no knobs) at 1024px and above, the ruled phone accordion (mockup 10 phone 2) below, one page filling the browser with one media query; the same moment in both, the Item list card; the preview frame scaled down whole when its lane is narrower, with the percentage in its header; the text column folded to a rail when the lane would be narrower than the tablet frame, opening as a drawer (2026-10-30). Ruled with it: the phone card carries the desktop card's buttons; the Item list tile and the "list" arrow lit on the phone; the rail's look and the drawer | current (§ 7 item 19, ruled as drawn 2026-10-30) |
+| `ui-25-page-responsive.html` | § 7 item 19's personal page: mockup 13's dashboard (form A, situation 1) and mockup 20's public page at 1024px and above, mockup 16's phones 1 and 2 below, one page with one media query and the header's Dashboard / Public page switch working; `#public` opens on the public side. Ruled with it: one set of records at both widths, mockup 13's; the header sticky. Since 2026-10-30 the dashboard is on the same background as the public side at both widths, each app a panel on its own colors, under item 7 point 6's one-background rule | current (§ 7 item 19, ruled as drawn 2026-10-30; the dashboard's background, items 3 and 7) |

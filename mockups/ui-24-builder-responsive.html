@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<!-- UI mockup 24: the builder with one breakpoint. At 1024px and above, the desktop builder of ui-04-layout-d.html (layout D, its defaults: dialog workflow, "← Dashboard", an app of jon's own, the card about a component). Below 1024px, the phone builder of ui-10-narrow.html option 2 ("Keep the drawing whole, stacked", ruled). Same app, same moment, two layouts; resize the window to switch. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grocery List — App builder</title>
+<style>
+  :root {
+    --color-bg: #08080f; --color-surface: #14141f; --color-surface-2: #1a1a28; --color-elevated: #22222e;
+    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #8585a0;
+    --color-accent: #00e5ff; --color-accent-glow: rgba(0,229,255,0.15); --color-accent-line: rgba(0,229,255,0.3);
+    --color-warn: #ffb547; --color-warn-glow: rgba(255,181,71,0.15);
+    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.2);
+    --color-arrow: #8a8aa6;
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-size-base: 0.9rem; --font-size-sm: 0.78rem; --font-size-xs: 0.68rem; --font-size-2xs: 0.6rem;
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+    --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-pill: 99px;
+    --line-thin: 1px; --line-thick: 2px; --arrow-width: 6px; --arrow-width-phone: 5px; --trace-width: 1.5px;
+    --shadow-card: 0 12px 40px rgba(0,0,0,0.6);
+    --motion-fast: 150ms; --motion-slide: 320ms;
+    --width-left-tablet: 330px; --trace-gutter: 16px; --width-container: 180px; --width-arrows: 84px; --width-components-tablet: 206px;
+    --view-tablet: 480px; --view-tablet-h: 600px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { font-family: var(--font-ui); background: var(--color-bg); color: var(--color-text); font-size: var(--font-size-base); line-height: 1.5; }
+  button { font: inherit; }
+
+  /* ===== the one breakpoint ===== */
+  .desktop { display: flex; flex-direction: column; height: 100%; }
+  .phone { display: none; }
+  @media (max-width: 1023px) {
+    .desktop { display: none; }
+    .phone { display: flex; flex-direction: column; height: 100%; }
+  }
+
+  /* =====================================================================
+     DESKTOP (ui-04-layout-d.html, layout D, dialog workflow)
+     ===================================================================== */
+  .desktop .hdr { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); background: var(--color-surface-2);
+    border-bottom: var(--line-thin) solid var(--color-border); flex: none; }
+  .desktop .hdr .back { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--color-text-2); text-decoration: none; font-size: var(--font-size-sm);
+    padding: 0.2rem 0.5rem 0.2rem 0.3rem; border-radius: 5px; margin-left: calc(-1 * var(--space-2)); }
+  .desktop .hdr .back:hover { background: var(--color-elevated); color: var(--color-text); }
+  .desktop .hdr .back .arr { font-size: 1rem; line-height: 1; }
+  .desktop .hdr .sep { color: var(--color-border); font-size: 1.1rem; margin: 0 calc(-1 * var(--space-1)); }
+  .desktop .hdr .name { font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+  .desktop .hdr .name small { color: var(--color-text-3); font-weight: 400; margin-left: var(--space-2); }
+  .desktop .hdr .spacer { flex: 1; }
+  .desktop .btn { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2);
+    padding: 0.35rem 0.8rem; border-radius: 5px; font-size: var(--font-size-sm); cursor: pointer; }
+  .desktop .btn:hover { background: var(--color-elevated); }
+  .desktop .btn.primary { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); font-weight: 600; }
+  .desktop .btn.primary:disabled { background: var(--color-elevated); color: var(--color-text-3); border-color: var(--color-border); cursor: not-allowed; }
+  .desktop .burger { font-size: 1.1rem; padding: 0.2rem 0.55rem; }
+  .desktop .hdr .mode { font-size: 0.72rem; color: var(--color-text-3); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-pill); padding: 0.1rem 0.6rem; white-space: nowrap; }
+  .desktop .hdr .mode span { color: var(--color-accent); }
+
+  /* main: left box + diagram */
+  .desktop .main { flex: 1; display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); min-height: 0; position: relative; }
+  .desktop .region { opacity: 0.4; pointer-events: none; transition: opacity var(--motion-fast), border-color var(--motion-fast); }
+  .desktop .region.active { opacity: 1; border-color: var(--color-accent) !important; }
+
+  .desktop .left { flex: 0 1 var(--width-left-tablet); min-width: 240px; font-size: var(--font-size-sm); display: flex; flex-direction: column; background: var(--color-surface);
+    border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+  .desktop .left .region { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; border: var(--line-thin) solid transparent; border-radius: var(--radius-lg); }
+  .desktop .left .region.answers { flex: 0 1 auto; }
+  .desktop .left .divider { height: var(--line-thin); background: var(--color-border); flex: none; }
+  .desktop .sec-h { padding: 0.45rem var(--space-3); background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border);
+    display: flex; align-items: center; justify-content: space-between; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .desktop .sec-h h3 { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-2); }
+  .desktop .region.active .sec-h h3 { color: var(--color-accent); }
+  .desktop .sec-b { padding: var(--space-2); overflow-y: auto; }
+  .desktop .left .sec-b { padding-left: calc(var(--space-2) + var(--trace-gutter)); }
+  .desktop .card { position: relative; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md);
+    padding: 0.45rem 0.6rem; margin-bottom: 0.35rem; font-size: var(--font-size-sm); }
+  .desktop .card .t { font-size: var(--font-size-xs); color: var(--color-text-3); }
+  .desktop .inc { border-color: var(--color-warn) !important; }
+  .desktop .mark { display: none; position: absolute; top: 5px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-warn); pointer-events: none; }
+  .desktop .inc > .mark { display: block; }
+
+  /* folded: the text column as a rail, when the preview lane would otherwise be narrower than the tablet frame */
+  .desktop .rail { display: none; flex-direction: column; gap: var(--space-2); padding: var(--space-2) 0; align-items: center; height: 100%; }
+  .desktop .rail button { writing-mode: vertical-rl; background: transparent; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm);
+    color: var(--color-text-2); font-size: var(--font-size-xs); font-weight: 600; padding: 0.6rem 0.25rem; cursor: pointer; position: relative; }
+  .desktop .rail button .n { color: var(--color-text-3); font-weight: 400; margin-top: 0.3rem; }
+  .desktop .rail button .mark { display: block; top: 4px; right: 4px; }
+  .desktop .rail .hint { writing-mode: vertical-rl; font-size: var(--font-size-2xs); color: var(--color-text-3); font-style: italic; margin-top: auto; }
+  .desktop .left .lists { display: contents; }
+  .desktop.folded .left { flex: 0 0 48px; min-width: 48px; overflow: visible; position: relative; }
+  .desktop.folded .left:not(.open) .lists { display: none; }
+  .desktop.folded .left .rail { display: flex; }
+  .desktop.folded .left.open .lists { display: flex; flex-direction: column; position: absolute; left: 0; top: -1px; bottom: -1px; width: var(--width-left-tablet); z-index: 30;
+    background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); }
+  .desktop.folded .left.open .region { opacity: 1; pointer-events: auto; }
+  .desktop.folded .left.open .sec-h .close { display: inline; }
+  .desktop .sec-h .close { display: none; background: none; border: none; color: var(--color-text-3); cursor: pointer; font-size: var(--font-size-sm); }
+
+  /* the diagram */
+  .desktop .diagram { flex: 1; position: relative; border: var(--line-thin) dashed var(--color-border-2); border-radius: var(--radius-lg);
+    padding: 1.4rem var(--space-3) var(--space-3); min-width: 700px; }
+  .desktop .diagram > .lbl { position: absolute; top: 6px; left: 12px; font-size: var(--font-size-2xs); color: var(--color-text-3); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .desktop .lanes { display: flex; height: 100%; }
+  .desktop .lane.containers { width: var(--width-container); flex: none; display: flex; flex-direction: column; gap: var(--space-3); }
+  .desktop .lane.arrows { width: var(--width-arrows); flex: none; }
+  .desktop .lane.components { width: var(--width-components-tablet); flex: none; }
+  .desktop .lane.views { flex: 1; min-width: 0; margin-left: var(--space-3); display: flex; flex-direction: column; border: var(--line-thin) solid transparent; border-radius: var(--radius-lg); padding: var(--space-1); }
+  .desktop .box { background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); display: flex; flex-direction: column; }
+  .desktop .box .bh, .desktop .lane.views .bh { padding: 0.35rem 0.6rem; font-size: var(--font-size-xs); font-weight: 600; color: var(--color-text-2); border-bottom: var(--line-thin) solid var(--color-border);
+    background: var(--color-surface-2); border-radius: var(--radius-lg) var(--radius-lg) 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .desktop .region.active .bh { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+  .desktop .box .bb { padding: var(--space-2); }
+  .desktop .fields { font-size: var(--font-size-xs); color: var(--color-text-3); padding: 0 0.3rem; line-height: 1.4; }
+  .desktop .fields .w { color: var(--color-warn); }
+  .desktop .lane.components .box { height: 100%; }
+  .desktop .lane.components .note { margin-top: auto; padding: var(--space-2); font-size: var(--font-size-2xs); color: var(--color-text-3); font-style: italic; text-align: center; }
+
+  /* drawn components: the little pictures */
+  .desktop .tile { position: relative; margin-bottom: var(--space-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 3px; background: var(--color-surface-2); }
+  .desktop .pic { background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-sm); padding: 6px; min-height: 30px; }
+  .desktop .pic .ttl { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .desktop .pic .in { height: 11px; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: 2px; margin-bottom: 4px; }
+  .desktop .pic .bt { width: 30px; height: 10px; background: var(--color-border-2); border-radius: 2px; margin-left: auto; }
+  .desktop .pic .li { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .desktop .pic .li i { width: 8px; height: 8px; border: var(--line-thin) solid var(--color-border-2); border-radius: 1px; flex: none; }
+  .desktop .pic .li b { height: 4px; background: var(--color-border-2); border-radius: 2px; }
+  .desktop .pic .who { display: flex; align-items: center; gap: 8px; }
+  .desktop .pic .av { width: 14px; height: 14px; border-radius: 50%; background: var(--color-border-2); flex: none; }
+  .desktop .pic .nm { height: 5px; background: var(--color-border-2); border-radius: 2px; flex: 1; max-width: 120px; }
+  .desktop .pic.p-button .bt { margin: 2px auto; width: 60%; height: 12px; }
+
+  /* the view lane: tabs, device toggle, one view at a time */
+  .desktop .lane.views .bh { margin-bottom: var(--space-2); }
+  .desktop .viewbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: var(--space-2); }
+  .desktop .tab { position: relative; font-size: var(--font-size-xs); padding: 0.2rem 0.7rem; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm);
+    color: var(--color-text-2); background: transparent; overflow: visible; }
+  .desktop .tab.on { background: var(--color-surface-2); border-color: var(--color-border-2); color: var(--color-text); font-weight: 600; }
+  .desktop .tab .mark { top: -3px; right: -3px; }
+  .desktop .addtab { font-size: var(--font-size-xs); color: var(--color-text-3); background: none; border: none; cursor: pointer; padding: 0 0.3rem; }
+  .desktop .viewbar .sp { flex: 1; }
+  .desktop .lockwrap { position: relative; display: flex; align-items: center; gap: 6px; padding: 4px 6px; pointer-events: auto; }
+  .desktop .lockbtn { background: transparent; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-3); font-size: 0.75rem; padding: 0.1rem 0.4rem; cursor: pointer; }
+  .desktop .devtoggle { display: flex; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; }
+  .desktop .devtoggle button { background: transparent; border: none; color: var(--color-text-2); font-size: var(--font-size-xs); padding: 0.2rem 0.6rem; cursor: pointer; }
+  .desktop .devtoggle button.on { background: var(--color-border-2); color: var(--color-text); font-weight: 600; }
+  .desktop .devtoggle button:hover:not(.on) { background: var(--color-surface-2); }
+  .desktop .viewport { flex: 1; display: flex; justify-content: center; align-items: flex-start; min-height: 0; overflow: hidden; }
+  .desktop .view.on { zoom: var(--pv-scale, 1); }
+  .desktop .view { display: none; flex-direction: column; width: var(--view-tablet); min-height: var(--view-tablet-h); background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2);
+    border-radius: var(--radius-md); padding: var(--space-2); position: relative; }
+  .desktop .view.on { display: flex; }
+  .desktop .view .vh { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: var(--space-2); display: flex; justify-content: space-between; }
+  .desktop .view .vh .dev { font-style: italic; }
+  .desktop .rows { display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .desktop .row { display: flex; align-items: stretch; gap: 4px; }
+  .desktop .slots { flex: 1; display: flex; gap: 8px; min-width: 0; }
+  .desktop .slot { flex: 1; min-width: 0; min-height: 44px; padding: 4px; border-radius: var(--radius-sm); border: var(--line-thin) dashed transparent; position: relative;
+    display: flex; flex-direction: column; gap: 6px; }
+  .desktop .inst { position: relative; border: var(--line-thin) solid transparent; border-radius: var(--radius-sm); }
+  .desktop .inst .pic .ttl { display: none; }
+
+  /* the dialog card (style D) */
+  .desktop .dlg { position: absolute; z-index: 6; background: var(--color-elevated); border: var(--line-thin) solid var(--color-accent); border-radius: var(--radius-lg);
+    padding: 0.9rem var(--space-4); box-shadow: var(--shadow-card), 0 0 0 4px var(--color-accent-glow); width: 340px; font-size: 0.82rem; }
+  .desktop .dlg .q { font-weight: 600; margin-bottom: var(--space-2); }
+  .desktop .dlg .why { color: var(--color-text-3); font-size: 0.72rem; margin-bottom: 0.7rem; line-height: 1.5; }
+  .desktop .dlg .opts { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.6rem; }
+  .desktop .dlg .opt { border: var(--line-thin) solid var(--color-border); border-radius: 5px; padding: 0.35rem 0.55rem; cursor: pointer; }
+  .desktop .dlg .opt:hover { border-color: var(--color-accent); background: var(--color-accent-glow); }
+  .desktop .dlg .row { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.6rem; }
+  .desktop .dlg .row .sp { flex: 1; }
+  .desktop .dlg .row .btn { white-space: nowrap; }
+  .desktop .dlg .row.links { margin-top: 0.4rem; gap: 0.8rem; }
+  .desktop .dlg .lnk { background: none; border: none; color: var(--color-text-3); font-size: 0.72rem; cursor: pointer; text-decoration: underline; }
+  .desktop .dlg .lnk:hover { color: var(--color-text-2); }
+  .desktop .dlg .arrow { position: absolute; top: 22px; width: 12px; height: 12px; background: var(--color-elevated); border-left: var(--line-thin) solid var(--color-accent); border-top: var(--line-thin) solid var(--color-accent); }
+  .desktop .dlg[data-side="right"] .arrow { left: -7px; transform: rotate(-45deg); }
+  .desktop .dlg[data-side="left"] .arrow { right: -7px; transform: rotate(135deg); }
+
+  /* overlay: the wide arrows */
+  .desktop svg.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+  .desktop svg .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width); opacity: 0.55; stroke-linecap: butt; }
+  .desktop svg .pill rect { fill: var(--color-elevated); stroke: var(--color-border-2); }
+  .desktop svg .pill text { fill: var(--color-text-2); font-size: 9px; font-family: var(--font-ui); text-anchor: middle; }
+
+  /* Generate, lower-right corner */
+  .desktop .gen-corner { position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 4; display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+  .desktop .incomplete { font-size: 0.7rem; color: var(--color-text-3); background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border);
+    border-radius: 5px; padding: 0.3rem 0.6rem; cursor: help; }
+  .desktop .incomplete b { color: var(--color-warn); font-weight: 600; }
+
+  /* =====================================================================
+     PHONE (ui-10-narrow.html, option 2: keep the drawing whole, stacked)
+     ===================================================================== */
+  .phone .scr { flex: 1; overflow-y: auto; min-height: 0; }
+  .phone .hdr { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); flex: none; font-size: 0.8rem; }
+  .phone .hdr .name { font-weight: 600; }
+  .phone .hdr .name small { color: var(--color-text-3); font-weight: 400; margin-left: 0.3rem; }
+  .phone .hdr .spacer { flex: 1; }
+  .phone .hdr .mode { font-size: 0.66rem; color: var(--color-text-3); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-pill); padding: 0 0.5rem; white-space: nowrap; }
+  .phone .hdr .mode span { color: var(--color-accent); }
+  .phone .burger { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); border-radius: 5px; padding: 0.05rem 0.45rem; font-size: 1rem; }
+
+  /* accordion */
+  .phone .acc-h { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.75rem; background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); font-size: 0.8rem; font-weight: 600; color: var(--color-text-2); }
+  .phone .acc-h .n { font-size: 0.66rem; color: var(--color-text-3); font-weight: 400; margin-left: 0.4rem; margin-right: auto; }
+  .phone .acc-h .car { color: var(--color-text-3); font-size: 0.7rem; }
+  .phone .acc.open > .acc-h { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+  .phone .acc.open > .acc-h .car { transform: rotate(90deg); color: var(--color-accent); }
+  .phone .acc:not(.open) > .acc-b { display: none; }
+  .phone .acc.dim > .acc-h { opacity: 0.5; }
+  .phone .acc-b { padding: 0.5rem 0.75rem 0.6rem; background: var(--color-surface); border-bottom: var(--line-thin) solid var(--color-border); }
+
+  /* text cards */
+  .phone .card { position: relative; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 0.4rem 0.6rem; margin-bottom: 0.35rem; font-size: 0.76rem; }
+  .phone .card .t { font-size: 0.66rem; color: var(--color-text-3); }
+  .phone .card.inc { border-color: var(--color-warn); }
+  .phone .mark { position: absolute; top: 5px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-warn); }
+  .phone .fields { font-size: 0.66rem; color: var(--color-text-3); padding: 0 0.3rem 0.2rem; }
+  .phone .fields .w { color: var(--color-warn); }
+
+  /* the data containers */
+  .phone .box { background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); }
+  .phone .box .bh { padding: 0.3rem 0.55rem; font-size: 0.66rem; font-weight: 600; color: var(--color-text-2); border-bottom: var(--line-thin) solid var(--color-border); background: var(--color-surface-2); border-radius: var(--radius-lg) var(--radius-lg) 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phone .box .bb { padding: 0.4rem; }
+  .phone .containers { display: flex; gap: 0.5rem; }
+  .phone .containers .box { flex: 1; min-width: 0; }
+
+  /* drawn components */
+  .phone .tiles { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .phone .tile { position: relative; flex: 1 1 30%; min-width: 0; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 3px; background: var(--color-surface-2); }
+  .phone .tile.inc { border-color: var(--color-warn); }
+  .phone .tile.lit { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-glow); }
+  .phone .pic { background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-sm); padding: 5px; min-height: 30px; }
+  .phone .pic .ttl { font-size: 0.62rem; color: var(--color-text-3); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phone .pic .in { height: 9px; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: 2px; margin-bottom: 3px; }
+  .phone .pic .bt { width: 26px; height: 9px; background: var(--color-border-2); border-radius: 2px; margin-left: auto; }
+  .phone .pic .li { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; }
+  .phone .pic .li i { width: 7px; height: 7px; border: var(--line-thin) solid var(--color-border-2); border-radius: 1px; flex: none; }
+  .phone .pic .li b { height: 4px; background: var(--color-border-2); border-radius: 2px; }
+  .phone .pic .who { display: flex; align-items: center; gap: 6px; }
+  .phone .pic .av { width: 12px; height: 12px; border-radius: 50%; background: var(--color-border-2); flex: none; }
+  .phone .pic .nm { height: 5px; background: var(--color-border-2); border-radius: 2px; flex: 1; }
+  .phone .pic.p-button .bt { margin: 2px auto; width: 60%; height: 11px; }
+
+  /* the arrows, running up and down between the stacked rows */
+  .phone .varrows { height: 64px; position: relative; }
+  .phone .varrows svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .phone .varrows .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width-phone); opacity: 0.55; }
+  .phone .varrows .wide.on { stroke: var(--color-accent); opacity: 1; }
+  .phone .varrows .al { font-size: 9px; fill: var(--color-text-3); font-family: var(--font-ui); }
+  .phone .varrows .al.on { fill: var(--color-accent); }
+  .phone .varrows .hd { fill: var(--color-arrow); opacity: 0.55; }
+  .phone .varrows .hd.on { fill: var(--color-accent); opacity: 1; }
+  .phone .slab { font-size: 0.6rem; color: var(--color-text-3); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin: 0.5rem 0 0.3rem; }
+  .phone .slab.lit { color: var(--color-accent); }
+
+  /* the view: tabs, device toggle, one view at a time */
+  .phone .viewbar { display: flex; align-items: center; gap: 5px; margin-bottom: 0.4rem; flex-wrap: wrap; }
+  .phone .tab { font-size: 0.66rem; padding: 0.15rem 0.6rem; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-3); background: transparent; }
+  .phone .tab.on { color: var(--color-accent); border-color: var(--color-accent); }
+  .phone .tab.inc { border-color: var(--color-warn); }
+  .phone .viewbar .sp { flex: 1; }
+  .phone .devtog { display: flex; align-items: center; gap: 2px; }
+  .phone .devtog .tab { padding: 0.15rem 0.4rem; }
+  .phone .devtog .lock { font-size: 0.7rem; margin-left: 4px; opacity: 0.6; }
+  .phone .preview { margin: 0 auto; width: 300px; max-width: 100%; border: var(--line-thin) solid var(--color-border-2); border-radius: 14px; padding: 0.5rem; background: var(--color-surface); }
+  .phone .preview .slot { border: var(--line-thin) dashed var(--color-border-2); border-radius: var(--radius-sm); padding: 5px; margin-bottom: 5px; }
+  .phone .preview .slot .pic { border-style: solid; }
+  .phone .preview .slot.ghost { color: var(--color-text-3); font-size: 0.62rem; text-align: center; padding: 3px; }
+  .phone .gen { display: flex; justify-content: flex-end; padding: 0.5rem 0.75rem; border-top: var(--line-thin) solid var(--color-border); background: var(--color-surface-2); flex: none; }
+  .phone .btn { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); padding: 0.3rem 0.8rem; border-radius: 5px; font-size: 0.76rem; }
+  .phone .btn.primary { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); font-weight: 600; }
+  .phone .btn.primary:disabled { background: var(--color-elevated); color: var(--color-text-3); border-color: var(--color-border); }
+
+  /* the dialog card, inline at the top of its panel */
+  .phone .dlg { background: var(--color-elevated); border: var(--line-thin) solid var(--color-accent); border-radius: var(--radius-lg); padding: 0.7rem 0.85rem; box-shadow: var(--shadow-card), 0 0 0 3px var(--color-accent-glow); font-size: 0.76rem; margin-bottom: 0.6rem; }
+  .phone .dlg .q { font-weight: 600; margin-bottom: 0.3rem; }
+  .phone .dlg .why { color: var(--color-text-3); font-size: 0.66rem; margin-bottom: 0.5rem; line-height: 1.45; }
+  .phone .dlg .opts { display: flex; flex-direction: column; gap: 0.25rem; }
+  .phone .dlg .o { border: var(--line-thin) solid var(--color-border); border-radius: 5px; padding: 0.3rem 0.5rem; }
+  .phone .dlg .row { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.6rem; }
+  .phone .dlg .row .sp { flex: 1; }
+  .phone .dlg .row .btn { white-space: nowrap; padding: 0.25rem 0.6rem; font-size: 0.7rem; }
+  .phone .dlg .row.links { margin-top: 0.35rem; gap: 0.8rem; }
+  .phone .dlg .lnk { background: none; border: none; color: var(--color-text-3); font-size: 0.66rem; text-decoration: underline; padding: 0; }
+</style>
+</head>
+<body>
+
+<!-- ===================================================================== -->
+<!-- DESKTOP: 1024px and up                                                -->
+<!-- ===================================================================== -->
+<div class="desktop" id="desktop">
+<header class="hdr">
+  <a class="back" href="#" title="Back to your page"><span class="arr">&#8592;</span><span class="lbl">Dashboard</span></a><span class="sep">/</span>
+  <div class="name">Grocery List <small>grocery.appspec.json</small></div>
+  <span class="mode">workflow: <span>dialog</span></span>
+  <div class="spacer"></div>
+  <button class="btn" title="signed in as jon.bsky.social">jon.bsky.social</button>
+  <button class="btn burger" title="Save to PDS · Export · Open a file">&#9776;</button>
+</header>
+
+<div class="main" id="main">
+  <svg class="overlay" id="overlay"></svg>
+
+  <!-- left: answers stacked over requirements, one box -->
+  <div class="left" id="left">
+    <div class="rail">
+      <button type="button" data-open>Answers<span class="n">3</span><span class="mark"></span></button>
+      <button type="button" data-open>Requirements<span class="n">3</span></button>
+      <span class="hint">folded to give the preview room</span>
+    </div>
+    <div class="lists">
+    <div class="region answers">
+      <div class="sec-h"><h3>Answers</h3><button type="button" class="close" data-close title="Close">✕</button></div>
+      <div class="sec-b">
+        <div class="card">I want to keep a grocery list I can add things to and tick off<div class="t">answer · 2 requirements</div></div>
+        <div class="card inc">Maybe later share it with my partner<div class="t">answer · not yet a requirement</div><span class="mark"></span></div>
+        <div class="card">Show the person their own name and avatar<div class="t">answer · 1 requirement</div></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="region requirements">
+      <div class="sec-h"><h3>Requirements</h3></div>
+      <div class="sec-b">
+        <div class="card">Add an item to my list<div class="t">write · from answer 1</div></div>
+        <div class="card">See my list and tick items off<div class="t">read · from answer 1</div></div>
+        <div class="card">Show my name and avatar<div class="t">read · from answer 3</div></div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- right: the app diagram -->
+  <div class="diagram" id="diagram">
+    <div class="lbl">App diagram</div>
+    <div class="lanes">
+
+      <div class="lane containers">
+        <div class="box region">
+          <div class="bh">App user’s repo (PDS)</div>
+          <div class="bb">
+            <div class="card inc" data-id="d1">Grocery item<div class="t">record · 3 fields</div><span class="mark"></span></div>
+            <div class="fields">name, done, addedAt<br><span class="w">no identity yet</span></div>
+          </div>
+        </div>
+        <div class="box region">
+          <div class="bh">Bluesky appview</div>
+          <div class="bb">
+            <div class="card" data-id="d2">Profile<div class="t">app.bsky.actor.profile · read only</div></div>
+            <div class="fields">displayName, avatar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lane arrows"></div>
+
+      <div class="lane components">
+        <div class="box region active" id="activeRegion">
+          <div class="bh">Components</div>
+          <div class="bb">
+            <div class="tile" data-id="c1"><div class="pic p-form"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div><span class="mark"></span></div>
+            <div class="tile" data-id="c2"><div class="pic p-list"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div><div class="li"><i></i><b style="width:45%"></b></div></div><span class="mark"></span></div>
+            <div class="tile" data-id="c3"><div class="pic p-badge"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div><span class="mark"></span></div>
+            <div class="tile inc" data-id="c4"><div class="pic p-button"><div class="ttl">Share button</div><div class="bt"></div></div><span class="mark"></span></div>
+          </div>
+          <div class="note">drag a tile into the App Preview to place it</div>
+        </div>
+      </div>
+
+      <div class="lane views region">
+        <div class="bh">App Preview</div>
+        <div class="viewbar">
+          <button class="tab on">My list</button>
+          <button class="tab inc">Settings<span class="mark"></span></button>
+          <button class="addtab" title="Add a view">+</button>
+          <span class="sp"></span>
+          <div class="lockwrap">
+            <button class="lockbtn" title="Lock the three layouts together: a layout change made at one screen size then applies to the others inside the band. Drag the band's edge to narrow it to two sizes.">&#128274;</button>
+            <div class="devtoggle">
+              <button>desktop</button>
+              <button class="on">tablet</button>
+              <button>mobile</button>
+            </div>
+          </div>
+        </div>
+        <div class="viewport">
+          <div class="view on">
+            <div class="vh"><span>My list · page</span><span class="dev">tablet · own layout<span id="pvScale"></span></span></div>
+            <div class="layouts"><div class="rows">
+              <div class="row"><div class="slots"><div class="slot"><div class="inst"><div class="pic p-badge"><div class="who"><div class="av"></div><div class="nm"></div></div></div></div></div></div></div>
+              <div class="row"><div class="slots multi">
+                <div class="slot"><div class="inst"><div class="pic p-form"><div class="in"></div><div class="in"></div><div class="bt"></div></div></div></div>
+                <div class="slot"><div class="inst"><div class="pic p-list"><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div><div class="li"><i></i><b style="width:45%"></b></div><div class="li"><i></i><b style="width:60%"></b></div></div></div></div>
+              </div></div>
+              <div class="row"><div class="slots"><div class="slot empty"></div></div></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- the dialog card -->
+  <div class="dlg" id="dlg" data-side="right">
+    <div class="arrow"></div>
+    <div class="q">What should “Item list” let the person do with each item?</div>
+    <div class="why">This decides which of the grocery item’s fields the list can change. It shows as the arrow between the data and the component.</div>
+    <div class="opts"><div class="opt">Tick it off</div><div class="opt">Tick it off or delete it</div><div class="opt">Only read it</div></div>
+    <div class="row">
+      <span class="sp"></span><button class="btn" title="Back to the previous card, its answer shown">Back</button><button class="btn">Skip for now</button><button class="btn primary">Next</button>
+    </div>
+    <div class="row links">
+      <button class="lnk">Pause</button><button class="lnk">Exit to manual</button>
+    </div>
+  </div>
+
+  <div class="gen-corner">
+    <div class="incomplete" title="Opens the list of what is incomplete"><b>4 things</b> incomplete · click for the list</div>
+    <button class="btn primary" disabled>Generate</button>
+  </div>
+</div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- PHONE: below 1024px                                                   -->
+<!-- ===================================================================== -->
+<div class="phone" id="phone">
+  <div class="hdr"><span class="name">Grocery List<small>●</small></span><span class="spacer"></span><span class="mode"><span>dialog</span> ▸</span><button class="burger" title="Save to PDS · Export · Open a file">☰</button></div>
+  <div class="scr">
+    <div class="acc dim"><div class="acc-h">Answers<span class="n">3</span><span class="car">▶</span></div></div>
+    <div class="acc dim"><div class="acc-h">Requirements<span class="n">3</span><span class="car">▶</span></div></div>
+    <div class="acc open"><div class="acc-h">App diagram<span class="car">▶</span></div>
+      <div class="acc-b">
+        <div class="dlg">
+          <div class="q">What should “Item list” let the person do with each item?</div>
+          <div class="why">This decides which of the grocery item’s fields the list can change. It shows as the arrow between the data and the component.</div>
+          <div class="opts"><div class="o">Tick it off</div><div class="o">Tick it off or delete it</div><div class="o">Only read it</div></div>
+          <div class="row"><span class="sp"></span><button class="btn">Back</button><button class="btn">Skip for now</button><button class="btn primary">Next</button></div>
+          <div class="row links"><button class="lnk">Pause</button><button class="lnk">Exit to manual</button></div>
+        </div>
+        <div class="containers" id="pContainers" style="opacity:.55">
+          <div class="box" data-id="pd1"><div class="bh">App user’s repo (PDS)</div><div class="bb"><div class="card inc">Grocery item<div class="t">record · 3 fields</div><span class="mark"></span></div><div class="fields">name, done, addedAt<br><span class="w">no identity yet</span></div></div></div>
+          <div class="box" data-id="pd2"><div class="bh">Bluesky appview</div><div class="bb"><div class="card">Profile<div class="t">actor.profile · read only</div></div><div class="fields">displayName, avatar</div></div></div>
+        </div>
+        <div class="varrows" id="varrows"><svg id="varrowsSvg" preserveAspectRatio="none"></svg></div>
+        <div class="slab lit">Components</div>
+        <div class="tiles" id="pTiles">
+          <div class="tile" data-id="pc1" style="opacity:.55"><div class="pic"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div></div>
+          <div class="tile lit" data-id="pc2"><div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div></div></div>
+          <div class="tile" data-id="pc3" style="opacity:.55"><div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+          <div class="tile inc" data-id="pc4" style="opacity:.55"><div class="pic p-button"><div class="ttl">Share button</div><div class="bt"></div></div><span class="mark"></span></div>
+        </div>
+        <div style="opacity:.55">
+          <div class="slab">App Preview</div>
+          <div class="viewbar"><span class="tab on">My list</span><span class="tab inc">Settings</span><span class="sp"></span>
+            <span class="devtog"><span class="tab">desktop</span><span class="tab">tablet</span><span class="tab on">mobile</span><span class="lock">🔒</span></span></div>
+          <div class="preview">
+            <div class="slot"><div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+            <div class="slot"><div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div></div></div>
+            <div class="slot ghost">+ row</div>
+          </div>
+        </div>
+      </div></div>
+  </div>
+  <div class="gen"><button class="btn primary" disabled>Generate</button></div>
+</div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+function mk(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+const visible = el => el && el.offsetParent !== null;
+
+/* what a component does with a data type: the wide arrows.
+   push: the component writes into the data, the arrow points at the data.
+   pull: the data feeds the component, the arrow points at the component. */
+const ARROWS = [
+  { data: 'd1', comp: 'c1', label: 'create', dir: 'push' },
+  { data: 'd1', comp: 'c2', label: 'list', dir: 'pull' },
+  { data: 'd2', comp: 'c3', label: 'profile', dir: 'pull' },
+];
+
+/* ---------- desktop: the overlay's wide arrows and the dialog card's place ---------- */
+const main = document.getElementById('main'), svg = document.getElementById('overlay'), dlg = document.getElementById('dlg');
+const byId = id => main.querySelector(`[data-id="${id}"]`);
+function rel(el) {
+  const r = el.getBoundingClientRect(), m = main.getBoundingClientRect();
+  return { l: r.left - m.left, r: r.right - m.left, t: r.top - m.top, b: r.bottom - m.top, cy: r.top + r.height / 2 - m.top };
+}
+const bez = (x1, y1, x2, y2) => { const dx = (x2 - x1) / 2; return `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`; };
+function pill(x, y, str) {
+  const g = mk('g', { class: 'pill' }, svg); const w = str.length * 5.6 + 12;
+  mk('rect', { x: x - w / 2, y: y - 8, width: w, height: 15, rx: 7 }, g);
+  const t = mk('text', { x, y: y + 3 }, g); t.textContent = str;
+}
+function drawDesktop() {
+  if (!visible(main)) return;
+  svg.innerHTML = '';
+  const d = mk('defs', {}, svg);
+  const m = mk('marker', { id: 'ah', markerWidth: 3, markerHeight: 3, refX: 2, refY: 1.5, orient: 'auto', markerUnits: 'strokeWidth' }, d);
+  mk('path', { d: 'M0,0 L3,1.5 L0,3 z', style: 'fill:var(--color-arrow)' }, m);
+  for (const a of ARROWS) {
+    const dEl = byId(a.data), cEl = byId(a.comp); if (!dEl || !cEl) continue;
+    const D = rel(dEl), C = rel(cEl);
+    const path = a.dir === 'push' ? bez(C.l, C.cy, D.r, D.cy) : bez(D.r, D.cy, C.l, C.cy);
+    mk('path', { d: path, class: 'wide', 'marker-end': 'url(#ah)' }, svg);
+    pill((D.r + C.l) / 2, (D.cy + C.cy) / 2, a.label);
+  }
+  /* the card sits beside the region it is about, to its right if there is room, else its left */
+  const R = rel(document.getElementById('activeRegion')), M = main.getBoundingClientRect(), w = dlg.offsetWidth;
+  const side = R.r + 8 + w <= M.width - 8 ? 'right' : 'left';
+  dlg.dataset.side = side;
+  dlg.style.left = Math.max(0, side === 'right' ? R.r + 8 : R.l - w - 8) + 'px';
+  dlg.style.top = Math.min(R.t + 40, M.height - dlg.offsetHeight - 8) + 'px';
+}
+
+/* ---------- phone: the arrows redrawn to run up and down between the stacked rows ---------- */
+const varrows = document.getElementById('varrows'), vsvg = document.getElementById('varrowsSvg');
+function drawPhone() {
+  if (!visible(varrows)) return;
+  vsvg.innerHTML = '';
+  const W = varrows.clientWidth, H = varrows.clientHeight, V = varrows.getBoundingClientRect();
+  vsvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const xOf = (sel, frac) => { const r = document.querySelector(sel).getBoundingClientRect(); return r.left - V.left + r.width * frac; };
+  const head = (x, y, up, on) => { // a small triangle at the arrow's end
+    const pts = up ? `${x - 6},${y + 11} ${x + 6},${y + 11} ${x},${y}` : `${x - 6},${y - 11} ${x + 6},${y - 11} ${x},${y}`;
+    mk('polygon', { class: 'hd' + (on ? ' on' : ''), points: pts }, vsvg);
+  };
+  /* an elbow: straight out of the source, across at height yMid, straight into the target; the label over the crossing */
+  const arrow = (x1, x2, up, yMid, label, on) => {
+    const y1 = up ? H : 0, y2 = up ? 0 : H, yEnd = up ? 9 : H - 9;
+    mk('path', { class: 'wide' + (on ? ' on' : ''), d: `M${x1} ${y1} V${yMid} H${x2} V${yEnd}` }, vsvg);
+    head(x2, y2, up, on);
+    const t = mk('text', { class: 'al' + (on ? ' on' : ''), x: (x1 + x2) / 2, y: yMid - 5, 'text-anchor': 'middle' }, vsvg); t.textContent = label;
+  };
+  /* create: from the Add-item form up into the PDS; the card is about "Item list", so the list arrow is lit */
+  arrow(xOf('[data-id="pc1"]', 0.5), xOf('[data-id="pd1"]', 0.25), true, H * 0.72, 'create', false);
+  arrow(xOf('[data-id="pd1"]', 0.75), xOf('[data-id="pc2"]', 0.5), false, H * 0.5, 'list', true);
+  arrow(xOf('[data-id="pd2"]', 0.5), xOf('[data-id="pc3"]', 0.5), false, H * 0.28, 'profile', false);
+}
+
+const vp = document.querySelector('.desktop .viewport'), desk = document.querySelector('.desktop'), left = document.getElementById('left');
+function fitFold() { /* the column folds whenever the preview lane would otherwise be narrower than the tablet frame (480px) */
+  if (!visible(vp)) return;
+  const wasFolded = desk.classList.contains('folded');
+  desk.classList.remove('folded');
+  if (vp.clientWidth < 480) desk.classList.add('folded');
+  if (wasFolded !== desk.classList.contains('folded')) left.classList.remove('open');
+  const n = document.getElementById('foldNote'); if (n) n.textContent = desk.classList.contains('folded') ? 'column folded' : '';
+}
+left.addEventListener('click', e => { if (e.target.closest('[data-open]')) { left.classList.add('open'); } if (e.target.closest('[data-close]')) left.classList.remove('open'); });
+document.getElementById('diagram').addEventListener('click', () => left.classList.remove('open'));
+function fitPreview() { /* the frame is 480px wide at 1:1; below that the lane shows it scaled down whole */
+  if (!visible(vp)) return;
+  const s = Math.min(1, vp.clientWidth / 480); vp.style.setProperty('--pv-scale', s.toFixed(3));
+  const n = document.getElementById('pvScale'); if (n) n.textContent = s < 0.995 ? ' · shown at ' + Math.round(s * 100) + '%' : '';
+}
+function draw() { fitFold(); fitPreview(); drawDesktop(); drawPhone(); }
+window.addEventListener('resize', draw);
+draw();
+</script>
+</body>
+</html>
