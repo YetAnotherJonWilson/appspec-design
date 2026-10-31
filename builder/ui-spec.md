@@ -38,7 +38,11 @@ entry is "Watch the tour again" (§ 7 item 18), the name of the current workflow
 button (item 16), and a hamburger menu holding save to PDS, export, open a file and "Edit as
 text" (item 8). For a person who continued without signing in, save to PDS is disabled, with a
 short text on hover saying that it needs a sign-in; the rest work as normal. On a screen without
-hover the text is shown under the entry by default (§ 7 item 19, ruled 2026-10-30). The way back from the builder to the page sits at the header's far left, before the app
+hover the text is shown under the entry by default (§ 7 item 19, ruled 2026-10-30). The handle
+opens a small menu, the same one everywhere, in the builder and on the page, whose last entry is
+Sign out (ruled 2026-10-31 under § 2 item 1, where the old builder's Log out under the person's
+name was found carried nowhere); on someone else's public page it also holds the way to the
+person's own dashboard (§ 7 item 4). The way back from the builder to the page sits at the header's far left, before the app
 name, and reads "Dashboard" (§ 7 item 1 point 3); it is the one door back, and the menu holds no
 project picker. A person who continued without signing in has no page and sees no way back.
 
@@ -609,7 +613,7 @@ color and its glow are new tokens, added for these.
 - The personal page, collecting and combining apps: § 7; roadmap C11.
 - Reusing the old builder's code: topic 2. Testing the UI: topic 5.
 
-## 2. What to carry over from the old builder — `not started`
+## 2. What to carry over from the old builder — `in progress` (item 1 ruled 2026-10-31)
 
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
@@ -618,7 +622,23 @@ the ideas. (`../atproto-app-builder`)
 carry the code, carry the idea only, or leave it. Every item is _not discussed_ unless marked.
 
 1. Sign-in and the signed-in header (`src/app/auth/`: the OAuth client for the browser, the
-   login dialog, the header's sign-in state).
+   login dialog, the header's sign-in state). Ruled 2026-10-31, in three parts. The OAuth
+   client (`AuthService.ts`, with `shared/scopes.ts` and the worker's client-metadata route):
+   carry the code. It is a thin wrapper over the atproto browser OAuth library holding two fixes
+   learned the hard way, capturing the sign-in return parameters at page load before Vite or a
+   router strips the URL hash, and retrying with the broad compatibility scope through a second
+   client when an older PDS rejects the narrow one; both recur unchanged. Its scope names the
+   old project record type and will name the new builder's own record types instead; the
+   worker's route grows from two documents to one per app under § 7 item 9, the wizard's own
+   among them, the same shape. The login dialog (`LoginDialog.ts`): carry the idea only, and
+   § 1 item 2 already holds it, the card adapted from this dialog with its submit behavior,
+   close, show signing in, redirect, and on failure bring the card back with the handle in the
+   box and a sentence under it; the code is templates over a dialog element keyed by ids, and
+   the card has another home. The header's sign-in state (`HeaderAuth.ts`): carry the idea
+   only, the three states, Sign in, signing in with a spinner, and the handle; the code rewrites
+   the old menu nav and calls the old state model. Ruled with it: where Sign out lives, which no
+   menu of the new header had held; see *Across every screen* in § 1. The three test files
+   under `tests/auth/` follow their code, item 10.
 2. Project storage: the project record on the PDS, the local-storage copy, debounced auto-save,
    dirty detection, the project list and picker (`src/app/services/ProjectService.ts`,
    `PdsSaveController.ts`, `auth/ProjectPickerDialog.ts`).
@@ -1072,7 +1092,7 @@ Drawn in `mockups/ui-20-public-page.html` at desktop width and ruled as drawn 20
 page at its address under three headers, the not-found page, and point 4's pane as a knob
 (Appendix B). Ruled with it, each about the thing drawn: a signed-in visitor's header is the
 wizard's name, their own handle and their menu, with nothing between, and the way to their own
-dashboard is in that menu; the not-found page reads "There's no page at this address." with the
+dashboard is in that menu (the handle's menu of § 1's header, Sign out its last entry, 2026-10-31); the not-found page reads "There's no page at this address." with the
 address under it in the wizard's mono, as the "can't be reached" page of item 15 does; the
 browser's address bar in the drawing is a drawing device, not the wizard's. Not drawn: a phone,
 which is item 14's; whether the wizard also answers at the DID stays unruled (point 1).

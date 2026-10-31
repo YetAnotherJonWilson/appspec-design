@@ -177,6 +177,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-30 — § 7 item 19 ruled as drawn in `ui-24` and `ui-25`: one line at 1024px for every screen, the phone layout below it and the desktop layout above, no tablet layout; the builder's preview scaled whole to its lane and its text column folded to a rail when the lane would be narrower than the tablet frame; § 7 settled
 - 2026-10-30 (later) — item 19's two open points: the first version asks for one background and applies it to both the dashboard and the public page, every person choosing their own, the mockups' looks examples only; on a screen without hover, whatever hover reveals is shown by default
 - 2026-10-30 (third) — the builder's accordion (§ 1 item 12) ships in the first version, since with the line at 1024px it is also what a portrait tablet gets
+- 2026-10-31 — § 2 item 1: the old builder's OAuth client carried as code, its login dialog and header sign-in state as ideas only; Sign out is the last entry of the handle's menu, the same menu everywhere
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7787,3 +7788,20 @@ have nothing to show under the line. The user ruled that the accordion ships in 
 Recorded under § 1 item 12, § 7 item 14 point 7 and item 19. In passing, Appendix B's row for the
 four background drawings no longer calls the chosen-background idea unruled; it was ruled
 2026-10-04. No data side.
+
+## 2026-10-31 — § 2 item 1: sign-in and the signed-in header
+
+The first item of § 2, what to carry over from the old builder, ruled in three parts after a read
+of `src/app/auth/` and what § 1 item 2 already rules. The OAuth client is carried as code: a thin
+wrapper over the atproto browser OAuth library whose two fixes, the return parameters captured
+at page load before the URL hash is stripped and the retry on the broad compatibility scope for
+an older PDS, would otherwise be relearned; its scope and the worker's client-metadata route
+change contents for the new builder's own record types and § 7 item 9's one document per app,
+not shape. The login dialog is carried as an idea only, and the idea is already in § 1 item 2's
+card, submit behavior included. The header's sign-in state is carried as an idea only, the three
+states; its code is bound to the old header and state model. Surfaced in passing: no menu of the
+new header held Sign out, which the old builder put under the person's name with My Projects.
+Ruled: the handle opens a small menu, the same everywhere, in the builder and on the page, Sign
+out its last entry; on someone else's public page it also holds the way to the person's own
+dashboard, as § 7 item 4 already said. Recorded under § 2 item 1, § 1's header paragraph and
+§ 7 item 4. No drawing needed beyond one entry in a menu. No data side.
