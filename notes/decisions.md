@@ -178,6 +178,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-30 (later) — item 19's two open points: the first version asks for one background and applies it to both the dashboard and the public page, every person choosing their own, the mockups' looks examples only; on a screen without hover, whatever hover reveals is shown by default
 - 2026-10-30 (third) — the builder's accordion (§ 1 item 12) ships in the first version, since with the line at 1024px it is also what a portrait tablet gets
 - 2026-10-31 — § 2 item 1: the old builder's OAuth client carried as code, its login dialog and header sign-in state as ideas only; Sign out is the last entry of the handle's menu, the same menu everywhere
+- 2026-10-31 (later) — § 2 item 2: the old record service carried as code, reworked for the AppSpec record and § 1 item 10's version check; auto-save and the local-storage copy as ideas only; dirty detection and the project picker left
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7805,3 +7806,22 @@ Ruled: the handle opens a small menu, the same everywhere, in the builder and on
 out its last entry; on someone else's public page it also holds the way to the person's own
 dashboard, as § 7 item 4 already said. Recorded under § 2 item 1, § 1's header paragraph and
 § 7 item 4. No drawing needed beyond one entry in a menu. No data side.
+
+## 2026-10-31 (later) — § 2 item 2: project storage
+
+Ruled in five parts after a read of the old service, save controller, picker and the state
+model's storage, against § 1 items 2 and 10 and § 7 item 1. The PDS record service is carried as
+code, reworked: a thin layer over the atproto client's four record requests, with the record
+becoming an AppSpec document (shape: § 3 item 5), the name-match guard against duplicates
+replaced by § 1 item 10's check against the record last loaded, and the 500 KB refusal kept. The
+debounced auto-save is carried as an idea only, already ruled in § 1 item 10; its code is bound
+to the old buttons and the rejected "Saved!" flash. The local-storage copy is carried as an idea
+only: what the person sees of it is ruled in § 1 item 2 (continue without signing in, the
+returning visitor, the move to the repo at sign-in) and § 1 item 10 ("Saved in this browser");
+the mechanism, and whether a signed-in person also keeps a copy, is § 3 item 5's, not started.
+Dirty detection is left: automatic saving leaves no unsaved state to warn about, and the one
+remaining check, another session's change, is made against the repo. The project picker is
+left: no picker in the menu, the dashboard's shelf and tiles in its place, the sign-in flow
+showing no list. The user asked whether local storage was ruled or had a home; answered as
+above. Recorded under § 2 item 2. Data side: the new record and the version check, already on
+§ 3 item 5.

@@ -613,7 +613,7 @@ color and its glow are new tokens, added for these.
 - The personal page, collecting and combining apps: § 7; roadmap C11.
 - Reusing the old builder's code: topic 2. Testing the UI: topic 5.
 
-## 2. What to carry over from the old builder — `in progress` (item 1 ruled 2026-10-31)
+## 2. What to carry over from the old builder — `in progress` (items 1 and 2 ruled 2026-10-31)
 
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
@@ -641,7 +641,34 @@ carry the code, carry the idea only, or leave it. Every item is _not discussed_ 
    under `tests/auth/` follow their code, item 10.
 2. Project storage: the project record on the PDS, the local-storage copy, debounced auto-save,
    dirty detection, the project list and picker (`src/app/services/ProjectService.ts`,
-   `PdsSaveController.ts`, `auth/ProjectPickerDialog.ts`).
+   `PdsSaveController.ts`, `auth/ProjectPickerDialog.ts`). Ruled 2026-10-31, in five parts.
+   The record service (`ProjectService.ts`): carry the code, reworked. It is a thin layer over
+   the atproto client's four record requests, list, get, put and delete. Three things change:
+   the record holds an AppSpec document rather than the whole old wizard state as one JSON
+   string, its shape being § 3 item 5's; the create path's listing of every project to match by
+   name, a guard against duplicates when local tracking was lost, goes, and § 1 item 10's check
+   that the record in the repo is the one this session last loaded comes in; the 500 KB refusal
+   carries as is, § 1 item 10 ruling the same limit. The debounced auto-save
+   (`PdsSaveController.ts`): carry the idea only, which § 1 item 10 already holds, each change
+   saved a moment after the last edit and Save to PDS in the menu as a save-now; the code is
+   bound to the old buttons and to the "Saved!" flash § 1 item 10 rejects, and what replaces it
+   drives the header mark and its popover. The local-storage copy (in the old state model):
+   carry the idea only. It serves two ruled things, the app of a person who continued without
+   signing in and the returning visitor's app, which sign-in moves to the repo and clears
+   (§ 1 item 2; the mark "Saved in this browser", § 1 item 10); the old code keeps the whole
+   state under one key and marks it stale after 30 days; what is stored, and whether a signed-in
+   person also keeps a copy, are § 3 item 5's. Dirty detection (the content hash against a
+   snapshot of the last PDS save, in the old state model): leave it. Under automatic saving
+   there is no unsaved state to warn about, and the one check that remains, another session's
+   change, is made against the repo, not against local content; the idea is replaced, not
+   carried. The project picker (`ProjectPickerDialog.ts`): leave it. The header menu holds no
+   project picker (*Across every screen*, § 1); the dashboard's shelf is where a person opens
+   their apps from tiles and deletes one by its × (§ 7 items 1, 3 and 14), and the sign-in flow
+   never shows a list, § 7 item 1 answering the old post-login picker with the dashboard. Data
+   side: the new record and the version check, both already on § 3 item 5 by § 1 item 10's
+   ruling. The six test files, `tests/services/ProjectService.test.ts`,
+   `PdsSaveController.test.ts` and the three `tests/state/WizardState*.test.ts`, follow their
+   code, item 10 of this section.
 3. Export: the zip and GitHub exporters and the shell around them (`src/app/export/`), apart from
    the output generator itself.
 4. The network services: lexicon discovery and publishing, lexicon statistics, the Inlay component
