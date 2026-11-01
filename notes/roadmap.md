@@ -539,7 +539,12 @@ bundle must run under a session the page gives it.
 Starting points: the old builder's `src/generator/` and `src/app/export/` in
 `../atproto-app-builder` (the file list it emits, the ZIP and GitHub exporters, the lexicon
 publisher), which § 2 of the UI spec excludes from carry-over so this item can decide fresh what
-to keep. Open here, not in the UI spec: where the generator runs (in the browser as the old one
+to keep (the exporters confirmed as this item's, not § 2's, 2026-10-31; the dialog around them
+stays § 2 item 3's). Found 2026-10-31: the old GitHub export is unreachable in the shipped
+builder, since the Generate panel forces the output method to zip at both places it builds and
+no screen collects the token or repository name the exporter reads, so its question below starts
+from no working code; its pattern, a personal access token pasted into a text box, is one not to
+bring back. Open here, not in the UI spec: where the generator runs (in the browser as the old one
 did, or a service); what the deploy service is and what it costs (strategy `big-picture.md`
 § 4.10 hosting); what "breaks existing records" means precisely; whether the GitHub export
 survives; and C1's question of a design framework chosen at generation time.

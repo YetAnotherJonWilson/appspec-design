@@ -613,7 +613,7 @@ color and its glow are new tokens, added for these.
 - The personal page, collecting and combining apps: § 7; roadmap C11.
 - Reusing the old builder's code: topic 2. Testing the UI: topic 5.
 
-## 2. What to carry over from the old builder — `in progress` (items 1 and 2 ruled 2026-10-31)
+## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31)
 
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
@@ -669,8 +669,19 @@ carry the code, carry the idea only, or leave it. Every item is _not discussed_ 
    ruling. The six test files, `tests/services/ProjectService.test.ts`,
    `PdsSaveController.test.ts` and the three `tests/state/WizardState*.test.ts`, follow their
    code, item 10 of this section.
-3. Export: the zip and GitHub exporters and the shell around them (`src/app/export/`), apart from
-   the output generator itself.
+3. Export: the shell around the old exporters, the Generate panel's confirm dialog that
+   publishes the lexicons, builds and downloads (`views/panels/GeneratePanel.ts`'s dialog and the
+   incomplete-data-types dialog in `export/OutputGenerator.ts`). Narrowed 2026-10-31 from "the
+   zip and GitHub exporters and the shell around them": the two exporters go with the generator
+   under roadmap C12, below. Ruled 2026-10-31: carry the idea only, which § 1 item 11 already
+   holds, the generate dialog "in the manner of the old builder's confirm", the lexicons
+   published as part of generating and the step list doubling as the confirm. Two of the old
+   dialog's behaviors are replaced, not carried: "Download ZIP anyway" after a failed publish
+   becomes § 1 item 13's Retry and Close, resuming from the failed step; the incomplete-data-types
+   dialog goes, since § 1 item 4 enables Generate only when the app is complete, so the check
+   runs before the click. The code does not carry: a dialog built from innerHTML strings inside
+   the old Generate panel, whose logic item 6 of this section already rejects re-hosting. No
+   test covers it; nothing follows to item 10 of this section. No data side.
 4. The network services: lexicon discovery and publishing, lexicon statistics, the Inlay component
    picker (`src/app/services/`, `dialogs/InlayComponentPickerDialog.ts`). _Outline_: the data
    panel's search-and-browse (search by name or NSID, browse popular by category and sort, a
@@ -703,9 +714,11 @@ carry the code, carry the idea only, or leave it. Every item is _not discussed_ 
     drawn as the header's button; and a button row with "‹ Back to tour" at the left, arrow and
     words one link returning to the tour at the scene Skip left, and "Got it" at the right.
 
-Excluded: the old output generator (`export/OutputGenerator.ts`), because the generator is
-specified fresh rather than carried over (what a person sees of it is § 1 item 11); the March
-2026 mockups — Appendix A.
+Excluded: the old output generator (`export/OutputGenerator.ts`, `src/generator/`) and, since
+2026-10-31, the zip and GitHub exporters (`export/ZipExporter.ts`, `GitHubExporter.ts`), because
+the generator is specified fresh rather than carried over and the exporters are its delivery
+end; the carry question for all of it is asked under roadmap C12 when that work starts (what a
+person sees of it is § 1 item 11); the March 2026 mockups — Appendix A.
 
 ## 3. Architecture — `not started`
 

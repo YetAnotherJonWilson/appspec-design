@@ -179,6 +179,7 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-30 (third) — the builder's accordion (§ 1 item 12) ships in the first version, since with the line at 1024px it is also what a portrait tablet gets
 - 2026-10-31 — § 2 item 1: the old builder's OAuth client carried as code, its login dialog and header sign-in state as ideas only; Sign out is the last entry of the handle's menu, the same menu everywhere
 - 2026-10-31 (later) — § 2 item 2: the old record service carried as code, reworked for the AppSpec record and § 1 item 10's version check; auto-save and the local-storage copy as ideas only; dirty detection and the project picker left
+- 2026-10-31 (third) — § 2 item 3 narrowed to the generate dialog, the zip and GitHub exporters going to roadmap C12 with the generator; the dialog carried as an idea only, already in § 1 item 11; the old GitHub export found unreachable
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7825,3 +7826,20 @@ left: no picker in the menu, the dashboard's shelf and tiles in its place, the s
 showing no list. The user asked whether local storage was ruled or had a home; answered as
 above. Recorded under § 2 item 2. Data side: the new record and the version check, already on
 § 3 item 5.
+
+## 2026-10-31 (third) — § 2 item 3: the export shell; the exporters go with the generator
+
+The item as scoped on 2026-09-19 covered the zip and GitHub exporters and the shell around them.
+Reading them against roadmap C12, captured 2026-09-25, showed the later statement puts the
+exporters with the generator: C12's list of what the generator must do includes the zip
+download, and whether a GitHub export survives is C12's open question. The user agreed the
+question was which surface the exporters belong to, and ruled with the split proposed: the two
+exporter files go to C12, since ruling them in § 2 would decide part of the generator before its
+first question, where it runs, is answered; the dialog around them, being UI, stays in § 2.
+The scope list's Excluded line amended to say so. Found on the way and recorded on C12: the old
+GitHub export is unreachable in the shipped builder, the Generate panel forcing the output method
+to zip and no screen collecting the token or repository name it reads; its pattern, a personal
+access token in a text box, is one not to bring back. Then item 3 ruled: the generate dialog
+carried as an idea only, already in § 1 item 11; "Download ZIP anyway" replaced by § 1 item 13's
+Retry and Close, the incomplete-data-types dialog by § 1 item 4's gate on the button; the code
+not carried. Recorded under § 2 item 3, § 2's Excluded line and roadmap C12. No data side.
