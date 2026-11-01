@@ -62,9 +62,12 @@ Section by section:
   mid-run, yours is written for a cold read.
 - **Precedents** — each ratified decision that bears on the choice, one per line: its date
   and id, one sentence on what it ruled, one sentence on how it bears (which options it
-  supports, constrains, or would be reversed by). Include precedents that cut *against* an
-  option as readily as those that support it. If two precedents pull in different
-  directions, say so explicitly.
+  supports, constrains, or would be reversed by). Quote the entry's own words for what it
+  ruled, and tag it *applies as written* (it named this very case) or *would need extending*
+  (it did not); an extension is a question for the user, never a constraint you apply, and
+  no option is ruled out on one (the rule at the head of `notes/decisions.md`). Include
+  precedents that cut *against* an option as readily as those that support it. If two
+  precedents pull in different directions, say so explicitly.
 - **Per option** — for each option in the entry (keep the entry's numbering): what the
   change is in one sentence; what it costs (the entry's trade-off, sharpened); what the
   trial evidence showed, if any (cite `notes/trials/dq-N/option-K.md`); which precedents it

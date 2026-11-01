@@ -537,10 +537,12 @@ personal page (C11) adds: the deployed bundle is also what a collector's page lo
 bundle must run under a session the page gives it.
 
 Starting points: the old builder's `src/generator/` and `src/app/export/` in
-`../atproto-app-builder` (the file list it emits, the ZIP and GitHub exporters, the lexicon
-publisher), which § 2 of the UI spec excludes from carry-over so this item can decide fresh what
-to keep (the exporters confirmed as this item's, not § 2's, 2026-10-31; the dialog around them
-stays § 2 item 3's). Found 2026-10-31: the old GitHub export is unreachable in the shipped
+`../atproto-app-builder` (the file list it emits, the ZIP and GitHub exporters) and, since
+2026-11-01, its Inlay renderer (`src/inlay/` apart from `discovery.ts`), which § 2 of the UI spec
+excludes from carry-over so this item can decide fresh what to keep (the exporters confirmed as
+this item's, not § 2's, 2026-10-31; the dialog around them stays § 2 item 3's; the lexicon
+publisher is carried as code by § 2 item 4, 2026-11-01, so this item calls it rather than
+re-deciding it). Found 2026-10-31: the old GitHub export is unreachable in the shipped
 builder, since the Generate panel forces the output method to zip at both places it builds and
 no screen collects the token or repository name the exporter reads, so its question below starts
 from no working code; its pattern, a personal access token pasted into a text box, is one not to

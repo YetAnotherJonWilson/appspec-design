@@ -10,22 +10,22 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-10-30._
+_Updated 2026-11-01._
 
-**Next action:** § 2 of `builder/ui-spec.md`, what to carry over from the old builder, the first
-of §§ 2 to 5, all `not started`. § 7, the personal page, settled 2026-10-30: its last item, 19,
-breakpoints, was drawn as two real pages, `mockups/ui-24-builder-responsive.html` and
-`mockups/ui-25-page-responsive.html`, and ruled as drawn: one line at 1024px, no tablet layout;
-its two open points ruled the same day, one background for both sides in the first version, and
-hover's reveals shown by default where there is no hover; the builder's accordion ships in the
-first version. No point of § 7 awaits the user.
+**Next action:** § 2 item 5 of `builder/ui-spec.md`, the small dialogs: confirm, prompt, app
+name and the helpers under them. § 2, what to carry over from the old builder, is `in progress`:
+items 1 to 4 ruled (sign-in, project storage, the generate dialog, the network services), items
+5 to 10 `not discussed`, item 11 ruled earlier. Two standing rules came out of item 4, at the
+head of `notes/decisions.md` and in § 2's header: a precedent forbids only what it named, and in
+§ 2 a useful function is extracted rather than rewritten. §§ 3 to 5 `not started`; § 7 settled
+2026-10-30.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit: the
-two new mockups, `builder/ui-spec.md`, `notes/decisions.md`, `notes/roadmap.md`,
-`archive/status-log.md` and this file. Work goes on main; the user approves each commit message,
-then commits. Branches only for the task pipeline and for rule or process changes. Example-run
-state: `examples/queue.md` *Next up*.
+no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
+`builder/ui-spec.md`, `notes/decisions.md`, `notes/roadmap.md`, `notes/big-picture.md`,
+`.claude/agents/red-preparer.md`, `archive/status-log.md` and this file. Work goes on main; the
+user approves each commit message, then commits. Branches only for the task pipeline and for rule
+or process changes. Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
 

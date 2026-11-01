@@ -3,6 +3,12 @@
 Running log of design decisions for the AppSpec framework. Newest at the bottom. Entries
 are append-only history — use the index to jump to a heading rather than reading through.
 
+**Using an entry as a precedent (ruled 2026-11-01).** An entry forbids only what it named. When a
+proposal or a preparer's write-up leans on one, quote the entry's own words and say what question
+it was answering, then tag it either *applies as written*, the entry named this very case, or
+*would need extending*, it did not. An extension is a fresh question for the user, offered with a
+lean at most; it is never applied on the writer's own, and no option is rejected on it.
+
 ## Index
 
 - 2026-05-16 — Artifact store: separate private repo
@@ -180,6 +186,9 @@ are append-only history — use the index to jump to a heading rather than readi
 - 2026-10-31 — § 2 item 1: the old builder's OAuth client carried as code, its login dialog and header sign-in state as ideas only; Sign out is the last entry of the handle's menu, the same menu everywhere
 - 2026-10-31 (later) — § 2 item 2: the old record service carried as code, reworked for the AppSpec record and § 1 item 10's version check; auto-save and the local-storage copy as ideas only; dirty detection and the project picker left
 - 2026-10-31 (third) — § 2 item 3 narrowed to the generate dialog, the zip and GitHub exporters going to roadmap C12 with the generator; the dialog carried as an idea only, already in § 1 item 11; the old GitHub export found unreachable
+- 2026-11-01 — A precedent forbids only what it named: quote it, tag it applies-as-written or would-need-extending, never apply an extension unasked; in § 2, extracting a useful function from the old code is preferred to rewriting it
+- 2026-11-01 (later) — § 2 item 4 parts 1 to 3: lexicon discovery, statistics and publishing all carried as code; the two-source search merge lifted out of the old panel; the publish route gains a caller check and the current domain; names stay at the wizard's domain because they must keep resolving, not for the moat
+- 2026-11-01 (third) — § 2 item 4 part 4: the Inlay picker carried as an idea, compatible first behind a toggle; its lookup added to the item and carried as code; the Inlay renderer excluded to roadmap C12; a vanished Inlay component added to § 1 item 18's gate cases
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7843,3 +7852,63 @@ access token in a text box, is one not to bring back. Then item 3 ruled: the gen
 carried as an idea only, already in § 1 item 11; "Download ZIP anyway" replaced by § 1 item 13's
 Retry and Close, the incomplete-data-types dialog by § 1 item 4's gate on the button; the code
 not carried. Recorded under § 2 item 3, § 2's Excluded line and roadmap C12. No data side.
+
+## 2026-11-01 — A precedent forbids only what it named; in § 2, extract over rewrite
+
+Proposing § 2 item 4 of `builder/ui-spec.md`, the session said the old data panel's routine that
+merges the two lexicon search sources could not carry as code because "§ 2 item 6 rules that the
+old panels do not come over as code". The user showed that neither half held: § 2 item 6 is an
+outline, not a ruling, and the ruling it points to, § 1 item 16, rejects one thing, re-hosting the
+old builder's logic on the new columns as an intermediate step, which says nothing about lifting
+a function out of a panel file. The user named the pattern, seen before in this repo (the
+2026-09-16 arrow rejection, over-read until 2026-09-19): an old decision widened or read for a
+meaning it never had, then applied mechanically to rule out a sensible answer to a new question.
+
+Ruled, two standing rules. First, a precedent forbids only what it named. Whoever cites one in a
+proposal or a preparer's write-up quotes its words and the question it answered, and tags it
+*applies as written* or *would need extending*; an extension is a fresh question for the user,
+offered with a lean at most, never applied unasked, and no option is rejected on it. Recorded at
+the head of this log, which the preparer and interviewer agents read, and in the preparer's
+precedents rule. Second, in § 2, extracting a useful function from the old code is preferred to
+rewriting it, wherever in the old tree the function sits; recorded in § 2's header. Applied at
+once: the two-source merge carries as code, lifted out of the panel (§ 2 item 4).
+
+## 2026-11-01 (later) — § 2 item 4 parts 1 to 3: discovery, statistics and publishing carried as code
+
+Item 4 of § 2 taken in four parts. Lexicon discovery: carry the code, the two Lexicon Garden
+fetches and the worker's proxy route, and with them the routine lifted out of the old data panel
+that serves one search from both sources, Lexicon Garden first and then catalog-only matches,
+deduplicated. Lexicon statistics: carry the code, the cached LexiStats catalog and its helpers;
+the category, sort and show-more state written fresh. Lexicon publishing: carry the code, both
+the browser's POST and the worker route with its shared repository, DNS record and 50-name limit,
+with one change: the username comes from the signed-in handle and the route verifies the caller,
+since the old route accepted any POST under any username; the mechanism is § 3 item 6's and is
+noted there. The domain becomes `starting.place` per the strategy note; the permanent and
+own-domain namespaces of the old builder are not carried.
+
+On the way the user asked why types are not published under the person's own domain. The May
+2026 strategy note had decided it (2026-05-10) on the ground that names resolving to the wizard's
+domain were the wizard's strongest moat. The user did not recognize that as the reason he would
+have accepted and asked whether it still held. Ruled: the decision stands, but on a different
+reason, a type's name must keep resolving for as long as any record uses it, which the wizard
+commits to forever and a person's domain cannot promise, and the person is spared DNS work for a
+domain the records would not benefit from. The moat is a possible consequence, not a reason.
+Principle, the user's: any structural advantage should result from providing a valuable service.
+The strategy note's paragraph restated to say so; the own-domain question stays open in
+`notes/big-picture.md` § 4.8.
+
+## 2026-11-01 (third) — § 2 item 4 part 4: the Inlay picker; item 4 settled
+
+The picker dialog carried as the idea only: § 1 item 15 already reaches Inlay components through
+the search-with-preview control, and the dialog adds the ordering, components whose declared
+"accepts" names the data type's published NSID first, the rest behind a "show incompatible"
+toggle, nothing marked compatible until the type has a published name. The code, HTML strings
+over the old state model, and its helper-only test are left. The lookup behind it,
+`src/inlay/discovery.ts`, sat outside the item's named paths; the item amended to name it and the
+code carried, since Inlay has no query service and a fetched list from known authors is the only
+lookup (roadmap C5). The user asked whether the rest of the old `src/inlay/` folder, the renderer,
+matters here or elsewhere: elsewhere, the old generator compiles with it (roadmap C12) and the
+contract side is C5; in the builder it served a live preview § 1 does not rule and a "Template no
+longer available" badge. Ruled: the renderer joins § 2's Excluded line, its carry question C12's;
+the vanished-component case joins § 1 item 18's list for the gate; § 1 item 15 gains the sentence
+that the Inlay use of the control is one filtered list, not two tabs. Item 4 settled in full.

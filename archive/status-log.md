@@ -56,6 +56,45 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-01 — § 2 item 4 ruled in four parts; two standing rules; the strategy note's reason restated
+
+§ 2 item 4 of `builder/ui-spec.md`, the network services, taken one part at a time. Proposing
+part 1 the session said the old data panel's two-source search merge could not carry as code
+because § 2 item 6 "rules" the old panels do not come over; the user showed item 6 is an outline
+and § 1 item 16 rejects only re-hosting the panel logic on the new columns as an intermediate
+step, and named the recurring pattern, an old ruling widened and applied mechanically. Ruled:
+a precedent forbids only what it named, quoted and tagged applies-as-written or would-need-
+extending, never extended unasked (head of `notes/decisions.md`, the preparer agent); in § 2
+extract over rewrite (§ 2 header). Then: discovery, statistics and publishing carried as code,
+the merge lifted out of the panel, the publish route gaining a caller check (it had none) and
+the current domain, noted on § 3 item 6. The user asked why types do not publish under the
+person's own domain; found in the May 2026 strategy note, decided on the moat; the user did not
+accept the moat as a reason and restated it: the name must keep resolving for as long as any
+record uses it, which the wizard promises and a person's domain cannot; any structural advantage
+should result from providing a valuable service. Strategy note, `big-picture.md` § 4.8 updated.
+Part 4: the picker as an idea, compatible first behind a toggle; its lookup added to the item
+and carried; the Inlay renderer excluded to C12; a vanished Inlay component added to § 1 item
+18's gate cases; § 1 item 15 gains the one-list sentence. C12 corrected: the lexicon publisher is
+§ 2's now. Three decisions entries. Memory updated. No commit yet. Next: § 2 item 5.
+
+### 2026-10-31 — § 2 items 1 to 3 ruled: sign-in, project storage, the generate dialog
+
+§ 2 of `builder/ui-spec.md`, what to carry over from the old builder, begun. Each item read in the
+old code of `../atproto-app-builder` against what § 1 and § 7 already rule, proposed as carry the
+code, carry the idea only, or leave, and ruled by the user. Item 1: the OAuth client carried as
+code (its load-time capture of the return parameters and the compat-scope retry), the login
+dialog and the header's sign-in state as ideas already held by § 1 item 2 and the header
+paragraph; found that no menu held Sign out, ruled into the handle's menu, the same everywhere.
+Item 2: the PDS record service carried as code, reworked for the AppSpec record and § 1 item 10's
+version check; auto-save and the local-storage copy as ideas; dirty detection and the project
+picker left; the user asked whether local storage had a home, answered § 3 item 5. Item 3: the
+user questioned the output generator's exclusion and then which surface the exporters belong to;
+ruled that they go with the generator under roadmap C12 (the later statement, 2026-09-25), the
+item narrowed to the generate dialog, carried as an idea held by § 1 item 11; the old GitHub
+export found unreachable in the shipped builder, recorded on C12. A stale sentence in § 7 item 1
+fixed to point at the 2026-10-30 one-background ruling. Three decisions entries. No data side.
+Memory: always cite an item with its section. Three commits by the user. Next: § 2 item 4.
+
 ### 2026-10-30 — § 7 item 19 drawn and ruled: one line at 1024px; `ui-24` and `ui-25`; § 7 settled
 
 Item 19, tablet widths, stood not discussed when the user asked to close § 7. The user asked about

@@ -251,7 +251,8 @@ lexicon; not everything a lexicon allows belongs at the wizard's altitude.
   fields (C7) and capture-time lookup (C8); the overwrite problem; how an adopted lexicon's
   field projection stays honest as the published lexicon evolves; whether a person may publish
   lexicons at their own domain instead of the wizard's (the May strategy note said no, revisit on
-  request); whether a fully private app can avoid publishing its lexicons at all, given that a
+  request; its reason restated 2026-11-01: the name must keep resolving for as long as any record
+  uses it, which the wizard promises and a person's domain cannot); whether a fully private app can avoid publishing its lexicons at all, given that a
   Space's type declaration must resolve.
 
 ### 4.9 External tools and services

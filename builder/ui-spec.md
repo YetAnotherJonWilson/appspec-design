@@ -469,7 +469,11 @@ picking either asks a second card for which type, listing the app's types with t
 edited shown as "another one of these". The realization menu shows the ten built-in kinds as
 tiles with a filter above them (scenario B); the Inlay components below are reached through the
 search-with-preview control, the same control as the lexicon search, since their number is
-network-sized. The field-type menu and its second card are drawn as scenario E of
+network-sized. For Inlay the control is one list filtered as the person types, with the
+components whose declared "accepts" names the data type's published NSID first and the rest
+behind a "show incompatible" toggle, not the lexicon search's two tabs: there is no name search
+and no popularity source for Inlay components, only a fetched list from known authors, about
+twenty today (§ 2 item 4, 2026-11-01). The field-type menu and its second card are drawn as scenario E of
 `mockups/ui-09-question-cards.html` (name, the ten rows, which type, required or optional).
 
 **16. The two workflows — ruled (three until 2026-09-23).** The dialog workflow is the default: the wizard asks, the
@@ -526,7 +530,10 @@ the deletion of anything above them. The cases this leaves for the gate, beyond 
 already catches (an unbound requirement, an unplaced component, a page nothing reaches): a
 data type nothing uses; a component whose data type or requirement is gone; a composite whose
 child component is gone, which reads as a view with an empty slot; a menu item pointing at a
-view that is gone. What the engine offers at each is § 3 item 3 and the flow. Rejected: a
+view that is gone; and, not a deletion in the builder but the same shape (2026-11-01, out of
+§ 2 item 4), a component realized by an Inlay component whose record its author has since
+deleted, which the old builder marked "Template no longer available". What the engine offers at
+each is § 3 item 3 and the flow. Rejected: a
 cascade that takes everything derived from the deleted item; a confirm that offers both; hiding
 the × on answers the engine needs (there are none as cards); dropping the first-answer
 exception. There is no undo of a deletion in v1 (item 19). Drawn in `mockups/ui-04-layout-d.html` (the ×, the
@@ -613,13 +620,16 @@ color and its glow are new tokens, added for these.
 - The personal page, collecting and combining apps: § 7; roadmap C11.
 - Reusing the old builder's code: topic 2. Testing the UI: topic 5.
 
-## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31)
+## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01)
 
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
 
 **Scope list, drafted 2026-09-19; accepted as drafted by the user the same day, to be amended when the topic starts.** For each part of the old builder:
 carry the code, carry the idea only, or leave it. Every item is _not discussed_ unless marked.
+Standing rule (2026-11-01): extracting a useful function from the old code is preferred to
+rewriting it, wherever in the old tree the function sits; that a file as a whole is left does not
+decide its parts.
 
 1. Sign-in and the signed-in header (`src/app/auth/`: the OAuth client for the browser, the
    login dialog, the header's sign-in state). Ruled 2026-10-31, in three parts. The OAuth
@@ -683,10 +693,59 @@ carry the code, carry the idea only, or leave it. Every item is _not discussed_ 
    the old Generate panel, whose logic item 6 of this section already rejects re-hosting. No
    test covers it; nothing follows to item 10 of this section. No data side.
 4. The network services: lexicon discovery and publishing, lexicon statistics, the Inlay component
-   picker (`src/app/services/`, `dialogs/InlayComponentPickerDialog.ts`). _Outline_: the data
-   panel's search-and-browse (search by name or NSID, browse popular by category and sort, a
-   preview before adopting) is carried as the idea behind § 1 item 15's search control; whether
-   its code comes with it is open.
+   picker (`src/app/services/`, `dialogs/InlayComponentPickerDialog.ts` and, added to the item
+   2026-11-01, the lookup behind it, `src/inlay/discovery.ts`). Ruled 2026-11-01, in four
+   parts. Lexicon discovery (`LexiconDiscovery.ts`, with the worker's
+   Lexicon Garden proxy route and the dev server's matching proxy): ruled 2026-11-01, carry the
+   code. Two small fetches to Lexicon Garden, name suggestions as a person types and the full
+   schema of one type for § 1 item 15's preview, reached through the proxy because Lexicon
+   Garden sends no cross-origin headers; all of it recurs unchanged. With it carries, lifted out
+   of the old data panel (`views/panels/DataPanel.ts`, `handleSearch`), the routine that serves
+   one search from both sources: Lexicon Garden's suggestions first, then the matches from the
+   statistics catalog that Lexicon Garden did not return, duplicates removed, after a short
+   pause in typing; the new search card calls it as the old panel did. Neither file has a test.
+   Lexicon statistics (`LexiStats.ts`): ruled 2026-11-01, carry the code. One fetch of the whole
+   LexiStats catalog, cached for the session, with helpers that keep only record types, search
+   name, description and tags ranked by seven-day users, and look one entry up by NSID: the
+   "browse popular" source and the second search source of § 1 item 15. The category pills, the
+   sort and the show-more count are a few lines of state in the old data panel, written fresh
+   against § 1 item 15's words. Its test, `tests/services/LexiStats.test.ts`, follows it, item 10.
+   Lexicon publishing (`LexiconPublisher.ts` and the worker's publish route): ruled 2026-11-01,
+   carry the code, with one change. The browser side is one POST of the lexicons. The route
+   checks each name against the temporary pattern, signs in to one repository the wizard owns
+   with an app password held as a worker secret, writes each schema record there, creates a DNS
+   text record per username so the name resolves as a lexicon authority, best effort, and takes
+   at most 50 names a request; that model carries, and so do § 1 item 11's publishing as part of
+   generating, § 1 item 13's failures and § 2 item 11's temporary name. The domain changes to
+   the wizard's current one, `starting.place`, per the May 2026 strategy note, so a person's type
+   is named `place.starting.<username>.temp.<name>`. The change: in the old builder the username
+   was free text and the route checked nobody, so anyone could publish or overwrite under any
+   username; now the username comes from the signed-in handle, and the route requires the
+   person's sign-in and accepts only names under their own segment. How the worker verifies the
+   caller is § 3 item 6's. The old builder's two other namespaces, a permanent name under the
+   wizard's domain and a person's own domain, are not carried: the route could publish neither,
+   and the flow asks no namespace question. Why the names stay at the wizard's domain rather than
+   the person's: a type's name must keep resolving for as long as any record uses it, which the
+   wizard commits to forever and a person's own domain cannot promise; the reasoning is restated
+   in the strategy note (2026-11-01) and the own-domain question stays open in
+   `notes/big-picture.md` § 4.8. Neither file has a test.
+   The Inlay component picker (`InlayComponentPickerDialog.ts`): carry the idea only, which
+   § 1 item 15 holds in part, the components reached through the search-with-preview control.
+   What the dialog adds, carried as the idea: components whose declared "accepts" names the data
+   type's published NSID are listed first, the rest behind a "show incompatible" toggle, and a
+   type with no published name yet has nothing marked compatible, so the toggle starts on. The
+   code, HTML strings keyed by ids over the old state model, does not carry, and its test,
+   `tests/views/InlayComponentPickerDialog.test.ts`, which checks only a helper over that model,
+   goes with it. The lookup (`src/inlay/discovery.ts`): carry the code, lifted out. It reads
+   component records from a fixed list of two authors, finding each author's server through the
+   PLC directory, and drops components whose body is external code; Inlay has no query service,
+   so this list is the only lookup there is (roadmap C5). Its test, `tests/inlay/discovery.test.ts`,
+   follows it, item 10. Two consequences written the same day: § 1 item 15 says the Inlay use of
+   the control is one filtered list, and § 1 item 18 lists a chosen component whose record its
+   author has since deleted among the gate's cases. The rest of the old `src/inlay/` folder,
+   resolve, resolve-cache, element, host-runtime, binding-path and text-variants, is the Inlay
+   renderer the old generator compiles with and the old components panel used for a live
+   preview and a "Template no longer available" badge: excluded, below.
 5. The small dialogs: confirm, prompt, app name, and the helpers under them (`src/app/dialogs/`).
 6. The workspace shell and panels (`src/app/views/`): the column layout, the accordion under
    768px, the five panels. _Outline_: re-hosting the old panel logic on the new columns is
@@ -717,8 +776,12 @@ carry the code, carry the idea only, or leave it. Every item is _not discussed_ 
 Excluded: the old output generator (`export/OutputGenerator.ts`, `src/generator/`) and, since
 2026-10-31, the zip and GitHub exporters (`export/ZipExporter.ts`, `GitHubExporter.ts`), because
 the generator is specified fresh rather than carried over and the exporters are its delivery
-end; the carry question for all of it is asked under roadmap C12 when that work starts (what a
-person sees of it is § 1 item 11); the March 2026 mockups — Appendix A.
+end; since 2026-11-01 the Inlay renderer (`src/inlay/` apart from `discovery.ts`: resolve,
+resolve-cache, element, host-runtime, binding-path, text-variants), which the old generator
+compiles Inlay components with and no § 1 ruling needs in the builder, § 1 ruling no live
+preview; the carry question for all of it is asked under roadmap C12 when that work starts (what
+a person sees of it is § 1 item 11; what an Inlay component declares is roadmap C5); the March
+2026 mockups — Appendix A.
 
 ## 3. Architecture — `not started`
 
@@ -751,7 +814,9 @@ unless marked.
 6. The network services the UI needs and how it reaches them: PDS sign-in, lexicon lookup and
    publishing, Inlay component lookup, composite definition fetching. The lexicon search card
    and the Inlay search (§ 1 item 15) are the UI's consumers of the lookups. _Outline_: all stubbed
-   with fixtures in the engine's first version.
+   with fixtures in the engine's first version. Data side of § 2 item 4 (2026-11-01): the
+   worker's publish route must verify that the caller is signed in and that every name it is
+   asked to publish sits under the caller's own username segment; the mechanism is decided here.
 7. Generation: how the UI asks for it and receives the result. § 1 item 11 owns what is seen.
 8. Payload validation at the engine boundary: the driver accepts wrong-shaped answers silently
    today (`notes/big-picture.md` § 4.3).
