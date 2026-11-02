@@ -189,6 +189,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-01 — A precedent forbids only what it named: quote it, tag it applies-as-written or would-need-extending, never apply an extension unasked; in § 2, extracting a useful function from the old code is preferred to rewriting it
 - 2026-11-01 (later) — § 2 item 4 parts 1 to 3: lexicon discovery, statistics and publishing all carried as code; the two-source search merge lifted out of the old panel; the publish route gains a caller check and the current domain; names stay at the wizard's domain because they must keep resolving, not for the moat
 - 2026-11-01 (third) — § 2 item 4 part 4: the Inlay picker carried as an idea, compatible first behind a toggle; its lookup added to the item and carried as code; the Inlay renderer excluded to roadmap C12; a vanished Inlay component added to § 1 item 18's gate cases
+- 2026-11-02 — § 2 item 5: the small dialogs left, code and idea, each superseded by a § 1 or § 7 ruling; the prompt dialog's name-in-use pattern carried as an idea into § 1's forms list, its data side on § 3 item 8
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7912,3 +7913,25 @@ contract side is C5; in the builder it served a live preview § 1 does not rule 
 longer available" badge. Ruled: the renderer joins § 2's Excluded line, its carry question C12's;
 the vanished-component case joins § 1 item 18's list for the gate; § 1 item 15 gains the sentence
 that the Inlay use of the control is one filtered list, not two tabs. Item 4 settled in full.
+
+## 2026-11-02 — § 2 item 5: the small dialogs left, the name-in-use pattern carried
+
+Item 5 of § 2, the old builder's five small-dialog files (the Inlay picker in the same folder
+was item 4's). Four are left, code and idea, each superseded by a ruling that applies as written:
+the confirm dialog by § 1 *Look*'s nine ways, every old use being a remove-or-replace the inline
+confirm owns or a plain message the modal may not carry; the app name dialog by § 1 item 1, the
+name being the first answer on the opening card; the helpers by item 9, both functions living on
+the old state model and step renderer; the handlers by the diagram's forms, by § 1's rule that
+leaving asks only with the browser's own prompt, and by the dashboard's tiles and New app in
+place of the old Continue-or-start-fresh dialog.
+
+The prompt dialog is carried as an idea. Its one use was a fallback when an auto-generated record
+type name was already taken: a pre-filled box, a sentence under it, OK disabled until the name
+was unique. No ruling named a name collision, so this was offered as a would-need-extending lean
+and the user asked what the alternative was and whether the outcome differed. Answer: carrying
+it adds one sentence to § 1 without reopening the section; not carrying it leaves three
+candidates open, the sentence under the box, a silent rename, or duplicates told apart by id,
+to be ruled later when something forces it. Ruled: carried. § 1 *Look*'s forms list gains the
+sentence, a name already in use by another item of the same kind shows a sentence under the box
+and Next stays disabled until it is changed. Data side on § 3 item 8: what counts as a duplicate
+and how the engine refuses one. Item 5 settled.

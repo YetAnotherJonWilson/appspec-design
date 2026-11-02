@@ -413,6 +413,9 @@ sub-templates, the card needs these controls:
 - a list that grows with the document: an existing data type, requirement, component, view or
   read to attach, join, place or drive. These stay short: one row per item of one kind.
 - one line of free text: app name, type name, view name, field name, an enum value, an authority.
+  A name already in use by another item of the same kind shows a sentence under the box saying
+  so, and Next stays disabled until it is changed (carried from the old builder's prompt dialog,
+  § 2 item 5, ruled 2026-11-02); what counts as the same name is § 3 item 8's.
 - a sentence or more of free text: an intent, a plan.
 - words picked from the person's own answer (the flow's select-from-prior-text): the verb and
   object of an action, a plan, a name. A text box pre-filled with the sentence,
@@ -620,7 +623,7 @@ color and its glow are new tokens, added for these.
 - The personal page, collecting and combining apps: § 7; roadmap C11.
 - Reusing the old builder's code: topic 2. Testing the UI: topic 5.
 
-## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01)
+## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; item 5 2026-11-02)
 
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
@@ -747,6 +750,26 @@ decide its parts.
    renderer the old generator compiles with and the old components panel used for a live
    preview and a "Template no longer available" badge: excluded, below.
 5. The small dialogs: confirm, prompt, app name, and the helpers under them (`src/app/dialogs/`).
+   Ruled 2026-11-02, in five parts; the Inlay picker in the same folder is item 4's. The confirm
+   dialog (`ConfirmDialog.ts`): leave, code and idea. A modal in place of the browser's confirm,
+   used to delete a requirement, discard unsaved edits, and replace or clear adopted lexicon
+   fields; every one of these the new builder asks with the inline confirm (§ 1 *Look*, the nine
+   ways: the inline confirm for an action about to remove or replace something, the modal never
+   for a plain message). The prompt dialog (`PromptDialog.ts`): carry the idea only. Its one use,
+   a fallback when an auto-generated record type name is already in use, pre-fills a box, shows
+   a sentence under it and keeps OK disabled until the name is unique; the new builder takes
+   names as one line of free text in the card, and the card does the same for a name already in
+   use, recorded in § 1 *Look*'s forms list; what counts as a duplicate is § 3 item 8's. The app
+   name dialog (`AppNameDialog.ts`): leave, code and idea; the app name is the first answer,
+   asked on the opening card (§ 1 item 1). The helpers (`DialogHelpers.ts`): leave; both
+   functions fill or switch the old state model's record types and re-render the old step, which
+   item 9 presumes the engine replaces. The handlers (`DialogHandlers.ts`): leave; they wire by
+   id six dialogs fixed in the old page's HTML: the record, field, query and procedure edit
+   forms, superseded by the forms the diagram opens (§ 1 *Going back and changing*); a
+   leave-wizard confirm, superseded by § 1's ruling that leaving asks only with the browser's
+   own prompt and only while a save is in flight; and a resume dialog, Continue or Start fresh,
+   superseded by the dashboard's tiles and New app (§ 7 item 1, § 1 item 3). No old test names
+   these files.
 6. The workspace shell and panels (`src/app/views/`): the column layout, the accordion under
    768px, the five panels. _Outline_: re-hosting the old panel logic on the new columns is
    rejected (§ 1 item 16); the accordion is carried as an idea (§ 1 item 12).
@@ -819,7 +842,10 @@ unless marked.
    asked to publish sits under the caller's own username segment; the mechanism is decided here.
 7. Generation: how the UI asks for it and receives the result. § 1 item 11 owns what is seen.
 8. Payload validation at the engine boundary: the driver accepts wrong-shaped answers silently
-   today (`notes/big-picture.md` § 4.3).
+   today (`notes/big-picture.md` § 4.3). Data side of § 2 item 5 (2026-11-02): what counts as
+   a duplicate name, which kinds share a namespace and whether case or spacing tells two names
+   apart, and how the engine refuses one so the card can say so under the box (§ 1 *Look*, the
+   forms list), is decided here.
 9. Hosting and deployment of the wizard itself.
 
 Excluded: which question comes next — `notes/wizard-flow.md`; the generator's internals —
