@@ -190,6 +190,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-01 (later) — § 2 item 4 parts 1 to 3: lexicon discovery, statistics and publishing all carried as code; the two-source search merge lifted out of the old panel; the publish route gains a caller check and the current domain; names stay at the wizard's domain because they must keep resolving, not for the moat
 - 2026-11-01 (third) — § 2 item 4 part 4: the Inlay picker carried as an idea, compatible first behind a toggle; its lookup added to the item and carried as code; the Inlay renderer excluded to roadmap C12; a vanished Inlay component added to § 1 item 18's gate cases
 - 2026-11-02 — § 2 item 5: the small dialogs left, code and idea, each superseded by a § 1 or § 7 ruling; the prompt dialog's name-in-use pattern carried as an idea into § 1's forms list, its data side on § 3 item 8
+- 2026-11-02 — § 2 item 6: the old shell and five panels left, the accordion as an idea already in § 1 item 12, the data panel's name-collision functions lifted to § 3 item 8
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7935,3 +7936,27 @@ to be ruled later when something forces it. Ruled: carried. § 1 *Look*'s forms 
 sentence, a name already in use by another item of the same kind shows a sentence under the box
 and Next stays disabled until it is changed. Data side on § 3 item 8: what counts as a duplicate
 and how the engine refuses one. Item 5 settled.
+
+## 2026-11-02 — § 2 item 6: the shell and panels left, the accordion an idea, the collision functions lifted
+
+Item 6 of § 2, the old builder's workspace shell, accordion and five panels. The item's wording
+said "column layout"; the old builder has none, its shell being a sidebar of five steps and a
+content area showing one panel at a time, with the accordion a second copy of the markup.
+
+The shell is left, code and idea: § 1 item 4 rejects the sidebar and counts as written; its one
+panel at a time is replaced by § 1 item 4's two regions; its render-into-whichever-copy-is-visible
+switching is the opposite of § 1 item 12's one shell swapped by layout; the app-name inputs are
+the first answer; the welcome dialog is item 11's. The landing and step dispatcher are left, the
+landing replaced by § 1 item 1's tour, the dispatcher item 9's. The accordion is carried as the
+idea § 1 item 12 already holds, reshaped. The five panels are left, each replaced by a ruling
+named in the item; the generate panel's description and author questions were already carried
+by § 1 item 11.
+
+Three points had no ruling naming them and were offered as would-need-extending leans, all
+taken: the overlay flash between the landing page and the wizard is left, it covering a page
+swap the new builder does not make; the accordion's scroll of the opened panel into view is
+carried as an idea, one clause added to § 1 item 12; the data panel's two pure name-collision
+functions are carried as code under the standing rule, lifted to § 3 item 8 as its starting
+point, with their test, § 3 item 8 free to overturn the renaming rule and bound to rework the
+old record-type shape they read. The accordion's per-header dot and summary are not carried,
+phone 2 of `ui-10-narrow.html` drawing name, count and caret only. Item 6 settled.

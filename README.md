@@ -12,21 +12,19 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-02._
 
-**Next action:** § 2 item 6 of `builder/ui-spec.md`, the workspace shell and panels; its outline
-already says the panel logic is not re-hosted (§ 1 item 16) and the accordion is carried as an
-idea (§ 1 item 12), so the ruling is mostly confirming the outline and deciding what, if anything,
-is extracted. § 2, what to carry over from the old builder, is `in progress`: items 1 to 5 ruled
-(sign-in, project storage, the generate dialog, the network services, the small dialogs), items
-6 to 10 `not discussed`, item 11 ruled earlier. Two standing rules came out of item 4, at the
-head of `notes/decisions.md` and in § 2's header: a precedent forbids only what it named, and in
-§ 2 a useful function is extracted rather than rewritten. §§ 3 to 5 `not started`; § 7 settled
-2026-10-30.
+**Next action:** § 2 item 7 of `builder/ui-spec.md`, the stack and tooling: vanilla TypeScript,
+Vite, Vitest, Playwright, the Cloudflare worker and wrangler config. Its outline says
+`builder/README.md` names this as the natural default, so the ruling is confirming it piece by
+piece against what § 2 items 1 to 6 already carry as code. § 2 is `in progress`: items 1 to 6
+ruled, 7 to 10 `not discussed`, 11 ruled earlier.
+§ 2's header and the head of `notes/decisions.md` carry the two standing rules from item 4.
+§§ 3 to 5 `not started`; § 7 settled 2026-10-30.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
 no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
-`builder/ui-spec.md`, `notes/decisions.md` and this file. Work goes on main; the
-user approves each commit message, then commits. Branches only for the task pipeline and for rule
-or process changes. Example-run state: `examples/queue.md` *Next up*.
+`builder/ui-spec.md`, `notes/decisions.md`, `archive/status-log.md` and this file. Work goes on main; the user approves each commit message,
+then commits. Branches only for the task pipeline and for rule or process changes. Example-run
+state: `examples/queue.md` *Next up*.
 
 ## To resume
 

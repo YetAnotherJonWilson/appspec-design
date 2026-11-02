@@ -56,6 +56,31 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-02 (second session) — § 2 item 6 ruled: the shell and panels left, the accordion an idea, the collision functions lifted
+
+§ 2 item 6 of `builder/ui-spec.md`, the old builder's workspace shell, accordion and five panels,
+read in the old code and proposed in four parts with each precedent quoted and tagged. Found
+first that the item's "column layout" names nothing there: the old shell is a sidebar of five
+steps over a one-panel content area, the accordion a second copy of the markup. Shell, landing,
+step dispatcher and the five panels left, each replaced by a ruling that applies as written;
+the accordion carried as the idea § 1 item 12 holds, reshaped. Three would-need-extending leans
+offered and all taken by the user: the landing-to-wizard overlay flash left; the accordion's
+scroll-into-view carried, one clause added to § 1 item 12; the data panel's two pure
+name-collision functions lifted as code to § 3 item 8 with their test. Entry in
+`notes/decisions.md`. Next: § 2 item 7, the stack and tooling.
+
+### 2026-11-02 — § 2 item 5 ruled: the small dialogs left, the name-in-use pattern carried
+
+§ 2 item 5 of `builder/ui-spec.md`, the old builder's five small-dialog files, proposed file by
+file with each precedent quoted and tagged. Four left, code and idea, each superseded by a ruling
+that applies as written: the confirm dialog by § 1 *Look*'s nine ways, the app name dialog by the
+first answer on the opening card, the helpers by item 9, the handlers by the diagram's forms,
+the browser-only leave prompt and the dashboard's tiles. The prompt dialog's one use, a name
+already taken, had no ruling naming it; offered as a would-need-extending lean, the user asked
+what the alternative was and whether the outcome differed (not carrying leaves three candidates
+open until something forces the question), then ruled: carried. One sentence added to § 1
+*Look*'s forms list, the data side on § 3 item 8. Entry in `notes/decisions.md`. Next: § 2 item 6.
+
 ### 2026-11-01 — § 2 item 4 ruled in four parts; two standing rules; the strategy note's reason restated
 
 § 2 item 4 of `builder/ui-spec.md`, the network services, taken one part at a time. Proposing

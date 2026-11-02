@@ -334,8 +334,9 @@ diagram panel holds the whole drawing, stacked top to bottom: the data container
 the wide labeled arrows (item 14) redrawn to run up and down, the component tiles in rows, then
 the view with its tabs and the device toggle above it; the desktop and tablet layouts are drawn
 scaled down to the panel's width. The thin trace lines are not drawn. Opening a card opens the
-panel it belongs to, with the card at the panel's top; the card's region is lit inside the panel
-and the rest of the panel muted. Built after the desktop layout as its own tasks; the column
+panel it belongs to, with the card at the panel's top, the opened panel scrolled into view as
+the old builder's accordion did (§ 2 item 6, 2026-11-02); the card's region is lit inside the
+panel and the rest of the panel muted. Built after the desktop layout as its own tasks; the column
 shell and the card stay independent of layout so the accordion is a layout swap. It ships in
 the first version (ruled 2026-10-30), since with the line at 1024px it is also what a portrait
 tablet gets. Drawn as phone 2 of
@@ -623,7 +624,7 @@ color and its glow are new tokens, added for these.
 - The personal page, collecting and combining apps: § 7; roadmap C11.
 - Reusing the old builder's code: topic 2. Testing the UI: topic 5.
 
-## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; item 5 2026-11-02)
+## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; items 5 and 6 2026-11-02)
 
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
@@ -771,8 +772,45 @@ decide its parts.
    superseded by the dashboard's tiles and New app (§ 7 item 1, § 1 item 3). No old test names
    these files.
 6. The workspace shell and panels (`src/app/views/`): the column layout, the accordion under
-   768px, the five panels. _Outline_: re-hosting the old panel logic on the new columns is
-   rejected (§ 1 item 16); the accordion is carried as an idea (§ 1 item 12).
+   768px, the five panels. Ruled 2026-11-02, in four parts. The old builder has no column
+   layout: its shell is a fixed sidebar of five numbered steps and a content area showing one
+   panel at a time, and the accordion is a second copy of the same markup. The shell
+   (`WorkspaceLayout.ts`, `workspace.html`): leave, code and idea. The sidebar with its counts
+   and progress fill is rejected by § 1 item 4 ("a sidebar or visible worklist", "counts on
+   column headers"); one panel at a time is replaced by § 1 item 4's two regions, all on screen
+   at once; switching sections by rendering into whichever of two duplicate markups is visible
+   is the opposite of § 1 item 12's one shell swapped by layout; the app-name inputs are
+   replaced by the first answer (§ 1 item 1), shown in the header and edited as any answer is
+   (§ 1 item 17); the welcome dialog is item 11's; the overlay flash between the landing page
+   and the wizard is left, no ruling naming a transition between the dashboard and the builder
+   and the old flash covering a whole-page markup swap the new builder does not make. The
+   landing and step dispatcher (`Step0.ts`, `IntroBlock.html`, `StepRenderer.ts`): leave; the
+   landing copy is replaced by § 1 item 1's tour and opening card, the dispatcher is item 9's.
+   The accordion: carry the idea only, which § 1 item 12 holds reshaped, three panels, the
+   diagram whole, Generate pinned below, the line at 1024px; the code leaves with the shell.
+   Of what the old one adds, the per-header progress dot and summary line are not carried,
+   phone 2 of `mockups/ui-10-narrow.html` drawing name, count and caret only; scrolling the
+   opened panel into view is carried as the idea, added to § 1 item 12 the same day. Its CSS is
+   item 8's. The five panels (`panels/`): leave the code, each replaced by a ruling. The
+   requirements panel is a form over the know, do and navigate types, refactored 2026-05-31
+   and navigation made view structure 2026-05-27, the forms being § 1's inline forms (*Going
+   back and changing*, item 16); the data panel's card grid and namespace detail are
+   § 1 item 15's controls, item 4 having lifted its search merge and asking no namespace; the
+   components panel's grid, chips, Inlay attach and preview badge are § 1 item 4's tiles, with
+   item 4's picker as an idea and the renderer excluded; the views panel's grid of ordered
+   component lists is § 1 item 4's layout tree; the generate panel's identity form, review and
+   download are § 1 item 11's dialog questions and step list, item 3 ruling the dialog. Lifted
+   out under the standing rule: the two pure name-collision functions in the data panel,
+   `resolveNameCollision` and `findDuplicateNsidAdoption`, which decide when an adopted type's
+   name clashes with an existing one, rename by the namespace's second-to-last segment and flag
+   when a prompt is still needed: carry the code, lifted, as the starting point of § 3 item 8,
+   which may overturn the renaming rule and must rework the old record-type shape they read;
+   their test `tests/views/resolveNameCollision.test.ts` follows, item 10. Not lifted: the
+   completion-status and badge sentences, since the words come from the engine's worklist
+   (§ 1 item 6, § 3 item 2) and the helpers read the old shape; the requirement display strings,
+   written for the old types; the three HTML escapers; the namespace display helper. The six
+   panel tests under `tests/views/` go with their code, the picker test went with item 4, and
+   `e2e/smoke.spec.ts` is item 10's. Data side: § 3 item 8, the lifted functions.
 7. The stack and tooling: vanilla TypeScript, Vite, Vitest, Playwright, the Cloudflare worker
    and wrangler config. _Outline_: named as the natural default in `builder/README.md`.
 8. The stylesheet: `styles.css` and the dark theme. _Outline_: the theme's look is carried
@@ -845,7 +883,10 @@ unless marked.
    today (`notes/big-picture.md` § 4.3). Data side of § 2 item 5 (2026-11-02): what counts as
    a duplicate name, which kinds share a namespace and whether case or spacing tells two names
    apart, and how the engine refuses one so the card can say so under the box (§ 1 *Look*, the
-   forms list), is decided here.
+   forms list), is decided here. Starting point (§ 2 item 6, 2026-11-02): the old data panel's
+   two pure name-collision functions, carried as code, lifted; their renaming rule, the
+   namespace's second-to-last segment as a prefix, and the old record-type shape they read are
+   both for this item to keep or change.
 9. Hosting and deployment of the wizard itself.
 
 Excluded: which question comes next — `notes/wizard-flow.md`; the generator's internals —
