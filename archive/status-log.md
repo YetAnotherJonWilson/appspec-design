@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-02 (third session) — § 2 item 7 ruled: the stack carries whole, § 4 item 1 answered
+
+§ 2 item 7 of `builder/ui-spec.md`, the old builder's toolchain, checked in the old repo's
+config files against the code items 1 to 6 carry: vanilla TypeScript, Vite, Vitest, Playwright
+and the worker all carry; the Vite config is rewritten to keep only the Lexicon Garden proxy;
+the smoke test is left; the engine's stricter compiler setting is adopted for the UI; § 4 item 1
+is marked ruled by it. The draft's first wording excluded `jszip` and `@inlay/render` outright;
+the user asked whether § 2's "excluded" meant the feature or only the code, and whether the
+libraries might return. Reworded: the builder starts without them, and roadmap C12 decides
+their return with the generator and its source download; one clause added under C12. Entry in
+`notes/decisions.md`. Next: § 2 item 8, the stylesheet.
+
 ### 2026-11-02 (second session) — § 2 item 6 ruled: the shell and panels left, the accordion an idea, the collision functions lifted
 
 § 2 item 6 of `builder/ui-spec.md`, the old builder's workspace shell, accordion and five panels,

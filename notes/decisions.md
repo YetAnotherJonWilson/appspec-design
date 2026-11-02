@@ -191,6 +191,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-01 (third) — § 2 item 4 part 4: the Inlay picker carried as an idea, compatible first behind a toggle; its lookup added to the item and carried as code; the Inlay renderer excluded to roadmap C12; a vanished Inlay component added to § 1 item 18's gate cases
 - 2026-11-02 — § 2 item 5: the small dialogs left, code and idea, each superseded by a § 1 or § 7 ruling; the prompt dialog's name-in-use pattern carried as an idea into § 1's forms list, its data side on § 3 item 8
 - 2026-11-02 — § 2 item 6: the old shell and five panels left, the accordion as an idea already in § 1 item 12, the data panel's name-collision functions lifted to § 3 item 8
+- 2026-11-02 — § 2 item 7: the whole stack carries, vanilla TypeScript, Vite, Vitest, Playwright and the worker; the engine's stricter compiler setting adopted; § 4 item 1 answered; jszip and @inlay/render left to roadmap C12
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7960,3 +7961,21 @@ functions are carried as code under the standing rule, lifted to § 3 item 8 as 
 point, with their test, § 3 item 8 free to overturn the renaming rule and bound to rework the
 old record-type shape they read. The accordion's per-header dot and summary are not carried,
 phone 2 of `ui-10-narrow.html` drawing name, count and caret only. Item 6 settled.
+
+## 2026-11-02 — § 2 item 7: the stack carries whole, the engine's compiler setting adopted
+
+Item 7 of § 2, the old builder's toolchain. Checked piece by piece against the code items 1 to
+6 carry, every piece of which assumes it: vanilla TypeScript, Vite, Vitest, Playwright and the
+Cloudflare worker with its wrangler config all carry. Two choices in it were the user's: the UI
+adopts the engine's stricter compiler setting rather than the old builder's looser one, so one
+setting covers both layers and the carried code takes small fixes; and § 4 item 1, framework or
+none, is answered by this item rather than asked again. The Vite config is rewritten, keeping
+only the Lexicon Garden proxy; the raw-HTML plugin, the `/wizard` fallback and the dead `/api`
+proxy go. The smoke test does not carry, since it walks the old landing page, app-name dialog
+and end-of-flow download; the source download itself stands under § 1 item 11.
+
+Corrected while drafting, at the user's question: "excluded" in § 2's closing paragraph means
+the old code is not carried, not that the feature is dropped, and the two libraries that code
+used, `jszip` and `@inlay/render`, are likely to be wanted again by the generator or its source
+download. Item 7 therefore says only that nothing carried today needs them, and leaves their
+return to roadmap C12. Item 7 settled.

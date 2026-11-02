@@ -624,7 +624,7 @@ color and its glow are new tokens, added for these.
 - The personal page, collecting and combining apps: § 7; roadmap C11.
 - Reusing the old builder's code: topic 2. Testing the UI: topic 5.
 
-## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; items 5 and 6 2026-11-02)
+## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; items 5 to 7 2026-11-02)
 
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
@@ -812,7 +812,37 @@ decide its parts.
    panel tests under `tests/views/` go with their code, the picker test went with item 4, and
    `e2e/smoke.spec.ts` is item 10's. Data side: § 3 item 8, the lifted functions.
 7. The stack and tooling: vanilla TypeScript, Vite, Vitest, Playwright, the Cloudflare worker
-   and wrangler config. _Outline_: named as the natural default in `builder/README.md`.
+   and wrangler config. Ruled 2026-11-02, in five parts: the whole stack carries, as
+   `builder/README.md` named it, because every piece of code items 1 to 6 carry already assumes
+   it. The language, vanilla TypeScript with no UI framework (`tsconfig.json`): carry. The OAuth
+   client, the record service, the lexicon services and the name-collision functions are plain
+   modules over the DOM and fetch; the engine in `../appspec-wizard` is plain TypeScript too,
+   with a stricter compiler setting (ES2022 target, unchecked index access and exact optional
+   properties flagged) that the UI adopts in place of the old builder's looser one, so one
+   setting covers both; the carried code takes small fixes to pass it. This answers § 4 item 1.
+   The bundler and dev server, Vite (`vite.config.ts`): carry the tool, rewrite the config. Of
+   its parts, the Lexicon Garden proxy carries with item 4; the raw-HTML template plugin goes
+   with the panel code item 6 left, the new builder having no HTML-string templates; the
+   `/wizard` route fallback is replaced by whatever § 7 item 5's URLs need, which the worker's
+   single-page setting already covers in production; and the `/api` proxy to the old domain is
+   dead, nothing under `src/` calling it. Unit tests, Vitest (`vitest.config.ts`, with jsdom for
+   tests that touch the DOM): carry. The engine already runs on it, so one test runner serves
+   both layers; which old tests come along is item 10's. Browser tests, Playwright
+   (`playwright.config.ts`, Chromium only, starting the dev server itself): carry the tool and
+   the config's shape. The one old test, `e2e/smoke.spec.ts`, walks the old landing page, the
+   old app-name dialog and the download at the end of the old flow, none of which exists in the
+   new builder's form (the download itself survives as § 1 item 11's source download), so it
+   does not carry; item 10 lists it as left. What a browser test checks for a UI task is § 5
+   item 2's. The worker and its config (`worker/index.ts`, `wrangler.jsonc`): carry the code;
+   its routes are already ruled, the client-metadata route under item 1, the Lexicon Garden
+   proxy and the publish route under item 4, the publish route growing a sign-in check under
+   § 3 item 6. The config carries as is, assets served by the worker with single-page fallback,
+   node compatibility on, the name changed to the new builder's. Where this code lives, beside
+   the engine or in its own repo, is § 5 item 1's. Two libraries, `jszip` and `@inlay/render`,
+   are used only by the excluded exporters, renderer and smoke test, so nothing items 1 to 6
+   carry needs them and the builder starts without them; whether the generator and its source
+   download bring either back is roadmap C12's, with the rest of that work. No test of its own;
+   nothing follows to item 10 beyond the smoke test. No data side.
 8. The stylesheet: `styles.css` and the dark theme. _Outline_: the theme's look is carried
    (§ 1 item 20); whether its CSS is carried or rewritten as tokens is open.
 9. The old state model and step navigation (`src/app/state/`, `operations/`, `navigation/`,
@@ -900,7 +930,9 @@ builder goes) and which the session may make on its own.
 **Scope list, drafted 2026-09-19; accepted as drafted by the user the same day, to be amended when the topic starts.** Every item _not discussed_
 unless marked.
 
-1. Framework or none: vanilla TypeScript as the old builder, or a UI framework.
+1. Framework or none: vanilla TypeScript as the old builder, or a UI framework. Ruled by § 2
+   item 7 (2026-11-02): vanilla TypeScript, no framework, since every piece of carried code and
+   the engine assume it.
 2. Parity with the old builder: which of its features the first version must have (sign-in,
    PDS projects, export, lexicon publishing, the Inlay picker), and which wait.
 3. Look and feel beyond the theme: icons, fonts, motion. _Outline_: the theme and its tokens
