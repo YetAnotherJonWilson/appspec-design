@@ -10,22 +10,22 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-02._
+_Updated 2026-11-03._
 
-**Next action:** § 2 item 8 of `builder/ui-spec.md`, the stylesheet: `styles.css` and the dark
-theme. Its outline says the theme's look is carried (§ 1 item 20) and leaves open whether the CSS
-itself is carried or rewritten as tokens; the old `styles/` folder already has a `_tokens.css`.
-§ 2 is `in progress`: items 1 to 7 ruled, 8 to 10 `not discussed`, 11 ruled earlier. Item 7
-(2026-11-02) carried the whole stack and answered § 4 item 1.
+**Next action:** § 2 item 9 of `builder/ui-spec.md`, the old state model and step navigation
+(`src/app/state/`, `operations/`, `navigation/`, `bootstrap/`). Its outline presumes the engine
+replaces them; to confirm, piece by piece, under the standing rule that a useful function is
+lifted even from a file left as a whole.
+§ 2 is `in progress`: items 1 to 8 ruled, 9 and 10 `not discussed`, 11 ruled earlier. Item 8
+(2026-11-03) carried the stylesheet as an idea and sent the font question to § 4 item 3.
 § 2's header and the head of `notes/decisions.md` carry the two standing rules from item 4.
 §§ 3 to 5 `not started`; § 7 settled 2026-10-30.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
 no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
-`builder/ui-spec.md`, `notes/decisions.md`, `notes/roadmap.md`, `archive/status-log.md` and this
-file. Work goes on main; the user approves each commit message,
-then commits. Branches only for the task pipeline and for rule or process changes. Example-run
-state: `examples/queue.md` *Next up*.
+`builder/ui-spec.md`, `notes/decisions.md` and this file. Work goes on main; the user approves
+each commit message, then commits. Branches only for the task pipeline and for rule or process
+changes. Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
 

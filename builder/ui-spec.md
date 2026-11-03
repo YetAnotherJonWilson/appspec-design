@@ -624,7 +624,7 @@ color and its glow are new tokens, added for these.
 - The personal page, collecting and combining apps: § 7; roadmap C11.
 - Reusing the old builder's code: topic 2. Testing the UI: topic 5.
 
-## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; items 5 to 7 2026-11-02)
+## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; items 5 to 7 2026-11-02; item 8 2026-11-03)
 
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
@@ -843,8 +843,23 @@ decide its parts.
    carry needs them and the builder starts without them; whether the generator and its source
    download bring either back is roadmap C12's, with the rest of that work. No test of its own;
    nothing follows to item 10 beyond the smoke test. No data side.
-8. The stylesheet: `styles.css` and the dark theme. _Outline_: the theme's look is carried
-   (§ 1 item 20); whether its CSS is carried or rewritten as tokens is open.
+8. The stylesheet: `styles.css` and the dark theme. Ruled 2026-11-03: carry the idea, not the
+   CSS, with two small pieces lifted as code. `styles.css` is a thirty-line index, a five-layer
+   order (reset, base, layout, components, utilities) over twenty-six imported files, six
+   thousand lines in all. Its token file, `_tokens.css`, names only the fonts, five sizes, the
+   dark palette and two widths; spacing, radii, line thickness, shadows and motion are raw
+   values across the module files, about a thousand of them, so the file does not meet § 1
+   item 20's rule that every appearance value is a token. The module files style the old
+   forms, buttons, dialogs, sidebar, accordion, panels, combobox, data detail, header and
+   landing, all left under items 5 and 6 or replaced by § 1 item 1, and the Inlay primitives
+   file goes with the renderer this section excludes; nothing carried needs them. The look
+   carries through values, not files: the reference mockup `mockups/ui-04-layout-d.html`
+   already holds a token block in item 20's categories, its palette the old theme's hex
+   values unchanged, shared by the six builder mockups (04, 09, 10, 11, 23, 24). The theme
+   file is written fresh from that block. Lifted under the standing rule: `_reset.css`, a
+   generic modern reset with `color-scheme: dark`, and the five-layer order as the new
+   stylesheet's first line. Fonts are not settled here: the old theme's Fira Sans and Dirty Ego
+   against the mockups' system stack is § 4 item 3's. No data side; no tests follow, item 10.
 9. The old state model and step navigation (`src/app/state/`, `operations/`, `navigation/`,
    `bootstrap/`): presumably replaced by the engine; to confirm.
 10. The old tests (`tests/`, `e2e/`): which carry over with their code.
@@ -936,7 +951,10 @@ unless marked.
 2. Parity with the old builder: which of its features the first version must have (sign-in,
    PDS projects, export, lexicon publishing, the Inlay picker), and which wait.
 3. Look and feel beyond the theme: icons, fonts, motion. _Outline_: the theme and its tokens
-   are ruled (§ 1 item 20).
+   are ruled (§ 1 item 20). Fonts (from § 2 item 8, 2026-11-03): the old theme set Fira Sans
+   for body text and Dirty Ego for headings; every mockup uses a system font stack, and the
+   landing and personal-page mockups their own serif, sans and mono; the theme file starts
+   from the mockups' stack, and whether the old fonts return is decided here.
 4. Keyboard use and accessibility: what the first version must support. (§ 1 item 14 assumes
    keyboard selection.)
 5. Browser support: which browsers and sizes the first version targets.

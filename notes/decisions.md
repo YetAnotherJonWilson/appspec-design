@@ -192,6 +192,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-02 — § 2 item 5: the small dialogs left, code and idea, each superseded by a § 1 or § 7 ruling; the prompt dialog's name-in-use pattern carried as an idea into § 1's forms list, its data side on § 3 item 8
 - 2026-11-02 — § 2 item 6: the old shell and five panels left, the accordion as an idea already in § 1 item 12, the data panel's name-collision functions lifted to § 3 item 8
 - 2026-11-02 — § 2 item 7: the whole stack carries, vanilla TypeScript, Vite, Vitest, Playwright and the worker; the engine's stricter compiler setting adopted; § 4 item 1 answered; jszip and @inlay/render left to roadmap C12
+- 2026-11-03 — § 2 item 8: the stylesheet carried as an idea, the theme file written fresh from the reference mockup's tokens; the reset and layer order lifted; fonts to § 4 item 3
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7979,3 +7980,17 @@ the old code is not carried, not that the feature is dropped, and the two librar
 used, `jszip` and `@inlay/render`, are likely to be wanted again by the generator or its source
 download. Item 7 therefore says only that nothing carried today needs them, and leaves their
 return to roadmap C12. Item 7 settled.
+
+## 2026-11-03 — § 2 item 8: the stylesheet an idea, the reset and layer order lifted
+
+Item 8 of § 2, the old builder's stylesheet and dark theme. Carry the idea, not the CSS. The
+old token file names fonts, sizes, the palette and two widths only; spacing, radii, line
+thickness, shadows and motion are about a thousand raw values across the module files, so it
+cannot serve § 1 item 20, which makes every appearance value a token. The module files style
+screens items 5 and 6 left or § 1 item 1 replaced, and the Inlay primitives file goes with the
+excluded renderer. The look is carried through values: the reference mockup's token block
+already covers item 20's categories with the old palette's hex values unchanged, and the six
+builder mockups share it, so the theme file is written fresh from that block. Lifted under the
+standing rule: `_reset.css` and the five-layer order from `styles.css`. Fonts were flagged, not
+ruled: the old Fira Sans and Dirty Ego against the mockups' system stack goes to § 4 item 3,
+whose outline now carries it. No data side; no tests follow. Item 8 settled.

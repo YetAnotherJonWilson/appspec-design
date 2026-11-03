@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-03 — § 2 item 8 ruled: the stylesheet an idea, the reset and layer order lifted
+
+§ 2 item 8 of `builder/ui-spec.md`, the old builder's stylesheet and dark theme, checked in the
+old repo's `styles.css` and `styles/` folder against § 1 item 20 and the mockups. The old token
+file names fonts, sizes, the palette and two widths only, with about a thousand raw spacing,
+radius, line, shadow and motion values across the module files, so it cannot serve item 20's
+every-value-a-token rule; the module files style screens items 5 and 6 left; the reference
+mockup's token block already covers item 20's categories with the old palette's values. Ruled,
+as proposed: carry the idea, write the theme file fresh from the mockup's block, lift
+`_reset.css` and the five-layer order as code. The font question (Fira Sans and Dirty Ego
+against the mockups' system stack) went to § 4 item 3's outline. Entry in `notes/decisions.md`.
+Next: § 2 item 9, the old state model and step navigation.
+
 ### 2026-11-02 (third session) — § 2 item 7 ruled: the stack carries whole, § 4 item 1 answered
 
 § 2 item 7 of `builder/ui-spec.md`, the old builder's toolchain, checked in the old repo's
