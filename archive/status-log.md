@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-04 (later) — § 2 item 12 ruled, § 2 settled: utilities, config and shared code
+
+§ 2 item 12 of `builder/ui-spec.md`, the three folders item 9 found on no item, checked file by
+file in the old repo against who calls each. Ruled, as proposed: the case helpers carry with the
+lifted name-collision functions (§ 3 item 8); the environment switch and the two scope constants
+carry with the sign-in client (item 1), the scope's record types settled where each record is;
+the id maker and HTML escaper leave, the engine owning every document id and the builder having
+no HTML-string templates; the generator's scope builder goes to roadmap C12, noted there. With
+it § 2 is `settled`, every item ruled. Entry in `notes/decisions.md`. Next: § 3, architecture,
+`not started`, its scope list of nine items accepted 2026-09-19.
+
 ### 2026-11-04 — § 2 item 10 ruled: the old tests gathered and swept
 
 § 2 item 10 of `builder/ui-spec.md`, the old tests: what items 1 to 9 named, gathered into one

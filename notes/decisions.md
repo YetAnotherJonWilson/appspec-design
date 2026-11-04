@@ -195,6 +195,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-03 — § 2 item 8: the stylesheet carried as an idea, the theme file written fresh from the reference mockup's tokens; the reset and layer order lifted; fonts to § 4 item 3
 - 2026-11-03 (later) — § 2 item 9: the old state model, operations, navigation and bootstrap left, replaced by the engine's snapshot; the reference finder's idea carried into § 1 item 18's confirm; older documents to § 3 item 5, the builder's address to § 3 item 9; item 12 added for the unlisted folders
 - 2026-11-04 — § 2 item 10: the old tests gathered; five carry with their code (sign-in callback, record service, LexiStats, Inlay lookup, name collision), fourteen leave with theirs; of the 26 on no item, four follow item 12 and 22 plus the two fixtures go to roadmap C12 with the generator and renderer
+- 2026-11-04 (later) — § 2 item 12: the case helpers carried with the lifted name-collision functions, the environment switch and scope constants with the sign-in client; the id maker and HTML escaper left, the engine owning ids and the builder having no HTML strings; the generator's scope builder to roadmap C12; § 2 settled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 

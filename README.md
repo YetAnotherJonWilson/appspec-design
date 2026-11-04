@@ -12,17 +12,17 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-04._
 
-**Next action:** § 2 item 12 of `builder/ui-spec.md`, the utilities, config and shared code
-(`src/utils/`, `src/config/`, `src/shared/`), the last item of § 2; its four tests were sent
-there by item 10. Then § 2 closes and § 3, architecture, starts.
-§ 2 is `in progress`: items 1 to 10 ruled, 12 `not discussed`, 11 ruled earlier. Item 10
-(2026-11-04) sent 22 generator and renderer tests and two fixtures to roadmap C12.
+**Next action:** § 3 of `builder/ui-spec.md`, architecture, `not started`: open the topic by
+reviewing its nine-item scope list (accepted as drafted 2026-09-19) and amending it, then rule
+item by item. Items 5, 6, 8 and 9 already hold data sides sent from § 2.
+§ 2 `settled` 2026-11-04, every item ruled; item 12 (2026-11-04) sent the generator's scope
+builder to roadmap C12.
 § 2's header and the head of `notes/decisions.md` carry the two standing rules from item 4.
 §§ 3 to 5 `not started`; § 7 settled 2026-10-30.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
 no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
-`builder/ui-spec.md`, `notes/decisions.md`, `archive/status-log.md` and this file. Work goes on main; the user approves
+`builder/ui-spec.md`, `notes/decisions.md`, `notes/roadmap.md`, `archive/status-log.md` and this file. Work goes on main; the user approves
 each commit message, then commits. Branches only for the task pipeline and for rule or process
 changes. Example-run state: `examples/queue.md` *Next up*.
 

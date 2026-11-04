@@ -624,7 +624,7 @@ color and its glow are new tokens, added for these.
 - The personal page, collecting and combining apps: § 7; roadmap C11.
 - Reusing the old builder's code: topic 2. Testing the UI: topic 5.
 
-## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; items 5 to 7 2026-11-02; items 8 and 9 2026-11-03; item 10 2026-11-04)
+## 2. What to carry over from the old builder — `settled` (2026-11-04; items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; items 5 to 7 2026-11-02; items 8 and 9 2026-11-03; items 10 and 12 2026-11-04; item 11 2026-10-29)
 
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
@@ -950,7 +950,31 @@ decide its parts.
 12. The utilities, config and shared code (`src/utils/`, `src/config/`, `src/shared/`): an id
     maker, HTML escapers and text helpers; the environment switch with its OAuth settings;
     the OAuth scope constants the wizard and the worker share. Added 2026-11-03 out of
-    item 9, being on no item of this list.
+    item 9, being on no item of this list. Ruled 2026-11-04, in three parts. The utilities
+    (`src/utils/`, four small files). The case helpers (`text.ts`): carry the code; the
+    name-collision functions item 6 lifted call both to build a renamed type, so they go with
+    those functions to § 3 item 8, the old data panel and the generator being their only other
+    callers; their test follows. The id maker (`id.ts`): leave; it stamps the old state's
+    requirements, fields and components, and in the new builder every id in the document is
+    the engine's; its second function builds a createdAt system field in the old record-type
+    shape, which the AppSpec does not have; its test leaves. The HTML escaper (`html.ts`):
+    leave; every caller is a panel, dialog or header left under items 1, 5 and 6, or the
+    generator, which has a copy of its own, and item 7 ruled the new builder has no
+    HTML-string templates, so text goes in through DOM properties and nothing needs escaping;
+    its test leaves. The index file, a re-export, goes with the folder. The environment switch
+    (`src/config/environment.ts`): carry the code with the sign-in client, its only caller,
+    which item 1 carries. In development it builds a loopback client id from the local address
+    and the scope; in production it names the client-metadata document under the page's
+    origin, with three optional overrides from the env file for hosting the metadata elsewhere.
+    Two values change: the scope follows the scope file, and the app name becomes the new
+    builder's. Whether the overrides stay is § 3 item 9's, hosting. The wizard's own metadata
+    document is one of the per-app documents § 7 item 9 rules. Its test follows. The shared
+    scopes (`src/shared/scopes.ts`): the two scope constants carry, as item 1 said, naming the
+    builder's own record types in place of the old project type; which types the scope names
+    is settled where each record is, the AppSpec record under § 3 item 5, the arrangement
+    record under § 7 item 7. The third function, building a scope from a list of record types,
+    is used only by the generator and goes to roadmap C12 with it. No test. No data side.
+    Where these files sit in the new tree is § 5 item 1's.
 
 Excluded: the old output generator (`export/OutputGenerator.ts`, `src/generator/`) and, since
 2026-10-31, the zip and GitHub exporters (`export/ZipExporter.ts`, `GitHubExporter.ts`), because
@@ -1006,11 +1030,14 @@ unless marked.
    forms list), is decided here. Starting point (§ 2 item 6, 2026-11-02): the old data panel's
    two pure name-collision functions, carried as code, lifted; their renaming rule, the
    namespace's second-to-last segment as a prefix, and the old record-type shape they read are
-   both for this item to keep or change.
+   both for this item to keep or change; the two case helpers they call come with them
+   (§ 2 item 12, 2026-11-04).
 9. Hosting and deployment of the wizard itself. Data side of § 2 item 9 (2026-11-03): the
    builder's own address and what the browser's back does from the builder, § 7 ruling the
    page's and viewer mode's addresses only; a workable default is one address per open app,
-   back returning to the dashboard.
+   back returning to the dashboard. Data side of § 2 item 12 (2026-11-04): whether the carried
+   environment switch keeps its three env-file overrides for hosting the client-metadata
+   document away from the page's origin, or the origin alone serves.
 
 Excluded: which question comes next — `notes/wizard-flow.md`; the generator's internals —
 roadmap C4, later; how the AppSpec records layouts — roadmap C9.
