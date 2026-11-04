@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-03 (later) — § 2 item 9 ruled: the state model, operations, navigation and bootstrap left
+
+§ 2 item 9 of `builder/ui-spec.md`, the old builder's state model and step navigation, checked
+folder by folder in the old repo against the engine's snapshot and the rulings each part touches.
+Ruled, as proposed: leave all four, code and idea; nothing lifted; the record-type reference
+finder's idea carried into § 1 item 18's confirm, the finding the engine's (§ 3 item 3). Two gaps
+sent: older documents to § 3 item 5, the builder's address and the browser's back to § 3 item 9.
+The three folders on no item, `src/utils/`, `src/config/` and `src/shared/`, added as item 12.
+Entry in `notes/decisions.md`. Next: § 2 item 10, the old tests.
+
 ### 2026-11-03 — § 2 item 8 ruled: the stylesheet an idea, the reset and layer order lifted
 
 § 2 item 8 of `builder/ui-spec.md`, the old builder's stylesheet and dark theme, checked in the

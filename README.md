@@ -12,18 +12,19 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-03._
 
-**Next action:** § 2 item 9 of `builder/ui-spec.md`, the old state model and step navigation
-(`src/app/state/`, `operations/`, `navigation/`, `bootstrap/`). Its outline presumes the engine
-replaces them; to confirm, piece by piece, under the standing rule that a useful function is
-lifted even from a file left as a whole.
-§ 2 is `in progress`: items 1 to 8 ruled, 9 and 10 `not discussed`, 11 ruled earlier. Item 8
-(2026-11-03) carried the stylesheet as an idea and sent the font question to § 4 item 3.
+**Next action:** § 2 item 10 of `builder/ui-spec.md`, the old tests (`tests/`, `e2e/`): which
+carry over with their code. Items 1 to 9 each already name the tests that follow or leave; item
+10 gathers them into one list, and sweeps `tests/` for any file no item named. Then item 12, the
+utilities, config and shared code, added 2026-11-03.
+§ 2 is `in progress`: items 1 to 9 ruled, 10 and 12 `not discussed`, 11 ruled earlier. Item 9
+(2026-11-03) left all four folders, sent older documents to § 3 item 5 and the builder's address
+to § 3 item 9, and added item 12.
 § 2's header and the head of `notes/decisions.md` carry the two standing rules from item 4.
 §§ 3 to 5 `not started`; § 7 settled 2026-10-30.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
 no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
-`builder/ui-spec.md`, `notes/decisions.md` and this file. Work goes on main; the user approves
+`builder/ui-spec.md`, `notes/decisions.md`, `archive/status-log.md` and this file. Work goes on main; the user approves
 each commit message, then commits. Branches only for the task pipeline and for rule or process
 changes. Example-run state: `examples/queue.md` *Next up*.
 

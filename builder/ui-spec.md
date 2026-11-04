@@ -624,7 +624,7 @@ color and its glow are new tokens, added for these.
 - The personal page, collecting and combining apps: § 7; roadmap C11.
 - Reusing the old builder's code: topic 2. Testing the UI: topic 5.
 
-## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; items 5 to 7 2026-11-02; item 8 2026-11-03)
+## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; items 5 to 7 2026-11-02; items 8 and 9 2026-11-03)
 
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
@@ -861,7 +861,54 @@ decide its parts.
    stylesheet's first line. Fonts are not settled here: the old theme's Fira Sans and Dirty Ego
    against the mockups' system stack is § 4 item 3's. No data side; no tests follow, item 10.
 9. The old state model and step navigation (`src/app/state/`, `operations/`, `navigation/`,
-   `bootstrap/`): presumably replaced by the engine; to confirm.
+   `bootstrap/`, with the state's shape in `src/types/wizard.ts`). Ruled 2026-11-03, in four
+   parts: the engine replaces all four, nothing is lifted as code, one idea carries. The state
+   model (`WizardState.ts`): leave, replaced by the engine's snapshot in `../appspec-wizard`,
+   the document, the session ledger, the worklist and the outstanding question, saved and
+   loaded as one plain JSON value and wrapped by the driver's session; whether the UI keeps a
+   copy of its own is § 3 item 4's. Its parts are ruled elsewhere: the local-storage copy and
+   the record tracking, the active record key and the last save time, are item 2's idea; the
+   content hash left with dirty detection, item 2; the step, section and record-index fields
+   are the old shell's, item 6; the "worth resuming" test leaves, the engine's document either
+   having answers or none. Its migrations, upgrading older saved shapes on load, are dead as
+   written, every one for a shape the AppSpec never had; the idea, opening a document from an
+   older version, which § 1 item 13 does not rule (it refuses a newer one), is sent to § 3
+   item 5. The operations (`operations/`, four files): leave, code and idea. Each is edit,
+   delete, open-dialog and submit over the fixed edit forms item 5 left, mutating the old state
+   and re-rendering the old step; in the new builder every change is an answer to the engine or
+   an edit in the inline forms and the data type's form (§ 1 items 16 and 17), and what follows
+   is the engine's (§ 3 item 3). The old queries and procedures are the lexicon step's XRPC
+   methods, which the AppSpec holds as read declarations through the engine's own templates.
+   One idea carries, reshaped: the reference finder in `RecordTypeOps.ts`, which lists
+   everything pointing at a data type before deletion. The old builder refuses the delete on
+   it; § 1 item 18 rejects refusing, but its confirm names what will be left incomplete, the
+   same question asked to a different end. The code is not lifted: it reads four old
+   collections the AppSpec lacks, and the engine already finds the dangling items for the gate,
+   so the finding is § 3 item 3's. The two modals built in that file, confirm and cannot-delete,
+   leave with item 5's dialogs. Navigation (`navigation/`): leave, code and idea. The entry and
+   exit file (`StepNavigation.ts`) prompts for an app name and animates between landing and
+   wizard; the name is the first answer (§ 1 item 1), the way between dashboard and builder is
+   § 7 items 1 and 3, and the leave guard is replaced by § 1 item 13, which asks only with the
+   browser's own prompt and only while a save is in flight. The history manager
+   (`HistoryManager.ts`) keeps a URL per section and walks them with the browser's back; the new
+   builder has no sections, everything on screen at once (§ 1 item 4), and the guard it raises
+   on back is the rejected wizard dialog; its redirect of the older `?step` URLs is dead. Not
+   ruled anywhere, § 7 ruling the page's and viewer mode's addresses only: the builder's own
+   address and what the browser's back does from the builder; sent to § 3 item 9. Bootstrap
+   (`bootstrap/`): leave, code and idea. `WizardOps.ts` puts the operations on the window for
+   the inline handlers of the HTML-string templates items 6 and 7 left. `Initialization.ts` is
+   glue over everything else: state load and resume, item 2 and § 7 item 1; dialog wiring,
+   item 5; history, above; the landing button and the title click, item 6's shell; the sign-in
+   sequence, item 1's, rewritten against the new header. Its one self-contained piece, a
+   tooltip positioner for the landing page's defined terms, placing a box above or below a word,
+   clamped to the viewport, with an arrow and a correction for dialogs in the top layer, is not
+   lifted: the landing copy is replaced by § 1 item 1's tour, and the new builder's hover texts,
+   the item mark's and the dimmed control's (§ 1 item 21), are drawn in
+   `mockups/ui-04-layout-d.html` as title attributes and a CSS tooltip, needing no script. No
+   old test names the operations, navigation or bootstrap files; the three under `tests/state/`
+   follow their code under item 2, item 10. Data side: § 3 item 5, older documents; § 3 item 9,
+   the builder's address. Out of this item, `src/utils/`, `src/config/` and `src/shared/`, on
+   no item of this list, were added as item 12.
 10. The old tests (`tests/`, `e2e/`): which carry over with their code.
 11. The welcome notice (`views/WorkspaceLayout.ts`, `showWelcomeDialog`; repeated in part by
     `panels/GeneratePanel.ts`): shown once before a person starts building, saying the tool is
@@ -878,6 +925,10 @@ decide its parts.
     it); a third line, set larger, "Watch the tour again anytime from the ? menu.", with the "?"
     drawn as the header's button; and a button row with "‹ Back to tour" at the left, arrow and
     words one link returning to the tour at the scene Skip left, and "Got it" at the right.
+12. The utilities, config and shared code (`src/utils/`, `src/config/`, `src/shared/`): an id
+    maker, HTML escapers and text helpers; the environment switch with its OAuth settings;
+    the OAuth scope constants the wizard and the worker share. Added 2026-11-03 out of
+    item 9, being on no item of this list.
 
 Excluded: the old output generator (`export/OutputGenerator.ts`, `src/generator/`) and, since
 2026-10-31, the zip and GitHub exporters (`export/ZipExporter.ts`, `GitHubExporter.ts`), because
@@ -916,7 +967,9 @@ unless marked.
 5. Sessions: what is saved (the AppSpec alone, or the snapshot with its ledger), where (local
    storage, the PDS, both), and how the version check that refuses a save over another session's
    change is done. § 1 item 10 owns what the person sees (automatic saving, the header mark, the
-   Reload or Overwrite choice); this item owns the mechanism.
+   Reload or Overwrite choice); this item owns the mechanism. Data side of § 2 item 9
+   (2026-11-03): a document saved by an older version of the wizard, whether it is upgraded on
+   open or refused as § 1 item 13 refuses a newer one; the old builder upgraded on load.
 6. The network services the UI needs and how it reaches them: PDS sign-in, lexicon lookup and
    publishing, Inlay component lookup, composite definition fetching. The lexicon search card
    and the Inlay search (§ 1 item 15) are the UI's consumers of the lookups. _Outline_: all stubbed
@@ -932,7 +985,10 @@ unless marked.
    two pure name-collision functions, carried as code, lifted; their renaming rule, the
    namespace's second-to-last segment as a prefix, and the old record-type shape they read are
    both for this item to keep or change.
-9. Hosting and deployment of the wizard itself.
+9. Hosting and deployment of the wizard itself. Data side of § 2 item 9 (2026-11-03): the
+   builder's own address and what the browser's back does from the builder, § 7 ruling the
+   page's and viewer mode's addresses only; a workable default is one address per open app,
+   back returning to the dashboard.
 
 Excluded: which question comes next — `notes/wizard-flow.md`; the generator's internals —
 roadmap C4, later; how the AppSpec records layouts — roadmap C9.

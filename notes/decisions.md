@@ -193,6 +193,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-02 — § 2 item 6: the old shell and five panels left, the accordion as an idea already in § 1 item 12, the data panel's name-collision functions lifted to § 3 item 8
 - 2026-11-02 — § 2 item 7: the whole stack carries, vanilla TypeScript, Vite, Vitest, Playwright and the worker; the engine's stricter compiler setting adopted; § 4 item 1 answered; jszip and @inlay/render left to roadmap C12
 - 2026-11-03 — § 2 item 8: the stylesheet carried as an idea, the theme file written fresh from the reference mockup's tokens; the reset and layer order lifted; fonts to § 4 item 3
+- 2026-11-03 (later) — § 2 item 9: the old state model, operations, navigation and bootstrap left, replaced by the engine's snapshot; the reference finder's idea carried into § 1 item 18's confirm; older documents to § 3 item 5, the builder's address to § 3 item 9; item 12 added for the unlisted folders
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -7994,3 +7995,21 @@ builder mockups share it, so the theme file is written fresh from that block. Li
 standing rule: `_reset.css` and the five-layer order from `styles.css`. Fonts were flagged, not
 ruled: the old Fira Sans and Dirty Ego against the mockups' system stack goes to § 4 item 3,
 whose outline now carries it. No data side; no tests follow. Item 8 settled.
+
+## 2026-11-03 (later) — § 2 item 9: the state model, operations, navigation and bootstrap left; the reference finder's idea carried
+
+Item 9 of § 2, the old builder's state model and step navigation, with the state's shape in
+`src/types/wizard.ts`. Leave all four folders, code and idea, replaced by the engine's snapshot
+(document, session ledger, worklist, outstanding question, one JSON value); whether the UI keeps
+a copy is § 3 item 4's. Nothing lifted under the standing rule: the operations read the old
+collections and the old fixed forms item 5 left; the history manager's section URLs have no
+counterpart on one screen, and its guard on back is the dialog § 1 item 13 rejects; the
+bootstrap's tooltip positioner serves landing copy § 1 item 1 replaced, and the new hover texts
+are CSS in the reference mockup. One idea carries, reshaped: the record-type reference finder,
+used in the old builder to refuse a delete, serves § 1 item 18's confirm instead, naming what
+will be left incomplete; the finding is the engine's, § 3 item 3. Two gaps found and sent: a
+document from an older version, which § 1 item 13 does not rule, to § 3 item 5; the builder's
+own address and the browser's back from it, which § 7 does not rule, to § 3 item 9 with one
+address per open app as the working default. `src/utils/`, `src/config/` and `src/shared/`,
+on no item of § 2, added as item 12. No old test names these files beyond the three under
+`tests/state/`, already item 2's. Item 9 settled.
