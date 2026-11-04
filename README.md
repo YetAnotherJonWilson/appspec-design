@@ -10,15 +10,13 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-03._
+_Updated 2026-11-04._
 
-**Next action:** § 2 item 10 of `builder/ui-spec.md`, the old tests (`tests/`, `e2e/`): which
-carry over with their code. Items 1 to 9 each already name the tests that follow or leave; item
-10 gathers them into one list, and sweeps `tests/` for any file no item named. Then item 12, the
-utilities, config and shared code, added 2026-11-03.
-§ 2 is `in progress`: items 1 to 9 ruled, 10 and 12 `not discussed`, 11 ruled earlier. Item 9
-(2026-11-03) left all four folders, sent older documents to § 3 item 5 and the builder's address
-to § 3 item 9, and added item 12.
+**Next action:** § 2 item 12 of `builder/ui-spec.md`, the utilities, config and shared code
+(`src/utils/`, `src/config/`, `src/shared/`), the last item of § 2; its four tests were sent
+there by item 10. Then § 2 closes and § 3, architecture, starts.
+§ 2 is `in progress`: items 1 to 10 ruled, 12 `not discussed`, 11 ruled earlier. Item 10
+(2026-11-04) sent 22 generator and renderer tests and two fixtures to roadmap C12.
 § 2's header and the head of `notes/decisions.md` carry the two standing rules from item 4.
 §§ 3 to 5 `not started`; § 7 settled 2026-10-30.
 

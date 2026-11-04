@@ -56,6 +56,15 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-04 — § 2 item 10 ruled: the old tests gathered and swept
+
+§ 2 item 10 of `builder/ui-spec.md`, the old tests: what items 1 to 9 named, gathered into one
+list, and the old `tests/` and `e2e/` folders swept for the rest. Of 45 test files and 2
+fixtures: five carry with their code (two as is, two reworked, one with the lifted name-collision
+functions), fourteen leave with theirs, four follow item 12, and 22 plus the fixtures go to
+roadmap C12 with the excluded generator and renderer. Entry in `notes/decisions.md`. Next: § 2
+item 12, the utilities, config and shared code, the last item of § 2.
+
 ### 2026-11-03 (later) — § 2 item 9 ruled: the state model, operations, navigation and bootstrap left
 
 § 2 item 9 of `builder/ui-spec.md`, the old builder's state model and step navigation, checked

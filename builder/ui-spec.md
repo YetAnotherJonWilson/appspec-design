@@ -624,7 +624,7 @@ color and its glow are new tokens, added for these.
 - The personal page, collecting and combining apps: § 7; roadmap C11.
 - Reusing the old builder's code: topic 2. Testing the UI: topic 5.
 
-## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; items 5 to 7 2026-11-02; items 8 and 9 2026-11-03)
+## 2. What to carry over from the old builder — `in progress` (items 1 to 3 ruled 2026-10-31; item 4 2026-11-01; items 5 to 7 2026-11-02; items 8 and 9 2026-11-03; item 10 2026-11-04)
 
 Its panel and dialog code, its column layout, its login and data-storage handling — or only
 the ideas. (`../atproto-app-builder`)
@@ -909,7 +909,29 @@ decide its parts.
    follow their code under item 2, item 10. Data side: § 3 item 5, older documents; § 3 item 9,
    the builder's address. Out of this item, `src/utils/`, `src/config/` and `src/shared/`, on
    no item of this list, were added as item 12.
-10. The old tests (`tests/`, `e2e/`): which carry over with their code.
+10. The old tests (`tests/`, `e2e/`): which carry over with their code. Ruled 2026-11-04, in
+    three parts, over the old repo's 45 test files and 2 fixture files. Named by items 1 to 9
+    and carried with their code, five files. `tests/auth/AuthService.test.ts` (item 1), six
+    checks that the sign-in return is detected from the query or the hash, the page-load fix the
+    item carries: as is. `tests/services/ProjectService.test.ts` (item 2): reworked with the
+    code; the list, get, put, delete and 500 KB checks stay, and the "Untitled Project" default,
+    the old-state deserialize check and the create-path checks follow the item's three changes.
+    `tests/services/LexiStats.test.ts` (item 4): as is. `tests/inlay/discovery.test.ts`
+    (item 4): as is; it mocks fetch and uses no fixture. `tests/views/resolveNameCollision.test.ts`
+    (item 6): with the lifted functions, reworked under § 3 item 8; it is marked jsdom but tests
+    pure functions, so the marker goes. Named by items 1 to 9 and left with their code, fourteen
+    files: `HeaderAuth` and `LoginDialog` under `tests/auth/` (item 1); `PdsSaveController` and
+    the three under `tests/state/` (item 2); `InlayComponentPickerDialog` (item 4); the six
+    panel tests under `tests/views/` (item 6); `e2e/smoke.spec.ts` (item 7). The sweep, 26
+    files on no item, in three groups. Four follow item 12's code and are ruled with it:
+    `tests/config/environment.test.ts` and the three under `tests/utils/`, for the id maker, the
+    HTML escaper and the case helpers. Twenty-two belong to the excluded generator and renderer
+    and go to roadmap C12 with that code: all fourteen under `tests/generator/`, and the eight
+    under `tests/inlay/` other than `discovery`, of which `compile` and `compile-fixtures` test
+    the generator's compiler, not the renderer. The two fixtures under `tests/fixtures/inlay/`,
+    real Inlay component records, serve only those tests and go with them. Nothing else: no
+    shared helper or setup file, jsdom chosen per file by a comment line, the Vitest config one
+    include pattern (item 7). No data side.
 11. The welcome notice (`views/WorkspaceLayout.ts`, `showWelcomeDialog`; repeated in part by
     `panels/GeneratePanel.ts`): shown once before a person starts building, saying the tool is
     experimental, lexicons publish under `.temp`, and data on a PDS is not yet private. Added

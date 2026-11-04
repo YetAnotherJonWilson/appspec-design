@@ -194,6 +194,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-02 — § 2 item 7: the whole stack carries, vanilla TypeScript, Vite, Vitest, Playwright and the worker; the engine's stricter compiler setting adopted; § 4 item 1 answered; jszip and @inlay/render left to roadmap C12
 - 2026-11-03 — § 2 item 8: the stylesheet carried as an idea, the theme file written fresh from the reference mockup's tokens; the reset and layer order lifted; fonts to § 4 item 3
 - 2026-11-03 (later) — § 2 item 9: the old state model, operations, navigation and bootstrap left, replaced by the engine's snapshot; the reference finder's idea carried into § 1 item 18's confirm; older documents to § 3 item 5, the builder's address to § 3 item 9; item 12 added for the unlisted folders
+- 2026-11-04 — § 2 item 10: the old tests gathered; five carry with their code (sign-in callback, record service, LexiStats, Inlay lookup, name collision), fourteen leave with theirs; of the 26 on no item, four follow item 12 and 22 plus the two fixtures go to roadmap C12 with the generator and renderer
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
