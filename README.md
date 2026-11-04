@@ -22,7 +22,7 @@ builder to roadmap C12.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
 no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
-`builder/ui-spec.md`, `notes/decisions.md`, `notes/roadmap.md`, `archive/status-log.md` and this file. Work goes on main; the user approves
+`notes/decisions.md` (the two entry bodies for items 10 and 12) and this file. Work goes on main; the user approves
 each commit message, then commits. Branches only for the task pipeline and for rule or process
 changes. Example-run state: `examples/queue.md` *Next up*.
 

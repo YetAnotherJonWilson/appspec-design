@@ -8015,3 +8015,32 @@ own address and the browser's back from it, which § 7 does not rule, to § 3 it
 address per open app as the working default. `src/utils/`, `src/config/` and `src/shared/`,
 on no item of § 2, added as item 12. No old test names these files beyond the three under
 `tests/state/`, already item 2's. Item 9 settled.
+
+## 2026-11-04 — § 2 item 10: the old tests gathered and swept
+
+Item 10 of § 2, the old builder's tests, 45 test files and 2 fixtures under `tests/` and
+`e2e/`. Five carry with their code: the sign-in client's callback checks as is (item 1); the
+record service's, reworked with its three changes (item 2); LexiStats's and the Inlay lookup's
+as is (item 4); the name-collision test with the lifted functions, reworked under § 3 item 8,
+its jsdom marker dropped (item 6). Fourteen leave with theirs: the header and login dialog
+tests (item 1), the save controller and three state tests (item 2), the Inlay picker test
+(item 4), the six panel tests (item 6), the smoke test (item 7). The sweep found 26 on no
+item: four follow item 12's code (the environment switch, id maker, HTML escaper and case
+helpers); 22 belong to the excluded generator and renderer, among them two that test the
+generator's compiler, and go to roadmap C12 with the two fixtures they alone use. No shared
+helper or setup file; jsdom per file; the Vitest config one include pattern. Item 10 settled.
+
+## 2026-11-04 (later) — § 2 item 12: utilities, config and shared code; § 2 settled
+
+Item 12 of § 2, the three folders item 9 found on no item, checked by caller. The case helpers
+(`src/utils/text.ts`): carry, called by the lifted name-collision functions, so they go with
+them to § 3 item 8; test follows. The id maker: leave, the engine owning every id in the
+document and the second function building a createdAt field in the old record-type shape; test
+leaves. The HTML escaper: leave, every caller left under items 1, 5 and 6 or in the generator,
+and item 7's builder having no HTML-string templates; test leaves. The environment switch
+(`src/config/environment.ts`): carry with the sign-in client, its only caller; the scope and
+app name change; whether its three env-file hosting overrides stay is § 3 item 9's; its test
+follows. The scope constants (`src/shared/scopes.ts`): carry as item 1 said, naming the
+builder's record types, each settled where its record is (§ 3 item 5, § 7 item 7); the
+generator's scope builder goes to roadmap C12. With item 12 every item of § 2 is ruled; § 2
+settled 2026-11-04.
