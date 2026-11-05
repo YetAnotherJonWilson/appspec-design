@@ -986,21 +986,29 @@ preview; the carry question for all of it is asked under roadmap C12 when that w
 a person sees of it is § 1 item 11; what an Inlay component declares is roadmap C5); the March
 2026 mockups — Appendix A.
 
-## 3. Architecture — `not started`
+## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day)
 
 How thin the UI is over the engine (`../appspec-wizard`), what the engine exposes to it,
 whether the browser talks to a server or runs the engine locally, how sessions are saved.
 
-**Scope list, drafted 2026-09-19; accepted as drafted by the user the same day, to be amended when the topic starts.** Every item _not discussed_
-unless marked.
+**Scope list, drafted 2026-09-19; accepted as drafted by the user the same day; amended
+item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendments complete.** Every item _not discussed_ unless marked.
 
 1. Where the engine runs: in the browser, or on a server the browser talks to. (The engine is
    plain TypeScript with no DOM and no network; the old builder ships as a Cloudflare worker.)
 2. What the engine exposes to the UI: the next question, an answer in, the snapshot, the
-   incomplete list behind the Generate gate, walls, the out-of-loop events, and taking an
+   incomplete list behind the Generate gate, the out-of-loop events, and taking an
    answer back (§ 1 item 15's Back; the flow has no retract event today, and how far back a
-   card's Back reaches before it is § 1 item 17's pause-and-edit is decided here). _Outline_: today's
-   interface is one question out, one answer in (`builder/README.md`); the snapshot is the
+   card's Back reaches before it is § 1 item 17's pause-and-edit is decided here). Amended
+   2026-11-05. _Outline_: the engine's loop is one question out, one answer in, the document
+   evolving (`builder/README.md`). The plan names two drivers over it, the headless one and the
+   browser UI; the headless driver session exists (`../appspec-wizard/src/driver/`) and already
+   holds the whole session, keeps a transcript, leaves the session intact when an answer is
+   refused, saves and reloads it as one JSON value, and reports how a session ended. This item
+   decides whether the UI talks to the engine through that same session, built for testing, or
+   wraps the engine on its own. A wall, the driver's ending for no legal answer, no question
+   applying or an incomplete document, is a tester's outcome: in the wizard it reaches the UI
+   as an error for § 1 item 13's failure strip, never as an ending. The snapshot is the
    document plus the session ledger plus the worklist.
 3. Working from an AppSpec edited by hand, in the manual workflow or applied as text from
    the advanced panel (§ 1 item 8): the engine must find the next question from the
@@ -1008,6 +1016,11 @@ unless marked.
    needs; whether an edit counts as an answer; what happens to items derived from a changed one
    — re-ask, re-derive, or mark incomplete, the first answer included (§ 1 item 17); what the
    gate offers for an item left pointing at a deleted one (§ 1 item 18 names the four cases).
+   Amended 2026-11-05: also an edit through the inline forms or the data type's form, and a
+   deletion (§ 1 items 16 to 18): what the engine does with items derived from the changed one;
+   what it reports before a deletion so the confirm can name what will be left incomplete (the
+   idea of the old reference finder, § 2 item 9); and how it marks the dangling cases § 1
+   item 18 lists, a component realized by a deleted Inlay record among them (§ 2 item 4).
 4. How the UI holds state: whether the engine snapshot is the only source and the map is
    drawn from the document each time, or the UI keeps its own copy.
 5. Sessions: what is saved (the AppSpec alone, or the snapshot with its ledger), where (local
@@ -1016,13 +1029,22 @@ unless marked.
    Reload or Overwrite choice); this item owns the mechanism. Data side of § 2 item 9
    (2026-11-03): a document saved by an older version of the wizard, whether it is upgraded on
    open or refused as § 1 item 13 refuses a newer one; the old builder upgraded on load.
+   Amended 2026-11-05, out of § 2 items 2 and 12: what the local-storage copy holds and whether
+   it goes stale, the old builder keeping the whole state under one key for 30 days; whether a
+   signed-in person keeps a local copy beside the repo record; and the record type the sign-in
+   scope names for the AppSpec record, the arrangement record's being § 7 item 7's.
 6. The network services the UI needs and how it reaches them: PDS sign-in, lexicon lookup and
    publishing, Inlay component lookup, composite definition fetching. The lexicon search card
    and the Inlay search (§ 1 item 15) are the UI's consumers of the lookups. _Outline_: all stubbed
    with fixtures in the engine's first version. Data side of § 2 item 4 (2026-11-01): the
    worker's publish route must verify that the caller is signed in and that every name it is
    asked to publish sits under the caller's own username segment; the mechanism is decided here.
-7. Generation: how the UI asks for it and receives the result. § 1 item 11 owns what is seen.
+7. Generation: the boundary between the UI and the generator, which roadmap C12 owns with its
+   deploy service (amended 2026-11-05). How the UI asks, with § 1 item 11's description and
+   author; how progress arrives step by step; how a failure partway is reported so Retry resumes
+   from the failed step, with lexicons already published known (§ 1 item 13); and how the UI
+   asks for the comparison that warns of breaking records already written. § 1 item 11 owns
+   what is seen; where the generator runs and what it does are C12's.
 8. Payload validation at the engine boundary: the driver accepts wrong-shaped answers silently
    today (`notes/big-picture.md` § 4.3). Data side of § 2 item 5 (2026-11-02): what counts as
    a duplicate name, which kinds share a namespace and whether case or spacing tells two names
@@ -1031,7 +1053,11 @@ unless marked.
    two pure name-collision functions, carried as code, lifted; their renaming rule, the
    namespace's second-to-last segment as a prefix, and the old record-type shape they read are
    both for this item to keep or change; the two case helpers they call come with them
-   (§ 2 item 12, 2026-11-04).
+   (§ 2 item 12, 2026-11-04). Amended 2026-11-05: also the whole document applied from the
+   advanced panel, § 1 item 8 listing every error with its path in the document, whether by the
+   same validator or another and whether shape alone or the linkage too; and the reason a
+   refusal carries, since § 1 item 13's failure strip and the forms list's under-the-box note
+   show the reason as returned.
 9. Hosting and deployment of the wizard itself. Data side of § 2 item 9 (2026-11-03): the
    builder's own address and what the browser's back does from the builder, § 7 ruling the
    page's and viewer mode's addresses only; a workable default is one address per open app,
@@ -1039,8 +1065,10 @@ unless marked.
    environment switch keeps its three env-file overrides for hosting the client-metadata
    document away from the page's origin, or the origin alone serves.
 
-Excluded: which question comes next — `notes/wizard-flow.md`; the generator's internals —
-roadmap C4, later; how the AppSpec records layouts — roadmap C9.
+Excluded: which question comes next — `notes/wizard-flow.md`; the generator's internals and
+its deploy service — roadmap C12 (C4 until 2026-11-05); how the AppSpec records layouts —
+roadmap C9; how the personal page loads an app's bundle and the session it hands it — § 7
+item 7 and roadmap C11.
 
 ## 4. Design decisions — `not started`
 

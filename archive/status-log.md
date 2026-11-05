@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-05 — § 3 opened: the scope list amended item by item
+
+§ 3 of `builder/ui-spec.md`, architecture, opened. Its scope list, accepted as drafted 2026-09-19,
+was checked against everything §§ 1, 2 and 7 and the roadmap sent it since, and amended with the
+user one item at a time, each proposed and accepted: item 2 starts from the headless driver
+session that now exists, a wall reaching the UI as an error for § 1 item 13's strip, not an
+ending; item 3 covers edits through the forms and deletions, with what the engine reports before
+a delete; item 5 names the three questions § 2 items 2 and 12 sent, the local copy and the
+scope's record type; item 7 narrows to the boundary with roadmap C12, which owns the generator;
+item 8 adds the whole applied document and a refusal's reason; the excluded line now points at
+C12 and keeps the personal page's bundle loading out. Items 1, 4, 6 and 9 stand as drafted. No
+ruling made; nothing for `notes/decisions.md`. Next: rule § 3 item by item from item 1.
+
 ### 2026-11-04 (later) — § 2 item 12 ruled, § 2 settled: utilities, config and shared code
 
 § 2 item 12 of `builder/ui-spec.md`, the three folders item 9 found on no item, checked file by

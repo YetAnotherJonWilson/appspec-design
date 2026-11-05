@@ -10,19 +10,18 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-04._
+_Updated 2026-11-05._
 
-**Next action:** § 3 of `builder/ui-spec.md`, architecture, `not started`: open the topic by
-reviewing its nine-item scope list (accepted as drafted 2026-09-19) and amending it, then rule
-item by item. Items 5, 6, 8 and 9 already hold data sides sent from § 2.
-§ 2 `settled` 2026-11-04, every item ruled; item 12 (2026-11-04) sent the generator's scope
-builder to roadmap C12.
+**Next action:** § 3 of `builder/ui-spec.md`, architecture, `in progress` (opened 2026-11-05):
+the scope list's amendments are complete (items 2, 3, 5, 7 and 8 and the excluded line, all
+2026-11-05); rule item by item, starting at item 1, where the engine runs.
+§ 2 `settled` 2026-11-04, every item ruled.
 § 2's header and the head of `notes/decisions.md` carry the two standing rules from item 4.
-§§ 3 to 5 `not started`; § 7 settled 2026-10-30.
+§§ 4 and 5 `not started`; § 7 settled 2026-10-30.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
 no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
-`notes/decisions.md` (the two entry bodies for items 10 and 12) and this file. Work goes on main; the user approves
+`builder/ui-spec.md` (§ 3 items 2, 3, 5, 7 and 8) and this file. Work goes on main; the user approves
 each commit message, then commits. Branches only for the task pipeline and for rule or process
 changes. Example-run state: `examples/queue.md` *Next up*.
 
