@@ -444,9 +444,9 @@ A question is a run of small cards, one step per card, with a step counter
 read). When a step needs a list or a form the card widens; it stays a card (scenario B: the
 realization menu with a filter, then slot filling). The card never points the person at the
 column's inline form. Every card has a Back that returns to the previous card with its answer
-shown, so a wrong recent answer is corrected in place. Open, for topic 3: what the engine does
-when an answer is taken back (the flow has no retract event today), and how far back Back reaches
-before it becomes item 17's pause-and-edit.
+shown, so a wrong recent answer is corrected in place. What the engine does when an answer is
+taken back, and how far Back reaches before it becomes item 17's pause-and-edit, is § 3 item 2
+(ruled 2026-11-07): a stack of snapshots through the cards of the current run, no retract event.
 
 Shown with a question when the template has one: a guidance hint under the prompt (the card's
 "why" line as drawn); a disclosure after an answer (the enum removal value, the collaboration
@@ -986,7 +986,7 @@ preview; the carry question for all of it is asked under roadmap C12 when that w
 a person sees of it is § 1 item 11; what an Inlay component declares is roadmap C5); the March
 2026 mockups — Appendix A.
 
-## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06)
+## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; item 2 2026-11-07)
 
 How thin the UI is over the engine (`../appspec-wizard`), what the engine exposes to it,
 whether the browser talks to a server or runs the engine locally, how sessions are saved.
@@ -1013,18 +1013,58 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    an open tab only on reload, the cross-version case being item 5's. No data side.
 2. What the engine exposes to the UI: the next question, an answer in, the snapshot, the
    incomplete list behind the Generate gate, the out-of-loop events, and taking an
-   answer back (§ 1 item 15's Back; the flow has no retract event today, and how far back a
-   card's Back reaches before it is § 1 item 17's pause-and-edit is decided here). Amended
-   2026-11-05. _Outline_: the engine's loop is one question out, one answer in, the document
-   evolving (`builder/README.md`). The plan names two drivers over it, the headless one and the
-   browser UI; the headless driver session exists (`../appspec-wizard/src/driver/`) and already
-   holds the whole session, keeps a transcript, leaves the session intact when an answer is
-   refused, saves and reloads it as one JSON value, and reports how a session ended. This item
-   decides whether the UI talks to the engine through that same session, built for testing, or
-   wraps the engine on its own. A wall, the driver's ending for no legal answer, no question
-   applying or an incomplete document, is a tester's outcome: in the wizard it reaches the UI
-   as an error for § 1 item 13's failure strip, never as an ending. The snapshot is the
-   document plus the session ledger plus the worklist.
+   answer back (§ 1 item 15's Back). Amended 2026-11-05. Ruled 2026-11-07, in four parts.
+   _The browser session._ The UI wraps the engine with a browser session of its own, written for
+   the builder. It carries the one thing worth taking from the headless driver
+   (`../appspec-wizard/src/driver/`), the guard that copies the engine's state before a step and
+   restores it on a throw, since the engine has no transaction and a refused answer must never
+   corrupt the document. That is a few lines, copied; nothing else is shared. The driver is an
+   instrument of the design phase, a scripted or agent-driven supplier reporting walls as data,
+   and the builder has no such supplier; the engine's surface is the contract both sit on, and
+   the driver stays in the package for the design repo's use without reaching a visitor, since
+   the bundle takes only what the page imports. The browser session keeps no transcript: the
+   driver's is evidence for a wall report, which the builder never writes; the Back stack holds
+   what Back needs, and a history for an activity log or a bug report is a later § 6 item.
+   _What the engine exposes._ The next question as presented, title, prompt, hint, response
+   mode, choices with their group headers and the proposed default; an answer in, a refusal
+   returned as accepted-or-not plus the reason, which § 1 item 13's failure strip shows; the
+   snapshot, the document plus the session ledger plus the worklist, from which the UI draws
+   the map (item 4 decides whether it keeps a copy); the holes list behind the Generate gate;
+   the five out-of-loop events, new line of thought, request generation, revisit a data type's
+   fields, revisit a read, combine two components; emit with the author, where item 7's
+   generation boundary begins; save and load of the snapshot as plain JSON, which item 5's
+   session mechanism builds on. Data side, an engine change: the holes list is prose strings
+   today ("app metadata is unset (T1)"); § 1 item 6's list shows each incomplete item with
+   detail and lets the person click through to it, so the engine must return each hole as a
+   record naming the item and what is missing.
+   _No ending._ The driver closes a session on emit, on a wall or on abandon and refuses every
+   step after; the browser session never closes. Each outcome is already something else in the
+   wizard: no legal answer is Skip for now or pause-and-edit; an incomplete document is the
+   Generate gate's list; nothing left to ask is normal quiet, no card up and the person working
+   the map; abandoned is closing the app. An engine throw, on producing the next question or on
+   taking an answer, is the guard restoring the copy and the failure strip giving the reason,
+   Next becoming Retry (§ 1 item 13), never an ending. Emit does not close the session; the
+   person keeps editing after Generate and generates again (§ 1 item 11).
+   _Back._ A stack of snapshots, not a flow event. Before each card is answered the session
+   pushes an entry, the engine's snapshot as it stood, and adds the answer as given once
+   accepted. Back pops the entry and loads that snapshot, which puts the question back on the
+   floor, and the card shows the stored answer. No retract event enters the flow and no
+   template needs an inverse. Back reaches through the cards of the current run only. A run
+   begins when the dialog starts or resumes and ends at anything done outside a card: an edit
+   in an inline form or the diagram, a deletion, an event raised from the map, a reload. Each
+   empties the stack, and from there the way back is § 1 item 17's pause-and-edit. A pause with
+   no edit does not end the run; Resume picks up with the stack intact. Skip for now is a card
+   step like an answer, so Back steps over a skip. The stack lives in memory only and is no
+   part of what item 5 saves. Each entry is a full copy of the snapshot: the guard makes that
+   copy before every step anyway, the engine records nothing of what it changed, so a lighter
+   history would mean computing a reverse patch over the whole snapshot and a new place for
+   Back to leave the document silently wrong, and an AppSpec is kilobytes over a run of tens of
+   cards that empties at every boundary. Deferred, not rejected: patches behind the same
+   push-and-pop interface, if a saved or unbounded history ever comes (§ 1 item 19, § 6).
+   Rejected: splitting the driver into a shared session core under both drivers, since the
+   builder has no use for the driver and sharing buys nothing; using the driver session
+   unchanged, its endings being a tester's; the bare engine with no guard, where one refused
+   answer corrupts the document; a retract event in the flow.
 3. Working from an AppSpec edited by hand, in the manual workflow or applied as text from
    the advanced panel (§ 1 item 8): the engine must find the next question from the
    document alone (§ 1 item 16). Open: whether it also has to tell the UI what a manual edit

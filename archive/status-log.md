@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-07 — § 3 item 2 ruled: the browser session, the engine's surface, Back
+
+§ 3 item 2 of `builder/ui-spec.md`, what the engine exposes and whether the UI uses the headless
+driver session, laid out in four parts and ruled by the user one part at a time: the UI wraps
+the engine with its own browser session, copying only the driver's restore-on-throw guard, no
+transcript, the split of the driver into a shared core withdrawn once the user noted the builder
+has no use for the driver; the exposed surface settled, with one data side, the holes list to
+become records naming the item and what is missing; the browser session has no ending; Back is a
+stack of full snapshots through the cards of the current run, no retract event, patches deferred.
+Propagated: the ruling into item 2; § 1 item 15's open line now points at it; an entry in
+`notes/decisions.md`. Next: § 3 item 3.
+
 ### 2026-11-06 — § 3 item 1 ruled: the engine runs in the browser
 
 § 3 item 1 of `builder/ui-spec.md`, where the engine runs, laid out with the trade-offs each

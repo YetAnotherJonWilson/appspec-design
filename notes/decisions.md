@@ -197,6 +197,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-04 — § 2 item 10: the old tests gathered; five carry with their code (sign-in callback, record service, LexiStats, Inlay lookup, name collision), fourteen leave with theirs; of the 26 on no item, four follow item 12 and 22 plus the two fixtures go to roadmap C12 with the generator and renderer
 - 2026-11-04 (later) — § 2 item 12: the case helpers carried with the lifted name-collision functions, the environment switch and scope constants with the sign-in client; the id maker and HTML escaper left, the engine owning ids and the builder having no HTML strings; the generator's scope builder to roadmap C12; § 2 settled
 - 2026-11-06 — § 3 item 1: the engine runs in the browser; the worker keeps its three routes and no engine route; lookups are the UI's calls
+- 2026-11-07 — § 3 item 2: the UI wraps the engine with its own browser session, the driver's guard copied and nothing else shared; the exposed surface settled, holes to become records; no ending; Back is a stack of snapshots through the current run, no retract event
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8062,3 +8063,25 @@ the offline rulings reopened and the not-signed-in person's document sent up; an
 third driver with nothing to use it. Cost accepted: the engine ships to every visitor, and an
 update reaches an open tab only on reload, the cross-version case being § 3 item 5's. No data
 side.
+
+## 2026-11-07 — § 3 item 2: the browser session, the engine's surface, no ending, Back as a stack
+
+Item 2 of § 3, what the engine exposes to the UI and whether the UI talks through the headless
+driver session or wraps the engine itself. Ruled in four parts. The UI wraps the engine with a
+browser session of its own, written for the builder, carrying only the driver's guard (copy the
+state before a step, restore on a throw) as a few copied lines; the driver is a design-phase
+instrument with a scripted or agent supplier, the builder has no such supplier, the engine's
+surface is the contract both sit on, and the browser session keeps no transcript. The surface:
+the next question as presented, an answer in with a refusal returned as accepted-or-not plus
+the reason, the snapshot (document, session ledger, worklist), the holes list, the five events,
+emit with the author, save and load as plain JSON; data side, the holes must become records
+naming the item and what is missing, since § 1 item 6's list is clickable. The browser session
+has no ending: each driver outcome is already Skip for now or pause-and-edit, the Generate
+gate's list, normal quiet, or closing the app; a throw is the guard plus the failure strip; emit
+does not close the session. Back is a stack of snapshots pushed before each card, popped to put
+the question back on the floor with its stored answer; it reaches through the current run only,
+a run ending at anything done outside a card and surviving a pause with no edit; memory only,
+full copies, patches deferred behind the same interface. Withdrawn in discussion: splitting the
+driver into a shared session core, once the user noted the builder has no use for the driver.
+Rejected: the driver session unchanged; the bare engine with no guard; a retract event in the
+flow.
