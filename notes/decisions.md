@@ -200,6 +200,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-07 — § 3 item 2: the UI wraps the engine with its own browser session, the driver's guard copied and nothing else shared; the exposed surface settled, holes to become records; no ending; Back is a stack of snapshots through the current run, no retract event
 - 2026-11-07 (later) — § 3 item 3: every outside change reaches the engine as the whole document through one door; nothing below a changed item is touched, the engine re-asks about the changed item only; the engine performs deletions with a preview; one incomplete list, dangling references legal in the working document; the advanced panel is a by-id diff
 - 2026-11-07 (third) — § 3 item 4: the engine's snapshot is the only source; the UI redraws the map from it after every step and keeps no copy of the document, only selection, open-form draft, drag, device toggle, scroll and the Back stack
+- 2026-11-07 (fourth) — § 3 item 5: the whole snapshot is saved, document and bookkeeping under separate fields; repo only when signed in, local storage only otherwise, no expiry; the put request's content-hash check; earlier versions upgraded on open by schema version; old-builder records not read, the old builder stays up
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8131,3 +8132,24 @@ device toggle, scroll, the Back stack. A form's draft becomes a document only at
 latest snapshot with the one change applied, handed in through item 3's door and discarded.
 Rejected: a UI-owned model with the engine fed from it, partial by construction since the
 ledger and worklist live in the engine. No data side.
+
+## 2026-11-07 (fourth) — § 3 item 5: sessions
+
+Item 5 of § 3, what is saved, where, and the version check. Ruled in six parts. What is saved:
+the engine's whole snapshot, document, ledger, worklist and outstanding question, as one record,
+the document under a field of its own and the bookkeeping under another so a reader wanting only
+the app never learns the bookkeeping's shape; the ledger keeps declined questions declined on
+reopen, the outstanding question lets a paused dialog resume; the Back stack is not saved.
+Where: the repo only for a signed-in person, no local copy, the leave-page prompt guarding the
+in-flight window; one app in local storage for a person not signed in, with no expiry, since
+§ 1 item 2's returning-visitor card already names it. The version check: the atproto put
+request's content-hash swap, the session sending the hash it last loaded or saved; a refusal is
+"Changed elsewhere". An earlier version's document: upgraded on open by a schema version number
+carried from the first version, one rewriting step per schema change, the engine owning the
+steps; what an old document cannot supply is left missing for the incomplete list and the sweep;
+refusal only for a newer version. The old builder's records: not read, being the old wizard's
+state and not an AppSpec; the old builder stays up for them, conversion separate and unpromised.
+The record type: one of the wizard's own, apart from the arrangement record; the name is the
+build's. Rejected: the document alone; a local copy beside the repo record; a compare-then-write
+check of the wizard's own; refusing earlier versions; opening old-builder records. Data side at
+roadmap C4.

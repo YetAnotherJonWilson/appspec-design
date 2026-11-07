@@ -151,6 +151,10 @@ worked when § 3's tasks are drafted):
   forgetting rule under *Two layers*; the dangling cases and the remove-or-fix-by-hand card at
   T19. `schema/v0.md`: a working document may carry a reference to a deleted item; the finished
   AppSpec may not.
+- § 3 item 5 (2026-11-07): the saved record's shape, the document under one field and the
+  engine's bookkeeping under another, with a schema version number from the first version; the
+  engine's load upgrades an earlier version's document step by step, mapping what it can and
+  leaving the rest for the incomplete list. `schema/v0.md`: the version number.
 
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
 redesigned App Wizard, then run **new** example apps through the real implementation and feed

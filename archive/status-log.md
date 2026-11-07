@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-07 (fourth) — § 3 item 5 ruled: sessions
+
+§ 3 item 5 of `builder/ui-spec.md`, sessions, ruled in six parts: the whole snapshot is saved,
+document and bookkeeping under separate fields; repo only when signed in, local storage only
+otherwise, no expiry; the put request's content-hash check for "Changed elsewhere"; an earlier
+version's document upgraded on open by schema version, with what it cannot supply left for the
+incomplete list; old-builder records not read, the old builder staying up for them, at the
+user's caveat that upgrading could prove hard; one record type of the wizard's own. Propagated:
+the ruling into item 5; § 1 item 10's and § 2 items 2 and 9's cross-references closed; the data
+side at roadmap C4; an entry in `notes/decisions.md`. Next: § 3 item 6, the network services.
+
 ### 2026-11-07 (third) — § 3 item 4 ruled: the snapshot is the only source
 
 § 3 item 4 of `builder/ui-spec.md`, how the UI holds state: the engine's snapshot is the only

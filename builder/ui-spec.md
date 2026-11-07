@@ -292,7 +292,8 @@ flashes and vanishes, which is the old builder's button; the reason on hover; th
 inline, or truncated, in the header. The pattern is Google Docs' and its peers': a fixed short
 status in the header, the long reason one click away. What the record holds (the document
 alone, or with the ledger and worklist), where else a copy lives, and how the version check is
-done are § 3 item 5. Not drawn.
+done are § 3 item 5 (ruled 2026-11-07: the whole snapshot, the repo only, the put request's
+content-hash check). Not drawn.
 
 **11. After Generate — ruled.** The button is ruled (item 4). Clicking it when enabled opens a
 modal, the generate dialog, in the manner of the old builder's confirm. It asks the old builder's
@@ -672,8 +673,8 @@ decide its parts.
    carry the idea only. It serves two ruled things, the app of a person who continued without
    signing in and the returning visitor's app, which sign-in moves to the repo and clears
    (§ 1 item 2; the mark "Saved in this browser", § 1 item 10); the old code keeps the whole
-   state under one key and marks it stale after 30 days; what is stored, and whether a signed-in
-   person also keeps a copy, are § 3 item 5's. Dirty detection (the content hash against a
+   state under one key and marks it stale after 30 days; § 3 item 5 (2026-11-07) stores the
+   snapshot with no expiry, and a signed-in person keeps no copy. Dirty detection (the content hash against a
    snapshot of the last PDS save, in the old state model): leave it. Under automatic saving
    there is no unsaved state to warn about, and the one check that remains, another session's
    change, is made against the repo, not against local content; the idea is replaced, not
@@ -875,7 +876,7 @@ decide its parts.
    having answers or none. Its migrations, upgrading older saved shapes on load, are dead as
    written, every one for a shape the AppSpec never had; the idea, opening a document from an
    older version, which § 1 item 13 does not rule (it refuses a newer one), is sent to § 3
-   item 5. The operations (`operations/`, four files): leave, code and idea. Each is edit,
+   item 5 (ruled 2026-11-07: upgraded on open by schema version; old-builder records not read). The operations (`operations/`, four files): leave, code and idea. Each is edit,
    delete, open-dialog and submit over the fixed edit forms item 5 left, mutating the old state
    and re-rendering the old step; in the new builder every change is an answer to the engine or
    an edit in the inline forms and the data type's form (§ 1 items 16 and 17), and what follows
@@ -988,7 +989,7 @@ preview; the carry question for all of it is asked under roadmap C12 when that w
 a person sees of it is § 1 item 11; what an Inlay component declares is roadmap C5); the March
 2026 mockups — Appendix A.
 
-## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 to 4 2026-11-07)
+## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 to 5 2026-11-07)
 
 How thin the UI is over the engine (`../appspec-wizard`), what the engine exposes to it,
 whether the browser talks to a server or runs the engine locally, how sessions are saved.
@@ -1172,6 +1173,47 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    it goes stale, the old builder keeping the whole state under one key for 30 days; whether a
    signed-in person keeps a local copy beside the repo record; and the record type the sign-in
    scope names for the AppSpec record, the arrangement record's being § 7 item 7's.
+   Ruled 2026-11-07, in six parts.
+   _What is saved._ The engine's whole snapshot, the document plus the session ledger, the
+   worklist and the outstanding question, as one record. The document sits under a field of its
+   own and the engine's bookkeeping under another, so a reader that wants only the app, the
+   arrangement record of § 7 item 7 points at this record, takes the one field and never learns
+   the bookkeeping's shape, which can then change without touching anyone but the builder. The
+   ledger is what keeps a skipped or declined question from returning on reopen; the
+   outstanding question is what lets a paused dialog resume after a reload (§ 1 item 17). The
+   Back stack is not saved (item 2). Export stays the document alone (§ 1 item 9).
+   _Where._ A signed-in person's app lives in the repo only, with no copy in local storage: a
+   second copy would be a third document to reconcile and would bring back the old builder's
+   "unsaved changes" warning § 1 item 2 rejected. The cost is the window § 1 item 13 names, a
+   save in flight or refused when the tab is closed, which the leave-page prompt guards. A
+   person not signed in keeps one app in local storage, the same snapshot under one key, beside
+   the builder tour's flag (§ 7 item 18); sign-in moves it to the repo and clears it (§ 1 item
+   2). No expiry: the old builder's 30 days guarded against surprising a visitor with a stale
+   project, and § 1 item 2's returning-visitor card already names the saved app and offers to
+   keep it or not; discarding work silently is worse than showing it.
+   _The version check._ The atproto put request takes the content hash of the record it
+   expects to replace and refuses the write if the record has changed. The session keeps the
+   hash of the record it last loaded or saved and sends it with every save; a refusal is
+   "Changed elsewhere" (§ 1 item 10), Reload fetches the record and Overwrite saves without
+   the hash. One request, no read-before-write, nothing of the wizard's own.
+   _A document from an earlier version of this builder._ The engine upgrades it on open. The
+   record carries a schema version number from the first version, and every schema change ships
+   with a step that rewrites the previous shape, so the chain of steps is the migration; the
+   engine owns the steps because it owns the shape. A change that needs information the old
+   document does not hold maps what it can and leaves the rest missing, which item 3's
+   incomplete list reports and the sweep asks for: the person sees a few questions come back,
+   not a refusal. Refusal stays for a document the engine cannot read at all, which with a
+   version number means a newer one, § 1 item 13's case.
+   _The old builder's records._ The new builder reads none of them. They hold the old wizard's
+   whole state, not an AppSpec, and § 2 item 9 ruled their migrations dead; the old builder stays
+   up and keeps serving its own records. Converting one is separate work, not promised.
+   _The record type._ One record type of the wizard's own lexicon for the working app, apart
+   from the arrangement record (§ 7 item 7) and from anything a generated app writes; the
+   sign-in scope names both. The name is the build's.
+   Rejected: saving the document alone; a local copy beside the repo record; a compare-then-write
+   check of the wizard's own; refusing a document from an earlier version; the new builder
+   opening old-builder records. Data side, listed at roadmap C4: the record's shape and the
+   schema version number; the engine's load upgrading by version.
 6. The network services the UI needs and how it reaches them: PDS sign-in, lexicon lookup and
    publishing, Inlay component lookup, composite definition fetching. The lexicon search card
    and the Inlay search (§ 1 item 15) are the UI's consumers of the lookups. _Outline_: all stubbed
