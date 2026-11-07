@@ -198,6 +198,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-04 (later) — § 2 item 12: the case helpers carried with the lifted name-collision functions, the environment switch and scope constants with the sign-in client; the id maker and HTML escaper left, the engine owning ids and the builder having no HTML strings; the generator's scope builder to roadmap C12; § 2 settled
 - 2026-11-06 — § 3 item 1: the engine runs in the browser; the worker keeps its three routes and no engine route; lookups are the UI's calls
 - 2026-11-07 — § 3 item 2: the UI wraps the engine with its own browser session, the driver's guard copied and nothing else shared; the exposed surface settled, holes to become records; no ending; Back is a stack of snapshots through the current run, no retract event
+- 2026-11-07 (later) — § 3 item 3: every outside change reaches the engine as the whole document through one door; nothing below a changed item is touched, the engine re-asks about the changed item only; the engine performs deletions with a preview; one incomplete list, dangling references legal in the working document; the advanced panel is a by-id diff
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8085,3 +8086,32 @@ full copies, patches deferred behind the same interface. Withdrawn in discussion
 driver into a shared session core, once the user noted the builder has no use for the driver.
 Rejected: the driver session unchanged; the bare engine with no guard; a retract event in the
 flow.
+
+## 2026-11-07 (later) — § 3 item 3: hand edits reach the engine through one door; nothing below a changed item is touched; one incomplete list
+
+Item 3 of § 3, what the engine does with an AppSpec edited by hand, through the inline forms,
+the diagram, the data type's form or the advanced panel, and with a deletion. Ruled in five
+parts. One door: every change made outside a card reaches the engine as the document as it now
+stands; the engine validates it, swaps it in, drops in-flight session state naming a gone item,
+and runs its sweep, which reads the document plus the asked ledger and so meets § 1 item 16
+with no second mechanism; an edit never counts as an answer. Below a changed item, nothing: the
+items below are the person's own later answers, not derivations, so nothing is re-derived and
+the chain is not re-asked; the engine forgets only the questions asked about the edited item,
+and the sweep re-asks what the document now leaves open about it, a reworded answer-to-nothing
+being classified again and a reworded answer with requirements asking nothing; a person who
+wants the chain redone deletes below. Deletion: the engine performs it, with § 1 item 18's two
+cascade rules, forgets the questions asked about the items that pointed at the deleted one, and
+answers the confirm's question by running the deletion on a copy and returning the new holes,
+the old reference finder's idea delivered through the incomplete list. One incomplete list,
+computed by the engine as records: the emit blockers, the gate's three cases, and § 1 item 18's
+dangling cases; the validator accepts a reference to a deleted item in the working document,
+emit alone refuses it; the deleted-Inlay-record case is the UI's lookup's and is added on the
+UI side; the gate's card for a dangling item offers remove or fix by hand. The advanced panel:
+apply goes through the same door as a by-id diff, changed items as edits, missing ones as
+deletions, with no rules of its own; removing the first answer makes the sweep ask the opening
+question again; a paused dialog's outstanding question returns on Resume if its item still
+exists. Rejected: a typed edit operation per field; the UI deciding which question an edit
+calls for; re-asking or re-deriving below an edit; marking the items below incomplete; a
+cascade on delete; a reference finder of its own; refusing a dangling reference at validation;
+the UI computing incompleteness; a rule set of the panel's own. Data side listed at roadmap
+C4.

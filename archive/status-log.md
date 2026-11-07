@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-07 (later) — § 3 item 3 ruled: hand edits, deletion, one incomplete list
+
+§ 3 item 3 of `builder/ui-spec.md`, what the engine does with an AppSpec edited by hand and
+with a deletion, laid out in five parts and ruled by the user one part at a time: every change
+made outside a card reaches the engine as the whole document through one door, and an edit is
+never an answer; nothing below a changed item is touched, the engine re-asking only about the
+changed item; the engine performs deletions with § 1 item 18's cascade rules and a preview of
+the new holes for the confirm; one incomplete list of records, with dangling references legal
+in the working document and refused at emit alone; the advanced panel's apply is a by-id diff
+into edits and deletions. Propagated: the ruling into item 3; § 1 items 16 to 18 now point at
+it; § 3 item 8's data side; a list at roadmap C4 of what the flow, the schema and the engine
+must gain from § 3's rulings, holding item 2's and item 3's data sides; an entry in
+`notes/decisions.md`. The flow doc and schema lag item 3 knowingly, by that list. Next: § 3
+item 4.
+
 ### 2026-11-07 — § 3 item 2 ruled: the browser session, the engine's surface, Back
 
 § 3 item 2 of `builder/ui-spec.md`, what the engine exposes and whether the UI uses the headless

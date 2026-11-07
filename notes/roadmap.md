@@ -136,6 +136,22 @@ guided/incremental rebuild process; C4 is about getting a working implementation
 (the browser UI) is being specified with the user in `builder/ui-spec.md` (begun 2026-09-12);
 tasks are drafted from its settled sections only.
 
+**What the flow, the schema and the engine must gain from § 3's rulings** (opened 2026-11-07;
+worked when § 3's tasks are drafted):
+
+- § 3 item 2 (2026-11-07): the engine's holes become records naming the item and what is
+  missing, not prose strings.
+- § 3 item 3 (2026-11-07): the engine gains one public door that takes the document as it now
+  stands, validates it, drops in-flight session state naming a gone item, and runs the sweep;
+  the sweep made public; the forgetting rule, an edit clears the ledger entries for the edited
+  item, a deletion those of the items that pointed at it; the deletion as an engine operation
+  with § 1 item 18's two cascade rules and a preview that returns the new holes; the incomplete
+  list widened to the gate's three cases and § 1 item 18's dangling cases; the advanced panel's
+  apply as a by-id diff into edits and deletions. `notes/wizard-flow.md`: the resync and the
+  forgetting rule under *Two layers*; the dangling cases and the remove-or-fix-by-hand card at
+  T19. `schema/v0.md`: a working document may carry a reference to a deleted item; the finished
+  AppSpec may not.
+
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
 redesigned App Wizard, then run **new** example apps through the real implementation and feed
 what breaks or chafes back into the schema and templates. This would change the design method

@@ -489,8 +489,9 @@ the manual workflow does not do is draw a data connection by hand (rejected belo
 switch at any time on the same AppSpec; the header names the current workflow, with Resume beside
 it when paused and "Switch to dialog workflow" beside it when manual. Switching back to the
 dialog, the wizard picks up from the AppSpec as it stands. → The engine must be able to work out
-what to ask next from the AppSpec alone, since it may have been edited by hand. Open, for topic 3:
-whether the engine also has to tell the UI what a manual edit needs. Rejected: a drawer sliding in for forms; re-hosting the
+what to ask next from the AppSpec alone, since it may have been edited by hand. Ruled at § 3 item 3
+(2026-11-07): the UI hands in the changed document, the engine's sweep finds the next question, and
+the engine's one incomplete list tells the UI what a manual edit leaves open. Rejected: a drawer sliding in for forms; re-hosting the
 old builder's logic on the new columns as an intermediate step.
 
 ### Going back and changing
@@ -504,8 +505,8 @@ or view is edited in the diagram (item 4); a data type is edited in a form opene
 it in the diagram, never as text in place, since its fields, kinds and network lexicon need a
 form. The same forms serve the paused dialog and the manual workflow. The first answer, the
 opening question, is an answer node like any other and changes the same way; a person whose
-idea changed wholesale starts a new app from arrange mode's New app tile (item 3); it is never deleted (item 18). What the engine does with
-items derived from the changed one (re-ask, re-derive, mark incomplete) is § 3 item 3. Rejected:
+idea changed wholesale starts a new app from arrange mode's New app tile (item 3); it is never deleted (item 18). Items derived from the changed
+one stay as they are; the engine re-asks only about the changed item (§ 3 item 3, 2026-11-07). Rejected:
 the first answer as read-only.
 
 **18. Deleting an item — ruled.** Delete lives where the item is edited (item 17): a small × shown
@@ -536,8 +537,9 @@ data type nothing uses; a component whose data type or requirement is gone; a co
 child component is gone, which reads as a view with an empty slot; a menu item pointing at a
 view that is gone; and, not a deletion in the builder but the same shape (2026-11-01, out of
 § 2 item 4), a component realized by an Inlay component whose record its author has since
-deleted, which the old builder marked "Template no longer available". What the engine offers at
-each is § 3 item 3 and the flow. Rejected: a
+deleted, which the old builder marked "Template no longer available". Each is a record in the
+engine's incomplete list, and the gate's card offers remove or fix by hand (§ 3 item 3, 2026-11-07);
+the wording per case is the flow's. Rejected: a
 cascade that takes everything derived from the deleted item; a confirm that offers both; hiding
 the × on answers the engine needs (there are none as cards); dropping the first-answer
 exception. There is no undo of a deletion in v1 (item 19). Drawn in `mockups/ui-04-layout-d.html` (the ×, the
@@ -986,7 +988,7 @@ preview; the carry question for all of it is asked under roadmap C12 when that w
 a person sees of it is § 1 item 11; what an Inlay component declares is roadmap C5); the March
 2026 mockups — Appendix A.
 
-## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; item 2 2026-11-07)
+## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 and 3 2026-11-07)
 
 How thin the UI is over the engine (`../appspec-wizard`), what the engine exposes to it,
 whether the browser talks to a server or runs the engine locally, how sessions are saved.
@@ -1076,6 +1078,73 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    what it reports before a deletion so the confirm can name what will be left incomplete (the
    idea of the old reference finder, § 2 item 9); and how it marks the dangling cases § 1
    item 18 lists, a component realized by a deleted Inlay record among them (§ 2 item 4).
+   Ruled 2026-11-07, in five parts.
+   _One door._ Every change made outside a card, an inline form, the diagram, the data type's
+   form, the advanced panel's Apply, reaches the engine through one call: the document as it
+   now stands. The engine validates it (item 8), swaps it in, drops any in-flight session state
+   naming an item no longer there, and runs its sweep, the pass in which every template looks
+   at the document and queues the questions it leaves open. The sweep reads the document plus
+   the asked ledger, which is § 1 item 16's requirement met with no second mechanism; the
+   ledger stays, so a declined default stays declined. An edit never counts as an answer: an
+   answer passes through a template that writes the document, marks the ledger and queues
+   follow-ups; an edit is a direct write whose only consequence is the sweep. Rejected: a typed
+   edit operation per editable field, a template-sized surface for what the one door covers;
+   the UI working out which question an edit calls for and asking the engine to queue it, a
+   copy of the question rules the engine already holds.
+   _Below a changed item, nothing._ The items below an answer are the person's own later
+   answers, a requirement the classification's, a data type the modeling questions', a
+   component the grouping's, not derivations the engine could redo; so there is nothing to
+   re-derive, and re-asking the chain would discard structured work for a reworded sentence.
+   The engine forgets the questions it asked about the edited item only, so the sweep asks
+   again whatever the document now leaves open about that item and nothing else: a reworded
+   answer that had been classified to nothing is classified again, since the classification
+   fires on an answer with no requirements; a reworded answer with requirements asks nothing,
+   since its requirements exist. Whatever stays unfinished shows through the incomplete list
+   below, never as a mark the edit sets. A person who wants the chain redone deletes the items
+   below and lets the questions come back (§ 1 items 18 and 19). The first answer follows the
+   same rule. Which ledger entries each kind of edit clears is settled in the build (§ 5).
+   Rejected: re-asking everything below; automatic re-derivation; marking the items below
+   incomplete.
+   _Deletion._ The engine performs every deletion, since § 1 item 18's two cascade rules, an
+   answer leaves every requirement it pointed at and a requirement goes with its last answer,
+   belong with the document; everything else that pointed at the deleted item stays, with a
+   dangling reference the incomplete list reports. A deletion also makes the engine forget the
+   questions asked about the items that pointed at the deleted one, the same forgetting aimed
+   one level up: deleting a requirement's only data type brings back "what data does this
+   involve" on the requirement, deleting an answer's requirements brings back its
+   classification. Nothing below the deleted item is touched. For the confirm, the engine
+   answers one question first, what deleting this item would leave incomplete: it runs the
+   deletion on a copy and returns the incomplete entries that are new, the old reference
+   finder's idea (§ 2 item 9) delivered through the incomplete list. Rejected: a cascade below
+   (§ 1 item 18); a reference finder of its own; the UI performing the cascade rules.
+   _One incomplete list._ The engine computes one list of what is unfinished from the
+   document, the records item 2 asked for, and it feeds the Generate gate's modal (§ 1 item 6),
+   the map's incomplete marks and their hover text (§ 1 item 4); each record names the item,
+   what is missing and the fix offered. Three groups: what blocks emit today, no app name, no
+   archetype, a data type without cardinality or identity answer; the three cases the gate asks
+   about today, a requirement nothing realizes, a component on no page, a page nothing leads
+   to; and § 1 item 18's dangling cases, a data type nothing uses, a component whose
+   requirement or data type is gone, a composite with an empty slot, a menu item pointing at a
+   gone page. Consequence for item 8's validator: since § 1 item 18 keeps the pointer, a
+   working document may carry an id that resolves to nothing; the validator accepts it, the
+   list reports it, emit alone refuses it, so a valid working document and a valid finished
+   AppSpec are two bars. The one case the engine cannot see, a component realized by an Inlay
+   record its author has deleted, the UI's own lookup finds (item 6) and adds on the UI side.
+   The gate's card for a dangling item offers remove, or fix it by hand, which opens the item's
+   form; the wording per case is the flow doc's. Rejected: refusing a dangling reference at
+   validation; the UI computing incompleteness; a separate list for the map's marks.
+   _The advanced panel._ Apply hands the whole text in through the one door. The engine pairs
+   items by id against the previous document (the 2026-08-02 node-order ruling pairs by id),
+   treats a changed item as an edit, a missing one as a deletion, a new one as something for
+   the sweep to ask about; the panel has no rules of its own. Removing the first answer empties
+   the answers list, so the sweep asks the opening question again (§ 1 item 18). A paused
+   dialog's outstanding question returns on Resume if its item still exists and is dropped if
+   not (§ 1 item 17). Rejected: a rule set of the panel's own; a text apply as a fresh session
+   that forgets everything asked.
+   Data side, listed at roadmap C4: the flow doc gains the resync, the forgetting rule and the
+   dangling cases at the gate template; the schema a working-versus-emitted validity note; the
+   engine the document door, the deletion with its preview, the holes as records and the sweep
+   made public.
 4. How the UI holds state: whether the engine snapshot is the only source and the map is
    drawn from the document each time, or the UI keeps its own copy.
 5. Sessions: what is saved (the AppSpec alone, or the snapshot with its ledger), where (local
@@ -1114,7 +1183,9 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    advanced panel, § 1 item 8 listing every error with its path in the document, whether by the
    same validator or another and whether shape alone or the linkage too; and the reason a
    refusal carries, since § 1 item 13's failure strip and the forms list's under-the-box note
-   show the reason as returned.
+   show the reason as returned. Data side of item 3 (2026-11-07): the validator accepts a
+   reference to a deleted item in the working document; the incomplete list reports it and
+   emit alone refuses it.
 9. Hosting and deployment of the wizard itself. Data side of § 2 item 9 (2026-11-03): the
    builder's own address and what the browser's back does from the builder, § 7 ruling the
    page's and viewer mode's addresses only; a workable default is one address per open app,
