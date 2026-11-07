@@ -18,9 +18,8 @@ the name-collision rules and the advanced panel's whole-document check, then ite
 § 2 `settled` 2026-11-04. §§ 4 and 5 `not started`; § 7 settled 2026-10-30.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
-`builder/ui-spec.md` (§ 3 item 7, § 1 item 11's assumption), `notes/decisions.md`,
-`notes/roadmap.md` (C4 and C12), `archive/status-log.md` and this file. Work goes on main; the user approves each commit message, then commits. Branches
+no task is `walled`; no branch awaits a merge. Nothing is uncommitted on main (last commit
+65a6066, § 3 item 7). Work goes on main; the user approves each commit message, then commits. Branches
 only for the task pipeline and for rule or process changes. Example-run state:
 `examples/queue.md` *Next up*.
 
