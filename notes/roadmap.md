@@ -157,6 +157,9 @@ worked when § 3's tasks are drafted):
   leaving the rest for the incomplete list. `schema/v0.md`: the version number.
 - § 3 item 6 (2026-11-07): T12's composite definition arrives inside the answer payload, handed
   in by the UI, in place of the fixture stub. `notes/wizard-flow.md`: the T12 note.
+- § 3 item 7 (2026-11-07): emit takes the description with the author; the working record
+  gains the last generated AppSpec, the deployed address and the time, written on a successful
+  build.
 
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
 redesigned App Wizard, then run **new** example apps through the real implementation and feed
@@ -573,7 +576,13 @@ day, come here with that code). Found 2026-10-31: the old GitHub export is unrea
 builder, since the Generate panel forces the output method to zip at both places it builds and
 no screen collects the token or repository name the exporter reads, so its question below starts
 from no working code; its pattern, a personal access token pasted into a text box, is one not to
-bring back. Open here, not in the UI spec: where the generator runs (in the browser as the old one
+bring back. The UI's side of the boundary is ruled (`builder/ui-spec.md` § 3 item 7,
+2026-11-07): the generator receives the finished AppSpec and nothing else; it exposes four calls,
+publish, build, deploy and listing, each safe to repeat, taking the AppSpec plus what earlier
+calls returned, with the build returning a reference to its output; it holds no run state, the
+UI sequencing the steps and keeping their results; the breaking-records comparison is a pure
+function over two AppSpecs that the UI runs in the browser, its rules this item's. This item owns
+where the bundle is hosted so the dashboard loads it. Open here, not in the UI spec: where the generator runs (in the browser as the old one
 did, or a service); what the deploy service is and what it costs (strategy `big-picture.md`
 § 4.10 hosting); what "breaks existing records" means precisely; whether the GitHub export
 survives; and C1's question of a design framework chosen at generation time.

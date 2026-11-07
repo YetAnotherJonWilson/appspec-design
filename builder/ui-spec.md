@@ -326,7 +326,8 @@ generate dialog before the person confirms.
 Assumed, not ruled: the author defaults to the signed-in handle; a person who continued without
 signing in can download only, since the dashboard needs a sign-in and a deployed app runs as its
 author's entity (§ 7);
-what the warning about breaking records checks against is the last generated AppSpec. Failures,
+the warning about breaking records checks against the last generated AppSpec, kept in the app's
+record (ruled, § 3 item 7, 2026-11-07). Failures,
 the deploy service or the lexicon publish failing, are item 13's.
 
 **12. Narrow screens — ruled.** Below the phone breakpoint the workspace is an accordion of
@@ -990,7 +991,7 @@ preview; the carry question for all of it is asked under roadmap C12 when that w
 a person sees of it is § 1 item 11; what an Inlay component declares is roadmap C5); the March
 2026 mockups — Appendix A.
 
-## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 to 6 2026-11-07)
+## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 to 7 2026-11-07)
 
 How thin the UI is over the engine (`../appspec-wizard`), what the engine exposes to it,
 whether the browser talks to a server or runs the engine locally, how sessions are saved.
@@ -1265,6 +1266,54 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    from the failed step, with lexicons already published known (§ 1 item 13); and how the UI
    asks for the comparison that warns of breaking records already written. § 1 item 11 owns
    what is seen; where the generator runs and what it does are C12's.
+   Ruled 2026-11-07, in four parts.
+   _How the UI asks._ On the dialog's start button the UI calls the engine's emit with the
+   description and the author typed in the dialog; emit already takes the author and writes it
+   into the app metadata, which has a description field, so the description goes in the same
+   way. Emit refuses an incomplete document, naming the holes; the dialog never opens on one,
+   the button being disabled (§ 1 item 4), so a refusal here is a code failure shown as § 1
+   item 13's failure strip. The finished AppSpec is all the generator ever receives: not the
+   snapshot, the ledger or the engine. The three extras and the listing's picture choice stay
+   with the UI, which decides which steps run; the generator does not know the dialog exists.
+   One document in, so the generator can run anywhere C12 decides and be tested from a file,
+   and the person's bookkeeping never leaves the builder. Rejected: handing the generator the
+   snapshot or the engine; the extras passed in as options for the generator to interpret.
+   _The steps._ The dialog's list is the step list, in order: publish the lexicons, build,
+   permission, place on the dashboard, deploy, download, listing. The UI runs the sequence and
+   makes one call to the generator per step that is the generator's, publish, build, deploy
+   and listing; each call takes the finished AppSpec plus what earlier steps returned, and
+   each is safe to repeat. The other three are the UI's own: permission is § 7 item 9's
+   consent popup, which no service could open, and sits after build because it needs the
+   app's client-metadata document, which the build writes; placing on the dashboard is the
+   UI writing § 7 item 7's arrangement record to point at the app; the download is the UI
+   handing the build's files to the browser. The build returns a reference to its output, the
+   files themselves if the generator runs in the browser, a handle if it is a service, which
+   deploy and download take in. Where the bundle is hosted so the dashboard can load it is
+   C12's. Rejected: one generator call that runs everything, which would pause for a popup and
+   remember where it was; permission before build, with no metadata document to point at.
+   _Progress and a failure partway._ Progress is step-level and the UI's, since it makes the
+   calls; a long step may stream lines into its row, and the first version can do without
+   that. The UI keeps each finished step's result as it goes, the published lexicons'
+   addresses and the build reference; when a step fails its row shows the reason as returned,
+   the rows before stay done, and Retry re-calls that step and continues (§ 1 item 13).
+   Nothing done is redone or undone. The generator holds no run state and knows only the call
+   it is answering, the same in the browser or as a service, which leaves C12's question of
+   where it runs open. Rejected: run state inside the generator with a resume token; Retry
+   starting over.
+   _The comparison._ A pure function over two AppSpecs, the one about to be generated and the
+   last generated: the generator's code, since what counts as breaking is C12's to define, but
+   run by the UI in the browser before the confirm, with no network trip and no second copy of
+   the rules; if the generator is a service this one function still ships in the builder's
+   bundle. The last generated AppSpec is a field of the app's working record (item 5), written
+   when a build succeeds, with the deployed address and the time beside it; the finished card
+   and the arrange-mode tile read the address from the record, the comparison has its baseline
+   without a fetch, and an app built but never deployed still has one. Two copies of a
+   document of kilobytes sit within the record's limit. An app never generated has no baseline
+   and the dialog shows no warning. Rejected: the baseline kept only with the deployed bundle;
+   the comparison run by the generator as a step, after the confirm.
+   Data side, listed at roadmap C4: emit takes the description with the author; the working
+   record gains the last generated AppSpec, the deployed address and the time. Roadmap C12
+   gains the generator's side of the boundary.
 8. Payload validation at the engine boundary: the driver accepts wrong-shaped answers silently
    today (`notes/big-picture.md` § 4.3). Data side of § 2 item 5 (2026-11-02): what counts as
    a duplicate name, which kinds share a namespace and whether case or spacing tells two names

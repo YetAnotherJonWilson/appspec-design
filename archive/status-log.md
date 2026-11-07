@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-07 (sixth) — § 3 item 7 ruled: the generation boundary
+
+§ 3 item 7 of `builder/ui-spec.md`, ruled in four parts, each agreed one at a time: the
+generator receives the finished AppSpec only, with the description and author entering at emit;
+the UI sequences the dialog's steps, one safe-to-repeat call per generator step, the permission
+popup, the dashboard placement and the download being the UI's own; progress and Retry are the
+UI's, the generator holding no run state; the breaking-records comparison is a pure function the
+UI runs against the last generated AppSpec kept in the app's record. Propagated: the ruling into
+item 7; § 1 item 11's assumption closed; the data side at roadmap C4; the generator's side of the
+boundary at roadmap C12; an entry in `notes/decisions.md`. Next: § 3 item 8, payload validation.
+
 ### 2026-11-07 (fifth) — § 3 item 6 ruled: the network services
 
 § 3 item 6 of `builder/ui-spec.md`, ruled in seven parts: every network call is the UI's, with

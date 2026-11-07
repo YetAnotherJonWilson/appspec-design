@@ -202,6 +202,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-07 (third) — § 3 item 4: the engine's snapshot is the only source; the UI redraws the map from it after every step and keeps no copy of the document, only selection, open-form draft, drag, device toggle, scroll and the Back stack
 - 2026-11-07 (fourth) — § 3 item 5: the whole snapshot is saved, document and bookkeeping under separate fields; repo only when signed in, local storage only otherwise, no expiry; the put request's content-hash check; earlier versions upgraded on open by schema version; old-builder records not read, the old builder stays up
 - 2026-11-07 (fifth) — § 3 item 6: every network call is the UI's, results enter the engine inside an answer; lookups as carried; the publish route verified by service auth, the handle's labels reversed as the name's segments
+- 2026-11-07 (sixth) — § 3 item 7: the generator receives the finished AppSpec only; the UI sequences the steps, one safe-to-repeat call per generator step, and keeps the results for Retry; the comparison is a pure function the UI runs against the last generated AppSpec kept in the app's record
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8174,3 +8175,22 @@ stay test fixtures; the UI's lookups are real from the first version behind smal
 Failures as § 1 item 13 has them. Rejected: forwarding the OAuth access token; a worker-side
 session; a handle sent in the body; the first label as the segment; the DID as the segment.
 Data side at roadmap C4.
+
+## 2026-11-07 (sixth) — § 3 item 7: the generation boundary
+
+Item 7 of § 3, the boundary between the UI and the generator, ruled in four parts, one at a
+time. How the UI asks: emit with the description and the author, the finished AppSpec being all
+the generator receives; the extras stay with the UI. The steps: the dialog's list is the step
+list, publish, build, permission, place on the dashboard, deploy, download, listing; the UI
+runs the sequence, one call per generator step (publish, build, deploy, listing), each safe to
+repeat and taking the AppSpec plus earlier results, the build returning a reference to its
+output; permission, placing and download are the UI's own, permission after build because it
+needs the metadata document the build writes. Progress and failure: step-level and the UI's;
+the UI keeps each step's result, Retry re-calls the failed step; the generator holds no run
+state, leaving C12's where-it-runs open. The comparison: a pure function over two AppSpecs from
+the generator's code, run by the UI before the confirm; the baseline is the last generated
+AppSpec kept as a field of the app's working record with the deployed address and the time.
+Rejected: the generator given the snapshot or the engine; the extras as generator options; one
+generator call running everything; permission before build; run state in the generator; Retry
+starting over; the baseline kept only with the deployed bundle; the comparison as a generator
+step. Data side at roadmap C4; the generator's side of the boundary written at C12.
