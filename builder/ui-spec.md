@@ -725,11 +725,12 @@ decide its parts.
    at most 50 names a request; that model carries, and so do § 1 item 11's publishing as part of
    generating, § 1 item 13's failures and § 2 item 11's temporary name. The domain changes to
    the wizard's current one, `starting.place`, per the May 2026 strategy note, so a person's type
-   is named `place.starting.<username>.temp.<name>`. The change: in the old builder the username
+   is named `place.starting.<handle, labels reversed>.temp.<name>` (the segments ruled under
+   § 3 item 6, 2026-11-07). The change: in the old builder the username
    was free text and the route checked nobody, so anyone could publish or overwrite under any
-   username; now the username comes from the signed-in handle, and the route requires the
-   person's sign-in and accepts only names under their own segment. How the worker verifies the
-   caller is § 3 item 6's. The old builder's two other namespaces, a permanent name under the
+   username; now the segments come from the signed-in handle, and the route requires the
+   person's sign-in and accepts only names under their own segments. The worker verifies the
+   caller by service auth (§ 3 item 6, 2026-11-07). The old builder's two other namespaces, a permanent name under the
    wizard's domain and a person's own domain, are not carried: the route could publish neither,
    and the flow asks no namespace question. Why the names stay at the wizard's domain rather than
    the person's: a type's name must keep resolving for as long as any record uses it, which the
@@ -989,7 +990,7 @@ preview; the carry question for all of it is asked under roadmap C12 when that w
 a person sees of it is § 1 item 11; what an Inlay component declares is roadmap C5); the March
 2026 mockups — Appendix A.
 
-## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 to 5 2026-11-07)
+## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 to 6 2026-11-07)
 
 How thin the UI is over the engine (`../appspec-wizard`), what the engine exposes to it,
 whether the browser talks to a server or runs the engine locally, how sessions are saved.
@@ -1222,6 +1223,42 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    routes where the old builder had one, and hands the result in. Data side of § 2 item 4 (2026-11-01): the
    worker's publish route must verify that the caller is signed in and that every name it is
    asked to publish sits under the caller's own username segment; the mechanism is decided here.
+   Ruled 2026-11-07, in seven parts. Every network call is the UI's own code, and what it
+   fetches enters the engine only inside an answer; the engine gets no callback and never waits
+   on the network.
+   _Sign-in._ The carried OAuth client (§ 2 item 1), browser to the person's PDS. Its
+   connection is what item 5's saves and the record service (§ 2 item 2) run over.
+   _Lexicon lookup._ As carried in § 2 item 4: Lexicon Garden through the worker's proxy, since
+   it sends no cross-origin headers, and the LexiStats catalog fetched directly, both from the
+   browser.
+   _Inlay lookup and the composite's definition._ The carried discovery module, from the
+   browser, reading the known authors' repos through the PLC directory. A composite's
+   definition is the same module fetching one record by its address; the UI hands the
+   definition in with the chosen component as part of the answer, which is what the engine's
+   "definition fetching is stubbed with fixtures" becomes. A not-found here is item 3's
+   deleted-record case.
+   _Publishing and the caller check._ One POST to the worker's publish route, as carried, with
+   service auth as the proof: the browser asks the person's own PDS for a short-lived token
+   addressed to the worker and naming the publish method, and sends it as the bearer token;
+   the worker checks the signature against the signing key in the person's DID document, with
+   the audience, the method and the expiry, takes the handle from that document and confirms
+   it resolves back to the DID, then accepts only names under the segments that handle gives.
+   No shared secret, no session on the worker; the PDS vouches. The handle becomes the name's
+   segments whole, its labels reversed, between the wizard's domain and the temporary marker:
+   `alice.example.com` publishes `place.starting.com.example.alice.temp.<name>`. The handle's
+   first label alone is not unique across domains, so two people could claim one segment; the
+   worker's DNS record covers the longer name as it did the shorter. A later handle change
+   leaves earlier names where they are, names being permanent anyway. Rejected: forwarding the
+   OAuth access token, bound to a key the worker lacks and granting more than needed; a
+   worker-side session; a handle sent in the body, the old hole; the first label as the
+   segment; the DID as the segment, stable but ugly in a name a person sees.
+   _The client-metadata route._ The worker's, as § 7 item 9 rules; the PDS fetches it, not the
+   UI.
+   _Fixtures._ The engine's stay its test fixtures. The UI's lookups are real from the first
+   version, each behind a small interface so its tests can substitute fixtures.
+   _Failure._ Each lookup's failure shows in its card with Retry, publishing's in the generate
+   dialog, as § 1 item 13 has them. Data side, listed at roadmap C4: the engine's T12 takes
+   the composite's definition from the answer payload.
 7. Generation: the boundary between the UI and the generator, which roadmap C12 owns with its
    deploy service (amended 2026-11-05). How the UI asks, with § 1 item 11's description and
    author; how progress arrives step by step; how a failure partway is reported so Retry resumes

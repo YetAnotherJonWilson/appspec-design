@@ -155,6 +155,8 @@ worked when § 3's tasks are drafted):
   engine's bookkeeping under another, with a schema version number from the first version; the
   engine's load upgrades an earlier version's document step by step, mapping what it can and
   leaving the rest for the incomplete list. `schema/v0.md`: the version number.
+- § 3 item 6 (2026-11-07): T12's composite definition arrives inside the answer payload, handed
+  in by the UI, in place of the fixture stub. `notes/wizard-flow.md`: the T12 note.
 
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
 redesigned App Wizard, then run **new** example apps through the real implementation and feed

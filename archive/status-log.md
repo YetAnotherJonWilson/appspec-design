@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-07 (fifth) — § 3 item 6 ruled: the network services
+
+§ 3 item 6 of `builder/ui-spec.md`, ruled in seven parts: every network call is the UI's, with
+results entering the engine inside an answer; sign-in, the lexicon lookups and the Inlay lookup
+as carried; a composite's definition handed in with the answer; the publish route verified by
+service auth, with the handle's labels reversed in full as the name's segments, a choice the
+user made on the lean after the first-label collision was raised; the client-metadata route the
+worker's; fixtures the engine's tests' only. Propagated: the ruling into item 6; § 2 item 4's
+name shape and cross-reference; the data side at roadmap C4; an entry in `notes/decisions.md`.
+Next: § 3 item 7, the generation boundary.
+
 ### 2026-11-07 (fourth) — § 3 item 5 ruled: sessions
 
 § 3 item 5 of `builder/ui-spec.md`, sessions, ruled in six parts: the whole snapshot is saved,

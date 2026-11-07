@@ -201,6 +201,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-07 (later) — § 3 item 3: every outside change reaches the engine as the whole document through one door; nothing below a changed item is touched, the engine re-asks about the changed item only; the engine performs deletions with a preview; one incomplete list, dangling references legal in the working document; the advanced panel is a by-id diff
 - 2026-11-07 (third) — § 3 item 4: the engine's snapshot is the only source; the UI redraws the map from it after every step and keeps no copy of the document, only selection, open-form draft, drag, device toggle, scroll and the Back stack
 - 2026-11-07 (fourth) — § 3 item 5: the whole snapshot is saved, document and bookkeeping under separate fields; repo only when signed in, local storage only otherwise, no expiry; the put request's content-hash check; earlier versions upgraded on open by schema version; old-builder records not read, the old builder stays up
+- 2026-11-07 (fifth) — § 3 item 6: every network call is the UI's, results enter the engine inside an answer; lookups as carried; the publish route verified by service auth, the handle's labels reversed as the name's segments
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8153,3 +8154,23 @@ The record type: one of the wizard's own, apart from the arrangement record; the
 build's. Rejected: the document alone; a local copy beside the repo record; a compare-then-write
 check of the wizard's own; refusing earlier versions; opening old-builder records. Data side at
 roadmap C4.
+
+## 2026-11-07 (fifth) — § 3 item 6: the network services
+
+Item 6 of § 3, the network services the UI needs and how it reaches them. Ruled in seven
+parts. Every network call is the UI's own code, and what it fetches enters the engine only
+inside an answer; the engine gets no callback. Sign-in: the carried OAuth client, browser to
+PDS. Lexicon lookup: as carried, Lexicon Garden through the worker's proxy, LexiStats direct.
+Inlay lookup and a composite's definition: the carried discovery module from the browser, the
+definition handed in with the chosen component as part of the answer, replacing the engine's
+fixture stub; a not-found is item 3's deleted-record case. Publishing: one POST to the worker,
+verified by service auth, a short-lived token from the person's PDS addressed to the worker
+and naming the publish method, checked by the worker against the signing key in the person's
+DID document, the handle taken from that document and confirmed to resolve back; names
+accepted only under the segments the handle gives, the handle's labels reversed in full
+between the wizard's domain and the temporary marker, since the first label alone is not
+unique across domains. The client-metadata route stays the worker's. The engine's fixtures
+stay test fixtures; the UI's lookups are real from the first version behind small interfaces.
+Failures as § 1 item 13 has them. Rejected: forwarding the OAuth access token; a worker-side
+session; a handle sent in the body; the first label as the segment; the DID as the segment.
+Data side at roadmap C4.
