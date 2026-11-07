@@ -12,15 +12,15 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-07._
 
-**Next action:** § 3 of `builder/ui-spec.md`, architecture, `in progress`: items 1 to 3 ruled
-(2026-11-06 and 2026-11-07); rule item 4 next, how the UI holds state, whether the map is drawn
-from the engine's snapshot each time or the UI keeps a copy, then items 5 to 9 in order. § 2
-`settled` 2026-11-04. §§ 4 and 5 `not started`; § 7 settled 2026-10-30.
+**Next action:** § 3 of `builder/ui-spec.md`, architecture, `in progress`: items 1 to 4 ruled
+(2026-11-06 and 2026-11-07); rule item 5 next, sessions: what is saved, where, the version
+check, the older-version document, the local-storage copy and the record type, then items 6 to 9
+in order. § 2 `settled` 2026-11-04. §§ 4 and 5 `not started`; § 7 settled 2026-10-30.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
 no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
-`builder/ui-spec.md` (§ 3 item 3, § 1 items 16 to 18, § 3 item 8), `notes/decisions.md`,
-`notes/roadmap.md` (the § 3 data-side list at C4), `archive/status-log.md` and this file. Work goes on main; the user approves each commit message, then commits. Branches
+`builder/ui-spec.md` (§ 3 item 4, item 2's and § 2 item 9's cross-references), `notes/decisions.md`,
+`archive/status-log.md` and this file. Work goes on main; the user approves each commit message, then commits. Branches
 only for the task pipeline and for rule or process changes. Example-run state:
 `examples/queue.md` *Next up*.
 

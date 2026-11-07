@@ -867,8 +867,8 @@ decide its parts.
    parts: the engine replaces all four, nothing is lifted as code, one idea carries. The state
    model (`WizardState.ts`): leave, replaced by the engine's snapshot in `../appspec-wizard`,
    the document, the session ledger, the worklist and the outstanding question, saved and
-   loaded as one plain JSON value and wrapped by the driver's session; whether the UI keeps a
-   copy of its own is § 3 item 4's. Its parts are ruled elsewhere: the local-storage copy and
+   loaded as one plain JSON value and wrapped by the driver's session; the UI keeps no copy
+   of its own (§ 3 item 4, 2026-11-07). Its parts are ruled elsewhere: the local-storage copy and
    the record tracking, the active record key and the last save time, are item 2's idea; the
    content hash left with dirty detection, item 2; the step, section and record-index fields
    are the old shell's, item 6; the "worth resuming" test leaves, the engine's document either
@@ -988,7 +988,7 @@ preview; the carry question for all of it is asked under roadmap C12 when that w
 a person sees of it is § 1 item 11; what an Inlay component declares is roadmap C5); the March
 2026 mockups — Appendix A.
 
-## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 and 3 2026-11-07)
+## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 to 4 2026-11-07)
 
 How thin the UI is over the engine (`../appspec-wizard`), what the engine exposes to it,
 whether the browser talks to a server or runs the engine locally, how sessions are saved.
@@ -1031,7 +1031,7 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    mode, choices with their group headers and the proposed default; an answer in, a refusal
    returned as accepted-or-not plus the reason, which § 1 item 13's failure strip shows; the
    snapshot, the document plus the session ledger plus the worklist, from which the UI draws
-   the map (item 4 decides whether it keeps a copy); the holes list behind the Generate gate;
+   the map (item 4: it keeps no copy); the holes list behind the Generate gate;
    the five out-of-loop events, new line of thought, request generation, revisit a data type's
    fields, revisit a read, combine two components; emit with the author, where item 7's
    generation boundary begins; save and load of the snapshot as plain JSON, which item 5's
@@ -1146,7 +1146,22 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    engine the document door, the deletion with its preview, the holes as records and the sweep
    made public.
 4. How the UI holds state: whether the engine snapshot is the only source and the map is
-   drawn from the document each time, or the UI keeps its own copy.
+   drawn from the document each time, or the UI keeps its own copy. Ruled 2026-11-07: the
+   engine's snapshot is the only source. After every step, an answer, an edit handed in, a
+   deletion, Back, a load, the UI asks for the snapshot and redraws the map from it; it keeps no
+   second copy of the document. Item 3 made every outside change a hand-in of the whole
+   document, so a UI copy would be a second document to keep aligned with the engine's and a
+   refused edit would need a rollback on the UI side; with one source a refused edit changes
+   nothing, the snapshot stands and the form shows the reason. The engine's snapshot call
+   hands out a fresh copy each time, so the UI never holds a reference it could corrupt, and
+   the document is kilobytes, cheap to redraw and already copied on every card by item 2's
+   Back stack. The UI keeps only what is not in the document: the selected item, the open
+   form and its unsaved text, a drag in progress, the device toggle, scroll, and the Back
+   stack. A form's draft becomes a document only at commit: the UI takes the latest snapshot,
+   applies the one change, hands it in through item 3's door and throws that copy away.
+   Rejected: a UI-owned model with the engine fed from it, since the ledger and the worklist
+   live in the engine, so the copy would be partial and the incomplete marks would still need
+   the engine. No data side.
 5. Sessions: what is saved (the AppSpec alone, or the snapshot with its ledger), where (local
    storage, the PDS, both), and how the version check that refuses a save over another session's
    change is done. § 1 item 10 owns what the person sees (automatic saving, the header mark, the

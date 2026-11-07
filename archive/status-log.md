@@ -56,6 +56,15 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-07 (third) — § 3 item 4 ruled: the snapshot is the only source
+
+§ 3 item 4 of `builder/ui-spec.md`, how the UI holds state: the engine's snapshot is the only
+source, the UI redraws the map from it after every step and keeps no copy of the document,
+only the state that is not in it (selection, open-form draft, drag, device toggle, scroll, the
+Back stack); a form's draft is applied to the latest snapshot and handed in through item 3's
+door. Propagated: the ruling into item 4; item 2's and § 2 item 9's cross-references closed;
+an entry in `notes/decisions.md`. No data side. Next: § 3 item 5, sessions.
+
 ### 2026-11-07 (later) — § 3 item 3 ruled: hand edits, deletion, one incomplete list
 
 § 3 item 3 of `builder/ui-spec.md`, what the engine does with an AppSpec edited by hand and

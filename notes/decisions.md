@@ -199,6 +199,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-06 — § 3 item 1: the engine runs in the browser; the worker keeps its three routes and no engine route; lookups are the UI's calls
 - 2026-11-07 — § 3 item 2: the UI wraps the engine with its own browser session, the driver's guard copied and nothing else shared; the exposed surface settled, holes to become records; no ending; Back is a stack of snapshots through the current run, no retract event
 - 2026-11-07 (later) — § 3 item 3: every outside change reaches the engine as the whole document through one door; nothing below a changed item is touched, the engine re-asks about the changed item only; the engine performs deletions with a preview; one incomplete list, dangling references legal in the working document; the advanced panel is a by-id diff
+- 2026-11-07 (third) — § 3 item 4: the engine's snapshot is the only source; the UI redraws the map from it after every step and keeps no copy of the document, only selection, open-form draft, drag, device toggle, scroll and the Back stack
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8115,3 +8116,18 @@ calls for; re-asking or re-deriving below an edit; marking the items below incom
 cascade on delete; a reference finder of its own; refusing a dangling reference at validation;
 the UI computing incompleteness; a rule set of the panel's own. Data side listed at roadmap
 C4.
+
+## 2026-11-07 (third) — § 3 item 4: the engine's snapshot is the only source; the UI keeps no copy
+
+Item 4 of § 3, how the UI holds state. The engine's snapshot is the only source: after every
+step, an answer, an edit handed in, a deletion, Back, a load, the UI asks for the snapshot and
+redraws the map from it, and keeps no second copy of the document. Item 3 made every outside
+change a hand-in of the whole document, so a UI copy would be a second document to keep
+aligned and a refused edit would need a UI-side rollback; with one source a refused edit
+changes nothing. The snapshot call hands out a fresh copy each time; the document is
+kilobytes, already copied per card by item 2's Back stack. The UI keeps only what is not in
+the document: the selected item, the open form and its unsaved text, a drag in progress, the
+device toggle, scroll, the Back stack. A form's draft becomes a document only at commit, the
+latest snapshot with the one change applied, handed in through item 3's door and discarded.
+Rejected: a UI-owned model with the engine fed from it, partial by construction since the
+ledger and worklist live in the engine. No data side.
