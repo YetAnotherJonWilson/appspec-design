@@ -10,20 +10,19 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-05._
+_Updated 2026-11-06._
 
-**Next action:** § 3 of `builder/ui-spec.md`, architecture, `in progress` (opened 2026-11-05):
-the scope list's amendments are complete (items 2, 3, 5, 7 and 8 and the excluded line, all
-2026-11-05); rule item by item, starting at item 1, where the engine runs.
-§ 2 `settled` 2026-11-04, every item ruled.
-§ 2's header and the head of `notes/decisions.md` carry the two standing rules from item 4.
-§§ 4 and 5 `not started`; § 7 settled 2026-10-30.
+**Next action:** § 3 of `builder/ui-spec.md`, architecture, `in progress`: item 1 ruled
+2026-11-06 (the engine runs in the browser); rule item 2 next, what the engine exposes to the UI
+and whether the UI talks through the headless driver session or wraps the engine itself, then
+items 3 to 9 in order. § 2 `settled` 2026-11-04. §§ 4 and 5 `not started`; § 7 settled 2026-10-30.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
 no task is `walled`; no branch awaits a merge. Uncommitted on main, for the user's commit:
-`builder/ui-spec.md` (§ 3 items 2, 3, 5, 7 and 8) and this file. Work goes on main; the user approves
-each commit message, then commits. Branches only for the task pipeline and for rule or process
-changes. Example-run state: `examples/queue.md` *Next up*.
+`builder/ui-spec.md` (§ 3 item 1, § 1 item 13, § 3 item 6), `notes/decisions.md`,
+`archive/status-log.md` and this file. Work goes on main; the user approves each commit message,
+then commits. Branches only for the task pipeline and for rule or process changes. Example-run
+state: `examples/queue.md` *Next up*.
 
 ## To resume
 

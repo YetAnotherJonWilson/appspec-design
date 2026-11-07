@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-06 — § 3 item 1 ruled: the engine runs in the browser
+
+§ 3 item 1 of `builder/ui-spec.md`, where the engine runs, laid out with the trade-offs each
+way and ruled by the user: in the browser, imported as a module into the UI's memory; the
+worker keeps the three routes § 2 carried and gains no engine route. Two § 1 rulings already
+assumed it, item 13's offline case and item 2's not-signed-in path. Propagated: the ruling into
+item 1; item 13's server-engine hedge removed; a note at § 3 item 6 that every lookup is the
+UI's own call, the engine never fetching; an entry in `notes/decisions.md`. No data side.
+Next: § 3 item 2.
+
 ### 2026-11-05 — § 3 opened: the scope list amended item by item
 
 § 3 of `builder/ui-spec.md`, architecture, opened. Its scope list, accepted as drafted 2026-09-19,

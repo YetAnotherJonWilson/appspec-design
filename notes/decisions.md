@@ -196,6 +196,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-03 (later) — § 2 item 9: the old state model, operations, navigation and bootstrap left, replaced by the engine's snapshot; the reference finder's idea carried into § 1 item 18's confirm; older documents to § 3 item 5, the builder's address to § 3 item 9; item 12 added for the unlisted folders
 - 2026-11-04 — § 2 item 10: the old tests gathered; five carry with their code (sign-in callback, record service, LexiStats, Inlay lookup, name collision), fourteen leave with theirs; of the 26 on no item, four follow item 12 and 22 plus the two fixtures go to roadmap C12 with the generator and renderer
 - 2026-11-04 (later) — § 2 item 12: the case helpers carried with the lifted name-collision functions, the environment switch and scope constants with the sign-in client; the id maker and HTML escaper left, the engine owning ids and the builder having no HTML strings; the generator's scope builder to roadmap C12; § 2 settled
+- 2026-11-06 — § 3 item 1: the engine runs in the browser; the worker keeps its three routes and no engine route; lookups are the UI's calls
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8044,3 +8045,20 @@ follows. The scope constants (`src/shared/scopes.ts`): carry as item 1 said, nam
 builder's record types, each settled where its record is (§ 3 item 5, § 7 item 7); the
 generator's scope builder goes to roadmap C12. With item 12 every item of § 2 is ruled; § 2
 settled 2026-11-04.
+
+## 2026-11-06 — § 3 item 1: the engine runs in the browser
+
+Item 1 of § 3, where the engine runs. Ruled: in the browser, imported as a module and run in
+the UI's memory, so the stack § 2 item 7 carried stays one build, one bundle, one test runner.
+The worker keeps the three routes § 2 carried, the client-metadata document, the Lexicon
+Garden proxy and lexicon publishing, and gains no engine route. Two § 1 rulings already
+assumed it: item 13's network-gone case keeps the person working because the workspace is
+local, and item 2's continue-without-signing-in path sends nothing anywhere; item 13's hedge
+for a server engine is removed, an engine failure being a code failure only. The engine never
+calls the network: the lexicon search and the Inlay definition fetch are the UI's own calls,
+handed in, noted at § 3 item 6. Rejected: a server engine, which on a stateless worker means
+the snapshot up and back on every question or a per-session store, a round trip per question,
+the offline rulings reopened and the not-signed-in person's document sent up; and both, a
+third driver with nothing to use it. Cost accepted: the engine ships to every visitor, and an
+update reaches an open tab only on reload, the cross-version case being § 3 item 5's. No data
+side.

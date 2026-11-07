@@ -353,8 +353,8 @@ elements; none adds an element of its own. Drawn, for the two new elements, in
 - The engine failing on a question, unable to produce the next one or refusing the answer just
   given: the open card keeps its body and the answer typed in it, a failure strip under the body
   gives the reason as returned, and Next becomes Retry (item 21); the map stands as it was. When
-  Retry succeeds the next card comes up as if Next had worked. If the engine runs on a server (§ 3
-  item 1) this is also the network case below and shows as that.
+  Retry succeeds the next card comes up as if Next had worked. The engine runs in the browser
+  (§ 3 item 1), so this is never the network case below.
 - The network gone: the banner (item 21), "Can't reach the server" with Try now, staying until
   it can. The
   person keeps working, since the workspace is local; the header mark reads "Unable to save"
@@ -986,7 +986,7 @@ preview; the carry question for all of it is asked under roadmap C12 when that w
 a person sees of it is § 1 item 11; what an Inlay component declares is roadmap C5); the March
 2026 mockups — Appendix A.
 
-## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day)
+## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06)
 
 How thin the UI is over the engine (`../appspec-wizard`), what the engine exposes to it,
 whether the browser talks to a server or runs the engine locally, how sessions are saved.
@@ -996,6 +996,21 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
 
 1. Where the engine runs: in the browser, or on a server the browser talks to. (The engine is
    plain TypeScript with no DOM and no network; the old builder ships as a Cloudflare worker.)
+   Ruled 2026-11-06: in the browser. The page imports the engine as a module and runs it in
+   the same memory as the UI; one build, one bundle, one test runner (§ 2 item 7). The worker
+   stays what § 2 item 7 carried, serving the files and its three routes, the client-metadata
+   document, the Lexicon Garden proxy and lexicon publishing; it runs no engine route. Two § 1
+   rulings already depend on this: item 13's network-gone case, where the person keeps working
+   because the workspace is local, and item 2's continue-without-signing-in path, which sends
+   nothing anywhere. An engine failure is therefore a code failure only, distinct from the
+   network cases, and item 13's hedge for a server engine is removed. Whatever the wizard must
+   fetch, the lexicon search and the Inlay definition, the UI's own code fetches and hands in;
+   the engine never calls the network (item 6). Rejected: a server engine, which on a stateless
+   worker means the whole snapshot up and back on every question or a per-session store, a
+   round trip per question, the offline rulings reopened, and the not-signed-in person's
+   document sent to the server; and both, a third driver over the engine with nothing to use
+   it. Cost accepted: the engine and its templates ship to every visitor, and an update reaches
+   an open tab only on reload, the cross-version case being item 5's. No data side.
 2. What the engine exposes to the UI: the next question, an answer in, the snapshot, the
    incomplete list behind the Generate gate, the out-of-loop events, and taking an
    answer back (§ 1 item 15's Back; the flow has no retract event today, and how far back a
@@ -1036,7 +1051,9 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
 6. The network services the UI needs and how it reaches them: PDS sign-in, lexicon lookup and
    publishing, Inlay component lookup, composite definition fetching. The lexicon search card
    and the Inlay search (§ 1 item 15) are the UI's consumers of the lookups. _Outline_: all stubbed
-   with fixtures in the engine's first version. Data side of § 2 item 4 (2026-11-01): the
+   with fixtures in the engine's first version. The engine runs in the browser and never calls
+   the network (item 1), so each lookup is a call the UI's own code makes, through the worker's
+   routes where the old builder had one, and hands the result in. Data side of § 2 item 4 (2026-11-01): the
    worker's publish route must verify that the caller is signed in and that every name it is
    asked to publish sits under the caller's own username segment; the mechanism is decided here.
 7. Generation: the boundary between the UI and the generator, which roadmap C12 owns with its
