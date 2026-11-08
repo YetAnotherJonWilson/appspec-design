@@ -168,6 +168,10 @@ worked when § 3's tasks are drafted):
   and a duplicate adoption refused; the carried collision functions reworked, renames dropped,
   the proposal kept, the case helpers as the folding. `notes/wizard-flow.md`: the duplicate
   sentence at T1, T8, T9 and T20; the proposed default at T6's already-on-network branch.
+- § 3 item 9 (2026-11-08): the environment switch loses its three production overrides, every
+  value derived from the page's origin, and its carried test its override cases; the page
+  routes the root, `/build`, `/build/<key>` and `/@handle`, the worker's fallback handing it
+  every unknown path; a signed-in person's working record is written when the builder opens.
   `schema/v0.md`: a validity section listing what the working bar holds, and the name rule.
 
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
@@ -591,7 +595,10 @@ publish, build, deploy and listing, each safe to repeat, taking the AppSpec plus
 calls returned, with the build returning a reference to its output; it holds no run state, the
 UI sequencing the steps and keeping their results; the breaking-records comparison is a pure
 function over two AppSpecs that the UI runs in the browser, its rules this item's. This item owns
-where the bundle is hosted so the dashboard loads it. Open here, not in the UI spec: where the generator runs (in the browser as the old one
+where the bundle is hosted so the dashboard loads it. Found 2026-11-08 (`builder/ui-spec.md` § 3
+item 9): the strategy's one free live app at `<app>.<name>.starting.place` (`notes/big-picture.md`
+§ 4.10, 2026-05-13) and § 7 item 5 point 1's `/apps/{handle}/{app}` under the wizard's origin
+(2026-10-26) disagree on where a deployed app lives; this item settles it with the hosting. Open here, not in the UI spec: where the generator runs (in the browser as the old one
 did, or a service); what the deploy service is and what it costs (strategy `big-picture.md`
 § 4.10 hosting); what "breaks existing records" means precisely; whether the GitHub export
 survives; and C1's question of a design framework chosen at generation time.

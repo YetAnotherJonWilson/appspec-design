@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-08 (later) — § 3 item 9 ruled: hosting and the builder's address; § 3 settled
+
+§ 3 item 9 of `builder/ui-spec.md`, proposed in four parts and ruled as proposed after the user
+questioned two: hosting as carried, one worker and one origin for everything the wizard owns;
+the builder at `/build/<key>` on the working record's key, `/build` when not signed in, the
+dashboard at the root, the record written the moment the builder opens so a key with no record
+means the app is gone; back returning to where the builder was opened from, nothing inside it
+touching history, no guard, since saving is automatic; the environment switch keeping two modes
+and losing its three production overrides, every value derived from the origin. Found and listed
+at roadmap C12: the strategy's subdomain per free app against § 7 item 5's path under the origin.
+Propagated: the ruling into item 9; § 3 marked `settled`; the data side at roadmap C4; an entry in
+`notes/decisions.md`. Next: § 4 or § 5, the user's pick.
+
 ### 2026-11-08 — § 3 item 8 ruled: payload validation at the engine boundary
 
 § 3 item 8 of `builder/ui-spec.md`, proposed in five parts and ruled one at a time, the user

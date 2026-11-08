@@ -991,7 +991,7 @@ preview; the carry question for all of it is asked under roadmap C12 when that w
 a person sees of it is § 1 item 11; what an Inlay component declares is roadmap C5); the March
 2026 mockups — Appendix A.
 
-## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 to 7 2026-11-07; item 8 2026-11-08)
+## 3. Architecture — `settled` (2026-11-08; opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 to 7 2026-11-07; items 8 and 9 2026-11-08)
 
 How thin the UI is over the engine (`../appspec-wizard`), what the engine exposes to it,
 whether the browser talks to a server or runs the engine locally, how sessions are saved.
@@ -1391,6 +1391,53 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    back returning to the dashboard. Data side of § 2 item 12 (2026-11-04): whether the carried
    environment switch keeps its three env-file overrides for hosting the client-metadata
    document away from the page's origin, or the origin alone serves.
+   Ruled 2026-11-08, in four parts.
+   _Hosting._ As § 2 item 7 and items 1 and 6 carry it: one Cloudflare worker serves the page's
+   files with single-page fallback and runs its three routes, and everything the wizard owns
+   lives under its one origin, the landing and the dashboard, the builder, the public pages at
+   `/@handle` (§ 7 item 4), the deployed apps at `/apps/{handle}/{app}` (§ 7 item 5), every
+   client-metadata document (§ 7 item 9). Deploying the wizard is a Vite build and a wrangler
+   deploy, as today; the deployment's only configuration is the worker's publishing secrets
+   (item 6). A path the worker does not know falls through to the page, which shows § 7 item
+   4's not-found page.
+   _The builder's address._ One address per open app, `/build/<key>`, the key being the working
+   record's key in the person's repo (item 5); it names the app and nothing deeper, no card,
+   panel or question, since everything is on screen at once (§ 1 item 4). Reload reopens the
+   same app, a bookmark works, two tabs work under item 5's version check. A person who
+   continued without signing in is at `/build` with no key, the browser holding one app. The
+   dashboard is at the root, the landing's address, which of the two is served depending on
+   sign-in (§ 7 item 1). For a signed-in person the record is written the moment the builder
+   opens, with the document as it then stands, so an address always resolves and a key with no
+   record means one thing, the app is gone, shown as § 1 item 13's cannot-be-opened case; the
+   cost accepted is that an abandoned New app leaves a nameless tile on the shelf, removed by
+   its ×. Rejected: writing the record on the first answer, which makes a key with no record a
+   normal state and so opens an empty builder under a deleted app's key too; the old builder's
+   address per section.
+   _The browser's back._ Opening the builder pushes one history entry, so back returns to
+   where the builder was opened from: the dashboard, or through the app door the landing at the
+   root, which is the dashboard for a signed-in person and the returning-visitor sign-in card
+   over the saved app for one who is not (§ 1 item 2). Nothing inside the builder touches
+   history, not a card, not the dialog's own ← (item 2's stack), not the advanced panel, so the
+   browser's back is never the dialog's back. No guard on leaving: saving is automatic (§ 1
+   item 10), § 7 item 1 point 3 needs no confirm, and § 1 item 13's browser prompt covers the
+   one window. The header's Dashboard door is a plain link to the root, pushing an entry as any
+   link does. Rejected: a history entry per question; a leave guard of the wizard's own.
+   _The environment switch._ The two modes stay, the three overrides go. In development the
+   loopback client built from the local address stays as carried (§ 2 item 12). In production
+   every value derives from the page's origin: the redirect address is the origin, the client
+   id the worker's metadata route, the base address the origin. The overrides existed to host
+   the metadata document away from the page, and § 7 item 9 and item 6 make the document the
+   worker's own route, so page and worker always share an origin. Any deployment of the
+   worker, production or a preview address, is then self-consistent with no env file, and
+   staging needs no third mode. The sign-in return keeps its carried shape, the root as the one
+   redirect address and the return path carried in the OAuth state (§ 2 item 1). Rejected: the
+   overrides; a staging mode.
+   Found, not this item's: the strategy's one free live app at `<app>.<name>.starting.place`
+   (`notes/big-picture.md` § 4.10, 2026-05-13) and § 7 item 5 point 1's `/apps/{handle}/{app}`
+   (2026-10-26) disagree on where a deployed app lives; where the bundle is hosted is roadmap
+   C12's (item 7), listed there. Data side, listed at roadmap C4: the environment switch loses
+   its overrides and its carried test its override cases; the page routes the root, `/build`,
+   `/build/<key>` and `/@handle`; a signed-in person's working record is written at open.
 
 Excluded: which question comes next — `notes/wizard-flow.md`; the generator's internals and
 its deploy service — roadmap C12 (C4 until 2026-11-05); how the AppSpec records layouts —

@@ -204,6 +204,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-07 (fifth) — § 3 item 6: every network call is the UI's, results enter the engine inside an answer; lookups as carried; the publish route verified by service auth, the handle's labels reversed as the name's segments
 - 2026-11-07 (sixth) — § 3 item 7: the generator receives the finished AppSpec only; the UI sequences the steps, one safe-to-repeat call per generator step, and keeps the results for Retry; the comparison is a pure function the UI runs against the last generated AppSpec kept in the app's record
 - 2026-11-08 — § 3 item 8: one hand-written whole-document validator at every answer and at the door; per-template value checks on an answer; refusals as path-and-sentence records; names the same after folding within one kind, duplicate adoption refused; the carried collision functions keep their proposal and lose their renames
+- 2026-11-08 (later) — § 3 item 9: one worker, one origin, everything under it; the builder at `/build/<key>`, the record written at open; back returns to where the builder was opened from, nothing inside it touches history, no guard; the environment switch keeps two modes and loses its three overrides; § 3 settled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8219,3 +8220,27 @@ types; the case helpers become the folding. Rejected: a generated JSON Schema wi
 for the first version; a separate check for the advanced panel; checking in the UI only;
 bare-sentence refusals; case or spacing telling names apart; duplicates told apart by id; the
 silent renames; dropping the proposal. Data side at roadmap C4.
+
+## 2026-11-08 (later) — § 3 item 9: hosting and the builder's address
+
+Item 9 of § 3, hosting and deployment of the wizard itself, proposed in four parts and ruled as
+proposed after the user questioned two. Hosting: nothing new, one Cloudflare worker serving the
+files with single-page fallback and its three routes, everything the wizard owns under one
+origin, unknown paths falling through to the page's not-found page. The builder's address: one
+per open app, `/build/<key>` on the working record's key, `/build` for a person not signed in,
+the dashboard at the root with the landing; the signed-in person's record written the moment
+the builder opens. The user asked why writing on the first answer would open an empty builder
+under a deleted app's key when writing at open would not; the answer, that the choice is really
+what a key with no record means, a normal state under the first option and "the app is gone"
+under the second, was taken into the ruling. The browser's back: one history entry on opening
+the builder, back returning to where it was opened from, nothing inside the builder touching
+history, so the browser's back is never the dialog's back; the user asked why a leave guard was
+rejected, and the answer was that saving is automatic and § 7 item 1 point 3 and § 1 item 13
+already rule it, the old guard having been for a builder that saved on demand. The environment
+switch: two modes kept, the three production overrides dropped, every value derived from the
+origin, since the metadata document is the worker's own route and page and worker always share
+an origin; any deployment self-consistent with no env file. Found and listed at roadmap C12,
+not ruled: the strategy's subdomain per free app against § 7 item 5's path under the origin.
+Rejected: writing the record on the first answer; the old address per section; a history entry
+per question; a leave guard of the wizard's own; the overrides; a staging mode. Data side at
+roadmap C4. With item 9 every item of § 3 is ruled and the section is settled.

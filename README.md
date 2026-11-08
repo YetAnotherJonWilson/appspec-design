@@ -12,16 +12,17 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-08._
 
-**Next action:** § 3 of `builder/ui-spec.md`, architecture, `in progress`: items 1 to 8 ruled
-(2026-11-06 to 2026-11-08); rule item 9 next, hosting and deployment of the wizard itself, with
-the builder's own address, what the browser's back does, and the environment switch's overrides.
-That closes § 3's list. § 2 `settled` 2026-11-04. §§ 4 and 5 `not started`; § 7 settled 2026-10-30.
+**Next action:** open the next topic of `builder/ui-spec.md`, the user's pick between § 4,
+design decisions, and § 5, the build process, both `not started` with scope lists accepted
+2026-09-19 to be amended when the topic starts. § 3, architecture, `settled` 2026-11-08 with item
+9, hosting and the builder's address; § 2 `settled` 2026-11-04; § 7 settled 2026-10-30. The
+flow doc and schema lag § 3's rulings by design, worked from roadmap C4's data-side list.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`; no branch awaits a merge. Uncommitted on main: the item 8 ruling in the
-spec, roadmap C4 and `notes/decisions.md`, plus this wrap-up, awaiting the user's commit. Work
-goes on main; the user approves each commit message, then commits. Branches only for the task
-pipeline and for rule or process changes. Example-run state: `examples/queue.md` *Next up*.
+no task is `walled`; no branch awaits a merge. Uncommitted on main: the item 9 ruling in the
+spec, roadmap C4 and C12 and `notes/decisions.md`, plus this wrap-up, awaiting the user's commit.
+Work goes on main; the user approves each commit message, then commits. Branches only for the
+task pipeline and for rule or process changes. Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
 
