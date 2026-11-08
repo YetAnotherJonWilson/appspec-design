@@ -203,6 +203,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-07 (fourth) — § 3 item 5: the whole snapshot is saved, document and bookkeeping under separate fields; repo only when signed in, local storage only otherwise, no expiry; the put request's content-hash check; earlier versions upgraded on open by schema version; old-builder records not read, the old builder stays up
 - 2026-11-07 (fifth) — § 3 item 6: every network call is the UI's, results enter the engine inside an answer; lookups as carried; the publish route verified by service auth, the handle's labels reversed as the name's segments
 - 2026-11-07 (sixth) — § 3 item 7: the generator receives the finished AppSpec only; the UI sequences the steps, one safe-to-repeat call per generator step, and keeps the results for Retry; the comparison is a pure function the UI runs against the last generated AppSpec kept in the app's record
+- 2026-11-08 — § 3 item 8: one hand-written whole-document validator at every answer and at the door; per-template value checks on an answer; refusals as path-and-sentence records; names the same after folding within one kind, duplicate adoption refused; the carried collision functions keep their proposal and lose their renames
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8194,3 +8195,27 @@ Rejected: the generator given the snapshot or the engine; the extras as generato
 generator call running everything; permission before build; run state in the generator; Retry
 starting over; the baseline kept only with the deployed bundle; the comparison as a generator
 step. Data side at roadmap C4; the generator's side of the boundary written at C12.
+
+## 2026-11-08 — § 3 item 8: payload validation at the engine boundary
+
+Item 8 of § 3, payload validation at the engine boundary, proposed in five parts and ruled one
+at a time after the user questioned each. One validator: a whole-document check holding the
+schema's prose rules, hand-written against the schema doc with each rule citing its line, run
+on the guard's copy after every answer and before a hand-edited document is swapped in;
+dangling references accepted; emit's bar the check plus no holes. Answer checks: the engine's
+answer call is untyped and the headless driver once corrupted a session with a malformed JSON
+answer; the user noted that in the browser the UI builds the object so a wrong key is a
+programming error, and the part was narrowed to checks on values, a non-empty name, a choice
+among those offered, an id that exists, with the key check a byproduct that protects the
+driver; a test per template that a correct answer forms the right document. Errors as records:
+path plus sentence, placed by the UI under a box, in the failure strip or in the advanced
+panel's list. The name rule: two names the same after trim, lowercase and dropping all but
+letters and digits, since the generator derives one identifier from each; within one kind only;
+enum values and input names keep exact distinctness; duplicate adoption refused; the rule
+exported as one pure function for the card and the validator. The carried functions: the
+duplicate-adoption check stays; the collision resolver keeps its second-to-last-segment
+proposal as the card's pre-filled default, as words, and loses its silent renames of other
+types; the case helpers become the folding. Rejected: a generated JSON Schema with a library
+for the first version; a separate check for the advanced panel; checking in the UI only;
+bare-sentence refusals; case or spacing telling names apart; duplicates told apart by id; the
+silent renames; dropping the proposal. Data side at roadmap C4.

@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-08 — § 3 item 8 ruled: payload validation at the engine boundary
+
+§ 3 item 8 of `builder/ui-spec.md`, proposed in five parts and ruled one at a time, the user
+questioning each before it held: one hand-written whole-document validator run after every
+answer and at the document door; per-template checks on an answer's values, narrowed from a
+shape check after the user noted the UI builds the answer object; refusals as path-and-sentence
+records; the name rule, two names the same after folding within one kind, with duplicate
+adoption refused; the carried collision functions keeping their proposal and losing their
+silent renames, the case helpers becoming the folding. Propagated: the ruling into item 8; the
+data side at roadmap C4; an entry in `notes/decisions.md`. The flow doc and schema lag § 3's
+rulings by design, worked from the C4 list when its tasks are drafted. Next: § 3 item 9, hosting.
+
 ### 2026-11-07 (sixth) — § 3 item 7 ruled: the generation boundary
 
 § 3 item 7 of `builder/ui-spec.md`, ruled in four parts, each agreed one at a time: the

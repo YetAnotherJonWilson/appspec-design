@@ -991,7 +991,7 @@ preview; the carry question for all of it is asked under roadmap C12 when that w
 a person sees of it is § 1 item 11; what an Inlay component declares is roadmap C5); the March
 2026 mockups — Appendix A.
 
-## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 to 7 2026-11-07)
+## 3. Architecture — `in progress` (opened 2026-11-05; scope list amended the same day; item 1 ruled 2026-11-06; items 2 to 7 2026-11-07; item 8 2026-11-08)
 
 How thin the UI is over the engine (`../appspec-wizard`), what the engine exposes to it,
 whether the browser talks to a server or runs the engine locally, how sessions are saved.
@@ -1329,6 +1329,62 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    show the reason as returned. Data side of item 3 (2026-11-07): the validator accepts a
    reference to a deleted item in the working document; the incomplete list reports it and
    emit alone refuses it.
+   Ruled 2026-11-08, in five parts. _One validator._ The engine holds one whole-document check
+   carrying the rules the schema states in prose: every item's required fields, ids unique
+   across the document, the closed sets, a reference slot naming an item of the right kind
+   where the item exists, input names distinct on a node, a nav's pages drawn from its views.
+   It runs on the copy item 2's guard makes, after a card's answer is applied and before a
+   document handed in through item 3's door is swapped in: one validator, one bar for both
+   paths. It accepts a reference to a deleted item (item 3); emit's bar is this check plus no
+   holes. The checks the templates make about an answer in context stay in the templates. The
+   validator is written by hand against `schema/v0.md`, each rule citing its line, as the
+   templates were from the flow doc; a schema change carries one more file to propagate into.
+   Rejected: a generated JSON Schema checked by a library, for the first version, since the
+   schema doc is prose and would need a second description kept current, half the rules are
+   linkage rules no JSON Schema expresses, and the engine would take its first dependency
+   against § 2 item 7; a separate check for the advanced panel. _Answer checks._ The engine's
+   answer call takes an untyped value and hands it to the template unexamined; the headless
+   driver, where an agent writes the answer as JSON, once corrupted a session that way
+   (`notes/big-picture.md` § 4.3). Each template declares the checks its answer's values must
+   pass, a name a non-empty string after trimming, a choice one of the choices offered, an id
+   naming an item that exists where the template does not already check, and the engine runs
+   them before the template writes. A missing key fails the same checks, which is what protects
+   the driver; in the browser the UI builds the answer, so the value checks are the point. A
+   test per template that a correctly entered answer forms the right document comes with the
+   build (§ 5). Rejected: checking in the UI only, leaving the driver and any later caller
+   unprotected. _Errors as records._ A refusal returns a list of records, each a path in the
+   document or the answer plus a sentence for the person, the shape item 2 gave the holes. The
+   UI places each by its path: on a box of the open form, under that box (§ 1 *Look*, the forms
+   list); otherwise the failure strip (§ 1 item 13); the advanced panel lists them all above
+   the text (§ 1 item 8). The templates' existing messages gain a path as they are touched.
+   Rejected: a bare sentence, which cannot place an error. _The name rule._ Two names are the
+   same when they agree after folding: trim, lowercase, drop every character that is not a
+   letter or digit. "Grocery Item", "grocery-item" and "groceryItem" are one name, because the
+   generator derives one identifier from each, the lexicon's record type or property name, a
+   code symbol, and they would collide there unseen from the map. The spelling typed is kept as
+   the label; a name that folds to nothing is refused. The rule holds within one kind and never
+   across kinds, as the forms list says: the app name; data types, new and adopted together;
+   fields within one data type; views; components; widgets; reads that carry a name. Enum
+   values and input names keep their exact-match distinctness, being values and code names
+   rather than labels. Adopting the same published lexicon twice is refused, the sentence
+   naming the type that has it. The engine exports the rule as one pure function: the card
+   calls it as the person types so Next stays disabled, and the validator calls it at the
+   boundary, which covers the inline forms and the advanced panel. Rejected: case or spacing
+   telling two names apart, which hides a collision at generation; duplicates told apart by id
+   (§ 2 item 5). _The carried functions._ The duplicate-adoption check stays, reading the new
+   type's `lexicon.nsid`. The collision resolver keeps its proposal and loses its renames: when
+   an adopted lexicon's last segment collides, the card's pre-filled default is the
+   second-to-last segment and the last as words, "feed post", which the person may change; if
+   that collides too the sentence shows. The silent renaming of other adopted types goes, since
+   the engine never changes a name the person has accepted; this is the renaming rule § 2 item
+   6 left this item to overturn. The case helpers (§ 2 item 12) become the folding's
+   implementation, shared with the generator later so the comparison and the generated
+   identifier agree by construction. The carried test loses its rename cases and keeps the
+   proposal and duplicate-adoption cases. Rejected: the silent renames; dropping the proposal.
+   Data side, listed at roadmap C4: the engine gains the validator, the per-template answer
+   checks, refusals as records and the exported name rule; the flow doc the duplicate sentence
+   at the name steps (T1, T8, T9, T20) and the proposed default at T6's already-on-network
+   branch; the schema a validity section listing what the working bar holds and the name rule.
 9. Hosting and deployment of the wizard itself. Data side of § 2 item 9 (2026-11-03): the
    builder's own address and what the browser's back does from the builder, § 7 ruling the
    page's and viewer mode's addresses only; a workable default is one address per open app,

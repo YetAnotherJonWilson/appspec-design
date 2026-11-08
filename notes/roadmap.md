@@ -160,6 +160,15 @@ worked when § 3's tasks are drafted):
 - § 3 item 7 (2026-11-07): emit takes the description with the author; the working record
   gains the last generated AppSpec, the deployed address and the time, written on a successful
   build.
+- § 3 item 8 (2026-11-08): the engine gains one whole-document validator, hand-written against
+  `schema/v0.md`, run after every answer and at the document door, accepting dangling
+  references; per-template checks on an answer's values, run before the template writes;
+  refusals as records with a path and a sentence; the name rule exported as one pure function,
+  two names the same after folding (trim, lowercase, letters and digits only) within one kind,
+  and a duplicate adoption refused; the carried collision functions reworked, renames dropped,
+  the proposal kept, the case helpers as the folding. `notes/wizard-flow.md`: the duplicate
+  sentence at T1, T8, T9 and T20; the proposed default at T6's already-on-network branch.
+  `schema/v0.md`: a validity section listing what the working bar holds, and the name rule.
 
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
 redesigned App Wizard, then run **new** example apps through the real implementation and feed

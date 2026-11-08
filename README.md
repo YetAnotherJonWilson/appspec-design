@@ -10,18 +10,18 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-07._
+_Updated 2026-11-08._
 
-**Next action:** § 3 of `builder/ui-spec.md`, architecture, `in progress`: items 1 to 7 ruled
-(2026-11-06 and 2026-11-07); rule item 8 next, payload validation at the engine boundary, with
-the name-collision rules and the advanced panel's whole-document check, then item 9, hosting.
-§ 2 `settled` 2026-11-04. §§ 4 and 5 `not started`; § 7 settled 2026-10-30.
+**Next action:** § 3 of `builder/ui-spec.md`, architecture, `in progress`: items 1 to 8 ruled
+(2026-11-06 to 2026-11-08); rule item 9 next, hosting and deployment of the wizard itself, with
+the builder's own address, what the browser's back does, and the environment switch's overrides.
+That closes § 3's list. § 2 `settled` 2026-11-04. §§ 4 and 5 `not started`; § 7 settled 2026-10-30.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`; no branch awaits a merge. Nothing is uncommitted on main (last commit
-65a6066, § 3 item 7). Work goes on main; the user approves each commit message, then commits. Branches
-only for the task pipeline and for rule or process changes. Example-run state:
-`examples/queue.md` *Next up*.
+no task is `walled`; no branch awaits a merge. Uncommitted on main: the item 8 ruling in the
+spec, roadmap C4 and `notes/decisions.md`, plus this wrap-up, awaiting the user's commit. Work
+goes on main; the user approves each commit message, then commits. Branches only for the task
+pipeline and for rule or process changes. Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
 
