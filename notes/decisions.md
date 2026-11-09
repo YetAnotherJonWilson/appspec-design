@@ -205,6 +205,11 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-07 (sixth) — § 3 item 7: the generator receives the finished AppSpec only; the UI sequences the steps, one safe-to-repeat call per generator step, and keeps the results for Retry; the comparison is a pure function the UI runs against the last generated AppSpec kept in the app's record
 - 2026-11-08 — § 3 item 8: one hand-written whole-document validator at every answer and at the door; per-template value checks on an answer; refusals as path-and-sentence records; names the same after folding within one kind, duplicate adoption refused; the carried collision functions keep their proposal and lose their renames
 - 2026-11-08 (later) — § 3 item 9: one worker, one origin, everything under it; the builder at `/build/<key>`, the record written at open; back returns to where the builder was opened from, nothing inside it touches history, no guard; the environment switch keeps two modes and loses its three overrides; § 3 settled
+- 2026-11-09 — § 4 opened, scope list amended; item 2: the first version is the first public release and has the whole settled design; the generator (C12) and the view tree with device sizes (C9, C10) required before release, Spaces not
+- 2026-11-09 (second) — § 4 item 3 point 1: system fonts on the wizard's dark screens; Newsreader, Inter Tight and IBM Plex Mono on the personal page and landing, served by the wizard itself; the old builder's fonts do not return
+- 2026-11-09 (third) — § 4 item 3 point 2: symbols on controls are Lucide icons copied in as SVG, colored by the theme, each with a spoken label; the mockups' text characters are drawing devices
+- 2026-11-09 (fourth) — § 4 item 3 point 3: motion has three uses, a quick fade, a slide or resize after the person's act, and the tours' scenes; two timing tokens, values as drawn; no loops but the spinner and the tours' arrow; no transition between whole screens
+- 2026-11-09 (fifth) — § 4 item 3 point 4: dark only in the first version, no chooser; a light theme held in § 6; item 3 ruled in all four points
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8244,3 +8249,88 @@ not ruled: the strategy's subdomain per free app against § 7 item 5's path unde
 Rejected: writing the record on the first answer; the old address per section; a history entry
 per question; a leave guard of the wizard's own; the overrides; a staging mode. Data side at
 roadmap C4. With item 9 every item of § 3 is ruled and the section is settled.
+
+## 2026-11-09 — § 4 opened; item 2: what the first version leaves out
+
+§ 4 of the UI spec, design decisions, opened at the user's pick over § 5. Its scope list was
+amended before any item and accepted as amended: item 2 reworded from parity with the old
+builder to what the first version leaves out, since § 2 had ruled what carries of each old
+feature and no ruling held any back; item 3 split into fonts, icons, motion and a new point,
+whether the first version ships a second theme; item 4 given four named points, keyboard reach
+with the two dragging places, screen readers with the diagram, contrast, and the reduced-motion
+setting; item 5 narrowed to which browsers and the narrowest width, the sizes being § 7 item
+19's. Items 1 and 6 unchanged.
+
+Item 2, ruled as leaned: nothing more waits. The first version is the first public release and
+has the whole design settled in §§ 1, 2, 3 and 7, apart from what earlier rulings already held
+back. The session laid the design's parts out in two groups. Three cannot work until other
+work exists: everything behind Generate and the personal page's panes need the generator and
+its deploy service (roadmap C12); the view's rows and columns at three device sizes need the
+AppSpec to record them (roadmap C9 and C10); private types need Spaces (roadmap C6). Eight
+depend on nothing unbuilt and could have been held: the manual workflow, "Edit as text", the
+two tours, the Inlay search, the library and collecting, the public page, the pin switch, and
+making an app one's own. The user asked what "nothing more waits" meant; the answer, that
+nothing else is pushed to a later version and the cost is that release waits on the generator
+and the view layouts, was taken as the ruling. So C12, C9 and C10 are required before release,
+because without the generator the builder produces no app and flat views shipped first would
+change the saved document's shape right after launch; Spaces is not, § 7 item 12 already
+saying what happens without it. The eight parts stay in, their place in the build order left
+to § 5 item 5. Rejected: a first version without the generator or with flat views; holding any
+of the eight back now. No data side beyond the roadmap marks at C9, C10 and C12.
+
+## 2026-11-09 (second) — § 4 item 3 point 1: fonts
+
+The first point of § 4 item 3, look and feel. The session found three sets of fonts in play.
+Every builder mockup draws the wizard's dark screens in the system font stack. The landing and
+personal-page mockups draw look A in Newsreader, Inter Tight and IBM Plex Mono, fetched from
+Google Fonts; § 7 item 1 chose look A as "light paper, serif and sans" and named no typeface,
+so the three were drawn and not ruled. The old builder set Fira Sans for text, fetched from
+Google Fonts, and Dirty Ego, a display font served from its own folder, for headings and its
+name; neither is in any new drawing. Three questions were put with leans and the user agreed
+to all three. The dark screens keep system fonts, being what every ruled builder drawing
+shows. The page and the landing take the three drawn typefaces, all free to use and
+redistribute. The wizard serves the font files itself, so no third party sees who visits a
+person's public page and the page does not depend on another service being reachable.
+Rejected: Fira Sans and Dirty Ego back on the dark screens (Dirty Ego's license was not
+checked, the font not being kept); fonts fetched from Google Fonts. No data side.
+
+## 2026-11-09 (third) — § 4 item 3 point 2: icons
+
+The session found that no drawing uses an icon set: every symbol on a control is a text
+character, × to close or delete, ☰ for the menu, ⋮ and ≡ on handles, ‹ › ← for moving, ✓, ★,
+↻, ↗, and a lock emoji for the device-size lock, about fifteen in all; the old builder had no
+set either. Three weaknesses of text characters were named: each device draws them in its own
+font, the lock emoji differing most; a font lacking one shows an empty box; a screen reader
+reads them literally. Three options were put: the characters as drawn; icons from one free
+open set copied in as files; icons drawn by hand to match the drawings. The user chose the
+second, with Lucide as the set, as leaned: the same look everywhere, color from the theme, a
+spoken label on each, at the cost of a small difference from the drawings. Characters inside
+a sentence stay text. No data side.
+
+## 2026-11-09 (fourth) — § 4 item 3 point 3: motion
+
+Motion had been ruled in pieces: the changed item sliding into the map (§ 1 item 14), the
+answers column animating as it narrows (§ 1 item 4), the tours' scenes playing on arrival and
+holding with the forward arrow pulsing (§ 7 item 18), no message that flashes and vanishes
+(§ 1 item 21), timings as theme tokens (§ 1 item 20). Missing was a general rule, so that
+nobody building a screen invents motion. Proposed in three parts and agreed as proposed. The
+uses: a quick fade on appearing, disappearing and hover; a slide or resize when the person's
+act moves or adds something; the tours' scene motions as drawn; nothing loops but a waiting
+spinner and the tours' pulsing arrow. The speeds: two named tokens, quick and slide, each
+look keeping the values its drawings were approved with, 150ms and 320ms in the builder
+mockups, 180ms and 500 to 600ms in the page mockups, cheap to change later. Whole screens:
+no transition, the old builder's flash between landing and wizard having been left by § 2
+item 6. The reduced-motion setting was kept out, being § 4 item 4 point 4's. No data side.
+
+## 2026-11-09 (fifth) — § 4 item 3 point 4: a second theme
+
+The point was added to the scope list at the amendment, § 1 item 20 building the dark theme
+as "the first of swappable themes" and saying nothing of a second. Three options were put:
+dark only, with the one-file structure still built; dark and light following the device;
+dark and light with a switch, which needs somewhere to remember the choice. The last two
+share a cost, every screen and state checked again in light colors, the diagram's arrows, the
+warning and error marks and the tours among them, none drawn. The user chose dark only, as
+leaned, nothing in the design depending on a second theme and one being cheap to add later.
+A light theme is held in § 6. The personal page was kept out of the question, its light look
+and the person's background being § 7's. With this point every point of item 3 is ruled. No
+data side.

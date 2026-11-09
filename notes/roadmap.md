@@ -390,6 +390,8 @@ even expressible) is the in-catalog cousin of the same question.
 **Blocked on:** nothing for the AppSpec shape; the UI look is ruled (`builder/ui-spec.md` § 1 round
 five, item 6; drawn in `mockups/ui-03-wireframes.html` layout D).
 
+**Required before the first release** (`builder/ui-spec.md` § 4 item 2, 2026-11-09).
+
 Today a view is an ordered list of components (`views[].componentIds`), which the generator can
 only stack top to bottom. The wireframes showed the gap at once: the drawn view needs rows and
 columns. Ruled 2026-09-15: a view is a **tree** — a container holds rows, a row holds columns, a
@@ -415,6 +417,8 @@ where C1 (CSS frameworks) meets it.
 ### C10. Device modes when looking at a view — `idea` (captured 2026-09-15)
 
 **Blocked on:** C9 for anything beyond a fixed-width preview.
+
+**Required before the first release** (`builder/ui-spec.md` § 4 item 2, 2026-11-09).
 
 The view lane shows one view at a time (ruled 2026-09-15, see the UI spec). A three-way toggle
 above it — desktop, tablet, mobile — shows the view at that width, with default breakpoints for
@@ -557,6 +561,8 @@ added here the same day, and an entry leaves when `schema/v0.md` or the lexicon 
 
 **Blocked on:** C4 step 5 (the browser UI) far enough along to have a Generate button to put it
 behind; nothing for research or for reading what the old builder's generator does.
+
+**Required before the first release** (`builder/ui-spec.md` § 4 item 2, 2026-11-09).
 
 The piece of software that turns a finished AppSpec into an app. Until now it had no home: the
 builder README scoped it out of the engine's first version, and C1, C5, C6 and C9 each say what

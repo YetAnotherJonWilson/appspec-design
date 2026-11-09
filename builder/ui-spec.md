@@ -1444,27 +1444,78 @@ its deploy service — roadmap C12 (C4 until 2026-11-05); how the AppSpec record
 roadmap C9; how the personal page loads an app's bundle and the session it hands it — § 7
 item 7 and roadmap C11.
 
-## 4. Design decisions — `not started`
+## 4. Design decisions — `in progress` (opened 2026-11-09; scope list amended the same day)
 
-Which need the user's ruling (look and feel, framework or none, how far parity with the old
-builder goes) and which the session may make on its own.
+Which need the user's ruling (look and feel, framework or none, what the first version leaves
+out) and which the session may make on its own.
 
-**Scope list, drafted 2026-09-19; accepted as drafted by the user the same day, to be amended when the topic starts.** Every item _not discussed_
-unless marked.
+**Scope list, drafted 2026-09-19; accepted as drafted by the user the same day; amended
+2026-11-09 (items 2, 3, 4 and 5) and accepted as amended by the user the same day.** Every item
+_not discussed_ unless marked.
 
 1. Framework or none: vanilla TypeScript as the old builder, or a UI framework. Ruled by § 2
    item 7 (2026-11-02): vanilla TypeScript, no framework, since every piece of carried code and
    the engine assume it.
-2. Parity with the old builder: which of its features the first version must have (sign-in,
-   PDS projects, export, lexicon publishing, the Inlay picker), and which wait.
-3. Look and feel beyond the theme: icons, fonts, motion. _Outline_: the theme and its tokens
-   are ruled (§ 1 item 20). Fonts (from § 2 item 8, 2026-11-03): the old theme set Fira Sans
-   for body text and Dirty Ego for headings; every mockup uses a system font stack, and the
-   landing and personal-page mockups their own serif, sans and mono; the theme file starts
-   from the mockups' stack, and whether the old fonts return is decided here.
-4. Keyboard use and accessibility: what the first version must support. (§ 1 item 14 assumes
-   keyboard selection.)
-5. Browser support: which browsers and sizes the first version targets.
+2. What the first version leaves out. _Ruled_: nothing beyond what is already held. The first
+   version is the first public release, and it has the whole design settled in §§ 1, 2, 3 and
+   7, the old builder's features among them (sign-in, PDS projects, export, lexicon publishing,
+   the Inlay picker; § 2 rules what carries of each). Held for later, each where its item says:
+   undo (§ 1 item 19), copying an own app (§ 1 item 3), a tablet layout (§ 7 item 19), a visitor
+   link (§ 7 item 5), and § 6's list. Two pieces of work the design needs are therefore required
+   before release: the generator and its deploy service (roadmap C12), which everything behind
+   Generate and every pane of the personal page needs; and the view's tree of rows and columns
+   with its three device sizes (roadmap C9 and C10), which § 1 item 4 draws and the AppSpec does
+   not yet record. Spaces (roadmap C6) is not required: without it private types refuse and the
+   rest of the app runs (§ 7 item 12). The parts that depend on nothing unbuilt, the manual
+   workflow, "Edit as text", the two tours, the Inlay search, the library and collecting, the
+   public page, the pin switch and making an app one's own, stay in; where they fall in the
+   build order is § 5 item 5's. Rejected: a first version without the generator or with flat
+   views; holding any of those parts back now.
+3. Look and feel beyond the theme, in four points, each _ruled_. The theme and its tokens are
+   § 1 item 20's.
+   1. Fonts. _Ruled_: two sets, as drawn. The wizard's own dark screens, the builder, the
+      header and arrange mode's bars and shelf, use the system font stack of the builder
+      mockups, with the system monospace for code-like text; nothing is downloaded for them.
+      The personal page and the landing, in look A (§ 7 item 1), use Newsreader for headings,
+      Inter Tight for text and IBM Plex Mono for code-like text. The wizard serves those
+      three font files itself, from its own origin; no page of the wizard requests a font
+      from a third party, the mockups' Google Fonts link being a drawing device. The old
+      builder's Fira Sans and Dirty Ego do not return. Rejected: the old fonts on the dark
+      screens; fonts fetched from Google Fonts.
+   2. Icons. _Ruled_: every symbol on a control is a drawn icon from the Lucide set, copied
+      into the wizard as SVG files, only the ones used, about fifteen: close and delete, the
+      menu, the handles, the arrows, the tick, the star, retry, open-elsewhere and the lock.
+      An icon takes its color from the theme's tokens and carries a spoken label (item 4
+      point 2). The mockups' text characters, and the lock emoji, are drawing devices for
+      these. Characters that are part of a sentence, the dot between words and an arrow
+      inside text, stay text. Rejected: the text characters as drawn, which each device
+      draws in its own font and a screen reader reads literally; icons drawn by hand.
+   3. Motion. _Ruled_: motion has three uses and no others. A quick fade when something
+      appears, disappears or is hovered: a popover, a hover text, a highlight. A slide or
+      resize when something the person did moves or adds a thing: an item entering the map
+      (§ 1 item 14), the answers column narrowing (§ 1 item 4), the drawer and the phone
+      sheet opening. The tours' scene motions, as drawn (§ 1 item 1, § 7 item 18). Nothing
+      repeats on a loop except a spinner while the wizard waits on the network and the
+      tours' pulsing arrow. Two timing tokens serve the first two uses, quick and slide,
+      their values as drawn: 150ms and 320ms on the wizard's dark screens, 180ms and 500 to
+      600ms on the page. Moving between whole screens, the dashboard to the builder among
+      them, has no transition: the new screen appears. A person's reduced-motion setting is
+      item 4 point 4's.
+   4. A second theme. _Ruled_: none in the first version. The wizard's own screens ship in
+      the dark theme alone, with no chooser and no following of the device's light or dark
+      setting; the one-file token structure of § 1 item 20 is built all the same. The
+      personal page's look is its own (§ 7 item 1). A light theme is held in § 6. Rejected:
+      dark and light following the device; dark and light with a switch.
+4. Keyboard use and accessibility: what the first version must support, in four points. (§ 1
+   item 14 assumes keyboard selection.)
+   1. Reaching everything by keyboard, the two places that use dragging included: the manual
+      workflow and arranging the personal page.
+   2. Screen readers, the diagram included.
+   3. Contrast in the dark theme.
+   4. Honoring a person's reduced-motion setting, which the two tours touch.
+5. Browser support: which browsers the first version targets, and the narrowest width it
+   supports. The sizes are ruled: the phone layout below 1024px, the desktop layout at and
+   above (§ 7 item 19).
 6. The dividing line for the pipeline: what a worker may decide alone within a ruled item
    (naming, file layout, wording of a hover note, spacing) and what it must queue as a Red.
 
@@ -1522,6 +1573,10 @@ either.
 - Whether an author can provide their own image for the library (§ 7 item 17 point 1; held here
   2026-10-27). Not in the first version, where the picture is none, the wizard's empty render or
   one with the author's data, chosen at Generate; an upload adds a step and a moderation question.
+- Whether the wizard's own screens gain a light theme (§ 4 item 3 point 4; held here
+  2026-11-09). Dark only in the first version. The shapes discussed: light and dark following
+  the device's setting; a switch in the wizard, which needs somewhere to remember the choice.
+  Either way every screen and state is checked again in the light colors, none of them drawn.
 
 ## 7. The personal page — `settled` (2026-10-30; drafted 2026-09-23; reshaped 2026-09-27)
 
