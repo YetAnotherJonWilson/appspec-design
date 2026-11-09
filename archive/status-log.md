@@ -56,6 +56,23 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-09 — § 4 opened; items 2 and 3 ruled; item 4 point 1 put, not ruled
+
+§ 4 of `builder/ui-spec.md`, design decisions, opened at the user's pick over § 5. Scope list
+amended and accepted: item 2 reworded to what the first version leaves out; item 3 in four
+points, a second theme added; item 4 in four named points; item 5 narrowed to browsers and the
+narrowest width. Item 2 ruled: nothing more waits, the first version is the first public
+release with the whole settled design, so the generator (roadmap C12) and the view tree with
+device sizes (C9, C10) are required before release and Spaces is not. Item 3 ruled in all four
+points: system fonts on the wizard's dark screens, Newsreader, Inter Tight and IBM Plex Mono on
+the page and landing, served by the wizard itself; Lucide icons copied in as SVG in place of
+the mockups' text characters; motion in three uses with two timing tokens and no transition
+between whole screens; dark only, a light theme held in § 6. Item 4 point 1, keyboard reach,
+put with three options and a lean, the user stopping there to commit and clear context.
+Propagated: the rulings into § 4; five entries in `notes/decisions.md`; "required before the
+first release" at roadmap C9, C10 and C12; the open question written at item 4 point 1.
+Committed by the user as `866aef0`, the wrap-up apart. Next: the ruling on item 4 point 1.
+
 ### 2026-11-08 (later) — § 3 item 9 ruled: hosting and the builder's address; § 3 settled
 
 § 3 item 9 of `builder/ui-spec.md`, proposed in four parts and ruled as proposed after the user

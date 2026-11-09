@@ -1509,7 +1509,23 @@ _not discussed_ unless marked.
 4. Keyboard use and accessibility: what the first version must support, in four points. (§ 1
    item 14 assumes keyboard selection.)
    1. Reaching everything by keyboard, the two places that use dragging included: the manual
-      workflow and arranging the personal page.
+      workflow and arranging the personal page. _Put to the user 2026-11-09, not ruled._
+      Already ruled: an open card holds focus until answered or dismissed (§ 1 item 5); an
+      item on the map is selected by click or keyboard (§ 1 item 14); the tours step with the
+      arrow keys (§ 7 item 18); Esc cancels adding a column (§ 1 item 4). Five acts are
+      designed as drags: a component tile moved into a view or reordered there (§ 1 item 16);
+      a new column stretched over rows and the lock band's edges pulled (§ 1 item 4); a pane
+      moved by its handle and an app brought from the shelf onto the page (§ 7 item 6), for
+      which an Add link already stands in on a phone (§ 7 item 14). Which of three does the
+      first version promise? (1) Everything by keyboard, the five drags included: Tab reaches
+      every control, Enter or Space operates it, Esc closes or cancels, a visible outline on
+      whatever has focus, each drag given the usual equivalent (Enter picks up, arrow keys
+      move, Enter drops, Esc puts back), no shortcuts of the wizard's own. (2) Everything
+      except the drags, so a keyboard-only person builds an app through the dialog and can
+      neither edit a layout by hand nor arrange their page. (3) Nothing beyond what is ruled.
+      The session leans (1): arranging the page is a core act of the public release, the work
+      is confined to five acts, and a move made with keys is easier for § 5 to test than a
+      drag.
    2. Screen readers, the diagram included.
    3. Contrast in the dark theme.
    4. Honoring a person's reduced-motion setting, which the two tours touch.
