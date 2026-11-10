@@ -1583,9 +1583,8 @@ _not discussed_ unless marked.
       the nearest ruled example, wording in the style of the spec's text, spacing from the
       theme's tokens (§ 1 item 20) and the closest mockup, carries on, and lists each such
       choice for the user to see when merging the task. The user changes any they dislike;
-      none blocks the task. The list needs a third kind of note in `notes/task-format.md`,
-      beside _task defect_ and _needs a ruling_, added as a process change before the first
-      UI task runs.
+      none blocks the task. Each is a _visible choice_ line under the reservation rule of
+      `notes/task-format.md`.
 
    Rejected: stopping on every visible gap, many small interruptions for choices cheap to
    change afterwards; filling them silently, the visible choices piling up unseen.

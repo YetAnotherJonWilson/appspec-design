@@ -2,7 +2,7 @@
 name: task-review
 description: >-
   Reviews ONE task after the worker hands it over: applies the tests or checklist, checks the
-  diff against Scope and Must not, handles reservations by the two-tag rule, runs the pre-merge
+  diff against Scope and Must not, handles reservations by their tags, runs the pre-merge
   script, and sets done or hands back with a numbered failure list (at most twice; the third
   failure is a wall). Never fixes anything. One task per run, one attempt per run.
 tools: Read, Grep, Glob, Bash, Edit
@@ -56,14 +56,18 @@ All paths are relative to the `appspec-design` repo root unless absolute.
      Entry format (context, options, no lean, the task and file it came from), and change the
      *Needs your eye* line to point at the DQ number. Leave the line for the user. The task can
      still reach `done`; the user merges the branch.
-   - a line with neither tag, or a reservation the worker left only in chat or in an output
+   - _visible choice_ (UI work only): check the choice is small and is not a case
+     `builder/ui-spec.md` § 4 item 6 point 2 says to stop on. If it is one, retag the line
+     _needs a ruling_ and handle it as above. Otherwise leave the line for the user. A
+     visible-choice line never blocks `done`.
+   - a line with none of the three tags, or a reservation the worker left only in chat or in an output
      file: fail, item "reservation not recorded per the rule".
 5. **Pre-merge.** `sh scripts/pre-merge.sh task/NN --task tasks/NN-short-name.md` (add
    `--repo ../appspec-wizard` for engine work). Conflict: fail, listing the files, and describe
    in one sentence each what the two sides changed. Clean: note the gate line.
 6. **Verdict.**
    - **Pass:** set the task's Status line to `done <date>` (keep "with reservations" text if
-     any ruling line remains) and fill the Cost line's Actual with the worker's numbers. Set
+     any ruling or visible-choice line remains) and fill the Cost line's Actual with the worker's numbers. Set
      the README row to `done`. Then read every task whose After line names this one: if its
      Work refers to something this task's result no longer provides, set that task back to
      `draft` with one sentence on its Status line saying why. Do not merge the branch; report

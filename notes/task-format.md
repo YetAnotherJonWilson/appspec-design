@@ -1,7 +1,7 @@
 # The task format and the ready rule
 
 _Drafted 2026-09-07 (process redesign step 1, `notes/process-efficiency.md` § "Agreed
-2026-09-06"); accepted by the user 2026-09-07; reservation tags added 2026-09-11 from the 2026-09-10 process finding. Changing this file is a change to the process
+2026-09-06"); accepted by the user 2026-09-07; reservation tags added 2026-09-11 from the 2026-09-10 process finding; the _visible choice_ tag added 2026-11-10 from `builder/ui-spec.md` § 4 item 6. Changing this file is a change to the process
 itself, so the user merges it._
 
 ## What a task is
@@ -106,7 +106,7 @@ every task that names it in `After` and send back to `draft` any whose Work no l
   tag, the question in plain words, and the file and line it concerns. Nothing else records
   these; a report in chat does not count, and neither does a note left in an output file (task
   02's decimal and date-only findings sat in the ledger's Finding column and surfaced only when
-  the user read the ledger; this rule exists to close that gap). Every line carries one of two
+  the user read the ledger; this rule exists to close that gap). Every line carries one of three
   tags, and the reviewer treats them differently:
   - _task defect_ — the task's own wording was wrong or short (a step that could not be done as
     written, an estimate that missed, a sentence outside scope that the work left stale) and the
@@ -124,11 +124,24 @@ every task that names it in `After` and send back to `draft` any whose Work no l
     ruling is promoted as any decision is. A downstream task whose Scope or Work names anything
     the decision touches waits until the ruling is promoted, even if its `After` line is
     satisfied.
+  - _visible choice_ — UI work only (`builder/ui-spec.md` § 4 item 6 point 3). A small thing a
+    person using the wizard will see that neither the spec nor a mockup settles: a hover note's
+    wording nobody wrote, spacing no mockup shows, a minor empty or loading state never drawn.
+    The worker fills it from the nearest ruled example, wording in the style of the spec's
+    text, spacing from the theme's tokens and the closest mockup, and carries on. The line says
+    what was chosen and which example it followed. The reviewer checks one thing: that the
+    choice is small and not one of the cases § 4 item 6 point 2 says to stop on (a control,
+    screen, step or behavior the spec does not have; the spec and a mockup disagreeing; a new
+    dependency; anything touching the engine, the AppSpec or saved data; a ruled bar missed).
+    If it is one of those, the reviewer retags the line _needs a ruling_ and treats it so.
+    Otherwise the line stays for the user, who reads it when merging and changes the choice or
+    lets it stand. A visible-choice line never blocks `done`.
 
-  The user clears a line by deleting it, after ruling or deciding it needs no ruling. `/wrap-up`
+  The user clears a line by deleting it, after ruling, deciding it needs no ruling, or looking
+  at a visible choice. `/wrap-up`
   quotes any open line and puts the section first in the next-action text, so the lines are seen
   before anything is committed; a session may still end with lines open. Walled tasks are
-  surfaced the same way, by their `walled` row in the index. A task that passed with either kind
+  surfaced the same way, by their `walled` row in the index. A task that passed with any kind
   of reservation is still one the user merges (`notes/process-efficiency.md` § "Merge gate").
 
 ## Illustration (not a real task file)

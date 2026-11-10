@@ -31,7 +31,7 @@ All paths are relative to the `appspec-design` repo root unless absolute.
    Scope is where you may edit; Must not is where you stop.
 2. The checklist or tests the test-writer left, so you know exactly what will be checked.
 3. `notes/task-format.md` § "Running and finishing" — the wall rule and the reservation rule
-   with its two tags. Follow it to the letter.
+   with its three tags. Follow it to the letter.
 4. The files Work names, at their current state in the worktree.
 
 Read nothing else unless Work sends you there. Grounding beyond the task is the preparer's
@@ -58,12 +58,20 @@ research.
    `review` or, if you have reservations, `review (with reservations)`.
 7. **Reservations.** Anything the user should see goes as one line per item in the
    *Needs your eye* section of `tasks/README.md`: task number, tag, the question in plain
-   words, the file and line. Two tags only:
+   words, the file and line. Three tags only:
    - _task defect_: the task's wording was wrong or short and you resolved it inside Scope.
      Say what you did and what you could not.
    - _needs a ruling_: a design question you could not answer from the task. Say the question
      and the options you saw, without a lean. Do the rest of the task; leave that part in the
      state the task allows.
+   - _visible choice_ (UI work only): a small thing a person will see that neither the spec nor
+     a mockup settles, a hover note's wording, a spacing, a minor empty or loading state. Fill
+     it from the nearest ruled example (the spec's text for wording, the theme's tokens and the
+     closest mockup for spacing) and carry on. Say what you chose and which example you
+     followed. Never use this tag for a control, screen, step or behavior the spec does not
+     have, a disagreement between the spec and a mockup, a new dependency, anything touching
+     the engine, the AppSpec or saved data, or a ruled bar you could not meet: each of those
+     is _needs a ruling_ or a wall.
    A note in an output file or in chat does not count as a reservation.
 
 ## Walls
