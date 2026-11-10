@@ -1444,7 +1444,7 @@ its deploy service — roadmap C12 (C4 until 2026-11-05); how the AppSpec record
 roadmap C9; how the personal page loads an app's bundle and the session it hands it — § 7
 item 7 and roadmap C11.
 
-## 4. Design decisions — `in progress` (opened 2026-11-09; scope list amended the same day)
+## 4. Design decisions — `settled` (2026-11-10; opened 2026-11-09; scope list amended the same day; items 2 to 4 ruled 2026-11-09; items 5 and 6 2026-11-10; item 1 2026-11-02)
 
 Which need the user's ruling (look and feel, framework or none, what the first version leaves
 out) and which the session may make on its own.
@@ -1560,24 +1560,35 @@ _not discussed_ unless marked.
       not pulse; the spinner keeps turning, being the one sign the wizard is waiting.
       Rejected: the two timing tokens set to zero with the tours as drawn; the setting
       ignored.
-5. Browser support: which browsers the first version targets, and the narrowest width it
-   supports. The sizes are ruled: the phone layout below 1024px, the desktop layout at and
-   above (§ 7 item 19). _Put to the user 2026-11-09, not ruled._ Nothing in the design asks
-   for a browser feature of the last two years; the old builder named no target, and the new
-   wizard is a Vite build (§ 3 item 9), whose default target is the Baseline "widely
-   available" set, the web features every major browser has had for thirty months. The
-   phone drawings are 360px to 375px wide (`ui-10`, `ui-16`, `ui-17`, `ui-18`); none is
-   narrower. Which of three? (1) Browsers: the current and previous major version of Chrome,
-   Edge, Firefox and Safari, Safari on iOS and Chrome on Android included, with the Vite
-   default as the feature bar, so a feature newer than Baseline widely available is not
-   used, and no browser older than that is tested or fixed for. Width: 360px, nothing
-   narrower tested; below it the page may scroll sideways and must not lose a control.
-   (2) The current major version only, any shipped feature, 360px. (3) Wider: every browser
-   of the last four years and 320px, the oldest small phone. The session leans (1): the
-   build tool already enforces the feature bar, the list is what the people the wizard is
-   for use, and 360px is what every phone drawing was approved at.
-6. The dividing line for the pipeline: what a worker may decide alone within a ruled item
-   (naming, file layout, wording of a hover note, spacing) and what it must queue as a Red.
+5. Browser support and the narrowest width. _Ruled_. Browsers: the current and previous major
+   version of Chrome, Edge, Firefox and Safari, Safari on iOS and Chrome on Android included.
+   The feature bar is the Vite build's default target (§ 3 item 9), the Baseline "widely
+   available" set, the web features every major browser has had for thirty months: a feature
+   newer than that is not used, and no browser older than that is tested or fixed for. Width:
+   360px, nothing narrower tested; below it the page may scroll sideways and must not lose a
+   control. The sizes stand: the phone layout below 1024px, the desktop layout at and above
+   (§ 7 item 19). Rejected: the current major version only with any shipped feature; every
+   browser of the last four years and 320px.
+6. The dividing line for the pipeline: what a worker building the UI decides alone and what
+   it must put to the user. _Ruled_, in three parts.
+   1. Decides alone: anything a person using the wizard cannot see. The names of files,
+      functions and CSS classes, how code is laid out inside the task's Scope, how tests are
+      built.
+   2. Always stops and queues the question for the user: a control, screen, step or behavior
+      the spec does not have; the spec and a mockup disagreeing; a new dependency; anything
+      touching the engine, the AppSpec or saved data; falling short of a ruled bar, item 3
+      point 3's motion, item 4's accessibility, item 5's browsers and width.
+   3. A small visible gap, a hover note's wording nobody wrote, spacing no mockup shows, a
+      minor empty or loading state never drawn: the worker fills it and lists it. It follows
+      the nearest ruled example, wording in the style of the spec's text, spacing from the
+      theme's tokens (§ 1 item 20) and the closest mockup, carries on, and lists each such
+      choice for the user to see when merging the task. The user changes any they dislike;
+      none blocks the task. The list needs a third kind of note in `notes/task-format.md`,
+      beside _task defect_ and _needs a ruling_, added as a process change before the first
+      UI task runs.
+
+   Rejected: stopping on every visible gap, many small interruptions for choices cheap to
+   change afterwards; filling them silently, the visible choices piling up unseen.
 
 Excluded: the theme — § 1 item 20; question wording — `notes/wizard-flow.md`.
 

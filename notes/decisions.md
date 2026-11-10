@@ -214,6 +214,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-09 (seventh) — § 4 item 4 point 2: native controls with labels, headings and regions, focus taken and returned, hover text on focus, changes spoken; the diagram reads itself, each item speaking its name, kind and connections, arrows and lines hidden; a generated app's own speech is the generator's
 - 2026-11-09 (eighth) — § 4 item 4 point 3: WCAG 2.2 AA throughout the dark theme; three tokens changed to meet it, the faintest gray, the stronger border and the arrows' resting opacity, the mockups updated; muted regions count as disabled
 - 2026-11-09 (ninth) — § 4 item 4 point 4: reduced motion honored throughout, no switch of the wizard's own; fades stay, slides become fades, the tours' moving scenes fade to their end state, the arrow stops pulsing, the spinner keeps turning; item 4 ruled in all four points
+- 2026-11-10 — § 4 item 5: the current and previous major version of Chrome, Edge, Firefox and Safari, phones included; no feature newer than the Vite default target; 360px the narrowest width tested
+- 2026-11-10 (later) — § 4 item 6: a UI worker decides alone what a person cannot see, stops for anything the spec lacks or a ruled bar missed, and fills small visible gaps from the nearest ruled example, listing each for the user at merge; § 4 settled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8403,3 +8405,37 @@ one rule in the theme file covers the first two uses, the tours already have the
 states, and nothing the person needs to see is lost. No switch of the wizard's own, in line
 with item 3 point 4's no chooser. With this point every point of item 4 is ruled. No data
 side.
+
+## 2026-11-10 — § 4 item 5: browser support and the narrowest width
+
+Which browsers the first version targets and how narrow a screen it supports. Nothing in the
+design asks for a browser feature of the last two years; the old builder named no target;
+the new wizard is a Vite build (§ 3 item 9), whose default target is the Baseline "widely
+available" set, the web features every major browser has had for thirty months; the phone
+drawings are 360px to 375px wide and none is narrower. Three options were put: the current
+and previous major version of Chrome, Edge, Firefox and Safari, Safari on iOS and Chrome on
+Android included, with the Vite default as the feature bar and 360px the narrowest width
+tested, the page below it free to scroll sideways but not to lose a control; the current
+major version only, any shipped feature, 360px; every browser of the last four years and
+320px. The user chose the first, as leaned: the build tool already enforces the feature bar,
+the list is what the people the wizard is for use, and 360px is what every phone drawing was
+approved at. No data side.
+
+## 2026-11-10 (later) — § 4 item 6: the dividing line for the pipeline
+
+The UI is to be built one task at a time by a worker reading the spec and the mockups, and
+the spec cannot settle every detail; the task rules said only that product judgment stops a
+task. Two lists were put and accepted as put. Decided alone: what a person using the wizard
+cannot see, the names of files, functions and CSS classes, how code is laid out inside the
+task's Scope, how tests are built. Always stopped on and queued: a control, screen, step or
+behavior the spec does not have; the spec and a mockup disagreeing; a new dependency;
+anything touching the engine, the AppSpec or saved data; falling short of a ruled bar
+(motion, accessibility, browsers and width). For the small visible gaps between them, a
+hover note's wording nobody wrote, spacing no mockup shows, a minor empty or loading state
+never drawn, three options were put: stop on every one; fill it from the nearest ruled
+example, carry on, and list each choice for the user to see at merge, none blocking the
+task; fill it silently. The user chose the second, as leaned: the choices are cheap to
+change afterwards and every one is still seen. It needs a third kind of note in
+`notes/task-format.md`, beside _task defect_ and _needs a ruling_, a process change made on
+a branch before the first UI task runs; not yet made. With this item every item of § 4 is
+ruled and the section is `settled`. No data side.
