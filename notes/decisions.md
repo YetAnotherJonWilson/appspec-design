@@ -210,6 +210,10 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-09 (third) — § 4 item 3 point 2: symbols on controls are Lucide icons copied in as SVG, colored by the theme, each with a spoken label; the mockups' text characters are drawing devices
 - 2026-11-09 (fourth) — § 4 item 3 point 3: motion has three uses, a quick fade, a slide or resize after the person's act, and the tours' scenes; two timing tokens, values as drawn; no loops but the spinner and the tours' arrow; no transition between whole screens
 - 2026-11-09 (fifth) — § 4 item 3 point 4: dark only in the first version, no chooser; a light theme held in § 6; item 3 ruled in all four points
+- 2026-11-09 (sixth) — § 4 item 4 point 1: everything is reachable by keyboard, the five drags included, each with pick up, move by arrow keys, drop and put back; a visible focus outline; no shortcuts of the wizard's own
+- 2026-11-09 (seventh) — § 4 item 4 point 2: native controls with labels, headings and regions, focus taken and returned, hover text on focus, changes spoken; the diagram reads itself, each item speaking its name, kind and connections, arrows and lines hidden; a generated app's own speech is the generator's
+- 2026-11-09 (eighth) — § 4 item 4 point 3: WCAG 2.2 AA throughout the dark theme; three tokens changed to meet it, the faintest gray, the stronger border and the arrows' resting opacity, the mockups updated; muted regions count as disabled
+- 2026-11-09 (ninth) — § 4 item 4 point 4: reduced motion honored throughout, no switch of the wizard's own; fades stay, slides become fades, the tours' moving scenes fade to their end state, the arrow stops pulsing, the spinner keeps turning; item 4 ruled in all four points
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8334,3 +8338,68 @@ leaned, nothing in the design depending on a second theme and one being cheap to
 A light theme is held in § 6. The personal page was kept out of the question, its light look
 and the person's background being § 7's. With this point every point of item 3 is ruled. No
 data side.
+
+## 2026-11-09 (sixth) — § 4 item 4 point 1: reaching everything by keyboard
+
+Keyboard use had been ruled in pieces: an open card holds focus (§ 1 item 5), an item on the
+map is selected by click or keyboard (§ 1 item 14), the tours step with the arrow keys (§ 7
+item 18), Esc cancels adding a column (§ 1 item 4). The session found five acts designed as
+drags with no keyboard route: a component tile moved into a view or reordered there (§ 1
+item 16); a new column stretched over rows and the lock band's edges pulled (§ 1 item 4); a
+pane moved by its handle and an app brought from the shelf onto the page (§ 7 item 6), the
+last with an Add link standing in on a phone (§ 7 item 14). Three options were put:
+everything by keyboard, the five drags included; everything except the drags, so a
+keyboard-only person builds an app through the dialog and can neither edit a layout by hand
+nor arrange their page; nothing beyond what was ruled. The user chose the first, as leaned:
+arranging the page is a core act of the public release, the work is confined to five acts,
+and a move made with keys is easier for § 5 to test than a drag. Tab reaches every control,
+Enter or Space operates it, Esc closes or cancels, a visible outline marks focus, and each
+drag takes the usual equivalent, Enter to pick up, arrow keys to move, Enter to drop, Esc to
+put back. The wizard defines no shortcuts of its own. No data side.
+
+## 2026-11-09 (seventh) — § 4 item 4 point 2: screen readers, the diagram included
+
+Two parts. For every screen the session proposed the usual practice and the user agreed:
+the browser's own buttons, links and form fields, each labeled; headings and named regions;
+a modal, a first-time notice and an open card take focus and give it back; hover text also
+shown on focus and read out; whatever changes without the person moving to it is spoken, an
+item added to the map, a banner, a failure inside a card, a change of the header mark, a
+tour step's sentence; icons already carry spoken labels (§ 4 item 3 point 2). The question
+was the diagram, whose meaning is in its arrows and lines, which a screen reader cannot
+read. Three options were put: the diagram reads itself, each item speaking its name, kind
+and connections as sentences and a view slot its row and column, the arrows and lines
+hidden; a separate text outline beside a hidden diagram; the diagram hidden with "Edit as
+text" (§ 1 item 8) as the only route. The user chose the first, as leaned: point 1 already
+makes every item a keyboard stop, so the added work is one sentence per item and there is no
+second view to keep in step. The user also agreed the assumption that what a generated app
+says to a screen reader inside a pane of the personal page is the generator's (roadmap
+C12), not this point's. No data side.
+
+## 2026-11-09 (eighth) — § 4 item 4 point 3: contrast in the dark theme
+
+The session measured the reference mockup's tokens (§ 1 item 20) against WCAG 2.2 level AA.
+Every text color passed on every background but the faintest gray on the lightest surface,
+at 4.39; the accent, warning, error and arrow colors and the accent focus outline passed;
+the two borders, white at 8% and 20%, stood at 1.2 and 1.9 against the 3 asked of a
+control's edge; the regions muted while a card is open fell to about 3 and 2; the wide
+arrows at rest to about 2.5. Three options were put: AA throughout with the tokens changed
+where they fall short and the mockups updated; AA for text only; as drawn with no bar
+named. The user chose the first, as leaned: three token values, the look barely moving, and
+a number for § 5 to test against. The values: `--color-text-3` from `#8585a0` to `#9090aa`;
+`--color-border-2` from white at 20% to 40%, the edge wherever an edge is all that marks a
+control; the wide arrows' resting opacity from 0.55 to 0.7. The muted regions were left as
+drawn, counted as disabled since the card holds focus (§ 1 item 5). The six builder mockups
+that carry the tokens were updated the same day. No data side.
+
+## 2026-11-09 (ninth) — § 4 item 4 point 4: reduced motion
+
+A device's setting asking for less motion, read through `prefers-reduced-motion`, against
+the three uses and two loops § 4 item 3 point 3 rules. Three options were put: honored
+throughout, the fades kept as a change of opacity, slides and resizes turned into fades of
+the same length, the tours' three moving scenes fading to their end state, the forward
+arrow still, the spinner kept turning as the one sign of waiting; the two timing tokens set
+to zero with the tours as drawn; the setting ignored. The user chose the first, as leaned:
+one rule in the theme file covers the first two uses, the tours already have their end
+states, and nothing the person needs to see is lost. No switch of the wizard's own, in line
+with item 3 point 4's no chooser. With this point every point of item 4 is ruled. No data
+side.

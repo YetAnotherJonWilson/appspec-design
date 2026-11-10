@@ -56,6 +56,22 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-09 (later) — § 4 item 4 ruled in all four points; item 5 put, not ruled
+
+§ 4 item 4 of `builder/ui-spec.md`, keyboard use and accessibility, ruled point by point, each
+as the session leaned. Point 1: everything reachable by keyboard, the five drags included, each
+with pick up, move, drop and put back. Point 2: the browser's own labeled controls, headings
+and regions, focus taken and returned, hover text on focus, changes spoken; the diagram reads
+itself, each item speaking its name, kind and connections, the arrows and lines hidden; a
+generated app's own speech is the generator's (C12). Point 3: WCAG 2.2 AA throughout the dark
+theme, measured against the reference tokens; three values changed to meet it, the faintest
+gray, the stronger border and the arrows' resting opacity, in the six builder mockups that
+carry them; muted regions count as disabled. Point 4: reduced motion honored throughout, no
+switch of the wizard's own. Item 5, browsers and the narrowest width, put with three options
+and a lean. Propagated: four entries in `notes/decisions.md`; no data side in any; the six
+changed mockups' Appendix B rows note the token values. Mockup rows: `ui-01` checked; `ui-03`
+checked; `ui-08` checked. Next: the ruling on item 5.
+
 ### 2026-11-09 — § 4 opened; items 2 and 3 ruled; item 4 point 1 put, not ruled
 
 § 4 of `builder/ui-spec.md`, design decisions, opened at the user's pick over § 5. Scope list

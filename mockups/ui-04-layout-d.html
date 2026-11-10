@@ -8,10 +8,10 @@
   /* ===== theme: one file of tokens; everything below refers only to these ===== */
   :root {
     --color-bg: #08080f; --color-surface: #14141f; --color-surface-2: #1a1a28; --color-elevated: #22222e;
-    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #8585a0;
+    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #9090aa;
     --color-accent: #00e5ff; --color-accent-glow: rgba(0,229,255,0.15); --color-accent-line: rgba(0,229,255,0.3);
     --color-warn: #ffb547; --color-warn-glow: rgba(255,181,71,0.15);
-    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.2);
+    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.4);
     --color-arrow: #8a8aa6;
     --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-size-base: 0.9rem; --font-size-sm: 0.78rem; --font-size-xs: 0.68rem; --font-size-2xs: 0.6rem;
@@ -261,7 +261,7 @@
 
   /* ---- overlay: wide arrows + thin trace lines ---- */
   svg.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
-  svg .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width); opacity: 0.55; stroke-linecap: butt; }
+  svg .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width); opacity: 0.7; stroke-linecap: butt; }
   svg .wide.on { stroke: var(--color-accent); opacity: 1; }
   svg .trace { fill: none; stroke: var(--color-accent); stroke-width: var(--trace-width); opacity: 0.85; }
   svg .trace.dotted { stroke-dasharray: 2 3; }

@@ -8,10 +8,10 @@
 <style>
   :root {
     --color-bg: #08080f; --color-surface: #14141f; --color-surface-2: #1a1a28; --color-elevated: #22222e;
-    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #8585a0;
+    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #9090aa;
     --color-accent: #00e5ff; --color-accent-glow: rgba(0,229,255,0.15); --color-accent-line: rgba(0,229,255,0.3);
     --color-warn: #ffb547; --color-warn-glow: rgba(255,181,71,0.15);
-    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.2);
+    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.4);
     --color-arrow: #8a8aa6;
     --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-size-base: 0.9rem; --font-size-sm: 0.78rem; --font-size-xs: 0.68rem; --font-size-2xs: 0.6rem;
@@ -181,7 +181,7 @@
 
   /* overlay: the wide arrows */
   .desktop svg.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
-  .desktop svg .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width); opacity: 0.55; stroke-linecap: butt; }
+  .desktop svg .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width); opacity: 0.7; stroke-linecap: butt; }
   .desktop svg .pill rect { fill: var(--color-elevated); stroke: var(--color-border-2); }
   .desktop svg .pill text { fill: var(--color-text-2); font-size: 9px; font-family: var(--font-ui); text-anchor: middle; }
 
@@ -248,11 +248,11 @@
   /* the arrows, running up and down between the stacked rows */
   .phone .varrows { height: 64px; position: relative; }
   .phone .varrows svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .phone .varrows .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width-phone); opacity: 0.55; }
+  .phone .varrows .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width-phone); opacity: 0.7; }
   .phone .varrows .wide.on { stroke: var(--color-accent); opacity: 1; }
   .phone .varrows .al { font-size: 9px; fill: var(--color-text-3); font-family: var(--font-ui); }
   .phone .varrows .al.on { fill: var(--color-accent); }
-  .phone .varrows .hd { fill: var(--color-arrow); opacity: 0.55; }
+  .phone .varrows .hd { fill: var(--color-arrow); opacity: 0.7; }
   .phone .varrows .hd.on { fill: var(--color-accent); opacity: 1; }
   .phone .slab { font-size: 0.6rem; color: var(--color-text-3); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin: 0.5rem 0 0.3rem; }
   .phone .slab.lit { color: var(--color-accent); }
