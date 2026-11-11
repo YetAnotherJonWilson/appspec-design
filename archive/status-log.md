@@ -56,6 +56,22 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-11 (fifth) — § 5 item 12 ruled; § 5 settled; the UI task rules merged
+
+§ 5 of `builder/ui-spec.md`, the build process. Item 12, the pipeline's rules for UI tasks,
+ruled as leaned in six points: the task format and the agents' instructions gain the rules
+of items 2, 4, 7, 8 and 9; the test-writer makes the saved states and records the stored
+responses; a label neither the spec nor a mockup gives is picked by the test-writer and
+listed as a visible choice; the reviewer's lines for the user go in a "To look at" section
+of `tasks/README.md`, and a path step's entry holds the next step until the user deletes
+it; no new task field, the Serves and Work lines naming the build step, mockup and saved
+state; the task-preparer added to the item. The user then said § 5 is settled. The edits
+were made on the branch `process/ui-task-rules` (`notes/task-format.md`, `tasks/README.md`
+and the task-preparer, test-writer, worker and reviewer agents), which the user merged.
+Propagated: two entries in `notes/decisions.md`; no data side. Not changed: `/wrap-up`
+does not quote "To look at" entries. No Red queued or promoted; no example run. Next: the
+user picks among roadmap C12, drafting the first tasks, and the spec's open parts.
+
 ### 2026-11-11 (fourth) — § 5 items 10 and 11 ruled
 
 § 5 of `builder/ui-spec.md`, the build process, each item ruled as leaned. Item 10: the
