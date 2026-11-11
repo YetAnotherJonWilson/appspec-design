@@ -1708,9 +1708,6 @@ unless marked.
       tasks are drafted, which the user sees when marking them ready. After stage one's path
       steps, steps whose scopes do not overlap may run side by side, as
       `notes/task-format.md` allows.
-
-   Said with the question and not ruled: stage three assumes sign-in and saving arrive
-   there, which item 11 may move.
 7. How the mockups relate to the code. _Ruled_ in three points.
    1. What a worker takes from a mockup: the look, from its CSS. The worker opens the
       drawing Appendix B names as current for the screen, writes the markup fresh, built
@@ -1795,8 +1792,20 @@ unless marked.
        template, in the task that adds the answer checks and part of its done check.
 
     Not checked when ruled: the engine's code against roadmap C4's list.
-11. How code carried from the old builder comes in (§ 2): as its own tasks ahead of the screens
-    that use it, or inside each screen's task.
+11. How code carried from the old builder comes in (§ 2). _Ruled_ in three points.
+    1. A task of its own for each piece: it copies the file and its tests (§ 2 item 10) from
+       `../atproto-app-builder`, makes the changes § 2 ruled for the piece and the fixes the
+       stricter compiler setting needs (§ 2 item 7), and is done when those tests pass.
+       Rejected: inside the task of the screen that uses it, one task mixing copying, rework
+       and new screen work, where a failure is harder to place.
+    2. When: just ahead of the build step that first uses the piece, as item 10 point 1
+       rules for the engine's catch-up; the Inlay lookup ahead of the path step that asks
+       about components, the sign-in client, with its environment switch and scopes, and
+       the record service ahead of stage three (item 6). Rejected: everything at the start,
+       code sitting unused whose ruled rework may change before it is needed.
+    3. Two pieces come in elsewhere: the tooling with the setup task (item 5 point 1); the
+       name-collision functions and case helpers inside the engine task for the name rule
+       (§ 3 item 8), which reworks them.
 12. The pipeline's rules for UI tasks: what `notes/task-format.md` and the test-writer, worker
     and reviewer agents' instructions gain from items 2, 4, 7, 8 and 9: the browser tests the
     test-writer writes, the saved states they start from and the stored responses that

@@ -228,6 +228,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-11 (ninth) — § 5 item 8: every browser test runs the real engine; path tests answer from the start, every other test loads a saved state made by running answers through the engine; only an engine-failure test makes the engine throw
 - 2026-11-11 (tenth) — § 5 item 9: no test reaches a real service: lookups and publishing answered with stored responses at the browser's edge, sign-in and saving a stand-in connection with a repo in memory, failures made by the test; everything real during the user's look
 - 2026-11-11 (eleventh) — § 5 item 10: the engine's catch-up with § 3 is split: the validator, answer checks and holes as records before the first path, every other piece a task ahead of the build step that first uses it; the flow document and schema updated before the engine each time; the ledger-clearing table drafted in its task, one unit test per template
+- 2026-11-11 (twelfth) — § 5 item 11: each piece of code carried from the old builder comes in as a task of its own, done when its carried tests pass, just ahead of the build step that first uses it; the tooling with the setup task and the name-collision functions inside the engine's name-rule task
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8727,3 +8728,26 @@ the question and standing: the engine's code was not checked against roadmap C4'
 Propagated: the order at the head of roadmap C4's list; § 5 items 5 and 6 lose their
 pointers to an open item 10. Data side: the order is the ruling; the list itself is
 unchanged.
+
+## 2026-11-11 (twelfth) — § 5 item 11: how code carried from the old builder comes in
+
+How the code § 2 ruled kept gets into the new builder: the sign-in client with its
+environment switch and scopes, the record service, the lexicon statistics lookup, the
+lexicon publishing call, the Inlay lookup, the name-collision functions with the case
+helpers, the worker, the tooling, and the tests that follow them, seven files under § 2
+items 10 and 12 (the question said nine, a miscount). Most pieces change on the way in:
+fixes for the engine's stricter compiler setting (§ 2 item 7) and the rework § 2 ruled for
+the piece. Put as three points with a lean at each; the user accepted all three. First, a
+task of its own for each piece, which copies the file and its tests, makes the ruled
+changes, and is done when those tests pass, giving the reviewer a clear check and keeping
+the screen's task about the screen. Rejected: inside the screen's task, one task mixing
+copying, rework and new screen work, where a failure is harder to place. Second, when:
+just ahead of the build step that first uses the piece, as § 5 item 10 ruled for the
+engine's catch-up, so the Inlay lookup comes in ahead of the path step that asks about
+components, and the sign-in client and the record service ahead of stage three, which
+leaves § 5 item 6's order standing. Rejected: everything at the start, code sitting unused
+whose ruled rework may change before it is needed. Third, two pieces already have a home
+and keep it: the tooling comes in with the setup task (§ 5 item 5 point 1), and the
+name-collision functions and case helpers inside the engine task for the name rule (§ 3
+item 8), which reworks them. Propagated: § 5 item 6 loses its note that item 11 might move
+sign-in and saving. No data side.
