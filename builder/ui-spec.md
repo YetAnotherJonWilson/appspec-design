@@ -1598,7 +1598,8 @@ first build step, and what "done" means for each build step.
 
 **Scope list, drafted 2026-09-19; accepted as drafted by the user the same day; amended
 2026-11-10 (items 1, 2, 4 and 6 widened; items 3, 9, 10 and 11 added; "slice" replaced by
-"build step") and accepted as amended by the user the same day.** Every item _not discussed_
+"build step") and accepted as amended by the user the same day; item 12 added 2026-11-11 at
+the user's direction.** Every item _not discussed_
 unless marked.
 
 1. Where the code lives. _Ruled_: in `../appspec-wizard`, in the engine's own package. The UI
@@ -1634,12 +1635,59 @@ unless marked.
    5. Widths: tests run at 360px and at 1440px; 1023px and 1024px are tested once, in the
       task that builds the switch between the phone and desktop layouts (§ 4 item 5); at
       360px every test also checks the page does not scroll sideways.
-3. What a build step is and how the UI is divided into them: by screen, each build step
-   finishing one whole screen or region; or by path, each one thin route through several
-   screens, working end to end with the rest missing.
-4. What "done" means for a build step: the mechanical check the reviewer applies; and when the
-   user looks at the running result, and how they run it.
-5. The first build step: which screen, region or path, and its done check.
+3. What a build step is and how the UI is divided into them. _Ruled_: path first, then
+   screens. A few path steps build the builder's spine, each one route a person takes
+   through several screens, working end to end, the screens it crosses holding only what
+   the route needs: typing the opening sentence, answering a question card and seeing the
+   map change. After that each build step adds one screen, region or kind of control to a
+   UI that already runs. The first steps prove the engine and UI work together (§ 3) while
+   little is built on them; every later step has a running UI for its tests to drive
+   (item 2) and for the user to look at; screens with one state, the landing tour and the
+   public page among them, are whole steps as they stand. Which paths, and the order after
+   them, are items 5 and 6. Rejected: by screen throughout, where nothing works end to end
+   until several screens are done; by path throughout, where every screen is revisited many
+   times and none is finished until late.
+4. What "done" means for a build step. _Ruled_ in three points. A build step is one or more
+   tasks, each `done` as `notes/task-format.md` says.
+   1. What the reviewer checks for a UI task: one command passes, running the task's own
+      browser tests in all three browsers (item 2); every earlier UI test, so no earlier
+      step is broken; the type check, the engine's tests and the replay suite; and the check
+      that engine code never imports from the UI's folder (item 1).
+   2. When the user looks: a build step is done when all its tasks are `done` and the user
+      has looked at the running result. After a path step (item 3) the next step waits for
+      that look; after a later step the next may start without it. What the user finds wrong
+      becomes a new task or a question to rule on, never a reopening of a `done` task. A task
+      with a _visible choice_ line is still merged by the user (§ 4 item 6 point 3).
+   3. How the user runs it: one command in `../appspec-wizard` starts the UI on their machine
+      and prints an address to open in a browser, the same on main and in a task's worktree,
+      for a branch awaiting their merge. When a step's last task is `done` the reviewer
+      writes a few lines for the user: what is new, how to reach it and what to try. Whether
+      sign-in and saving are real or stand-ins during the look is item 9.
+5. The first build step. _Ruled_ in three points.
+   1. Setup is its first task: the UI's folder and an empty page in the theme; the command
+      that runs the UI on the user's machine and the one command that runs every check
+      (item 4); the browser tests' setup in three browsers and the scanner (item 2); the
+      check that engine code never imports from the UI (item 1). Done when the check command
+      passes, with one test that the page loads.
+   2. The first path: the page opens straight on the workspace with the dialog card, run by
+      the real engine in the browser, with no landing tour, sign-in or saving. The person
+      answers the engine's first three questions as they stand: how central repo data is to
+      the app, a choice from a list; what kind of app it is and its name, a choice and one
+      line of text; what the app should do, a sentence of free text. It ends when that
+      sentence shows as an answer card in the left box. Built: the card, those two controls,
+      Next and the left box. Left out: Back, Skip for now, pause, the diagram's contents and
+      the phone layout; at 360px the tests check only that the path can be finished and the
+      page does not scroll sideways.
+   3. Its done check: a browser test walks the path by keys alone in all three browsers and
+      at both widths, and checks the answer card shows the typed sentence, the scanner
+      reports nothing at each state, the reduced-motion run reaches the same end, and the
+      document the engine holds at the end equals what the same three answers give through
+      the headless driver. Then the user looks, and the next step waits for it (item 4).
+
+   Not checked when ruled: whether the engine as it stands gives the UI what this path
+   needs under § 3's rulings; a piece it lacks becomes a task ahead of the path, and whether
+   catch-up generally comes before or alongside is item 10. The real engine is ruled for
+   this path only; the rule for tests generally is item 8.
 6. The order of build steps after the first. It covers the builder (§ 1), the personal page
    (§ 7), and where the two pieces § 4 item 2 requires before release fall: the generator and
    its deploy service (roadmap C12), and the view's tree with its device sizes (roadmap C9 and
@@ -1655,6 +1703,11 @@ unless marked.
     correctly entered answer forms the right document (§ 3 item 8).
 11. How code carried from the old builder comes in (§ 2): as its own tasks ahead of the screens
     that use it, or inside each screen's task.
+12. The pipeline's rules for UI tasks: what `notes/task-format.md` and the test-writer, worker
+    and reviewer agents' instructions gain from items 2 and 4: the browser tests the
+    test-writer writes, the worker's Chromium run, the reviewer's one command and the few
+    lines it writes for the user. A process change, made on a branch and merged by the user
+    before the first UI task runs.
 
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.

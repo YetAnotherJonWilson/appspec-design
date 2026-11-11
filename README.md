@@ -12,17 +12,15 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-11._
 
-**Next action:** get the user's ruling on § 5 item 3 of `builder/ui-spec.md`, what a build
-step is and how the UI is divided into them; not yet put.
-Items 4, 5 and 6 wait on it. § 5, the build
-process, is `in progress`: eleven items, items 1 and 2 ruled. §§ 1, 2, 3, 4 and 7 are
+**Next action:** get the user's ruling on § 5 item 6 of `builder/ui-spec.md`, the order of
+build steps after the first; not yet put. § 5, the build process, is `in progress`: twelve
+items, items 1 to 5 ruled. §§ 1, 2, 3, 4 and 7 are
 `settled`. The flow doc and schema lag § 3's rulings by design, worked from roadmap C4's
-data-side list. Owed before the first UI task runs: the test-writer and reviewer agents'
-UI instructions (§ 5 item 2), on a branch.
+data-side list.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`; no branch awaits a merge. Uncommitted on main: the § 5 item 2 ruling
-and its `notes/decisions.md` entry, awaiting the user's commit.
+no task is `walled`; no branch awaits a merge. Uncommitted on main: § 5 items 3 to 5 ruled
+and item 12 added, with their `notes/decisions.md` entries, awaiting the user's commit.
 Work goes on main; the user approves each commit message, then commits. Branches only for the
 task pipeline and for rule or process changes. Example-run state: `examples/queue.md` *Next up*.
 

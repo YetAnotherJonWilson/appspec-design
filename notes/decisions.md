@@ -219,6 +219,10 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-10 (third) — § 5 opened, scope list amended to eleven items: what a build step is, the network in tests, engine and document catch-up and how carried code comes in added; "slice" replaced by "build step"
 - 2026-11-11 — § 5 item 1: the UI's code lives in `../appspec-wizard` in the engine's package, in its own folder; the engine never imports from it, checked mechanically; the task scripts apply as they are; carried code sits beside its users
 - 2026-11-11 (later) — § 5 item 2: UI tasks tested by Playwright tests written before the worker starts; the page checked by role and label, no compared screenshots; Chromium for the worker, all three engines for `done`; keys-only tests, the axe scanner, spoken sentences and a reduced-motion run; 360px and 1440px
+- 2026-11-11 (third) — § 5 item 3: a build step is a path first, then a screen: a few routes build the builder's spine end to end, then each step adds one screen, region or kind of control to a UI that already runs
+- 2026-11-11 (fourth) — § 5 item 4: a UI task passes one command running its browser tests in three browsers, every earlier UI test, the engine's checks and the import check; a build step is done when its tasks are and the user has looked, the next step waiting only after a path step; one command runs the UI locally
+- 2026-11-11 (fifth) — § 5 item 12 added to the scope list: the pipeline's rules for UI tasks, the changes items 2 and 4 owe to the task format and the three agents' instructions
+- 2026-11-11 (sixth) — § 5 item 5: the first build step is setup, then one path: the workspace and dialog card on the real engine, its first three questions answered, ending on the answer card; done when a keys-only browser test passes and the document equals the headless driver's
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8498,3 +8502,81 @@ builds the switch between the phone and desktop layouts, and at 360px every test
 the page does not scroll sideways. Follows from it, not yet made: the test-writer and
 reviewer agents' instructions say nothing of UI tasks, a process change made on a branch
 before the first UI task runs. No data side.
+
+## 2026-11-11 (third) — § 5 item 3: what a build step is
+
+How the UI is cut into pieces of work, each piece one or more tasks. Three options were put:
+by screen, each build step finishing one whole screen or region, every control and state of
+it; by path, each one route a person takes through several screens, working end to end, the
+screens holding only what the route needs; and path first, then screens. The user chose the
+third, as leaned. A few path steps build the builder's spine: typing the opening sentence,
+answering a question card and seeing the map change. After that each step adds one screen,
+region or kind of control to a UI that already runs. The reasons: the first steps prove the
+engine and UI work together (§ 3) while little is built on them; every later step has a
+running UI for its tests to drive (§ 5 item 2) and for the user to look at; and screens
+with one state, the landing tour and the public page among them, are whole steps as they
+stand. By screen throughout was rejected because nothing works end to end until several
+screens are done, so a mistake in how the engine and UI connect shows late; by path
+throughout because every screen is revisited many times and none is finished until late.
+Which paths, the first step and the order after it are items 5 and 6, not ruled here. No
+data side.
+
+## 2026-11-11 (fourth) — § 5 item 4: what "done" means for a build step
+
+A build step is one or more tasks, and the task rules already say when a task is `done`: the
+reviewer's check and the trial merge pass. Three points were put on top of that with a lean
+at each; the user accepted all three as written. First, the reviewer's check for a UI task
+is one command that must pass, running the task's own browser tests in all three browsers
+(§ 5 item 2), every earlier UI test so no earlier step is broken, the type check, the
+engine's tests and the replay suite, and the check that engine code never imports from the
+UI's folder (§ 5 item 1). Second, a build step is done when all its tasks are `done` and the
+user has looked at the running result. After one of the path steps that build the spine
+(§ 5 item 3) the next step waits for that look, a mistake there being built on by everything
+after; after a later step the next may start without it. What the user finds wrong becomes
+a new task or a question to rule on, never a reopening of a `done` task. A task with a
+_visible choice_ line is still merged by the user, as § 4 item 6 ruled. Third, one command
+in `../appspec-wizard` starts the UI on the user's machine and prints an address to open in
+a browser, the same on main and in a task's worktree, for a branch awaiting their merge;
+when a step's last task is `done` the reviewer writes a few lines for the user, what is new,
+how to reach it and what to try. Whether sign-in and saving are real or stand-ins during
+the look is left to § 5 item 9. Follows from it, not yet made, with § 5 item 2's: the
+reviewer agent's instructions gain the one command and the few lines for the user, a process
+change made on a branch before the first UI task runs. No data side.
+
+## 2026-11-11 (fifth) — § 5 item 12 added: the pipeline's rules for UI tasks
+
+Items 2 and 4 of § 5 each left a change owed to the process files: the test-writer's
+instructions say nothing of browser tests, the worker's nothing of its Chromium run, the
+reviewer's nothing of the one command or the few lines it writes for the user, and the Done
+check paragraph of `notes/task-format.md` names engine and prose work only. The user asked
+that this be settled or made an item before moving on. It is made item 12 of § 5's scope
+list, not settled now: it is a process change on a branch, the commands it names do not
+exist until the first build step's setup is ruled (item 5), and items 8 and 9 may add to it.
+No data side.
+
+## 2026-11-11 (sixth) — § 5 item 5: the first build step
+
+Which piece of the UI is built first and how it is known to be finished. Put in three points
+with a lean at each; the user accepted all three as written. First, setup is the step's
+first task: the UI's folder and an empty page in the theme, the command that runs the UI on
+the user's machine, the one command that runs every check (§ 5 item 4), the browser tests'
+setup in three browsers with the scanner (§ 5 item 2), and the check that engine code never
+imports from the UI (§ 5 item 1); done when the check command passes with one test that the
+page loads. Second, the first path: the page opens straight on the workspace with the dialog
+card, run by the real engine in the browser, with no landing tour, sign-in or saving. The
+person answers the engine's first three questions as they stand today, T0, T1 and T2: how
+central repo data is to the app, a choice from a list; what kind of app it is and its name,
+a choice and one line of text; what the app should do, a sentence of free text. The path
+ends when that sentence shows as an answer card in the left box. It builds the card, those
+two controls, Next and the left box, and leaves out Back, Skip for now, pause, the diagram's
+contents and the phone layout; at 360px the tests check only that the path can be finished
+and the page does not scroll sideways. Third, the done check: a browser test walks the path
+by keys alone in all three browsers and at both widths, and checks that the answer card
+shows the typed sentence, the scanner reports nothing at each state, the reduced-motion run
+reaches the same end, and the document the engine holds at the end equals what the same
+three answers give through the headless driver, which shows the UI and engine are joined
+correctly. Then the user looks, and the next step waits for that look. Two things were said
+with the question and stand: the engine was not checked against § 3's rulings on what it
+gives the UI, which it lags by design, so a piece this path needs and the engine lacks
+becomes a task ahead of it, § 5 item 10 deciding the general order; and the real engine is
+ruled for this path only, § 5 item 8 deciding the rule for tests generally. No data side.
