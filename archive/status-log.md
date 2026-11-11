@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-11 (fourth) — § 5 items 10 and 11 ruled
+
+§ 5 of `builder/ui-spec.md`, the build process, each item ruled as leaned. Item 10: the
+engine's catch-up with § 3 is split, the validator, answer checks and holes as records
+before the first path and every other piece a task just ahead of the build step that first
+uses it; each piece is two tasks, the flow document and schema first, then the engine; the
+table of which ledger entries each kind of edit clears is drafted in its task, and each
+template gets one unit test. Item 11: each piece of code carried from the old builder
+comes in as a task of its own, done when its carried tests pass, just ahead of the build
+step that first uses it; the tooling comes in with the setup task and the name-collision
+functions inside the engine's name-rule task. Propagated: two entries in
+`notes/decisions.md`; the order at the head of roadmap C4's list; § 5 items 5 and 6 lose
+their pointers to open items. No Red queued or promoted; no example run. Next: § 5
+item 12, the pipeline's rules for UI tasks, a process change made on a branch.
+
 ### 2026-11-11 (third) — § 5 items 7 to 9 ruled
 
 § 5 of `builder/ui-spec.md`, the build process, each item ruled as leaned. Item 7: a worker
