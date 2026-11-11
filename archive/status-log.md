@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-11 (third) — § 5 items 7 to 9 ruled
+
+§ 5 of `builder/ui-spec.md`, the build process, each item ruled as leaned. Item 7: a worker
+writes a screen's markup fresh and takes sizes, spacing and layout from the current
+mockup's CSS, raw values as theme tokens, the mockup's script never; the user's look is the
+check of the match; a new look is still drawn and ruled in a mockup first. Item 8: every
+browser test runs the real engine, path tests from the opening sentence and every other
+test from a saved state made by running answers through the engine; only an engine-failure
+test makes the engine throw. Item 9: no test reaches a real service, lookups and publishing
+answered with stored responses at the browser's edge, sign-in and saving a stand-in
+connection with a repo in memory; everything is real during the user's look. Propagated:
+three entries in `notes/decisions.md`; item 12 now draws on items 7, 8 and 9; item 4
+point 3 states that sign-in and saving are real during the look; no data side in any. No
+mockup changed. All committed by the user. Next: the ruling on item 10.
+
 ### 2026-11-11 (later) — § 5 items 2 to 6 ruled; item 12 added
 
 § 5 of `builder/ui-spec.md`, the build process, each item ruled as leaned. Item 2: UI tasks
