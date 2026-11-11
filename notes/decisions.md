@@ -225,6 +225,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-11 (sixth) — § 5 item 5: the first build step is setup, then one path: the workspace and dialog card on the real engine, its first three questions answered, ending on the answer card; done when a keys-only browser test passes and the document equals the headless driver's
 - 2026-11-11 (seventh) — § 5 item 6: six stages after the first step: the question path, the builder's other parts, sign-in and saving, Generate, the personal page, the tours and landing; the view tree specified and built during the first, the generator specified when § 5 settles and built alongside the first three
 - 2026-11-11 (eighth) — § 5 item 7: a worker writes a screen's markup fresh and takes sizes, spacing and layout from the current mockup's CSS, raw values as theme tokens, the script never; the user's look is the check of the match; a new look is still drawn and ruled in a mockup first
+- 2026-11-11 (ninth) — § 5 item 8: every browser test runs the real engine; path tests answer from the start, every other test loads a saved state made by running answers through the engine; only an engine-failure test makes the engine throw
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8633,3 +8634,26 @@ built a new look is still drawn in a mockup and ruled there first, the code foll
 mockup is not updated for the small visible choices a worker lists. Propagated: § 5
 item 12, the pipeline's rules for UI tasks, now draws on item 7 as well, for what the
 worker takes from a mockup and for the mockup named in the reviewer's lines. No data side.
+
+## 2026-11-11 (ninth) — § 5 item 8: running the engine in tests
+
+Whether a browser test drives the UI over the real engine or a stand-in. A test of a later
+screen needs the builder at a particular moment: a test of deleting a data type in the
+grocery list app needs the requirements, a data type and a component already there. Three
+facts limited the answer: § 5 item 5 ruled the real engine for the first path only; the
+engine runs in the browser in the UI's memory (§ 3 item 1), never calls the network (§ 3
+item 6) and uses neither the clock nor random numbers, so the same answers always give the
+same result; and it saves and loads its whole state as a plain file (§ 3 item 2). Put as
+three options with a lean and one exception; the user accepted the lean and the exception.
+Every browser test runs the real engine. A path step's tests answer the questions through
+the UI from the opening sentence, as the first step's do. Every other test loads a saved
+state and goes on from there; a saved state is made by running a list of answers through
+the real engine, never written by hand, so it is remade when the engine changes. The
+exception: an engine failure, the case of § 1 item 13, cannot be produced on demand by a
+working engine, so for those tests only the test makes the engine throw. Rejected: the
+real engine always from the start, where tests of late screens are long and slow and one
+early change breaks all of them; a stand-in engine handing the UI made-up questions and
+state, which can drift from the real one so that a test passes on a UI that does not work,
+and which has to be kept up as the engine changes. Propagated: § 5 item 12, the pipeline's
+rules for UI tasks, now draws on item 8 as well, for the saved states the test-writer's
+tests start from. No data side.

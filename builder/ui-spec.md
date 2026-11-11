@@ -1729,7 +1729,22 @@ unless marked.
    3. After a screen is built: a new look is still drawn in a mockup and ruled there first,
       and the code follows. A mockup is not updated for a worker's listed visible choices
       (§ 4 item 6 point 3).
-8. Running the engine in tests: real engine with a scripted session, or a stubbed one.
+8. Running the engine in tests. _Ruled_ in three points: the real engine in every browser
+   test, never a stand-in.
+   1. A path step's tests (item 3) answer the questions through the UI from the opening
+      sentence, as the first step's do (item 5).
+   2. Every other test loads a saved state, the engine's snapshot as a file (§ 3 item 2),
+      "grocery list with one data type" for a test of deleting a data type, and goes on
+      from there with the real engine. A saved state is made by running a list of answers
+      through the real engine, never written by hand, and is remade when the engine
+      changes.
+   3. The one exception: an engine failure (§ 1 item 13), which a working engine does not
+      produce on demand. For those tests only, the test makes the engine throw.
+
+   Rejected: the real engine always from the start, where tests of late screens are long
+   and slow and one early change breaks them all; a stand-in engine handing the UI made-up
+   questions and state, which can drift from the real one so a test passes on a UI that
+   does not work, and has to be kept up as the engine changes.
 9. The network in tests: the UI makes every network call (§ 3 item 6), sign-in, saving to a
    person's repo, lexicon lookup, the Inlay search; what stands in for each in a test.
 10. Engine and document catch-up: § 3's rulings change what the engine does, and the flow
@@ -1740,8 +1755,8 @@ unless marked.
 11. How code carried from the old builder comes in (§ 2): as its own tasks ahead of the screens
     that use it, or inside each screen's task.
 12. The pipeline's rules for UI tasks: what `notes/task-format.md` and the test-writer, worker
-    and reviewer agents' instructions gain from items 2, 4 and 7: the browser tests the
-    test-writer writes, the worker's Chromium run and what it takes from a mockup, the
+    and reviewer agents' instructions gain from items 2, 4, 7 and 8: the browser tests the
+    test-writer writes and the saved states they start from, the worker's Chromium run and what it takes from a mockup, the
     reviewer's one command and the few lines it writes for the user, the mockup to compare
     against among them. A process change, made on a branch and merged by the user
     before the first UI task runs.
