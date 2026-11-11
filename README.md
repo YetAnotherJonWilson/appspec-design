@@ -19,9 +19,8 @@ items 1 to 6 ruled. §§ 1, 2, 3, 4 and 7 are
 data-side list.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`; no branch awaits a merge. Uncommitted on main: the § 5 item 6 ruling,
-its `notes/decisions.md` entry and a line each at roadmap C9, C10 and C12, awaiting the user's
-commit.
+no task is `walled`; no branch awaits a merge. Uncommitted on main: this wrap-up's
+status-log entry and README line, awaiting the user's commit.
 Work goes on main; the user approves each commit message, then commits. Branches only for the
 task pipeline and for rule or process changes. Example-run state: `examples/queue.md` *Next up*.
 

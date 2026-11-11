@@ -56,6 +56,24 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-11 (later) — § 5 items 2 to 6 ruled; item 12 added
+
+§ 5 of `builder/ui-spec.md`, the build process, each item ruled as leaned. Item 2: UI tasks
+are tested by Playwright tests written before the worker starts, checking the page by role
+and label with no compared screenshots, in three browser engines, with keys-only tests, the
+axe scanner and a reduced-motion run, at 360px and 1440px. Item 3: a build step is a path
+first, then a screen. Item 4: one command is the reviewer's check; a step is done when its
+tasks are and the user has looked, the next step waiting only after a path step; one command
+runs the UI locally. Item 5: the first step is setup, then one path through the engine's
+first three questions on the real engine, ending on the answer card. Item 6: six stages
+after it, the view tree (roadmap C9, C10) specified and built during the first, the
+generator (C12) specified when § 5 settles and built alongside the first three. Item 12
+added to the scope list: the process changes items 2 and 4 owe to the task format and the
+agents' instructions. A working rule from the user: stop after each ruled item for his
+commit, and put the next question in the chat only. Propagated: six entries in
+`notes/decisions.md`; a line at roadmap C9, C10 and C12; no data side in any. All committed
+by the user. Next: the ruling on item 7.
+
 ### 2026-11-11 — § 4 settled, items 5 and 6 ruled; § 5 opened, item 1 ruled; item 2 put, not ruled
 
 Over 2026-11-10 and 11. § 4 item 5 of `builder/ui-spec.md` ruled as leaned: the current and
