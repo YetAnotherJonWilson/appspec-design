@@ -223,6 +223,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-11 (fourth) — § 5 item 4: a UI task passes one command running its browser tests in three browsers, every earlier UI test, the engine's checks and the import check; a build step is done when its tasks are and the user has looked, the next step waiting only after a path step; one command runs the UI locally
 - 2026-11-11 (fifth) — § 5 item 12 added to the scope list: the pipeline's rules for UI tasks, the changes items 2 and 4 owe to the task format and the three agents' instructions
 - 2026-11-11 (sixth) — § 5 item 5: the first build step is setup, then one path: the workspace and dialog card on the real engine, its first three questions answered, ending on the answer card; done when a keys-only browser test passes and the document equals the headless driver's
+- 2026-11-11 (seventh) — § 5 item 6: six stages after the first step: the question path, the builder's other parts, sign-in and saving, Generate, the personal page, the tours and landing; the view tree specified and built during the first, the generator specified when § 5 settles and built alongside the first three
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8580,3 +8581,28 @@ with the question and stand: the engine was not checked against § 3's rulings o
 gives the UI, which it lags by design, so a piece this path needs and the engine lacks
 becomes a task ahead of it, § 5 item 10 deciding the general order; and the real engine is
 ruled for this path only, § 5 item 8 deciding the rule for tests generally. No data side.
+
+## 2026-11-11 (seventh) — § 5 item 6: the order of build steps after the first
+
+In what order the rest of the UI is built, and where the two pieces § 4 item 2 requires
+before release fall. Put in three points with a lean at each; the user accepted all three.
+First, six stages in order: the rest of the builder's question path, more path steps
+extending the first until an app is described from start to finish by answering questions,
+ending on the finished card with the diagram filling in along the way; the builder's other
+parts, one per step, Back, Skip for now and pause, changing and deleting, the manual
+workflow, the incomplete list, "Edit as text", export and open a file, the phone layout,
+errors and notices; sign-in and saving to a person's repo; everything behind the Generate
+button; the personal page of § 7; and last the two tours and the landing, because they show
+the finished screens. Second, the two required pieces, both still `idea` on the roadmap with
+no settled design. The view's tree of rows and columns with its three device sizes (C9 and
+C10) is specified with the user and built into the schema and engine during the first
+stage, before the step that draws the view. The generator and its deploy service (C12) is
+specified with the user starting when § 5 settles and built alongside the first three
+stages, being the largest unknown, with the Generate stage and the personal page unable to
+start without it. Third, the stage order is fixed by this ruling and the steps inside a
+stage are ordered when that stage's tasks are drafted, which the user sees when marking them
+ready; after the first stage's path steps, steps whose scopes do not overlap may run side by
+side, as the task rules already allow. Said with the question and not ruled: the third
+stage assumes sign-in and saving arrive there, which § 5 item 11 may move, and whether the
+engine's catch-up with § 3 comes before or alongside is § 5 item 10. Propagated: a line
+saying when at roadmap C9, C10 and C12. No data side.

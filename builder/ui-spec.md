@@ -1688,10 +1688,30 @@ unless marked.
    needs under § 3's rulings; a piece it lacks becomes a task ahead of the path, and whether
    catch-up generally comes before or alongside is item 10. The real engine is ruled for
    this path only; the rule for tests generally is item 8.
-6. The order of build steps after the first. It covers the builder (§ 1), the personal page
-   (§ 7), and where the two pieces § 4 item 2 requires before release fall: the generator and
-   its deploy service (roadmap C12), and the view's tree with its device sizes (roadmap C9 and
-   C10).
+6. The order of build steps after the first. _Ruled_ in three points.
+   1. Six stages, in this order. One, the rest of the builder's question path: more path
+      steps extending the first (item 5) until an app is described from start to finish by
+      answering questions, ending on the finished card (§ 1 item 7), the diagram filling in
+      along the way. Two, the builder's other parts, one per step: Back, Skip for now and
+      pause; changing and deleting; the manual workflow; the incomplete list; "Edit as
+      text"; export and open a file; the phone layout; errors and notices. Three, sign-in
+      and saving to a person's repo. Four, everything behind the Generate button. Five, the
+      personal page (§ 7). Six, the two tours and the landing, which show the finished
+      screens.
+   2. The two pieces § 4 item 2 requires before release, neither yet designed. The view's
+      tree with its device sizes (roadmap C9 and C10) is specified with the user and built
+      into the schema and engine during stage one, before the step that draws the view. The
+      generator and its deploy service (roadmap C12) is specified with the user starting
+      when § 5 settles and built alongside stages one to three; stages four and five do not
+      start without it.
+   3. The stage order is fixed here; the steps inside a stage are ordered when that stage's
+      tasks are drafted, which the user sees when marking them ready. After stage one's path
+      steps, steps whose scopes do not overlap may run side by side, as
+      `notes/task-format.md` allows.
+
+   Said with the question and not ruled: stage three assumes sign-in and saving arrive
+   there, which item 11 may move; whether the engine's catch-up comes before or alongside
+   is item 10.
 7. How the mockups relate to the code: reference drawings only, or the starting markup.
 8. Running the engine in tests: real engine with a scripted session, or a stubbed one.
 9. The network in tests: the UI makes every network call (§ 3 item 6), sign-in, saving to a
