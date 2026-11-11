@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-11 — § 4 settled, items 5 and 6 ruled; § 5 opened, item 1 ruled; item 2 put, not ruled
+
+Over 2026-11-10 and 11. § 4 item 5 of `builder/ui-spec.md` ruled as leaned: the current and
+previous major version of Chrome, Edge, Firefox and Safari, no feature newer than the Vite
+default target, 360px the narrowest width tested. Item 6 ruled: a UI worker decides alone what
+a person cannot see, always stops on a listed set of cases, and fills a small visible gap from
+the nearest ruled example, listing it for the user at merge; § 4 `settled`. The list's third
+reservation tag, _visible choice_, went into `notes/task-format.md`, the worker and reviewer
+agents and `tasks/README.md` on a branch the user merged. § 5 opened: its scope list amended
+from seven items to eleven and accepted, "slice" replaced by "build step". Item 1 ruled as
+leaned: the UI's code in `../appspec-wizard` in the engine's package, the engine never
+importing from the UI's folder. Item 2, how a UI task is tested, put in five points with a
+lean at each. Propagated: four entries in `notes/decisions.md`; no data side in any; pointers
+to § 5's renumbered items updated in the spec. Next: the ruling on item 2.
+
 ### 2026-11-09 (later) — § 4 item 4 ruled in all four points; item 5 put, not ruled
 
 § 4 item 4 of `builder/ui-spec.md`, keyboard use and accessibility, ruled point by point, each

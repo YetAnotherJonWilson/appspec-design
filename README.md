@@ -10,19 +10,19 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-09._
+_Updated 2026-11-11._
 
-**Next action:** get the user's ruling on § 4 item 5 of `builder/ui-spec.md`, browser support
-and the narrowest width; the question, its three options and the session's lean are written at
-that item. Then item 6, the dividing line for the pipeline, the last of § 4. § 4 is
-`in progress`, items 1 to 4 ruled. § 5 is `not started` and follows. §§ 1, 2, 3 and 7 are
+**Next action:** get the user's ruling on § 5 item 2 of `builder/ui-spec.md`, how a UI task is
+tested without a human; the question, its five points and the session's lean at each are
+written at that item. Then item 3, what a build step is, which items 4, 5 and 6 wait on. § 5,
+the build process, is `in progress`: eleven items, item 1 ruled. §§ 1, 2, 3, 4 and 7 are
 `settled`. The flow doc and schema lag § 3's rulings by design, worked from roadmap C4's
 data-side list.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`; no branch awaits a merge. Uncommitted on main: today's four rulings in the
-spec and `notes/decisions.md`, three token values in six builder mockups, and this wrap-up,
-awaiting the user's commit.
+no task is `walled`; no branch awaits a merge. Uncommitted on main: § 5's amended scope list,
+the item 1 ruling and the item 2 question in the spec, two entries in `notes/decisions.md`,
+and this wrap-up, awaiting the user's commit.
 Work goes on main; the user approves each commit message, then commits. Branches only for the
 task pipeline and for rule or process changes. Example-run state: `examples/queue.md` *Next up*.
 

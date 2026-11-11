@@ -216,6 +216,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-09 (ninth) — § 4 item 4 point 4: reduced motion honored throughout, no switch of the wizard's own; fades stay, slides become fades, the tours' moving scenes fade to their end state, the arrow stops pulsing, the spinner keeps turning; item 4 ruled in all four points
 - 2026-11-10 — § 4 item 5: the current and previous major version of Chrome, Edge, Firefox and Safari, phones included; no feature newer than the Vite default target; 360px the narrowest width tested
 - 2026-11-10 (later) — § 4 item 6: a UI worker decides alone what a person cannot see, stops for anything the spec lacks or a ruled bar missed, and fills small visible gaps from the nearest ruled example, listing each for the user at merge; § 4 settled
+- 2026-11-10 (third) — § 5 opened, scope list amended to eleven items: what a build step is, the network in tests, engine and document catch-up and how carried code comes in added; "slice" replaced by "build step"
+- 2026-11-11 — § 5 item 1: the UI's code lives in `../appspec-wizard` in the engine's package, in its own folder; the engine never imports from it, checked mechanically; the task scripts apply as they are; carried code sits beside its users
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8439,3 +8441,36 @@ change afterwards and every one is still seen. It needs a third kind of note in
 `notes/task-format.md`, beside _task defect_ and _needs a ruling_, a process change made on
 a branch before the first UI task runs; not yet made. With this item every item of § 4 is
 ruled and the section is `settled`. No data side.
+
+## 2026-11-10 (third) — § 5 opened; its scope list amended
+
+§ 5 of the UI spec, the build process, opened. Its scope list of seven items, accepted
+2026-09-19 "to be amended when the topic starts", was read against everything ruled since
+and amended, the user accepting it the same day. Widened: item 1, where the code lives, with
+where the old builder's carried code and tests sit (§ 2 items 7 and 10); item 2, how a UI
+task is tested, with which browsers the tests run in, how § 4 item 4's accessibility rulings
+are checked mechanically and which widths are tested; what "done" means, with when and how
+the user looks at the running result; the order, whose example named the gallery and the
+accordion, one reshaped and one rejected, and which now covers the personal page and the two
+pieces § 4 item 2 requires before release. Added: what a build step is and how the UI is
+divided into them, by screen or by path, placed third since "done", the first and the order
+wait on it; the network in tests; engine and document catch-up, with the two jobs § 3 items
+3 and 8 left to the build; how code carried from the old builder comes in. The user asked
+what a "slice" was, the spec never having said; the word is replaced by "build step"
+throughout § 5. The old item 5, the order, is now item 6, and § 4 item 2's pointer to it
+follows; earlier entries of this log keep the old number. No item ruled yet. No data side.
+
+## 2026-11-11 — § 5 item 1: where the code lives
+
+Where the browser UI's code goes. The engine is one small TypeScript package in
+`../appspec-wizard`, with its tests, its replay suite and the headless driver. Three options
+were put: the same repo and the same package, the UI in a folder of its own and the worker
+in another; the same repo as two packages, the UI depending on the engine; a repo of its
+own. The user chose the first, as leaned, with the rule the session added: engine code never
+imports from the UI's folder, checked mechanically, so the engine still runs without a
+browser. That is the wall two packages would give, without the setup, and a ruling touching
+both sides stays one task. Two points went with it. The task pipeline's worktree and
+pre-merge scripts already take a repo path and are used so for engine work; they apply as
+they are. The code and tests carried from the old builder (§ 2 items 7 and 10) sit in the
+UI's folder beside the code that uses them, the worker's in the worker's folder, the names
+of folders and files being the worker's to choose under § 4 item 6 point 1. No data side.

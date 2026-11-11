@@ -1105,7 +1105,7 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    since its requirements exist. Whatever stays unfinished shows through the incomplete list
    below, never as a mark the edit sets. A person who wants the chain redone deletes the items
    below and lets the questions come back (§ 1 items 18 and 19). The first answer follows the
-   same rule. Which ledger entries each kind of edit clears is settled in the build (§ 5).
+   same rule. Which ledger entries each kind of edit clears is settled in the build (§ 5 item 10).
    Rejected: re-asking everything below; automatic re-derivation; marking the items below
    incomplete.
    _Deletion._ The engine performs every deletion, since § 1 item 18's two cascade rules, an
@@ -1351,7 +1351,7 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    them before the template writes. A missing key fails the same checks, which is what protects
    the driver; in the browser the UI builds the answer, so the value checks are the point. A
    test per template that a correctly entered answer forms the right document comes with the
-   build (§ 5). Rejected: checking in the UI only, leaving the driver and any later caller
+   build (§ 5 item 10). Rejected: checking in the UI only, leaving the driver and any later caller
    unprotected. _Errors as records._ A refusal returns a list of records, each a path in the
    document or the answer plus a sentence for the person, the shape item 2 gave the holes. The
    UI places each by its path: on a box of the open form, under that box (§ 1 *Look*, the forms
@@ -1469,7 +1469,7 @@ _not discussed_ unless marked.
    rest of the app runs (§ 7 item 12). The parts that depend on nothing unbuilt, the manual
    workflow, "Edit as text", the two tours, the Inlay search, the library and collecting, the
    public page, the pin switch and making an app one's own, stay in; where they fall in the
-   build order is § 5 item 5's. Rejected: a first version without the generator or with flat
+   build order is § 5 item 6's. Rejected: a first version without the generator or with flat
    views; holding any of those parts back now.
 3. Look and feel beyond the theme, in four points, each _ruled_. The theme and its tokens are
    § 1 item 20's.
@@ -1591,28 +1591,79 @@ _not discussed_ unless marked.
 
 Excluded: the theme — § 1 item 20; question wording — `notes/wizard-flow.md`.
 
-## 5. The build process — `not started`
+## 5. The build process — `in progress` (opened 2026-11-10; scope list amended the same day)
 
 How the UI is tested without a human clicking, so the reviewer has something mechanical. The
-first slice, and what "done" means for each slice.
+first build step, and what "done" means for each build step.
 
-**Scope list, drafted 2026-09-19; accepted as drafted by the user the same day, to be amended when the topic starts.** Every item _not discussed_
+**Scope list, drafted 2026-09-19; accepted as drafted by the user the same day; amended
+2026-11-10 (items 1, 2, 4 and 6 widened; items 3, 9, 10 and 11 added; "slice" replaced by
+"build step") and accepted as amended by the user the same day.** Every item _not discussed_
 unless marked.
 
-1. Where the code lives: beside the engine in `../appspec-wizard`, or its own repo; and how the
-   task pipeline's worktree and pre-merge scripts apply there.
+1. Where the code lives. _Ruled_: in `../appspec-wizard`, in the engine's own package. The UI
+   has a folder of its own beside the engine's and the worker another; one install, one type
+   check and one test run cover all of it, and a ruling that touches engine and UI can be one
+   task. One rule keeps the engine runnable without a browser, as the replay suite and the
+   headless driver need: engine code never imports from the UI's folder, checked mechanically.
+   The task pipeline's worktree and pre-merge scripts apply as they are, taking the repo's
+   path as they do for engine work. The code and tests carried from the old builder (§ 2
+   items 7 and 10) sit in the UI's folder beside the code that uses them, the worker's in the
+   worker's folder. The names of folders and files are the worker's to choose (§ 4 item 6
+   point 1). Rejected: the same repo as two packages, the same wall for more setup; a repo of
+   its own, where a change to both sides needs two branches and two merges and the scripts
+   take one repo per task.
 2. How a UI task is tested without a human: Playwright is named in the process note
    (`notes/process-efficiency.md`); what a test-writer produces for a UI task, and whether
-   checks are DOM assertions, screenshots, or both.
-3. What "done" means for a slice: the mechanical check the reviewer applies.
-4. The first slice: which screen or region, and its done check.
-5. The order of slices after the first (for example: workspace shell, dialog card, sign-in,
-   gallery, landing tour, incomplete list, the accordion last).
-6. How the mockups relate to the code: reference drawings only, or the starting markup.
-7. Running the engine in tests: real engine with a scripted session, or a stubbed one.
+   checks are DOM assertions, screenshots, or both. Which browsers the tests run in, the
+   carried Playwright setup being Chromium only (§ 2 item 7) and § 4 item 5 naming four. How
+   § 4 item 4's rulings are checked mechanically: keyboard reach, spoken labels, contrast,
+   reduced motion. Which widths are tested: 360px and both sides of the 1024px line (§ 4
+   item 5).
+   _Put to the user 2026-11-11 in five points, not ruled; the session's lean at each._
+   1. What the test-writer produces: before the worker starts, Playwright tests from the
+      task's Done check, driving the running UI in a real browser; logic with no screen, the
+      carried sign-in and saving code among it, gets unit tests as the engine has.
+   2. What a test checks: what is on the page, a screenshot compared against a stored one,
+      or both. Lean: the page only, each control found as a screen reader finds it, by role
+      and label, which checks the labels too; a compared screenshot fails on a pixel and
+      needs a person to approve each new one.
+   3. Which browsers: Playwright runs Chromium (Chrome and Edge), Firefox and WebKit
+      (Safari). Lean: the worker runs Chromium while it works; the reviewer requires a pass
+      in all three before `done`. Real phones are not machine-tested, WebKit and Chromium at
+      phone size standing in.
+   4. § 4 item 4's rulings. Lean: every control a task adds has a test that operates it by
+      keys alone; an automated scanner (axe, one test-only dependency) runs on every screen
+      state the tests reach and must report nothing, covering labels and contrast; tests
+      check the exact sentence each item of the diagram speaks; tests run once more with
+      reduced motion on and check each thing reaches its end state.
+   5. Widths. Lean: tests run at 360px and at 1440px; 1023px and 1024px are tested once, in
+      the task that builds the switch between the phone and desktop layouts; at 360px every
+      test also checks the page does not scroll sideways.
+3. What a build step is and how the UI is divided into them: by screen, each build step
+   finishing one whole screen or region; or by path, each one thin route through several
+   screens, working end to end with the rest missing.
+4. What "done" means for a build step: the mechanical check the reviewer applies; and when the
+   user looks at the running result, and how they run it.
+5. The first build step: which screen, region or path, and its done check.
+6. The order of build steps after the first. It covers the builder (§ 1), the personal page
+   (§ 7), and where the two pieces § 4 item 2 requires before release fall: the generator and
+   its deploy service (roadmap C12), and the view's tree with its device sizes (roadmap C9 and
+   C10).
+7. How the mockups relate to the code: reference drawings only, or the starting markup.
+8. Running the engine in tests: real engine with a scripted session, or a stubbed one.
+9. The network in tests: the UI makes every network call (§ 3 item 6), sign-in, saving to a
+   person's repo, lexicon lookup, the Inlay search; what stands in for each in a test.
+10. Engine and document catch-up: § 3's rulings change what the engine does, and the flow
+    document and the schema lag them by design (roadmap C4's data-side list). Whether that work
+    comes before the UI's build steps or alongside them. With it, two jobs left to the build:
+    which ledger entries each kind of edit clears (§ 3 item 3), and a test per template that a
+    correctly entered answer forms the right document (§ 3 item 8).
+11. How code carried from the old builder comes in (§ 2): as its own tasks ahead of the screens
+    that use it, or inside each screen's task.
 
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
-workflow — `notes/process-efficiency.md`.
+workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
 ## 6. Left open on purpose — `in progress`
 
