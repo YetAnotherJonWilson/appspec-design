@@ -12,17 +12,17 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-11._
 
-**Next action:** make § 5 item 12's edits on a branch for the user to merge: the UI rules
-in `notes/task-format.md`, `tasks/README.md` and the task-preparer, test-writer, worker and
-reviewer agents' instructions. The branch waits for the ruling's commit on main. Then ask the
-user whether § 5 of `builder/ui-spec.md`, the build process, is settled: it reads
-`in progress`, all twelve items ruled. §§ 1, 2, 3, 4 and 7 are
-`settled`. The flow doc and schema lag § 3's rulings by design, worked from roadmap C4's
+**Next action:** the user reads and merges the branch `process/ui-task-rules`, § 5 item 12's
+edits to `notes/task-format.md`, `tasks/README.md` and the task-preparer, test-writer, worker
+and reviewer agents' instructions. §§ 1, 2, 3, 4, 5 and 7 of `builder/ui-spec.md` are
+`settled`; § 6 and the appendices are not. With § 5 settled, the generator and its deploy
+service (roadmap C12) is next specified with the user (§ 5 item 6 point 2). The flow doc and
+schema lag § 3's rulings by design, worked from roadmap C4's
 data-side list in the order § 5 item 10 rules.
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* (`tasks/README.md`) is empty;
-no task is `walled`; no branch awaits a merge. Uncommitted on main: the § 5 item 12 ruling
-and its `notes/decisions.md` entry, awaiting the user's commit.
+no task is `walled`. One branch awaits the user's merge, `process/ui-task-rules`. Uncommitted
+on main: § 5 marked settled and its `notes/decisions.md` entry, awaiting the user's commit.
 Work goes on main; the user approves each commit message, then commits. Branches only for the
 task pipeline and for rule or process changes. Example-run state: `examples/queue.md` *Next up*.
 

@@ -1591,7 +1591,7 @@ _not discussed_ unless marked.
 
 Excluded: the theme — § 1 item 20; question wording — `notes/wizard-flow.md`.
 
-## 5. The build process — `in progress` (opened 2026-11-10; scope list amended the same day)
+## 5. The build process — `settled` (2026-11-11; opened 2026-11-10; scope list amended the same day; item 12 added and items 1 to 12 ruled 2026-11-11)
 
 How the UI is tested without a human clicking, so the reviewer has something mechanical. The
 first build step, and what "done" means for each build step.

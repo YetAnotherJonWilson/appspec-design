@@ -230,6 +230,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-11 (eleventh) — § 5 item 10: the engine's catch-up with § 3 is split: the validator, answer checks and holes as records before the first path, every other piece a task ahead of the build step that first uses it; the flow document and schema updated before the engine each time; the ledger-clearing table drafted in its task, one unit test per template
 - 2026-11-11 (twelfth) — § 5 item 11: each piece of code carried from the old builder comes in as a task of its own, done when its carried tests pass, just ahead of the build step that first uses it; the tooling with the setup task and the name-collision functions inside the engine's name-rule task
 - 2026-11-11 (thirteenth) — § 5 item 12: the task format and the four pipeline agents' instructions gain the UI rules of § 5 items 2, 4, 7, 8 and 9; the test-writer makes saved states and records stored responses, and picks an unruled label as a visible choice; the reviewer's lines go in a "To look at" section that holds the next step after a path step; no new task field; the task-preparer added to the item
+- 2026-11-11 (fourteenth) — § 5 settled: all twelve items ruled and the user says it is closed; item 12's edits to the process files follow on a branch
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8779,3 +8780,11 @@ names the mockup and the saved state. Fifth, the task-preparer's instructions ch
 since it drafts the tasks; the item as written named the task format and three agents, and
 its scope-list line now names four. Not yet made: the edits themselves, a process change on
 a branch that the user merges. No data side.
+
+## 2026-11-11 (fourteenth) — § 5 settled
+
+With item 12 every item of § 5 of the UI spec, the build process, is ruled, and the user
+says the section is settled. Still to come from it: item 12's edits to the task format, the
+task index and the four agents' instructions, on a branch the user merges before the first
+UI task runs. With § 5 settled the generator and its deploy service (roadmap C12) is next
+specified with the user (§ 5 item 6 point 2). No data side.
