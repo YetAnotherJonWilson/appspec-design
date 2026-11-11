@@ -1599,7 +1599,7 @@ first build step, and what "done" means for each build step.
 **Scope list, drafted 2026-09-19; accepted as drafted by the user the same day; amended
 2026-11-10 (items 1, 2, 4 and 6 widened; items 3, 9, 10 and 11 added; "slice" replaced by
 "build step") and accepted as amended by the user the same day; item 12 added 2026-11-11 at
-the user's direction.** Every item _not discussed_
+the user's direction, the task-preparer added to it the same day.** Every item _not discussed_
 unless marked.
 
 1. Where the code lives. _Ruled_: in `../appspec-wizard`, in the engine's own package. The UI
@@ -1806,13 +1806,36 @@ unless marked.
     3. Two pieces come in elsewhere: the tooling with the setup task (item 5 point 1); the
        name-collision functions and case helpers inside the engine task for the name rule
        (§ 3 item 8), which reworks them.
-12. The pipeline's rules for UI tasks: what `notes/task-format.md` and the test-writer, worker
-    and reviewer agents' instructions gain from items 2, 4, 7, 8 and 9: the browser tests the
-    test-writer writes, the saved states they start from and the stored responses that
-    answer their network calls, the worker's Chromium run and what it takes from a mockup, the
-    reviewer's one command and the few lines it writes for the user, the mockup to compare
-    against among them. A process change, made on a branch and merged by the user
+12. The pipeline's rules for UI tasks: what `notes/task-format.md` and the instructions of
+    the task-preparer, test-writer, worker and reviewer agents gain from items 2, 4, 7, 8
+    and 9. _Ruled_ in six points. A process change, made on a branch and merged by the user
     before the first UI task runs.
+    1. Carried from the earlier items. The task format's Done check gains a third kind, UI
+       work: browser tests from the test-writer, passed by the one check command (item 4
+       point 1). The test-writer's instructions gain item 2's tests, item 8's real engine
+       and saved states and item 9's stored responses and stand-in connection; the worker's
+       its Chromium run (item 2 point 3) and what it takes from a mockup (item 7 point 1);
+       the reviewer's the one command in all three browsers and the few lines for the user
+       (item 4), the mockup to compare against among them (item 7 point 2).
+    2. Who makes a test's inputs: the test-writer makes the saved states (item 8 point 2)
+       and records the stored responses (item 9 point 1). Recording is the one time an
+       agent calls the real lexicon and Inlay services. Rejected: the worker, which would
+       build the inputs of its own tests.
+    3. A label neither the spec nor a mockup gives: the test-writer, which finds controls by
+       label before the screen exists, picks it from the nearest ruled example and lists it
+       as a _visible choice_ line for the user (§ 4 item 6 point 3). The worker uses the
+       label the test names. Rejected: stopping and sending the task back, which would stop
+       often.
+    4. Where the reviewer's lines go: a "To look at" section in `tasks/README.md`, beside
+       _Needs your eye_, one entry per finished build step. The user deletes an entry after
+       looking. No task of the next build step starts while a path step's entry stands
+       (item 4 point 2). Rejected: no new section, the user holding back `ready` on the
+       next step's tasks until they have looked.
+    5. How a task names its step and mockup: no new field. The Serves line names the build
+       step, whether it is a path step, and whether the task is the step's last. The Work
+       field names the mockup, and the place on it, and the saved state the tests start
+       from.
+    6. The task-preparer's instructions gain point 5, since it drafts the tasks.
 
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.

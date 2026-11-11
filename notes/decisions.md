@@ -229,6 +229,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-11 (tenth) — § 5 item 9: no test reaches a real service: lookups and publishing answered with stored responses at the browser's edge, sign-in and saving a stand-in connection with a repo in memory, failures made by the test; everything real during the user's look
 - 2026-11-11 (eleventh) — § 5 item 10: the engine's catch-up with § 3 is split: the validator, answer checks and holes as records before the first path, every other piece a task ahead of the build step that first uses it; the flow document and schema updated before the engine each time; the ledger-clearing table drafted in its task, one unit test per template
 - 2026-11-11 (twelfth) — § 5 item 11: each piece of code carried from the old builder comes in as a task of its own, done when its carried tests pass, just ahead of the build step that first uses it; the tooling with the setup task and the name-collision functions inside the engine's name-rule task
+- 2026-11-11 (thirteenth) — § 5 item 12: the task format and the four pipeline agents' instructions gain the UI rules of § 5 items 2, 4, 7, 8 and 9; the test-writer makes saved states and records stored responses, and picks an unruled label as a visible choice; the reviewer's lines go in a "To look at" section that holds the next step after a path step; no new task field; the task-preparer added to the item
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8751,3 +8752,30 @@ and keep it: the tooling comes in with the setup task (§ 5 item 5 point 1), and
 name-collision functions and case helpers inside the engine task for the name rule (§ 3
 item 8), which reworks them. Propagated: § 5 item 6 loses its note that item 11 might move
 sign-in and saving. No data side.
+
+## 2026-11-11 (thirteenth) — § 5 item 12: the pipeline's rules for UI tasks
+
+What `notes/task-format.md` and the pipeline agents' instructions must say before the first
+UI task runs. Most of it copies earlier rulings into those files: a third kind of Done
+check, UI work, passed by the one check command (§ 5 item 4); the test-writer's browser
+tests (§ 5 item 2), the real engine and saved states (§ 5 item 8) and the stored responses
+and stand-in connection (§ 5 item 9); the worker's Chromium run and what it takes from a
+mockup (§ 5 item 7); the reviewer's one command in three browsers and its few lines for the
+user. Five things were new, put with a lean at each; the user accepted all five. First, the
+test-writer makes the saved states and records the stored responses, since they are test
+inputs; recording is the one time an agent calls the real lexicon and Inlay services.
+Rejected: the worker, which would build the inputs of its own tests. Second, a label
+neither the spec nor a mockup gives: the test-writer writes its tests before the screen
+exists and finds controls by label, and the worker may not change a test, so the
+test-writer picks the label from the nearest ruled example and lists it as a _visible
+choice_ line (§ 4 item 6 point 3). Rejected: stopping and sending the task back, stricter
+but stopping often. Third, the reviewer's lines go in a "To look at" section of
+`tasks/README.md`, beside _Needs your eye_; the user deletes an entry after looking, and no
+task of the next build step starts while a path step's entry stands, which is how § 5
+item 4 point 2's wait is kept. Rejected: no new section, the user holding back `ready`
+until they have looked. Fourth, no new field in the task file: the Serves line names the
+build step, whether it is a path step and whether the task is its last; the Work field
+names the mockup and the saved state. Fifth, the task-preparer's instructions change too,
+since it drafts the tasks; the item as written named the task format and three agents, and
+its scope-list line now names four. Not yet made: the edits themselves, a process change on
+a branch that the user merges. No data side.
