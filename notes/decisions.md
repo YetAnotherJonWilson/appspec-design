@@ -224,6 +224,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-11 (fifth) — § 5 item 12 added to the scope list: the pipeline's rules for UI tasks, the changes items 2 and 4 owe to the task format and the three agents' instructions
 - 2026-11-11 (sixth) — § 5 item 5: the first build step is setup, then one path: the workspace and dialog card on the real engine, its first three questions answered, ending on the answer card; done when a keys-only browser test passes and the document equals the headless driver's
 - 2026-11-11 (seventh) — § 5 item 6: six stages after the first step: the question path, the builder's other parts, sign-in and saving, Generate, the personal page, the tours and landing; the view tree specified and built during the first, the generator specified when § 5 settles and built alongside the first three
+- 2026-11-11 (eighth) — § 5 item 7: a worker writes a screen's markup fresh and takes sizes, spacing and layout from the current mockup's CSS, raw values as theme tokens, the script never; the user's look is the check of the match; a new look is still drawn and ruled in a mockup first
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8606,3 +8607,29 @@ side, as the task rules already allow. Said with the question and not ruled: the
 stage assumes sign-in and saving arrive there, which § 5 item 11 may move, and whether the
 engine's catch-up with § 3 comes before or alongside is § 5 item 10. Propagated: a line
 saying when at roadmap C9, C10 and C12. No data side.
+
+## 2026-11-11 (eighth) — § 5 item 7: how the mockups relate to the code
+
+What a worker building a screen does with the mockup of it. The mockups are single-file
+pages, each with markup, CSS and a hand-written script that fakes the behavior, a knobs
+bar for switching states among it; the builder mockups checked (`ui-04`, `ui-09`, `ui-24`)
+carry no accessibility attributes. Already ruled and limiting the answer: the theme file is
+written fresh from `ui-04`'s token block (§ 2 item 8); class names are the worker's
+(§ 4 item 6 point 1); tests find each control by role and label (§ 5 item 2 point 2); the
+spec and a mockup disagreeing stops the worker (§ 4 item 6 point 2). Put as three options
+with a lean and two smaller points with a lean each; the user accepted the lean on all
+three. First, the worker writes the markup fresh, built for keys and a screen reader, and
+takes the sizes, spacing and layout rules from the CSS of the mockup Appendix B names as
+current, each raw value replaced by a theme token; the script and the knobs bar are never
+copied. The look the user ruled as drawn is in the CSS, and the markup and script are the
+parts the tests and the engine make different anyway. Rejected: reference only, the worker
+matching by eye, where spacing and sizes drift from what was ruled; the mockup's markup and
+CSS as the starting point, where labels, roles and key order all need reworking and each
+file's copy of the styles has to be merged. Second, nothing mechanical checks a built
+screen against its mockup, compared screenshots having been rejected at § 5 item 2; the
+user's look at each build step (§ 5 item 4) is the check, and the reviewer's lines for the
+user name the mockup and the place on it to compare against. Third, after a screen is
+built a new look is still drawn in a mockup and ruled there first, the code following; a
+mockup is not updated for the small visible choices a worker lists. Propagated: § 5
+item 12, the pipeline's rules for UI tasks, now draws on item 7 as well, for what the
+worker takes from a mockup and for the mockup named in the reviewer's lines. No data side.

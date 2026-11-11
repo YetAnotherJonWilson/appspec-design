@@ -1712,7 +1712,23 @@ unless marked.
    Said with the question and not ruled: stage three assumes sign-in and saving arrive
    there, which item 11 may move; whether the engine's catch-up comes before or alongside
    is item 10.
-7. How the mockups relate to the code: reference drawings only, or the starting markup.
+7. How the mockups relate to the code. _Ruled_ in three points.
+   1. What a worker takes from a mockup: the look, from its CSS. The worker opens the
+      drawing Appendix B names as current for the screen, writes the markup fresh, built
+      for keys and a screen reader as item 2's tests require, and takes the sizes, spacing
+      and layout rules from the mockup's CSS, each raw value replaced by a theme token
+      (§ 1 item 20). The mockup's script, which fakes the behavior, and its knobs bar are
+      never copied. Rejected: reference only, matching by eye, where spacing and sizes
+      drift from what was ruled as drawn; the mockup's markup and CSS as the starting
+      point, markup written to be looked at and not operated, with a copy of the styles in
+      each file to merge.
+   2. Checking the match: the user's look at each build step (item 4 point 2). Nothing
+      mechanical compares a built screen with its mockup, compared screenshots being
+      rejected (item 2 point 2). The reviewer's lines for the user name the mockup, and the
+      place on it, to compare against.
+   3. After a screen is built: a new look is still drawn in a mockup and ruled there first,
+      and the code follows. A mockup is not updated for a worker's listed visible choices
+      (§ 4 item 6 point 3).
 8. Running the engine in tests: real engine with a scripted session, or a stubbed one.
 9. The network in tests: the UI makes every network call (§ 3 item 6), sign-in, saving to a
    person's repo, lexicon lookup, the Inlay search; what stands in for each in a test.
@@ -1724,9 +1740,10 @@ unless marked.
 11. How code carried from the old builder comes in (§ 2): as its own tasks ahead of the screens
     that use it, or inside each screen's task.
 12. The pipeline's rules for UI tasks: what `notes/task-format.md` and the test-writer, worker
-    and reviewer agents' instructions gain from items 2 and 4: the browser tests the
-    test-writer writes, the worker's Chromium run, the reviewer's one command and the few
-    lines it writes for the user. A process change, made on a branch and merged by the user
+    and reviewer agents' instructions gain from items 2, 4 and 7: the browser tests the
+    test-writer writes, the worker's Chromium run and what it takes from a mockup, the
+    reviewer's one command and the few lines it writes for the user, the mockup to compare
+    against among them. A process change, made on a branch and merged by the user
     before the first UI task runs.
 
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
