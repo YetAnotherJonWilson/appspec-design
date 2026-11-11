@@ -226,6 +226,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-11 (seventh) — § 5 item 6: six stages after the first step: the question path, the builder's other parts, sign-in and saving, Generate, the personal page, the tours and landing; the view tree specified and built during the first, the generator specified when § 5 settles and built alongside the first three
 - 2026-11-11 (eighth) — § 5 item 7: a worker writes a screen's markup fresh and takes sizes, spacing and layout from the current mockup's CSS, raw values as theme tokens, the script never; the user's look is the check of the match; a new look is still drawn and ruled in a mockup first
 - 2026-11-11 (ninth) — § 5 item 8: every browser test runs the real engine; path tests answer from the start, every other test loads a saved state made by running answers through the engine; only an engine-failure test makes the engine throw
+- 2026-11-11 (tenth) — § 5 item 9: no test reaches a real service: lookups and publishing answered with stored responses at the browser's edge, sign-in and saving a stand-in connection with a repo in memory, failures made by the test; everything real during the user's look
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8657,3 +8658,37 @@ state, which can drift from the real one so that a test passes on a UI that does
 and which has to be kept up as the engine changes. Propagated: § 5 item 12, the pipeline's
 rules for UI tasks, now draws on item 8 as well, for the saved states the test-writer's
 tests start from. No data side.
+
+## 2026-11-11 (tenth) — § 5 item 9: the network in tests
+
+What answers each of the UI's network calls during a test, and, left here by § 5 item 4,
+whether sign-in and saving are real when the user looks at a build step. A browser test of
+the lexicon search card that reached the real Lexicon Garden would fail whenever that
+service was slow, down or had new entries; the same holds for sign-in at the person's
+server, saving to their repo, the Inlay search, a component's definition and publishing
+through the worker. One ruling bore on it, § 3 item 6: "The UI's lookups are real from the
+first version, each behind a small interface so its tests can substitute fixtures." It
+applies as written to unit tests; it does not say how a browser test substitutes, nor
+anything of sign-in and saving. Put as four points with a lean at each; the user asked for
+the third in simpler words, then accepted all four. First, lookups: the UI's real code
+runs and the browser test catches each outgoing request and answers it with a stored
+response, recorded once from the real service and kept as a file, which tests the real
+fetching and reading code and needs no test mode in the app; swapping a stand-in at the
+interface stays the unit tests' way, as the carried ones do it. Second, sign-in and
+saving: sign-in sends the person to their own server and back with signed tokens and
+cannot be answered at the browser's edge, so the stand-in is the connection sign-in
+produces; a test starts signed in as a made-up person and saves go to a pretend repo held
+in memory, so saving and reopening can be tested, and the return from sign-in keeps its
+carried unit tests. A real throwaway server on the test machine was the alternative, a new
+dependency and untried; it is held for if the stand-in proves too thin, not rejected.
+Third, a lookup's failure is the test answering the caught request with an error, the
+network gone is the test tool's offline switch, and publishing is tested in two halves:
+the browser's request caught and answered like a lookup's, and the worker's check of who
+is calling given unit tests in the worker's folder with no browser, so no test publishes
+anything. Fourth, during the user's look everything is real, the lookups and, from the
+stage that brings them, sign-in and saving against a real account from the user's machine,
+which the old builder's sign-in already supports from a local address; a test account is
+suggested since saves write to its repo. Not covered: the generator and its deploy
+service, undesigned (roadmap C12). Propagated: § 5 item 4 point 3 now states that sign-in
+and saving are real during the look; § 5 item 12 draws on item 9 for the stored responses.
+No data side.

@@ -1661,8 +1661,8 @@ unless marked.
    3. How the user runs it: one command in `../appspec-wizard` starts the UI on their machine
       and prints an address to open in a browser, the same on main and in a task's worktree,
       for a branch awaiting their merge. When a step's last task is `done` the reviewer
-      writes a few lines for the user: what is new, how to reach it and what to try. Whether
-      sign-in and saving are real or stand-ins during the look is item 9.
+      writes a few lines for the user: what is new, how to reach it and what to try.
+      Sign-in and saving are real during the look (item 9 point 4).
 5. The first build step. _Ruled_ in three points.
    1. Setup is its first task: the UI's folder and an empty page in the theme; the command
       that runs the UI on the user's machine and the one command that runs every check
@@ -1746,7 +1746,29 @@ unless marked.
    questions and state, which can drift from the real one so a test passes on a UI that
    does not work, and has to be kept up as the engine changes.
 9. The network in tests: the UI makes every network call (§ 3 item 6), sign-in, saving to a
-   person's repo, lexicon lookup, the Inlay search; what stands in for each in a test.
+   person's repo, lexicon lookup, the Inlay search. _Ruled_ in four points; no test reaches
+   a real service.
+   1. Lookups, the lexicon search, the Inlay search and a component's definition: the UI's
+      real code runs, and the browser test catches each outgoing request and answers it
+      with a stored response, recorded once from the real service and kept as a file. No
+      test mode is built into the app. A unit test swaps a stand-in at the lookup's
+      interface (§ 3 item 6), as the carried ones do.
+   2. Sign-in and saving: a stand-in for the connection sign-in produces, the one thing
+      saves run over (§ 3 item 6). A test starts signed in as a made-up person, and saves
+      go to a pretend repo held in memory, so saving and reopening can be tested. The
+      return from sign-in keeps its carried unit tests (§ 2 item 10). Held, not rejected: a
+      real throwaway server on the test machine, a new dependency and untried, for if the
+      stand-in proves too thin.
+   3. Failures and publishing: a failed lookup, for the Retry cards (§ 1 item 13), is the
+      test answering the caught request with an error; the network gone is the test tool's
+      offline switch; publishing's request is caught and answered like a lookup's, and the
+      worker's check of who is calling has unit tests in the worker's folder, with no
+      browser. No test publishes anything.
+   4. The user's look (item 4 point 3): everything is real, the lookups and, from the stage
+      that brings them (item 6), sign-in and saving against a real account from the user's
+      machine, a test account suggested since saves write to its repo.
+
+   Not covered: the generator and its deploy service, not yet designed (roadmap C12).
 10. Engine and document catch-up: § 3's rulings change what the engine does, and the flow
     document and the schema lag them by design (roadmap C4's data-side list). Whether that work
     comes before the UI's build steps or alongside them. With it, two jobs left to the build:
@@ -1755,8 +1777,9 @@ unless marked.
 11. How code carried from the old builder comes in (§ 2): as its own tasks ahead of the screens
     that use it, or inside each screen's task.
 12. The pipeline's rules for UI tasks: what `notes/task-format.md` and the test-writer, worker
-    and reviewer agents' instructions gain from items 2, 4, 7 and 8: the browser tests the
-    test-writer writes and the saved states they start from, the worker's Chromium run and what it takes from a mockup, the
+    and reviewer agents' instructions gain from items 2, 4, 7, 8 and 9: the browser tests the
+    test-writer writes, the saved states they start from and the stored responses that
+    answer their network calls, the worker's Chromium run and what it takes from a mockup, the
     reviewer's one command and the few lines it writes for the user, the mockup to compare
     against among them. A process change, made on a branch and merged by the user
     before the first UI task runs.
