@@ -218,6 +218,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-10 (later) — § 4 item 6: a UI worker decides alone what a person cannot see, stops for anything the spec lacks or a ruled bar missed, and fills small visible gaps from the nearest ruled example, listing each for the user at merge; § 4 settled
 - 2026-11-10 (third) — § 5 opened, scope list amended to eleven items: what a build step is, the network in tests, engine and document catch-up and how carried code comes in added; "slice" replaced by "build step"
 - 2026-11-11 — § 5 item 1: the UI's code lives in `../appspec-wizard` in the engine's package, in its own folder; the engine never imports from it, checked mechanically; the task scripts apply as they are; carried code sits beside its users
+- 2026-11-11 (later) — § 5 item 2: UI tasks tested by Playwright tests written before the worker starts; the page checked by role and label, no compared screenshots; Chromium for the worker, all three engines for `done`; keys-only tests, the axe scanner, spoken sentences and a reduced-motion run; 360px and 1440px
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8474,3 +8475,26 @@ pre-merge scripts already take a repo path and are used so for engine work; they
 they are. The code and tests carried from the old builder (§ 2 items 7 and 10) sit in the
 UI's folder beside the code that uses them, the worker's in the worker's folder, the names
 of folders and files being the worker's to choose under § 4 item 6 point 1. No data side.
+
+## 2026-11-11 (later) — § 5 item 2: how a UI task is tested without a human
+
+How the reviewer gets something mechanical to apply to a UI task. Put in five points with a
+lean at each; the user accepted all five as written. First, the test-writer writes Playwright
+tests from the task's Done check before the worker starts, driving the running UI in a real
+browser; logic with no screen, the carried sign-in and saving code among it, gets unit tests
+as the engine has. Second, a test checks what is on the page, finding each control as a
+screen reader does, by role and label, which checks the labels as it goes; comparing a
+screenshot against a stored one was rejected, since it fails on a pixel and a person must
+approve each new one. Third, Playwright's three engines, Chromium, Firefox and WebKit, stand
+for § 4 item 5's four browsers; the worker runs Chromium while it works and the reviewer
+requires a pass in all three before `done`; real phones are not machine-tested, WebKit and
+Chromium at phone size standing in. Fourth, § 4 item 4's accessibility rulings: every control
+a task adds has a test that operates it by keys alone; the axe scanner, one test-only
+dependency, runs on every screen state the tests reach and must report nothing, covering
+labels and contrast; tests check the exact sentence each item of the diagram speaks; the
+tests run once more with reduced motion on and check each thing reaches its end state.
+Fifth, tests run at 360px and 1440px, with 1023px and 1024px tested once, in the task that
+builds the switch between the phone and desktop layouts, and at 360px every test also checks
+the page does not scroll sideways. Follows from it, not yet made: the test-writer and
+reviewer agents' instructions say nothing of UI tasks, a process change made on a branch
+before the first UI task runs. No data side.

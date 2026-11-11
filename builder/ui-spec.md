@@ -1613,33 +1613,27 @@ unless marked.
    point 1). Rejected: the same repo as two packages, the same wall for more setup; a repo of
    its own, where a change to both sides needs two branches and two merges and the scripts
    take one repo per task.
-2. How a UI task is tested without a human: Playwright is named in the process note
-   (`notes/process-efficiency.md`); what a test-writer produces for a UI task, and whether
-   checks are DOM assertions, screenshots, or both. Which browsers the tests run in, the
-   carried Playwright setup being Chromium only (§ 2 item 7) and § 4 item 5 naming four. How
-   § 4 item 4's rulings are checked mechanically: keyboard reach, spoken labels, contrast,
-   reduced motion. Which widths are tested: 360px and both sides of the 1024px line (§ 4
-   item 5).
-   _Put to the user 2026-11-11 in five points, not ruled; the session's lean at each._
+2. How a UI task is tested without a human. _Ruled_ in five points.
    1. What the test-writer produces: before the worker starts, Playwright tests from the
       task's Done check, driving the running UI in a real browser; logic with no screen, the
       carried sign-in and saving code among it, gets unit tests as the engine has.
-   2. What a test checks: what is on the page, a screenshot compared against a stored one,
-      or both. Lean: the page only, each control found as a screen reader finds it, by role
-      and label, which checks the labels too; a compared screenshot fails on a pixel and
-      needs a person to approve each new one.
-   3. Which browsers: Playwright runs Chromium (Chrome and Edge), Firefox and WebKit
-      (Safari). Lean: the worker runs Chromium while it works; the reviewer requires a pass
-      in all three before `done`. Real phones are not machine-tested, WebKit and Chromium at
-      phone size standing in.
-   4. § 4 item 4's rulings. Lean: every control a task adds has a test that operates it by
-      keys alone; an automated scanner (axe, one test-only dependency) runs on every screen
-      state the tests reach and must report nothing, covering labels and contrast; tests
-      check the exact sentence each item of the diagram speaks; tests run once more with
-      reduced motion on and check each thing reaches its end state.
-   5. Widths. Lean: tests run at 360px and at 1440px; 1023px and 1024px are tested once, in
-      the task that builds the switch between the phone and desktop layouts; at 360px every
-      test also checks the page does not scroll sideways.
+   2. What a test checks: what is on the page, each control found as a screen reader finds
+      it, by role and label, which checks the labels too. Rejected: comparing a screenshot
+      against a stored one, which fails on a pixel and needs a person to approve each new
+      one.
+   3. Which browsers: Chromium (Chrome and Edge), Firefox and WebKit (Safari), the three
+      Playwright runs, standing for § 4 item 5's four. The worker runs Chromium while it
+      works; the reviewer requires a pass in all three before `done`. Real phones are not
+      machine-tested, WebKit and Chromium at phone size standing in. The carried Playwright
+      setup (§ 2 item 7), Chromium only, gains the other two.
+   4. § 4 item 4's rulings: every control a task adds has a test that operates it by keys
+      alone; an automated scanner (axe, one test-only dependency) runs on every screen state
+      the tests reach and must report nothing, covering labels and contrast; tests check the
+      exact sentence each item of the diagram speaks; tests run once more with reduced
+      motion on and check each thing reaches its end state.
+   5. Widths: tests run at 360px and at 1440px; 1023px and 1024px are tested once, in the
+      task that builds the switch between the phone and desktop layouts (§ 4 item 5); at
+      360px every test also checks the page does not scroll sideways.
 3. What a build step is and how the UI is divided into them: by screen, each build step
    finishing one whole screen or region; or by path, each one thin route through several
    screens, working end to end with the rest missing.
