@@ -227,6 +227,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-11 (eighth) — § 5 item 7: a worker writes a screen's markup fresh and takes sizes, spacing and layout from the current mockup's CSS, raw values as theme tokens, the script never; the user's look is the check of the match; a new look is still drawn and ruled in a mockup first
 - 2026-11-11 (ninth) — § 5 item 8: every browser test runs the real engine; path tests answer from the start, every other test loads a saved state made by running answers through the engine; only an engine-failure test makes the engine throw
 - 2026-11-11 (tenth) — § 5 item 9: no test reaches a real service: lookups and publishing answered with stored responses at the browser's edge, sign-in and saving a stand-in connection with a repo in memory, failures made by the test; everything real during the user's look
+- 2026-11-11 (eleventh) — § 5 item 10: the engine's catch-up with § 3 is split: the validator, answer checks and holes as records before the first path, every other piece a task ahead of the build step that first uses it; the flow document and schema updated before the engine each time; the ledger-clearing table drafted in its task, one unit test per template
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8692,3 +8693,37 @@ suggested since saves write to its repo. Not covered: the generator and its depl
 service, undesigned (roadmap C12). Propagated: § 5 item 4 point 3 now states that sign-in
 and saving are real during the look; § 5 item 12 draws on item 9 for the stored responses.
 No data side.
+
+## 2026-11-11 (eleventh) — § 5 item 10: engine and document catch-up
+
+When the engine, the flow document and the schema catch up with § 3's rulings, which were
+recorded in the UI spec only and are listed under seven § 3 items at roadmap C4. One
+earlier ruling bore on it, § 5 item 5: "a piece it lacks becomes a task ahead of the path".
+It applies as written to the first path; it does not say the order generally. Put as three
+points with a lean at each; the user asked for the second in simpler words, then accepted
+all three. First, when: split. Before the first path, the two pieces that change what the
+UI gets back on every answer, § 3 item 8's whole-document validator, per-template answer
+checks, refusals as records and name rule, and § 3 item 2's holes as records, since a first
+path built on the old shapes would be reworked. Every other piece is a task just ahead of
+the build step that first uses it: § 3 item 3's document door, deletion and forgetting rule
+ahead of changing and deleting; § 3 item 5's saved record shape and version number ahead of
+the first step that saves or exports; § 3 item 6's composite definition in the answer ahead
+of the path step that reaches that question; § 3 item 7's description at emit and
+generate-time fields ahead of the Generate stage; § 3 item 9's routes and environment
+switch ahead of the stage that brings sign-in and saving. Rejected: everything first, which
+delays the first proof that engine and UI work together and builds pieces before a screen
+shows whether their shape is right; everything alongside, where the first path is built on
+shapes about to change. Second, the documents come first: each piece is two tasks, a prose
+task in this repo bringing the flow document and the schema up to § 3's ruling, then the
+engine task written from them, because the engine was built from those two documents and
+§ 3 item 8 has the validator cite the schema line each rule enforces; two tasks and not
+one because the documents and the code are in different repos. Rejected: code first with
+the documents filled in after. Third, the two jobs § 3 left to the build: which ledger
+entries each kind of edit clears is a table drafted in the task that builds the forgetting
+rule, which the user sees and may change when marking the task ready; the test per
+template that a correctly entered answer forms the right document is one unit test per
+template, in the task that adds the answer checks and part of its done check. Said with
+the question and standing: the engine's code was not checked against roadmap C4's list.
+Propagated: the order at the head of roadmap C4's list; § 5 items 5 and 6 lose their
+pointers to an open item 10. Data side: the order is the ruling; the list itself is
+unchanged.

@@ -1685,8 +1685,8 @@ unless marked.
       the headless driver. Then the user looks, and the next step waits for it (item 4).
 
    Not checked when ruled: whether the engine as it stands gives the UI what this path
-   needs under § 3's rulings; a piece it lacks becomes a task ahead of the path, and whether
-   catch-up generally comes before or alongside is item 10. The real engine is ruled for
+   needs under § 3's rulings; a piece it lacks becomes a task ahead of the path, and item 10
+   rules the order of catch-up generally. The real engine is ruled for
    this path only; the rule for tests generally is item 8.
 6. The order of build steps after the first. _Ruled_ in three points.
    1. Six stages, in this order. One, the rest of the builder's question path: more path
@@ -1710,8 +1710,7 @@ unless marked.
       `notes/task-format.md` allows.
 
    Said with the question and not ruled: stage three assumes sign-in and saving arrive
-   there, which item 11 may move; whether the engine's catch-up comes before or alongside
-   is item 10.
+   there, which item 11 may move.
 7. How the mockups relate to the code. _Ruled_ in three points.
    1. What a worker takes from a mockup: the look, from its CSS. The worker opens the
       drawing Appendix B names as current for the screen, writes the markup fresh, built
@@ -1770,10 +1769,32 @@ unless marked.
 
    Not covered: the generator and its deploy service, not yet designed (roadmap C12).
 10. Engine and document catch-up: § 3's rulings change what the engine does, and the flow
-    document and the schema lag them by design (roadmap C4's data-side list). Whether that work
-    comes before the UI's build steps or alongside them. With it, two jobs left to the build:
-    which ledger entries each kind of edit clears (§ 3 item 3), and a test per template that a
-    correctly entered answer forms the right document (§ 3 item 8).
+    document and the schema lag them by design (roadmap C4's data-side list). _Ruled_ in three
+    points.
+    1. When: split. Before the first path (item 5), the two pieces that change what the UI
+       gets back on every answer: the whole-document validator, the per-template answer
+       checks, refusals as records and the name rule (§ 3 item 8), and holes as records
+       (§ 3 item 2). Every other piece is a task just ahead of the build step that first
+       uses it: the document door, the deletion and the forgetting rule (§ 3 item 3) ahead
+       of changing and deleting; the saved record's shape and version number (§ 3 item 5)
+       ahead of the first step that saves or exports; the composite definition in the answer
+       (§ 3 item 6) ahead of the path step that reaches that question; emit's description
+       and the generate-time fields (§ 3 item 7) ahead of the Generate stage; the routes and
+       the environment switch (§ 3 item 9) ahead of the stage that brings sign-in and saving
+       (item 6). Rejected: everything first, which delays the first proof that engine and UI
+       work together and builds pieces before a screen shows whether their shape is right;
+       everything alongside, where the first path is built on shapes about to change.
+    2. Documents first: each piece is two tasks, a prose task in this repo bringing
+       `notes/wizard-flow.md` and `schema/v0.md` up to § 3's ruling, then the engine task
+       written from them, as the engine was built and as the validator's citing of schema
+       lines requires. Rejected: code first with the documents filled in after to match it.
+    3. The two jobs § 3 left to the build. Which ledger entries each kind of edit clears
+       (§ 3 item 3): a table drafted in the task that builds the forgetting rule, which the
+       user sees and may change when marking the task ready. A test per template that a
+       correctly entered answer forms the right document (§ 3 item 8): one unit test per
+       template, in the task that adds the answer checks and part of its done check.
+
+    Not checked when ruled: the engine's code against roadmap C4's list.
 11. How code carried from the old builder comes in (§ 2): as its own tasks ahead of the screens
     that use it, or inside each screen's task.
 12. The pipeline's rules for UI tasks: what `notes/task-format.md` and the test-writer, worker

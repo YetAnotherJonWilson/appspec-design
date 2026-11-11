@@ -137,7 +137,8 @@ guided/incremental rebuild process; C4 is about getting a working implementation
 tasks are drafted from its settled sections only.
 
 **What the flow, the schema and the engine must gain from § 3's rulings** (opened 2026-11-07;
-worked when § 3's tasks are drafted):
+worked in the order § 5 item 10 rules: items 8 and 2 before the first path, each other item
+ahead of the build step that first uses it, the documents before the engine each time):
 
 - § 3 item 2 (2026-11-07): the engine's holes become records naming the item and what is
   missing, not prose strings.
