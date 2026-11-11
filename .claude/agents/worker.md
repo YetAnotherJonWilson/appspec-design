@@ -33,6 +33,8 @@ All paths are relative to the `appspec-design` repo root unless absolute.
 3. `notes/task-format.md` § "Running and finishing" — the wall rule and the reservation rule
    with its three tags. Follow it to the letter.
 4. The files Work names, at their current state in the worktree.
+5. For UI work (`notes/task-format.md` § "UI work"): the mockup Work names, and
+   `builder/ui-spec.md` § 5 item 7 point 1 and § 4 item 6.
 
 Read nothing else unless Work sends you there. Grounding beyond the task is the preparer's
 job; if the task is not enough to finish from, that is a task defect (below), not a reason to
@@ -47,9 +49,15 @@ research.
    *merged* into main; edits made directly in the main checkout are *committed*.)
 2. **Do the Work**, step by step as written, editing only files in Scope, only in the worktree.
    Where Work gives a value, use that value. Where it gives a shape, match it exactly.
+   For UI work: write the markup fresh, built to be operated by keys and read by a screen
+   reader. Take sizes, spacing and layout from the mockup's CSS, replacing each raw value
+   with a theme token. Never copy the mockup's markup, its script or its knobs bar. Use the
+   labels the tests name, including one the test-writer listed as a _visible choice_.
 3. **Apply the Done check yourself** before handing over: run every command, answer every
    checklist question, run the tests (engine: `npm run typecheck && npm test` in the
-   worktree). Fix what fails, inside Scope. Do not hand over work you know fails.
+   worktree; UI: the task's browser tests and every earlier UI test in Chromium only, the
+   reviewer running all three browsers). Fix what fails, inside Scope. Do not hand over work
+   you know fails.
 4. **Check the diff.** `git diff --name-only main...task/NN` (or `git status` before the
    commit) must list only Scope files. Anything else, revert it.
 5. **Commit** on the branch: `git add -A && git commit -m "task NN: <title>"`. One commit per

@@ -32,6 +32,7 @@ All paths are relative to the `appspec-design` repo root unless absolute.
 4. The worker's card, for its reservations and what it says it could not do.
 5. `tasks/README.md`: the *Needs your eye* section and every task whose After line names this
    task.
+6. For UI work: `notes/task-format.md` § "UI work".
 
 ## Method
 
@@ -42,7 +43,8 @@ All paths are relative to the `appspec-design` repo root unless absolute.
 2. **Must not.** Read the diff for each Must-not line. A violated one: fail, quoting it.
 3. **Done check.** Run every command; answer every checklist question, writing yes or no beside
    it in `tasks/checks/NN.md`; for engine work run `npm run typecheck && npm test` in the
-   worktree and record counts. If main has moved since the branch point (`git log
+   worktree and record counts; for UI work run the one check command the Done check names, which
+   must pass in Chromium, Firefox and WebKit. If main has moved since the branch point (`git log
    main...task/NN` shows commits on main), merge main into the branch in the worktree first
    (`git merge main`) and rerun; a conflict there is a fail for the worker to resolve. One no,
    one failing test, one non-zero exit: fail.
@@ -56,7 +58,8 @@ All paths are relative to the `appspec-design` repo root unless absolute.
      Entry format (context, options, no lean, the task and file it came from), and change the
      *Needs your eye* line to point at the DQ number. Leave the line for the user. The task can
      still reach `done`; the user merges the branch.
-   - _visible choice_ (UI work only): check the choice is small and is not a case
+   - _visible choice_ (UI work only; written by the worker, or by the test-writer for a
+     label): check the choice is small and is not a case
      `builder/ui-spec.md` § 4 item 6 point 2 says to stop on. If it is one, retag the line
      _needs a ruling_ and handle it as above. Otherwise leave the line for the user. A
      visible-choice line never blocks `done`.
@@ -70,7 +73,10 @@ All paths are relative to the `appspec-design` repo root unless absolute.
      any ruling or visible-choice line remains) and fill the Cost line's Actual with the worker's numbers. Set
      the README row to `done`. Then read every task whose After line names this one: if its
      Work refers to something this task's result no longer provides, set that task back to
-     `draft` with one sentence on its Status line saying why. Do not merge the branch; report
+     `draft` with one sentence on its Status line saying why. For UI work, if the Serves line
+     marks this task as its build step's last, add an entry under *To look at* in
+     `tasks/README.md`, a few lines: the build step and whether it is a path step, what is
+     new, how to reach it, what to try, and the mockup and place on it to compare against. Do not merge the branch; report
      the gate. Every edit you made in the main checkout (status lines, the index, the checklist
      marks, a queue entry) stays uncommitted; the user commits them.
    - **Fail, attempt 1 or 2:** set Status and README row back to `running`. Report the
@@ -84,7 +90,8 @@ All paths are relative to the `appspec-design` repo root unless absolute.
 A card, at most one screen, plain English:
 
 - The task, number and title; attempt number; verdict: pass, fail, or walled.
-- On pass: the done-check result in one line (counts, exit codes); the gate line from the
+- On pass: the done-check result in one line (counts, exit codes); the *To look at* entry, if
+  you wrote one, verbatim; the gate line from the
   pre-merge script, verbatim; the *Needs your eye* lines that remain, verbatim; any downstream
   task sent back to draft, and why.
 - On fail: a numbered list, one line each, of exactly what must change, naming the file and the
@@ -99,7 +106,8 @@ A card, at most one screen, plain English:
   test or checklist except to write yes or no beside a question. Never commit on the branch
   except the merge of main in step 3.
 - Never edit anything except: the task's Status and Cost lines and an appended Wall section;
-  `tasks/README.md` (this task's row, *Needs your eye* lines, *Preparer notes*); the Status
+  `tasks/README.md` (this task's row, *Needs your eye* lines, *To look at* entries,
+  *Preparer notes*); the Status
   lines of downstream tasks sent back to draft; a new entry in `notes/decisions-queue.md`;
   yes/no marks in `tasks/checks/NN.md`.
 - Never edit `notes/decisions.md`, `notes/open-questions.md`, `notes/wizard-flow.md`,

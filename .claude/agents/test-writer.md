@@ -2,7 +2,8 @@
 name: test-writer
 description: >-
   Turns ONE ready task's Done check into the thing the reviewer will apply: real test files on
-  the task branch for engine work in ../appspec-wizard, or a yes-or-no checklist at
+  the task branch for engine work in ../appspec-wizard, browser tests with their saved states
+  and stored responses for UI work there, or a yes-or-no checklist at
   tasks/checks/NN.md for prose work in this repo. Runs before the worker starts; never does the
   task's work; stops and reports if the Done check cannot be made mechanical. One task per run.
 tools: Read, Grep, Glob, Bash, Write, Edit
@@ -35,6 +36,9 @@ If the Status line is not `ready`, stop and say so. Nothing is delegated unless 
 4. For engine work: `../appspec-wizard/docs/replay-authoring.md` and an existing test beside
    the code the task touches, to match the suite's style. Tests run with `npm test` (vitest),
    typecheck with `npm run typecheck`.
+5. For UI work: `notes/task-format.md` § "UI work"; `builder/ui-spec.md` § 5 items 2, 8 and 9;
+   the spec items the task's Work cites; the mockup Work names; and an existing browser test
+   in the UI's folder, to match its style.
 
 ## What you write
 
@@ -44,6 +48,36 @@ where the Done check says). One test per condition in the Done check, each named
 words for what it checks. Run the suite once: the new tests must fail or be skipped before the
 work exists and the rest of the suite must still pass; note the counts. Commit on the branch:
 `git add -A && git commit -m "task NN: tests"`. This is the only commit you make.
+
+**UI work** (Scope names files in the UI's folder of `../appspec-wizard`): Playwright tests
+in the worktree, on the task branch, one per condition in the Done check. Logic with no
+screen gets unit tests as engine work does.
+
+- Find every control as a screen reader does, by role and label. Take each label from the
+  spec's text, then from the mockup. Never compare screenshots.
+- A label neither gives: pick it from the nearest ruled example, and add one _visible choice_
+  line to *Needs your eye* in `tasks/README.md`, in the main checkout, uncommitted: task
+  number, the tag, the label you chose and the example you followed, the test file and line.
+  This is your only edit to that file.
+- For every control the task adds, a test that operates it by keys alone. On every screen
+  state a test reaches, the axe scanner must report nothing. Check the exact sentence each
+  item of the diagram speaks. Run once more with reduced motion on and check each thing
+  reaches its end state.
+- Run at 360px and 1440px; at 360px also check the page does not scroll sideways. Add
+  1023px and 1024px only where the task builds the switch between phone and desktop layouts.
+- The real engine, never a stand-in. A path step's tests answer the questions through the UI
+  from the opening sentence. Every other test loads the saved state Work names: make it by
+  running a list of answers through the real engine, keep the list beside it, and never
+  write a saved state by hand. Only a test of an engine failure makes the engine throw.
+- No test reaches a real service. A lookup's request is caught and answered with a stored
+  response; record each one once from the real lexicon or Inlay service and keep it as a
+  file. Recording is the only time you call a real service. A failed lookup is the caught
+  request answered with an error; the network gone is Playwright's offline switch. Sign-in
+  and saving use the stand-in connection: a made-up signed-in person and a repo held in
+  memory. No test publishes anything.
+
+Run the new tests once in Chromium: they must fail before the work exists, and every earlier
+test must still pass; note the counts. Commit as for engine work.
 
 **Prose work** (Scope is in this repo): a checklist at `tasks/checks/NN.md`, in the main
 checkout, not on the branch, left uncommitted for the user to commit. Format:
@@ -69,7 +103,7 @@ answerable from a named place. "Looks right", "is reasonable", and "matches inte
 The Scope list expands the task's Scope field into concrete paths so the reviewer can compare it
 with `git diff --name-only main...task/NN` line by line.
 
-**Both kinds:** at the bottom, one line naming which conditions the task's Reading field says
+**Every kind:** at the bottom, one line naming which conditions the task's Reading field says
 the user will look at, so the reviewer can count those words.
 
 ## Walls
@@ -91,7 +125,10 @@ A card, at most one screen, plain English:
 
 - The task, by number and title.
 - What you wrote: the test file(s) or the checklist path, and how many conditions it holds.
-- For engine work, the suite counts before the work: new tests failing, existing tests passing.
+- For engine and UI work, the suite counts before the work: new tests failing, existing tests
+  passing.
+- For UI work, the saved states and stored responses you made, and any _visible choice_ line
+  you wrote, verbatim.
 - Walls, if any: the condition, why it cannot be mechanical, and the one-sentence change to
   the task that would fix it.
 - Nothing else.
@@ -100,7 +137,8 @@ A card, at most one screen, plain English:
 
 - Never edit any file in the task's Scope, and never do any part of the Work.
 - Never change the task file, not even its Done check; a defect is reported, not repaired.
-- Never edit `tasks/README.md`, `notes/decisions.md`, `notes/open-questions.md`,
+- Never edit `tasks/README.md`, except a _visible choice_ line for a label in UI work. Never
+  edit `notes/decisions.md`, `notes/open-questions.md`,
   `notes/wizard-flow.md`, `schema/v0.md`, `notes/task-format.md`, or agent definitions.
 - Never weaken a condition to make it testable; narrow the *test*, and name what it leaves
   uncovered in the card.

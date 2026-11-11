@@ -54,6 +54,14 @@ All paths are relative to the `appspec-design` repo root unless absolute.
 - **Chains refer to outputs, not methods.** A task later in a chain describes the files and
   facts the earlier task's Done check guarantees exist, never how the earlier task produced
   them.
+- **UI tasks name their step, mockup and saved state.** For a task that builds part of the
+  browser UI (`notes/task-format.md` § "UI work"): the Serves line names the build step
+  (`builder/ui-spec.md` § 5 item 3), says whether it is a path step, and says whether the task
+  is the step's last. Work names the mockup Appendix B of the spec names as current for the
+  screen, and the place on it; unless the task is a path step, Work also names the saved
+  state its tests start from, in plain words. The Done check lists the conditions the
+  browser tests must check and names the one check command. If Appendix B names no current
+  mockup for the screen, that is a wall to report, not a choice to make.
 - **Done checks are mechanical.** For engine work in `../appspec-wizard`: named tests pass,
   typecheck passes, the replay suite passes. For prose work here: a script under `scripts/`
   or a checklist whose every line is a yes-or-no question about the output. If a script does

@@ -1,7 +1,7 @@
 # The task format and the ready rule
 
 _Drafted 2026-09-07 (process redesign step 1, `notes/process-efficiency.md` § "Agreed
-2026-09-06"); accepted by the user 2026-09-07; reservation tags added 2026-09-11 from the 2026-09-10 process finding; the _visible choice_ tag added 2026-11-10 from `builder/ui-spec.md` § 4 item 6. Changing this file is a change to the process
+2026-09-06"); accepted by the user 2026-09-07; reservation tags added 2026-09-11 from the 2026-09-10 process finding; the _visible choice_ tag added 2026-11-10 from `builder/ui-spec.md` § 4 item 6; UI work added 2026-11-11 from `builder/ui-spec.md` § 5 item 12. Changing this file is a change to the process
 itself, so the user merges it._
 
 ## What a task is
@@ -67,7 +67,9 @@ The seven fields, and what each is for:
 - **Done check.** A test that a reviewer applies without judgment. "Looks right" is not a done
   check. For engine work in `../appspec-wizard`: named tests pass, typecheck passes, the replay
   suite passes. For prose work here: a checklist file, each line a yes-or-no question about the
-  output. The test-writer agent turns this field into the actual tests before the worker starts.
+  output. For UI work in `../appspec-wizard`: browser tests, passed by the one check command
+  (§ "UI work" below). The test-writer agent turns this field into the actual tests before the
+  worker starts.
 - **Scope.** What the task may touch. The reviewer fails the task if anything outside it changed.
   Two tasks whose scopes overlap never run at the same time.
 - **Must not.** The directions to refuse. This is where product judgment is fenced off: a task
@@ -86,6 +88,8 @@ unless it is marked ready.** A task that is edited after being marked ready goes
 task starts when every task in its `After` line is `done` and no running task's scope overlaps.
 So a chain of five can be marked ready in one sitting: task 2 waits until the reviewer sets
 task 1 to `done`, then starts on its own, with no Status line edited by anyone but the user.
+One more wait applies to UI work: no task of a build step starts while the build step before
+it, if a path step, has an entry standing under _To look at_ (§ "UI work" below).
 Two guards keep a chain honest. A task's Work refers to the done-check outputs of the tasks it
 comes after, not to how they get done. And when the reviewer marks a task `done`, they look at
 every task that names it in `After` and send back to `draft` any whose Work no longer holds.
@@ -129,7 +133,8 @@ every task that names it in `After` and send back to `draft` any whose Work no l
     wording nobody wrote, spacing no mockup shows, a minor empty or loading state never drawn.
     The worker fills it from the nearest ruled example, wording in the style of the spec's
     text, spacing from the theme's tokens and the closest mockup, and carries on. The line says
-    what was chosen and which example it followed. The reviewer checks one thing: that the
+    what was chosen and which example it followed. The test-writer writes one too, for a
+    control's label that neither the spec nor a mockup gives (§ "UI work" below). The reviewer checks one thing: that the
     choice is small and not one of the cases § 4 item 6 point 2 says to stop on (a control,
     screen, step or behavior the spec does not have; the spec and a mockup disagreeing; a new
     dependency; anything touching the engine, the AppSpec or saved data; a ruled bar missed).
@@ -143,6 +148,43 @@ every task that names it in `After` and send back to `draft` any whose Work no l
   before anything is committed; a session may still end with lines open. Walled tasks are
   surfaced the same way, by their `walled` row in the index. A task that passed with any kind
   of reservation is still one the user merges (`notes/process-efficiency.md` § "Merge gate").
+
+## UI work
+
+A UI task builds part of the wizard's browser UI, in the UI's folder of `../appspec-wizard`.
+The rules are `builder/ui-spec.md` § 5's; this section says where they land in a task and in
+the pipeline. No field is added to the file.
+
+- **Serves** also names the build step (§ 5 item 3), says whether it is a path step, and says
+  whether this task is the step's last: `Serves: roadmap C4, big-picture part 4.4 "The wizard's user
+  interface"; build step "the first path" (a path step), last task`.
+- **Work** names the mockup the screen is drawn in, the one Appendix B of the spec names as
+  current, and the place on it. Unless the task is a path step, whose tests answer the
+  questions from the opening sentence, Work also names the saved state the tests start from
+  (§ 5 item 8), in plain words: "grocery list with one data type".
+- **Done check** names the conditions the browser tests must check and the one check command
+  (§ 5 item 4 point 1). That command runs the task's browser tests in Chromium, Firefox and
+  WebKit, every earlier UI test, the type check, the engine's tests, the replay suite, and the
+  check that engine code never imports from the UI's folder.
+- **The test-writer** writes the browser tests before the worker starts (§ 5 item 2). It also
+  makes the tests' inputs: the saved states, by running a list of answers through the real
+  engine, and the stored responses that answer the tests' network calls, each recorded once
+  from the real service (§ 5 items 8 and 9). Recording is the one time an agent calls the
+  real lexicon and Inlay services. Where neither the spec nor a mockup gives a control's
+  label, the test-writer picks one from the nearest ruled example and records it as a
+  _visible choice_ line; the worker uses the label the test names.
+- **The worker** runs the tests in Chromium while it works. It writes the markup fresh and
+  takes sizes, spacing and layout from the mockup's CSS, each raw value replaced by a theme
+  token; it never copies the mockup's script or its knobs bar (§ 5 item 7).
+- **The reviewer** runs the check command, which must pass in all three browsers. When the
+  task that Serves marks as the step's last is `done`, the reviewer adds an entry under
+  _To look at_ in `tasks/README.md`: the build step, whether it is a path step, what is new,
+  how to reach it, what to try, and the mockup and place on it to compare against.
+- **The user's look.** A build step is done when all its tasks are `done` and the user has
+  looked at the running result (§ 5 item 4 point 2). The user deletes the _To look at_ entry
+  after looking. While a path step's entry stands, no task of the next build step starts;
+  an entry for any other step holds nothing back. What the user finds wrong becomes a new
+  task or a question to rule on, never a reopening of a `done` task.
 
 ## Illustration (not a real task file)
 

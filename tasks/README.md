@@ -12,6 +12,14 @@ finishing", Reservations). Read these before committing anything. Delete a line 
 ruled on it, decided it needs no ruling, or looked at the choice. `/wrap-up` quotes any open line here and puts it first
 in the next action; a session may end with lines open.
 
+## To look at
+
+One entry per finished build step of the browser UI, written by the reviewer when the step's
+last task is `done` (rule: `notes/task-format.md` § "UI work"): the build step, whether it is a
+path step, what is new, how to reach it, what to try, and the mockup to compare against.
+Delete an entry once you have looked. While a path step's entry stands, no task of the next
+build step starts.
+
 
 
 
