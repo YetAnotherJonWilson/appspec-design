@@ -231,6 +231,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-11 (twelfth) — § 5 item 11: each piece of code carried from the old builder comes in as a task of its own, done when its carried tests pass, just ahead of the build step that first uses it; the tooling with the setup task and the name-collision functions inside the engine's name-rule task
 - 2026-11-11 (thirteenth) — § 5 item 12: the task format and the four pipeline agents' instructions gain the UI rules of § 5 items 2, 4, 7, 8 and 9; the test-writer makes saved states and records stored responses, and picks an unruled label as a visible choice; the reviewer's lines go in a "To look at" section that holds the next step after a path step; no new task field; the task-preparer added to the item
 - 2026-11-11 (fourteenth) — § 5 settled: all twelve items ruled and the user says it is closed; item 12's edits to the process files follow on a branch
+- 2026-11-12 — § 6 scope list accepted, twenty-five items: nothing in the spec stays unruled; every point held in § 6 or called assumed, unruled or unverified elsewhere gets a ruling, "not in the first version" being one
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8788,3 +8789,19 @@ says the section is settled. Still to come from it: item 12's edits to the task 
 task index and the four agents' instructions, on a branch the user merges before the first
 UI task runs. With § 5 settled the generator and its deploy service (roadmap C12) is next
 specified with the user (§ 5 item 6 point 2). No data side.
+
+## 2026-11-12 — § 6 scope list accepted: nothing in the spec stays unruled
+
+The user picked the spec's open parts, § 6 and Appendices A and B, over roadmap C12 and
+drafting the first tasks, and § 6 first. The user's strategy for it: every point held in § 6,
+and every point the spec elsewhere calls assumed or unruled, either has a ruling or gets one,
+"not in the first version" being a ruling; nothing stays in § 6 unruled and nothing stays
+unresolved anywhere else in the spec. The spec was swept and a scope list of twenty-five items
+written into § 6, which the user accepted as drafted: the nine entries § 6 holds (items 1 to
+9); three points called unruled where they stand (10 to 12); seven assumed and not ruled (13
+to 19); five assumed about the server and not verified (20 to 24); and one question over
+eight points already ruled out of the first version in their own sections, whether § 6 lists
+them too (25). Added to § 6's entries on the way, each already pointed at § 6 from § 3 item 2
+or the roadmap and none a new ruling: a history of a session; how a saved history would be
+stored, on the undo entry; why "most collected first" waits, on the library-orders entry. No
+item ruled yet. No data side.

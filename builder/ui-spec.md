@@ -1845,12 +1845,79 @@ workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
 
+**Scope list, drafted 2026-11-12; accepted as drafted by the user the same day.** The aim:
+nothing in the spec stays unruled. Every point below gets a ruling, "not in the first version"
+being one, and the place that calls it open is rewritten as the ruling. Every item _not discussed_ unless marked.
+
+The nine entries this section already holds, under *The entries* after this list, each to be
+confirmed or ruled:
+
+1. A default view for a new project (§ 1 item 4). No ruling yet.
+2. Undo after v1 (§ 1 item 19). None in v1 is ruled; a later one is not.
+3. A history of a session (§ 3 item 2). None in the first version.
+4. A pane as one view of an app (§ 7 item 3 point 4). Not in the first version; waits on
+   roadmap C9.
+5. Collecting an app from a link (§ 7 item 8). Not in the first version.
+6. Other orders for the library (§ 7 item 17 point 2). Newest first only.
+7. Categories in the library (§ 7 item 17 point 3). None in the first version.
+8. An author's own image in the library (§ 7 item 17 point 1). Not in the first version.
+9. A light theme (§ 4 item 3 point 4). Dark only in the first version.
+
+Called unruled where they stand:
+
+10. Whether a person's page also answers at their DID, so old links survive a handle change
+    (§ 7 item 4 point 1, and the last line of item 4).
+11. The layout of the dashboard's panes (§ 7 item 3; waits on roadmap C9).
+12. The landing tour's other words, which "stand as drawn for now" (§ 7 item 1 point 6).
+
+Assumed, not ruled:
+
+13. The landing tour plays every time for a person not signed in with no app in the browser
+    (§ 1 item 1).
+14. A new view's three layouts start identical (§ 1 item 4).
+15. At Generate: the author defaults to the signed-in handle; a person not signed in can
+    download only (§ 1 item 11).
+16. On a phone the device toggle starts at mobile; the manual workflow's drag and drop works
+    in the stacked diagram (§ 1 item 12).
+17. The wording of each notice is the tasks' to settle (§ 1 item 13).
+18. The personal page on a phone, five points drawn and not ruled: the folded masthead on an
+    app opened alone; the header keeping Arrange and the menu; the shelf as a sheet; the Add
+    link on a shelf tile; the arranging controls in the dark style (§ 7 item 14).
+19. A library listing and its picture change only at a Generate (§ 7 item 17 point 1).
+
+Assumed about the server, not verified; each needs a check, or a ruling that holds either way:
+
+20. Publishing a lexicon a second time is harmless, so Retry may repeat a step (§ 1 item 13).
+21. Whether the server shows the full consent screen again for an app it granted before
+    (§ 7 item 9; item 15 point 5 depends on it).
+22. A signed-in request to a Space route tells whether a PDS holds Spaces (§ 7 item 12).
+23. The server offers a revocation call the page can make from the browser (§ 7 item 13
+    point 3).
+24. Whether the server refuses a whole grant or only the undeclared part (§ 7 item 15
+    point 4).
+
+Already ruled "not in the first version" or "a later story" in their own sections, and absent
+from this section's entries. The one question for all eight: does each get an entry here too?
+
+25. Copying an own app (§ 1 item 3); a custom domain or short name for the page (§ 7 item 4
+    point 1); apps that read a visitor's repo, the social side (§ 7 item 1 point 7, item 4
+    point 3); a "share a visitor link" button (§ 7 item 5); sorting controls on the shelf
+    (§ 7 item 6); different backgrounds for the dashboard and the public page (§ 7 item 7
+    point 6); a tablet layout (§ 7 item 19); the footer line's removal as a paid offering
+    (§ 7 item 1).
+
+**The entries.**
+
 - Whether a project starts with a default view (§ 1 item 4; held here 2026-09-16).
   The empty-Views note stays in the design either way.
 - Whether a version after v1 adds an undo (§ 1 item 19; held here 2026-09-24). The shapes
   discussed and not chosen: an "Undo" offered for a few seconds after a delete; a full undo and
   redo of every change, one step per answer, edit, delete or applied text, with the delete
-  confirm then in question.
+  confirm then in question. A saved or unbounded history would store changes rather than
+  whole copies, behind the Back stack's interface (§ 3 item 2).
+- Whether the builder keeps a history of a session, for an activity log or a bug report
+  (§ 3 item 2; held here 2026-11-07). The first version keeps none: the Back stack holds only
+  what Back needs, in memory.
 - Whether a dashboard pane can be one view of an app rather than the whole app (§ 7 item 3
   point 4; held here 2026-10-07). Yes in principle; it needs the page to tell the app's bundle
   which view to open and the bundle to drop its own navigation, and waits on roadmap C9.
@@ -1860,8 +1927,9 @@ either.
   A link outside the wizard that opens it and offers to collect was not wanted, since it could
   put a collect prompt in front of someone who never went looking.
 - Whether the library gains other orders (§ 7 item 17 point 2; held here 2026-10-16). Newest
-  first is the one order in the first version. The shapes discussed: most collected first, once
-  the library counts collections; a sort control for the person's own choice.
+  first is the one order in the first version. The shapes discussed: most collected first, which
+  needs a count of collections the library does not keep, a collection being a reference in the
+  collector's own repo; a sort control for the person's own choice.
 - Whether the library gains categories (§ 7 item 17 point 3; held here 2026-10-16). None in the
   first version; the trigger is the list outgrowing scrolling and search. The shape discussed:
   the wizard deriving them from the record kinds the AppSpec names, which it already reads for

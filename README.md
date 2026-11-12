@@ -10,18 +10,18 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-11._
+_Updated 2026-11-12._
 
-**Next action:** ask the user which comes next, now that § 5 of `builder/ui-spec.md`, the
-build process, is settled and its rules for UI tasks are merged. The candidates: specify the
-generator and its deploy service (roadmap C12; § 5 item 6 point 2); draft the first tasks,
-setup and the engine catch-up that comes before the first path (§ 5 items 5 and 10); or
-finish the spec's open parts, § 6 and Appendices A and B. §§ 1 to 5 and 7 are `settled`.
+**Next action:** rule § 6 of `builder/ui-spec.md`, left open on purpose, one item at a time,
+starting at § 6 item 1 (a default view for a new project). Its scope list of twenty-five items
+is accepted and sits at the top of the section; no item is ruled yet. After § 6: Appendices A
+and B and the spec's stale "Where we are" paragraph, each needing its checklist agreed first.
+Then the user picks between roadmap C12 and drafting the first tasks (§ 5 items 5 and 10).
 The flow doc and schema lag § 3's rulings by design (roadmap C4's data-side list).
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* and *To look at*
 (`tasks/README.md`) are empty; no task is `walled`; no branch awaits a merge. Uncommitted on
-main: this wrap-up's status-log entry and README text.
+main: § 6's scope list, its decisions and status-log entries, and this text.
 Work goes on main; the user approves each commit message, then commits. Branches only for the
 task pipeline and for rule or process changes. Example-run state: `examples/queue.md` *Next up*.
 

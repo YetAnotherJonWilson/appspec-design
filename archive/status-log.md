@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-12 — § 6 opened; its scope list of twenty-five items accepted
+
+The user picked the open parts of `builder/ui-spec.md`, § 6 and Appendices A and B, and § 6,
+left open on purpose, first. The user's strategy: every point held in § 6 or called assumed,
+unruled or unverified anywhere in the spec gets a ruling, "not in the first version" being
+one. The spec was swept and a scope list of twenty-five items written into § 6, accepted as
+drafted. Three additions to § 6's entries that other sections already pointed to: a history
+of a session, how a saved history would be stored, and why "most collected first" waits. No
+item ruled. Propagated: one entry in `notes/decisions.md`; no data side. No mockup changed.
+No Red queued or promoted; no example run. Next: § 6 item 1, one item at a time.
+
 ### 2026-11-11 (fifth) — § 5 item 12 ruled; § 5 settled; the UI task rules merged
 
 § 5 of `builder/ui-spec.md`, the build process. Item 12, the pipeline's rules for UI tasks,
