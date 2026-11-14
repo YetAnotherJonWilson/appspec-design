@@ -232,6 +232,16 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-11 (thirteenth) — § 5 item 12: the task format and the four pipeline agents' instructions gain the UI rules of § 5 items 2, 4, 7, 8 and 9; the test-writer makes saved states and records stored responses, and picks an unruled label as a visible choice; the reviewer's lines go in a "To look at" section that holds the next step after a path step; no new task field; the task-preparer added to the item
 - 2026-11-11 (fourteenth) — § 5 settled: all twelve items ruled and the user says it is closed; item 12's edits to the process files follow on a branch
 - 2026-11-12 — § 6 scope list accepted, twenty-five items: nothing in the spec stays unruled; every point held in § 6 or called assumed, unruled or unverified elsewhere gets a ruling, "not in the first version" being one
+- 2026-11-13 — § 6 item 1 ruled: a new project starts with no default view
+- 2026-11-13 (second) — § 6 item 2 ruled: undo is not in the first version; no later shape chosen
+- 2026-11-13 (third) — § 6 item 3 ruled: no history of a session in the first version
+- 2026-11-13 (fourth) — § 6 item 4 confirmed: a pane as one view of an app, yes but not in the first version
+- 2026-11-13 (fifth) — § 6 item 5 confirmed: no collecting an app from a link in the first version
+- 2026-11-13 (sixth) — § 6 item 6 confirmed: the library is newest first only in the first version
+- 2026-11-13 (seventh) — § 6 item 7 confirmed: no categories in the library in the first version
+- 2026-11-13 (eighth) — § 6 item 8 confirmed: no uploaded image for a library listing in the first version
+- 2026-11-13 (ninth) — The generate dialog's ticks: deploy starts on, download and listing off; a listed app generated again reads "Keep listed", starts on, and can keep its current picture
+- 2026-11-13 (tenth) — § 6 item 9 confirmed: the wizard's screens are dark only in the first version
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8805,3 +8815,120 @@ them too (25). Added to § 6's entries on the way, each already pointed at § 6 
 or the roadmap and none a new ruling: a history of a session; how a saved history would be
 stored, on the undo entry; why "most collected first" waits, on the library-orders entry. No
 item ruled yet. No data side.
+
+## 2026-11-13 — § 6 item 1 ruled: no default view
+
+The question, open since 2026-09-15 and held in § 6 of the UI spec since 2026-09-16: whether a
+new project starts with one view already made, so the Views column is never empty. The user
+ruled no. A new project starts with no view; the first is made when the dialog reaches views
+or the person adds one by hand, and until then Views shows its dashed note, which was ruled to
+stay either way. The option not taken: one blank view made with every project, which would
+have needed a name for it and a ruling on whether a still-blank one counts as unfinished at
+Generate. Written into § 6's entry and scope list and into § 1 item 4. No data side: the
+AppSpec of a new project already holds no view. No mockup changed.
+
+## 2026-11-13 (second) — § 6 item 2 ruled: undo not in the first version, no later shape chosen
+
+The question, held in § 6 of the UI spec since 2026-09-24: whether a version after the first
+adds an undo. That the first version has none was already ruled (§ 1 item 19). The user ruled
+"not in the first version" as the whole answer: no shape is chosen for a later one. The two
+shapes discussed stay on record in § 6, neither chosen and neither rejected: an "Undo" offered
+for a few seconds after a delete; a full undo and redo of every change, which would put the
+delete confirmation in question. Written into § 6's entry and scope list and into § 1 item 19.
+No data side. No mockup changed.
+
+## 2026-11-13 (third) — § 6 item 3 ruled: no history of a session in the first version
+
+The question, held in § 6 of the UI spec since 2026-11-07: whether the builder keeps a record
+of what a person did in a session, beyond what the Back button needs. The user ruled not in
+the first version. The Back stack holds only what Back needs, in memory. The two uses
+discussed for a later history stay on record in § 6: an activity log the person can read, and
+a record to attach to a bug report. Written into § 6's entry and scope list and into § 3
+item 2. No data side. No mockup changed.
+
+## 2026-11-13 (fourth) — § 6 item 4 confirmed: a pane as one view of an app stays out of the first version
+
+§ 6 of the UI spec held this as a question, whether a dashboard pane can show one view of an
+app rather than the whole app, though § 7 item 3 point 4 had ruled it on 2026-10-07: yes, but
+not in the first version, which places whole apps only. The user confirmed that ruling stands
+as written. § 6's entry is reworded from the question to the ruling; § 7 is unchanged. It
+still waits on roadmap C9. No data side. No mockup changed.
+
+## 2026-11-13 (fifth) — § 6 item 5 confirmed: no collecting from a link in the first version
+
+§ 6 of the UI spec held this as a question, whether an app can be collected from a link,
+though § 7 item 8 had ruled it on 2026-10-10: not in the first version, and not ruled out.
+The user confirmed that ruling stands as written. On record with it, unchanged: the shape
+discussed for later, a link pasted into the library while arranging, inside the wizard and
+after sign-in; and the shape not wanted, a link outside the wizard that opens it and offers
+to collect. § 6's entry is reworded from the question to the ruling; § 7 is unchanged. No
+data side. No mockup changed.
+
+## 2026-11-13 (sixth) — § 6 item 6 confirmed: the library is newest first only in the first version
+
+§ 6 of the UI spec held this as a question, whether the library gains other orders, though
+§ 7 item 17 point 2 had ruled it on 2026-10-16: newest listed first, one order, no sort
+control in the first version. The user confirmed that ruling stands as written. On record
+with it, unchanged and neither chosen: most collected first, which needs a count of
+collections the library does not keep; a sort control for the person's own choice. § 6's
+entry is reworded from the question to the ruling; § 7 is unchanged. No data side. No mockup
+changed.
+
+## 2026-11-13 (seventh) — § 6 item 7 confirmed: no categories in the library in the first version
+
+§ 6 of the UI spec held this as a question, whether the library gains categories, though § 7
+item 17 point 3 had ruled it on 2026-10-16: none in the first version, so nobody assigns
+them. The user confirmed that ruling stands as written. On record with it, unchanged: the
+time to revisit, once the list outgrows scrolling and search; the shape discussed for later,
+the wizard deriving categories from the record kinds the AppSpec names; and the two shapes
+rejected for the first version, a fixed set the author picks from and the wizard assigning
+them from the start. § 6's entry is reworded from the question to the ruling; § 7 is
+unchanged. No data side. No mockup changed.
+
+## 2026-11-13 (eighth) — § 6 item 8 confirmed: no uploaded image for a library listing in the first version
+
+§ 6 of the UI spec held this as a question, whether an author can provide their own image
+for the library, though § 7 item 17 point 1 had ruled it on 2026-10-27: the picture is one of
+three chosen at each Generate, none, the wizard's render with no data, or one with the
+author's data, and an upload is rejected for the first version since it adds a step and a
+moderation question. The user confirmed that ruling stands as written. § 6's entry is
+reworded from the question to the ruling; § 7 is unchanged. No data side. No mockup changed.
+
+## 2026-11-13 (ninth) — The generate dialog's ticks: where each starts, and a listed app generated again
+
+Found while confirming § 6 item 8: § 7 item 17 of the UI spec, `big-picture.md` § 4.9 and the
+strategy notes all called "whether listing defaults to on or off" open, and no later ruling
+had closed it; nor did any text say where the dialog's other two ticks start. The user chose
+to rule it at once rather than add it to § 6's scope list.
+
+Ruled, for apps: "List in the library" starts off; deploy starts on; the download starts off.
+
+A listed app generated again. The options the user set out: the tick starting on for a listed
+app and off for an unlisted one; the question asked again as "keep listed in the library",
+starting on; a warning that leaving it unticked removes the listing. Ruled, the second: for
+an app already listed the tick reads "Keep listed in the library" and starts on. Unticking it
+removes the listing at that Generate, the first way of taking a listing down the spec has had,
+and the dialog's list of what will happen says so. The warning was not taken since it makes
+removal the default.
+
+The picture under a kept listing. The 2026-10-27 ruling has a picture with the author's data
+taken only when chosen again, so the choice could not start there, and starting on the
+wizard's picture would swap an author's picture for the empty one. Ruled: a fourth option,
+"keep the current picture", which leaves the listing's picture as it is. Recorded as selected
+at the start, which the user did not say in so many words; it is what the option was offered
+for.
+
+Not ruled: where listing starts for components (`big-picture.md` § 4.9's "per artifact
+type"). Written into § 1 item 11, § 7 item 17 and its point 1, and `big-picture.md` § 4.9.
+Data side: roadmap C11's list, the listing's entry. Not drawn: the dialog for a listed app
+generated again; `ui-22` scene 4 shows a first listing and is unchanged.
+
+## 2026-11-13 (tenth) — § 6 item 9 confirmed: dark only in the first version
+
+§ 6 of the UI spec held this as a question, whether the wizard's own screens gain a light
+theme, though § 4 item 3 point 4 had ruled it on 2026-11-09: the dark theme alone in the
+first version, with no chooser and no following of the device's setting. The user confirmed
+that ruling stands as written. On record with it, unchanged and neither chosen for later:
+light and dark following the device; a switch in the wizard. § 6's entry is reworded from the
+question to the ruling; § 4 is unchanged. With it the nine entries § 6 held are all ruled or
+confirmed. No data side. No mockup changed.

@@ -56,6 +56,32 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-13 — § 6 items 1 to 9 ruled; the generate dialog's ticks ruled
+
+§ 6 of `builder/ui-spec.md`, left open on purpose. Item 1 ruled: a new project starts with no
+view; Views shows its dashed note until the first view is made. Item 2 ruled: undo is not in
+the first version and no shape is chosen for a later one. Item 3 ruled: no history of a
+session in the first version. Item 4 confirmed: a dashboard pane as one view of an app, yes
+but not in the first version, as § 7 item 3 point 4 ruled. Item 5 confirmed: no collecting an
+app from a link in the first version, as § 7 item 8 ruled. Item 6 confirmed: the library is
+newest first only in the first version, as § 7 item 17 point 2 ruled. Item 7 confirmed: no
+categories in the library in the first version, as § 7 item 17 point 3 ruled. Item 8
+confirmed: no uploaded image for a library listing in the first version, as § 7 item 17
+point 1 ruled. Item 9 confirmed: the wizard's screens are dark only in the first version, as
+§ 4 item 3 point 4 ruled. The nine entries § 6 held are now all ruled or confirmed.
+Propagated: § 6's entries and scope list, § 1 items 4 and 19, § 3 item 2, nine entries in
+`notes/decisions.md`; no data side.
+
+Found on the way and ruled outside the scope list: where the generate dialog's ticks start.
+Deploy on; download and listing off; for an app already listed the tick reads "Keep listed in
+the library" and starts on, unticking removes the listing, and a fourth picture option keeps
+the current picture. Propagated: § 1 item 11, § 7 item 17, `notes/big-picture.md` § 4.9, one
+entry in `notes/decisions.md`; data side on roadmap C11's list. Not drawn: the dialog for a
+listed app generated again.
+
+No mockup changed. No Red queued or promoted; no example run. Next: § 6 item 10, whether a
+person's page also answers at their DID.
+
 ### 2026-11-12 — § 6 opened; its scope list of twenty-five items accepted
 
 The user picked the open parts of `builder/ui-spec.md`, § 6 and Appendices A and B, and § 6,

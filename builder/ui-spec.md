@@ -197,7 +197,8 @@ pressed (replaced 2026-10-03 by the dashboard already arranging).
   in that slot move up beside it.
 - Unfinished items carry a small dot in the warning color and a border in that color; hovering
   shows what is missing and how to fix it. An empty column shows a dashed note in the warning
-  color saying what it needs. A component in no view keeps the incomplete mark.
+  color saying what it needs. A new project starts with no view, so Views opens with that note
+  (§ 6 item 1). A component in no view keeps the incomplete mark.
 - The Generate button sits in the lower-right corner, disabled until the AppSpec is legally
   finished; clicking it while disabled opens the incomplete list (item 6).
 
@@ -302,7 +303,10 @@ Generate always builds the app and puts it on the person's dashboard: that is it
 no choice asked and no public address needed (§ 7 item 6 point 6). Three optional extras are
 ticked on or off: deploy to an address under the wizard's origin, a source download as the
 old builder made, and listing in the library, which when ticked asks which picture the entry
-shows, none, the wizard's or one with the author's data (§ 7 item 17 point 1). The dialog then
+shows, none, the wizard's or one with the author's data (§ 7 item 17 point 1). Deploy starts
+ticked; the download and the listing start unticked. For an app already listed the listing
+tick reads "Keep listed in the library" and starts ticked; unticked, that Generate removes the
+listing, and the list of what will happen says so. The dialog then
 lists what will happen: the lexicons that will be published, named one by one, the build, the
 permission the app will ask for, the deploy, the download, the listing; and a single button
 starts it. Lexicons are published as part of generating, as the old builder did,
@@ -551,8 +555,8 @@ Generate list).
 **19. Undo — ruled.** There is no undo in v1: no shortcut, no menu entry, no "Undo" after a
 delete. The ways back are the card's Back (item 15), which re-shows a recent answer for
 rewording; changing an earlier item (item 17); and deleting it (item 18). A wrong deletion is
-redone by hand, which is why every deletion asks first. Whether a later version adds an undo is
-left open (§ 6). Not drawn: nothing to draw.
+redone by hand, which is why every deletion asks first. An undo is not in the first version and
+no shape is chosen for a later one (§ 6 item 2). Not drawn: nothing to draw.
 
 ### Look
 
@@ -1029,7 +1033,7 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    the driver stays in the package for the design repo's use without reaching a visitor, since
    the bundle takes only what the page imports. The browser session keeps no transcript: the
    driver's is evidence for a wall report, which the builder never writes; the Back stack holds
-   what Back needs, and a history for an activity log or a bug report is a later § 6 item.
+   what Back needs, and a history for an activity log or a bug report is not in the first version (§ 6 item 3).
    _What the engine exposes._ The next question as presented, title, prompt, hint, response
    mode, choices with their group headers and the proposed default; an answer in, a refusal
    returned as accepted-or-not plus the reason, which § 1 item 13's failure strip shows; the
@@ -1840,7 +1844,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress`
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1852,16 +1856,22 @@ being one, and the place that calls it open is rewritten as the ruling. Every it
 The nine entries this section already holds, under *The entries* after this list, each to be
 confirmed or ruled:
 
-1. A default view for a new project (§ 1 item 4). No ruling yet.
-2. Undo after v1 (§ 1 item 19). None in v1 is ruled; a later one is not.
-3. A history of a session (§ 3 item 2). None in the first version.
-4. A pane as one view of an app (§ 7 item 3 point 4). Not in the first version; waits on
-   roadmap C9.
-5. Collecting an app from a link (§ 7 item 8). Not in the first version.
-6. Other orders for the library (§ 7 item 17 point 2). Newest first only.
-7. Categories in the library (§ 7 item 17 point 3). None in the first version.
-8. An author's own image in the library (§ 7 item 17 point 1). Not in the first version.
-9. A light theme (§ 4 item 3 point 4). Dark only in the first version.
+1. A default view for a new project (§ 1 item 4). Ruled 2026-11-13: none.
+2. Undo after v1 (§ 1 item 19). Ruled 2026-11-13: not in the first version; no later shape
+   chosen.
+3. A history of a session (§ 3 item 2). Ruled 2026-11-13: not in the first version.
+4. A pane as one view of an app (§ 7 item 3 point 4). Confirmed 2026-11-13: the ruling of
+   2026-10-07 stands, yes but not in the first version; waits on roadmap C9.
+5. Collecting an app from a link (§ 7 item 8). Confirmed 2026-11-13: the ruling of 2026-10-10
+   stands, not in the first version.
+6. Other orders for the library (§ 7 item 17 point 2). Confirmed 2026-11-13: the ruling of
+   2026-10-16 stands, newest first only in the first version.
+7. Categories in the library (§ 7 item 17 point 3). Confirmed 2026-11-13: the ruling of
+   2026-10-16 stands, none in the first version.
+8. An author's own image in the library (§ 7 item 17 point 1). Confirmed 2026-11-13: the
+   ruling of 2026-10-27 stands, not in the first version.
+9. A light theme (§ 4 item 3 point 4). Confirmed 2026-11-13: the ruling of 2026-11-09 stands,
+   dark only in the first version.
 
 Called unruled where they stand:
 
@@ -1908,37 +1918,39 @@ from this section's entries. The one question for all eight: does each get an en
 
 **The entries.**
 
-- Whether a project starts with a default view (§ 1 item 4; held here 2026-09-16).
-  The empty-Views note stays in the design either way.
-- Whether a version after v1 adds an undo (§ 1 item 19; held here 2026-09-24). The shapes
-  discussed and not chosen: an "Undo" offered for a few seconds after a delete; a full undo and
+- A default view (§ 1 item 4; ruled 2026-11-13). A new project starts with no view. The first
+  view is made when the dialog reaches views or the person adds one by hand; until then the
+  Views column shows its dashed note.
+- Undo (§ 1 item 19; ruled 2026-11-13). Not in the first version, and no shape is chosen for
+  a later one. The shapes discussed: an "Undo" offered for a few seconds after a delete; a full undo and
   redo of every change, one step per answer, edit, delete or applied text, with the delete
   confirm then in question. A saved or unbounded history would store changes rather than
   whole copies, behind the Back stack's interface (§ 3 item 2).
-- Whether the builder keeps a history of a session, for an activity log or a bug report
-  (§ 3 item 2; held here 2026-11-07). The first version keeps none: the Back stack holds only
-  what Back needs, in memory.
-- Whether a dashboard pane can be one view of an app rather than the whole app (§ 7 item 3
-  point 4; held here 2026-10-07). Yes in principle; it needs the page to tell the app's bundle
-  which view to open and the bundle to drop its own navigation, and waits on roadmap C9.
-- Whether an app can be collected from a link (§ 7 item 8; held here 2026-10-10). Not in the
-  first version, and not ruled out. The shape discussed: while arranging, a person pastes a link
+- A history of a session (§ 3 item 2; ruled 2026-11-13). Not in the first version: the Back
+  stack holds only what Back needs, in memory. The uses discussed for a later one: an activity
+  log the person can read; a record to attach to a bug report.
+- A dashboard pane as one view of an app rather than the whole app (§ 7 item 3 point 4; ruled
+  2026-10-07, confirmed 2026-11-13). Yes, but not in the first version, which places whole apps
+  only. It needs the page to tell the app's bundle which view to open and the bundle to drop
+  its own navigation, and waits on roadmap C9.
+- Collecting an app from a link (§ 7 item 8; ruled 2026-10-10, confirmed 2026-11-13). Not in
+  the first version, and not ruled out. The shape discussed: while arranging, a person pastes a link
   into the library and the app's entry appears with Collect, inside the wizard and after sign-in.
   A link outside the wizard that opens it and offers to collect was not wanted, since it could
   put a collect prompt in front of someone who never went looking.
-- Whether the library gains other orders (§ 7 item 17 point 2; held here 2026-10-16). Newest
-  first is the one order in the first version. The shapes discussed: most collected first, which
+- Other orders for the library (§ 7 item 17 point 2; ruled 2026-10-16, confirmed 2026-11-13).
+  Newest first is the one order in the first version, and no other is chosen for a later one. The shapes discussed: most collected first, which
   needs a count of collections the library does not keep, a collection being a reference in the
   collector's own repo; a sort control for the person's own choice.
-- Whether the library gains categories (§ 7 item 17 point 3; held here 2026-10-16). None in the
-  first version; the trigger is the list outgrowing scrolling and search. The shape discussed:
+- Categories in the library (§ 7 item 17 point 3; ruled 2026-10-16, confirmed 2026-11-13).
+  None in the first version; the trigger is the list outgrowing scrolling and search. The shape discussed:
   the wizard deriving them from the record kinds the AppSpec names, which it already reads for
   the permission sentences, rather than the author picking from a list.
-- Whether an author can provide their own image for the library (§ 7 item 17 point 1; held here
-  2026-10-27). Not in the first version, where the picture is none, the wizard's empty render or
+- An author's own image for the library (§ 7 item 17 point 1; ruled 2026-10-27, confirmed
+  2026-11-13). Not in the first version, where the picture is none, the wizard's empty render or
   one with the author's data, chosen at Generate; an upload adds a step and a moderation question.
-- Whether the wizard's own screens gain a light theme (§ 4 item 3 point 4; held here
-  2026-11-09). Dark only in the first version. The shapes discussed: light and dark following
+- A light theme for the wizard's own screens (§ 4 item 3 point 4; ruled 2026-11-09, confirmed
+  2026-11-13). Dark only in the first version. The shapes discussed: light and dark following
   the device's setting; a switch in the wizard, which needs somewhere to remember the choice.
   Either way every screen and state is checked again in the light colors, none of them drawn.
 
@@ -2790,10 +2802,11 @@ holds the ruling § 1 points to it. What was applied:
 **17. The library: what is in it and how an app is found — ruled 2026-10-16.** Added 2026-10-11
 when item 8's drawing was ruled; the drawing shows the library's shape and left its contents
 open. Settled elsewhere: an AppSpec document is listed only with its author's consent, with
-provenance labeled, and whether listing defaults to on or off is open (`big-picture.md` § 4.9,
-the canonical library). The points, gone over one by one:
+provenance labeled (`big-picture.md` § 4.9, the canonical library); listing an app starts off
+(point 1). The points, gone over one by one:
 
-1. The picture — ruled 2026-10-16; reshaped 2026-10-27. Nothing of the author's data appears
+1. The picture — ruled 2026-10-16; reshaped 2026-10-27; the listing tick's start and a
+   listed app generated again ruled 2026-11-13. Nothing of the author's data appears
    in the library unless the author chooses it. Listing is chosen in the generate dialog (§ 1
    item 11), a third optional extra beside deploy and the download, and with it the picture,
    one of three: no picture; the wizard's picture, the generated app rendered with no data on
@@ -2801,6 +2814,11 @@ the canonical library). The points, gone over one by one:
    picture with the author's own data, taken at the end of that Generate from the app as it
    runs in its pane on the author's page. The dialog asks again at every Generate, the listing
    and the picture both, so a picture with the author's data is taken only when chosen again.
+   For an app not listed the tick reads "List in the library" and starts off. For an app
+   already listed it reads "Keep listed in the library" and starts on, and the picture choice
+   gains a fourth option, "keep the current picture", selected at the start, which leaves the
+   listing's picture as it is. Unticking it removes the listing at that Generate, the one way
+   a listing comes down. The dialog for a listed app is not drawn.
    The author neither uploads one nor replaces the wizard's. An entry with no picture shows its
    name set on the panel background. Assumed, not ruled: the listing and its picture change
    only at a Generate, there being no other place to change them. Rejected 2026-10-27: the

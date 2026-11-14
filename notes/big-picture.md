@@ -268,7 +268,9 @@ What the wizard and the generated apps call outside themselves.
   the allow-list.
 - **The canonical library.** Decided in strategy: wizard-published lexicons always indexed;
   components and AppSpec documents listed only with the person's consent; provenance labeled.
-  Open: whether listing defaults to on or off, per artifact type. Built: nothing.
+  Ruled 2026-11-13 for apps: listing starts off, and an app already listed stays listed unless
+  its author unticks it (`builder/ui-spec.md` § 7 item 17 point 1). Open: the same for
+  components. Built: nothing.
 - **Login.** Precedent: browser OAuth with a granular scope and a silent fallback to a generic
   transition scope. Decided: a refused scope must fail loudly, never fall back silently. One
   login covers the public repo and Spaces.
