@@ -242,6 +242,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-13 (eighth) — § 6 item 8 confirmed: no uploaded image for a library listing in the first version
 - 2026-11-13 (ninth) — The generate dialog's ticks: deploy starts on, download and listing off; a listed app generated again reads "Keep listed", starts on, and can keep its current picture
 - 2026-11-13 (tenth) — § 6 item 9 confirmed: the wizard's screens are dark only in the first version
+- 2026-11-14 — § 6 item 10 ruled: a person's page also answers at their DID, redirecting to the handle's address; nothing in the wizard offers it
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8932,3 +8933,20 @@ that ruling stands as written. On record with it, unchanged and neither chosen f
 light and dark following the device; a switch in the wizard. § 6's entry is reworded from the
 question to the ruling; § 4 is unchanged. With it the nine entries § 6 held are all ruled or
 confirmed. No data side. No mockup changed.
+
+## 2026-11-14 — § 6 item 10 ruled: the page also answers at the DID
+
+§ 7 item 4 point 1 of the UI spec put a person's public page under their handle,
+`starting.place/@maya.bsky.social`, keyed by the DID with the handle looked up each time, and
+left unruled whether the wizard also answers at the DID. Three options were put: the handle's
+address alone; the DID's address answering quietly; the DID's address answering and offered by
+a "copy permanent link" on the page. The user ruled the second: `starting.place/@did:plc:…`
+redirects to the address under the person's current handle, and nothing in the wizard shows or
+offers the DID's address in the first version. Noted with it: a link written with the DID
+survives a handle change, while a link already written with an old handle breaks either way.
+The reasons given: the page is already keyed by the DID, so the cost is small; a generated
+app's address already takes a handle or a DID (§ 7 item 5 point 1); and a "copy permanent
+link" can come later with no new address. Not ruled: what the DID's address shows when no
+public page is there. Written into § 7 item 4 point 1 and item 4's last line; § 6 item 10 is
+reworded from the question to the ruling. No data side: no field in the schema or a lexicon.
+No mockup changed; the DID's address is not drawn.

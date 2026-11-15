@@ -1844,7 +1844,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1875,8 +1875,9 @@ confirmed or ruled:
 
 Called unruled where they stand:
 
-10. Whether a person's page also answers at their DID, so old links survive a handle change
-    (§ 7 item 4 point 1, and the last line of item 4).
+10. Whether a person's page also answers at their DID (§ 7 item 4 point 1, and the last line
+    of item 4). Ruled 2026-11-14: yes, by redirecting to the handle's address; nothing in the
+    wizard offers the DID's address.
 11. The layout of the dashboard's panes (§ 7 item 3; waits on roadmap C9).
 12. The landing tour's other words, which "stand as drawn for now" (§ 7 item 1 point 6).
 
@@ -2229,8 +2230,11 @@ over one by one:
    `starting.place/@maya.bsky.social`. The handle comes from the person's atproto account: sign-in
    gives the wizard their DID, and the handle is resolved from it, never assigned by the wizard.
    The @ keeps handles apart from the wizard's own paths. Since a handle can change, the page is
-   keyed by the DID and the handle looked up each time; whether the wizard also answers at the DID
-   so old links survive a handle change is not ruled. A custom domain or a short name of the
+   keyed by the DID and the handle looked up each time. The wizard also answers at the DID (ruled
+   2026-11-14): `starting.place/@did:plc:…` redirects to the address under the person's current
+   handle, so a link written with the DID survives a handle change; a link written with an old
+   handle does not. Nothing in the wizard shows or offers the DID's address in the first
+   version. Rejected: the handle's address alone; a "copy permanent link" on the page. A custom domain or a short name of the
    person's choosing is not in the first version.
 2. No public page at the address — ruled 2026-10-07. A plain not-found page, the same whether
    the person turned their page off, never made one, or the handle does not exist: it says only
@@ -2255,7 +2259,7 @@ wizard's name, their own handle and their menu, with nothing between, and the wa
 dashboard is in that menu (the handle's menu of § 1's header, Sign out its last entry, 2026-10-31); the not-found page reads "There's no page at this address." with the
 address under it in the wizard's mono, as the "can't be reached" page of item 15 does; the
 browser's address bar in the drawing is a drawing device, not the wizard's. Not drawn: a phone,
-which is item 14's; whether the wizard also answers at the DID stays unruled (point 1).
+which is item 14's; the DID's address and its redirect (point 1, ruled 2026-11-14).
 
 **5. Viewer mode — ruled 2026-10-08.** An app running with no session and no writes, for a subject
 the page hands it when it loads, so the bundle is generated once and never carries a DID of its
