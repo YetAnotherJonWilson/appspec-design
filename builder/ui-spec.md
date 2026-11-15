@@ -1878,6 +1878,11 @@ Called unruled where they stand:
 10. Whether a person's page also answers at their DID (§ 7 item 4 point 1, and the last line
     of item 4). Ruled 2026-11-14: yes, by redirecting to the handle's address; nothing in the
     wizard offers the DID's address.
+    To revisit at the user's request (2026-11-14), before item 11: after a handle change a
+    link written with the old handle stops working, and would lead to whoever takes that
+    handle next. Whether the wizard should deal with that, and whether the page's address
+    should use the DID instead of the handle for that reason. Until ruled, this item and § 7
+    item 4 point 1 stand as written.
 11. The layout of the dashboard's panes (§ 7 item 3; waits on roadmap C9).
 12. The landing tour's other words, which "stand as drawn for now" (§ 7 item 1 point 6).
 

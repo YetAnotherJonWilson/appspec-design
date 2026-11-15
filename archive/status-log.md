@@ -56,6 +56,23 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-14 — § 6 item 10 ruled; the handle-change question set to reopen
+
+§ 6 item 10 of `builder/ui-spec.md` ruled: a person's page also answers at their DID,
+`starting.place/@did:plc:…` redirecting to the address under the current handle; nothing in
+the wizard shows or offers the DID's address in the first version. Noted with it: a link
+written with an old handle breaks at a handle change either way. Not ruled: what the DID's
+address shows when no public page is there. Propagated: § 7 item 4 point 1 and item 4's last
+line, § 6 item 10, one entry in `notes/decisions.md`; no data side.
+
+At the session's end the user asked that the next session start by revisiting the handle
+change: whether the wizard should deal with the page's address under the old handle, and
+whether the page's address should use the DID instead of the handle for that reason. It
+reopens § 7 item 4 point 1 and § 6 item 10.
+
+No mockup changed. No Red queued or promoted; no example run. Next after that: § 6 item 11,
+the layout of the dashboard's panes.
+
 ### 2026-11-13 — § 6 items 1 to 9 ruled; the generate dialog's ticks ruled
 
 § 6 of `builder/ui-spec.md`, left open on purpose. Item 1 ruled: a new project starts with no
