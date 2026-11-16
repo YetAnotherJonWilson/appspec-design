@@ -56,6 +56,28 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-15 — § 6 item 10 amended for a handle change; the strategy's app address agrees
+
+The handle-change question, revisited first as asked. Three rulings: the page's address stays
+the handle's, the DID as the page's own address rejected; the wizard does nothing about a link
+written with an old handle; a deployed app's address follows the handle, its links left broken
+the same way, and people using the deployed app approve it once more. The second was first
+ruled as remember-and-redirect and withdrawn the same session, since the wizard's server
+keeps nothing about people and does not answer page addresses. Propagated: § 6 item 10, § 7
+item 4 point 1, item 5 point 1, item 9 point 1, one entry in `notes/decisions.md`; no data
+side.
+
+Ruled alongside: the strategy's address for a free deployed app is now
+`starting.place/apps/{handle}/{app}`, agreeing with § 7 item 5 point 1; the subdomain per free
+app is dropped. Changed: the strategy folder (`app-wizard-positioning.md`, `thread-queue.md`,
+not under git), `notes/big-picture.md` § 3 and § 4.10, roadmap C12, § 3 item 9. Found and not
+ruled: the strategy names a person's types with the claimed name
+(`place.starting.<name>.<thing>`) where § 3 item 6 uses the whole handle reversed; and
+whether a deployed app's permission file could sit at an address that does not move.
+
+No mockup changed. No Red queued or promoted; no example run. Next: § 6 item 11, the layout
+of the dashboard's panes.
+
 ### 2026-11-14 — § 6 item 10 ruled; the handle-change question set to reopen
 
 § 6 item 10 of `builder/ui-spec.md` ruled: a person's page also answers at their DID,
