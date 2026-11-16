@@ -1436,10 +1436,7 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    staging needs no third mode. The sign-in return keeps its carried shape, the root as the one
    redirect address and the return path carried in the OAuth state (§ 2 item 1). Rejected: the
    overrides; a staging mode.
-   Found, not this item's: the strategy's one free live app at `<app>.<name>.starting.place`
-   (`notes/big-picture.md` § 4.10, 2026-05-13) and § 7 item 5 point 1's `/apps/{handle}/{app}`
-   (2026-10-26) disagree on where a deployed app lives; where the bundle is hosted is roadmap
-   C12's (item 7), listed there. Data side, listed at roadmap C4: the environment switch loses
+   Where the bundle is hosted is roadmap C12's (item 7). Data side, listed at roadmap C4: the environment switch loses
    its overrides and its carried test its override cases; the page routes the root, `/build`,
    `/build/<key>` and `/@handle`; a signed-in person's working record is written at open.
 
@@ -1844,7 +1841,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1877,12 +1874,10 @@ Called unruled where they stand:
 
 10. Whether a person's page also answers at their DID (§ 7 item 4 point 1, and the last line
     of item 4). Ruled 2026-11-14: yes, by redirecting to the handle's address; nothing in the
-    wizard offers the DID's address.
-    To revisit at the user's request (2026-11-14), before item 11: after a handle change a
-    link written with the old handle stops working, and would lead to whoever takes that
-    handle next. Whether the wizard should deal with that, and whether the page's address
-    should use the DID instead of the handle for that reason. Until ruled, this item and § 7
-    item 4 point 1 stand as written.
+    wizard offers the DID's address. Amended 2026-11-15, for a handle change: the address
+    stays the handle's; the wizard does nothing about a link written with the old handle; a
+    deployed app's address follows the handle the same way (§ 7 item 4 point 1, item 5 point
+    1, item 9 point 1).
 11. The layout of the dashboard's panes (§ 7 item 3; waits on roadmap C9).
 12. The landing tour's other words, which "stand as drawn for now" (§ 7 item 1 point 6).
 
@@ -2237,9 +2232,15 @@ over one by one:
    The @ keeps handles apart from the wizard's own paths. Since a handle can change, the page is
    keyed by the DID and the handle looked up each time. The wizard also answers at the DID (ruled
    2026-11-14): `starting.place/@did:plc:…` redirects to the address under the person's current
-   handle, so a link written with the DID survives a handle change; a link written with an old
-   handle does not. Nothing in the wizard shows or offers the DID's address in the first
-   version. Rejected: the handle's address alone; a "copy permanent link" on the page. A custom domain or a short name of the
+   handle, so a link written with the DID survives a handle change. Nothing in the wizard shows
+   or offers the DID's address in the first version. At a handle change (ruled 2026-11-15) the
+   page moves to the address under the new handle and the wizard does nothing about a link
+   written with the old one: it finds the not-found page of point 2, or the page of whoever
+   holds that handle next. Rejected: the handle's address alone; a "copy permanent link" on
+   the page; the DID's address as the page's own, with the handle's redirecting to it,
+   permanent but unreadable, and no help to a link typed by hand; the wizard remembering a
+   person's last handle and redirecting its address, which needs the wizard's server to keep
+   something about people and to answer page addresses, neither of which § 3 has. A custom domain or a short name of the
    person's choosing is not in the first version.
 2. No public page at the address — ruled 2026-10-07. A plain not-found page, the same whether
    the person turned their page off, never made one, or the handle does not exist: it says only
@@ -2294,7 +2295,13 @@ over one by one:
    with an app's own in-page routing; the page telling the frame its subject by message after
    it loads, which costs point 4's free link; the DID alone, which no one writes by hand.
    Deployed apps live under the wizard's origin at `starting.place/apps/{handle}/{app}`, the
-   author's handle then the app's name, ruled 2026-10-26 as the drawing's pattern.
+   author's handle then the app's name, ruled 2026-10-26 as the drawing's pattern; the
+   strategy's free tier names the same address (2026-11-15). At a handle change (ruled
+   2026-11-15) a deployed app's address follows the handle, and a link written with the old
+   handle is left broken as the page's is (item 4 point 1); the app's own permission file
+   moves with it (item 9 point 1). Rejected: the address staying where the app was deployed,
+   which shows a handle the author no longer holds and shares a folder with whoever takes it
+   next; the DID in the address.
 2. What each component does when writes are gone — ruled 2026-10-08. The app shows what a
    visitor would see: write controls are left out, not disabled. An app whose views already
    split by audience (§ 1's DQ-36 rule derives that from who can write) shows its visitor view.
@@ -2512,7 +2519,10 @@ points gone over one by one:
    login precedent refuses (`big-picture.md` § 4.9 *Login*). An app that is also deployed has a
    second such file at its own address, for the copy that runs there as the author's entity
    (strategy: identity model), so one app the person both deploys and keeps on the dashboard
-   has two client identities.
+   has two client identities. The second file's address follows the author's handle (item 5
+   point 1), so after a handle change a person using the deployed app signs in and approves it
+   once more; a file at an address that does not move would spare that, and is not ruled. The
+   first file and the panes are untouched.
 2. When consent is asked — ruled 2026-10-12. At collecting, straight after the person has read
    "What it will ask for" on the library entry; for the person's own apps, at Generate, which
    also places the app. Rejected: at first placing on the dashboard, which would open the consent

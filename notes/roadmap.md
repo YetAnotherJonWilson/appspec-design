@@ -613,10 +613,8 @@ publish, build, deploy and listing, each safe to repeat, taking the AppSpec plus
 calls returned, with the build returning a reference to its output; it holds no run state, the
 UI sequencing the steps and keeping their results; the breaking-records comparison is a pure
 function over two AppSpecs that the UI runs in the browser, its rules this item's. This item owns
-where the bundle is hosted so the dashboard loads it. Found 2026-11-08 (`builder/ui-spec.md` § 3
-item 9): the strategy's one free live app at `<app>.<name>.starting.place` (`notes/big-picture.md`
-§ 4.10, 2026-05-13) and § 7 item 5 point 1's `/apps/{handle}/{app}` under the wizard's origin
-(2026-10-26) disagree on where a deployed app lives; this item settles it with the hosting. Open here, not in the UI spec: where the generator runs (in the browser as the old one
+where the bundle is hosted so the dashboard loads it. A deployed app's address is `/apps/{handle}/{app}` under the wizard's origin (`builder/ui-spec.md`
+§ 7 item 5 point 1; the strategy agrees since 2026-11-15). Open here, not in the UI spec: where the generator runs (in the browser as the old one
 did, or a service); what the deploy service is and what it costs (strategy `big-picture.md`
 § 4.10 hosting); what "breaks existing records" means precisely; whether the GitHub export
 survives; and C1's question of a design framework chosen at generation time.

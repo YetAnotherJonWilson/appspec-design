@@ -243,6 +243,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-13 (ninth) — The generate dialog's ticks: deploy starts on, download and listing off; a listed app generated again reads "Keep listed", starts on, and can keep its current picture
 - 2026-11-13 (tenth) — § 6 item 9 confirmed: the wizard's screens are dark only in the first version
 - 2026-11-14 — § 6 item 10 ruled: a person's page also answers at their DID, redirecting to the handle's address; nothing in the wizard offers it
+- 2026-11-15 — A deployed app's address is `/apps/{handle}/{app}` in the strategy too; the subdomain per free app is dropped
+- 2026-11-15 (second) — § 6 item 10 amended for a handle change: the page's address stays the handle's; nothing is done about a link with the old handle; a deployed app's address follows the handle
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8950,3 +8952,40 @@ link" can come later with no new address. Not ruled: what the DID's address show
 public page is there. Written into § 7 item 4 point 1 and item 4's last line; § 6 item 10 is
 reworded from the question to the ruling. No data side: no field in the schema or a lexicon.
 No mockup changed; the DID's address is not drawn.
+
+## 2026-11-15 — The strategy's address for a deployed app agrees with the UI spec
+
+Two addresses stood for a free deployed app. The strategy (2026-05-13) put it at a subdomain,
+`<app>.<name>.starting.place`, `<name>` being the name a person claims with the wizard. § 7
+item 5 point 1 of the UI spec (2026-10-26) put it at a path under the wizard's own address,
+`starting.place/apps/{handle}/{app}`, the author's handle then the app's name. § 3 item 9
+found the disagreement on 2026-11-08 and listed it at roadmap C12. The user ruled the path:
+the strategy is changed to agree. Written into the strategy's deploy offering and identity
+model (`app-wizard-positioning.md`, `thread-queue.md`), `notes/big-picture.md` § 3 and § 4.10,
+roadmap C12, and § 3 item 9 and § 7 item 5 point 1 of the UI spec. Hosting no longer uses the
+claimed name; the claim keeps the lexicon prefix. Left as they stood, not ruled: the paid
+tier's `<app>.<their-domain>.com`; each deployed app's own atproto handle,
+`<app>.<name>.starting.place`, which is a handle and not an address; and the claimed name in
+the lexicon prefix, where § 3 item 6 uses the whole handle. No mockup changed.
+
+## 2026-11-15 (second) — § 6 item 10 amended: what a handle change does to the addresses
+
+Revisited at the user's request of 2026-11-14. A person's public page is at
+`starting.place/@maya.bsky.social` and a deployed app at
+`starting.place/apps/maya.bsky.social/favorite-bands`. When the handle changes, both move, and
+a link written with the old handle shows the not-found page, or the page of whoever takes the
+handle next. Three questions were put. The page's address: the handle's, as ruled 2026-10-07;
+rejected, the DID's address as the page's own with the handle's redirecting to it, permanent
+but unreadable and no help to a link typed by hand. A link with the old handle: the wizard
+does nothing. The user first took the recommended option, the wizard remembering a person's
+last handle and redirecting its address while no one else holds it, and withdrew it the same
+day on learning its cost: the wizard's server keeps nothing about people and does not answer
+page addresses (§ 3 items 6 and 9), so the redirect needs a store and a route § 3 does not
+have. Also rejected, the "copy permanent link" rejected 2026-11-14. A deployed app: its
+address follows the handle, and a link with the old handle is left broken as the page's is;
+rejected, the address staying where the app was deployed, and the DID in the address. Known
+cost, accepted: a deployed app's permission file is at the app's address (§ 7 item 9 point 1),
+so after a handle change each person using the deployed app signs in and approves it once
+more; a file at an address that does not move would spare that and is not ruled. Written into
+§ 7 item 4 point 1, item 5 point 1, item 9 point 1, and § 6 item 10. No data side. No mockup
+changed.

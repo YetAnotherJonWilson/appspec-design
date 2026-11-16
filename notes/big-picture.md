@@ -69,7 +69,7 @@ only as sketches: mockups, notes, and roadmap items, with no detailed design and
   wizard-controlled PDS account and creates DNS records.
 - **The app's code**, a runnable client app plus its tests, generated from the AppSpec.
   Precedent: the current builder emits a Vite/TypeScript project as a ZIP.
-- **A hosted app**, optionally: one free live app per person at a wizard subdomain, or any
+- **A hosted app**, optionally: one free live app per person under the wizard's address, or any
   number under the person's own domain on the paid tier. Nothing here exists yet. The free/paid
   principle, the deploy offering, and the cost decisions (May 2026) are in
   `~/.claude/plans/wizard-strategy/app-wizard-positioning.md`.
@@ -290,7 +290,7 @@ Who the person is to the wizard, where their app runs, and how it gets there.
   GitHub export.
 - **Decided (strategy):** a wizard namespace claim, first-claim wins, bound to the DID; the
   personal handle is untouched; an optional handle upgrade. One free live app at
-  `<app>.<name>.starting.place`; the paid bundle adds custom domain, handle on that domain,
+  `starting.place/apps/{handle}/{app}`; the paid bundle adds custom domain, handle on that domain,
   automated TLS, auto-redeploy, unlimited apps. Every deployed app gets its own invisible
   ATProto handle. Lexicons stay at the wizard's domain on both tiers.
 - **Built:** nothing.

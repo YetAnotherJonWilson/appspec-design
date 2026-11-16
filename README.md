@@ -10,11 +10,10 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-14._
+_Updated 2026-11-15._
 
-**Next action:** first, at the user's request (2026-11-14), revisit § 6 item 10 of
-`builder/ui-spec.md`: a handle change, and whether the page's address should use the DID. The note under that item holds
-the questions. Then go on ruling § 6 one item at a time, next § 6 item 11; items 1 to 10 of twenty-five
+**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 11
+(the layout of the dashboard's panes, which waits on roadmap C9); items 1 to 10 of twenty-five
 are ruled. After § 6: Appendices A and B
 and the spec's stale "Where we are" paragraph, each needing its checklist agreed first. Then
 the user picks between roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow
