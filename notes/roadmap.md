@@ -279,6 +279,11 @@ paths even where undeclared. Caveat: a 20-record sample, mostly one author's Blu
 
 **Blocked on:** a co-spec agreed with the user for the forcing example (step 1); a draft to react to is runnable now. Steps 2–5 are engineering against the documented API and do not wait on DQ-66.
 
+**Strategy ruling (2026-11-17).** The business strategy relies on Spaces for all private data: the
+wizard builds no private storage of its own, and apps that need private records wait until Spaces
+ships. Recorded in `~/.claude/plans/wizard-strategy/app-wizard-positioning.md`, "Private data waits
+for Spaces."
+
 **The feature.** A logged-in user of a generated app sets a preference (light or dark mode — the modes
 themselves need not be implemented; the preference is the proof of concept) and that one value is
 **kept secret** while everything else the app stores stays public and works as today. The secret lives

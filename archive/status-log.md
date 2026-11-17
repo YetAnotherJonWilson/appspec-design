@@ -56,6 +56,26 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-17 — strategy session: twelve rulings and the order of work; roadmap C6 points to the Spaces ruling
+
+A strategy session, run from the strategy folder's `thread-queue.md` (not under git). Jon ruled
+all twelve pending strategy questions and the order of work; the outcomes are in that file's
+"Where to pick up" and in `app-wizard-positioning.md` under the sections marked decided
+2026-11-17. Those decisions supersede the older positioning text where they disagree. A new
+Thread 11 records how builders of the apps benefit, with one point agreed: the wizard serves
+builders who earn from an app and builders who do not, without choosing. Strategy Threads 4 to
+6 are held until more work is done in the wizard.
+
+One change in this repo: roadmap C6 gained a pointer to the ruling that private data waits for
+Spaces and the wizard builds no private storage of its own.
+
+No spec item ruled; no mockup changed. No Red queued or promoted; no example run. Next: § 6
+item 12, the landing tour's other words. Thread 11's deferred question of which story leads may
+first meet the design there; the wording lean from the strategy is "Build with Collective
+Intelligence."
+
+The 2026-11-16 session (§ 6 item 11 ruled, commit `5812a52`) has no entry of its own here.
+
 ### 2026-11-15 — § 6 item 10 amended for a handle change; the strategy's app address agrees
 
 The handle-change question, revisited first as asked. Three rulings: the page's address stays

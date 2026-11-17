@@ -10,7 +10,7 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-16._
+_Updated 2026-11-17._
 
 **Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 12
 (the landing tour's other words, which "stand as drawn for now"); items 1 to 11 of twenty-five
@@ -21,7 +21,8 @@ doc and schema lag § 3's rulings by design (roadmap C4's data-side list).
 
 Nothing blocks it: the decisions queue is empty; *Needs your eye* and *To look at*
 (`tasks/README.md`) are empty; no task is `walled`; no branch awaits a merge. Uncommitted on
-main: this wrap-up. Work goes on main; the user approves each commit message, then commits.
+main: roadmap C6's strategy pointer and this wrap-up. Strategy ruled 2026-11-17
+(`~/.claude/plans/wizard-strategy/thread-queue.md`); its wording lean may bear on item 12. Work goes on main; the user approves each commit message, then commits.
 Branches only for the task pipeline and for rule or process changes. Example-run state:
 `examples/queue.md` *Next up*.
 
