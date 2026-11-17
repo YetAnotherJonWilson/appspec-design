@@ -1841,7 +1841,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1878,7 +1878,11 @@ Called unruled where they stand:
     stays the handle's; the wizard does nothing about a link written with the old handle; a
     deployed app's address follows the handle the same way (§ 7 item 4 point 1, item 5 point
     1, item 9 point 1).
-11. The layout of the dashboard's panes (§ 7 item 3; waits on roadmap C9).
+11. The layout of the dashboard's panes (§ 7 item 3), and with it the public page's (§ 7
+    item 4). Ruled 2026-11-16: on both pages the rows and columns roadmap C9 gives a view, the
+    person laying out panes as they lay out a view; each page keeps its own layout and
+    neither starts from the other's; the details are settled when C9 is specified (§ 7 item 3
+    point 5, item 4 point 5).
 12. The landing tour's other words, which "stand as drawn for now" (§ 7 item 1 point 6).
 
 Assumed, not ruled:
@@ -1934,6 +1938,17 @@ from this section's entries. The one question for all eight: does each get an en
   2026-10-07, confirmed 2026-11-13). Yes, but not in the first version, which places whole apps
   only. It needs the page to tell the app's bundle which view to open and the bundle to drop
   its own navigation, and waits on roadmap C9.
+- The details of the two pages' layout (§ 7 item 3 point 5, item 4 point 5; ruled
+  2026-11-16). The layout of the dashboard and of the public page is roadmap C9's rows and
+  columns; what that leaves is settled when C9 is specified with the user (§ 5 item 6), and
+  the tasks may not settle it: where a newly placed app lands, the order the phone's one
+  column takes, whether a page keeps a layout for each screen size, the arranging gestures,
+  and the form the arrangement record stores.
+- Starting one page from the other's layout (§ 7 item 4 point 5; ruled 2026-11-16). Not in
+  the first version: each page starts with only what the person placed on it. The shape
+  discussed for a later one: an action while arranging, "copy the layout from my other page".
+  A copy onto the public page would have to leave out the apps that cannot show there, and a
+  copy onto the dashboard would replace a layout that usually holds more apps.
 - Collecting an app from a link (§ 7 item 8; ruled 2026-10-10, confirmed 2026-11-13). Not in
   the first version, and not ruled out. The shape discussed: while arranging, a person pastes a link
   into the library and the app's entry appears with Collect, inside the wizard and after sign-in.
@@ -2198,7 +2213,7 @@ Rejected: the visitor's header through scene 3 swapped for Maya's at scene 4 (`u
 the visitor's header over Maya's framed screen (`mockups/ui-18-tour-two-bars.html`); the swap
 given a cause, not drawn.
 
-**3. The dashboard — ruled 2026-10-07 (the panes' layout waits on roadmap C9).** Working apps
+**3. The dashboard — ruled 2026-10-07 (the panes' layout, point 5, 2026-11-16).** Working apps
 in panes, whole apps in the first version, run in full as the signed-in person. The points gone
 over one by one:
 
@@ -2219,8 +2234,21 @@ over one by one:
    but a one-view pane needs the page to tell the bundle which view to open and the bundle to
    drop its own navigation, a contract nothing has specified, and it depends on how views are
    laid out (roadmap C9). Held in § 6.
+5. The layout of the panes — ruled 2026-11-16. The rows and columns roadmap C9 gives a view
+   inside an app: a row holds columns, a column holds rows again, and each slot holds one
+   pane. The person builds the dashboard's rows and columns the way they lay out a view in
+   the builder, so there is one layout model to learn and one to build. The details are
+   settled when C9 is specified with the user (§ 5 item 6), which comes before the page is
+   built: where a newly placed app lands (point 1 says last), the order the phone's one
+   column takes (§ 7 item 14 point 1), whether the dashboard keeps a layout for each screen
+   size as a view does, the arranging gestures, and the form the arrangement record stores
+   (item 7 point 1). Held in § 6. Rejected: a simple layout of the dashboard's own for the
+   first version, equal-width panes wrapping into rows with no resizing, alone or with the
+   rows and columns as the later shape. The public page is laid out the same way, with a
+   layout of its own (item 4 point 5). No mockup draws the rows and columns; the three
+   panes in one row of `mockups/ui-13-dashboard-modes.html` are a drawing choice.
 
-**4. The public page — ruled 2026-10-07.** The page rendered without a session at an address of its own.
+**4. The public page — ruled 2026-10-07; the panes' layout, point 5, 2026-11-16.** The page rendered without a session at an address of its own.
 Only apps that can run in viewer mode can be placed on it (item 6 enforces that when placing),
 each showing the owner's public records and other public data; nothing writes. The points gone
 over one by one:
@@ -2257,6 +2285,15 @@ over one by one:
    with a short note in the page's own look, the app's name and "couldn't load". No error text
    and no button, since a visitor can do nothing about it; the other panes are unaffected. The
    owner sees the same note on the public side and learns the reason on the dashboard (item 15).
+5. The layout of the panes — ruled 2026-11-16. The dashboard's (item 3 point 5): roadmap C9's
+   rows and columns, built with the same Arrange button, handles and shelf, which work on
+   whichever page the header switch shows (item 6 point 1). A second layout model would make
+   the one arrange mode behave two ways. Each page keeps its own layout, stored in its own
+   record (item 7 point 1), so the same apps can sit in different places on the two. Neither
+   page starts from the other's layout: each starts with only what the person placed on it.
+   Rejected for the first version: the public page's layout as the dashboard's starting
+   point, or the reverse. A "copy the layout from my other page" action is the later shape
+   discussed, held in § 6. The details wait for C9's specification, as item 3 point 5 lists.
 
 Drawn in `mockups/ui-20-public-page.html` at desktop width and ruled as drawn 2026-10-26: the
 page at its address under three headers, the not-found page, and point 4's pane as a knob
@@ -3002,8 +3039,8 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 |---|---|---|---|
 | 1 Home and the builder | `ui-04-layout-d.html` for the way back (point 3); `ui-17-tour-owner-header.html` for the landing and the opening card (points 1, 2, 4, 8, 9 and 10; `ui-14` and `ui-12` are its record); `ui-13-dashboard-modes.html` for a person with one app (point 5) | the header's arrow, label and slash before the app name, the Way back knob with "Dashboard" ruled and the three other wordings kept as the record; scene 9 of `ui-17`; situations 3 and 4 of `ui-13` | |
 | 2 The two arrangements and the switch | `ui-13-dashboard-modes.html` at desktop width (ruled as drawn 2026-10-19; the status popover 2026-10-20; the page in mockup 12's look, the picture background being `ui-14`'s); `ui-16-narrow-page.html` on a phone (ruled 2026-10-20); `ui-04-layout-d.html` for the way back's label | `ui-13` situations 1 and 2 with the Side control: the header with the switch and the status line on the dashboard side, the public side and the turned-off side, the status popover by the Side control's last button, the masthead with the name and handle only, the owner's public side as the visitor's page with the footer door; `ui-16` phones 1, 2, 4 and 5 for the phone header, 6 for the status sheet, 7 for the turned-off page. `ui-17` and `ui-15`, every scene, for the same header on the landing tour and over the library; `ui-04`'s Way back knob records "Dashboard" with the three other wordings (2026-10-25) | `ui-14`'s masthead switch and status line (2026-10-18), in every scene and the stranger's view; `ui-15` and `ui-16`'s mastheads likewise |
-| 3 The dashboard | `ui-13-dashboard-modes.html` at rest, its plain paper a drawing device; `ui-25-page-responsive.html` for the dashboard on the person's own background (2026-10-30); the layout of the panes is not ruled | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
-| 4 The public page | `ui-20-public-page.html` at desktop width (ruled as drawn 2026-10-26); `ui-16-narrow-page.html` on a phone; `ui-19-pane-errors.html` for point 4's first drawing | `ui-20` scene 1 with the Who's looking control, `#s1-stranger`, `#s1-tomas`, `#s1-maya`: the page at its address under the stranger's, a signed-in visitor's and the owner's header, the Address bar knob, `-dead` for the pane that couldn't load; scene 2 with the Cause control, `#s2-off`, `#s2-none`, `#s2-nohandle`: the not-found page, the same in every case. `ui-16` phones 2 and 3, the owner's and the stranger's views; `ui-19` scene 2 | |
+| 3 The dashboard | `ui-13-dashboard-modes.html` at rest, its plain paper a drawing device; `ui-25-page-responsive.html` for the dashboard on the person's own background (2026-10-30); the panes' layout is roadmap C9's rows and columns (point 5, 2026-11-16), drawn nowhere, the one row of three panes a drawing choice | situations 1 and 3, `#a1`, `#a3` | `ui-06` screen 1, the ring |
+| 4 The public page | `ui-20-public-page.html` at desktop width (ruled as drawn 2026-10-26); `ui-16-narrow-page.html` on a phone; `ui-19-pane-errors.html` for point 4's first drawing; point 5's rows and columns drawn nowhere (2026-11-16) | `ui-20` scene 1 with the Who's looking control, `#s1-stranger`, `#s1-tomas`, `#s1-maya`: the page at its address under the stranger's, a signed-in visitor's and the owner's header, the Address bar knob, `-dead` for the pane that couldn't load; scene 2 with the Cause control, `#s2-off`, `#s2-none`, `#s2-nohandle`: the not-found page, the same in every case. `ui-16` phones 2 and 3, the owner's and the stranger's views; `ui-19` scene 2 | |
 | 5 Viewer mode | `ui-21-viewer-mode.html` (ruled as drawn 2026-10-26, every scene; the addresses in scene 2 ruled the same day, point 1) | scene 1 with the App control, `#s1-bands`, `#s1-prof`: an app as its owner sees it and in viewer mode, the mixed view with its add line and handles gone, the audience-split app showing its visitor view; scene 2, `#s2`: one bundle at four addresses, with and without a subject, the page passing the DID and the hand-written link the handle, in a pane and on its own; scene 3, `#s3`: the reckoning from the AppSpec and the dimmed tile with its reason. The refusal itself is `ui-13` situation 5 (item 6) | |
 | 6 Arrange mode | `ui-13-dashboard-modes.html`, form A (ruled 2026-09-30) | situations 2, 4 and 5, `#a2`, `#a4`, `#a5` | form B of the same file; `ui-06` screen 3, the gallery |
 | 7 Where the arrangements are stored | nothing to draw | | |

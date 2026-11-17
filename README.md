@@ -10,10 +10,10 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-15._
+_Updated 2026-11-16._
 
-**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 11
-(the layout of the dashboard's panes, which waits on roadmap C9); items 1 to 10 of twenty-five
+**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 12
+(the landing tour's other words, which "stand as drawn for now"); items 1 to 11 of twenty-five
 are ruled. After § 6: Appendices A and B
 and the spec's stale "Where we are" paragraph, each needing its checklist agreed first. Then
 the user picks between roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow

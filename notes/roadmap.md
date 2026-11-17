@@ -418,6 +418,12 @@ about layout, or leaves every view stacked and layout to the manual workflow —
 for the first version; (4) the generator's translation of the tree into markup and CSS, which is
 where C1 (CSS frameworks) meets it.
 
+Ruled 2026-11-16 (`builder/ui-spec.md` § 7 item 3 point 5, item 4 point 5): the personal page's
+dashboard and public page each lay out their panes with the same rows and columns, so this
+item's specification also settles, for both: where a newly placed app lands, the order the
+phone's one column takes, whether a page keeps a layout for each screen size, the arranging
+gestures, and the form the arrangement record stores (C11's list).
+
 ### C10. Device modes when looking at a view — `idea` (captured 2026-09-15)
 
 **Blocked on:** C9 for anything beyond a fixed-width preview.
@@ -447,7 +453,7 @@ side by side every pane is phone-width at any window width, about 380, 220 and 2
 
 **Blocked on:** C4 step 5 (the browser UI), which the page ships with, in the same version as the
 builder (the user, 2026-09-28); C9 for the layout of the
-panes; the read-side runtime (`big-picture.md` § 4.9) and the hosting offering (§ 4.10) for
+panes on both pages; the read-side runtime (`big-picture.md` § 4.9) and the hosting offering (§ 4.10) for
 anything past static apps; C6 for private data on the page.
 
 After signing in a person lands on their personal page, and the builder is a tool opened from it
@@ -546,7 +552,9 @@ added here the same day, and an entry leaves when `schema/v0.md` or the lexicon 
 - A field in the AppSpec document naming a copy's origin: the author, the source document's
   address and the version copied (§ 7 item 11, 2026-10-13). `schema/v0.md` has none.
 - The arrangement record's lexicon: per pane, which app and where it sits, plus the page's
-  background; the public page's on/off field on its own record (§ 7 item 7, 2026-10-10).
+  background; the public page's on/off field on its own record (§ 7 item 7, 2026-10-10). On
+  both pages "where it sits" is a slot in C9's rows and columns (§ 7 item 3 point 5 and
+  item 4 point 5, 2026-11-16), in the form C9's specification gives the tree.
 - The pool entry of a collected app: the reference to the author's document, the version the
   page runs (always present: written at collecting, moved by follow, frozen by pin; § 7 item 15
   case 2, 2026-10-15), the pin switch's setting, and the consent state (§ 7 items 7, 9 and 10).

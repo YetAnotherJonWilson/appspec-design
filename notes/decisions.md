@@ -245,6 +245,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-14 — § 6 item 10 ruled: a person's page also answers at their DID, redirecting to the handle's address; nothing in the wizard offers it
 - 2026-11-15 — A deployed app's address is `/apps/{handle}/{app}` in the strategy too; the subdomain per free app is dropped
 - 2026-11-15 (second) — § 6 item 10 amended for a handle change: the page's address stays the handle's; nothing is done about a link with the old handle; a deployed app's address follows the handle
+- 2026-11-16 — § 6 item 11 ruled: the dashboard and the public page lay out their panes with roadmap C9's rows and columns, each with its own layout; the details wait for C9's specification
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -8989,3 +8990,35 @@ so after a handle change each person using the deployed app signs in and approve
 more; a file at an address that does not move would spare that and is not ruled. Written into
 § 7 item 4 point 1, item 5 point 1, item 9 point 1, and § 6 item 10. No data side. No mockup
 changed.
+
+## 2026-11-16 — § 6 item 11 ruled: both pages lay out their panes with the rows and columns of a view
+
+A person's page has two sides, the dashboard and the public page, each showing working apps
+side by side in panes. The order on the dashboard was ruled 2026-10-07 (the person sets it by
+arranging; a new app goes last) and the phone's one column 2026-10-14; how wide and tall a
+pane is on a desktop, and whether the person can change it, was left waiting on roadmap C9,
+the rows and columns a view inside an app is laid out with. Three options were put for the
+dashboard: a simple layout of its own for the first version, equal-width panes wrapping into
+rows with no resizing; C9's rows and columns, the person laying out panes as they lay out a
+view; or the first now with the second named as the later shape, which was the
+recommendation. The user took the second.
+
+The user then asked about the public page, whose layout had no item and was called open
+nowhere. Already ruled: one arrange mode with one set of tools for whichever page the header
+switch shows (§ 7 item 6 point 1, 2026-10-09), and a record per page holding its own
+placement (§ 7 item 7 point 1, 2026-10-10). Two questions were put, and the user took both
+recommendations. The public page uses the rows and columns too, since a second layout model
+would make the one arrange mode behave two ways. Neither page starts from the other's
+layout in the first version; each starts with only what the person placed on it. Rejected for
+the first version: the public page's layout as the dashboard's starting point, or the
+reverse. A "copy the layout from my other page" action is the later shape discussed: a copy
+onto the public page would have to leave out apps that cannot show there, and a copy onto
+the dashboard would replace a layout that usually holds more apps.
+
+The details are settled when C9 is specified with the user (§ 5 item 6: during the builder's
+first stage, before the page is built): where a newly placed app lands, the order the phone's
+one column takes, whether a page keeps a layout for each screen size, the arranging gestures,
+and the form the arrangement record stores. Written into § 7 item 3 point 5 and item 4 point
+5, § 6 item 11 and its two entries, Appendix B's first table, and roadmap C9. Data side: the
+arrangement record's "where it sits" becomes a slot in the rows and columns on both pages,
+noted on roadmap C11's list. No mockup changed; none draws the rows and columns.
