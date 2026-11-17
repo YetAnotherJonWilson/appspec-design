@@ -74,7 +74,18 @@ item 12, the landing tour's other words. Thread 11's deferred question of which 
 first meet the design there; the wording lean from the strategy is "Build with Collective
 Intelligence."
 
-The 2026-11-16 session (§ 6 item 11 ruled, commit `5812a52`) has no entry of its own here.
+### 2026-11-16 — § 6 item 11 ruled: both pages lay out their panes with a view's rows and columns
+
+Written 2026-11-17 from commit `5812a52` and its `notes/decisions.md` entry; the session had no
+wrap-up. The dashboard lays out its panes with roadmap C9's rows and columns, the person
+arranging panes as they arrange a view; a simple layout of its own for the first version was
+the recommendation and was not taken. The public page uses the same rows and columns, and
+neither page starts from the other's layout in the first version. The details wait for C9's
+specification. Propagated: § 6 item 11, § 7 item 3 point 5 and item 4 point 5, Appendix B's
+first table, roadmap C9, one entry in `notes/decisions.md`; data side noted on roadmap C11's
+list.
+
+No mockup changed. Next: § 6 item 12, the landing tour's other words.
 
 ### 2026-11-15 — § 6 item 10 amended for a handle change; the strategy's app address agrees
 
