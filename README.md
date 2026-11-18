@@ -12,8 +12,8 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-18._
 
-**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 17
-(the wording of each notice is the tasks' to settle); items 1 to 16 of twenty-five
+**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 18
+(the personal page on a phone, five points drawn and not ruled); items 1 to 17 of twenty-five
 are ruled. After § 6: Appendices A and B
 and the spec's stale "Where we are" paragraph, each needing its checklist agreed first. Then
 the user picks between roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow

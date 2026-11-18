@@ -432,7 +432,12 @@ elements; none adds an element of its own. Drawn, for the two new elements, in
 Rejected: a message that flashes and vanishes (item 10's rejection, held for every case); a
 leave-page dialog of the wizard's own; the workspace opening empty on an app that cannot be
 opened. Assumed, not ruled: publishing a lexicon a second time is harmless, so Retry may repeat
-a step; the wording of each notice is the tasks' to settle. Also rejected: the network case
+a step. Ruled 2026-11-18 (§ 6 item 17): the sentences of each notice are written by the worker
+building it, under § 4 item 6 point 3, in the style of the spec's text and listed for the user
+at the merge. The words this item and items 10 and 21 already give stand as written, and a
+reason that comes back from the engine or a service is shown as returned. Rejected: every
+sentence written into the spec first, since they are easier to judge on a real screen. Also
+rejected: the network case
 shown by the header mark alone, with no banner, since the banner does not block; Retry after a
 partial deploy starting the whole run over, since the dialog already shows which step broke.
 
@@ -1624,8 +1629,9 @@ _not discussed_ unless marked.
       the spec does not have; the spec and a mockup disagreeing; a new dependency; anything
       touching the engine, the AppSpec or saved data; falling short of a ruled bar, item 3
       point 3's motion, item 4's accessibility, item 5's browsers and width.
-   3. A small visible gap, a hover note's wording nobody wrote, spacing no mockup shows, a
-      minor empty or loading state never drawn: the worker fills it and lists it. It follows
+   3. A small visible gap, a hover note's wording nobody wrote, a notice's sentences (§ 1
+      item 13, added 2026-11-18), spacing no mockup shows, a minor empty or loading state
+      never drawn: the worker fills it and lists it. It follows
       the nearest ruled example, wording in the style of the spec's text, spacing from the
       theme's tokens (§ 1 item 20) and the closest mockup, carries on, and lists each such
       choice for the user to see when merging the task. The user changes any they dislike;
@@ -1886,7 +1892,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and item 16 ruled 2026-11-18)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 and 17 ruled 2026-11-18)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1948,7 +1954,8 @@ Assumed, not ruled:
     in the stacked diagram (§ 1 item 12).
     Ruled 2026-11-18: both. Moving a component tile can also be done by taps alone, and a
     slot's hover-only buttons show when the slot is tapped.
-17. The wording of each notice is the tasks' to settle (§ 1 item 13).
+17. The wording of each notice is the tasks' to settle (§ 1 item 13). Ruled 2026-11-18: yes,
+    written by the worker and listed at the merge, as § 4 item 6 point 3 has it.
 18. The personal page on a phone, five points drawn and not ruled: the folded masthead on an
     app opened alone; the header keeping Arrange and the menu; the shelf as a sheet; the Add
     link on a shelf tile; the arranging controls in the dark style (§ 7 item 14).

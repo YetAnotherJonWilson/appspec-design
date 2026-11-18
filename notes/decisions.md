@@ -252,6 +252,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-17 — § 6 item 15 ruled: at Generate the author starts as the signed-in handle; a person not signed in gets a working download, their new data types unpublished under a placeholder name made up in the browser
 - 2026-11-18 — § 6 item 15 amended: the made-up part of an unpublished type's name is a sixteen-character random string, not words; no check for a match
 - 2026-11-18 — § 6 item 16 ruled: on a phone the size switch starts at mobile; the manual workflow's drags work by touch, moving a tile also by taps; a slot's hover-only buttons show on tap
+- 2026-11-18 — § 6 item 17 ruled: a notice's sentences are written by the worker building it and listed at the merge; § 4 item 6 point 3 extended to cover them
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9179,3 +9180,23 @@ phone B of the mockup; phone A, always shown, is rejected.
 Written into § 1 item 12, § 6 item 16 and Appendix B's first and third tables. Data side:
 none; the size switch is a preview and a selected slot is not stored. Mockup: `ui-26` marks
 phone B ruled and phone A rejected.
+
+## 2026-11-18 (third) — § 6 item 17 ruled: who writes the sentences of a notice
+
+§ 1 item 13 rules which element shows each failure and what buttons it carries, and assumed
+the sentences themselves are the tasks' to settle. Some words are already in the spec and
+stand: "Can't reach the server", "Try now", "Unable to save", "Saving…", "Changed elsewhere",
+Retry, Reload, Download as-is. A reason returned by the engine or a service is shown as
+returned. What was open is the rest, such as the reason on the tile of an app that will not
+open.
+
+The recommendation was yes, under § 4 item 6 point 3: the worker fills the gap in the style
+of the spec's text and lists each choice for the user at the merge. That point named "a hover
+note's wording nobody wrote", not notices, so this was put to the user as extending it. The
+other option was writing every sentence into the spec now, a dozen or so, harder to judge in
+a list than on a screen.
+
+Ruled: the recommendation. § 4 item 6 point 3 now names a notice's sentences.
+
+Written into § 1 item 13, § 4 item 6 point 3 and § 6 item 17. Data side: none. No mockup
+changed.
