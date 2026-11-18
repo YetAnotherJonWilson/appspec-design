@@ -333,10 +333,38 @@ app is deployed, the deployed version; the old one is not kept. The three extras
 each time, the listing and its picture included. A change that would break the
 records people have already written, such as a removed or retyped field, is warned about in the
 generate dialog before the person confirms.
-Assumed, not ruled: the author defaults to the signed-in handle; a person who continued without
-signing in can download only, since the dashboard needs a sign-in and a deployed app runs as its
-author's entity (§ 7);
-the warning about breaking records checks against the last generated AppSpec, kept in the app's
+Ruled 2026-11-17 (§ 6 item 15). The author starts as the signed-in handle and can be changed;
+for a person who continued without signing in it starts empty. That person can generate, and
+gets the download only, deploy and the listing not offered, since the dashboard needs a sign-in
+and a deployed app runs as its author's entity (§ 7). Publishing a data type needs a sign-in
+(§ 3 item 6), so their new data types are not published: the downloaded app carries the
+definitions itself and works without them in the registry, a person's server storing records of
+a type it cannot look up. With no handle to name such a type from, the browser makes the name
+up when the type is created: the plain name the person sees, such as `todoItem`, under a
+first part of random words and the marker `unpublished` where a published type has `temp`,
+`place.starting.<random words>.unpublished.<name>`. The random part is drawn once for the app
+and kept in the document, so nothing new is stored in the browser and nothing reaches the
+wizard's server. It cannot meet a signed-in person's names, which begin with a reversed handle
+and so with a real top-level domain. Between two people not signed in nothing checks, so the
+pool must make a match negligible: four words from a list of about 2,000, each word read
+through for offense, is the size discussed, and the list is the tasks' to settle. A notice
+shows once per app, when the person makes their first new data type, and does not stop the
+work: the type will not be published and its name is a placeholder; signing in gives a
+published type under their own handle. The generate dialog says the same in its list of what
+will happen, where the published names would be. When the person signs in later the type takes
+its name from the handle and is published at the next Generate; records an earlier download
+wrote under the placeholder name are left behind, and both notices say so. Generating again
+without signing in sends nothing anywhere, so there is nothing to overwrite; the warning about
+breaking records applies as for anyone, checked against the last generated AppSpec kept with
+the app in the browser. An app that uses only existing data types generates the same way with
+no notice. Rejected: Generate requiring a sign-in whenever the app makes a new type; publishing
+without sign-in under a name the person picks, first come first served; publishing without
+sign-in under a random name with a secret in the browser to recognize the person's return,
+which would be the first thing stored that identifies a browser to the server; a first part
+the person picks, or none, since two makers' `todoItem` would then share one place in the repo
+of anyone using both apps. Neither the notice nor the dialog for a person not signed in is
+drawn.
+The warning about breaking records checks against the last generated AppSpec, kept in the app's
 record (ruled, § 3 item 7, 2026-11-07). Failures,
 the deploy service or the lexicon publish failing, are item 13's.
 
@@ -1254,6 +1282,8 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    the worker checks the signature against the signing key in the person's DID document, with
    the audience, the method and the expiry, takes the handle from that document and confirms
    it resolves back to the DID, then accepts only names under the segments that handle gives.
+   A person not signed in publishes nothing; their new types carry a placeholder name and
+   stay unpublished (§ 1 item 11, ruled 2026-11-17).
    No shared secret, no session on the worker; the PDS vouches. The handle becomes the name's
    segments whole, its labels reversed, between the wizard's domain and the temporary marker:
    `alice.example.com` publishes `place.starting.com.example.alice.temp.<name>`. The handle's
@@ -1847,7 +1877,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 14 2026-11-17)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1901,7 +1931,9 @@ Assumed, not ruled:
 14. A new view's three layouts start identical (§ 1 item 4). Ruled 2026-11-17: yes, the same
     stack in the same order at all three sizes.
 15. At Generate: the author defaults to the signed-in handle; a person not signed in can
-    download only (§ 1 item 11).
+    download only (§ 1 item 11). Ruled 2026-11-17: both, and the download works: that
+    person's new data types are not published and carry a placeholder name the browser makes
+    up, with a notice at the first new type and again in the generate dialog.
 16. On a phone the device toggle starts at mobile; the manual workflow's drag and drop works
     in the stacked diagram (§ 1 item 12).
 17. The wording of each notice is the tasks' to settle (§ 1 item 13).

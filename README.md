@@ -12,8 +12,8 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-17._
 
-**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 15
-(at Generate, the author defaults to the signed-in handle, and a person not signed in can download only); items 1 to 14 of twenty-five
+**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 16
+(on a phone the device toggle starts at mobile, and the manual workflow's drag and drop works in the stacked diagram); items 1 to 15 of twenty-five
 are ruled. After § 6: Appendices A and B
 and the spec's stale "Where we are" paragraph, each needing its checklist agreed first. Then
 the user picks between roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow

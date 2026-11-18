@@ -249,6 +249,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-17 — § 6 item 12 ruled: the landing tour's remaining words stand as drawn; "Build with Collective Intelligence" goes with the wizard itself, not the tour
 - 2026-11-17 — § 6 item 13 ruled: the landing tour plays from scene 1 on every visit by a person not signed in with no app in the browser; nothing is stored to say it was seen
 - 2026-11-17 — § 6 item 14 ruled: a new view's three layouts start identical, the same stack at desktop, tablet and mobile
+- 2026-11-17 — § 6 item 15 ruled: at Generate the author starts as the signed-in handle; a person not signed in gets a working download, their new data types unpublished under a placeholder name made up in the browser
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9075,3 +9076,46 @@ were ruled not to do, by rules nobody has designed.
 
 Written into § 1 item 4, § 6 item 14 and roadmap C10. Data side: a new view's three trees are
 equal whichever form C9 stores, noted on C10. No mockup changed.
+
+## 2026-11-17 (fourth) — § 6 item 15 ruled: generating without a sign-in gives a working download with unpublished data types
+
+§ 1 item 11 assumed two things about the generate dialog: the author starts as the signed-in
+handle, and a person who continued without signing in can do the source download only. The
+first was ruled as assumed, the field starting empty for a person not signed in.
+
+The second ran into the ruling of 2026-11-07 (§ 3 item 6): a new data type is named from the
+signed-in handle and publishing it needs a sign-in, so a person not signed in whose app makes
+a new type had no name for it and no way to publish it. The user asked how the old builder
+handles this. It lets anyone generate: the username in a type's name is a typed box, and its
+publish route checks nobody and overwrites whatever is stored (`worker/index.ts`). The user
+recalled a check that a username be unused; none is in the code. It was named as out of scope
+in `.specs/done/data-type-identity.md` ("verified at publish time") and never built, and an
+unbuilt spec, `.specs/active/lexicon-overwrite-warning.md`, describes the overwriting.
+
+The options gone through, in order. Generate requires a sign-in, the first recommendation.
+Publishing without sign-in under a name the person picks if unused, the user's recollection
+of the old plan; the user saw that a returning person could not be told from a stranger.
+Publishing without sign-in under a random name, with a secret in the browser to recognize the
+return; the user declined it as cookie-like, wanting nothing stored that raises a consent
+question. Sign-in required only for apps with new types, warned when the first is made. Then
+the user's own point, which was taken: an app works without its types published, a person's
+server storing records of a type it cannot look up, so the download can be given with the
+types unpublished. That left the name. The user asked whether people could pick plain names
+with no random part; the answer was that the plain name, such as `todoItem`, is already the
+last part, and the random first part is what keeps two makers' `todoItem` from sharing one
+place in the repo of someone using both apps.
+
+Ruled: a person not signed in can generate and gets the download only. Their new types are
+unpublished, named `place.starting.<random words>.unpublished.<name>`, the random part made
+up in the browser and kept in the document. A notice shows once per app at the first new
+type, without stopping the work, and the generate dialog repeats it. After a later sign-in
+the type is renamed from the handle and published at the next Generate; records written under
+the placeholder name are left behind, and the notices say so. Nothing reaches the wizard's
+server, so there is no overwriting to rule on and the 2026-11-07 ruling stands unchanged. The
+pool of names must make a match negligible; four words from about 2,000 was the size
+discussed, after three from 500 was shown to be too small, and the list is the tasks' to
+settle.
+
+Written into § 1 item 11, § 3 item 6 and § 6 item 15. Data side: the placeholder name, no
+publishing for it and the rename at sign-in, listed under roadmap C4. No mockup changed;
+neither the notice nor the dialog for a person not signed in is drawn.
