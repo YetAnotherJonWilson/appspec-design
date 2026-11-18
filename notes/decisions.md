@@ -9117,5 +9117,7 @@ discussed, after three from 500 was shown to be too small, and the list is the t
 settle.
 
 Written into § 1 item 11, § 3 item 6 and § 6 item 15. Data side: the placeholder name, no
-publishing for it and the rename at sign-in, listed under roadmap C4. No mockup changed;
-neither the notice nor the dialog for a person not signed in is drawn.
+publishing for it and the rename at sign-in, listed under roadmap C4. No mockup changed:
+`mockups/ui-02-incomplete.html` already draws the dialog for a person not signed in, the
+author empty and deploy disabled; the notice and the dialog's line about unpublished types
+are not drawn, noted in Appendix B's first table.

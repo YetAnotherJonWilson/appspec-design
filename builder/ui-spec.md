@@ -335,7 +335,7 @@ records people have already written, such as a removed or retyped field, is warn
 generate dialog before the person confirms.
 Ruled 2026-11-17 (§ 6 item 15). The author starts as the signed-in handle and can be changed;
 for a person who continued without signing in it starts empty. That person can generate, and
-gets the download only, deploy and the listing not offered, since the dashboard needs a sign-in
+gets the download only, deploy and the listing unavailable, since the dashboard needs a sign-in
 and a deployed app runs as its author's entity (§ 7). Publishing a data type needs a sign-in
 (§ 3 item 6), so their new data types are not published: the downloaded app carries the
 definitions itself and works without them in the registry, a person's server storing records of
@@ -362,8 +362,9 @@ without sign-in under a name the person picks, first come first served; publishi
 sign-in under a random name with a secret in the browser to recognize the person's return,
 which would be the first thing stored that identifies a browser to the server; a first part
 the person picks, or none, since two makers' `todoItem` would then share one place in the repo
-of anyone using both apps. Neither the notice nor the dialog for a person not signed in is
-drawn.
+of anyone using both apps. `mockups/ui-02-incomplete.html` draws the dialog for a person not signed in, the
+author empty and deploy disabled with its reason; the notice and the dialog's line about
+unpublished types are not drawn.
 The warning about breaking records checks against the last generated AppSpec, kept in the app's
 record (ruled, § 3 item 7, 2026-11-07). Failures,
 the deploy service or the lexicon publish failing, are item 13's.
@@ -3067,7 +3068,7 @@ decisions log carries the dates.
 | 8 The advanced panel | not drawn; opens over the workspace as the incomplete list does | | |
 | 9 Export and open a file | `ui-08-landing-tour.html` | the card's second link, "Open it", at `#question`; it opens the sign-in card as the returning-visitor state | the gallery's tile and the replace confirm are undrawn |
 | 10 Save to PDS | not drawn | | |
-| 11 After Generate | `ui-02-incomplete.html` | the Gate knob set to ready: the generate dialog asking, running with steps, and done with the address; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only | the finished card's and the shelf tile's link, the two extras and "On your dashboard" are undrawn (2026-10-09) |
+| 11 After Generate | `ui-02-incomplete.html` | the Gate knob set to ready: the generate dialog asking, running with steps, and done with the address; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only | the finished card's and the shelf tile's link, the two extras and "On your dashboard" are undrawn (2026-10-09); the notice at a first new data type for a person not signed in, and the dialog's line about unpublished types, are undrawn (§ 6 item 15, 2026-11-17) |
 | 12 Narrow screens | `ui-10-narrow.html` | phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel | phones 1, 3 and 4, the rejected options; the old builder's accordion |
 | 13 Errors and edge states | `ui-11-notices.html` | scenarios A and B (the engine and a search failing in the card, the chosen steps marked) and C (the network gone, an unexpected failure); scenario D is the rejected header-mark-alone form | |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |

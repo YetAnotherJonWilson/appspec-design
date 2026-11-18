@@ -56,6 +56,27 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-17 (second) — § 6 items 12 to 15 ruled
+
+Four items of `builder/ui-spec.md` § 6, each committed on its own with an entry in
+`notes/decisions.md`. Item 12: the landing tour's remaining words stand as drawn, and "Build
+with Collective Intelligence" goes with the wizard itself, not the tour; where in the wizard
+is not decided (also noted in the strategy's positioning doc). Item 13: the tour plays from
+scene 1 on every visit by a person not signed in with no app in the browser. Item 14: a new
+view's three layouts start identical; roadmap C10 updated. Item 15: the author field starts
+as the signed-in handle; a person not signed in can generate and gets a working download,
+their new data types unpublished under a placeholder name the browser makes up, with a
+notice at the first new type and in the generate dialog; data side listed under roadmap C4.
+
+Found on the way to item 15: the old builder's publish route checks nobody and overwrites
+whatever is stored under a name, and the check that a username be unused was planned and
+never built. The new design closes this (§ 3 item 6); the public wizard still has it.
+
+Two details of item 15 were written from the discussion and confirmed by the user at
+wrap-up: the rename from the handle after a later sign-in, leaving earlier records behind,
+and one random part per app. No mockup changed; item 15's notice is undrawn. No Red queued or
+promoted; no example run. Next: § 6 item 16.
+
 ### 2026-11-17 — strategy session: twelve rulings and the order of work; roadmap C6 points to the Spaces ruling
 
 A strategy session, run from the strategy folder's `thread-queue.md` (not under git). Jon ruled
