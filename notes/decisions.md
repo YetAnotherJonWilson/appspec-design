@@ -250,6 +250,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-17 — § 6 item 13 ruled: the landing tour plays from scene 1 on every visit by a person not signed in with no app in the browser; nothing is stored to say it was seen
 - 2026-11-17 — § 6 item 14 ruled: a new view's three layouts start identical, the same stack at desktop, tablet and mobile
 - 2026-11-17 — § 6 item 15 ruled: at Generate the author starts as the signed-in handle; a person not signed in gets a working download, their new data types unpublished under a placeholder name made up in the browser
+- 2026-11-18 — § 6 item 15 amended: the made-up part of an unpublished type's name is a sixteen-character random string, not words; no check for a match
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9121,3 +9122,26 @@ publishing for it and the rename at sign-in, listed under roadmap C4. No mockup 
 `mockups/ui-02-incomplete.html` already draws the dialog for a person not signed in, the
 author empty and deploy disabled; the notice and the dialog's line about unpublished types
 are not drawn, noted in Appendix B's first table.
+
+## 2026-11-18 — § 6 item 15 amended: the made-up part of an unpublished type's name is a random string
+
+The ruling of 2026-11-17 named a new data type made by a person not signed in
+`place.starting.<random words>.unpublished.<name>`, four words from a list of about 2,000
+being the size discussed. The user came back to it: the made-up part does not need to be
+readable, so could it be any unique name, each new one checked for uniqueness?
+
+Readable, no: the person sees only the plain name, such as `todoItem`; the made-up part
+appears only in the generated code and in stored records, and is a placeholder until sign-in.
+The check was not taken: it needs a list of names already used, kept on the wizard's server
+and called from the browser, and the 2026-11-17 ruling has nothing reach that server. A long
+random string needs no check.
+
+Ruled: the made-up part is sixteen random lowercase letters and digits, the first a letter,
+`place.starting.<random string>.unpublished.<name>`, as in
+`place.starting.k7m2qx9d4fw8hn3b.unpublished.todoItem`. That is more possible names than four
+words from 2,000 gave; a billion apps would have well under a one-in-a-million chance of any
+two matching. No word list is needed and none is read through for offense. Everything else in
+the 2026-11-17 ruling stands.
+
+Written into § 1 item 11 and § 6 item 15. Data side: roadmap C4's line for this item now
+gives the random string. No mockup changed.

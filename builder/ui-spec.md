@@ -341,13 +341,14 @@ and a deployed app runs as its author's entity (§ 7). Publishing a data type ne
 definitions itself and works without them in the registry, a person's server storing records of
 a type it cannot look up. With no handle to name such a type from, the browser makes the name
 up when the type is created: the plain name the person sees, such as `todoItem`, under a
-first part of random words and the marker `unpublished` where a published type has `temp`,
-`place.starting.<random words>.unpublished.<name>`. The random part is drawn once for the app
-and kept in the document, so nothing new is stored in the browser and nothing reaches the
-wizard's server. It cannot meet a signed-in person's names, which begin with a reversed handle
-and so with a real top-level domain. Between two people not signed in nothing checks, so the
-pool must make a match negligible: four words from a list of about 2,000, each word read
-through for offense, is the size discussed, and the list is the tasks' to settle. A notice
+random first part and the marker `unpublished` where a published type has `temp`,
+`place.starting.<random string>.unpublished.<name>`. The random part is sixteen lowercase
+letters and digits, the first a letter (amended 2026-11-18); nobody reads or types it. It is
+drawn once for the app and kept in the document, so nothing new is stored in the browser and
+nothing reaches the wizard's server. It cannot meet a signed-in person's names, which begin
+with a reversed handle and so with a real top-level domain, which such a string will not be.
+Between two people not signed in nothing checks, and nothing needs to: the string has enough
+possible values that a match is negligible however many apps are made. A notice
 shows once per app, when the person makes their first new data type, and does not stop the
 work: the type will not be published and its name is a placeholder; signing in gives a
 published type under their own handle. The generate dialog says the same in its list of what
@@ -1878,7 +1879,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended 2026-11-18)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1934,7 +1935,8 @@ Assumed, not ruled:
 15. At Generate: the author defaults to the signed-in handle; a person not signed in can
     download only (§ 1 item 11). Ruled 2026-11-17: both, and the download works: that
     person's new data types are not published and carry a placeholder name the browser makes
-    up, with a notice at the first new type and again in the generate dialog.
+    up, with a notice at the first new type and again in the generate dialog. Amended
+    2026-11-18: the made-up part of the name is a random string, not words.
 16. On a phone the device toggle starts at mobile; the manual workflow's drag and drop works
     in the stacked diagram (§ 1 item 12).
 17. The wording of each notice is the tasks' to settle (§ 1 item 13).

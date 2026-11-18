@@ -174,9 +174,10 @@ ahead of the build step that first uses it, the documents before the engine each
   routes the root, `/build`, `/build/<key>` and `/@handle`, the worker's fallback handing it
   every unknown path; a signed-in person's working record is written when the builder opens.
   `schema/v0.md`: a validity section listing what the working bar holds, and the name rule.
-- § 6 item 15 (2026-11-17): a new data type made by a person not signed in is named
-  `place.starting.<random words>.unpublished.<name>`, the random part drawn once in the
-  browser and kept in the document; such a type is not published at Generate; after sign-in
+- § 6 item 15 (2026-11-17, amended 2026-11-18): a new data type made by a person not signed
+  in is named `place.starting.<random string>.unpublished.<name>`, the random part sixteen
+  lowercase letters and digits, the first a letter, drawn once in the browser and kept in
+  the document; such a type is not published at Generate; after sign-in
   it is renamed from the handle and published at the next Generate. The flow, the schema's
   name rule and the engine's naming of a new type hold none of this.
 
