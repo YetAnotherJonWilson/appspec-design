@@ -253,6 +253,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-18 — § 6 item 15 amended: the made-up part of an unpublished type's name is a sixteen-character random string, not words; no check for a match
 - 2026-11-18 — § 6 item 16 ruled: on a phone the size switch starts at mobile; the manual workflow's drags work by touch, moving a tile also by taps; a slot's hover-only buttons show on tap
 - 2026-11-18 — § 6 item 17 ruled: a notice's sentences are written by the worker building it and listed at the merge; § 4 item 6 point 3 extended to cover them
+- 2026-11-18 — § 6 item 18 ruled: the personal page on a phone, five points as drawn; an app opened alone has no wizard's header at any width and is opened alone from the dashboard only, reversing "the switch always shows" for that screen
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9200,3 +9201,47 @@ Ruled: the recommendation. § 4 item 6 point 3 now names a notice's sentences.
 
 Written into § 1 item 13, § 4 item 6 point 3 and § 6 item 17. Data side: none. No mockup
 changed.
+
+## 2026-11-18 (fourth) — § 6 item 18 ruled: the personal page on a phone, and no header on an app opened alone
+
+§ 7 item 14 left five things drawn in `mockups/ui-16-narrow-page.html` and not ruled. They
+were gone over one at a time, each recommended as drawn.
+
+1. The masthead on an app opened alone. Ruled as drawn on phone 4: one line, the way back at
+   the left and the name small at the right, the handle not shown. Rejected: the full
+   masthead kept, about a fifth of the screen before the app starts.
+2. The right of the owner's header on a phone. Ruled as drawn: the Arrange button, reading
+   Done while arranging, and the menu, the handle moved into the menu. Rejected: Arrange in
+   the menu too.
+3. The shelf. Ruled as drawn on phone 5: a sheet about a third of the screen high that
+   scrolls inside itself, rows rather than cards, New app and Open a file on one row. The
+   drawing showed a pull bar on a sheet called fixed; ruled that dragging the bar down
+   shrinks the sheet to a thin strip and dragging it up brings it back. The strip is not
+   drawn.
+4. The Add link on a shelf row. Ruled as drawn: Add puts the app at the end of the column,
+   and dragging a row up by its grip still works. Rejected: Add alone.
+5. The arranging controls. Ruled as drawn: the wizard's dark style on a phone, as the ruling
+   of 2026-10-19 has it for desktop.
+
+After point 2 the user looked at phone 4 and questioned the wizard's header on an app opened
+alone: the switch says the person is looking at the dashboard when they are looking at one
+app; Arrange has nothing to arrange there; the person's attention is on the app, and even the
+menu could be taken for part of it. What the header gave was one tap to the public page and
+the menu, both one step back. This reverses, for that one screen, § 7 item 14 point 4 of
+2026-10-20: "The switch always shows to the owner, on an app opened alone too."
+
+Ruled: an app opened alone shows no wizard's header, on a phone and on a desktop; the
+masthead and the way back stay, as § 7 item 3 point 3 rules. Rejected: a header keeping only
+the menu.
+
+The same question was put for a stranger opening one app alone on a public page. No ruling
+said an app can be opened alone from the public page at all; § 7 item 3 point 3 is about the
+dashboard. The user asked what a stranger would gain: the owner's public data read-only,
+bigger than its pane on a desktop, nothing on a phone. Ruled: an app is opened alone from the
+dashboard only in the first version.
+
+Written into § 7 item 2, item 3 point 3 and item 14 points 3 to 5; § 6 item 18 and a new
+entry under § 6's entries; Appendix B's rows for § 7 items 2 and 14. Data side: none; whether
+the shelf is shrunk is not stored. Mockup: `ui-16` phone 4 redrawn with no header and its
+notes brought up to date. Not drawn: a desktop app opened alone without the header; the
+shelf shrunk to a strip.

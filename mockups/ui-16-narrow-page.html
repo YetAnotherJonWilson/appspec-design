@@ -85,6 +85,7 @@
     background-attachment: local; }
   .page::-webkit-scrollbar { width: 0; }
   .frame.visitor .page { inset-block-start: 58px; }
+  .frame.solo-frame .page { inset-block-start: 22px; }
 
   /* the masthead, stacked: the name, then the handle, nothing else (item 14 point 4, amended 2026-10-18) */
   .mast { padding: 22px 0 10px; border-bottom: 1px solid var(--p-ink); }
@@ -212,7 +213,7 @@
   <p><b>The header redrawn 2026-10-19 and ruled 2026-10-20</b> with the switch and its status line moved up from the masthead (§ 7 item 2, 2026-10-18): a segmented control in place of the wizard's name,
   and under it the status line as one control that opens the <em>status sheet</em>, three rows with room to hit: the Public page switch, "Open my public page", "Copy link". Phones 6 and 7 show the sheet open and the public page turned off.
   A second row under the wizard's name, with the switch and the status line side by side, was drawn first and rejected; so was "turn off" as a word in the status line.
-  Phones 1, 2, 4, 5, 6 and 7 show the owner's header; phone 3, the stranger's, has neither.</p>
+  Phones 1, 2, 5, 6 and 7 show the owner's header; phone 3, the stranger's, has neither; phone 4, an app opened alone, has no header.</p>
 </div>
 
 <div class="row">
@@ -298,10 +299,8 @@
   </div></div>
 
   <!-- phone 4: an app opened alone -->
-  <div class="ph"><div class="cap"><b>4 An app opened alone</b>the masthead folds to one line holding the way back; the app fills the body (item 3 point 3); the header unchanged, since the switch always shows to the owner</div>
-  <div class="frame"><div class="notch"></div>
-    <div class="hdr"><div class="r1"><span class="seg"><span class="on">Dashboard</span><span class="">Public page</span></span><span class="sp"></span><span class="btn sm">Arrange</span><span class="menu">≡</span></div>
-      <div class="r2"><span class="stat"><span class="dot"></span>Only you see this<span class="chev">›</span></span></div></div>
+  <div class="ph"><div class="cap"><b>4 An app opened alone</b>the masthead folds to one line holding the way back; the app fills the body (item 3 point 3); no wizard's header (ruled 2026-11-18)</div>
+  <div class="frame solo-frame"><div class="notch"></div>
     <div class="page solo">
       <header class="mast"><span class="back">← Dashboard</span><span class="sp"></span><span class="who">Maya <i>Lindqvist</i></span></header>
       <section class="bands"><h2>Favorite bands</h2><ol>
@@ -399,15 +398,16 @@
   (1) Both arrangements are one column, the panes in placed order at full width, each at its own height; the page scrolls as a whole. A swipe deck and tabs were the alternatives, each hiding all but one app, and were not taken.
   (2) An app lays itself out by its pane's width, never by the device: here every pane is phone-wide, so Favorite bands puts the year under the name and the shows app keeps its three columns because they fit. The same would happen in a narrow pane on a desktop.
   (3) An app opened alone fills the body under the masthead with the way back kept, as item 3 point 3 rules; on a phone that is the whole screen.
-  (4) The masthead stacks the name and the handle and nothing else; the switch and its status line are in the wizard's header: a segmented control in place of the wizard's name, the status line under it as one control opening the status sheet (ruled 2026-10-20). The switch always shows to the owner, on an app opened alone too.
+  (4) The masthead stacks the name and the handle and nothing else; the switch and its status line are in the wizard's header: a segmented control in place of the wizard's name, the status line under it as one control opening the status sheet (ruled 2026-10-20). The switch always shows to the owner, except on an app opened alone, which has no header (ruled 2026-11-18).
   (5) Arranging works on a phone with two acts: dragging a pane's handle up or down in the column (Habits is mid-move here, the cyan line its landing place), and the shelf as a sheet from the bottom, each tile adding its app at the end of the column by Add, or removing it from the pool by ×. A pane's bar × takes it off the page as on desktop.
   (6) A stranger sees the same column with no switch and the footer door; nothing new.
   (7) The breakpoint is the builder's, 767px, assumed not ruled; the phone layout ships in the first version (the user, 2026-10-14).</div>
 <div class="notes"><b>Assumed in the drawing and not ruled, each one a question.</b> The status line ends in a small › to say it opens something. The sheet's rows are worded "Public page" with "anyone can see it at…" under it, "Open my public page" with "in a new tab", and "Copy link" with the address;
-  the address is item 4 point 1's. The lit segment is tinted in the wizard's accent in place of the desktop's underline. The handle is in the menu, as before.
-  The masthead on an app opened alone folds to one line, the way back at the left and the name small at the right. The wizard's header on a phone keeps the Arrange button and the menu.
-  The shelf is a sheet of fixed height with a pull bar, scrolling inside itself, and its tiles are rows rather than cards; New app and Open a file share one row. Tapping Add on a shelf tile replaces dragging it up, since a drag from a sheet into a scrolling column is awkward on a phone; dragging still works.
-  The arranging controls stay in the wizard's dark style, as on desktop.</div>
+  the address is item 4 point 1's. The lit segment is tinted in the wizard's accent in place of the desktop's underline.
+</div>
+<div class="notes"><b>Ruled 2026-11-18 (§ 6 item 18), as drawn.</b> The masthead on an app opened alone folds to one line, the way back at the left and the name small at the right. The owner's header keeps the Arrange button and the menu, the handle in the menu.
+  The shelf is a sheet about a third of the screen high, scrolling inside itself, its tiles rows rather than cards, New app and Open a file on one row; its pull bar shrinks it to a thin strip and brings it back, the strip not drawn.
+  Each shelf row has an Add link, and dragging a row up still works. The arranging controls stay in the wizard's dark style, as on desktop.</div>
 <script>document.querySelector('.arr .page').scrollTop = 250;</script>
 </body>
 </html>
