@@ -70,9 +70,12 @@ The words of the doors card and the text card are ruled as drawn (§ 7 item 1). 
 arrives already signed in never sees this screen; they land on the dashboard (§ 7 item 1). A
 person who is not signed in but whose browser holds an app from an earlier visit does not see
 it either: the sign-in card comes up at once over their saved app (item 2). The footer line on
-every public page is the door for a stranger arriving at someone's page (§ 7 item 1). Assumed,
-not ruled: the tour plays every time a person who is not signed in and has no app in the
-browser arrives. Rejected: the tour of the workspace with the opening question over it
+every public page is the door for a stranger arriving at someone's page (§ 7 item 1). Ruled
+2026-11-17 (§ 6 item 13): the tour plays from scene 1 every time a person who is not signed in
+and has no app in the browser arrives, and the wizard stores nothing to say it was seen; "Make
+your own page" in the tour's strip goes to the opening card from any scene. Rejected there:
+remembering in the browser that the tour was seen and opening on the opening card with a link
+to watch it again, whether after any visit or only after the person reached the card. Rejected: the tour of the workspace with the opening question over it
 (`mockups/ui-08-landing-tour.html`, the ruling of 2026-09-19 to 2026-09-26, kept for borrowing);
 the question ringed by example-app pictures (`mockups/ui-06-landing.html` screen 1); a pitch
 page with a sign-in card; landing in the empty workspace; landing on the most recent unfinished
@@ -1841,7 +1844,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; item 12 2026-11-17)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 and 13 2026-11-17)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1890,7 +1893,8 @@ Called unruled where they stand:
 Assumed, not ruled:
 
 13. The landing tour plays every time for a person not signed in with no app in the browser
-    (§ 1 item 1).
+    (§ 1 item 1). Ruled 2026-11-17: yes, from scene 1 every time; the wizard does not remember
+    that the tour was seen.
 14. A new view's three layouts start identical (§ 1 item 4).
 15. At Generate: the author defaults to the signed-in handle; a person not signed in can
     download only (§ 1 item 11).

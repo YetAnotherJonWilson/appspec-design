@@ -247,6 +247,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-15 (second) — § 6 item 10 amended for a handle change: the page's address stays the handle's; nothing is done about a link with the old handle; a deployed app's address follows the handle
 - 2026-11-16 — § 6 item 11 ruled: the dashboard and the public page lay out their panes with roadmap C9's rows and columns, each with its own layout; the details wait for C9's specification
 - 2026-11-17 — § 6 item 12 ruled: the landing tour's remaining words stand as drawn; "Build with Collective Intelligence" goes with the wizard itself, not the tour
+- 2026-11-17 — § 6 item 13 ruled: the landing tour plays from scene 1 on every visit by a person not signed in with no app in the browser; nothing is stored to say it was seen
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9041,3 +9042,19 @@ wizard itself, not the tour. Where in the wizard it appears is not decided.
 
 Written into § 6 item 12, § 7 item 1 point 6, and the strategy's "No AI in v1, and how to say
 it". No mockup changed. No data side: the ruling is words only.
+
+## 2026-11-17 (second) — § 6 item 13 ruled: the landing tour plays on every visit
+
+The tour of Maya's page is the first screen for anyone not signed in. A signed-in person
+lands on their dashboard instead, and a browser holding an app from an earlier visit gets the
+sign-in card over that app (§ 1 items 1 and 2). That leaves a person who is not signed in and
+has no app in the browser, arriving again; § 1 item 1 assumed they get the tour every time.
+Three options were put: every time, as assumed; remember in the browser that the tour was
+seen and open on the opening card next time, with a link to watch it again; or remember it
+only once the person reached the opening card. The first was the recommendation and the user
+took it. The reasons given: the people in this case mostly looked and left without starting
+anything, so the example page is still the right thing to show them; the tour waits on scene
+1 and "Make your own page" in its strip goes to the opening card from any scene; and nothing
+has to be stored and no "watch again" link designed.
+
+Written into § 1 item 1 and § 6 item 13. No mockup changed. No data side: nothing is stored.
