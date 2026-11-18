@@ -384,9 +384,16 @@ the first version (ruled 2026-10-30), since with the line at 1024px it is also w
 tablet gets. Drawn as phone 2 of
 `mockups/ui-10-narrow.html`; phones 1, 3 and 4 are the rejected options. The breakpoint is
 1024px (§ 7 item 19, ruled 2026-10-30), and above it the desktop layout folds its text column and
-scales its preview to fit, as that item says. Assumed, not ruled: on a phone the toggle starts at
-mobile rather than item 4's tablet; the manual workflow's drag and drop works in the stacked
-diagram as on desktop.
+scales its preview to fit, as that item says. Ruled 2026-11-18 (§ 6 item 16). On a phone the
+toggle starts at mobile rather than item 4's tablet, the one layout shown there at true size.
+The manual workflow's drags work by touch in the stacked diagram as on desktop. Moving a
+component tile, into a view, to a new place in it or to another view, can also be done by
+taps alone, since that drag can run past the bottom of a screen that scrolls; how the taps
+are drawn is not drawn yet. The buttons a large screen shows on hover over a slot (item 4),
+the × that removes it and the small "+ row" inside a slot of a row with columns, show when
+the slot is tapped: the tap selects the slot, a tap elsewhere hides them again. Drawn as
+phone B of `mockups/ui-26-phone-slot-controls.html`. Rejected: those buttons shown all the
+time, phone A, which crowds the scaled-down layouts and puts a × under a scrolling thumb.
 
 **13. Errors and edge states — ruled.** Each case is shown with one of item 21's notice
 elements; none adds an element of its own. Drawn, for the two new elements, in
@@ -1879,7 +1886,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended 2026-11-18)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and item 16 ruled 2026-11-18)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1939,6 +1946,8 @@ Assumed, not ruled:
     2026-11-18: the made-up part of the name is a random string, not words.
 16. On a phone the device toggle starts at mobile; the manual workflow's drag and drop works
     in the stacked diagram (§ 1 item 12).
+    Ruled 2026-11-18: both. Moving a component tile can also be done by taps alone, and a
+    slot's hover-only buttons show when the slot is tapped.
 17. The wording of each notice is the tasks' to settle (§ 1 item 13).
 18. The personal page on a phone, five points drawn and not ruled: the folded masthead on an
     app opened alone; the header keeping Arrange and the menu; the shelf as a sheet; the Add
@@ -3071,7 +3080,7 @@ decisions log carries the dates.
 | 9 Export and open a file | `ui-08-landing-tour.html` | the card's second link, "Open it", at `#question`; it opens the sign-in card as the returning-visitor state | the gallery's tile and the replace confirm are undrawn |
 | 10 Save to PDS | not drawn | | |
 | 11 After Generate | `ui-02-incomplete.html` | the Gate knob set to ready: the generate dialog asking, running with steps, and done with the address; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only | the finished card's and the shelf tile's link, the two extras and "On your dashboard" are undrawn (2026-10-09); the notice at a first new data type for a person not signed in, and the dialog's line about unpublished types, are undrawn (§ 6 item 15, 2026-11-17) |
-| 12 Narrow screens | `ui-10-narrow.html` | phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel | phones 1, 3 and 4, the rejected options; the old builder's accordion |
+| 12 Narrow screens | `ui-10-narrow.html`; `ui-26-phone-slot-controls.html` for a slot's buttons | `ui-10` phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel; `ui-26` phone B: a slot's × and small "+ row" shown when the slot is tapped. Not drawn: moving a component tile by taps | `ui-10` phones 1, 3 and 4, the rejected options; `ui-26` phone A; the old builder's accordion |
 | 13 Errors and edge states | `ui-11-notices.html` | scenarios A and B (the engine and a search failing in the card, the chosen steps marked) and C (the network gone, an unexpected failure); scenario D is the rejected header-mark-alone form | |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
 | 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04` | |
@@ -3139,3 +3148,4 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | `ui-23-builder-tour.html` | § 7 item 18's first-time tour of the builder, over layout D (mockup 04) at 1280 × 760 with the example grocery app as its ground and the App Preview showing the app rendered on a phone: the workspace under a veil, a welcome with nothing lit and a centered sentence, then one part lit at a time in the wizard's accent with a sentence beside it, thirteen scenes stepped by the arrows at the screen's sides with the dots in a strip at the bottom center and "Skip tour" a dark pill at the top right on every scene but the last: the welcome, the header, the whole map, Answers, Requirements, the requirements joined to the data by dotted lines, the repo, the AppView, Components, the data joined to the components by the lit arrows with their labels and running dots, Components and the App Preview lit together with the Item list tile flying into the phone and the app running, Generate, and the "?" menu open on "Watch the tour again", the forward arrow pulsing on the first scene and reading "Finish ›" on the last; the sentences of scenes 7 to 9 the landing tour's, mockup 08's, word for word, the moving scenes mockup 08's traces, arrows and flying tile; after Finish or Skip the welcome notice (§ 2 item 11) in the first-time notice's form, "Building Grocery list", two headed paragraphs, a line on the "?" menu, "‹ Back to tour" and "Got it", then the workspace at rest where "?" works | drawn 2026-10-28 under § 7 item 18 (ruled 2026-10-17) and reworked the same day at the user's look: the ground changed from the person's own workspace to the example app (item 18 re-ruled), the welcome scene and the three moving scenes added; reworked again 2026-10-29 at the user's look, one tile instead of three, "Skip tour" moved and redrawn, the notice's headings, third line and way back; current (§ 7 item 18, ruled as drawn 2026-10-29, every scene, the assumptions with it); the three contrast tokens at § 4 item 4 point 3's values since 2026-11-09 |
 | `ui-24-builder-responsive.html` | § 7 item 19's builder: layout D (mockup 04, its default state, no knobs) at 1024px and above, the ruled phone accordion (mockup 10 phone 2) below, one page filling the browser with one media query; the same moment in both, the Item list card; the preview frame scaled down whole when its lane is narrower, with the percentage in its header; the text column folded to a rail when the lane would be narrower than the tablet frame, opening as a drawer (2026-10-30). Ruled with it: the phone card carries the desktop card's buttons; the Item list tile and the "list" arrow lit on the phone; the rail's look and the drawer | current (§ 7 item 19, ruled as drawn 2026-10-30); the three contrast tokens at § 4 item 4 point 3's values since 2026-11-09 |
 | `ui-25-page-responsive.html` | § 7 item 19's personal page: mockup 13's dashboard (form A, situation 1) and mockup 20's public page at 1024px and above, mockup 16's phones 1 and 2 below, one page with one media query and the header's Dashboard / Public page switch working; `#public` opens on the public side. Ruled with it: one set of records at both widths, mockup 13's; the header sticky. Since 2026-10-30 the dashboard is on the same background as the public side at both widths, each app a panel on its own colors, under item 7 point 6's one-background rule | current (§ 7 item 19, ruled as drawn 2026-10-30; the dashboard's background, items 3 and 7) |
+| `ui-26-phone-slot-controls.html` | two phones for § 6 item 16, the manual workflow in the stacked diagram: a view's hover-only buttons (the × on a slot, the small "+ row" inside a slot) always shown, or shown when a slot is tapped; the size switch works, the mobile layout at true size and the tablet and desktop layouts scaled down | phone B current (§ 1 item 12, ruled 2026-11-18); phone A rejected |

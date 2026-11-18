@@ -251,6 +251,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-17 — § 6 item 14 ruled: a new view's three layouts start identical, the same stack at desktop, tablet and mobile
 - 2026-11-17 — § 6 item 15 ruled: at Generate the author starts as the signed-in handle; a person not signed in gets a working download, their new data types unpublished under a placeholder name made up in the browser
 - 2026-11-18 — § 6 item 15 amended: the made-up part of an unpublished type's name is a sixteen-character random string, not words; no check for a match
+- 2026-11-18 — § 6 item 16 ruled: on a phone the size switch starts at mobile; the manual workflow's drags work by touch, moving a tile also by taps; a slot's hover-only buttons show on tap
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9145,3 +9146,36 @@ the 2026-11-17 ruling stands.
 
 Written into § 1 item 11 and § 6 item 15. Data side: roadmap C4's line for this item now
 gives the random string. No mockup changed.
+
+## 2026-11-18 (second) — § 6 item 16 ruled: the size switch and editing a view by hand on a phone
+
+§ 1 item 12 assumed two things about the builder below 1024px: the size switch above a view
+starts at mobile rather than tablet, and the manual workflow's drag and drop works in the
+stacked diagram as on desktop.
+
+The first was recommended as assumed, the mobile layout being the only one a phone shows at
+true size. On the second, two problems were raised. Dragging a component tile into a view can
+run past the bottom of the screen in a page that scrolls; § 7 item 14 met the same on the
+dashboard ("a drag from a sheet into a scrolling column is awkward on a phone") and added an
+Add link beside the drag. That ruling named the dashboard's shelf only, so a stand-in here
+was put to the user as extending it. And the × on a slot and the small "+ row" inside a slot
+show only on hover (§ 1 item 4), which a phone does not have; item 16 does not name them, but
+"works as on desktop" covers them. The recommendation was that dragging works, that moving a
+tile can also be done by taps, and that the hover-only buttons show on tap.
+
+The user asked why on tap and not all the time. The answer: crowding, above all on the
+desktop and tablet layouts drawn scaled down; a × under the thumb that scrolls the page, an
+empty slot being removed with no question; and the view reading less as a picture of the
+app. Against that, tap hides the buttons from a person who never taps a slot. Both were drawn
+in `mockups/ui-26-phone-slot-controls.html`, every button at 24px: always shown puts 9
+buttons on the mobile layout and 14 on the scaled-down desktop layout, where two × nearly
+overlap; on tap puts 6 on either.
+
+Ruled: the switch starts at mobile on a phone. The manual workflow's drags work by touch.
+Moving a component tile, into a view, within it or to another view, can also be done by taps
+alone; how is left to a mockup. A slot's × and small "+ row" show when the slot is tapped,
+phone B of the mockup; phone A, always shown, is rejected.
+
+Written into § 1 item 12, § 6 item 16 and Appendix B's first and third tables. Data side:
+none; the size switch is a preview and a selected slot is not stored. Mockup: `ui-26` marks
+phone B ruled and phone A rejected.

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 26 — a view's slot buttons on a phone: always shown, or shown on tap</title>
+<style>
+  :root {
+    --color-bg: #08080f; --color-surface: #14141f; --color-surface-2: #1a1a28; --color-elevated: #22222e;
+    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #9090aa;
+    --color-accent: #00e5ff; --color-accent-glow: rgba(0,229,255,0.15); --color-accent-line: rgba(0,229,255,0.3);
+    --color-warn: #ffb547;
+    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.4);
+    --color-arrow: #8a8aa6;
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-pill: 99px;
+    --line-thin: 1px; --arrow-width: 5px;
+    --phone-w: 360px; --phone-h: 760px;
+    --tap: 24px; /* the smallest size a finger hits reliably; every button on the view is at least this */
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font-ui); background: var(--color-bg); color: var(--color-text); font-size: 0.9rem; line-height: 1.5; padding: 1rem 1.5rem 3rem; }
+  button { font: inherit; }
+  h1 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro { color: var(--color-text-3); font-size: 0.8rem; max-width: 1000px; margin-bottom: 1.2rem; }
+  .intro code { color: var(--color-text-2); }
+  .intro b { color: var(--color-text-2); font-weight: 600; }
+  .knobs { background: #000; border: 1px dashed #333; padding: 0.4rem 1rem; font-size: 0.72rem; color: #9a9; display: flex; gap: 0.6rem 1.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.2rem; max-width: 1000px; }
+  .knobs b { color: #cfc; font-weight: 600; margin-right: 0.3rem; }
+  .knobs label { margin-right: 0.5rem; cursor: pointer; }
+  .row { display: flex; gap: 2.5rem; align-items: flex-start; flex-wrap: wrap; }
+  .opt { width: var(--phone-w); flex: none; }
+  .opt h2 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .opt h2 span { color: var(--color-accent); margin-right: 0.4rem; }
+  .opt .cap { font-size: 0.72rem; color: var(--color-text-3); min-height: 4.4em; margin-bottom: 0.6rem; line-height: 1.45; }
+  .opt .after { font-size: 0.72rem; color: var(--color-text-3); margin-top: 0.6rem; line-height: 1.45; }
+  .opt .after b { color: var(--color-text-2); font-weight: 600; }
+
+  /* the phone, as in mockup 10 phone 2 */
+  .phone { width: var(--phone-w); height: var(--phone-h); border: 2px solid var(--color-border-2); border-radius: 22px; background: var(--color-bg); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .scr { flex: 1; overflow-y: auto; min-height: 0; }
+  .hdr { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); flex: none; font-size: 0.8rem; }
+  .hdr .name { font-weight: 600; }
+  .hdr .name small { color: var(--color-text-3); font-weight: 400; margin-left: 0.3rem; }
+  .hdr .spacer { flex: 1; }
+  .hdr .mode { font-size: 0.66rem; color: var(--color-text-3); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-pill); padding: 0 0.5rem; white-space: nowrap; }
+  .hdr .mode span { color: var(--color-accent); }
+  .burger { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); border-radius: 5px; padding: 0.05rem 0.45rem; font-size: 1rem; }
+  .acc-h { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.75rem; background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); font-size: 0.8rem; font-weight: 600; color: var(--color-text-2); }
+  .acc-h .n { font-size: 0.66rem; color: var(--color-text-3); font-weight: 400; margin-left: 0.4rem; }
+  .acc-h .car { color: var(--color-text-3); font-size: 0.7rem; }
+  .acc.open > .acc-h { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+  .acc.open > .acc-h .car { transform: rotate(90deg); color: var(--color-accent); }
+  .acc-b { padding: 0.5rem 0.75rem 0.6rem; background: var(--color-surface); border-bottom: var(--line-thin) solid var(--color-border); }
+  .card { position: relative; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 0.4rem 0.6rem; margin-bottom: 0.35rem; font-size: 0.76rem; }
+  .card .t { font-size: 0.66rem; color: var(--color-text-3); }
+  .fields { font-size: 0.66rem; color: var(--color-text-3); padding: 0 0.3rem 0.2rem; }
+  .box { background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); }
+  .box .bh { padding: 0.3rem 0.55rem; font-size: 0.66rem; font-weight: 600; color: var(--color-text-2); border-bottom: var(--line-thin) solid var(--color-border); background: var(--color-surface-2); border-radius: var(--radius-lg) var(--radius-lg) 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .box .bb { padding: 0.4rem; }
+  .containers { display: flex; gap: 0.5rem; }
+  .containers .box { flex: 1; min-width: 0; }
+  .varrows { height: 46px; position: relative; }
+  .varrows svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .varrows .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width); opacity: 0.55; }
+  .varrows .al { font-size: 9px; fill: var(--color-text-3); font-family: var(--font-ui); }
+  .varrows .hd { fill: var(--color-arrow); opacity: 0.55; }
+  .slab { font-size: 0.6rem; color: var(--color-text-3); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin: 0.5rem 0 0.3rem; }
+  .tiles { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .tile { position: relative; flex: 1 1 22%; min-width: 0; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 3px; background: var(--color-surface-2); }
+  .gen { display: flex; justify-content: flex-end; padding: 0.5rem 0.75rem; border-top: var(--line-thin) solid var(--color-border); background: var(--color-surface-2); flex: none; }
+  .btn { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); padding: 0.3rem 0.8rem; border-radius: 5px; font-size: 0.76rem; }
+
+  /* a drawn component; --s shrinks it when a larger layout is drawn scaled down */
+  .pic { background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-sm); padding: calc(5px * var(--s, 1)); min-height: calc(30px * var(--s, 1)); }
+  .pic .ttl { font-size: 0.62rem; color: var(--color-text-3); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .preview .pic .ttl { font-size: calc(0.62rem * var(--s, 1)); }
+  .pic .in { height: calc(9px * var(--s, 1)); background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: 2px; margin-bottom: 3px; }
+  .pic .bt { width: 26px; max-width: 60%; height: calc(9px * var(--s, 1)); background: var(--color-border-2); border-radius: 2px; margin-left: auto; }
+  .pic .li { display: flex; align-items: center; gap: 5px; margin-bottom: calc(4px * var(--s, 1)); }
+  .pic .li i { width: calc(7px * var(--s, 1)); height: calc(7px * var(--s, 1)); border: var(--line-thin) solid var(--color-border-2); border-radius: 1px; flex: none; }
+  .pic .li b { height: calc(4px * var(--s, 1)); background: var(--color-border-2); border-radius: 2px; }
+  .pic .who { display: flex; align-items: center; gap: 6px; }
+  .pic .av { width: calc(12px * var(--s, 1)); height: calc(12px * var(--s, 1)); border-radius: 50%; background: var(--color-border-2); flex: none; }
+  .pic .nm { height: calc(5px * var(--s, 1)); background: var(--color-border-2); border-radius: 2px; flex: 1; }
+  .pic.p-button .bt { margin: 2px auto; width: 60%; }
+
+  /* the view: tabs, device toggle, the layout */
+  .viewbar { display: flex; align-items: center; gap: 5px; margin-bottom: 0.4rem; flex-wrap: wrap; }
+  .tab { font-size: 0.66rem; padding: 0.15rem 0.6rem; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-3); background: transparent; }
+  .tab.on { color: var(--color-accent); border-color: var(--color-accent); }
+  .viewbar .sp { flex: 1; }
+  .devtog { display: flex; align-items: center; gap: 2px; }
+  .devtog .tab { padding: 0.15rem 0.4rem; cursor: pointer; }
+  .devtog .lock { font-size: 0.7rem; margin-left: 4px; opacity: 0.6; }
+  .scale { font-size: 0.62rem; color: var(--color-text-3); text-align: center; margin-bottom: 0.3rem; min-height: 1.4em; }
+  .preview { margin: 0 auto; width: 310px; border: var(--line-thin) solid var(--color-border-2); border-radius: 14px; padding: 12px 10px 10px; background: var(--color-surface); }
+  .vrow { display: flex; align-items: stretch; gap: 4px; margin-bottom: 10px; }
+  .slots { flex: 1; display: flex; gap: 10px; min-width: 0; }
+  .slot { flex: 1; min-width: 0; min-height: calc(44px * var(--s, 1)); padding: 4px; border-radius: var(--radius-sm); border: var(--line-thin) dashed var(--color-border-2); position: relative; cursor: pointer; }
+  .slot.multi { padding-bottom: 14px; }
+  .slot > .slot { margin-bottom: 8px; }
+  .slot .hint { display: block; font-size: 0.6rem; color: var(--color-text-3); font-style: italic; text-align: center; padding: calc(8px * var(--s, 1)) 0; }
+  .slot.sel { border-style: solid; border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-glow); }
+
+  /* always shown, on desktop too: "+ col" beside each row, "+ row" under the view */
+  .colh, .rowh { font-size: 0.6rem; color: var(--color-text-2); background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: 3px; padding: 0 3px; cursor: pointer; }
+  .colh { width: var(--tap); flex: none; writing-mode: vertical-rl; padding: 6px 0; }
+  .rowh { display: block; width: 100%; min-height: var(--tap); text-align: center; border-style: dashed; }
+
+  /* the three in question, hover-only on desktop: the × on a slot, and "+ row" inside a slot of a row with columns */
+  .delh { display: none; position: absolute; top: -9px; right: -9px; width: var(--tap); height: var(--tap); border-radius: 50%; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border-2); color: var(--color-text-2); font-size: 0.85rem; line-height: 1; text-align: center; cursor: pointer; padding: 0; z-index: 2; }
+  .rowh.small { display: none; position: absolute; left: 12%; right: 12%; width: auto; bottom: -9px; min-height: 20px; font-size: 0.55rem; line-height: 1.3; background: var(--color-surface-2); z-index: 1; }
+  .phone[data-show="always"] .slot > .delh, .phone[data-show="tap"] .slot.sel > .delh { display: block; }
+  .phone[data-show="always"] .slot.multi > .rowh.small, .phone[data-show="tap"] .slot.sel.multi > .rowh.small { display: block; }
+  body[data-mark="on"] .delh, body[data-mark="on"] .rowh.small { border-color: var(--color-warn); color: var(--color-warn); }
+</style>
+</head>
+<body data-mark="off">
+
+<h1>A view's slot buttons on a phone: always shown, or shown on tap (§ 6 item 16)</h1>
+<p class="intro">On a large screen, three of the buttons for editing a view by hand appear only when the pointer is over a slot: the <b>×</b> that removes the slot, and the small <b>+ row</b> inside a slot that sits in a row with columns (§ 1 item 4). A phone has no pointer to hover with. Both phones show the same moment: the Grocery List app, the manual workflow, the stacked diagram of <code>ui-10-narrow.html</code> phone 2 scrolled down to the view. The "+ col" beside each row and the "+ row" under the view show all the time on a large screen too, and are the same in both phones. Every button is drawn at 24px, about the smallest a finger hits reliably. The buttons only show here; they do not act. The size switch works and changes both phones; it starts at mobile, the other half of item 16. Ruled 2026-11-18: phone B, shown on tap. Phone A is kept for the record and is not to be built from.</p>
+<div class="knobs"><b>Layout drawn in both phones:</b>
+  <label><input type="radio" name="size" value="mobile" checked> mobile, at true size</label>
+  <label><input type="radio" name="size" value="tablet"> tablet, scaled down</label>
+  <label><input type="radio" name="size" value="desktop"> desktop, scaled down</label>
+  <label><input type="checkbox" id="mark"> color the three buttons in question</label></div>
+
+<div class="row" id="row"></div>
+
+<template id="phone">
+<div class="opt">
+  <h2></h2>
+  <div class="cap"></div>
+  <div class="phone">
+    <div class="hdr"><span class="name">Grocery List<small>●</small></span><span class="spacer"></span><span class="mode"><span>manual</span> ▸</span><button class="burger">☰</button></div>
+    <div class="scr">
+      <div class="acc"><div class="acc-h">Answers<span class="n">3</span><span class="car">▶</span></div></div>
+      <div class="acc"><div class="acc-h">Requirements<span class="n">3</span><span class="car">▶</span></div></div>
+      <div class="acc open"><div class="acc-h">App diagram<span class="car">▶</span></div>
+        <div class="acc-b">
+          <div class="containers">
+            <div class="box"><div class="bh">App user’s repo (PDS)</div><div class="bb"><div class="card">Grocery item<div class="t">record · 3 fields</div></div><div class="fields">name, done, addedAt</div></div></div>
+            <div class="box"><div class="bh">Bluesky appview</div><div class="bb"><div class="card">Profile<div class="t">actor.profile · read only</div></div><div class="fields">displayName, avatar</div></div></div>
+          </div>
+          <div class="varrows"><svg viewBox="0 0 330 46" preserveAspectRatio="none">
+            <path class="wide" d="M52 46 L78 6"/><polygon class="hd" points="72,0 86,2 76,12"/><text class="al" x="30" y="30">create</text>
+            <path class="wide" d="M96 0 L156 40"/><polygon class="hd" points="162,46 148,44 156,34"/><text class="al" x="132" y="18">list</text>
+            <path class="wide" d="M250 0 L272 40"/><polygon class="hd" points="276,46 262,42 272,34"/><text class="al" x="278" y="20">profile</text>
+          </svg></div>
+          <div class="slab top">Components</div>
+          <div class="tiles">
+            <div class="tile"><div class="pic"><div class="ttl">Add-item form</div><div class="in"></div><div class="bt"></div></div></div>
+            <div class="tile"><div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div></div></div>
+            <div class="tile"><div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+            <div class="tile"><div class="pic p-button"><div class="ttl">Share button</div><div class="bt"></div></div></div>
+          </div>
+          <div class="slab">App Preview</div>
+          <div class="viewbar"><span class="tab on">My list</span><span class="tab">Settings</span><span class="sp"></span>
+            <span class="devtog"><span class="tab" data-size="desktop">desktop</span><span class="tab" data-size="tablet">tablet</span><span class="tab" data-size="mobile">mobile</span><span class="lock">🔒</span></span></div>
+          <div class="scale"></div>
+          <div class="preview"></div>
+        </div></div>
+    </div>
+    <div class="gen"><button class="btn">Generate</button></div>
+  </div>
+  <div class="after"></div>
+</div>
+</template>
+
+<script>
+// The components, drawn as in mockup 10.
+const PICS = {
+  H: '<div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div>',
+  F: '<div class="pic"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div>',
+  L: '<div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div></div>',
+  B: '<div class="pic p-button"><div class="ttl">Share button</div><div class="bt"></div></div>',
+};
+// One view, three layouts. A row is a list of slots; a slot is a component letter, null (empty), or a list of slots stacked inside it.
+const LAYOUTS = {
+  mobile:  { width: 0,    s: 1,    rows: [['H'], ['F'], ['L'], [null]] },
+  tablet:  { width: 768,  s: 0.75, rows: [['H'], ['F', 'L'], [null]] },
+  desktop: { width: 1280, s: 0.6,  rows: [['H'], ['F', 'L', ['B', null]], [null]] },
+};
+const PHONES = [
+  { show: 'always', n: 'A', title: 'Always shown',
+    cap: 'Every slot carries its × all the time, and every slot in a row with columns carries its small "+ row". Nothing to discover.',
+    after: '<b>Risk:</b> the page scrolls by touching the view, so a × can be hit by accident, and an empty slot is removed at once with no question.' },
+  { show: 'tap', n: 'B', title: 'Shown on tap', ruled: true,
+    cap: 'Tapping a slot selects it and shows that slot\'s buttons; tapping elsewhere hides them. The Item list slot is selected here. Tap another slot to try it.',
+    after: '<b>Risk:</b> a person who never taps a slot never learns it can be removed or given a row. A × is two taps away, so it is hard to hit by accident.' },
+];
+
+const CONTROLS = '<button class="delh" title="Remove this slot">×</button>';
+function slotHtml(item, multi) {
+  const small = multi ? '<button class="rowh small">+ row</button>' : '';
+  const cls = 'slot' + (multi ? ' multi' : '');
+  if (Array.isArray(item)) return `<div class="${cls}">${item.map(x => slotHtml(x, false)).join('')}${CONTROLS}${small}</div>`;
+  const inner = item ? PICS[item] : '<span class="hint">drop a component here</span>';
+  return `<div class="${cls}" data-c="${item || ''}">${inner}${CONTROLS}${small}</div>`;
+}
+function viewHtml(size) {
+  return LAYOUTS[size].rows.map(r => `<div class="vrow"><div class="slots">${r.map(x => slotHtml(x, r.length > 1)).join('')}</div><button class="colh">+ col</button></div>`).join('') + '<button class="rowh">+ row</button>';
+}
+
+const row = document.getElementById('row'), tpl = document.getElementById('phone');
+PHONES.forEach(p => {
+  const el = tpl.content.firstElementChild.cloneNode(true);
+  el.querySelector('h2').innerHTML = `<span>${p.n}</span>${p.title} <span style="font-size:.7rem;border:1px solid var(${p.ruled ? '--color-accent' : '--color-border-2'});border-radius:99px;padding:0 .5rem;color:inherit;margin-left:.3rem">${p.ruled ? 'ruled' : 'rejected'}</span>`;
+  if (!p.ruled) el.querySelector('h2').style.opacity = 0.6;
+  el.querySelector('.cap').textContent = p.cap;
+  el.querySelector('.phone').dataset.show = p.show;
+  el.dataset.after = p.after;
+  row.appendChild(el);
+});
+
+function count(phone) {
+  const seen = sel => [...phone.querySelectorAll(sel)].filter(b => getComputedStyle(b).display !== 'none').length;
+  return { always: seen('.colh') + seen('.preview > .rowh'), asked: seen('.delh') + seen('.rowh.small') };
+}
+function render(size) {
+  const L = LAYOUTS[size];
+  document.querySelectorAll('.opt').forEach(opt => {
+    const phone = opt.querySelector('.phone'), pv = opt.querySelector('.preview');
+    pv.style.setProperty('--s', L.s);
+    pv.innerHTML = viewHtml(size);
+    if (phone.dataset.show === 'tap') pv.querySelector('.slot[data-c="L"]').classList.add('sel');
+    opt.querySelectorAll('.devtog .tab').forEach(t => t.classList.toggle('on', t.dataset.size === size));
+    opt.querySelector('.scale').textContent = L.width ? `${size} layout, ${L.width}px wide, drawn at ${Math.round(310 / L.width * 100)}%` : 'mobile layout, at true size';
+    report(opt);
+  });
+  document.querySelectorAll('input[name="size"]').forEach(r => { r.checked = r.value === size; });
+}
+function report(opt) {
+  const c = count(opt.querySelector('.phone'));
+  opt.querySelector('.after').innerHTML = `<b>Buttons on the view now:</b> ${c.always + c.asked}, of which ${c.asked} are the ones in question. ${opt.dataset.after}`;
+}
+
+document.addEventListener('click', e => {
+  const tab = e.target.closest('.devtog .tab'); if (tab) { render(tab.dataset.size); return; }
+  document.querySelectorAll('.phone[data-show="tap"]').forEach(phone => {
+    if (!phone.contains(e.target)) return; // only a tap inside this phone changes its selection
+    const slot = e.target.closest('.slot');
+    phone.querySelectorAll('.slot.sel').forEach(s => s.classList.remove('sel'));
+    if (slot) slot.classList.add('sel');
+    report(phone.closest('.opt'));
+  });
+});
+document.querySelectorAll('input[name="size"]').forEach(r => r.addEventListener('change', e => render(e.target.value)));
+document.getElementById('mark').addEventListener('change', e => { document.body.dataset.mark = e.target.checked ? 'on' : 'off'; });
+
+render(LAYOUTS[location.hash.slice(1)] ? location.hash.slice(1) : 'mobile'); // #tablet or #desktop opens at that size
+// Scroll each phone down to the components and the view, where the editing happens.
+document.querySelectorAll('.phone').forEach(phone => { const scr = phone.querySelector('.scr'); scr.scrollTop = phone.querySelector('.slab.top').offsetTop - scr.offsetTop - 4; });
+</script>
+</body>
+</html>
