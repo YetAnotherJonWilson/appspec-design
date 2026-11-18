@@ -56,6 +56,24 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-18 (second session) — § 6 item 18 ruled; no header on an app opened alone
+
+`builder/ui-spec.md` § 6 item 18, the five points of the personal page on a phone that § 7
+item 14 drew and did not rule, gone over one at a time and all ruled as drawn: the one-line
+masthead on an app opened alone; the owner's header keeping Arrange and the menu, the handle
+in the menu; the shelf as a sheet, its pull bar shrinking it to a strip and bringing it
+back; the Add link on a shelf row, dragging kept; the arranging controls in the dark style.
+
+Two rulings came out of it. An app opened alone shows no wizard's header, on a phone or a
+desktop, which reverses "the switch always shows" of 2026-10-20 for that screen (§ 7 item 3
+point 3, item 2, item 14 points 3 and 4). An app is opened alone from the dashboard only in
+the first version, with a new entry under § 6's entries.
+
+`mockups/ui-16-narrow-page.html`: phone 4 redrawn with no header, notes brought up to date;
+`ui-16` checked, its Appendix B rows changed. Not drawn: a desktop app opened alone without
+the header; the shelf shrunk to a strip. Data side: none. One entry in `notes/decisions.md`.
+No Red queued or promoted; no example run. Next: § 6 item 19.
+
 ### 2026-11-18 — § 6 item 15 amended; items 16 and 17 ruled
 
 Three changes to `builder/ui-spec.md` § 6, each committed on its own with an entry in
