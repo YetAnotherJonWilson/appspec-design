@@ -248,6 +248,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-16 — § 6 item 11 ruled: the dashboard and the public page lay out their panes with roadmap C9's rows and columns, each with its own layout; the details wait for C9's specification
 - 2026-11-17 — § 6 item 12 ruled: the landing tour's remaining words stand as drawn; "Build with Collective Intelligence" goes with the wizard itself, not the tour
 - 2026-11-17 — § 6 item 13 ruled: the landing tour plays from scene 1 on every visit by a person not signed in with no app in the browser; nothing is stored to say it was seen
+- 2026-11-17 — § 6 item 14 ruled: a new view's three layouts start identical, the same stack at desktop, tablet and mobile
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9058,3 +9059,19 @@ anything, so the example page is still the right thing to show them; the tour wa
 has to be stored and no "watch again" link designed.
 
 Written into § 1 item 1 and § 6 item 13. No mockup changed. No data side: nothing is stored.
+
+## 2026-11-17 (third) — § 6 item 14 ruled: a new view's three layouts start identical
+
+A view is one screen of the app being built, laid out as rows and columns, and holds three
+layouts, one each for desktop, tablet and mobile; an edit at one size leaves the others alone
+unless the lock ties sizes together, and the lock starts off (§ 1 item 4, 2026-09-16). The
+questions never ask about layout, so a view made from the answers is a stack, each component
+in its own full-width row (roadmap C9). § 1 item 4 assumed the three layouts of a new view
+start the same. Two options were put: identical, as assumed; or the wizard arranging the
+larger sizes itself, such as two components side by side on desktop, keeping the stack on
+mobile. The first was the recommendation and the user took it. The reasons given: a stack
+works at every width, and the second has the wizard guessing at layout, which the questions
+were ruled not to do, by rules nobody has designed.
+
+Written into § 1 item 4, § 6 item 14 and roadmap C10. Data side: a new view's three trees are
+equal whichever form C9 stores, noted on C10. No mockup changed.

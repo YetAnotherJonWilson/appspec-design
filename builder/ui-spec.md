@@ -185,8 +185,11 @@ pressed (replaced 2026-10-03 by the dashboard already arranging).
   they are locked: a lock icon beside the toggle, off by default, surrounds the three buttons with
   a band; edits at one size then apply to every size in the band; the band's edges drag inward to
   lock two sizes only and back out to widen; clicking the icon turns the lock off. Switching modes
-  is a preview and changes nothing in the AppSpec. Assumed, not ruled: a new view's three layouts
-  start identical.
+  is a preview and changes nothing in the AppSpec. A new view's three layouts start identical
+  (ruled 2026-11-17, § 6 item 14): the same stack, each component in its own full-width row, in
+  the same order at desktop, tablet and mobile; they differ only once the person edits one with
+  the lock off. Rejected: the wizard arranging the larger sizes itself, such as two components
+  side by side on desktop.
 - A view is a tree of rows and columns. A row holds one full-width slot until a column is added;
   a slot in a multi-column row is a container and can hold rows; a full-width slot cannot be
   split. "+ col" sits at the right of each row and "+ row" at the bottom of every container (on
@@ -1844,7 +1847,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 and 13 2026-11-17)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 14 2026-11-17)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1895,7 +1898,8 @@ Assumed, not ruled:
 13. The landing tour plays every time for a person not signed in with no app in the browser
     (§ 1 item 1). Ruled 2026-11-17: yes, from scene 1 every time; the wizard does not remember
     that the tour was seen.
-14. A new view's three layouts start identical (§ 1 item 4).
+14. A new view's three layouts start identical (§ 1 item 4). Ruled 2026-11-17: yes, the same
+    stack in the same order at all three sizes.
 15. At Generate: the author defaults to the signed-in handle; a person not signed in can
     download only (§ 1 item 11).
 16. On a phone the device toggle starts at mobile; the manual workflow's drag and drop works
