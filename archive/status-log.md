@@ -56,6 +56,26 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-18 (third session) — § 6 item 19 ruled; a deleted app keeps running for its collectors; hosting ends after 12 months unopened
+
+`builder/ui-spec.md` § 6 item 19, the assumption that a library listing and its picture
+change only at a Generate. Ruled: listing an app and choosing its picture stay in the
+generate dialog; a listed app's tile on the shelf says "Listed in the library" with a "Remove
+listing" link, one-press confirm, since nothing told an author that a Generate was the way to
+take a listing down.
+
+The user's follow-on questions led to three more rulings, all under the same item. An
+author's delete takes the listing down and removes the app from their shelf, pages, repo and
+address, and the people who collected it keep it running, which reverses § 7 item 15 case 1
+of 2026-10-15. The wizard stops serving any app nobody has opened for 12 months, with the
+design of a deleted app kept beside its files for that time so "Make my own copy" still
+works. A pane for an app switched off and not deleted is new § 7 item 15 case 8.
+
+Left as it was on purpose, with no ruling: the author's delete confirm gains no sentence
+about collectors. Data side listed at roadmap C11 and C12. `mockups/ui-19-pane-errors.html`:
+case 1's note brought up to date. Not drawn: the tile's line and link, case 8's pane.
+Committed by the user as 6fe06de.
+
 ### 2026-11-18 (second session) — § 6 item 18 ruled; no header on an app opened alone
 
 `builder/ui-spec.md` § 6 item 18, the five points of the personal page on a phone that § 7
