@@ -246,6 +246,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-15 — A deployed app's address is `/apps/{handle}/{app}` in the strategy too; the subdomain per free app is dropped
 - 2026-11-15 (second) — § 6 item 10 amended for a handle change: the page's address stays the handle's; nothing is done about a link with the old handle; a deployed app's address follows the handle
 - 2026-11-16 — § 6 item 11 ruled: the dashboard and the public page lay out their panes with roadmap C9's rows and columns, each with its own layout; the details wait for C9's specification
+- 2026-11-17 — § 6 item 12 ruled: the landing tour's remaining words stand as drawn; "Build with Collective Intelligence" goes with the wizard itself, not the tour
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9022,3 +9023,21 @@ and the form the arrangement record stores. Written into § 7 item 3 point 5 and
 5, § 6 item 11 and its two entries, Appendix B's first table, and roadmap C9. Data side: the
 arrangement record's "where it sits" becomes a slot in the rows and columns on both pages,
 noted on roadmap C11's list. No mockup changed; none draws the rows and columns.
+
+## 2026-11-17 — § 6 item 12 ruled: the landing tour's remaining words stand as drawn
+
+The landing tour is the walk-through of Maya's example page that a visitor who is not signed
+in sees. Its captions were ruled scene by scene on 2026-10-01 and the words of its cards on
+2026-10-03; the rest were left to "stand as drawn for now" (§ 7 item 1 point 6). The words
+with no ruling of their own were listed from `mockups/ui-17-tour-owner-header.html`: the
+captions of scenes 1, 4 and 7; the repo card of scene 3; on Maya's page, the footer line,
+"made by @tomas.example.social" and "only you see this"; and the words inside scene 7's
+panel, "How 'Favorite bands' was made". Three were raised as worth a look: "Personal Data
+Server" and "(PDS)" as protocol terms a first-time visitor will not know, the panel's tags
+("write · from answer 1", "record · name, since, rank") as the builder's working words, and
+whether the strategy's wording lean of the same day, "Build with Collective Intelligence",
+belongs in the tour. The user ruled all of it as drawn, and that the line goes with the
+wizard itself, not the tour. Where in the wizard it appears is not decided.
+
+Written into § 6 item 12, § 7 item 1 point 6, and the strategy's "No AI in v1, and how to say
+it". No mockup changed. No data side: the ruling is words only.

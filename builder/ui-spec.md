@@ -1841,7 +1841,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; item 12 2026-11-17)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1883,7 +1883,9 @@ Called unruled where they stand:
     person laying out panes as they lay out a view; each page keeps its own layout and
     neither starts from the other's; the details are settled when C9 is specified (§ 7 item 3
     point 5, item 4 point 5).
-12. The landing tour's other words, which "stand as drawn for now" (§ 7 item 1 point 6).
+12. The landing tour's other words (§ 7 item 1 point 6). Ruled 2026-11-17: all as drawn in
+    `mockups/ui-17-tour-owner-header.html`. The tour does not carry the line "Build with
+    Collective Intelligence"; that line goes with the wizard itself.
 
 Assumed, not ruled:
 
@@ -2093,8 +2095,16 @@ The points gone over one by one, all closed:
    scenes 1 to 3 and Dashboard from scene 4 to the end, with its status line beside it; since
    2026-10-18 both belong in the wizard's header, not the example page's masthead (item 2), and
    the stranger's view has neither. The tour's header is Maya's in every scene, and the tour's own controls
-   sit in a light strip in the bottom right corner of the page (ruled 2026-10-23 under item 2; its place and color, point 10). The other words stand
-   as drawn for now. The cards' words are ruled 2026-10-03 (the paragraph above).
+   sit in a light strip in the bottom right corner of the page (ruled 2026-10-23 under item 2; its place and color, point 10). The other words are
+   ruled as drawn 2026-11-17 (§ 6 item 12): the captions of scenes 1, 4 and 7, "This is Maya's
+   page. Three small apps, all running live, all hers.", "Signed in, she sees the private side
+   of the same page: the same apps, now editable, and one more that only she sees." and "Every
+   app here was made by answering questions. No code."; the repo card of scene 3, "Maya's own
+   repo" over "her Personal Data Server · every record here is hers"; on Maya's page, the
+   footer line "Made on AppSpec wizard · Make your own page", "made by @tomas.example.social"
+   on the collected app and "only you see this" on Habits; and every word inside scene 7's
+   panel. The tour does not carry the line "Build with Collective Intelligence", which goes
+   with the wizard itself. The cards' words are ruled 2026-10-03 (the paragraph above).
 7. The example apps — ruled 2026-10-02: three, as drawn, and all three read only Maya's own
    repo. No app that needs a gathering service (a server collecting records from many people's
    repos) is shown, deliberately: the tour's promise is "her own data, in an account she owns,
