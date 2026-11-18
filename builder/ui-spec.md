@@ -155,7 +155,8 @@ first tile and "Open a file" the second, the person's apps follow in order of wh
 last changed, most recent first, and the way into the library ends the list (§ 7 item 6 point
 3). Clicking an own app's tile, or its "Edit in builder", opens the builder for that app; a
 small × on the tile deletes the app after a confirm, kept apart from the × on an app's bar on
-the page, which only takes it off the page. Renaming happens in the workspace, since the name
+the page, which only takes it off the page. A listed app's tile also says "Listed in the
+library", with a "Remove listing" link (§ 7 item 17 point 1). Renaming happens in the workspace, since the name
 is an answer (items 15 and 17). Copying an own app is not in the first version. "Open a file"
 takes an exported AppSpec file (item 9) and opens the builder on it as a new app in the repo,
 saved at once (item 10). A tile made from someone else's document is § 7 item 11.
@@ -312,7 +313,13 @@ old builder made, and listing in the library, which when ticked asks which pictu
 shows, none, the wizard's or one with the author's data (§ 7 item 17 point 1). Deploy starts
 ticked; the download and the listing start unticked. For an app already listed the listing
 tick reads "Keep listed in the library" and starts ticked; unticked, that Generate removes the
-listing, and the list of what will happen says so. The dialog then
+listing, and the list of what will happen says so. A listing can also be removed from the
+app's tile on the shelf (§ 7 item 17 point 1). Ruled 2026-11-18 (§ 6 item 19): the wizard stops
+serving an app's files once nobody has opened the app for 12 months, wherever it runs, a
+dashboard, a public page or its own address, and whether or not its author is still about.
+The wizard serves the files, so it knows when an app was last opened without tracking any
+person. The design stays in its author's repo, and the author's next Generate serves the app
+again; what a pane shows meanwhile is § 7 item 15 case 8. Without the rule every app an author walked away from would be served for good. The dialog then
 lists what will happen: the lexicons that will be published, named one by one, the build, the
 permission the app will ask for, the deploy, the download, the listing; and a single button
 starts it. Lexicons are published as part of generating, as the old builder did,
@@ -1892,7 +1899,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 18 ruled 2026-11-18)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1964,6 +1971,12 @@ Assumed, not ruled:
     alone has no wizard's header at any width, and is opened alone from the dashboard only
     in the first version (§ 7 item 3 point 3).
 19. A library listing and its picture change only at a Generate (§ 7 item 17 point 1).
+    Ruled 2026-11-18: listing an app and choosing its picture, yes; a listing can also be
+    removed from the app's tile on the shelf, without a Generate. Ruled with it: deleting an
+    app takes its listing down, and the people who collected it keep it running (§ 7 item
+    15 case 1, reversed), with "make my own copy" still working on it; the wizard stops
+    serving any app nobody has opened for 12 months (§ 1 item 11), and a pane says so (§ 7
+    item 15 case 8).
 
 Assumed about the server, not verified; each needs a check, or a ruling that holds either way:
 
@@ -2464,7 +2477,8 @@ example #10.
 arrangements from everything they have: one tile per app, own built apps and collected ones
 alike, each placeable on the dashboard, the public page, both, or neither. New app and Open a
 file are tiles here, as they were in the gallery. An own app's tile carries "Edit in builder"
-and the gallery's × (delete after a confirm); a collected app's tile carries the pin switch
+and the gallery's × (delete after a confirm), and when the app is listed in the library, the
+line saying so and "Remove listing" (item 17 point 1); a collected app's tile carries the pin switch
 (item 10) and "make my own copy in the builder" (item 11).
 
 Ruled 2026-09-30: arranging is done in place, form A of `mockups/ui-13-dashboard-modes.html`.
@@ -2674,8 +2688,8 @@ later versions. Beside each collected app a switch, "stay on this version", pins
 version the person has; it flips either way at any time, changes only which version the page
 loads, and never touches the person's records. The switch is a setting over the version the
 pool entry always records (item 7 point 5, 2026-10-15): follow moves that version forward, pin
-holds it. A pin is still the author's app, at a chosen version, and ends when the author removes
-the app (item 15 case 1). An update whose permissions widen cannot run
+holds it. A pin is still the author's app, at a chosen version; if the author deletes the app it
+keeps running like any collected app, until unopened for 12 months (item 15 case 1). An update whose permissions widen cannot run
 under the old consent: the page stops, shows what changed, and asks; that stop is also the
 notice that the author changed the app. Ruled 2026-09-23 (the option of asking at collection
 time was considered and not taken: the person cannot yet judge, and it adds a dialog to every
@@ -2785,7 +2799,9 @@ app, the sentence saying what goes and what stays. The points gone over one by o
    only: deleting destroys the design itself, while a removed collected app (point 4) comes back
    by collecting again, so Remove / Keep stays one press. No dialog, so § 1 item 21 stands, the
    modal never for a plain message. Deleting unticks deploy (§ 1 item 11): the app's address
-   under the wizard's origin stops serving, and the sentence covers that. Rejected 2026-10-26:
+   under the wizard's origin stops serving, and the sentence covers that. Ruled 2026-11-18
+   (§ 6 item 19): deleting also takes the app's library listing down, so nobody new can
+   collect it, and leaves it running for the people who already collected it (item 15 case 1). Rejected 2026-10-26:
    the earlier sentence, "its file and its deployed copy", which named things a person does not
    know. The confirm's border and its Delete button are in the error color, where the remove
    confirm of point 4 is in the warning color, since this is the more destructive act (ruled
@@ -2856,14 +2872,23 @@ app's name, one sentence saying why, and at most one action; on a phone it stack
 point 4 rules, since a visitor can do nothing. The other panes are unaffected. The cases gone
 over one by one:
 
-1. The author removed a collected app — ruled 2026-10-15. The note reads "The author removed
-   this app", the action Remove from your apps, which takes item 13's path. A pinned version
-   ends with the app: a pin is a reference to the author's document at a chosen version (item 7
-   point 5), not a document of the person's, so when the author withdraws the app there is
-   nothing left to point at. The wizard stops serving the bundle everywhere, as item 13 point 5
-   says for the deployed copy; keeping bundles that someone pinned would be a hosting promise
-   for roadmap C12 if it ever comes up. A person who wanted to keep a version had the copy
-   (item 11) for that.
+1. The author removed a collected app — ruled 2026-10-15; reversed 2026-11-18 (§ 6 item 19).
+   Nothing changes for a person who collected it: the app keeps running at the version their
+   page has, followed or pinned, their records keep reading, and no note shows. The author
+   offered the app freely and people may have come to depend on it, so the delete takes it
+   from the author's shelf, pages, repo and address and from the library (item 13 point 5),
+   and not from them. The wizard goes on serving the app's files to them until nobody has
+   opened it for 12 months, the rule for every app (§ 1 item 11), and keeps the app's design
+   beside them for the same time, the author's own copy being erased, so "make my own copy in
+   the builder" (item 11) works for as long as the app does. After that the pane reads
+   "The author removed this app", the action Remove from your apps, which takes item 13's
+   path, and there is no way to bring it back, nor to copy it, the design having gone with
+   the files: the person's records are still in their repo,
+   and what is lost is someone else's app unused for a year. Rejected 2026-11-18: the app
+   stopping for everyone at the delete, the 2026-10-15 ruling; "Keep it as my own" building
+   each collector a copy from a design saved in their repo, a hundred apps where there was
+   one and no shared successor; one build kept from the first person's press, files with no
+   owner all the same and a button that adds nothing.
 2. The author's server unreachable, or a newer version that fails to load — ruled 2026-10-15.
    The author's server is consulted only to follow, to learn of a newer version; the bundle
    comes from the wizard's origin and a collected app reads the collector's repo. So the page
@@ -2916,6 +2941,15 @@ over one by one:
    Spaces in the two first-time notices that name them (items 7 and 8), this line, and the
    app's own refusal on a server without Spaces (item 12), where the feature shows as
    unavailable with the reason inside the app and the pane needs no note.
+8. An app switched off after 12 months unopened and not deleted — ruled 2026-11-18 (§ 6 item
+   19). The wizard no longer serves its files (§ 1 item 11) but its design is still in its
+   author's repo. The pane reads "This app was switched off after a year without use". On an
+   own app the action is Generate again, which opens the generate dialog for it. On a
+   collected app the action is Make my own copy (item 11), since the person cannot generate
+   someone else's app. The copy is made from the author's current design, which may be newer
+   than the version the person ran. A visitor on a public page sees the name and "couldn't load", as for
+   any pane (item 4 point 4). Not drawn. Rejected: the wizard building the app again by
+   itself when someone opens it, which depends on where apps are built, open in roadmap C12.
 
 Drawn in `mockups/ui-19-pane-errors.html` and ruled as drawn 2026-10-26: the pane note in
 cases 1, 2, 4 and 5, its twin on the public page, the banner, the "can't be reached" page and
@@ -2967,11 +3001,18 @@ provenance labeled (`big-picture.md` § 4.9, the canonical library); listing an 
    For an app not listed the tick reads "List in the library" and starts off. For an app
    already listed it reads "Keep listed in the library" and starts on, and the picture choice
    gains a fourth option, "keep the current picture", selected at the start, which leaves the
-   listing's picture as it is. Unticking it removes the listing at that Generate, the one way
-   a listing comes down. The dialog for a listed app is not drawn.
+   listing's picture as it is. Unticking it removes the listing at that Generate. The dialog for a listed app is not drawn.
+   Ruled 2026-11-18 (§ 6 item 19): a listing also comes down from the shelf. A listed app's
+   tile carries the line "Listed in the library" and a "Remove listing" link; an app not
+   listed shows neither. The link asks the inline confirm, Remove / Keep in one press with no
+   typed name, since the app can be listed again at the next Generate. Nothing in the dialog
+   says a listing can be removed there, so without the link an author who wanted one down
+   would not know where to go. Deleting the app takes its listing down in the same act (item 13 point 5). Listing an app
+   and changing its picture happen only at a Generate. Not drawn. Rejected: Generate as the only place; the link on the author's own
+   entry in the library as well, a second place to build and keep in step for an author who
+   sees the shelf whenever they arrange.
    The author neither uploads one nor replaces the wizard's. An entry with no picture shows its
-   name set on the panel background. Assumed, not ruled: the listing and its picture change
-   only at a Generate, there being no other place to change them. Rejected 2026-10-27: the
+   name set on the panel background. Rejected 2026-10-27: the
    wizard taking the picture from the author's page by itself, the 2026-10-16 ruling, since it
    put the author's data in the library by default; a standing choice carried across
    Generates, since a picture of the author's data is a consent given each time. Rejected for

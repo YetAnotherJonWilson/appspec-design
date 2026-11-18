@@ -224,7 +224,7 @@ const shows = `<section class="shows"><div class="box"><h2>Upcoming shows</h2><d
 /* the dead pane: the name, one sentence, at most one action */
 const dead = (name, why, action, quiet, mid) => `<section class="dead${quiet ? ' quiet' : ''}${mid ? ' mid' : ''}"><h2>${name}</h2><div class="why">${why}</div>${action ? `<span class="abtn">${action}</span>` : ''}</section>`;
 const CASE = {
-  '1': { why: 'The author removed this app.', action: 'Remove from your apps', say: 'the author withdrew Upcoming shows; a pinned version ends with it, since a pin points at the author\'s document; the one action takes item 13\'s path' },
+  '1': { why: 'The author removed this app.', action: 'Remove from your apps', say: 'the author deleted Upcoming shows and nobody opened it for 12 months, so the wizard stopped serving it; until then it kept running here; the one action takes item 13\'s path' },
   '2': { why: 'couldn\'t load', action: '', quiet: true, say: 'the version in the pool record itself fails to load; no action, since the person can do nothing about it; the page tries again on the next load' },
   '4': { why: 'This version asks for something the author no longer offers.', action: 'Follow the latest version', say: 'a pinned version asks a permission the author dropped since; the button flips the pin to follow and loads the latest, item 9 point 5 taking over if that asks more' },
   '5': { why: 'not connected', action: 'Reconnect', quiet: true, say: 'Maya revoked this one app at her server; it alone shows not connected, with Reconnect for it, and no banner' },

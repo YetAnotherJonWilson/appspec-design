@@ -254,6 +254,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-18 — § 6 item 16 ruled: on a phone the size switch starts at mobile; the manual workflow's drags work by touch, moving a tile also by taps; a slot's hover-only buttons show on tap
 - 2026-11-18 — § 6 item 17 ruled: a notice's sentences are written by the worker building it and listed at the merge; § 4 item 6 point 3 extended to cover them
 - 2026-11-18 — § 6 item 18 ruled: the personal page on a phone, five points as drawn; an app opened alone has no wizard's header at any width and is opened alone from the dashboard only, reversing "the switch always shows" for that screen
+- 2026-11-18 — § 6 item 19 ruled: listing an app and choosing its picture happen only at a Generate; a listing can also be removed from the app's tile on the shelf; a deleted app keeps running for the people who collected it, reversing § 7 item 15 case 1; the wizard stops serving any app unopened for 12 months
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9245,3 +9246,64 @@ entry under § 6's entries; Appendix B's rows for § 7 items 2 and 14. Data side
 the shelf is shrunk is not stored. Mockup: `ui-16` phone 4 redrawn with no header and its
 notes brought up to date. Not drawn: a desktop app opened alone without the header; the
 shelf shrunk to a strip.
+
+## 2026-11-18 (fifth) — § 6 item 19 ruled: a listing can be removed from the app's tile; a deleted app keeps running for its collectors; hosting ends after 12 months unopened
+
+§ 7 item 17 point 1 assumed, without a ruling, that a library listing and its picture change
+only at a Generate. Three choices were put: confirm that; add a way to remove a listing
+without a Generate; allow removal and picture changes both outside a Generate.
+
+The user chose the second unless an author had an obvious way to know that a Generate removes
+a listing, since otherwise someone wanting a listing down would feel stuck. There is none:
+the "Keep listed in the library" tick shows only inside the generate dialog, and nothing on
+the dashboard or in the library points to it.
+
+Ruled: a listed app's tile on the shelf carries the line "Listed in the library" and a
+"Remove listing" link, with the inline confirm, Remove / Keep, one press and no typed name,
+the app being listable again at the next Generate. Listing an app and changing its picture
+stay in the generate dialog. Rejected: the link on the author's own entry in the library as
+well; the user leaned to the tile alone and asked what both would cost, which was a new state
+of the entry to rule and draw at two widths, a second confirm, and two places to keep in step.
+
+Written into § 6 item 19; § 7 item 17 point 1 and item 6; § 1 items 3 and 11. Data side,
+listed at roadmap C11: a removal made with no Generate running, and whether an app is listed,
+read to draw its tile. Not drawn: the tile's line and link, and the confirm.
+
+The user then asked what happens to a listing when its author deletes the app, and from there
+what happens to the people who collected it. As ruled 2026-10-15 (§ 7 item 15 case 1) the app
+stopped for them: "A pinned version ends with the app", and "The wizard stops serving the
+bundle everywhere ... keeping bundles that someone pinned would be a hosting promise for
+roadmap C12 if it ever comes up." The user's view: the author offered the app freely, people
+may have come to depend on it, and it should keep working for them.
+
+Three shapes were weighed and turned down. Serving a deleted app with no end date: the user
+would not make that promise. "Keep it as my own", each collector building a copy from a
+design saved in their own repo: no hosting promise, but a hundred collectors make a hundred
+apps with no shared successor. One build kept from the first person's press: the user's
+idea, which ends the hundred copies but leaves files with no owner, and makes the button
+pointless. The user then observed that the wizard already has the same problem with an author
+who deploys an app and never signs in again, and nothing in the spec ended that hosting.
+
+Ruled: one rule for every app the wizard hosts, it stops serving an app's files once nobody
+has opened the app for 12 months. An author's delete removes the app from their shelf, pages,
+repo and address and takes its listing down; the people who collected it notice nothing and
+keep it until it goes unopened for 12 months. A collector who comes back after that sees "The
+author removed this app" with no way to restore it, which the user accepted: their records
+are still in their repo, and they have lost only someone else's app they had not used in a
+year. An app its author walked away from is dropped the same way and served again at the
+author's next Generate.
+
+Written into § 6 item 19; § 1 item 11; § 7 item 13 point 5, item 15 case 1 and item 17 point
+1, and item 10's sentence on a pin. Mockup: `ui-19` case 1's note brought up to date. Data side, listed at roadmap C12: the date each app was last opened, the 12 months, and a
+deleted app's bundle and permission file still served to the pages that collected it.
+
+Two points this left open were ruled the same day. "Make my own copy" on a collected app
+whose author deleted it: the design lived only in the author's repo, so there was nothing to
+copy; the user ruled that the wizard keeps the design beside the built files for the same 12
+months, so the option works for as long as the app does. Rejected: removing the option for
+such an app. An app switched off after 12 months and not deleted: the pane reads "This app
+was switched off after a year without use"; the action is Generate again on an own app and
+Make my own copy on a collected one; a visitor sees the name and "couldn't load". Rejected:
+the wizard building it again by itself when opened, which depends on roadmap C12. Written
+into § 7 item 15 cases 1 and 8, § 1 item 11 and § 6 item 19; the design kept beside the files
+added to roadmap C12's list. Not drawn: case 8's pane.

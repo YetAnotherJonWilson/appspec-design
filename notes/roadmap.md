@@ -575,7 +575,8 @@ added here the same day, and an entry leaves when `schema/v0.md` or the lexicon 
 - The library's listing of an app: whether it is listed and which picture, chosen at each
   Generate (none, the wizard's empty render, or one with the author's data, 2026-10-27; or
   the current one kept, 2026-11-13); the listing's removal when its author unticks it at a
-  Generate (2026-11-13); the
+  Generate (2026-11-13) or presses "Remove listing" on the app's tile, a removal made with no
+  Generate running, or deletes the app (2026-11-18); whether an app is listed, read to draw its tile; the
   picture itself and when it was made, the wizard's remade at each Generate, the author's taken
   at the Generate that chose it; the listing date, which orders the list; and the search index
   over the name, the author's name and handle, the AppSpec's `app.description` and the
@@ -633,7 +634,9 @@ publish, build, deploy and listing, each safe to repeat, taking the AppSpec plus
 calls returned, with the build returning a reference to its output; it holds no run state, the
 UI sequencing the steps and keeping their results; the breaking-records comparison is a pure
 function over two AppSpecs that the UI runs in the browser, its rules this item's. This item owns
-where the bundle is hosted so the dashboard loads it. A deployed app's address is `/apps/{handle}/{app}` under the wizard's origin (`builder/ui-spec.md`
+where the bundle is hosted so the dashboard loads it. Ruled for the hosting (`builder/ui-spec.md` § 6 item 19, 2026-11-18): each app's files
+carry the date the app was last opened and stop being served 12 months after it, the next Generate serving them again; an app its author
+deleted stops at its own address at once, while its bundle and its permission file go on being served to the pages that collected it, under the same 12 months, its design kept beside them for that time so a copy can still be made. A deployed app's address is `/apps/{handle}/{app}` under the wizard's origin (`builder/ui-spec.md`
 § 7 item 5 point 1; the strategy agrees since 2026-11-15). Open here, not in the UI spec: where the generator runs (in the browser as the old one
 did, or a service); what the deploy service is and what it costs (strategy `big-picture.md`
 § 4.10 hosting); what "breaks existing records" means precisely; whether the GitHub export
