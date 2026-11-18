@@ -56,6 +56,23 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-18 — § 6 item 15 amended; items 16 and 17 ruled
+
+Three changes to `builder/ui-spec.md` § 6, each committed on its own with an entry in
+`notes/decisions.md`. Item 15 amended: the made-up part of an unpublished data type's name
+is sixteen random lowercase letters and digits, the first a letter, in place of words, with
+no check for a match; roadmap C4's line updated. Item 16: on a phone the size switch starts
+at mobile; the manual workflow's drags work by touch; moving a component tile can also be
+done by taps alone; a slot's × and small "+ row" show when the slot is tapped. Item 17: a
+notice's sentences are written by the worker building it and listed at the merge, with § 4
+item 6 point 3 extended to name them.
+
+New mockup for item 16: `mockups/ui-26-phone-slot-controls.html`, phone B (on tap) ruled,
+phone A (always shown) rejected; listed in Appendix B. Not drawn: moving a tile by taps.
+Item 16 was kept to what it named: stretching a new column and pulling the lock band's
+edges stay drags, and other hover-only things on a phone, such as the × on an answer, are
+not ruled. No Red queued or promoted; no example run. Next: § 6 item 18.
+
 ### 2026-11-17 (second) — § 6 items 12 to 15 ruled
 
 Four items of `builder/ui-spec.md` § 6, each committed on its own with an entry in
