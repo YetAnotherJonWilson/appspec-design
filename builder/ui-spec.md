@@ -438,8 +438,8 @@ elements; none adds an element of its own. Drawn, for the two new elements, in
 
 Rejected: a message that flashes and vanishes (item 10's rejection, held for every case); a
 leave-page dialog of the wizard's own; the workspace opening empty on an app that cannot be
-opened. Assumed, not ruled: publishing a lexicon a second time is harmless, so Retry may repeat
-a step. Ruled 2026-11-18 (§ 6 item 17): the sentences of each notice are written by the worker
+opened. Ruled 2026-11-19 (§ 6 item 20): publishing a lexicon a second time is harmless, so
+Retry may repeat a step, as long as the publish route is built as § 2 item 4 requires. Ruled 2026-11-18 (§ 6 item 17): the sentences of each notice are written by the worker
 building it, under § 4 item 6 point 3, in the style of the spec's text and listed for the user
 at the merge. The words this item and items 10 and 21 already give stand as written, and a
 reason that comes back from the engine or a service is shown as returned. Rejected: every
@@ -782,7 +782,10 @@ decide its parts.
    checks each name against the temporary pattern, signs in to one repository the wizard owns
    with an app password held as a worker secret, writes each schema record there, creates a DNS
    text record per username so the name resolves as a lexicon authority, best effort, and takes
-   at most 50 names a request; that model carries, and so do § 1 item 11's publishing as part of
+   at most 50 names a request. Required of the new route, ruled 2026-11-19 (§ 6 item 20), so
+   that sending the same lexicons again is harmless: each schema record is written with
+   `putRecord`, never `createRecord`, and the DNS text record is added only when none is
+   there, as the old route does; that model carries, and so do § 1 item 11's publishing as part of
    generating, § 1 item 13's failures and § 2 item 11's temporary name. The domain changes to
    the wizard's current one, `starting.place`, per the May 2026 strategy note, so a person's type
    is named `place.starting.<handle, labels reversed>.temp.<name>` (the segments ruled under
@@ -1343,7 +1346,7 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    permission, place on the dashboard, deploy, download, listing. The UI runs the sequence and
    makes one call to the generator per step that is the generator's, publish, build, deploy
    and listing; each call takes the finished AppSpec plus what earlier steps returned, and
-   each is safe to repeat. The other three are the UI's own: permission is § 7 item 9's
+   each is safe to repeat (publish by § 6 item 20's two requirements). The other three are the UI's own: permission is § 7 item 9's
    consent popup, which no service could open, and sits after build because it needs the
    app's client-metadata document, which the build writes; placing on the dashboard is the
    UI writing § 7 item 7's arrangement record to point at the app; the download is the UI
@@ -1899,7 +1902,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18; item 20 2026-11-19)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1981,6 +1984,12 @@ Assumed, not ruled:
 Assumed about the server, not verified; each needs a check, or a ruling that holds either way:
 
 20. Publishing a lexicon a second time is harmless, so Retry may repeat a step (§ 1 item 13).
+    Ruled 2026-11-19: it holds as long as the publish route writes each schema record with
+    `putRecord`, the call that creates or replaces, never `createRecord`, which refuses a
+    record already there and would fail every Retry after a partly finished publish; and as
+    long as it adds the DNS text record only when none is there. Both are now requirements
+    on the route (§ 2 item 4). The old builder's route does both; the new one is not yet
+    written. Not tested against a live server.
 21. Whether the server shows the full consent screen again for an app it granted before
     (§ 7 item 9; item 15 point 5 depends on it).
 22. A signed-in request to a Space route tells whether a PDS holds Spaces (§ 7 item 12).

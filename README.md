@@ -10,10 +10,10 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-18._
+_Updated 2026-11-19._
 
-**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 20
-(publishing a lexicon a second time is harmless, so Retry may repeat a step); items 1 to 19 of twenty-five
+**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 21
+(whether the server shows the full consent screen again for an app it granted before); items 1 to 20 of twenty-five
 are ruled. After § 6: Appendices A and B
 and the spec's stale "Where we are" paragraph, each needing its checklist agreed first. Then
 the user picks between roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow

@@ -255,6 +255,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-18 — § 6 item 17 ruled: a notice's sentences are written by the worker building it and listed at the merge; § 4 item 6 point 3 extended to cover them
 - 2026-11-18 — § 6 item 18 ruled: the personal page on a phone, five points as drawn; an app opened alone has no wizard's header at any width and is opened alone from the dashboard only, reversing "the switch always shows" for that screen
 - 2026-11-18 — § 6 item 19 ruled: listing an app and choosing its picture happen only at a Generate; a listing can also be removed from the app's tile on the shelf; a deleted app keeps running for the people who collected it, reversing § 7 item 15 case 1; the wizard stops serving any app unopened for 12 months
+- 2026-11-19 — § 6 item 20 ruled: publishing a lexicon a second time is harmless as long as the publish route uses `putRecord` and adds the DNS text record only when none is there; both made requirements on the route
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9307,3 +9308,28 @@ Make my own copy on a collected one; a visitor sees the name and "couldn't load"
 the wizard building it again by itself when opened, which depends on roadmap C12. Written
 into § 7 item 15 cases 1 and 8, § 1 item 11 and § 6 item 19; the design kept beside the files
 added to roadmap C12's list. Not drawn: case 8's pane.
+
+## 2026-11-19 — § 6 item 20 ruled: publishing a lexicon twice is harmless as long as the route uses `putRecord`
+
+§ 1 item 13 assumed, without a check, that publishing a lexicon a second time is harmless, so
+that Retry in the generate dialog may repeat the publish step.
+
+Publishing has two parts: a schema record written to the repo the wizard owns, and a DNS text
+record that makes the name resolve to that repo. Retry repeats both. For the record the
+server has two calls. `putRecord` creates or replaces, so the same lexicon sent twice leaves
+the same record. `createRecord` refuses a record already there: after a publish that wrote
+two lexicons of three and then failed, every Retry would be refused on the first two and the
+person could never finish. Nothing would be damaged; Retry would just never succeed. The old
+builder's route uses `putRecord`, and looks for the DNS record before adding one.
+
+The first wording offered was "the assumption holds because the route uses `putRecord`". The
+user corrected it: the new wizard's route is not written yet, so the assumption holds as long
+as `putRecord` is used, not because it is.
+
+Ruled: the assumption holds as long as the publish route writes each schema record with
+`putRecord`, never `createRecord`, and adds the DNS text record only when none is there. Both
+are requirements on the new route. Not tested against a live server; the finding rests on
+the protocol's two calls and the old builder's code and spec.
+
+Written into § 6 item 20; § 1 item 13; § 2 item 4; § 3 item 7's sentence on steps being safe
+to repeat. No data side and no mockup.
