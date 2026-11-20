@@ -56,6 +56,30 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-19 (third) — § 6 item 23 ruled: revoking from the browser, the consent screen forced at a collection, an app's address made from its own id, the signing route's check; the live-server test made a blocker
+
+`builder/ui-spec.md` § 6 item 23, the assumption that a person's server offers a revocation
+call the page can make from the browser. Found in the reference server's code, nothing tested
+against a live server: it does, from a page at any address, taking effect at once; it needs
+the app's signed proof, so the wizard's server signs for it as for a renewal; and the server
+answers "ok" whether or not it revoked anything. Also found: revoking does not erase the
+person's earlier approval of the app, so a removed app collected again would get no consent
+screen. Ruled: the page revokes as § 7 item 13 point 3 says, and a collection asks for the
+screen with `prompt=consent`.
+
+Three further rulings were folded into item 23 at the user's word, each a case the first
+left open. An app made under a deleted app's name: the address of an app's permission file
+and dashboard files is made from an id unique to the app, never its name, which also keeps
+it from overwriting files a deleted app still serves to the people who collected it. How the
+wizard's server checks who asks it to sign, unruled since § 6 item 21 and on no worked list:
+as the publish route does, by a short-lived token from the person's own server, signing only
+for use at that person's server. What makes sure the owed test runs before tasks are
+drafted: it is now in the *Blocked on* lines of roadmap C4, C11 and C12 and placed straight
+after § 6 in the README's next action.
+
+Full text: `notes/decisions.md` § 2026-11-19 (fourth). Data side on roadmap C11's list (the
+app's id) and C12. No mockup changes. Next: § 6 item 24.
+
 ### 2026-11-19 (second) — § 6 item 22 ruled: an app tells whether a server has Spaces from the permissions it was given; the Spaces note re-read
 
 `builder/ui-spec.md` § 6 item 22, the assumption that one signed-in request to a Space route
