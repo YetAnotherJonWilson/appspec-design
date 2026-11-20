@@ -636,7 +636,9 @@ UI sequencing the steps and keeping their results; the breaking-records comparis
 function over two AppSpecs that the UI runs in the browser, its rules this item's. This item owns
 where the bundle is hosted so the dashboard loads it. Ruled for the hosting (`builder/ui-spec.md` § 6 item 19, 2026-11-18): each app's files
 carry the date the app was last opened and stop being served 12 months after it, the next Generate serving them again; an app its author
-deleted stops at its own address at once, while its bundle and its permission file go on being served to the pages that collected it, under the same 12 months, its design kept beside them for that time so a copy can still be made. A deployed app's address is `/apps/{handle}/{app}` under the wizard's origin (`builder/ui-spec.md`
+deleted stops at its own address at once, while its bundle and its permission file go on being served to the pages that collected it, under the same 12 months, its design kept beside them for that time so a copy can still be made. Ruled for the apps' permission files (`builder/ui-spec.md` § 6 item 21, 2026-11-19): each
+names the public half of a key whose private half the wizard's server holds, and the server gains a route that signs the short proof an app
+needs each time it connects or renews; a small test against a real server confirms this before tasks are drafted. A deployed app's address is `/apps/{handle}/{app}` under the wizard's origin (`builder/ui-spec.md`
 § 7 item 5 point 1; the strategy agrees since 2026-11-15). Open here, not in the UI spec: where the generator runs (in the browser as the old one
 did, or a service); what the deploy service is and what it costs (strategy `big-picture.md`
 § 4.10 hosting); what "breaks existing records" means precisely; whether the GitHub export

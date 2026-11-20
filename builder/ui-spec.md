@@ -1319,6 +1319,11 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    segment; the DID as the segment, stable but ugly in a name a person sees.
    _The client-metadata route._ The worker's, as § 7 item 9 rules; the PDS fetches it, not the
    UI.
+   _The signing route._ Ruled 2026-11-19 (§ 6 item 21): the worker holds the private half of
+   the dashboard apps' key as a secret and signs the short proof an app needs each time it
+   connects or renews. It signs only for the wizard's own page and a signed-in person, since
+   a proof given to anyone protects nothing; how it checks that is not ruled. It holds no
+   connection and carries none of the apps' traffic.
    _Fixtures._ The engine's stay its test fixtures. The UI's lookups are real from the first
    version, each behind a small interface so its tests can substitute fixtures.
    _Failure._ Each lookup's failure shows in its card with Retry, publishing's in the generate
@@ -1902,7 +1907,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18; item 20 2026-11-19)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18; items 20 and 21 2026-11-19)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -1992,6 +1997,22 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     written. Not tested against a live server.
 21. Whether the server shows the full consent screen again for an app it granted before
     (§ 7 item 9; item 15 point 5 depends on it).
+    Ruled 2026-11-19: it depends on the kind of app, so the kind is ruled. Found in the
+    reference server's code and the protocol's spec: for a browser-only app, one with no key
+    of its own, the server shows the consent screen on every request and ends the connection
+    after two weeks however much it is used. For an app that proves itself with a key, the
+    server skips the screen when the person approved the same permissions before and signed
+    in to the server in that browser within 7 days, the approval being kept per account, and
+    the connection lasts up to two years if renewed at least every three months. The
+    dashboard's apps are the keyed kind, built the light way: the browser keeps each app's
+    connection, and the wizard's server only signs the short proof that a request comes from
+    that app (§ 7 item 9 point 1; § 3 item 6). To be confirmed by a small test against a
+    real server before tasks are drafted: that the server accepts a proof made this way,
+    that an approved app reconnects with no screen to answer, and whether reconnecting needs
+    a window at all. Rejected: browser-only apps, which would mean the reconnect banner and
+    a popup per app every two weeks; the wizard's server holding every person's connections
+    and carrying the apps' traffic. Left as they are: the wizard's own sign-in, and a
+    deployed app's copy at its own address.
 22. A signed-in request to a Space route tells whether a PDS holds Spaces (§ 7 item 12).
 23. The server offers a revocation call the page can make from the browser (§ 7 item 13
     point 3).
@@ -2655,7 +2676,12 @@ points gone over one by one:
    the app is generated: the app's name as the client name, its permissions as the wizard words
    them from the AppSpec, the same words the library entry shows under "What it will ask for".
    The page holds one connection per app, kept in the browser and renewed quietly, and hands each
-   pane its own. Applies to the person's own apps as to collected ones. Rejected: one file for the
+   pane its own. Ruled 2026-11-19 (§ 6 item 21): each app proves itself to the server with a
+   key, so the server does not ask again for a permission already given and a connection
+   lasts up to two years, where a browser-only app's would end after two weeks. The file
+   names the public half of the key; the wizard's server holds the private half and signs a
+   short proof each time an app connects or renews (§ 3 item 6), and the connection itself
+   stays in the browser. Applies to the person's own apps as to collected ones. Rejected: one file for the
    whole page that lists every app in the library, so that collecting widens a single connection
    and every pane runs with every collected app's permissions; and the wildcard grant, which the
    login precedent refuses (`big-picture.md` § 4.9 *Login*). An app that is also deployed has a
@@ -2689,8 +2715,9 @@ points gone over one by one:
    runs with the grant it has until then. A pinned app does not change, so it never meets this.
 
 A connection lost later, on a new device, after a cleared browser, or revoked at the server, is
-ruled in item 15 case 5. Assumed, not verified: whether the server shows the full consent screen again for an
-app it has granted before, or only confirms the earlier grant.
+ruled in item 15 case 5. Ruled 2026-11-19 (§ 6 item 21): the apps proving themselves with a
+key (point 1), the server confirms an earlier grant without its screen when the person signed
+in to it in that browser within 7 days.
 
 **10. Versions: follow by default, the pin switch — ruled.** A collected app follows its author's
 later versions. Beside each collected app a switch, "stay on this version", pins it to the
@@ -2923,9 +2950,11 @@ over one by one:
    would overstate what the app does. Assumed, not verified: whether the server refuses the
    whole grant or only the undeclared part; the note is the same either way.
 5. A connection lost — ruled 2026-10-15. On a new device or after a cleared browser, sign-in
-   restores the page's own connection and the page then tries each app's quietly. If the
-   server re-issues an approved grant without its screen (item 9's open assumption), nothing
-   shows. If it needs its screen, a banner (§ 1 item 21) reads "Your apps need to reconnect on
+   restores the page's own connection and the page then tries each app's quietly. The
+   server re-issues an approved grant without its screen, the apps proving themselves with a
+   key (item 9 point 1), and there is nothing to answer; whether reconnecting needs a window
+   that opens and closes by itself is for § 6 item 21's test. If the server does ask for a
+   screen, its own sign-in in that browser being more than 7 days old, a banner (§ 1 item 21) reads "Your apps need to reconnect on
    this device" with one button, Reconnect, which opens each app's consent popup in turn, and
    the panes show "not connected" with no action of their own until their turn. One app revoked
    at the server shows "not connected" on its pane alone, with Reconnect for that app, and no

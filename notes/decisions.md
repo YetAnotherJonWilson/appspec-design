@@ -256,6 +256,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-18 — § 6 item 18 ruled: the personal page on a phone, five points as drawn; an app opened alone has no wizard's header at any width and is opened alone from the dashboard only, reversing "the switch always shows" for that screen
 - 2026-11-18 — § 6 item 19 ruled: listing an app and choosing its picture happen only at a Generate; a listing can also be removed from the app's tile on the shelf; a deleted app keeps running for the people who collected it, reversing § 7 item 15 case 1; the wizard stops serving any app unopened for 12 months
 - 2026-11-19 — § 6 item 20 ruled: publishing a lexicon a second time is harmless as long as the publish route uses `putRecord` and adds the DNS text record only when none is there; both made requirements on the route
+- 2026-11-19 — § 6 item 21 ruled: the dashboard's apps prove themselves to the server with a key, the wizard's server signing and the browser keeping the connection; an approved app is then not asked again and its connection lasts up to two years; a test against a real server is owed before tasks are drafted
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9333,3 +9334,58 @@ the protocol's two calls and the old builder's code and spec.
 
 Written into § 6 item 20; § 1 item 13; § 2 item 4; § 3 item 7's sentence on steps being safe
 to repeat. No data side and no mockup.
+
+## 2026-11-19 (second) — § 6 item 21 ruled: the dashboard's apps prove themselves with a key
+
+§ 7 item 9 assumed nothing about what the server does when an app it approved before asks
+again, on a new device or after a cleared browser: show its consent screen again, or quietly
+say yes. § 7 item 15 case 5 was written both ways.
+
+Found, in the code of Bluesky's server software (`packages/oauth/oauth-provider` on `main`,
+read 2026-11-19) and the protocol's OAuth spec: it depends on the kind of app.
+
+- A browser-only app, one with no key of its own (`token_endpoint_auth_method: none`, what
+  the old builder generates). The server forces the consent screen on every request and
+  refuses a request to skip it, "to avoid unauthenticated clients from being able to silently
+  re-authenticate users". Its connection ends after two weeks however much it is used. A
+  server's operator can mark chosen apps as trusted to lift this; the wizard cannot count on
+  that.
+- An app that proves itself with a key (`private_key_jwt`). The server skips the screen when
+  the person approved the same permissions before and signed in to the server in that browser
+  within 7 days; the approval is stored per account, so it holds on a new device. Its
+  connection lasts up to two years, if renewed at least every three months.
+
+So with browser-only apps a person with six apps on the dashboard would get the reconnect
+banner and six popups every two weeks, and § 7 item 9 point 1's "renewed quietly" would hold
+for two weeks at most.
+
+The first proposal was to rule the finding as item 21 and open a new item for the kind of
+app. The user asked how facts could answer an either-or question; they do not until the kind
+is chosen, so the user had the kind ruled here instead, and chose the keyed kind provided it
+was possible and not too hard.
+
+Two ways to build it were put. Light: the browser keeps each app's connection as before and
+the wizard's server only signs a short proof, that a request comes from that app, each time
+an app connects or renews; one route, one key, the public half named in each app's file.
+Heavy: the wizard's server holds every person's connection to every app and carries the
+apps' traffic; the documented way, but far more to build and run, and the wizard would hold
+access to people's data. Cautions given on the light way: Bluesky describes it as a proposal
+(June 2025, "client assertion backend"); it should work with today's servers, since the
+server checks only the signature, but no ready library was found and nothing was tested; and
+the wizard's server must sign only for its own page and a signed-in person.
+
+Ruled: the dashboard's apps are the keyed kind, built the light way, to be confirmed by a
+small test against a real server before tasks are drafted. Rejected: browser-only apps; the
+heavy way. Raised and left as they are, at the user's word: the wizard's own sign-in, which
+is browser-only in the old builder and so has the two-week limit, and a deployed app's copy
+at its own address.
+
+The test is to show: that the server accepts a proof signed by the wizard's server while the
+browser holds the connection; that an approved app reconnects with no screen to answer; and
+whether reconnecting needs a window that opens and closes by itself. Not ruled: how the
+wizard's server checks who is asking it to sign.
+
+Written into § 6 item 21; § 7 item 9 point 1 and its closing paragraph; § 7 item 15 case 5;
+§ 3 item 6, a signing route. Data side, listed at roadmap C12: the key, its public half in
+each app's permission file, and the route. The test is named in the README's next action.
+No mockup changes: the first consent at Collect and at Generate shows as drawn.
