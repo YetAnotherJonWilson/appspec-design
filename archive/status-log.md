@@ -56,6 +56,31 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-19 (second) — § 6 item 22 ruled: an app tells whether a server has Spaces from the permissions it was given; the Spaces note re-read
+
+`builder/ui-spec.md` § 6 item 22, the assumption that one signed-in request to a Space route
+tells whether a person's server runs Spaces. Found in the reference server's code, nothing
+tested with a signed-in account: the request does not settle it, both kinds of server refusing
+it with a "missing permission" error unless the Spaces permission was already given; sign-in
+does, a server without Spaces dropping that permission without an error and reporting the list
+it gave. A missing permission has two causes the list cannot tell apart, no Spaces on the
+server or the person turning the permission off on the consent screen. Three options were
+put: the list only, with one reason shown for both causes; the list plus the request, to tell
+the causes apart by an error's wording; the request alone. The user chose the first.
+
+`notes/atproto-spaces.md` was re-read against today's code at the user's word: the routes for
+creating and managing a Space were renamed since August, and the note gained a section on
+telling whether a server has Spaces. Roadmap C6 quoted the old route names and was brought up
+to date, with the ruling's data side.
+
+The user asked how and when the live check would be done. Proposed, not ruled: once, after
+§ 6 items 23 and 24, before the first tasks are drafted; a throwaway test page outside the
+product repo, the user signing in by hand on an ordinary server and on the Spaces test
+server; it needs a public https address, one signing route for item 21, and probably a domain
+whose DNS the user controls.
+
+Next: § 6 item 23, not yet put.
+
 ### 2026-11-19 — § 6 items 20 and 21 ruled; the dashboard's apps prove themselves with a key; a test against a real server is owed
 
 `builder/ui-spec.md` § 6 item 20, the assumption that publishing a lexicon a second time is
