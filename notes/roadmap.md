@@ -134,7 +134,11 @@ guided/incremental rebuild process; C4 is about getting a working implementation
 
 **Blocked on:** nothing — step 4 completed 2026-08-28 (#22 emitted through the driver); step 5
 (the browser UI) is being specified with the user in `builder/ui-spec.md` (begun 2026-09-12);
-tasks are drafted from its settled sections only.
+tasks are drafted from its settled sections only. No task of step 5 is drafted before the test
+against real servers that `builder/ui-spec.md` § 6 items 21 to 23 owe has run (the user,
+2026-11-19); each item names its checks. The test needs the user: a public address a person's
+server can fetch an app's permission file and key from, and a throwaway account on a server
+with Spaces and on one without.
 
 **What the flow, the schema and the engine must gain from § 3's rulings** (opened 2026-11-07;
 worked in the order § 5 item 10 rules: items 8 and 2 before the first path, each other item
@@ -471,7 +475,8 @@ side by side every pane is phone-width at any window width, about 380, 220 and 2
 **Blocked on:** C4 step 5 (the browser UI), which the page ships with, in the same version as the
 builder (the user, 2026-09-28); C9 for the layout of the
 panes on both pages; the read-side runtime (`big-picture.md` § 4.9) and the hosting offering (§ 4.10) for
-anything past static apps; C6 for private data on the page.
+anything past static apps; C6 for private data on the page; for any task, the test against real
+servers named in C4's *Blocked on*.
 
 After signing in a person lands on their personal page, and the builder is a tool opened from it
 for one app at a time (the user's ruling, 2026-09-27; the screens are `builder/ui-spec.md` § 7).
@@ -587,6 +592,9 @@ added here the same day, and an entry leaves when `schema/v0.md` or the lexicon 
   over the name, the author's name and handle, the AppSpec's `app.description` and the
   permission sentences (§ 7 item 17, 2026-10-16). No collection count: a collection is a reference in the collector's own
   repo, so a count would mean gathering, held in `ui-spec.md` § 6.
+- An id unique to each app, from which the address of its permission file and of the files the
+  dashboard loads for it is made (§ 6 item 23, 2026-11-19). Its form and where it is kept are
+  not ruled; a collected app's pool entry must lead to it.
 - The "already shown" flag of the builder's tour, beside the three first-time notices' flags on
   the pool record, and the same flag kept in the browser for a person not signed in, moved to the
   repo on sign-in (§ 7 item 18, 2026-10-17).
@@ -594,7 +602,8 @@ added here the same day, and an entry leaves when `schema/v0.md` or the lexicon 
 ### C12. The generator and its deploy service: AppSpec → running app — `idea` (captured 2026-09-25, out of the item 11 ruling)
 
 **Blocked on:** C4 step 5 (the browser UI) far enough along to have a Generate button to put it
-behind; nothing for research or for reading what the old builder's generator does.
+behind; for any task, the test against real servers named in C4's *Blocked on*; nothing for
+research or for reading what the old builder's generator does.
 
 **Required before the first release** (`builder/ui-spec.md` § 4 item 2, 2026-11-09).
 
@@ -643,7 +652,7 @@ where the bundle is hosted so the dashboard loads it. Ruled for the hosting (`bu
 carry the date the app was last opened and stop being served 12 months after it, the next Generate serving them again; an app its author
 deleted stops at its own address at once, while its bundle and its permission file go on being served to the pages that collected it, under the same 12 months, its design kept beside them for that time so a copy can still be made. Ruled for the apps' permission files (`builder/ui-spec.md` § 6 item 21, 2026-11-19): each
 names the public half of a key whose private half the wizard's server holds, and the server gains a route that signs the short proof an app
-needs each time it connects or renews; a small test against a real server confirms this before tasks are drafted. A deployed app's address is `/apps/{handle}/{app}` under the wizard's origin (`builder/ui-spec.md`
+needs each time it connects or renews, and when its connection is revoked (§ 6 item 23, 2026-11-19); a small test against a real server confirms this before tasks are drafted. Ruled with item 23: the sign-in request a collection sends carries `prompt=consent`, a reconnection's does not; and the address of an app's permission file and of the files the dashboard loads for it is made from an id unique to the app, never from its name, the form of the id open; and the signing route checks its caller as the publish route does, by a short-lived token from the person's own server, signs only for use at that person's server, and the wizard's own sign-in gains the permission that token needs. A deployed app's address is `/apps/{handle}/{app}` under the wizard's origin (`builder/ui-spec.md`
 § 7 item 5 point 1; the strategy agrees since 2026-11-15). Open here, not in the UI spec: where the generator runs (in the browser as the old one
 did, or a service); what the deploy service is and what it costs (strategy `big-picture.md`
 § 4.10 hosting); what "breaks existing records" means precisely; whether the GitHub export

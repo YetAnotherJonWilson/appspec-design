@@ -1321,9 +1321,14 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    UI.
    _The signing route._ Ruled 2026-11-19 (§ 6 item 21): the worker holds the private half of
    the dashboard apps' key as a secret and signs the short proof an app needs each time it
-   connects or renews. It signs only for the wizard's own page and a signed-in person, since
-   a proof given to anyone protects nothing; how it checks that is not ruled. It holds no
-   connection and carries none of the apps' traffic.
+   connects or renews, and when its connection is revoked (§ 6 item 23). It signs only for a signed-in person, since a proof given to anyone
+   protects nothing, and checks that as the publish route does (ruled 2026-11-19, § 6 item
+   23): a short-lived token from the person's own server, addressed to the worker and naming
+   the signing method, checked against the signing key in the person's DID document, with the
+   audience, the method and the expiry. The wizard's own sign-in requests the permission that
+   token needs. The worker signs a proof only for use at that person's own server, found
+   from the same document, and accepts one token until it expires, an hour at most. It holds
+   no session and no connection, and carries none of the apps' traffic.
    _Fixtures._ The engine's stay its test fixtures. The UI's lookups are real from the first
    version, each behind a small interface so its tests can substitute fixtures.
    _Failure._ Each lookup's failure shows in its card with Retry, publishing's in the generate
@@ -1907,7 +1912,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18; items 20 to 22 2026-11-19)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18; items 20 to 23 2026-11-19)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -2032,6 +2037,36 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     the list then holds.
 23. The server offers a revocation call the page can make from the browser (§ 7 item 13
     point 3).
+    Ruled 2026-11-19: it does. Found in the reference server's code: the call,
+    `POST /oauth/revoke`, is accepted from a page at any address and ends the connection at
+    once. It must carry the same two proofs as a renewal, the browser's own and the app's,
+    so the wizard's server signs for a revocation as it does for a renewal (§ 3 item 6). The
+    server answers "ok" whether or not it revoked anything, so the page learns of a failure
+    only when the request does not arrive or is malformed; "forgets the connection anyway"
+    (§ 7 item 13 point 3) covers every case. Revoking does not make the server forget that
+    the person approved the app, which it keeps per account, so under item 21 a removed app
+    collected again would get no consent screen. A collection therefore asks the server to
+    show its screen whatever it remembers (`prompt=consent`); reconnecting an app already in
+    the pool does not (§ 7 item 13 point 4). Rejected: letting a re-collected app skip the
+    screen. Ruled with it: the address of an app's permission file, which is how the server
+    tells one app from another, and of the files the dashboard loads for it, is made from
+    an id unique to that app, never from its name (§ 7 item 9 point 1). An app made under a
+    deleted app's name is then new to the server, which shows its consent screen at
+    Generate unasked, and cannot overwrite the files a deleted app keeps for the people who
+    collected it (item 19). The form of the id is not ruled. Rejected: an address made from
+    the name, with Generate forcing the screen, which leaves the overwriting. Ruled with it
+    too: the signing route checks its caller as the publish route does (§ 3 item 6). The
+    browser asks the person's own server for a short-lived token addressed to the wizard's
+    server and naming the signing method, the wizard's server checks it against the
+    person's public key, and the wizard's own sign-in requests the permission that token
+    needs. The wizard's server signs a proof only for use at that person's own server,
+    which it finds from their identity, and the browser may reuse one token until it
+    expires, an hour at most. A signed proof alone opens nothing, since connecting,
+    renewing and revoking also need what stays in the person's browser; the check keeps
+    strangers from the key and ties each signature to a known person. While the wizard's
+    own sign-in has lapsed no app can connect, renew or be revoked. Not tested against a live server; to be confirmed in the test item 21 owes: that
+    the revocation works from the browser, that `prompt=consent` brings the screen back, and
+    that the person's server issues the signing route's token to the wizard's sign-in.
 24. Whether the server refuses a whole grant or only the undeclared part (§ 7 item 15
     point 4).
 
@@ -2689,14 +2724,18 @@ grant the asking client declared in advance in a small public file at the client
 points gone over one by one:
 
 1. The shape — ruled 2026-10-12. One such file per app, under the wizard's origin, written when
-   the app is generated: the app's name as the client name, its permissions as the wizard words
+   the app is generated, at an address made from an id unique to the app, never from its name,
+   as is the address of the files the dashboard loads for it (ruled 2026-11-19, § 6 item 23),
+   so an app made under a deleted app's name is a new app to the server and to the people who
+   collected the old one. The file holds the app's name as the client name, its permissions as the wizard words
    them from the AppSpec, the same words the library entry shows under "What it will ask for".
    The page holds one connection per app, kept in the browser and renewed quietly, and hands each
    pane its own. Ruled 2026-11-19 (§ 6 item 21): each app proves itself to the server with a
    key, so the server does not ask again for a permission already given and a connection
    lasts up to two years, where a browser-only app's would end after two weeks. The file
    names the public half of the key; the wizard's server holds the private half and signs a
-   short proof each time an app connects or renews (§ 3 item 6), and the connection itself
+   short proof each time an app connects or renews, and when its connection is revoked
+   (§ 3 item 6), and the connection itself
    stays in the browser. Applies to the person's own apps as to collected ones. Rejected: one file for the
    whole page that lists every app in the library, so that collecting widens a single connection
    and every pane runs with every collected app's permissions; and the wildcard grant, which the
@@ -2716,7 +2755,8 @@ points gone over one by one:
 3. How the consent screen is shown — ruled 2026-10-12. In a popup window opened from the press of
    Collect, on the server's own consent screen, which the server draws: the app's name as the
    heading, its permissions, Allow or Deny. No password, since the server knows the person from
-   sign-in. On a first collection the first-time notice (item 8) comes first, and its Collect
+   sign-in. A collection's request asks the server to show the screen even where it remembers
+   an earlier approval of the app (item 13 point 4). On a first collection the first-time notice (item 8) comes first, and its Collect
    opens the popup. The page stays in arrange mode underneath and the window closes on Allow; then the
    tile arrives at the front of the shelf's row as item 8 says. Sign-in itself stays a full-page
    trip (§ 1 item 2).
@@ -2837,11 +2877,15 @@ app, the sentence saying what goes and what stays. The points gone over one by o
    through. A grant that outlives the app would be a surprise the person could find only in
    their server's settings, after "What it will ask for" tied it to the app being on their page
    (items 8 and 9). An own app deleted from the shelf takes the same path, since it holds a
-   connection of its own (item 9 point 1). Assumed, not verified: that the server offers a
-   revocation call the page can make from the browser.
+   connection of its own (item 9 point 1). The server takes the revocation from the browser,
+   with a proof the wizard's server signs as for a renewal, and answers "ok" whether or not
+   it revoked anything (§ 6 item 23, ruled 2026-11-19; read in the reference server's code,
+   not tested against a live server).
 4. Collecting a removed app again — ruled 2026-10-14. A fresh collection: consent is asked
    again (point 3), the pin switch (item 10) is back at follow, and the app arrives on the
-   shelf unplaced. The person's records come back on their own, since the re-collected app
+   shelf unplaced. The server remembers an earlier approval even after a revocation, so every
+   collection asks it to show its consent screen regardless (`prompt=consent`; § 6 item 23,
+   ruled 2026-11-19). The person's records come back on their own, since the re-collected app
    reads the same collections. The removal confirm says so: "Removes Grocery list from your
    apps. Your records stay on your server; collect it again to see them." Rejected: keeping the
    removed pool entry aside so that re-collecting restores the pin setting and placements, a

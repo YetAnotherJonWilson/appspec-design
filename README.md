@@ -12,10 +12,10 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-19._
 
-**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 23
-(a revocation call the page can make); items 1 to 22 of twenty-five
-are ruled. Owed before any task is drafted: one test against real servers, for § 6 items 21
-(apps proving themselves with a key) and 22 (the Spaces permission dropped). After § 6: Appendices A and B
+**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 24
+(whether the server refuses a whole grant or only the undeclared part); items 1 to 23 of twenty-five
+are ruled. After § 6, in order: the test against real servers that § 6 items 21 to 23 owe,
+which blocks every task (roadmap C4's *Blocked on*); then Appendices A and B
 and the spec's stale "Where we are" paragraph, each needing its checklist agreed first. Then
 the user picks between roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow
 doc and schema lag § 3's rulings by design (roadmap C4's data-side list).

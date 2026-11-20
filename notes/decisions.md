@@ -258,6 +258,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-19 — § 6 item 20 ruled: publishing a lexicon a second time is harmless as long as the publish route uses `putRecord` and adds the DNS text record only when none is there; both made requirements on the route
 - 2026-11-19 — § 6 item 21 ruled: the dashboard's apps prove themselves to the server with a key, the wizard's server signing and the browser keeping the connection; an approved app is then not asked again and its connection lasts up to two years; a test against a real server is owed before tasks are drafted
 - 2026-11-19 (third) — § 6 item 22 ruled: an app tells whether a server has Spaces from the list of permissions it was given, not from a request to a Space route; one reason shown when the permission is missing; `notes/atproto-spaces.md` re-read against today's code
+- 2026-11-19 (fourth) — § 6 item 23 ruled: the server takes a revocation from the browser, signed for by the wizard's server like a renewal; revoking does not erase the person's earlier approval, so a collection asks for the consent screen with `prompt=consent`; an app's permission file and dashboard files sit at an address made from an id unique to the app, never from its name; the signing route checks its caller as the publish route does and signs only for use at that person's own server
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9441,3 +9442,89 @@ Written into § 6 item 22; § 7 item 12's second and third points; § 7 item 15 
 sentence. Data side, at roadmap C6 steps 2 to 4 and its prerequisites: the permission the
 app requests, the reading of the list, and the current calls. No mockup changes: no screen
 draws the refusal.
+
+## 2026-11-19 (fourth) — § 6 item 23 ruled: the page can revoke from the browser, and a collection forces the consent screen
+
+§ 7 item 13 point 3 has the page ask the person's server to revoke an app's connection when
+the app leaves the pool, and assumed the server offers a call a page can make from the
+browser. The assumption was never checked.
+
+Found, in the code of Bluesky's server software (`packages/oauth/oauth-provider` and
+`packages/pds` on `main`, commit `d9cdc54`, read 2026-11-19; nothing tested against a live
+server):
+
+- The call exists and a browser can make it. `POST /oauth/revoke` answers a page at any
+  address (`Access-Control-Allow-Origin: *`, with the `Content-Type` and `DPoP` headers
+  allowed).
+- It needs the app's proof. The server checks who is asking the same way as for a renewal:
+  the browser's own proof, and, for an app that proves itself with a key (§ 6 item 21), a
+  proof signed with that key. So the page asks the wizard's server for a signature, then
+  sends the revocation itself.
+- It takes effect at once. The server deletes the stored connection, and the PDS checks
+  every request against its stored connections (`accessTokenMode: stateful`).
+- Failure is mostly invisible. The route answers 200 with an empty body even when the
+  revocation was refused inside (wrong app, bad signature, unknown token), as the OAuth
+  revocation standard asks. Only a malformed request or a bad browser proof comes back as an
+  error.
+- Revoking does not erase the approval. The record that a person approved an app with given
+  permissions is kept per account in its own table and is deleted only when the account is
+  deactivated with its credentials. So under § 6 item 21 a removed app collected again would
+  be confirmed without the consent screen, if the person signed in to the server in that
+  browser within 7 days; § 7 item 13 point 4 says consent is asked again.
+- An app can force the screen: a sign-in request carrying `prompt=consent` gets the consent
+  screen whatever the server remembers.
+
+Put to the user: rule it so, or let a re-collected app skip the screen.
+
+Ruled: the assumption holds and the page revokes as § 7 item 13 point 3 says, the wizard's
+server signing for it; a collection sends `prompt=consent` so § 7 item 13 point 4 stays
+true, and reconnecting an app already in the pool does not send it; the test § 6 item 21
+owes gains two checks, that the revocation works from the browser and that `prompt=consent`
+brings the screen back. Rejected: a re-collected app skipping the screen.
+
+Raised after the ruling, as a case it did not cover: a person who deletes their own
+app and later generates one under the same name. Whether the server takes the new app for
+the old one depends on the address of the app's permission file, which is how the server
+tells apps apart and which § 7 item 9 point 1 had not fixed. Made from the name, the address
+would be the same, the server could skip the consent screen at Generate, and the new app
+would overwrite the files § 6 item 19 keeps serving for 12 months to the people who collected
+the deleted one. Two options were put. A: the address is made from an id unique to the app.
+B: keep a name-based address and have Generate send `prompt=consent` for an app not yet in
+the pool, which leaves the overwriting.
+
+Ruled, into item 23: A. The address of an app's permission file, and of the files the
+dashboard loads for it, is made from an id unique to that app, never from its name. The form
+of the id is not ruled. Rejected: B. The deployed copy's address, `/apps/{handle}/{app}`,
+stays as it is: deleting an app stops that address at once, and that copy is browser-only
+(§ 6 item 21), so the server shows it the consent screen every time.
+
+Raised next: how the wizard's server checks who is asking it to sign, left unruled under
+§ 6 item 21 and noted on no list that is worked. The user had it ruled here rather than
+made an item of its own.
+
+Found, in the same code (`com.atproto.server.getServiceAuth` in `packages/pds`): the publish
+route's check (§ 3 item 6) fits. A person's server issues a short-lived token addressed to
+another service and naming one method, to an app whose sign-in was granted a permission for
+that method and that service; a token naming a method may last up to an hour.
+
+Ruled, into item 23: the signing route checks its caller as the publish route does, with a
+token from the person's own server naming the signing method, the wizard's own sign-in
+requesting the permission the token needs; the wizard's server signs a proof only for use at
+that person's own server, which it finds from their identity; the browser may reuse one
+token until it expires; and the test owed gains a check, that the person's server issues
+the token to the wizard's sign-in. Said before the ruling: the check is modest and enough,
+since a proof alone opens nothing without what stays in the person's browser; and while the
+wizard's own sign-in has lapsed, no app can connect, renew or be revoked.
+
+Written into § 6 item 23; § 7 item 13 points 3 and 4; § 7 item 9 points 1 and 3; § 3 item
+6's signing route. Data side, listed at roadmap C12: the signing route also signs for a
+revocation and checks its caller by the token, a collection's sign-in request carries
+`prompt=consent`, and the address made from an id; and at roadmap C11's list, the app's id. The README's next
+action points the owed test at items 21 to 23. No mockup changes: the consent screen is the
+server's, and the removal confirm reads as drawn.
+
+Asked by the user the same day: what makes sure the test runs before any task is drafted.
+Nothing did but a sentence in the README and a line in each item. Ruled: the test is named in
+the *Blocked on* lines of roadmap C4, C11 and C12, which the agent that drafts tasks reads
+first, C4 blocked whole as § 6 item 21 worded it though its first tasks touch no sign-in; and
+the README's next action places the test straight after § 6 closes, before the appendices.
