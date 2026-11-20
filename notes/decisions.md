@@ -257,6 +257,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-18 — § 6 item 19 ruled: listing an app and choosing its picture happen only at a Generate; a listing can also be removed from the app's tile on the shelf; a deleted app keeps running for the people who collected it, reversing § 7 item 15 case 1; the wizard stops serving any app unopened for 12 months
 - 2026-11-19 — § 6 item 20 ruled: publishing a lexicon a second time is harmless as long as the publish route uses `putRecord` and adds the DNS text record only when none is there; both made requirements on the route
 - 2026-11-19 — § 6 item 21 ruled: the dashboard's apps prove themselves to the server with a key, the wizard's server signing and the browser keeping the connection; an approved app is then not asked again and its connection lasts up to two years; a test against a real server is owed before tasks are drafted
+- 2026-11-19 (third) — § 6 item 22 ruled: an app tells whether a server has Spaces from the list of permissions it was given, not from a request to a Space route; one reason shown when the permission is missing; `notes/atproto-spaces.md` re-read against today's code
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9389,3 +9390,54 @@ Written into § 6 item 21; § 7 item 9 point 1 and its closing paragraph; § 7 i
 § 3 item 6, a signing route. Data side, listed at roadmap C12: the key, its public half in
 each app's permission file, and the route. The test is named in the README's next action.
 No mockup changes: the first consent at Collect and at Generate shows as drawn.
+
+## 2026-11-19 (third) — § 6 item 22 ruled: an app tells whether a server has Spaces from the permissions it was given
+
+§ 7 item 12 has an app with a private data type find out, per person, whether that person's
+server runs Spaces, and assumed one signed-in request to a Space route would settle it. The
+assumption was never checked.
+
+Found, in the code of Bluesky's server software (`main` and the `permissioned-data` branch,
+read 2026-11-19; nothing tested with a signed-in account):
+
+- The request does not settle it. On a server with Spaces, `com.atproto.space.listSpaces`
+  answers properly only when the app's token already holds a Spaces permission, and otherwise
+  refuses with 403 "Missing required scope", naming a `space:` permission. A server without
+  Spaces treats the route as unknown, tries to pass it on to Bluesky's servers, and refuses
+  with the same 403, naming an `rpc:` permission; where no such server is configured it
+  answers 400. The two refusals differ only in the wording of the message.
+- Sign-in settles it. A server without Spaces keeps only the permissions it can read, drops a
+  Spaces permission without an error, signs the person in with the rest, and reports the list
+  it gave. A Spaces permission inside a bundle of permissions is dropped the same way. So the
+  Spaces permission is in the list only when the server has Spaces and the person allowed it.
+  Bluesky's demo app, Bulletin, reads its own abilities from that list.
+- A missing permission has two possible causes the list cannot tell apart: the server has no
+  Spaces, or the person turned the permission off on the consent screen, which the server's
+  code allows.
+- A dropped permission does not come back by itself: after a server gains Spaces the person
+  must grant the app its permissions again.
+
+Three options were put. A: go by the list only, and show one reason covering both causes. B:
+the list, plus the request to tell the two causes apart, for a more exact sentence that would
+depend on the wording of an error while Spaces is in beta. C: the request alone, as the spec
+had it.
+
+Ruled: A. The app requests the Spaces permission with its others, reads the list, and sends
+no request to a Space route. When the permission is missing the private parts show as
+unavailable with one reason, such as "Your server didn't grant private storage. It may not
+support it yet." Rejected: B and C.
+
+To be confirmed in the test against a real server that § 6 item 21 owes, on a server of each
+kind: that sign-in succeeds with the Spaces permission dropped, and what the list then holds.
+
+Ruled with it, at the user's word: `notes/atproto-spaces.md` refreshed. Since its reading of
+2026-08-23 the routes changed: `com.atproto.simplespace` is gone, a Space is created with
+`com.atproto.space.createSpace` and one of three policies (`personalspace`, `memberspace`,
+`managedspace`), `getSpaceCredential` became `authorizeSpaceSync` with a credential of at
+most one hour, `listRepos` became `listWriters`, repos download as STAR files, and commits
+carry no signature. The note's sign-in findings are its first open risk.
+
+Written into § 6 item 22; § 7 item 12's second and third points; § 7 item 15 case 7's last
+sentence. Data side, at roadmap C6 steps 2 to 4 and its prerequisites: the permission the
+app requests, the reading of the list, and the current calls. No mockup changes: no screen
+draws the refusal.

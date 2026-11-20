@@ -327,16 +327,20 @@ requirement attribute, a data-type attribute, or both is for the Red to settle.
    DQ-36 note that currently says "unforced" gets replaced).
 2. **Compile target.** The generator must emit, for a private type: a **space type declaration**
    lexicon (`"type": "space"`, `key: literal:self`, `collections: [<the private collection>]`,
-   `name` for the consent screen) alongside the record lexicon; and the app's OAuth scope gains
+   `title` for the consent screen) alongside the record lexicon; and the app's OAuth scope gains
    `space:<spaceType>?manage=create` (authority defaults to the user's own DID). Lexicon publishing
    (`_lexicon` DNS TXT → DID, plus `com.atproto.lexicon.schema` records) is needed for the consent
    screen and default collections — the same publishing the wizard's public lexicons already need.
-3. **Runtime calls in generated apps.** On first use, `com.atproto.simplespace.createSpace({ type,
-   skey: 'self', policy: memberListPolicy, appAccess: open })`; then `com.atproto.space.putRecord` /
+3. **Runtime calls in generated apps.** First the app reads the list of permissions the server
+   reports having given: a server without Spaces drops the `space:` scope without an error, so its
+   absence from the list is how the app knows to show the private parts as unavailable, and it
+   sends no request to a Space route to find out (`builder/ui-spec.md` § 6 item 22, 2026-11-19).
+   With the permission given, on first use `com.atproto.space.createSpace({ spaceType,
+   skey: 'self', policy: com.atproto.personalspace.policy })`; then `com.atproto.space.putRecord` /
    `getRecord` with `space = at://<did>/space/<type>/self`, `repo = <did>`, `rkey = 'self'`. The
    user's own data needs only the OAuth token — no delegation-token / space-credential dance.
-4. **SDK pin.** Use the `alpha` dist-tag snapshots of `@atproto/api` (has `agent.com.atproto.space.*`
-   and `agent.com.atproto.simplespace.*`) and `@atproto/oauth-client-browser`, pinned to one timestamp.
+4. **SDK pin.** Use the `alpha` dist-tag snapshots of `@atproto/lex-client` (what Bulletin calls the
+   Space routes with) and `@atproto/oauth-client-browser`, pinned to one timestamp.
 5. **Prove secrecy.** Fetch the preference record unauthenticated and via public `com.atproto.repo.*`;
    both must miss, while the control type's public records still resolve as today.
 6. **Then widen.** Only after the one-value case works: private types with many records, blobs in
@@ -344,10 +348,11 @@ requirement attribute, a data-type attribute, or both is for the Red to settle.
    dedicated DID, member lists, the credential chain), which is where communities/groups would go.
 
 **Prerequisites and blockers.** Runs only against the alpha PDS until `bsky.social` ships Spaces
-(announcement: "goal of launching later this year"). Do the three untested risks in
-`notes/atproto-spaces.md` first — unresolvable-space-type scope refusal, alpha SDK breakage, and
-`simplespace` lag behind the spec. The old wizard's silent scope fallback to `transition:generic` is a
-trap to avoid reproducing: a refused `space:` scope must fail loudly.
+(announcement: "goal of launching later this year"). Do the untested risks in
+`notes/atproto-spaces.md` first — the sign-in findings of § 6 item 22, the unresolvable space type,
+alpha SDK breakage, and the alpha PDS running a different cut of the branch. The old wizard's silent
+scope fallback to `transition:generic` is a trap to avoid reproducing. A server without Spaces does not
+refuse a `space:` scope, it drops it, so the loud failure is the app's to make from the list it reads.
 
 **Neighbors.** DQ-36 (the reserved construct); DQ-19 (existing-lexicon adoption — a private *existing*
 type is a further question); D (the lexicon-coverage audit should gain a row for the `space` lexicon

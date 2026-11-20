@@ -1907,7 +1907,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18; items 20 and 21 2026-11-19)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18; items 20 to 22 2026-11-19)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -2014,6 +2014,22 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     and carrying the apps' traffic. Left as they are: the wizard's own sign-in, and a
     deployed app's copy at its own address.
 22. A signed-in request to a Space route tells whether a PDS holds Spaces (§ 7 item 12).
+    Ruled 2026-11-19: it does not, so the app goes by the permissions it was given instead.
+    Found in the reference server's code: a server without Spaces quietly drops a Spaces
+    permission it is asked for, signs the person in with the rest, and reports the list of
+    permissions it gave; so the Spaces permission is in that list only when the server has
+    Spaces and the person allowed it. A request to a Space route is refused with a "missing
+    permission" error by both kinds of server unless the permission was given, the two
+    refusals differing only in the permission the message names. The app reads the list and
+    sends no such request. When the Spaces permission is missing, the private parts show as
+    unavailable with one reason that covers both possible causes, the server having no Spaces
+    or the person having turned the permission off on the consent screen, such as "Your server
+    didn't grant private storage. It may not support it yet." A server that gains Spaces later
+    is noticed only when the person grants the app its permissions again. Rejected: the
+    request alone; the list plus the request, telling the two causes apart by the wording of
+    an error. Not tested against a live server; to be confirmed in the test item 21 owes, on a
+    server of each kind: that sign-in succeeds with the Spaces permission dropped, and what
+    the list then holds.
 23. The server offers a revocation call the page can make from the browser (§ 7 item 13
     point 3).
 24. Whether the server refuses a whole grant or only the undeclared part (§ 7 item 15
@@ -2782,15 +2798,19 @@ page and the builder are built as if Spaces will be adopted (ruled 2026-09-27), 
   ("this tool is experimental", "published under a `.temp` namespace"): private data is
   experimental, available only on a PDS that runs Spaces, which is itself in beta, and should be
   built with experimentally.
-- Whether a PDS holds Spaces is found out at runtime, per person, at sign-in, not from a fixed
-  list. Assumed, not verified: a signed-in request to a Space route settles it (the reference
-  note `notes/atproto-spaces.md` found that the alpha PDS answers such a request with a real
-  error while `bsky.social` answers any unknown method with a generic 401, so an unauthenticated
-  probe does not); to be checked against the alpha PDS before this is built.
-- On a PDS without Spaces an app with a private type refuses the private parts loudly and never
-  falls back to writing that data in public, following the login precedent (`big-picture.md`
-  § 4.9 *Login*). The app still runs; the features that need the private type show as
-  unavailable, with the reason.
+- Whether a PDS holds Spaces is found out at runtime, per person, not from a fixed list, and
+  from the permissions the app was given (ruled 2026-11-19, § 6 item 22). The app requests the
+  Spaces permission with its others and reads the list of permissions the server reports
+  having given. A server without Spaces drops that permission and signs the person in with
+  the rest, so the permission is in the list only when the server has Spaces and the person
+  allowed it. The app sends no request to a Space route to find out. A server that gains
+  Spaces later is noticed when the person next grants the app its permissions. Read in the
+  reference server's code (`notes/atproto-spaces.md`), not tested against a live server.
+- When the Spaces permission was not given, an app with a private type refuses the private
+  parts loudly and never falls back to writing that data in public, following the login
+  precedent (`big-picture.md` § 4.9 *Login*). The app still runs; the features that need the
+  private type show as unavailable, with one reason that covers both possible causes: the
+  server has no Spaces, or the person turned the permission off on the consent screen.
 
 The disclaimer is a standing line under the private switch in the data type's form, and Spaces
 are named nowhere else on the page than the first-time notices and the refusal (item 15 case 7,
@@ -2977,7 +2997,7 @@ over one by one:
    warns that a save is less private than the person might think, and this warning is the
    reverse, so using it would widen the element's definition. Nowhere else: a person meets
    Spaces in the two first-time notices that name them (items 7 and 8), this line, and the
-   app's own refusal on a server without Spaces (item 12), where the feature shows as
+   app's own refusal when it was given no Spaces permission (item 12), where the feature shows as
    unavailable with the reason inside the app and the pane needs no note.
 8. An app switched off after 12 months unopened and not deleted — ruled 2026-11-18 (§ 6 item
    19). The wizard no longer serves its files (§ 1 item 11) but its design is still in its
