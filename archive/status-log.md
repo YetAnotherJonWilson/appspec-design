@@ -56,6 +56,28 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-19 — § 6 items 20 and 21 ruled; the dashboard's apps prove themselves with a key; a test against a real server is owed
+
+`builder/ui-spec.md` § 6 item 20, the assumption that publishing a lexicon a second time is
+harmless. Ruled: it holds as long as the publish route writes each record with `putRecord`,
+the call that creates or replaces, and adds the DNS text record only when none is there;
+both are now requirements on the new route (§ 2 item 4). The old builder's route does both.
+The user corrected "because" to "as long as", the new route not being written yet. Not tested
+against a live server.
+
+§ 6 item 21, whether the server shows its consent screen again for an app approved before.
+Found in the reference server's code and the protocol's spec: a browser-only app is asked
+every time and its connection ends after two weeks; an app that proves itself with a key is
+not asked again and its connection lasts up to two years. The user had the kind of app ruled
+under this item instead of a new one. Ruled: the dashboard's apps are the keyed kind, built
+the light way, the browser keeping each connection and the wizard's server only signing a
+short proof; to be confirmed by a small test against a real server before tasks are drafted.
+Left as they are: the wizard's own sign-in and a deployed app's copy at its own address. Not
+ruled: how the wizard's server checks who asks it to sign.
+
+Full entries in `notes/decisions.md` (2026-11-19, two). Data side of item 21 listed at
+roadmap C12. Both committed by the user. Next: § 6 item 22.
+
 ### 2026-11-18 (third session) — § 6 item 19 ruled; a deleted app keeps running for its collectors; hosting ends after 12 months unopened
 
 `builder/ui-spec.md` § 6 item 19, the assumption that a library listing and its picture

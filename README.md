@@ -14,8 +14,8 @@ _Updated 2026-11-19._
 
 **Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 22
 (a signed-in request to a Space route tells whether a PDS holds Spaces); items 1 to 21 of twenty-five
-are ruled. Owed before any task is drafted: § 6 item 21's small test against a real server
-(the dashboard's apps proving themselves with a key the wizard's server signs with). After § 6: Appendices A and B
+are ruled. Owed before any task is drafted: § 6 item 21's test against a real server
+(the dashboard's apps proving themselves with a key). After § 6: Appendices A and B
 and the spec's stale "Where we are" paragraph, each needing its checklist agreed first. Then
 the user picks between roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow
 doc and schema lag § 3's rulings by design (roadmap C4's data-side list).
