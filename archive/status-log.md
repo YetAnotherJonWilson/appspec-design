@@ -56,6 +56,29 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-20 — § 6 item 24 ruled: a dropped permission is refused only at a fresh connection; each version gets a permission file of its own; the pane waits while a server catches up with an added permission
+
+`builder/ui-spec.md` § 6 item 24, whether a person's server refuses a whole grant or only
+the part an app no longer declares. Found in the reference server's code (commit `58e882b`),
+nothing tested against a live server: a request that asks for a permission the app's
+permission file does not list is refused whole, before any consent screen; a connection
+already made is never checked against the file again; and the server keeps its copy of a
+permission file for 10 minutes. So § 7 item 15 case 4 was wrong about when a pinned older
+version meets trouble: only when it must connect afresh.
+
+Ruled, after the user asked why the pinned version could not have a permission file of its
+own: each Generate also writes a file for that version alone, never rewritten, and at that
+refusal the pane offers Approve this version again beside Follow the latest version, under
+three sentences the user worded. Ruled with it: when an author adds a permission, a person's
+server may refuse it for up to 10 minutes; the page shows no error, the pane's "needs a new
+permission" note gains a line and its button waits, and the page asks again quietly.
+
+Left for the user: the note breaks § 7 item 15's "one sentence, at most one action", written
+in as the one exception without being put first; case 4 of `mockups/ui-19-pane-errors.html`
+is redrawn and not yet ruled as drawn; the waiting line under "needs a new permission" is
+drawn nowhere; and roadmap C11 lists, unruled, whether a pool entry records that a pinned
+app connects under its version's file. The owed live-server test gained five checks.
+
 ### 2026-11-19 (third) — § 6 item 23 ruled: revoking from the browser, the consent screen forced at a collection, an app's address made from its own id, the signing route's check; the live-server test made a blocker
 
 `builder/ui-spec.md` § 6 item 23, the assumption that a person's server offers a revocation
