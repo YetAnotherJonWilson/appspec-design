@@ -264,6 +264,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-21 — the test against real servers that § 6 items 21 to 24 owed was run: every assumption held on a server with Spaces and on bsky.social; three facts corrected (access outlives a revocation on bsky.social for up to an hour, bsky.social keeps several copies of a permission file, the token permission needs a service name); tasks no longer wait on it
 - 2026-11-21 (second) — § 6 item 15 extended: a person not signed in gets a download that does not ask for private storage, its private features shown as unavailable; a line under the private switch tells them when they mark a type private
 - 2026-11-21 (third) — § 6 item 22 extended: Generate's publish step waits until a private type's storage description can be found; an app still refused for a description the server cannot find asks again without private storage
+- 2026-11-21 (fourth) — Appendix A of the UI spec opened and settled: its five-item checklist accepted; item 1 ruled, all ten old mockups count; items 2 to 5 ruled: the ten summaries, nine mockups replaced and the accordion carried as an idea, four leftovers left out
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9797,3 +9798,63 @@ when the description can be found, and the generated app asking again without th
 permission when a sign-in comes back refused after its request was accepted. Not ruled
 and left to the tasks: how the publish step finds out, and how long it waits before
 failing as any publish failure does (§ 1 item 13). No mockup changed.
+
+## 2026-11-21 (fourth) — Appendix A of the UI spec opened and settled: its checklist accepted, items 1 to 5 ruled
+
+With every numbered section of `builder/ui-spec.md` settled, the user took up Appendix A,
+"What exists today", the summary of the old builder's March 2026 mockups
+(`../atproto-app-builder/mockups/`).
+
+The checklist, drafted this day and accepted by the user as drafted: 1, which files count;
+2, what each mockup shows, one line each; 3, a verdict per mockup, carry the idea, already
+replaced by a named new drawing, or leave it, the three verdicts of § 2; 4, the old panel and
+dialog code, which § 2 has ruled on part by part, so the appendix points there in place of a
+second summary; 5, leftovers, anything an old mockup shows that no new drawing or ruling
+covers, each given a home or ruled out.
+
+Item 1 ruled: all ten files count. The appendix had said nine; the folder holds ten, two of
+them numbered 4 and one numbered 3b. The user's words: "let's assume all ten mockups count".
+
+Item 2 ruled: the ten one-line summaries, drafted into the appendix from the files' own
+text and scene notes, stand as written. The user's words: "those read right". The user also
+said the commit waits until the appendix is complete.
+
+Item 3 ruled: a verdict per mockup, as proposed. Mockups 1, 2, 3, 3b, 5 and 6 are replaced by
+`mockups/ui-04-layout-d.html`; the landing mockup 4 by `mockups/ui-17-tour-owner-header.html`;
+mockup 7 by `mockups/ui-02-incomplete.html`; mockup 8 by `mockups/ui-11-notices.html` (the
+saved mark) and `mockups/ui-13-dashboard-modes.html` (the shelf, delete by typing the name);
+the narrow accordion mockup 4 is carried as an idea, drawn in `mockups/ui-10-narrow.html`
+phone 2. Each rests on a ruling that names the thing: § 1 items 4, 10 and 12, § 2 items 2 and
+6, § 7 item 13; the appendix's table gives which. The user looked at mockups 3 and 3b in the
+browser first. The user's words: "those ten stand".
+
+Item 5 ruled: four things in the old mockups are named by no ruling and go on the list, each
+left out of the new builder: the column that widens when its header is clicked (mockup 1),
+the drawer that slides in with an add form (mockup 2), the filter tabs over the requirements
+list (mockups 3 and 3b), the "Next step" prompts (mockups 3b, 4-narrow and 5). The user's
+words: "the four leftovers can go in the list, but for the record, we'll leave them out of the
+new builder". A second pass over the ten files found three more candidates already covered: a
+view name already in use, the "Last saved …" line, and a view's route path.
+
+Item 4 ruled: the appendix points to § 2 for the old panel and dialog code, naming the item
+that rules each part: the shell and five panels, item 6; the confirm, prompt and app-name
+dialogs, item 5; the login dialog, item 1; the project picker, item 2; the Generate panel's
+confirm, item 3; the Inlay component picker, item 4; the welcome notice, item 11. The
+appendix's opening sentence says so. The user's words: "that text stands".
+
+Item 3 amended the same day. The user asked why nine rows said "replaced" and only the
+accordion's said its idea is carried. The answer: the accordion is the one mockup whose design
+survives, the phone layout still being an accordion; the other nine show designs dropped for
+a different one. But "replaced" and "idea kept" are not exclusive, and two replaced mockups
+also hold ideas the spec keeps, so their rows now say so. Mockup 7: the description and author
+questions, which § 1 item 11's dialog asks as "the old builder's Generate questions". Mockup
+8: the menu under the person's name with its sign-out entry (§ 1 *Across every screen*, ruled
+under § 2 item 1), saving automatically (§ 2 item 2, into § 1 item 10), and delete confirmed
+by typing the name (§ 7 item 13 point 5, which rules the same confirm without naming the old
+one). Said along the way and corrected: mockup 7 was first described to the user as holding
+the generate step's confirm; it shows no confirm, which exists only in the old code (§ 2
+item 3), and the row names the description and author questions instead.
+
+The user then said Appendix A is settled, and its status reads so.
+
+No data side, no mockup changed.

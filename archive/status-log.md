@@ -56,6 +56,28 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-21 (second) — Appendix A of the UI spec opened and settled
+
+Appendix A of `builder/ui-spec.md`, "What exists today", was taken from `not started` to
+`settled` in one sitting. Its five-item checklist was drafted and accepted, then every item
+ruled. All ten files in the old builder's mockups folder count; the appendix had said nine.
+Each has a one-line summary. Each has a verdict resting on a ruling that names the thing:
+nine are replaced by a new drawing, and the phone accordion is carried as an idea. For the
+old panel and dialog code the appendix points to § 2, naming the item that rules each part.
+Four things no ruling named are listed and left out of the new builder: the column that
+widens when its header is clicked, the drawer for add forms, the filter tabs over the
+requirements list, and the "Next step" prompts.
+
+The user asked why only the accordion's row said its idea is carried. Two of the replaced
+mockups also hold ideas the spec keeps, so their rows now say so: mockup 7's description
+and author questions; mockup 8's menu under the person's name, automatic saving, and delete
+confirmed by typing the name.
+
+Said along the way and corrected: mockup 7 was first described to the user as holding the
+generate step's confirm; it shows none, and its row names the description and author
+questions instead. No data side, no mockup changed, no row of Appendix B touched. Details:
+`notes/decisions.md`, 2026-11-21 (fourth). The user chose one commit for the whole appendix.
+
 ### 2026-11-21 — the test against real servers run; two rulings on private storage
 
 The test `builder/ui-spec.md` § 6 items 21 to 24 owed was run against a server with Spaces

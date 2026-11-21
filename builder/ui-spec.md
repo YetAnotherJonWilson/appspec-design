@@ -3383,10 +3383,63 @@ manual workflow and the paused dialog, the item marks' text and the disabled con
 (§ 1 item 21) are shown by default, and the sign-in text on the disabled save (§ 1 item 1) is
 shown under it. Arrange mode's pane bars (item 6) are always shown and are untouched.
 
-## Appendix A. What exists today — `not started`
+## Appendix A. What exists today — `settled` (2026-11-21; opened and items 1 to 5 ruled the same day)
 
-Summary of the nine March-2026 mockups in `../atproto-app-builder/mockups/` and of the old
-builder's panel/dialog code; what each offers as a starting point.
+Summary of the ten March-2026 mockups in `../atproto-app-builder/mockups/` and what each
+offers as a starting point, with a pointer to § 2 for the old builder's panel and dialog code.
+
+**Scope list, drafted 2026-11-21; accepted as drafted by the user the same day.** Every item is
+_not discussed_ unless marked.
+
+1. Which files count. Ruled 2026-11-21: all ten files in the folder, the two numbered 4 and
+   the one numbered 3b among them.
+2. What each mockup shows, one line each. Ruled 2026-11-21: the ten lines read right.
+   "Blocks" in mockups 5 to 7 is the old builder's later name for its Components step.
+
+   | Mockup | What it shows |
+   |---|---|
+   | `1-flexible-columns.html` | the four steps, Requirements, Data, Components and Views, as four columns side by side; clicking a column's header widens it to show its list and its add form, and the others shrink to a summary |
+   | `2-columns-with-drawer.html` | the same four columns at equal widths, each listing its items; "+ Add" opens a drawer that slides in from the side with the form |
+   | `3-sidebar-workspace.html` | a sidebar that summarizes all four steps, a count and the item names under each, beside a main area with the chosen step's list, its filter tabs and its add form inline |
+   | `3b-sidebar-with-progress.html` | mockup 3 with the steps numbered 1 to 4 along a progress line down the sidebar, and a "Next step" prompt at the foot of each step's panel |
+   | `4-landing-to-wizard-transition.html` | the landing page, "reclaim the web" with the centralized web set against the decentralized one and a "Start Building" button, and its animated change into the builder: the sidebar slides in, the Requirements panel opens empty, and "Back to intro" returns |
+   | `4-narrow-accordion.html` | the builder below 768px: the sidebar and main area become one accordion, one step open at a time, each header carrying its count and a summary of its items, with a "Next step" prompt and Continue in the open step |
+   | `5-blocks-panel.html` | the Blocks step in three scenes: block cards that each group one requirement or several, reordered by arrows, over a list of the requirements not yet in a block with a quick "+ Block" on each; the new-block form, where requirements are picked as numbered chips; the same in the phone accordion |
+   | `6-views-panel.html` | the Views step in three scenes: view cards listing their blocks with reorder arrows, a block allowed on several views, over a list of blocks on no view; the new-view form with chips and a duplicate-name error; the same in the phone accordion |
+   | `7-generate-panel.html` | a fifth step, Generate, in four scenes: the app's identity form (name, domain, description, author), a review of the record types with their lexicon JSON and the counts of views, blocks and requirements, and Download ZIP; the empty form with the button off; after generating; the phone accordion |
+   | `8-pds-projects.html` | saving projects to the PDS in eight scenes: the signed-out header; the signed-in header with a menu under the username, "My Projects" and "Log out"; a "Save to PDS" button at the foot of the sidebar and under the phone accordion, with its four states; the project picker dialog, its unsaved-changes warning, delete confirmed by typing the name, and the picker with no projects |
+3. A verdict per mockup: carry the idea, already replaced by a named new drawing, or leave it;
+   the three verdicts of § 2. Ruled 2026-11-21: nine replaced by a new drawing, two of them with
+   ideas kept; the accordion carried as an idea; none left whole. Each ruling cited names the
+   thing it is cited for.
+
+   | Mockup | Verdict | What it rests on |
+   |---|---|---|
+   | `1-flexible-columns.html` | replaced by `mockups/ui-04-layout-d.html` | § 1 item 4 rules the workspace as two regions and rejects "counts on column headers" |
+   | `2-columns-with-drawer.html` | replaced by `mockups/ui-04-layout-d.html` | the same ruling |
+   | `3-sidebar-workspace.html` | replaced by `mockups/ui-04-layout-d.html` | § 1 item 4 rejects "a sidebar or visible worklist"; § 2 item 6 leaves the old sidebar shell, code and idea |
+   | `3b-sidebar-with-progress.html` | replaced by `mockups/ui-04-layout-d.html` | the same; § 2 item 6 names the sidebar's progress fill as rejected |
+   | `4-landing-to-wizard-transition.html` | replaced by `mockups/ui-17-tour-owner-header.html` | § 2 item 6: the landing copy is replaced by § 1 item 1's tour and opening card, and the flash between the landing page and the builder is left |
+   | `4-narrow-accordion.html` | carry the idea, drawn in `mockups/ui-10-narrow.html` phone 2 | § 2 item 6: the accordion is carried as an idea only, held reshaped by § 1 item 12; the progress dot and summary line on each header are not carried |
+   | `5-blocks-panel.html` | replaced by `mockups/ui-04-layout-d.html` | § 2 item 6: the components panel's grid and chips are § 1 item 4's tiles |
+   | `6-views-panel.html` | replaced by `mockups/ui-04-layout-d.html` | § 2 item 6: the views panel's ordered component lists are § 1 item 4's layout tree |
+   | `7-generate-panel.html` | replaced by `mockups/ui-02-incomplete.html`; kept as an idea: the description and author questions | § 2 item 6: the identity form, review and download are § 1 item 11's dialog questions and step list; § 1 item 11's dialog asks "the old builder's Generate questions, a description and an author" |
+   | `8-pds-projects.html` | replaced by `mockups/ui-11-notices.html` for the saved mark and `mockups/ui-13-dashboard-modes.html` for the shelf; kept as ideas: the menu under the person's name with its sign-out entry, saving automatically, and delete confirmed by typing the name | § 1 item 10 rejects the save button that flashes and vanishes; § 2 item 2 leaves the project picker and the unsaved-changes check, and carries automatic saving as an idea into § 1 item 10; § 1 *Across every screen* holds the menu and Sign out, ruled under § 2 item 1; § 7 item 13 point 5 rules the same typed-name confirm for an own app, without naming the old one |
+4. The old panel and dialog code. Ruled 2026-11-21: the appendix points to § 2 in place of a
+   second summary. The old builder's panel and dialog code is ruled on in § 2, part by part:
+   the shell and the five panels in item 6; the confirm, prompt and app-name dialogs in item 5;
+   the login dialog in item 1; the project picker in item 2; the Generate panel's confirm in
+   item 3; the Inlay component picker in item 4; the welcome notice in item 11.
+5. Leftovers: anything an old mockup shows that no new drawing or ruling covers, each either
+   given a home or ruled out. Ruled 2026-11-21: four, each left out of the new builder.
+   - the column that widens when its header is clicked (mockup 1);
+   - the drawer that slides in with an add form (mockup 2);
+   - the filter tabs over the requirements list (mockups 3 and 3b);
+   - the "Next step" prompts (mockups 3b, 4-narrow and 5).
+
+   Looked at in the same pass and found covered: a view name already in use (§ 1, *The dialog
+   and the map*, one line of free text); the "Last saved …" line (§ 1 item 3); a view's route
+   path (`notes/decisions.md`, 2026-05-21, views are logical, not routes).
 
 ## Appendix B. Where each screen is drawn — `in progress`
 
