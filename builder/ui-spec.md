@@ -1913,7 +1913,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18; items 20 to 23 2026-11-19; item 24 2026-11-20)
+## 6. Left open on purpose — `settled` (2026-11-20; opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18; items 20 to 23 2026-11-19; items 24 and 25 2026-11-20)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -2109,15 +2109,16 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     differently. To be confirmed in the same test: that a server refuses during those
     minutes and accepts after, and that the page can ask again with no window opening.
 
-Already ruled "not in the first version" or "a later story" in their own sections, and absent
-from this section's entries. The one question for all eight: does each get an entry here too?
+Already ruled "not in the first version" or "a later story" in their own sections:
 
-25. Copying an own app (§ 1 item 3); a custom domain or short name for the page (§ 7 item 4
-    point 1); apps that read a visitor's repo, the social side (§ 7 item 1 point 7, item 4
-    point 3); a "share a visitor link" button (§ 7 item 5); sorting controls on the shelf
-    (§ 7 item 6); different backgrounds for the dashboard and the public page (§ 7 item 7
-    point 6); a tablet layout (§ 7 item 19); the footer line's removal as a paid offering
-    (§ 7 item 1).
+25. Whether each of eight such things gets an entry here too: copying an own app (§ 1 item
+    3); a custom domain or short name for the page (§ 7 item 4 point 1); apps that read a
+    visitor's repo, the social side (§ 7 item 1 point 7, item 4 point 3); a "share a visitor
+    link" button (§ 7 item 5); sorting controls on the shelf (§ 7 item 6); different
+    backgrounds for the dashboard and the public page (§ 7 item 7 point 6); a tablet layout
+    (§ 7 item 19); the footer line's removal as a paid offering (§ 7 item 1).
+    Ruled 2026-11-20: yes, all eight. Each entry restates the ruling where it stands and
+    decides nothing new.
 
 **The entries.**
 
@@ -2171,6 +2172,35 @@ from this section's entries. The one question for all eight: does each get an en
   2026-11-13). Dark only in the first version. The shapes discussed: light and dark following
   the device's setting; a switch in the wizard, which needs somewhere to remember the choice.
   Either way every screen and state is checked again in the light colors, none of them drawn.
+- Copying an own app (§ 1 item 3; § 1 settled 2026-09-26). Not in the first version: the shelf
+  offers no copy of an app the person made. "Make my own copy in the builder" on a collected
+  app (§ 7 item 11) is another thing, and is in.
+- A custom domain or a short name for the page (§ 7 item 4 point 1; ruled 2026-10-07). Not in
+  the first version: a person's page is at the wizard's origin under their handle, and the
+  address under their DID redirects to it.
+- The social side (§ 7 item 1 point 7, ruled 2026-10-02; item 4 point 3, ruled 2026-10-07). A
+  later story. On a public page every visitor, signed in or not, sees what a stranger sees;
+  an app noticing the visitor and reading their repo too, such as marking the shows they are
+  also going to, is left out. The tour's three example apps read only Maya's own repo, and
+  none needs a gathering service, a server collecting records from many people's repos.
+- A "share a visitor link" button (§ 7 item 5 point 4; ruled 2026-10-08). Not in the first
+  version: nothing in the wizard offers the link, on the deploy screen or anywhere else. The
+  link itself works, written by hand with the handle; a later story adds a button, not a
+  mechanism.
+- Sorting controls on the shelf (§ 7 item 6 point 3; ruled 2026-10-09). None in the first
+  version: tiles are most recently changed first, New app and Open a file fixed at the front
+  and the way into the library at the end.
+- Different backgrounds for the dashboard and the public page (§ 7 item 7 point 6; ruled
+  2026-10-30). Not in the first version, which asks for one background and writes it to both
+  arrangements. Each arrangement record keeps its own field, for a later version to let them
+  differ.
+- A tablet layout (§ 7 item 19; ruled 2026-10-30). None in the first version: the phone
+  layout below 1024px and the desktop layout from 1024px, so a tablet in portrait gets the
+  phone layout and in landscape the desktop one. The tablet size of a view's device toggle
+  (§ 1 item 4) is another thing, and is in.
+- Removing the footer line (§ 7 item 1; ruled 2026-09-28). Every public page carries the
+  footer line, the stranger's door, for now; its removal may one day be part of a paid
+  offering.
 
 ## 7. The personal page — `settled` (2026-10-30; drafted 2026-09-23; reshaped 2026-09-27)
 

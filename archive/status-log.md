@@ -56,6 +56,25 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-20 (second) — § 6 item 25 ruled, and § 6 settled
+
+`builder/ui-spec.md` § 6 item 25, the last of the section's twenty-five: whether eight things
+ruled "not in the first version" or "a later story" in their own sections also get an entry
+in § 6's list of what the first version leaves out. Ruled: yes to all eight, each entry
+restating its ruling and deciding nothing new. The eight: copying an own app; a custom domain
+or short name for the page; the social side; a "share a visitor link" button; sorting
+controls on the shelf; different backgrounds for the dashboard and the public page; a tablet
+layout; removing the footer line.
+
+The user then said § 6 is settled, and its status reads so. Every numbered section of the
+spec is now settled; Appendix A is `not started` and Appendix B `in progress`.
+
+Said along the way and corrected: the social side was first described to the user as also
+covering apps that need a server gathering many people's records; the spec says only that
+the landing tour shows no such app, and the entry is worded that way. § 4 item 2's sentence
+naming four held things beside "§ 6's list" was left as it is. No data side, no mockup
+changed.
+
 ### 2026-11-20 — § 6 item 24 ruled: a dropped permission is refused only at a fresh connection; each version gets a permission file of its own; the pane waits while a server catches up with an added permission
 
 `builder/ui-spec.md` § 6 item 24, whether a person's server refuses a whole grant or only

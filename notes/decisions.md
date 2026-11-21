@@ -260,6 +260,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-19 (third) — § 6 item 22 ruled: an app tells whether a server has Spaces from the list of permissions it was given, not from a request to a Space route; one reason shown when the permission is missing; `notes/atproto-spaces.md` re-read against today's code
 - 2026-11-19 (fourth) — § 6 item 23 ruled: the server takes a revocation from the browser, signed for by the wizard's server like a renewal; revoking does not erase the person's earlier approval, so a collection asks for the consent screen with `prompt=consent`; an app's permission file and dashboard files sit at an address made from an id unique to the app, never from its name; the signing route checks its caller as the publish route does and signs only for use at that person's own server
 - 2026-11-20 — § 6 item 24 ruled: a person's server refuses a whole request that asks for a permission the app's file does not list, and never checks a connection already made against the file again; each version gets a permission file of its own, used only when a pinned version must connect afresh for a dropped permission; the note's three sentences and two buttons; and for the 10 minutes a person's server may refuse a newly added permission, the pane waits and the page asks again quietly
+- 2026-11-20 (second) — § 6 item 25 ruled: the eight things ruled out in their own sections each get an entry in § 6's list, restating the ruling and deciding nothing new; § 6 settled, the user's word, all twenty-five items ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9617,3 +9618,31 @@ those minutes and accepts after, and that the page can ask again with no window 
 Written into § 6 item 24; § 7 item 9 points 2 and 5; § 1 item 11's permission step;
 Appendix B's row for § 7 item 9. Not drawn: `ui-13-dashboard-modes.html` situation 7 shows
 the note without the added line. No data side.
+
+## 2026-11-20 (second) — § 6 item 25 ruled: the eight things ruled out elsewhere each get an entry in § 6
+
+§ 6 of `builder/ui-spec.md` ends with a list of entries, one for each thing the first version
+leaves out, so the tasks know what they may not decide. Eight things were ruled "not in the
+first version" or "a later story" in their own sections and had no entry there: copying an
+own app (§ 1 item 3); a custom domain or short name for the page (§ 7 item 4 point 1); the
+social side (§ 7 item 1 point 7, item 4 point 3); a "share a visitor link" button (§ 7 item 5
+point 4); sorting controls on the shelf (§ 7 item 6 point 3); different backgrounds for the
+dashboard and the public page (§ 7 item 7 point 6); a tablet layout (§ 7 item 19); removing
+the footer line as a paid offering (§ 7 item 1).
+
+Put to the user: does each get an entry in § 6 too. The lean put: yes, so § 6 is the one
+complete list. The other option put: no entries, and one line saying the eight are ruled
+where they stand. The user asked what three of them were (the custom domain, the social
+side, the visitor link) and whether a deployed app shows its author's data by default; it
+does not, it shows the signed-in person's unless a handle is in the address (§ 7 item 5
+point 1).
+
+Ruled: yes to all eight. Each entry restates the ruling where it stands and decides nothing
+new.
+
+Written into § 6 item 25 and eight new entries under § 6's entries. § 4 item 2's sentence,
+which names four held things beside "§ 6's list", is left as it is. No data side. No mockup
+changed.
+
+With all twenty-five items ruled, the user was asked whether § 6 is settled, and said yes:
+its status is `settled` (2026-11-20).
