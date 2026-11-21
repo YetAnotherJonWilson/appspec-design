@@ -160,7 +160,7 @@ A lexicon with `"type": "space"` as its `main` def (Bulletin's, today):
 
 ```json
 { "lexicon": 1, "id": "my.bulletin.board",
-  "defs": { "main": { "type": "space", "key": "literal:self", "title": "Bulletin Board",
+  "defs": { "main": { "type": "space", "key": "literal:self", "name": "Bulletin Board",
     "description": "A personal board where followers can read and post notes.",
     "collections": ["my.bulletin.post", "my.bulletin.removal", "my.bulletin.position"] } } }
 ```
@@ -168,7 +168,20 @@ A lexicon with `"type": "space"` as its `main` def (Bulletin's, today):
 `collections` is the default collection set for the scope. Bulletin publishes its lexicons as
 `com.atproto.lexicon.schema` records under an authority DID reachable via a
 `_lexicon.bulletin.my` DNS TXT record (`did=did:plc:...`). The old wizard's NSID domain `thelexfiles.com`
-had **no** `_lexicon` record in August.
+had **no** `_lexicon` record in August. The record was read again 2026-11-21: `name`, where the
+August reading had `title`.
+
+Measured 2026-11-21 with a declaration published through the old builder's publish route
+(`com.thelexfiles.livetest.temp.prefs`, a new `_lexicon` DNS name):
+
+- The alpha PDS was asked under a second after publishing, before the DNS name resolved, and
+  refused sign-in ("Unable to retrieve space declarations") on every try for 14 minutes. At 31
+  minutes the first try succeeded. The zone's SOA allows a miss to be cached for 1800 seconds.
+- Public resolvers answered the new name somewhere between 0 and 23 seconds after publishing.
+- Sign-in succeeded with `title` in the declaration, and with no lexicon published for the one
+  collection it lists. The consent screen showed "Spaces: Access permissioned spaces", not the
+  declaration's own words.
+- Not measured: a first lookup made after the name resolves, expected to succeed at once.
 
 ## Record write / read shapes
 

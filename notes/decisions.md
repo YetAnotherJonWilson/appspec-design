@@ -262,6 +262,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-20 — § 6 item 24 ruled: a person's server refuses a whole request that asks for a permission the app's file does not list, and never checks a connection already made against the file again; each version gets a permission file of its own, used only when a pinned version must connect afresh for a dropped permission; the note's three sentences and two buttons; and for the 10 minutes a person's server may refuse a newly added permission, the pane waits and the page asks again quietly
 - 2026-11-20 (second) — § 6 item 25 ruled: the eight things ruled out in their own sections each get an entry in § 6's list, restating the ruling and deciding nothing new; § 6 settled, the user's word, all twenty-five items ruled
 - 2026-11-21 — the test against real servers that § 6 items 21 to 24 owed was run: every assumption held on a server with Spaces and on bsky.social; three facts corrected (access outlives a revocation on bsky.social for up to an hour, bsky.social keeps several copies of a permission file, the token permission needs a service name); tasks no longer wait on it
+- 2026-11-21 (second) — § 6 item 15 extended: a person not signed in gets a download that does not ask for private storage, its private features shown as unavailable; a line under the private switch tells them when they mark a type private
+- 2026-11-21 (third) — § 6 item 22 extended: Generate's publish step waits until a private type's storage description can be found; an app still refused for a description the server cannot find asks again without private storage
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9711,3 +9713,87 @@ of Bluesky's demo app.
 Written into § 6 items 21 to 24, § 3 item 6 and § 7 items 12 and 13 of the spec, into
 `notes/atproto-spaces.md`, and into roadmap C4, C11 and C12, whose *Blocked on* lines no
 longer name the test. No mockup changed.
+
+## 2026-11-21 (second) — § 6 item 15 extended: the download of a person not signed in does not ask for private storage
+
+The test against real servers (the entry above) found that a server with Spaces looks up
+the published description of the kind of Space an app asks for, and refuses the whole
+sign-in, before any screen, when it finds none. Roadmap C6 already has the generator write
+that description for each private type and publish it with the lexicons, so a signed-in
+author's app is covered; only the reason C6 gave was too weak, "for the consent screen and
+default collections".
+
+The case left open: an author who is not signed in. § 6 item 15 rules "the download works:
+that person's new data types are not published and carry a placeholder name the browser
+makes up". It speaks of data types and not of a private type's description. With that
+unpublished too, nobody on a server with Spaces could sign in to the download.
+
+Put to the user, three options: (1) the download of a person not signed in never asks for
+private storage, everyone can sign in, the private features show as unavailable, and the
+notice about unpublished types gains a sentence; (2) marking a type private requires
+signing in; (3) leave it, the download asking and failing on a server with Spaces. The
+lean put: 1, following § 7 item 12, "never falls back to writing that data in public… The
+app still runs", which
+would need extending, since it covers a permission the server did not give and here the
+app would not ask.
+
+The user asked whether under every option a person not signed in cannot make a private
+type. Answered: under none does that person get working private storage, but under 1 and 3
+they can still mark a type private; and since the design is saved to their repo when they
+sign in later (§ 1), under 1 they can finish the design first and sign in before
+generating. The user asked when, under 1, the person learns the private features will not
+work. Answered: the existing notice shows "at the first new type and again in the generate
+dialog", and the first of those can come before any type is private, so a line under the
+private switch was proposed in addition.
+
+Ruled: option 1, with the line under the private switch. Rejected: 2 and 3.
+
+Written into § 6 items 15 and 22, § 1 item 11 and § 7 items 12 and 15 case 7 of
+`builder/ui-spec.md`; the two sentences are worded by the user, who had "private features" taken out of them for what
+the phrase means in American English: under the switch, "You're not signed in, so the app you
+download will have private storage switched off. Sign in before you generate to turn it on.";
+in the app, "This copy of the app was made without private storage."
+Data side: roadmap C6 step 2, the generator emitting no description and no Spaces
+permission for a private type whose name carries the `unpublished` marker; no schema
+change, the marker being in the type's name already. The line under the switch is not
+drawn; no mockup changed.
+
+## 2026-11-21 (third) — § 6 item 22 extended: Generate waits for the description, and the app falls back without private storage
+
+The second case the day's finding left: a private type's description is published, but
+the person's server cannot find it at the moment of sign-in. The server refuses the whole
+sign-in before any screen.
+
+Put to the user, two options: the app asks once more without private storage and treats
+the case as a server that did not give the permission; or the app shows a failed sign-in
+with a button to try again. Unknown then: how soon a newly published description can be
+found, on which the first option's worth depended, since under it the app next asks for
+private storage only at a fresh connection. The user said to measure first and accepted
+a permanent test entry on the old builder's lexicon account.
+
+Measured, on the alpha server with Spaces: one description,
+`com.thelexfiles.livetest.temp.prefs`, was published through the old builder's live
+publish route, and an app asking for it tried to sign in every 20 seconds. The first try
+came under a second after publishing, before the description's name could be found, and
+every try was refused for 14 minutes. Tried again at 31 minutes, the first try was
+accepted with the description unchanged. thelexfiles.com lets a failed name lookup be
+remembered for 30 minutes. Public lookups found the name within 23 seconds of publishing.
+Sign-in needed no published lexicon for the collection the description lists. Not
+measured: a first try made after the name is findable, expected to succeed at once.
+
+So the danger is an author's own Generate: it publishes the description and then asks
+the author's server for the new app's permission, which can come too early and cost half
+an hour. Put to the user again, three options: (1) Generate's publish step is not
+finished until the description can be found, and an app still refused falls back to
+asking without private storage; (2) the fallback alone; (3) a failed sign-in with a
+button to try again. The lean put: 1. The user asked for the problem explained simply
+with an example, and was given one author's Generate walked through under each option.
+
+Ruled: option 1. Rejected: 2 and 3.
+
+Written into § 6 item 22, § 1 item 11, § 3 item 7 and § 7 item 12 of
+`builder/ui-spec.md`. Data side: roadmap C6 steps 2 and 3, the publish step ending only
+when the description can be found, and the generated app asking again without the Spaces
+permission when a sign-in comes back refused after its request was accepted. Not ruled
+and left to the tasks: how the publish step finds out, and how long it waits before
+failing as any publish failure does (§ 1 item 13). No mockup changed.

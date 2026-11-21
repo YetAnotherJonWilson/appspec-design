@@ -323,7 +323,9 @@ again; what a pane shows meanwhile is § 7 item 15 case 8. Without the rule ever
 lists what will happen: the lexicons that will be published, named one by one, the build, the
 permission the app will ask for, the deploy, the download, the listing; and a single button
 starts it. Lexicons are published as part of generating, as the old builder did,
-so the list doubles as the confirm. The permission step opens the server's consent screen in a
+so the list doubles as the confirm. When the app has a private type, the publish step is not
+finished until that type's storage description can be found, since a server that looks too
+early refuses the app's sign-in for half an hour (§ 6 item 22, 2026-11-21). The permission step opens the server's consent screen in a
 popup, as collecting an app does (§ 7 item 9), since the app runs on the dashboard as the person
 and needs its own grant; refused, by the person or by a server still holding its old copy of a
 regenerated app's permission file (§ 6 item 24), the app is still built and placed, and its pane shows "needs a
@@ -360,7 +362,11 @@ possible values that a match is negligible however many apps are made. A notice
 shows once per app, when the person makes their first new data type, and does not stop the
 work: the type will not be published and its name is a placeholder; signing in gives a
 published type under their own handle. The generate dialog says the same in its list of what
-will happen, where the published names would be. When the person signs in later the type takes
+will happen, where the published names would be. A private type's storage description goes
+unpublished with the type, so this person's download does not ask for private storage and its
+private features show as unavailable (§ 6 item 15, 2026-11-21); the dialog's list says that too,
+and a line under the private switch says it when a type is marked private (§ 7 item 15 case
+7). When the person signs in later the type takes
 its name from the handle and is published at the next Generate; records an earlier download
 wrote under the placeholder name are left behind, and both notices say so. Generating again
 without signing in sends nothing anywhere, so there is nothing to overwrite; the warning about
@@ -1360,7 +1366,10 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    permission, place on the dashboard, deploy, download, listing. The UI runs the sequence and
    makes one call to the generator per step that is the generator's, publish, build, deploy
    and listing; each call takes the finished AppSpec plus what earlier steps returned, and
-   each is safe to repeat (publish by § 6 item 20's two requirements). The other three are the UI's own: permission is § 7 item 9's
+   each is safe to repeat (publish by § 6 item 20's two requirements). For an app with a
+   private type the publish step ends only when the type's storage description can be found
+   (§ 6 item 22, 2026-11-21); one that never sees it fails as any publish failure does (§ 1
+   item 13). The other three are the UI's own: permission is § 7 item 9's
    consent popup, which no service could open, and sits after build because it needs the
    app's client-metadata document, which the build writes; placing on the dashboard is the
    UI writing § 7 item 7's arrangement record to point at the app; the download is the UI
@@ -1973,7 +1982,17 @@ Assumed, not ruled:
     download only (§ 1 item 11). Ruled 2026-11-17: both, and the download works: that
     person's new data types are not published and carry a placeholder name the browser makes
     up, with a notice at the first new type and again in the generate dialog. Amended
-    2026-11-18: the made-up part of the name is a random string, not words.
+    2026-11-18: the made-up part of the name is a random string, not words. Extended
+    2026-11-21, after the test against real servers (item 22): a private type's storage
+    description is unpublished with the type, and a server with Spaces refuses the whole
+    sign-in to an app that asks for private storage it cannot look up, so this person's
+    download does not ask for private storage. Everyone can sign in to it, and its private
+    features show as unavailable with a reason of their own: "This copy of the app was made
+    without private storage." The person is told when they mark a type private, by a
+    line under the switch (§ 7 item 15 case 7), and again in the generate dialog's notice.
+    Signing in and generating again publishes the description, and the app then asks.
+    Rejected: requiring sign-in before a type can be marked private; a download that asks
+    and cannot be signed in to on a server with Spaces.
 16. On a phone the device toggle starts at mobile; the manual workflow's drag and drop works
     in the stacked diagram (§ 1 item 12).
     Ruled 2026-11-18: both. Moving a component tile can also be done by taps alone, and a
@@ -2034,7 +2053,7 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     Spaces and the person allowed it. A request to a Space route is refused with a "missing
     permission" error by both kinds of server unless the permission was given, the two
     refusals differing only in the permission the message names. The app reads the list and
-    sends no such request. When the Spaces permission is missing, the private parts show as
+    sends no such request. When the Spaces permission is missing, the private features show as
     unavailable with one reason that covers both possible causes, the server having no Spaces
     or the person having turned the permission off on the consent screen, such as "Your server
     didn't grant private storage. It may not support it yet." A server that gains Spaces later
@@ -2043,7 +2062,23 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     an error. Confirmed against real servers 2026-11-21: bsky.social signed the person in with
     the Spaces permission dropped, its list holding the other permissions only; the server
     with Spaces listed the permission written out in full, with the person's id and the
-    type's collections added.
+    type's collections added. Found in the same test: a server with Spaces looks up the
+    published description of the kind of Space an app asks for, and when it finds none
+    refuses the whole sign-in before any screen, with `invalid_scope`, "Unable to retrieve
+    space declarations"; naming the collection in the permission does not avoid the lookup.
+    The description is a lexicon, published with the app's others at Generate (roadmap C6).
+    An author who is not signed in publishes nothing, which item 15 rules on. Measured
+    2026-11-21: a server that looks before the description can be found remembers the miss
+    for as long as the name's domain allows, 30 minutes on thelexfiles.com, and refuses
+    every sign-in to the app meanwhile; the name itself was findable within 23 seconds of
+    publishing, and the collections the description lists need no published lexicon for
+    sign-in to succeed. Ruled 2026-11-21: Generate's publish step is not finished until the
+    description can be found, so the permission step never asks too early (§ 1 item 11);
+    and an app whose sign-in is still refused for this reason asks again without private
+    storage and from there treats the case as a server that did not give the permission
+    (§ 7 item 12). Rejected: asking again alone, which leaves an author who met the half
+    hour without private storage until they connect afresh; a failed sign-in with a button
+    to try again, which keeps failing for the half hour.
 23. The server offers a revocation call the page can make from the browser (§ 7 item 13
     point 3).
     Ruled 2026-11-19: it does. Found in the reference server's code: the call,
@@ -2952,14 +2987,21 @@ page and the builder are built as if Spaces will be adopted (ruled 2026-09-27), 
   reference server's code (`notes/atproto-spaces.md`) and confirmed against real servers
   2026-11-21 (§ 6 item 22).
 - When the Spaces permission was not given, an app with a private type refuses the private
-  parts loudly and never falls back to writing that data in public, following the login
+  features loudly and never falls back to writing that data in public, following the login
   precedent (`big-picture.md` § 4.9 *Login*). The app still runs; the features that need the
   private type show as unavailable, with one reason that covers both possible causes: the
-  server has no Spaces, or the person turned the permission off on the consent screen.
+  server has no Spaces, or the person turned the permission off on the consent screen. A
+  server with Spaces that cannot find the type's published description refuses the whole
+  sign-in; the app then asks again without the Spaces permission and shows the same reason
+  (§ 6 item 22, 2026-11-21). An
+  app generated by a person not signed in does not ask for the permission at all, its
+  private type's description being unpublished, and shows its private features as unavailable
+  to everyone with a reason of its own (§ 6 item 15, 2026-11-21).
 
 The disclaimer is a standing line under the private switch in the data type's form, and Spaces
 are named nowhere else on the page than the first-time notices and the refusal (item 15 case 7,
-2026-10-15).
+2026-10-15). A person not signed in sees a second line under it (item 15 case 7, amended
+2026-11-21).
 
 **13. Removing an app from the page — ruled 2026-10-14.** Two acts, as the arrange mode draws
 them (item 6): the × on an app's bar on the page only takes it off that page, and the × on a
@@ -3152,7 +3194,10 @@ over one by one:
    that runs Spaces, which are in beta, and may change." Every time, not once, since
    experimental status is a standing fact about the type. Not a first-time notice: that element
    warns that a save is less private than the person might think, and this warning is the
-   reverse, so using it would widen the element's definition. Nowhere else: a person meets
+   reverse, so using it would widen the element's definition. Amended 2026-11-21 (§ 6 item
+   15): while the switch is on, a person not signed in sees a second line under it: "You're not
+   signed in, so the app you download will have private storage switched off. Sign in before
+   you generate to turn it on." Not drawn. Nowhere else: a person meets
    Spaces in the two first-time notices that name them (items 7 and 8), this line, and the
    app's own refusal when it was given no Spaces permission (item 12), where the feature shows as
    unavailable with the reason inside the app and the pane needs no note.

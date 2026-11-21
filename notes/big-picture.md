@@ -253,7 +253,7 @@ lexicon; not everything a lexicon allows belongs at the wizard's altitude.
   lexicons at their own domain instead of the wizard's (the May strategy note said no, revisit on
   request; its reason restated 2026-11-01: the name must keep resolving for as long as any record
   uses it, which the wizard promises and a person's domain cannot); whether a fully private app can avoid publishing its lexicons at all, given that a
-  Space's type declaration must resolve.
+  Space's type declaration must resolve for sign-in to succeed on a server with Spaces, though the collections it lists need not (tested 2026-11-21).
 
 ### 4.9 External tools and services
 

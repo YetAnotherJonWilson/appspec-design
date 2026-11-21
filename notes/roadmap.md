@@ -329,12 +329,23 @@ requirement attribute, a data-type attribute, or both is for the Red to settle.
    lexicon (`"type": "space"`, `key: literal:self`, `collections: [<the private collection>]`,
    `title` for the consent screen) alongside the record lexicon; and the app's OAuth scope gains
    `space:<spaceType>?manage=create` (authority defaults to the user's own DID). Lexicon publishing
-   (`_lexicon` DNS TXT → DID, plus `com.atproto.lexicon.schema` records) is needed for the consent
-   screen and default collections — the same publishing the wizard's public lexicons already need.
+   (`_lexicon` DNS TXT → DID, plus `com.atproto.lexicon.schema` records) is needed for sign-in
+   itself: a server with Spaces refuses the whole sign-in when it cannot look the declaration up,
+   a collection named or not (tested 2026-11-21). It is the same publishing the wizard's public
+   lexicons already need. For a private type whose name carries the `unpublished` marker, which
+   a person not signed in gets, the generator emits no declaration and no `space:` scope, and
+   the app shows its private features as unavailable with a reason of their own
+   (`builder/ui-spec.md` § 6 item 15, 2026-11-21). The publish step ends only when the
+   declaration can be found: a server that looks before then remembers the miss for as long as
+   the name's domain allows, 30 minutes on thelexfiles.com (§ 6 item 22, measured 2026-11-21).
 3. **Runtime calls in generated apps.** First the app reads the list of permissions the server
    reports having given: a server without Spaces drops the `space:` scope without an error, so its
-   absence from the list is how the app knows to show the private parts as unavailable, and it
+   absence from the list is how the app knows to show the private features as unavailable, and it
    sends no request to a Space route to find out (`builder/ui-spec.md` § 6 item 22, 2026-11-19).
+   A sign-in that comes back from the server's window refused with `invalid_scope`, after the
+   request itself was accepted, means the server could not find the declaration: the app asks
+   again without the `space:` scope and goes on as with a server that dropped it (§ 6 item 22,
+   2026-11-21).
    With the permission given, on first use `com.atproto.space.createSpace({ spaceType,
    skey: 'self', policy: com.atproto.personalspace.policy })`; then `com.atproto.space.putRecord` /
    `getRecord` with `space = at://<did>/space/<type>/self`, `repo = <did>`, `rkey = 'self'`. The
@@ -349,8 +360,8 @@ requirement attribute, a data-type attribute, or both is for the Red to settle.
 
 **Prerequisites and blockers.** Runs only against the alpha PDS until `bsky.social` ships Spaces
 (announcement: "goal of launching later this year"). Do the untested risks in
-`notes/atproto-spaces.md` first — the sign-in findings of § 6 item 22, the unresolvable space type,
-alpha SDK breakage, and the alpha PDS running a different cut of the branch. The old wizard's silent
+`notes/atproto-spaces.md` first: alpha SDK breakage, and the alpha PDS running a different cut of
+the branch. The old wizard's silent
 scope fallback to `transition:generic` is a trap to avoid reproducing. A server without Spaces does not
 refuse a `space:` scope, it drops it, so the loud failure is the app's to make from the list it reads.
 
