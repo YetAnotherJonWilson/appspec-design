@@ -267,6 +267,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-21 (fourth) — Appendix A of the UI spec opened and settled: its five-item checklist accepted; item 1 ruled, all ten old mockups count; items 2 to 5 ruled: the ten summaries, nine mockups replaced and the accordion carried as an idea, four leftovers left out
 - 2026-11-21 (fifth) — Appendix B of the UI spec: its seven-item checklist accepted; no item ruled yet
 - 2026-11-21 (sixth) — Appendix B item 1 ruled: of the § 1 table's twenty-two rows fourteen stand and eight are changed (the header's, items 9, 10, 11, 12, 15, 17 and 21); § 1 items 1, 9 and 10 corrected to match
+- 2026-11-21 (seventh) — Appendix B item 2 ruled: of the § 7 table's nineteen rows eight stand and eleven are changed (items 1, 3, 5, 6, 7, 10, 12, 14, 15, 17 and 18); case 4 of `ui-19` ruled as drawn; a wrong pointer in `ui-21`'s note fixed
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9946,3 +9947,74 @@ the only drawing of the paused mode (item 17)", and the rows for `ui-04`, `ui-08
 Appendix B item 6, the check of every file's standing, is still open.
 
 No data side, no mockup changed.
+
+## 2026-11-21 (seventh) — Appendix B item 2 ruled: the § 7 table checked row by row; eleven rows changed; case 4 of `ui-19` ruled as drawn
+
+Appendix B item 2 of `builder/ui-spec.md` asks the same check of the table for § 7, the
+personal page, as item 1 asked of the table for § 1. Each of its nineteen rows was checked
+against the mockup files and against § 7's text. Eight stand as written: those of items 2, 4,
+8, 9, 11, 13, 16 and 19.
+
+Four rows said something wrong:
+
+- Item 10, the pin switch. The row read "not drawn". The switch, "stay on this version", is
+  on a collected app's tile in `ui-15-library.html` scene 4 and in
+  `ui-13-dashboard-modes.html` situation 6; the note on a followed app whose update asks a
+  new permission is `ui-13` situation 7.
+- Item 12, private data. The row read "not drawn". The standing line under the private
+  switch is drawn in `ui-19-pane-errors.html` scene 5. Still not drawn: the app's own notice
+  that its private features are unavailable, and the second line for a person not signed in.
+- Item 5, viewer mode. The row gave `ui-13` situation 5 for the refused placement; that
+  situation is the new person's empty page. The refused tile is in situation 2 on the public
+  side, `#a2-pub`, in an earlier form, not dimmed, the reason standing on the tile. The ruled
+  form, dimmed with the reason on hover, is `ui-21-viewer-mode.html` scene 3.
+- Item 15, errors. The "Replaced" column listed `ui-13` situation 7, which is current, the
+  row for item 9 naming it. The row now mentions it as the same shape of note and lists
+  nothing as replaced.
+
+Seven more rows were right and left out things § 7 itself calls not drawn or draws elsewhere:
+
+- Item 1: the row named only scene 9 of `ui-17-tour-owner-header.html`; points 6 and 7, the
+  tour's words and the example apps, are drawn in scenes 1 to 8, and the stranger's view at
+  `#visitor`.
+- Item 3: an app opened alone is drawn on a phone only, `ui-16-narrow-page.html` phone 4.
+- Item 6: the question asked on leaving with changes not saved (point 5) is not drawn.
+- Item 7: the row read "nothing to draw". Not drawn: the first-time notice at the first
+  opening of arrange mode (point 2), and where a person chooses the page's background
+  (point 6).
+- Item 14: the shelf shrunk to a strip is not drawn.
+- Item 17: not drawn are the generate dialog for an app already listed, and the shelf tile's
+  "Listed in the library" line with its "Remove listing" link.
+- Item 18: the change back to the person's own workspace at Finish or Skip is not drawn.
+
+The row for item 15 also gained what it left out: case 8, the second line under the private
+switch, and a phone.
+
+The user ruled that the eleven changes stand, with the paragraph above the table and the
+matching rows of the mockups table: "yes, those stand, and the paragraph stands and the
+matching rows of the mockups table corrected alongside". Asked whether the wrong pointer
+inside `ui-21`'s own note should be fixed in the mockup: "fix the wrong pointer in ui-21's
+note". And, the paragraph above the table saying every item's drawing is ruled as drawn while
+case 4 of `ui-19`, redrawn 2026-11-20, waited: "Let's go ahead and rule case 4 of ui-19 as
+part of this, so nothing is unresolved". Case 4 is ruled as drawn: the three sentences and
+the two buttons, Approve this version again and Follow the latest version, which are § 7
+item 15 case 4's words exactly.
+
+Changed with the rows: the paragraph above the table, which now dates case 4's ruling and
+sends what the rows list as not drawn to the checklist's item 3; § 7 item 15's closing
+paragraph, where case 4 no longer reads "not yet ruled as drawn"; and four rows of the
+mockups table, those for `ui-13`, `ui-15`, `ui-19` and `ui-21`. The row for `ui-13` had also
+called situations 6 and 7 "not yet ruled"; they were ruled as drawn 2026-10-26 (that date's
+entry), and the row now says so. In `mockups/ui-21-viewer-mode.html` the note under scene 3
+points to mockup 13's situation 2 on the public side.
+
+Noticed in the check, and corrected at the user's word: § 7 item 10 still carried the
+2026-09-23 wording for an update that asks for more, "the page stops, shows what changed, and
+asks". Later rulings replaced it and agree with one another: the permission "is asked for
+again from the pane", the app running meanwhile (2026-10-12, item 9 point 5); the drawing,
+`ui-13` situation 7, ruled as drawn with the words "it runs as before until you allow it"
+(2026-10-26); "The app runs on with the permissions it has" (2026-11-20, § 6 item 24). Item
+10's sentence now says what item 9 point 5 says, and the copy of it in `notes/roadmap.md`
+(C11, the versions paragraph) with it. No new ruling.
+
+No data side. One mockup changed, `ui-21`, a note's words only.

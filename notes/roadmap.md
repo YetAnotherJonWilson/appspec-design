@@ -566,9 +566,10 @@ whole landing tour in `mockups/ui-14-landing-picture-background.html`, the landi
 
 Ruled 2026-09-23, versions: a collected app follows its author's later versions by default. A
 per-app switch on the personal page pins it to the version the person has, flippable either way at
-any time; it changes only which version the page loads, never the person's records. An update
-whose permission set widens cannot run under the old consent, so the page stops, shows what
-changed, and asks; that stop doubles as the notice that the author changed the app. Taking
+any time; it changes only which version the page loads, never the person's records. When an
+update asks for a permission the person has not given, the app runs on with the grant it has
+and its pane shows "needs a new permission" with a button that asks (§ 7 item 9 point 5, ruled
+2026-10-12); that note doubles as the notice that the author changed the app. Taking
 ownership is a separate path, the fork: the person takes the author's AppSpec into their builder
 and from then on their page runs their own app, which follows nobody. Both live next to the
 collected app on the page: "stay on this version" and "make my own copy in the builder".
