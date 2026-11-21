@@ -10,11 +10,11 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-19._
+_Updated 2026-11-20._
 
-**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 24
-(whether the server refuses a whole grant or only the undeclared part); items 1 to 23 of twenty-five
-are ruled. After § 6, in order: the test against real servers that § 6 items 21 to 23 owe,
+**Next action:** go on ruling § 6 of `builder/ui-spec.md` one item at a time, next § 6 item 25
+(entries for eight things ruled out elsewhere), not yet put; items 1 to 24 of twenty-five
+are ruled. After § 6, in order: the test against real servers that § 6 items 21 to 24 owe,
 which blocks every task (roadmap C4's *Blocked on*); then Appendices A and B
 and the spec's stale "Where we are" paragraph, each needing its checklist agreed first. Then
 the user picks between roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow

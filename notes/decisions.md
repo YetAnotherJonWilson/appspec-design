@@ -259,6 +259,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-19 — § 6 item 21 ruled: the dashboard's apps prove themselves to the server with a key, the wizard's server signing and the browser keeping the connection; an approved app is then not asked again and its connection lasts up to two years; a test against a real server is owed before tasks are drafted
 - 2026-11-19 (third) — § 6 item 22 ruled: an app tells whether a server has Spaces from the list of permissions it was given, not from a request to a Space route; one reason shown when the permission is missing; `notes/atproto-spaces.md` re-read against today's code
 - 2026-11-19 (fourth) — § 6 item 23 ruled: the server takes a revocation from the browser, signed for by the wizard's server like a renewal; revoking does not erase the person's earlier approval, so a collection asks for the consent screen with `prompt=consent`; an app's permission file and dashboard files sit at an address made from an id unique to the app, never from its name; the signing route checks its caller as the publish route does and signs only for use at that person's own server
+- 2026-11-20 — § 6 item 24 ruled: a person's server refuses a whole request that asks for a permission the app's file does not list, and never checks a connection already made against the file again; each version gets a permission file of its own, used only when a pinned version must connect afresh for a dropped permission; the note's three sentences and two buttons; and for the 10 minutes a person's server may refuse a newly added permission, the pane waits and the page asks again quietly
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9528,3 +9529,91 @@ Nothing did but a sentence in the README and a line in each item. Ruled: the tes
 the *Blocked on* lines of roadmap C4, C11 and C12, which the agent that drafts tasks reads
 first, C4 blocked whole as § 6 item 21 worded it though its first tasks touch no sign-in; and
 the README's next action places the test straight after § 6 closes, before the appendices.
+
+## 2026-11-20 — § 6 item 24 ruled: a dropped permission is refused only at a fresh connection, and each version gets a permission file of its own
+
+§ 7 item 15 case 4 covers a pinned older version that asks for a permission its author has
+since taken out of the app's permission file. It assumed the person's server then refuses
+something, and left unverified whether it refuses the whole grant or only the part no longer
+declared.
+
+Found, in the code of Bluesky's server software (`packages/oauth/oauth-provider` on `main`,
+commit `58e882b`, read 2026-11-20; nothing tested against a live server):
+
+- A request for a connection is checked permission by permission against the app's
+  permission file, and refused whole at the first one the file does not list, with the
+  error `invalid_scope`, before any consent screen (`Client.validateRequest`). The listed
+  part is never granted alone.
+- The check runs one way only: a request that asks for less than the file lists is accepted.
+- A connection already made is never compared with the file again. A renewal checks the
+  app's proof and the connection's age and issues the permissions stored with the connection
+  (`refreshTokenGrant`, `rotateToken`); each use is checked against the stored connection.
+- The server keeps its copy of a permission file for 10 minutes and does not fetch it again
+  sooner, so a permission just dropped is still accepted in a fresh request for that long.
+
+So case 4 as written on 2026-10-15 was wrong about when the trouble starts: a pinned version
+goes on running with everything the person approved for as long as its connection lasts, up
+to two years (§ 6 item 21). It is refused only when it must connect afresh: on a new device,
+after a cleared browser, or with its connection revoked or run out.
+
+Put to the user: keep the note of 2026-10-15, "This version asks for something the author no
+longer offers" with Follow the latest version, shown only at that refusal. The user asked why
+the pinned version could not have a permission file generated for it. It can. The rejection
+of 2026-10-15, "a permission file per version, which would make every version a new client
+and ask consent on every update", named every version connecting under its own file; a file
+used only by a pinned version at this refusal leaves the people who follow the app on the
+app's one file, and was not covered.
+
+Ruled: each Generate also writes a permission file for that version alone, at an address of
+its own, never rewritten. When a pinned version's fresh request is refused for a dropped
+permission, the pane shows a note with two actions. Approve this version again opens the
+consent popup under the version's file, which the server takes for a new app, so it shows
+its screen. Follow the latest version does what it did. The words, the user's, settled over
+three drafts: "The author has changed this app's permissions in a newer version. To keep
+using your version, approve it again. Otherwise, switch to the latest version and get
+updates from now on." Rejected: Follow the latest version as the only action; asking the
+server only for the permissions still listed, which runs the older version with one
+missing. The test § 6 item 21 owes gains three checks: that a connection survives its app's
+file being rewritten, that a fresh request for a dropped permission is refused whole, and
+that the same request is accepted under the version's file.
+
+Said before the ruling: the author's removal is not undone by this, since a pinned version's
+existing connection keeps the dropped permission anyway; and the server's list of a person's
+connected apps has one row per connection, so the app can show twice under one name.
+
+Not put to the user before it was recorded: the note breaks § 7 item 15's shape, "one
+sentence saying why, and at most one action". Item 15's opening now names case 4 as the one
+exception.
+
+Written into § 6 item 24; § 7 item 15's opening, case 4 and its paragraph on the drawing;
+§ 7 item 9 point 1; Appendix B's two rows for `ui-19-pane-errors.html`. The drawing's case 4
+is redrawn with the new words and two buttons, not yet ruled as drawn. Data side, listed at
+roadmap C12: the version's file written at each Generate and the signing route signing
+under its address; and at roadmap C11's list, unruled, whether a pool entry records that a
+pinned app connects under its version's file. Roadmap C4's *Blocked on* and the README's
+next action point the owed test at items 21 to 24.
+
+Raised by the same reading, and ruled into item 24 the same day: the 10 minutes after an
+author adds a permission. A person's server that fetched the app's permission file shortly
+before a regeneration checks against its old copy until the copy is 10 minutes old, and use
+does not renew the copy's age (`SimpleStoreMemory`, `updateAgeOnGet: false`; the default
+`ttl: 600e3`, which the PDS does not override). A request for the added permission in that
+time is refused whole, before any consent screen. It can meet the author at Generate, whose
+server has likely just fetched the file, and a person following the app who presses "needs a
+new permission" in those minutes; never a first Generate. The wizard's server cannot make a
+person's server drop its copy.
+
+Ruled: the page tells the case from a refusal of a request whose every permission is in the
+app's current file, not from the error's wording. It shows no error; the app runs on with
+the permissions it has; the pane's "needs a new permission" note gains the line "Your server
+hasn't caught up with this update yet. This will be ready in a few minutes." and its button
+waits; the page asks the server again quietly about once a minute, and when the request is
+accepted the line goes and the button works. For the author, Generate finishes and places
+the app, and the permission is asked for from the pane. The words are the suggestion put,
+accepted as put. Rejected: an error with Retry; always waiting 10 minutes after a
+regeneration before asking. The test owed gains two checks: that a server refuses during
+those minutes and accepts after, and that the page can ask again with no window opening.
+
+Written into § 6 item 24; § 7 item 9 points 2 and 5; § 1 item 11's permission step;
+Appendix B's row for § 7 item 9. Not drawn: `ui-13-dashboard-modes.html` situation 7 shows
+the note without the added line. No data side.

@@ -137,7 +137,8 @@
   .dead h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.05; letter-spacing: -0.01em; color: var(--p-ink); opacity: 0.8; }
   .dead .why { font-family: var(--sans); font-size: 12.5px; line-height: 1.4; max-width: 260px; }
   .dead.quiet .why { color: var(--p-ink-2); }
-  .dead .abtn { margin-top: 2px; color: #232a55; background: var(--p-ink); }
+  .dead .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+  .dead .abtn { color: #232a55; background: var(--p-ink); }
   .spread > .dead { margin-top: 0; }
   .spread > .dead.mid { margin-top: 36px; min-height: 264px; }
 
@@ -182,7 +183,7 @@
 <body>
 <h1>Mockup 19 — errors and edge states on the personal page</h1>
 <div class="intro">
-  <p><b>Drawn 2026-10-26 for § 7 item 15 (ruled 2026-10-15) and ruled as drawn the same day.</b> One shape for every pane that cannot run on the dashboard: the pane stays in place at its size, in the page's own look, with the app's name, one sentence saying why, and at most one action; the other panes run on.
+  <p><b>Drawn 2026-10-26 for § 7 item 15 (ruled 2026-10-15) and ruled as drawn the same day.</b> One shape for every pane that cannot run on the dashboard: the pane stays in place at its size, in the page's own look, with the app's name, one sentence saying why, and at most one action, case 4 alone having three sentences and two actions (§ 6 item 24, 2026-11-20); the other panes run on.
   On the public page the same pane shows only the name and "couldn't load", since a visitor can do nothing (item 4 point 4). Five scenes: the pane note on the dashboard in each of item 15's cases, its twin on the public page, the reconnect banner,
   the page a visitor gets when the owner's server is down, and the standing line under the private switch in the builder's data type form (item 15 case 7, item 12). Maya's page is mockup 17's: her picture as the background, each app a panel on its own colors (ruled 2026-10-04); the sentences and button labels are item 15's own words.</p>
 </div>
@@ -193,13 +194,14 @@
 <div class="ctl"><span id="which"></span></div>
 
 <div class="notes"><b>Scene 1, the pane note on the dashboard.</b> The Upcoming shows pane, collected from Tomás, cannot run; Favorite bands and Habits run as before. The pane keeps its place and size, but not the app's colors, since the app is not there to speak: it takes the page's look, which over the picture is a faint panel in the page's cream with the name in the page's serif.
-  The Case control runs through item 15's cases: 1 the author removed the app, with Remove from your apps, which takes item 13's path; 2 the recorded version itself fails to load, "couldn't load" with no action, since the person can do nothing; 4 a pinned version asks a permission the author has since dropped, with Follow the latest version, which flips the pin and loads the latest; 5 one app revoked at the server, "not connected" with Reconnect for that app alone and no banner. Case 3 was struck and case 6 is scene 4.
+  The Case control runs through item 15's cases: 1 the author removed the app, with Remove from your apps, which takes item 13's path; 2 the recorded version itself fails to load, "couldn't load" with no action, since the person can do nothing; 4 a pinned version has to connect afresh and asks a permission the author has since dropped, with Approve this version again, which opens the consent popup under the version's own permission file, and Follow the latest version, which flips the pin and loads the latest; 5 one app revoked at the server, "not connected" with Reconnect for that app alone and no banner. Case 3 was struck and case 6 is scene 4.
   A newer version that fails to load (case 2) shows nothing at all: the page runs the recorded version and tries again next time.</div>
 <div class="notes"><b>Scene 2, the twin on the public page.</b> Whatever the reason, a visitor sees the name and "couldn't load", no sentence and no button. The owner sees this same pane on the public side and learns the reason on the dashboard.</div>
 <div class="notes"><b>Scene 3, the reconnect banner.</b> A new device, or a cleared browser: the page's own connection is back after sign-in, each app's is not, and the server wants its consent screen for each. The banner of § 1 item 21 under the header, "Your apps need to reconnect on this device", with Reconnect right after the text; it opens each app's consent popup in turn. Every pane shows "not connected" with no action of its own until its turn, own apps included, since each app is its own client (item 9 point 1). If the server re-issues the grants without their screens, none of this shows.</div>
 <div class="notes"><b>Scene 4, the owner's server down.</b> A visitor opens starting.place/@maya.example.social and the arrangement record cannot be fetched. The not-found page's shape (item 4 point 2): the wizard's own plain page, no masthead and no picture, since nothing of the owner's can be read, one sentence, "This page can't be reached right now", and the footer door; no retry button, since reloading is the retry. The header is the visitor's, with Sign in.</div>
 <div class="notes"><b>Scene 5, the line under the private switch.</b> In the builder, the data type's form with its Private switch on, and under it the standing line: "Private data is experimental. It needs a Personal Data Server that runs Spaces, which are in beta, and may change." It shows whenever the switch is on, every time, and is plain text in the form, not a notice element. Click the switch to see it come and go. The form itself is otherwise undrawn (§ 1 item 17); only what the line needs is here.</div>
 <div class="notes"><b>Ruled as drawn 2026-10-26, each about the thing drawn:</b> the dead pane as a faint cream panel over the picture, keeping the pane's size but not the app's colors; the name as a heading with the sentence under it; the "can't be reached" page in the wizard's dark style without the owner's picture, with the visitor's header and the address under the sentence; the line straight under the switch's row. The form's own shape beyond that is still undrawn (§ 1 item 17). Not drawn: a phone, where a dead pane stacks like any other (item 14).</div>
+<div class="notes"><b>Case 4 redrawn 2026-11-20 (§ 6 item 24), not yet ruled as drawn.</b> The words are ruled: the three sentences and the two button labels. The drawing's own choices are not: the two buttons alike under the sentences, side by side where the pane is wide enough and one under the other where it is not, as here, and the sentences at the width the other cases' one sentence has.</div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -221,12 +223,12 @@ const shows = `<section class="shows"><div class="box"><h2>Upcoming shows</h2><d
   ${[['Thu', 8, 'Oct', 'Cate Le Bon', 'Union Chapel', 'going'], ['Sat', 24, 'Oct', 'Stereolab', 'Roundhouse', 'going'], ['Fri', 13, 'Nov', 'Kelly Lee Owens', 'EartH', 'maybe']].map(g =>
     `<div class="gig"><span class="d"><span class="wk">${g[0]}</span><span class="dd">${g[1]}</span><span class="mo">${g[2]}</span></span><span><span class="a">${g[3]}</span><span class="v">${g[4]}</span></span><span class="rs${g[5] === 'maybe' ? ' maybe' : ''}">${g[5]}</span></div>`).join('')}</div></section>`;
 
-/* the dead pane: the name, one sentence, at most one action */
-const dead = (name, why, action, quiet, mid) => `<section class="dead${quiet ? ' quiet' : ''}${mid ? ' mid' : ''}"><h2>${name}</h2><div class="why">${why}</div>${action ? `<span class="abtn">${action}</span>` : ''}</section>`;
+/* the dead pane: the name, one sentence, at most one action; case 4 has three sentences and two */
+const dead = (name, why, action, quiet, mid) => `<section class="dead${quiet ? ' quiet' : ''}${mid ? ' mid' : ''}"><h2>${name}</h2><div class="why">${why}</div>${action ? `<div class="acts">${[].concat(action).map(a => `<span class="abtn">${a}</span>`).join('')}</div>` : ''}</section>`;
 const CASE = {
   '1': { why: 'The author removed this app.', action: 'Remove from your apps', say: 'the author deleted Upcoming shows and nobody opened it for 12 months, so the wizard stopped serving it; until then it kept running here; the one action takes item 13\'s path' },
   '2': { why: 'couldn\'t load', action: '', quiet: true, say: 'the version in the pool record itself fails to load; no action, since the person can do nothing about it; the page tries again on the next load' },
-  '4': { why: 'This version asks for something the author no longer offers.', action: 'Follow the latest version', say: 'a pinned version asks a permission the author dropped since; the button flips the pin to follow and loads the latest, item 9 point 5 taking over if that asks more' },
+  '4': { why: 'The author has changed this app\'s permissions in a newer version. To keep using your version, approve it again. Otherwise, switch to the latest version and get updates from now on.', action: ['Approve this version again', 'Follow the latest version'], say: 'a pinned version has to connect afresh and asks a permission the author dropped since; the first button opens the consent popup under the version\'s own permission file, the second flips the pin to follow and loads the latest, item 9 point 5 taking over if that asks more' },
   '5': { why: 'not connected', action: 'Reconnect', quiet: true, say: 'Maya revoked this one app at her server; it alone shows not connected, with Reconnect for it, and no banner' },
 };
 

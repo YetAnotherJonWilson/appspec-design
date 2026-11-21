@@ -325,7 +325,8 @@ permission the app will ask for, the deploy, the download, the listing; and a si
 starts it. Lexicons are published as part of generating, as the old builder did,
 so the list doubles as the confirm. The permission step opens the server's consent screen in a
 popup, as collecting an app does (§ 7 item 9), since the app runs on the dashboard as the person
-and needs its own grant; refused, the app is still built and placed, and its pane shows "needs a
+and needs its own grant; refused, by the person or by a server still holding its old copy of a
+regenerated app's permission file (§ 6 item 24), the app is still built and placed, and its pane shows "needs a
 new permission" with a button that asks again (§ 7 item 9 point 5).
 The same modal shows progress step by step, since a build or deploy can take time; a download
 needs no progress of its own, the browser's download UI handles it. When it finishes the modal
@@ -1912,7 +1913,7 @@ unless marked.
 Excluded: the task format and ready rule — `notes/task-format.md`; the pipeline agents and
 workflow — `notes/process-efficiency.md`; what a worker decides alone — § 4 item 6.
 
-## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18; items 20 to 23 2026-11-19)
+## 6. Left open on purpose — `in progress` (opened 2026-11-12; items 1 to 9 ruled 2026-11-13; item 10 2026-11-14, amended 2026-11-15; item 11 2026-11-16; items 12 to 15 2026-11-17; item 15 amended and items 16 to 19 ruled 2026-11-18; items 20 to 23 2026-11-19; item 24 2026-11-20)
 
 What the spec deliberately does not decide, so the pipeline knows what it may not decide
 either.
@@ -2069,6 +2070,44 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     that the person's server issues the signing route's token to the wizard's sign-in.
 24. Whether the server refuses a whole grant or only the undeclared part (§ 7 item 15
     point 4).
+    Ruled 2026-11-20: the whole request, and only a fresh one. Found in the reference
+    server's code: when an app asks for a connection, the person's server checks each
+    permission asked for against the app's permission file and refuses the whole request,
+    before any consent screen, at the first one the file does not list; it never grants the
+    listed part alone. A request that asks for less than the file lists is accepted. A
+    connection already made is never checked against the file again: each use and each
+    renewal goes by what the person approved. The server keeps its copy of a permission file
+    for 10 minutes before fetching it again. So a pinned version whose author has since
+    dropped a permission runs on untouched while its connection lasts, up to two years
+    (item 21), and is refused only when it must connect afresh: on a new device, after a
+    cleared browser, or with its connection revoked or run out. For that case each version
+    gets a permission file of its own, written at its Generate at an address of its own and
+    never rewritten, and the pinned version connects under it once the person has approved
+    it again (§ 7 item 15 case 4, item 9 point 1). Rejected: Follow the latest version as
+    the note's only action, the 2026-10-15 ruling, which moves a person off the version
+    they pinned; asking only for the permissions still listed, which runs the older version
+    with one missing. Not tested against a live server; to be confirmed in the test item 21
+    owes: that a connection survives its app's permission file being rewritten, that a
+    fresh request for a dropped permission is refused whole, and that the same request is
+    accepted under the version's own file.
+    Ruled with it: the 10 minutes after an author adds a permission. A person's server
+    that fetched the app's permission file within the 10 minutes before a regeneration
+    still checks against its old copy, and refuses whole a request for the added
+    permission until it fetches again. Use does not renew the copy's age, so on the
+    reference server the wait is 10 minutes at most. It can meet the author at Generate and
+    a person following the app at the pane's button (§ 7 item 9 points 2 and 5), never a
+    first Generate. The page tells the case without reading the error's wording: the
+    server refused although every permission asked for is in the app's current file. It
+    shows no error. The app runs on with the permissions it has, the pane's "needs a new
+    permission" note gains the line "Your server hasn't caught up with this update yet. This will be ready in a few minutes."
+    and its button waits; the page asks the server again quietly about once a minute,
+    and when the request is accepted the line goes and the button works. For the author,
+    Generate finishes and places the app, and the permission is asked for from the pane.
+    Not drawn. Rejected: an error with Retry, which reads as something broken when waiting
+    mends it; always waiting 10 minutes after a regeneration before asking, which delays
+    everyone for a copy most servers do not hold and trusts a figure another server may set
+    differently. To be confirmed in the same test: that a server refuses during those
+    minutes and accepts after, and that the page can ask again with no window opening.
 
 Already ruled "not in the first version" or "a later story" in their own sections, and absent
 from this section's entries. The one question for all eight: does each get an entry here too?
@@ -2736,7 +2775,12 @@ points gone over one by one:
    names the public half of the key; the wizard's server holds the private half and signs a
    short proof each time an app connects or renews, and when its connection is revoked
    (§ 3 item 6), and the connection itself
-   stays in the browser. Applies to the person's own apps as to collected ones. Rejected: one file for the
+   stays in the browser. Applies to the person's own apps as to collected ones. Ruled
+   2026-11-20 (§ 6 item 24): each version also gets a permission file of its own, written
+   at its Generate at an address of its own, never rewritten, naming the same key and that
+   version's permissions. It is used only when a pinned version must connect afresh and the
+   app's file no longer lists a permission it asks for (item 15 case 4); every other
+   connection is made under the app's file. Rejected: one file for the
    whole page that lists every app in the library, so that collecting widens a single connection
    and every pane runs with every collected app's permissions; and the wildcard grant, which the
    login precedent refuses (`big-picture.md` § 4.9 *Login*). An app that is also deployed has a
@@ -2748,7 +2792,9 @@ points gone over one by one:
    first file and the panes are untouched.
 2. When consent is asked — ruled 2026-10-12. At collecting, straight after the person has read
    "What it will ask for" on the library entry; for the person's own apps, at Generate, which
-   also places the app. Rejected: at first placing on the dashboard, which would open the consent
+   also places the app. An own app regenerated with an added permission can meet point 5's
+   wait; Generate then finishes and places the app, and the permission is asked for from
+   the pane (ruled 2026-11-20, § 6 item 24). Rejected: at first placing on the dashboard, which would open the consent
    in the middle of a drag, away from the entry that explained the permissions. An app that sits
    in the pool unplaced, or placed only on the public page in viewer mode, holds a grant it does
    not use; item 13 drops the connection when the app leaves the pool.
@@ -2769,6 +2815,13 @@ points gone over one by one:
    permission when its author regenerates it, and the person's grant then no longer covers it.
    The pane shows "needs a new permission" with a button that opens the consent popup again, and
    runs with the grant it has until then. A pinned app does not change, so it never meets this.
+   Ruled 2026-11-20 (§ 6 item 24): for up to 10 minutes after the author's regeneration the
+   person's server may still hold its old copy of the app's permission file and refuse the
+   request before its screen. The page tells this from a refusal of a request whose every
+   permission is in the app's current file. The note then gains the line "Your server hasn't caught up with this update yet. This
+   will be ready in a few minutes."
+   and the button waits. The page asks the server again quietly about once a minute, and
+   when the request is accepted the line goes and the button works. Not drawn.
 
 A connection lost later, on a new device, after a cleared browser, or revoked at the server, is
 ruled in item 15 case 5. Ruled 2026-11-19 (§ 6 item 21): the apps proving themselves with a
@@ -2967,7 +3020,8 @@ style on a phone, as on desktop (item 6).
 
 **15. Errors and edge states — ruled 2026-10-15.** One shape for every pane that cannot
 run on the dashboard: the pane stays in place at its size, in the page's own look, showing the
-app's name, one sentence saying why, and at most one action; on a phone it stacks like any pane
+app's name, one sentence saying why, and at most one action, case 4 alone having three
+sentences and two actions (2026-11-20); on a phone it stacks like any pane
 (item 14). On the public page the same pane shows only the name and "couldn't load", as item 4
 point 4 rules, since a visitor can do nothing. The other panes are unaffected. The cases gone
 over one by one:
@@ -3000,19 +3054,26 @@ over one by one:
 3. The person's own app deleted while placed — struck 2026-10-15. The only delete of an app is
    the shelf ×, which item 13 rules: one act, gone from the pool and both pages together.
    Nothing can be placed and deleted at once.
-4. A pinned version asks a permission the author has since dropped — ruled 2026-10-15. The
-   app's one permission file (item 9 point 1) is rewritten at each regeneration, so the older
-   bundle asks for something the server no longer sees declared and the grant no longer covers
-   what it runs; the person cannot fix it, since the declaration is the author's. The note
-   reads "This version asks for something the author no longer offers", the action Follow the
-   latest version, which flips the pin to follow and loads the latest, item 9 point 5 taking
-   over if that set is wider than the grant. A person who pinned for the older design makes a
-   copy from the shelf tile, which copies the version in the pool record (item 11) and gets a
-   permission file of its own declaring what that design needs. Rejected: a permission file
-   per version, which would make every version a new client and ask consent on every update,
-   undoing item 9 point 5; a file holding the union of every version's permissions, which
-   would overstate what the app does. Assumed, not verified: whether the server refuses the
-   whole grant or only the undeclared part; the note is the same either way.
+4. A pinned version asks a permission the author has since dropped — ruled 2026-10-15,
+   amended 2026-11-20 (§ 6 item 24). The app's permission file (item 9 point 1) is rewritten
+   at each regeneration, so an older version may ask for something the file no longer lists.
+   While that version's connection lasts nothing shows: the person's server goes by what
+   they approved and does not read the file again for it. When the version must connect
+   afresh, on a new device, after a cleared browser, or with its connection revoked or run
+   out, the server refuses the whole request. The note then reads "The author has changed
+   this app's permissions in a newer version. To keep using your version, approve it again.
+   Otherwise, switch to the latest version and get updates from now on." It has two
+   actions. Approve this version again opens the consent popup under the version's own
+   permission file (item 9 point 1); the server takes that file for a new app, so it shows
+   its screen, and its list of the person's connected apps can then show the app twice
+   under one name. Follow the latest version flips the pin to follow and loads the latest,
+   item 9 point 5 taking over if that set is wider than the grant. A copy made from the
+   shelf tile still copies the version in the pool record (item 11). Rejected: a permission
+   file per version as the only one an app has, which would make every version a new client
+   and ask consent on every update, undoing item 9 point 5; a file holding the union of
+   every version's permissions, which would overstate what the app does; Follow the latest
+   version as the only action; asking only for the permissions still listed, which runs
+   the older version with one missing.
 5. A connection lost — ruled 2026-10-15. On a new device or after a cleared browser, sign-in
    restores the page's own connection and the page then tries each app's quietly. The
    server re-issues an approved grant without its screen, the apps proving themselves with a
@@ -3055,7 +3116,8 @@ over one by one:
 
 Drawn in `mockups/ui-19-pane-errors.html` and ruled as drawn 2026-10-26: the pane note in
 cases 1, 2, 4 and 5, its twin on the public page, the banner, the "can't be reached" page and
-the line under the private switch (Appendix B). Ruled with it, each about the thing drawn: the
+the line under the private switch (Appendix B). Case 4 was redrawn 2026-11-20 with its
+three sentences and two buttons, and is not yet ruled as drawn. Ruled with it, each about the thing drawn: the
 pane that cannot run keeps its place and size but not the app's colors, and over the picture
 background it is a faint panel in the page's cream with the name as a heading in the page's
 serif and the sentence under it; the "can't be reached" page is the wizard's own plain page
@@ -3282,13 +3344,13 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | 6 Arrange mode | `ui-13-dashboard-modes.html`, form A (ruled 2026-09-30) | situations 2, 4 and 5, `#a2`, `#a4`, `#a5` | form B of the same file; `ui-06` screen 3, the gallery |
 | 7 Where the arrangements are stored | nothing to draw | | |
 | 8 Collecting an app | `ui-15-library.html`, form B (ruled 2026-10-11) | scene 1, the way in at the end of the shelf's row; scene 2, the library open as a second deck above the row, a list with the chosen entry beside it; scene 3, the first-time notice; scene 4, the collected app's tile on the shelf; scene 5, the new person through the page door; `#b1` to `#b5` | form A of the same file, entries as cards; `ui-13` situation 5's library row, a first sketch |
-| 9 Sign-in and permissions | `ui-15-library.html` for a refusal (point 4); `ui-13-dashboard-modes.html` for a permission that grew (point 5); the PDS draws the consent screen itself | `ui-15` scene 6, `#b6`: the line under Collect, the entry still open; `ui-13` situation 7, `#a7`: the note above the running app in its pane, with its one button | |
+| 9 Sign-in and permissions | `ui-15-library.html` for a refusal (point 4); `ui-13-dashboard-modes.html` for a permission that grew (point 5), its wait for the server's copy drawn nowhere (2026-11-20); the PDS draws the consent screen itself | `ui-15` scene 6, `#b6`: the line under Collect, the entry still open; `ui-13` situation 7, `#a7`: the note above the running app in its pane, with its one button | |
 | 10 Versions, the pin switch | not drawn | | |
 | 11 Opening the builder from a document | `ui-04-layout-d.html` for the builder; `ui-13-dashboard-modes.html` for the copy's tile | `ui-04`, the Opened-from knob: the manual workflow, no card, the "Made from" mark beside the app name and its popover with the source document and version; `ui-13` situation 6, `#a6`: the copy's tile with its origin at the front of the shelf, the collected original beside it | |
 | 12 Private data | not drawn | | |
 | 13 Removing an app | `ui-13-dashboard-modes.html` | situation 6 with the Confirm control, `#a6-rm` and `#a6-del`: the inline confirm in the tile's place, Remove / Keep on the collected tile and, on an own tile, the sentence, the typed name and Delete / Keep (ruled 2026-10-26); the × on every page bar and shelf tile throughout | |
 | 14 Narrow screens | `ui-16-narrow-page.html` (ruled 2026-10-14; the header 2026-10-20; phone 4 redrawn with no header and the last five points ruled 2026-11-18) | phones 1 to 5: the dashboard, the public page as the owner and as a stranger see it, an app opened alone, arranging with the shelf as a sheet; 6 and 7, the status sheet and the turned-off page | the second-row header, drawn 2026-10-19 |
-| 15 Errors | `ui-19-pane-errors.html` (ruled as drawn 2026-10-26) | scene 1 with the Case control, `#s1-c1`, `#s1-c2`, `#s1-c4`, `#s1-c5`: the pane that cannot run, in place at its size in the page's look, the name, the sentence and the one action of each case; scene 2, `#s2`, its twin on the public page, the name and "couldn't load"; scene 3, `#s3`, the reconnect banner with every pane not connected; scene 4, `#s4`, the "can't be reached" page a visitor gets; scene 5, `#s5`, the line under the private switch in the data type's form, `#s5-off` with the switch off | `ui-13` situation 7, the same pane shape on a running app |
+| 15 Errors | `ui-19-pane-errors.html` (ruled as drawn 2026-10-26) | scene 1 with the Case control, `#s1-c1`, `#s1-c2`, `#s1-c4`, `#s1-c5`: the pane that cannot run, in place at its size in the page's look, the name, the sentence and the one action of each case, case 4 with its three sentences and two buttons (redrawn 2026-11-20, not yet ruled as drawn); scene 2, `#s2`, its twin on the public page, the name and "couldn't load"; scene 3, `#s3`, the reconnect banner with every pane not connected; scene 4, `#s4`, the "can't be reached" page a visitor gets; scene 5, `#s5`, the line under the private switch in the data type's form, `#s5-off` with the switch off | `ui-13` situation 7, the same pane shape on a running app |
 | 16 What changes in § 1 | nothing to draw; § 1's drawings change in the pass | | |
 | 17 The library's contents | `ui-22-library-contents.html` (drawn 2026-10-26, redrawn and ruled as drawn 2026-10-27); `ui-15-library.html` for the deck's shape | scene 1 with the Entry control, `#s1-plans`, `#s1-bakes`, `#s1-birds`, `#s1-grocery`: the list newest first with the listing date on each row, and the opened entry in its four cases, the wizard's picture, the app rendered with no data on its panel background, with the description under the author; a picture with the author's own data, their choice at listing; no picture, the name alone on the panel background; and no description; scene 2, `#s2`, the search for "recipes" narrowing the list to two apps neither named for it, the matched words lit; scene 3, `#s3`, three phones: the list filling the screen with the search box at the top, an entry opened full screen with the way back and the picture at phone width, and a dashboard-only entry the same way; scene 4, `#s4`, the generate dialog with the listing extra ticked and the three picture choices, the first drawing of § 1 item 11's dialog | |
 | 18 A first-time tour of the builder | `ui-23-builder-tour.html` (drawn 2026-10-28, reworked the same day and 2026-10-29, ruled as drawn 2026-10-29) | scenes 1 to 13 (`#s1` to `#s13`), moved by arrows, over layout D with the example grocery app as the ground, the App Preview a phone: scene 1 a welcome with nothing lit; scene 6 the dotted lines from the requirements to the data; scene 10 the lit arrows from the data to the components; scene 11 the Item list tile flying into the phone and the app running; "Skip tour" at the top right; `#after` the welcome notice with "‹ Back to tour", `#rest` the workspace with the "?" menu | `ui-08` scenes 1 to 8, the old tour of the workspace, the starting point |
@@ -3316,7 +3378,7 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | `ui-16-narrow-page.html` | the personal page below the phone breakpoint, seven phones: the dashboard at rest, the public page as the owner sees it and as a stranger sees it, an app opened alone, and the dashboard while arranging with the shelf as a sheet; one column of panes in placed order, each app laid out by its pane's width; mockup 14's page, look and background, mockup 13's arranging controls; since 2026-10-20 two more phones, the status sheet open and the public page turned off | current (§ 7 item 14, ruled 2026-10-14); the five points it drew unruled were ruled as drawn 2026-11-18 (§ 6 item 18), and phone 4 was redrawn that day with no wizard's header (§ 7 item 3 point 3); not drawn: the shelf shrunk to a strip; the switch and status line in the wizard's header since 2026-10-19, ruled 2026-10-20 as a segmented control with the status line opening the status sheet (item 14 point 4), phones 6 and 7 added for the sheet and the turned-off page; the second-row header rejected |
 | `ui-17-tour-owner-header.html` | `ui-14`'s tour drawn one other way for the question its redraw raised, whose header the tour shows: Maya's header in every scene, the switch, the status line and her handle, and the tour's own controls, the dots, Sign in and "Make your own page", in a strip floating in the bottom right corner of the page, light, with a knob for the dark one first drawn; the stranger's view unchanged | current (ruled 2026-10-23 under § 7 item 2; the strip's place and color 2026-10-24, item 1 point 10), replacing `ui-14` as the landing; the centered and the dark strip rejected |
 | `ui-18-tour-two-bars.html` | `ui-14`'s tour drawn a third way for the same question: two bars, the visitor's own header across the top in every scene, the wizard's name, the dots, Sign in and "Make your own page", and Maya's whole screen framed and scaled down beneath it, her header with the switch, the status line and her handle over her page, a small "Maya's screen" label over the frame's corner (a knob turns it off); the arrows in the margins outside the frame; the stranger's view unchanged | rejected 2026-10-23 (§ 7 item 2); kept as the record of the choice |
-| `ui-19-pane-errors.html` | § 7 item 15's errors and edge states on Maya's page as mockup 17 draws it, the picture background and each app a panel on its own colors: the pane that cannot run on the dashboard, the same shape in each of item 15's cases (the author removed the app, the recorded version fails to load, a pinned version asks a dropped permission, one app revoked at the server), its "couldn't load" twin on the public page, the reconnect banner with every pane not connected, the "can't be reached" page a visitor gets when the owner's server is down, in the wizard's own plain style since nothing of the owner's can be read, and the builder's data type form with the standing line under the private switch | current (§ 7 item 15, ruled as drawn 2026-10-26; item 12's line) |
+| `ui-19-pane-errors.html` | § 7 item 15's errors and edge states on Maya's page as mockup 17 draws it, the picture background and each app a panel on its own colors: the pane that cannot run on the dashboard, the same shape in each of item 15's cases (the author removed the app, the recorded version fails to load, a pinned version asks a dropped permission, one app revoked at the server), its "couldn't load" twin on the public page, the reconnect banner with every pane not connected, the "can't be reached" page a visitor gets when the owner's server is down, in the wizard's own plain style since nothing of the owner's can be read, and the builder's data type form with the standing line under the private switch | current (§ 7 item 15, ruled as drawn 2026-10-26; case 4 redrawn 2026-11-20 for § 6 item 24, not yet ruled as drawn; item 12's line) |
 | `ui-20-public-page.html` | § 7 item 4's public page at a desktop width, on Maya's page as mockup 17 draws it: the page at its address under three headers, a stranger's with Sign in, a signed-in visitor's with their own handle and menu, and the owner's with the switch, the status line and Arrange, the page under each the same, in viewer mode with the footer door; the browser's address bar drawn over the screen as a knob; the pane that couldn't load as a knob, mockup 19's shape; the not-found page, one sentence and the footer door, the same whether the page is off, never made or the handle unknown | current (§ 7 item 4, ruled as drawn 2026-10-26) |
 | `ui-21-viewer-mode.html` | viewer mode, § 7 item 5, in three scenes: an app as its owner sees it beside the same app in viewer mode, Favorite bands and the Profile; the same bundle at four addresses, two in panes of the page and two opened on its own, as whoever is signed in or in viewer mode by whether a subject is in the address, the page passing the DID and a hand-written link the handle; the page's reckoning of which apps qualify, as a table, and arrange mode's dimmed tile with its reason. The apps are mockup 13's and 20's, the page's ground mockup 17's; the addresses ruled 2026-10-26 (item 5 point 1), the "running as" strips a drawing device | current (§ 7 item 5), ruled as drawn 2026-10-26, every scene |
 | `ui-22-library-contents.html` | § 7 item 17's contents of the library, on mockup 15's deck in form B over Maya's page as mockup 17 draws it: the list newest listed first with the listing date on each row; the opened entry with the picture, the author's description under the author and the wizard's permission block under that, in four cases chosen by a control, the wizard's picture, the app rendered with no data on its panel background, a picture with the author's own data by their choice, no picture, the name on the panel background, and an app with no description; a search for "recipes" that finds two apps by their description and their permission sentence, the matched words lit; the library on a phone, three phones, the list full screen with the search box at the top, an entry opened full screen with the way back and the picture at phone width, and a dashboard-only entry; and the generate dialog of § 1 item 11, drawn for the first time, with the listing extra ticked and the three picture choices under it. The entries are invented examples | current (§ 7 item 17, ruled as drawn 2026-10-27, every scene, its last note's assumptions with it); drawn 2026-10-26 and redrawn 2026-10-27 under point 1's reshaping |
