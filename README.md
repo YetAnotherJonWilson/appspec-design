@@ -12,9 +12,9 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-21._
 
-**Next action:** Appendix B of `builder/ui-spec.md`, then the spec's stale "Where we are"
-paragraph, each needing its checklist agreed with the user first (Appendix A was settled
-2026-11-21). Then the user picks between
+**Next action:** Appendix B of `builder/ui-spec.md`: its seven-item checklist accepted
+2026-11-21, item 1 ruled; item 2, the § 7 table, not yet put. Then the spec's stale
+"Where we are" paragraph, its checklist to be agreed first. Then the user picks between
 roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The test against real servers
 ran 2026-11-21 and no longer blocks tasks (`notes/decisions.md`, that date). The flow doc and
 schema lag § 3's rulings by design (roadmap C4's data-side list).

@@ -56,6 +56,29 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-21 (third) — Appendix B of the UI spec: checklist accepted, item 1 ruled
+
+Appendix B of `builder/ui-spec.md`, "Where each screen is drawn", got its checklist: seven
+items, drafted and accepted as drafted. Item 1 was then ruled. Each of the twenty-two rows of
+the table for § 1 was checked against the mockup files, § 1's text and what §§ 2 to 6 say of
+drawings. Fourteen stand. Four named the wrong drawing: the paused dialog is drawn in `ui-04`,
+not only in `ui-01`; the "open a file" link is on `ui-17`'s opening card and its shelf tile in
+`ui-13`; the saved mark is drawn in `ui-11`; the generate dialog's extras are drawn in `ui-22`
+scene 4. Four were right and incomplete: the header's row and those of § 1 items 12, 15 and
+21. § 1 items 1, 9 and 10 were corrected to match, at the user's word, § 1 being settled.
+
+Said along the way and corrected: the checklist counted twenty-one rows, and the table has
+twenty-two. The changes were first made in the table for § 1 alone, and the mockups table,
+which repeated the same stale claims, was left for item 6; the user said a row naming the
+wrong drawing is item 1's to fix, and its nine rows were brought in line the same day. Item
+6, the check of every file's standing, stays open.
+
+Mockup rows: `ui-03` checked; `ui-05` checked; `ui-06` checked; `ui-07` checked; `ui-09`
+checked; `ui-12` checked; `ui-14` checked; `ui-15` checked.
+
+No data side, no mockup changed. Details: `notes/decisions.md`, 2026-11-21 (fifth) and
+(sixth). Next: Appendix B item 2, the table for § 7, not yet put.
+
 ### 2026-11-21 (second) — Appendix A of the UI spec opened and settled
 
 Appendix A of `builder/ui-spec.md`, "What exists today", was taken from `not started` to

@@ -265,6 +265,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-21 (second) — § 6 item 15 extended: a person not signed in gets a download that does not ask for private storage, its private features shown as unavailable; a line under the private switch tells them when they mark a type private
 - 2026-11-21 (third) — § 6 item 22 extended: Generate's publish step waits until a private type's storage description can be found; an app still refused for a description the server cannot find asks again without private storage
 - 2026-11-21 (fourth) — Appendix A of the UI spec opened and settled: its five-item checklist accepted; item 1 ruled, all ten old mockups count; items 2 to 5 ruled: the ten summaries, nine mockups replaced and the accordion carried as an idea, four leftovers left out
+- 2026-11-21 (fifth) — Appendix B of the UI spec: its seven-item checklist accepted; no item ruled yet
+- 2026-11-21 (sixth) — Appendix B item 1 ruled: of the § 1 table's twenty-two rows fourteen stand and eight are changed (the header's, items 9, 10, 11, 12, 15, 17 and 21); § 1 items 1, 9 and 10 corrected to match
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9856,5 +9858,91 @@ the generate step's confirm; it shows no confirm, which exists only in the old c
 item 3), and the row names the description and author questions instead.
 
 The user then said Appendix A is settled, and its status reads so.
+
+No data side, no mockup changed.
+
+## 2026-11-21 (fifth) — Appendix B of the UI spec: its checklist accepted
+
+With Appendix A settled, the user took up Appendix B of `builder/ui-spec.md`, "Where each
+screen is drawn": the three tables that say which mockup draws each item of § 1 and § 7, and
+what stands of each file in `mockups/`. The tables have been kept since 2026-09; the appendix
+had no checklist.
+
+The checklist, drafted this day and accepted by the user as drafted ("this checklist looks
+good"): 1, the § 1 table, twenty-one rows, each naming the right mockup and the right place
+on it, checked against the files and against what §§ 2 to 6 ruled after the table was
+written; 2, the § 7 table, nineteen rows, the same check; 3, things not drawn, about a dozen
+in the tables, the finished card, the advanced panel and save to PDS among them, each either
+drawn before it is built or built from the spec's words; 4, drawings not yet ruled as drawn,
+each ruled as drawn or sent back; 5, §§ 2 to 6, whether their items get rows of their own or
+a line saying their drawings are found through the § 1 and § 7 rows; 6, the mockups table,
+thirty files, each file's standing right; 7, dates and history in the rows, whether they
+stay.
+
+Shown to the user with the draft, none of it ruled:
+
+- For item 2, two rows of the § 7 table disagree with the mockups table. Item 10, the pin
+  switch, reads "not drawn", and `ui-15-library.html` scene 4 is described as showing the
+  collected app's tile "with the pin switch". Item 12, private data, reads "not drawn", and
+  `ui-19-pane-errors.html` scene 5 draws the line under the private switch.
+- For item 4, the mockups table names two drawings as not yet ruled:
+  `ui-13-dashboard-modes.html` situations 6 and 7, and `ui-19-pane-errors.html` case 4 as
+  redrawn 2026-11-20.
+- For item 7, the one earlier word on dates is the status log's of 2026-09-21: "Dated ruling
+  tags stripped from the spec's items; the decisions log carries the dates." It answered
+  whether dated tags belong inside the spec's items. *Would need extending*: it named the
+  items, not the appendix's rows.
+
+No item ruled. No data side, no mockup changed, no row of Appendix B touched.
+
+## 2026-11-21 (sixth) — Appendix B item 1 ruled: the § 1 table checked row by row; eight rows changed
+
+Appendix B item 1 of `builder/ui-spec.md` asks that each row of the table for § 1 name the
+right mockup and the right place on it. Each row was checked against the mockup files, against
+§ 1's own text, and against what §§ 2 to 6 say of drawings. The table has twenty-two rows, the
+header's and one per item; the checklist had said twenty-one. Fourteen stand as written.
+
+Four rows named the wrong drawing:
+
+- Item 17, changing an earlier answer. The row gave `ui-01-dialog-columns.html` as the only
+  drawing of the paused dialog, "not redrawn on layout D". `ui-04-layout-d.html` draws it: its
+  Workflow knob has a paused setting, where clicking an item shows its lines and the × shows on
+  hover. The row names `ui-04`. The data type's form stays undrawn but for the line under its
+  private switch, `ui-19-pane-errors.html` scene 5.
+- Item 9, export and open a file. The row pointed at the "Open it" link on
+  `ui-08-landing-tour.html`'s opening question, a scene replaced as the landing. The link is
+  on the opening card, `ui-17-tour-owner-header.html` scene 9. The row called the shelf's tile
+  undrawn; `ui-13-dashboard-modes.html` draws it. What follows the link stays `ui-08`'s
+  sign-in card in its returning-visitor state. The replace confirm stays undrawn.
+- Item 10, save to PDS. The row read "not drawn". `ui-11-notices.html` draws the mark reading
+  "Saved", "Saving…" and "Unable to save" (scenario C) and its popover with Retry (scenario D
+  step 2). "Changed elsewhere" and "Saved in this browser" stay undrawn.
+- Item 11, after Generate. The row called the optional extras undrawn.
+  `ui-22-library-contents.html` scene 4 draws the dialog with the three extras, the picture
+  choice and the list of what will happen; the row names it beside `ui-02-incomplete.html`.
+
+Four rows were right and incomplete:
+
+- The header's row also names `ui-11` for the saved mark and `ui-23-builder-tour.html` for the
+  "?" menu, and lists as not drawn the menu under the handle with Sign out (§ 2 item 1) and
+  the menu's "Edit as text" entry (§ 1 item 8).
+- Item 15's row lists as not drawn the Inlay component list with its "show incompatible"
+  toggle (§ 2 item 4) and the sentence under a name already in use (§ 2 item 5).
+- Item 21's row also names `ui-23` for the builder's welcome notice (§ 2 item 11), and
+  `ui-17` and `ui-23` for the tour.
+- Item 12's row also names `ui-24-builder-responsive.html`, the later ruled drawing of the
+  same accordion, where the phone card carries the desktop card's buttons.
+
+§ 1's text disagreed with the table in three places, the table right in each: item 1 gave
+`ui-14-landing-picture-background.html` as the landing's drawing, replaced by `ui-17` on
+2026-10-23; items 9 and 10 each ended "Not drawn." The user ruled that the eight row changes
+stand and that the three lines be corrected with them, § 1 being settled: "yes these eight
+row changes stand, and § 1's three stale lines should be corrected with them".
+
+Carried into the mockups table the same day, at the user's word that a row naming the wrong
+drawing is this item's to fix wherever it stands: the row for `ui-01` no longer reads "still
+the only drawing of the paused mode (item 17)", and the rows for `ui-04`, `ui-08`, `ui-11`,
+`ui-13`, `ui-17`, `ui-22`, `ui-23` and `ui-24` name the § 1 items newly given to them.
+Appendix B item 6, the check of every file's standing, is still open.
 
 No data side, no mockup changed.
