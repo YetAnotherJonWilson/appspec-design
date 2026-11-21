@@ -1,3 +1,5 @@
 .DS_Store
 node_modules/
 __pycache__/
+# The test against real servers
+scripts/live-server-test/

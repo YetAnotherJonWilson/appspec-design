@@ -1309,7 +1309,9 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    it resolves back to the DID, then accepts only names under the segments that handle gives.
    A person not signed in publishes nothing; their new types carry a placeholder name and
    stay unpublished (§ 1 item 11, ruled 2026-11-17).
-   No shared secret, no session on the worker; the PDS vouches. The handle becomes the name's
+   No shared secret, no session on the worker; the PDS vouches. The wizard's sign-in holds
+   the permission for this token beside the signing route's, each naming the worker by its
+   id and a service name (confirmed against real servers 2026-11-21). The handle becomes the name's
    segments whole, its labels reversed, between the wizard's domain and the temporary marker:
    `alice.example.com` publishes `place.starting.com.example.alice.temp.<name>`. The handle's
    first label alone is not unique across domains, so two people could claim one segment; the
@@ -1327,7 +1329,8 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    23): a short-lived token from the person's own server, addressed to the worker and naming
    the signing method, checked against the signing key in the person's DID document, with the
    audience, the method and the expiry. The wizard's own sign-in requests the permission that
-   token needs. The worker signs a proof only for use at that person's own server, found
+   token needs, which must name the worker by its id and a service name (§ 6 item 23,
+   found 2026-11-21); the token is addressed to that full name. The worker signs a proof only for use at that person's own server, found
    from the same document, and accepts one token until it expires, an hour at most. It holds
    no session and no connection, and carries none of the apps' traffic.
    _Fixtures._ The engine's stay its test fixtures. The UI's lookups are real from the first
@@ -2012,10 +2015,14 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     the connection lasts up to two years if renewed at least every three months. The
     dashboard's apps are the keyed kind, built the light way: the browser keeps each app's
     connection, and the wizard's server only signs the short proof that a request comes from
-    that app (§ 7 item 9 point 1; § 3 item 6). To be confirmed by a small test against a
-    real server before tasks are drafted: that the server accepts a proof made this way,
-    that an approved app reconnects with no screen to answer, and whether reconnecting needs
-    a window at all. Rejected: browser-only apps, which would mean the reconnect banner and
+    that app (§ 7 item 9 point 1; § 3 item 6). Confirmed against real servers 2026-11-21, one
+    with Spaces and bsky.social: the server accepts a proof made this way when the app asks
+    for a connection, completes it and renews it; an approved app reconnects with no screen
+    to answer, in about half a second; and reconnecting needs a window or a full-page
+    redirect, since the server forbids loading its pages in a frame. The server keeps a
+    person's sign-in in a browser only when they tick "Remember this account on this
+    device" as they sign in; without it, the server with Spaces asked for the password at
+    every connection and showed the consent screen after it. Rejected: browser-only apps, which would mean the reconnect banner and
     a popup per app every two weeks; the wizard's server holding every person's connections
     and carrying the apps' traffic. Left as they are: the wizard's own sign-in, and a
     deployed app's copy at its own address.
@@ -2033,14 +2040,17 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     didn't grant private storage. It may not support it yet." A server that gains Spaces later
     is noticed only when the person grants the app its permissions again. Rejected: the
     request alone; the list plus the request, telling the two causes apart by the wording of
-    an error. Not tested against a live server; to be confirmed in the test item 21 owes, on a
-    server of each kind: that sign-in succeeds with the Spaces permission dropped, and what
-    the list then holds.
+    an error. Confirmed against real servers 2026-11-21: bsky.social signed the person in with
+    the Spaces permission dropped, its list holding the other permissions only; the server
+    with Spaces listed the permission written out in full, with the person's id and the
+    type's collections added.
 23. The server offers a revocation call the page can make from the browser (§ 7 item 13
     point 3).
     Ruled 2026-11-19: it does. Found in the reference server's code: the call,
-    `POST /oauth/revoke`, is accepted from a page at any address and ends the connection at
-    once. It must carry the same two proofs as a renewal, the browser's own and the app's,
+    `POST /oauth/revoke`, is accepted from a page at any address and stops the connection
+    being renewed at once. Access the server gave before the revocation ended at once on
+    the server with Spaces; on bsky.social it still worked just after, and runs out within
+    the hour. It must carry the same two proofs as a renewal, the browser's own and the app's,
     so the wizard's server signs for a revocation as it does for a renewal (§ 3 item 6). The
     server answers "ok" whether or not it revoked anything, so the page learns of a failure
     only when the request does not arrive or is malformed; "forgets the connection anyway"
@@ -2065,9 +2075,14 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     expires, an hour at most. A signed proof alone opens nothing, since connecting,
     renewing and revoking also need what stays in the person's browser; the check keeps
     strangers from the key and ties each signature to a known person. While the wizard's
-    own sign-in has lapsed no app can connect, renew or be revoked. Not tested against a live server; to be confirmed in the test item 21 owes: that
-    the revocation works from the browser, that `prompt=consent` brings the screen back, and
-    that the person's server issues the signing route's token to the wizard's sign-in.
+    own sign-in has lapsed no app can connect, renew or be revoked. Confirmed against real
+    servers 2026-11-21, on both: the revocation works from the browser; a revoked app
+    reconnects with no screen, and `prompt=consent` brings the screen back; and the
+    person's server issues the signing route's token to the wizard's sign-in, signed with
+    the person's key, lasting 60 seconds unless the page asks for longer, an hour at most.
+    Found with it: the permission for that token must name the wizard's server by its id
+    and a service name, as in `did:web:<host>#<service>`. Written with the id alone, the
+    server drops the permission at sign-in and then refuses the token.
 24. Whether the server refuses a whole grant or only the undeclared part (§ 7 item 15
     point 4).
     Ruled 2026-11-20: the whole request, and only a fresh one. Found in the reference
@@ -2086,10 +2101,11 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     it again (§ 7 item 15 case 4, item 9 point 1). Rejected: Follow the latest version as
     the note's only action, the 2026-10-15 ruling, which moves a person off the version
     they pinned; asking only for the permissions still listed, which runs the older version
-    with one missing. Not tested against a live server; to be confirmed in the test item 21
-    owes: that a connection survives its app's permission file being rewritten, that a
-    fresh request for a dropped permission is refused whole, and that the same request is
-    accepted under the version's own file.
+    with one missing. Confirmed against real servers 2026-11-21, on both: a connection went
+    on renewing and writing under a permission its app's file no longer listed, at once and
+    11 minutes after the rewrite; a fresh request for the dropped permission was refused
+    whole, before any window; and the same request was accepted under the version's own
+    file, the server showing its consent screen as for a new app.
     Ruled with it: the 10 minutes after an author adds a permission. A person's server
     that fetched the app's permission file within the 10 minutes before a regeneration
     still checks against its old copy, and refuses whole a request for the added
@@ -2106,8 +2122,13 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     Not drawn. Rejected: an error with Retry, which reads as something broken when waiting
     mends it; always waiting 10 minutes after a regeneration before asking, which delays
     everyone for a copy most servers do not hold and trusts a figure another server may set
-    differently. To be confirmed in the same test: that a server refuses during those
-    minutes and accepts after, and that the page can ask again with no window opening.
+    differently. Confirmed against real servers 2026-11-21: the server with Spaces refused
+    the added permission for 10 minutes after it first fetched the file and accepted it
+    after, each request made by the page with no window opening. bsky.social keeps several
+    copies of a file, each fetched at its own time, so within the 10 minutes its answer
+    depended on which copy the request met: the added permission was accepted after 3
+    minutes, and a dropped one was still accepted at times. Asking again each minute
+    covers both servers.
 
 Already ruled "not in the first version" or "a later story" in their own sections:
 
@@ -2928,7 +2949,8 @@ page and the builder are built as if Spaces will be adopted (ruled 2026-09-27), 
   the rest, so the permission is in the list only when the server has Spaces and the person
   allowed it. The app sends no request to a Space route to find out. A server that gains
   Spaces later is noticed when the person next grants the app its permissions. Read in the
-  reference server's code (`notes/atproto-spaces.md`), not tested against a live server.
+  reference server's code (`notes/atproto-spaces.md`) and confirmed against real servers
+  2026-11-21 (§ 6 item 22).
 - When the Spaces permission was not given, an app with a private type refuses the private
   parts loudly and never falls back to writing that data in public, following the login
   precedent (`big-picture.md` § 4.9 *Login*). The app still runs; the features that need the
@@ -2962,8 +2984,8 @@ app, the sentence saying what goes and what stays. The points gone over one by o
    (items 8 and 9). An own app deleted from the shelf takes the same path, since it holds a
    connection of its own (item 9 point 1). The server takes the revocation from the browser,
    with a proof the wizard's server signs as for a renewal, and answers "ok" whether or not
-   it revoked anything (§ 6 item 23, ruled 2026-11-19; read in the reference server's code,
-   not tested against a live server).
+   it revoked anything (§ 6 item 23, ruled 2026-11-19; confirmed against real servers
+   2026-11-21).
 4. Collecting a removed app again — ruled 2026-10-14. A fresh collection: consent is asked
    again (point 3), the pin switch (item 10) is back at follow, and the app arrives on the
    shelf unplaced. The server remembers an earlier approval even after a revocation, so every

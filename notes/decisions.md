@@ -261,6 +261,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-19 (fourth) — § 6 item 23 ruled: the server takes a revocation from the browser, signed for by the wizard's server like a renewal; revoking does not erase the person's earlier approval, so a collection asks for the consent screen with `prompt=consent`; an app's permission file and dashboard files sit at an address made from an id unique to the app, never from its name; the signing route checks its caller as the publish route does and signs only for use at that person's own server
 - 2026-11-20 — § 6 item 24 ruled: a person's server refuses a whole request that asks for a permission the app's file does not list, and never checks a connection already made against the file again; each version gets a permission file of its own, used only when a pinned version must connect afresh for a dropped permission; the note's three sentences and two buttons; and for the 10 minutes a person's server may refuse a newly added permission, the pane waits and the page asks again quietly
 - 2026-11-20 (second) — § 6 item 25 ruled: the eight things ruled out in their own sections each get an entry in § 6's list, restating the ruling and deciding nothing new; § 6 settled, the user's word, all twenty-five items ruled
+- 2026-11-21 — the test against real servers that § 6 items 21 to 24 owed was run: every assumption held on a server with Spaces and on bsky.social; three facts corrected (access outlives a revocation on bsky.social for up to an hour, bsky.social keeps several copies of a permission file, the token permission needs a service name); tasks no longer wait on it
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -9646,3 +9647,67 @@ changed.
 
 With all twenty-five items ruled, the user was asked whether § 6 is settled, and said yes:
 its status is `settled` (2026-11-20).
+
+## 2026-11-21 — the test against real servers that § 6 items 21 to 24 owed was run
+
+§ 6 items 21 to 24 of `builder/ui-spec.md` were ruled from a reading of the server
+software's code, and no task was to be drafted until a test against real servers confirmed
+them (the user, 2026-11-19).
+
+How it was run. A small stand-in for the wizard's server was put up at
+`oauth-test.thelexfiles.com`, apart from the live site: it served test apps' permission
+files and a public key, recorded each fetch of them, and signed the short proof that a
+request comes from an app. A test page there kept each connection in the browser, as a
+dashboard app would. A script drove the page against two servers, the alpha server with
+Spaces and bsky.social, with a throwaway account on each. The user typed each password;
+the script pressed the consent screen's button. The script and each server's answers are
+kept on the user's machine in `scripts/live-server-test/`, which git ignores.
+
+Confirmed on both servers:
+
+- A proof signed by the wizard's server is accepted when an app asks for a connection,
+  completes it and renews it; without the proof the request is refused (item 21).
+- An approved app reconnects with no screen, in about half a second, also when told to
+  show nothing and also after a revocation; `prompt=consent` brings the screen back
+  (items 21 and 23). The server forbids loading its pages in a frame, so a reconnection
+  takes a window or a full-page redirect (item 21).
+- bsky.social signs the person in with the Spaces permission dropped; the server with
+  Spaces grants it, written out with the person's id and the type's collections (item 22).
+- A revocation sent from the page is accepted and stops renewal at once (item 23).
+- The person's server issues the signing route's token to the wizard's sign-in: signed
+  with the person's key, 60 seconds by default, up to an hour when asked, refused beyond
+  (item 23).
+- A connection goes on renewing and writing under a permission its app's file no longer
+  lists, at once and 11 minutes after the rewrite; a fresh request for that permission is
+  refused whole with `invalid_scope`, before any window; the same request is accepted
+  under the version's own file (item 24).
+- The server with Spaces checked requests against its old copy of a rewritten file for 10
+  minutes after it first fetched the file, then fetched again (item 24).
+
+Corrected, none changing a ruling:
+
+1. On bsky.social, access given before a revocation still worked just after it: a write
+   succeeded. It runs out within the hour. On the server with Spaces it ended at once.
+   The page forgets its copy either way (§ 7 item 13 point 3).
+2. bsky.social keeps several copies of a permission file, each fetched at its own time.
+   Within 10 minutes of a rewrite its answer depended on which copy the request met: an
+   added permission was accepted after 3 minutes, and a dropped one was still accepted at
+   times. Asking again each minute, as item 24 rules, covers it.
+3. The permission for the signing route's token must name the wizard's server by its id
+   and a service name (`did:web:<host>#<service>`). Written with the id alone, both
+   servers dropped it at sign-in and then refused the token. Checked with a second method
+   name standing for the publish route: one sign-in holds both permissions, and each needs
+   the service name.
+
+Also seen: the server keeps a person's sign-in in a browser only when "Remember this
+account on this device" is ticked at sign-in. Without it the server with Spaces asked for
+the password at every connection and showed the consent screen after it.
+
+Found and not yet ruled on: a server with Spaces refuses sign-in, before any screen,
+when an app asks for a Spaces permission whose type has no published declaration, even
+with the collection named (`notes/atproto-spaces.md`). The test used the published type
+of Bluesky's demo app.
+
+Written into § 6 items 21 to 24, § 3 item 6 and § 7 items 12 and 13 of the spec, into
+`notes/atproto-spaces.md`, and into roadmap C4, C11 and C12, whose *Blocked on* lines no
+longer name the test. No mockup changed.

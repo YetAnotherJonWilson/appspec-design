@@ -2,7 +2,8 @@
 
 _Researched 2026-08-23 against the alpha; re-read 2026-11-19 against the implementation branch
 (commit `b5fd12f`), the reference server's `main` (commit `d9cdc54`), the Bulletin demo (commit
-`7a5b729`) and requests to the two servers made without signing in. Sections marked "August
+`7a5b729`) and requests to the two servers made without signing in; tested 2026-11-21 with a
+signed-in account on each server ("Verified live on 2026-11-21"). Sections marked "August
 reading" were not re-read. Everything here is alpha-state and will drift: the implementation PR
 is still a draft and was last changed the day of this re-read, and `bsky.social` has no announced
 date. Re-verify the "verified live" items before building on them._
@@ -85,9 +86,12 @@ space:<spaceType|*>[?authority=self|<did>|*][&skey=<skey>|*][&collection=<nsid>|
 - Omitting `action` grants read + create + update + delete. `read_self` = only the holder's own repo;
   `read` includes it.
 - `manage` verbs govern the Space itself (create/update/delete the Space); omitted by default.
-- Omitting `collection` uses the space type declaration's `collections` list — the PDS resolves the
-  declaration **when it issues the token**, and issuing fails if the declaration cannot be resolved,
-  so the type NSID must be resolvable (see "Space type declaration").
+- Omitting `collection` uses the space type declaration's `collections` list. The PDS resolves the
+  declaration at sign-in whether or not `collection` is given, so the type NSID must be resolvable
+  (see "Space type declaration"). Tested 2026-11-21 with a type that has no declaration and an
+  explicit `collection=`: the alpha PDS accepted the pushed request, then sent the browser straight
+  back with `invalid_scope`, "Unable to retrieve space declarations", before any sign-in or consent
+  screen.
 - Permission sets work too: Bulletin's scope is `atproto blob?... include:my.bulletin.permissions`, where
   the permission set contains a `"resource": "space"` permission.
 
@@ -104,8 +108,8 @@ additionally need a **client attestation**.
 
 ## How an app tells whether a server has Spaces
 
-Read in the code on 2026-11-19; not tested with a signed-in account. Ruled on in
-`builder/ui-spec.md` § 6 item 22.
+Read in the code on 2026-11-19; confirmed 2026-11-21 with a signed-in account on each kind of
+server. Ruled on in `builder/ui-spec.md` § 6 item 22.
 
 - At sign-in a server without Spaces **silently drops** a `space:` scope: it keeps only the scopes
   it can parse and signs the person in with the rest
@@ -126,7 +130,10 @@ Read in the code on 2026-11-19; not tested with a signed-in account. Ruled on in
   403 `Missing required scope "space:…"`. A server without Spaces treats the route as unknown and
   tries to forward it to its AppView, which the token has no `rpc:` permission for: 403
   `Missing required scope "rpc:com.atproto.space.listSpaces?aud=…"`, or 400 `No service configured`
-  where no AppView is set. The two 403s differ only in the scope the message names.
+  where no AppView is set. The two 403s differ only in the scope the message names. Seen
+  2026-11-21: `bsky.social`'s 403 names `rpc:com.atproto.space.listSpaces?aud=did:web:api.bsky.app%23bsky_appview`;
+  the alpha PDS's names `space:*?authority=*&action=read_self`, and it gives that 403 to a token
+  holding a permission for one space type only, so listing every Space needs the wider permission.
 
 ## Space management (`com.atproto.space`)
 
@@ -185,6 +192,21 @@ pins `20261112204144` across the `@atproto/*` packages it uses, `@atproto/oauth-
 `@atproto/lex-schema` among them. Pin a snapshot; breaking changes are expected.
 `@atproto/oauth-scopes@alpha` parses `space:` scopes.
 
+## Verified live on 2026-11-21, signed in
+
+The test `builder/ui-spec.md` § 6 items 21 to 24 owed, run from `scripts/live-server-test/` with
+a throwaway account on the alpha PDS and one on `bsky.social`; the folder is kept on the user's
+machine and ignored by git. The app asked for `space:my.bulletin.board`, Bulletin's published type.
+
+- `bsky.social` signs the person in with the `space:` scope dropped: the consent screen lists the
+  other permissions and the token response's `scope` holds them alone.
+- The alpha PDS shows "Spaces: Access permissioned spaces" on its consent screen and grants
+  `space:my.bulletin.board?authority=<the person's DID>&collection=my.bulletin.position&collection=my.bulletin.post&collection=my.bulletin.removal`:
+  `authority=self` replaced by the DID and the declaration's collections written out.
+- An app that asked for a `space:` scope before reconnects with no consent screen on the alpha
+  PDS, as an app with `repo:` scopes alone does: the written-out form does not make the server
+  take the next request for a new one.
+
 ## Verified live on 2026-11-19, without signing in
 
 - The alpha PDS serves the Space routes: `com.atproto.space.listWriters` answers 400 naming its
@@ -198,8 +220,7 @@ pins `20261112204144` across the `@atproto/*` packages it uses, `@atproto/oauth-
 
 ## Verified live on 2026-08-23, not re-checked
 
-Jon's throwaway alpha account: `anotherjonwilson.spaces-alpha.bsky.network` = `did:plc:jzs5kplc6zm6lkm3srlzjveu`,
-PDS `https://spaces-alpha.host.bsky.network`. Its DID document has only the standard `#atproto` key and
+A throwaway account on the alpha PDS, `https://spaces-alpha.host.bsky.network`. Its DID document has only the standard `#atproto` key and
 `#atproto_pds` service (the fallback case). It has a normal public repo (`describeRepo` works), resolves
 through `bsky.social`'s `resolveHandle`, and appears on the Bluesky AppView — so the old wizard could log
 in with it unchanged.
@@ -214,12 +235,5 @@ resolver `https://bsky.social`). Deps `@atproto/api ^0.19`, `@atproto/oauth-clie
 
 ## Open risks (untested)
 
-1. Everything under "How an app tells whether a server has Spaces" is read from code. To test
-   with a signed-in account on each kind of server: that sign-in succeeds with the `space:` scope
-   dropped, and what the granted scope then holds.
-2. A bare `space:<type>` scope whose type declaration cannot be resolved fails when the token is
-   issued (code read). Whether an explicit `collection=` avoids every lookup of the declaration is
-   not known. Mitigation: publish the declaration (`_lexicon` DNS + `com.atproto.lexicon.schema`
-   record).
-3. Do the alpha SDK snapshots break the existing `repo:` flow when swapped in?
-4. The alpha PDS may run an older or newer cut of the branch than the one read here.
+1. Do the alpha SDK snapshots break the existing `repo:` flow when swapped in?
+2. The alpha PDS may run an older or newer cut of the branch than the one read here.
