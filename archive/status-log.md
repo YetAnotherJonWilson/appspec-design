@@ -56,6 +56,34 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-21 — the test against real servers run; two rulings on private storage
+
+The test `builder/ui-spec.md` § 6 items 21 to 24 owed was run against a server with Spaces
+and bsky.social, from a stand-in for the wizard's server put up at a subdomain of
+thelexfiles.com and since removed. Everything the four items assumed held on both servers.
+Three facts were corrected, none changing a ruling: on bsky.social access given before a
+revocation works for up to an hour after it; bsky.social keeps several copies of a
+permission file; the permission for the signing and publish routes' tokens must name the
+wizard's server with a service name. Roadmap C4, C11 and C12 no longer name the test as
+blocking tasks.
+
+One finding needed rulings: a server with Spaces refuses the whole sign-in to an app that
+asks for private storage whose published description it cannot find. Ruled (§ 6 item 15):
+a download made by a person not signed in does not ask for private storage, and a line
+under the private switch tells them, both sentences worded by the user. Ruled (§ 6 item
+22), after measuring that a server which looks too early remembers the miss for half an
+hour: Generate's publish step is not finished until the description can be found, and an
+app still refused asks again without private storage.
+
+The test's script and the servers' answers are in `scripts/live-server-test/`, on the
+user's machine only and ignored by git; the test browser's profile and the test secret were
+deleted, and the Cloudflare login ended. One test description,
+`com.thelexfiles.livetest.temp.prefs`, stays published on the old builder's lexicon account,
+at the user's word. The two test handles were taken out of the tracked files, the repo being
+expected to go public in about a week; a secret scan of the whole repo was offered and not
+taken up yet. "Private parts" was replaced throughout the spec and the roadmap by "private
+features" or "private storage".
+
 ### 2026-11-20 (second) — § 6 item 25 ruled, and § 6 settled
 
 `builder/ui-spec.md` § 6 item 25, the last of the section's twenty-five: whether eight things

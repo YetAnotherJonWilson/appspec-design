@@ -10,18 +10,18 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-20._
+_Updated 2026-11-21._
 
-**Next action:** the test against real servers that § 6 items 21 to 24 of `builder/ui-spec.md`
-owe, which blocks every task (roadmap C4's *Blocked on*) and needs the user: a public address
-and two throwaway accounts. § 6 is settled (2026-11-20), all twenty-five items ruled. After the
-test: Appendices A and B
-and the spec's stale "Where we are" paragraph, each needing its checklist agreed first. Then
-the user picks between roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow
-doc and schema lag § 3's rulings by design (roadmap C4's data-side list).
+**Next action:** Appendices A and B of `builder/ui-spec.md` and the spec's stale "Where we are"
+paragraph, each needing its checklist agreed with the user first. Then the user picks between
+roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The test against real servers
+ran 2026-11-21 and no longer blocks tasks (`notes/decisions.md`, that date). The flow doc and
+schema lag § 3's rulings by design (roadmap C4's data-side list).
 
 It waits on the user for those; nothing else blocks it: the decisions queue is empty; *Needs your eye* and *To look at*
-(`tasks/README.md`) are empty; no task is `walled`; no branch awaits a merge. Strategy ruled 2026-11-17
+(`tasks/README.md`) are empty; no task is `walled`; no branch awaits a merge. Before the repo
+is made public, expected about 2026-11-28: a secret scan of the whole repo and its history,
+offered and not yet asked for. Strategy ruled 2026-11-17
 (`~/.claude/plans/wizard-strategy/thread-queue.md`). Work goes on main; the user approves each commit message, then commits.
 Branches only for the task pipeline and for rule or process changes. Example-run state:
 `examples/queue.md` *Next up*.
