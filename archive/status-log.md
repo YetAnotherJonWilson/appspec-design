@@ -56,6 +56,33 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-21 (fourth) — Appendix B item 2 ruled; case 4 of `ui-19` ruled as drawn
+
+Appendix B item 2 of `builder/ui-spec.md`: each of the nineteen rows of the table for § 7,
+the personal page, was checked against the mockup files and § 7's text. Eight stand. Four
+said something wrong: the pin switch and the line under the private switch were called not
+drawn and are drawn (`ui-15` scene 4 and `ui-13` situation 6; `ui-19` scene 5); the row for
+viewer mode sent the reader to `ui-13` situation 5 for the refused placement, which is in
+situation 2 on the public side in an earlier form, the ruled form being `ui-21` scene 3; the
+errors row listed `ui-13` situation 7 as replaced, and it is current. Seven more left out
+things § 7 calls not drawn. The user ruled the eleven changes, had the same wrong pointer
+fixed in `ui-21`'s own note, and ruled case 4 of `ui-19`, redrawn 2026-11-20, as drawn, so
+that every drawing of § 7 is ruled. Four rows of the mockups table were corrected with them;
+the row for `ui-13` had also called situations 6 and 7 "not yet ruled", and they were ruled
+2026-10-26.
+
+Said along the way and corrected: the decisions entry first called § 7 item 10's sentence on
+an update that asks for more "not ruled". It was ruled three times over (2026-10-12,
+2026-10-26, 2026-11-20) and item 10 only carried the 2026-09-23 wording; the sentence and its
+copy in `notes/roadmap.md` were reworded to item 9 point 5's, at the user's word. A question
+raised beside it, which version runs while the permission waits, was not a real one and was
+withdrawn.
+
+Mockup rows: `ui-06` checked.
+
+No data side. One mockup changed, `ui-21`, a note's words. Details: `notes/decisions.md`,
+2026-11-21 (seventh). Next: Appendix B item 3, the things not drawn, not yet put.
+
 ### 2026-11-21 (third) — Appendix B of the UI spec: checklist accepted, item 1 ruled
 
 Appendix B of `builder/ui-spec.md`, "Where each screen is drawn", got its checklist: seven
