@@ -56,6 +56,24 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-22 (tenth) — Appendix B settled
+
+The user said Appendix B is closed, all seven items ruled; its heading reads `settled`. The
+undated phrases of history left in its rows stay. A slip in its opening paragraph, "the
+second table" for the third, was fixed. No mockup and no row changed. Data side: none.
+Details: `notes/decisions.md`, 2026-11-22 (thirteenth). Next: the six drawings owed, the
+list under the § 7 table.
+
+### 2026-11-22 (ninth) — the mockups-table check takes a mark for a changed mockup's row
+
+Ruled: when a mockup changes, its row in Appendix B's third table is either changed or
+marked checked in the session's entry here; the check no longer fails for want of a row
+change. `scripts/check-mockup-ledger.sh` and the sentence in Appendix B's opening paragraph
+were changed, on main by the user's word for this one. Tried on a throwaway copy in five
+situations. No mockup and no row changed. Data side: none. Details: `notes/decisions.md`,
+2026-11-22 (twelfth). Next: whether Appendix B is settled, the user's call; then the six
+drawings owed.
+
 ### 2026-11-22 (eighth) — Appendix B item 7 ruled: dates and change history out of the tables
 
 The three tables carried 129 dates. Ruled: the dates and the account of how a drawing

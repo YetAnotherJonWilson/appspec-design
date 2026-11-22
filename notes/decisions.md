@@ -279,6 +279,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-22 (ninth) — Appendix B item 5, one more gap: the reason a file will not open, shown where it was opened from, is built from the words
 - 2026-11-22 (tenth) — Appendix B item 6 ruled: no mockup's verdict is wrong; eleven rows of the mockups table reworded; `ui-02`'s older colors said in its row, the file left; notes in six mockups that called ruled things unruled corrected
 - 2026-11-22 (eleventh) — Appendix B item 7 ruled: dates and the account of how a drawing changed come out of the three tables and the paragraphs around them; verdict words, pointers and what replaced what stay, undated; item 6's row count corrected to twenty-eight
+- 2026-11-22 (twelfth) — the mockups-table check: a changed mockup's row is either changed or marked checked in the status log; the check no longer fails for want of a row change
+- 2026-11-22 (thirteenth) — Appendix B settled, the user's word, all seven items ruled; the undated phrases of history left in its rows stay; a slip in its opening paragraph fixed
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -10606,3 +10608,55 @@ alters nothing its row says has no true thing to add. The script is not changed.
 - `mockups/`: none.
 - Data side: none.
 - `README.md`: the next action — done 2026-11-22.
+
+## 2026-11-22 (twelfth) — the mockups-table check: a changed mockup's row is changed or marked checked
+
+The entry above raised it: `scripts/check-mockup-ledger.sh` failed whenever a mockup changed
+and its row in Appendix B's third table did not. With the account of changes out of the rows
+(Appendix B item 7), a change to a mockup that alters nothing its row says left no true thing
+to add to the row.
+
+Three ways were put to the user: let a mark in the session's status-log entry, "`ui-11`
+checked", pass the check, the mark it already takes for the rows around a changed one; keep
+forcing a row change, which brings notes of changes back into the rows; or drop the check
+for changed mockups, which lets a row go stale unseen.
+
+Ruled by the user: the first. A changed mockup's own row is either changed or marked
+checked. The mark says the row was read against the changed file and still says what
+stands.
+
+Made on main, not on a branch, by the user's word for this one change; the standing rule
+that rule and process changes go on a branch is not altered.
+
+Tried on a throwaway copy: nothing changed, silent; a mockup changed alone, fails and names
+its row; the mark added, passes; a file in `looks/` changed, fails and names its row; a
+mockup and its row changed, passes.
+
+### To apply
+
+- `scripts/check-mockup-ledger.sh`: the rule, its header and its message — done 2026-11-22.
+- `builder/ui-spec.md`: the sentence in Appendix B's opening paragraph that gives the rule —
+  done 2026-11-22.
+- Data side: none.
+
+## 2026-11-22 (thirteenth) — Appendix B settled
+
+With all seven items of its checklist ruled, the user said Appendix B of
+`builder/ui-spec.md` is closed, and its status reads `settled`. The six drawings it lists as
+drawn before they are built are owed work, not items of the checklist.
+
+Ruled with it:
+
+- A few phrases of history without dates are left in the rows as they are: "step 2 of
+  `ui-05` and `ui-06` reworded to match", "drawn for the first time" (twice), "the first
+  drawing of § 1 item 11's dialog", "a knob for the dark one first drawn". Item 7 was put
+  with dated examples and is not extended to them.
+- The opening paragraph called the mockups table "the second table" and, in the next
+  sentence, "that third table". It is the third; fixed.
+
+### To apply
+
+- `builder/ui-spec.md`: Appendix B's heading and the one word in its opening paragraph —
+  done 2026-11-22.
+- `README.md`: the next action — done 2026-11-22.
+- Data side: none.

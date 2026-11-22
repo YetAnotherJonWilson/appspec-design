@@ -8,15 +8,16 @@
 # A session that committed part-way passes the commit it started from.
 #
 # Always: every file in mockups/ has a row; every file or `ui-NN` a row names exists.
-# When a mockup or a row changed:
-#   1. a changed mockup's row changed too (the hard check);
-#   2. every row the change could have touched — a row naming a changed mockup or a changed
-#      row's file, or a row for a file a changed row names — is marked checked in the top entry
-#      of archive/status-log.md, as a line like:
-#        Mockup rows: `ui-14` checked; `ui-12` checked.
-#      A row that needed changing instead is simply changed; the diff is its trail, and the
-#      rows around it join the review set on the next run, so the review follows edits as far
-#      as they go and no further.
+# When a mockup or a row changed, every row the change could have touched — a changed
+# mockup's own row, a row naming a changed mockup or a changed row's file, or a row for a
+# file a changed row names — is either changed or marked checked in the top entry of
+# archive/status-log.md, as a line like:
+#   Mockup rows: `ui-14` checked; `ui-12` checked.
+# A row says what stands now and carries no account of changes (Appendix B item 7), so a
+# mockup may change and leave its row true as written; the mark says the row was read
+# against the changed file. A row that needed changing is simply changed; the diff is its
+# trail, and the rows around it join the review set on the next run, so the review follows
+# edits as far as they go and no further.
 
 cd "$(dirname "$0")/.." || exit 1
 base=${1:-HEAD}
@@ -61,12 +62,12 @@ if [ ! -s "$tmp/changed" ] && [ ! -s "$tmp/rows.changed" ]; then
   exit 1
 fi
 
-# (1) a changed mockup's row changed
+# the changed mockups whose own row did not change, by key, for the message below
 while read -r f; do
-  grep -q "^| .*\`$f\`" "$tmp/rows.changed" || flag "mockups/$f changed but its Appendix B row did not — say what stands now"
-done < "$tmp/changed"
+  grep -q "^| .*\`$f\`" "$tmp/rows.changed" || grep "^| .*\`$f\`" "$tmp/rows" | grep -o '^| `[^`]*\.html`' | sed 's/^| `//; s/`$//' | while read -r r; do key "$r"; done
+done < "$tmp/changed" | sort -u > "$tmp/own"
 
-# (2) the review set: rows the change could have touched, minus the rows that changed
+# the review set: rows the change could have touched, minus the rows that changed
 : > "$tmp/seeds"
 while read -r f; do key "$f"; done < "$tmp/changed" >> "$tmp/seeds"
 grep -o '^| `[^`]*\.html`' "$tmp/rows.changed" | sed 's/^| `//; s/`$//' | while read -r f; do key "$f"; done >> "$tmp/seeds"
@@ -89,8 +90,12 @@ done < "$tmp/rows" | sort -u > "$tmp/review"
 # the top status-log entry must mark each row in the review set as checked
 awk '/^### /{n++} n==1' "$log" | tr '\n' ' ' > "$tmp/entry"
 while read -r k; do
-  grep -q "\`$k\`[^;.]*checked" "$tmp/entry" \
-    || flag "Appendix B row \`$k\` may be stale after this session's mockup changes — read it, fix it or mark it \"\`$k\` checked\" in the top status-log entry"
+  grep -q "\`$k\`[^;.]*checked" "$tmp/entry" && continue
+  if grep -qx "$k" "$tmp/own"; then
+    flag "the mockup behind Appendix B row \`$k\` changed and the row did not — read the row against the file, change it if it no longer says what stands, or mark it \"\`$k\` checked\" in the top status-log entry"
+  else
+    flag "Appendix B row \`$k\` may be stale after this session's mockup changes — read it, fix it or mark it \"\`$k\` checked\" in the top status-log entry"
+  fi
 done < "$tmp/review"
 
 if [ "$fail" -eq 0 ]; then

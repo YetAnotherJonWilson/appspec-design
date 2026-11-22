@@ -3492,20 +3492,21 @@ _not discussed_ unless marked.
    and the map*, one line of free text); the "Last saved …" line (§ 1 item 3); a view's route
    path (`notes/decisions.md`, 2026-05-21, views are logical, not routes).
 
-## Appendix B. Where each screen is drawn — `in progress` (scope list accepted 2026-11-21)
+## Appendix B. Where each screen is drawn — `settled` (2026-11-22; scope list accepted 2026-11-21; items 1 and 2 ruled the same day; items 3 to 7 2026-11-22)
 
 One row per item of § 1, giving the mockup that is current for it and the place on that page.
 A mockup named as replaced is kept for the record and is not to be built from. §§ 2 to 6 have
 no rows: the drawings for what they rule are found through the § 1 and § 7 rows. The text
 characters and the lock emoji on a mockup's controls stand for icons (§ 4 item 3 point 2) and
 are no difference between a built screen and its drawing. What a row lists as not drawn is
-ruled in the list under the § 7 table. The second table
+ruled in the list under the § 7 table. The third table
 reads the other way: each file in `mockups/`, what it holds, and what stands. That third table is
 the single ledger of each mockup's standing, in place of folders by standing, since a verdict is
 per scene and the logs link the paths; a mockup is not renamed without discussion.
 `scripts/check-mockup-ledger.sh`, run from the accretion gate, holds the table to the files: every
-file has a row, every file a row names exists, a changed mockup's row changes with it, and every
-row the change could have touched is marked checked in the session's status-log entry. The
+file has a row, every file a row names exists, and after a change to a mockup or a row, the
+changed mockup's own row and every other row the change could have touched is either changed
+or marked checked in the session's status-log entry. The
 tables and the paragraphs around them say what stands now, without dates; the decisions log
 carries the dates and how each drawing came to its present form.
 
