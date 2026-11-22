@@ -13,15 +13,15 @@ public repo until it is deliberately promoted.
 _Updated 2026-11-22._
 
 **Next action:** Appendix B of `builder/ui-spec.md`, item 4 of seven: four drawings to rule,
-one ruled. Next to put: deleting an item in `ui-04`; then two in `ui-02` (listed in the
-item). Six drawings are owed
-(the list under its § 7 table). Then the spec's stale
+two ruled. Next to put: the two in `ui-02` (listed in the item). Six drawings are owed (the
+list under its § 7 table).
+Then the spec's stale
 "Where we are" paragraph, its checklist to be agreed first. Then the user picks between
 roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow doc and
 schema lag § 3's rulings by design (roadmap C4's data-side list).
 
 It waits on the user; nothing else blocks it: the decisions queue, *Needs your eye* and *To look at*
-(`tasks/README.md`) are empty; no task is `walled`; no branch awaits a merge. Before the repo
+(`tasks/README.md`) are empty; no task is `walled`; no branch waits. Before the repo
 goes public, about 2026-11-28: a secret scan of the repo and its history, offered, not yet
 asked for. Strategy ruled 2026-11-17
 (`~/.claude/plans/wizard-strategy/thread-queue.md`). Work goes on main; the user approves each commit message, then commits.

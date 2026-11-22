@@ -593,7 +593,8 @@ the first answer as read-only.
 **18. Deleting an item — ruled.** Delete lives where the item is edited (item 17): a small × shown
 on hover, and always on a screen without hover (§ 7 item 19, ruled 2026-10-30), in the manual
 workflow or the paused dialog, on an answer or requirement card in the
-left box, on a component tile or view tab in the diagram, and in the data type's form. It is the
+left box, on a data type's card, component tile or view tab in the diagram, and in the data
+type's form as well as on its card (2026-11-22). It is the
 slot's × of item 4 applied to every item. There is no delete inside a dialog card, since a card
 is either unanswered or being replaced. The shelf tile's always-visible × (item 3) stays as drawn.
 Every deletion asks inline before it happens, Remove / Keep, so a stray click removes nothing;
@@ -611,7 +612,9 @@ Only the item goes. Whatever pointed at it stays and carries the incomplete mark
 the hover text saying what is missing, and the generation gate lists it (item 6). One exception:
 deleting an answer removes it from every requirement it points at, and a requirement goes when
 its last answer goes, since a requirement is the answer said again in structured form and is
-never authored apart from one. Data types, components and views are built things and survive
+never authored apart from one. An answer whose last requirement is deleted stays, and carries
+the same incomplete mark and hover text as an answer never made a requirement, "Not yet a requirement. Decide whether this is
+something the app must do, or leave it as a note."; the confirm names it (2026-11-22). Data types, components and views are built things and survive
 the deletion of anything above them. The cases this leaves for the gate, beyond the three it
 already catches (an unbound requirement, an unplaced component, a page nothing reaches): a
 data type nothing uses; a component whose data type or requirement is gone; a composite whose
@@ -624,8 +627,9 @@ the wording per case is the flow's. Rejected: a
 cascade that takes everything derived from the deleted item; a confirm that offers both; hiding
 the × on answers the engine needs (there are none as cards); dropping the first-answer
 exception. There is no undo of a deletion in v1 (item 19). Drawn in `mockups/ui-04-layout-d.html` (the ×, the
-confirm, the dangling mark) and `mockups/ui-02-incomplete.html` (a dangling component in the
-Generate list).
+confirm, the dangling mark), ruled as drawn 2026-11-22, and `mockups/ui-02-incomplete.html` (a
+dangling component in the Generate list). Not drawn: the × in the data type's form, drawn with
+the form; the × always shown on a screen without hover, built from the words.
 
 **19. Undo — ruled.** There is no undo in v1: no shortcut, no menu entry, no "Undo" after a
 delete. The ways back are the card's Back (item 15), which re-shows a recent answer for
@@ -1205,12 +1209,14 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    _One incomplete list._ The engine computes one list of what is unfinished from the
    document, the records item 2 asked for, and it feeds the Generate gate's modal (§ 1 item 6),
    the map's incomplete marks and their hover text (§ 1 item 4); each record names the item,
-   what is missing and the fix offered. Three groups: what blocks emit today, no app name, no
+   what is missing and the fix offered. Four groups: what blocks emit today, no app name, no
    archetype, a data type without cardinality or identity answer; the three cases the gate asks
    about today, a requirement nothing realizes, a component on no page, a page nothing leads
    to; and § 1 item 18's dangling cases, a data type nothing uses, a component whose
    requirement or data type is gone, a composite with an empty slot, a menu item pointing at a
-   gone page. Consequence for item 8's validator: since § 1 item 18 keeps the pointer, a
+   gone page; and (2026-11-22) an answer not yet made a requirement or left as a note, whether
+   never asked about or left so by a deletion (§ 1 item 18), an answer the person left as a
+   note having no entry. Consequence for item 8's validator: since § 1 item 18 keeps the pointer, a
    working document may carry an id that resolves to nothing; the validator accepts it, the
    list reports it, emit alone refuses it, so a valid working document and a valid finished
    AppSpec are two bars. The one case the engine cannot see, a component realized by an Inlay
@@ -1228,8 +1234,8 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    that forgets everything asked.
    Data side, listed at roadmap C4: the flow doc gains the resync, the forgetting rule and the
    dangling cases at the gate template; the schema a working-versus-emitted validity note; the
-   engine the document door, the deletion with its preview, the holes as records and the sweep
-   made public.
+   engine the document door, the deletion with its preview, the holes as records, the sweep
+   made public and the list's entry for an answer with no requirement (2026-11-22).
 4. How the UI holds state: whether the engine snapshot is the only source and the map is
    drawn from the document each time, or the UI keeps its own copy. Ruled 2026-11-07: the
    engine's snapshot is the only source. After every step, an answer, an edit handed in, a
@@ -3480,15 +3486,18 @@ _not discussed_ unless marked.
    are changed, those of items 1, 3, 5, 6, 7, 10, 12, 14, 15, 17 and 18; case 4 of
    `ui-19-pane-errors.html` is ruled as drawn with them.
 3. Things not drawn: every screen or part the tables call not drawn, each either drawn before
-   it is built or built from the spec's words. Ruled 2026-11-22: of twenty-eight, six are
-   drawn first and twenty-two are built from the words, as the list under the § 7 table gives
+   it is built or built from the spec's words. Ruled 2026-11-22: of twenty-nine, six are
+   drawn first and twenty-three are built from the words, as the list under the § 7 table gives
    them; three more have nothing to draw.
 4. Drawings not yet ruled as drawn: each ruled as drawn or sent back. Four found, all of
    § 1, in `ui-08`, `ui-04` and `ui-02`. The first ruled 2026-11-22: the returning visitor's
    sign-in card and the builder Continue opens, as drawn in `ui-08` with the ← taken off;
    wherever the builder stands behind a card in `ui-08` scenes 9 to 12 it is built as `ui-04`
-   draws it, and the sign-in card's look is `ui-17`'s everywhere. Three not yet ruled:
-   deleting an item in `ui-04` (§ 1 item 18); in `ui-02`, the component whose data type was
+   draws it, and the sign-in card's look is `ui-17`'s everywhere. The second ruled 2026-11-22:
+   deleting an item, as drawn in `ui-04` with three changes: a deleted data type's field list
+   goes with its card, an answer left with no requirement carries the incomplete mark, and a
+   data type has its × in its form as well as on its card (§ 1 item 18). Two not yet ruled,
+   both in `ui-02`: the component whose data type was
    deleted (§ 1 items 6 and 18) and the generate dialog's Update button, breaking-change
    warning and download-only state (§ 1 item 11).
 5. §§ 2 to 6: whether their items get rows of their own, or a line saying their drawings are
@@ -3516,7 +3525,7 @@ _not discussed_ unless marked.
 | 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04`. Not drawn: the Inlay components as the ruled list, the compatible ones first and the rest behind the "show incompatible" toggle (§ 2 item 4), scenario B showing five as tiles under the built-in kinds; the sentence under a name already in use (§ 2 item 5) | |
 | 16 The two workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
 | 17 Changing an earlier answer | `ui-04-layout-d.html` | the Workflow knob set to paused: clicking an item shows its lines, and the × shows on hover (item 18); the inline form is drawn under the manual setting. Not drawn: the data type's form, but for the line under its private switch in `ui-19-pane-errors.html` scene 5 | `ui-01`'s paused mode |
-| 18 Deleting an item | `ui-04-layout-d.html` | in paused or manual: the × on hover on every card, tile and tab but the first answer; the inline confirm naming what is left; the mark and hover text on a dangling item; a reset button in the knobs. The gate's side: `ui-02-incomplete.html` (item 6) | |
+| 18 Deleting an item | `ui-04-layout-d.html` (ruled as drawn 2026-11-22) | in paused or manual: the × on hover on every card, tile and tab but the first answer; the inline confirm naming what is left; the mark and hover text on a dangling item and on an answer left with no requirement; a reset button in the knobs. The gate's side: `ui-02-incomplete.html` (item 6). Not drawn: the × in the data type's form; the × always shown on a screen without hover (§ 7 item 19) | |
 | 19 Undo | not drawn; none in v1 | | |
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
 | 21 The notice elements | `ui-11-notices.html`; `ui-15-library.html` for the first-time notice (ruled 2026-10-11); `ui-23-builder-tour.html` for the builder's welcome notice; `ui-17-tour-owner-header.html` and `ui-23` for the tour | `ui-11`, the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are; `ui-15` scene 3 (`#b3`) for the first-time notice, and `ui-23` `#after` for its fullest case, the builder's welcome notice (§ 2 item 11); the tour in `ui-17` scenes 1 to 9 and `ui-23` scenes 1 to 13 | |
@@ -3558,7 +3567,8 @@ ruled as drawn before it is built:
   not signed in with the line about unpublished types (§ 1 item 11), in the form of `ui-22`
   scene 4;
 - moving a component tile by taps (§ 1 item 12);
-- the data type's form (§ 1 item 17), of which `ui-19` scene 5 is a sketch;
+- the data type's form (§ 1 item 17), its × with it (§ 1 item 18), of which `ui-19` scene 5
+  is a sketch;
 - where a person chooses the page's background (§ 7 item 7 point 6);
 - the panes in rows and columns on the dashboard and the public page (§ 7 item 3 point 5,
   item 4 point 5), once roadmap C9 is specified.
@@ -3575,6 +3585,7 @@ Built from the spec's words, with no drawing:
   signed in, its sentences and its notice element to be ruled in words first (§ 1 item 11);
 - the Inlay list with its "show incompatible" toggle, and the sentence under a name already
   in use (§ 1 item 15);
+- an item's × always shown on a screen without hover (§ 1 item 18, § 7 item 19);
 - an app opened alone at desktop width (§ 7 item 3 point 3), after `ui-16` phone 4;
 - the question asked on leaving arrange mode with changes not saved (§ 7 item 6 point 5);
 - the first-time notice at the first opening of arrange mode (§ 7 item 7 point 2), in the
@@ -3599,7 +3610,7 @@ and its redirect (§ 7 item 4 point 1).
 | `ui-01-dialog-columns.html` | five columns, the dialog card, Generate, the header; paused and manual modes | replaced by `ui-04`, the layout and the paused and manual modes |
 | `ui-02-incomplete.html` | the incomplete marks and counts, the Generate modal, an empty column, a dangling component; the generate dialog in its three states, Update and the breaking-change warning, download only when signed out | current (item 6; the dangling case, item 18; of item 11's generate dialog, Update, the breaking-change warning and download only when signed out); the dialog asking replaced by `ui-22` scene 4 (2026-10-09); the dialog running and done an earlier form, to be drawn again before they are built (2026-11-22) |
 | `ui-03-wireframes.html` | layouts A to D: text on the left, a diagram on the right | D chosen and drawn as `ui-04`; A to C rejected |
-| `ui-04-layout-d.html` | layout D as a working page; deleting any item; since 2026-10-25 the Opened-from knob: the builder opened on a copy of someone else's document, the "Made from" header mark and its popover, which closes on an outside click since 2026-10-26 | current (items 4, 14, 16, 17, 18, 20; the header; § 7 item 11; the builder behind `ui-08`'s cards, § 1 item 2, 2026-11-22); the three contrast tokens at § 4 item 4 point 3's values since 2026-11-09 |
+| `ui-04-layout-d.html` | layout D as a working page; deleting any item; since 2026-10-25 the Opened-from knob: the builder opened on a copy of someone else's document, the "Made from" header mark and its popover, which closes on an outside click since 2026-10-26 | current (items 4, 14, 16, 17, 18, 20; the header; § 7 item 11; the builder behind `ui-08`'s cards, § 1 item 2, 2026-11-22); deleting an item ruled as drawn 2026-11-22, a deleted data type's field list going with its card and an answer left with no requirement marked since that day; the three contrast tokens at § 4 item 4 point 3's values since 2026-11-09 |
 | `ui-05-landing-login.html` | landing and sign-in wireframes A to D, from scratch | D2 chosen and drawn as `ui-06` screen 3; the rest replaced by `ui-08`; step 2 reworded 2026-09-21 |
 | `ui-06-landing.html` | the opening question ringed by example apps; step 2; the gallery | replaced throughout: screen 1 by `ui-08`, then `ui-14`, then `ui-17`; screen 3 and the Paths section by `ui-13` form A (item 3, 2026-10-09) |
 | `ui-07-landing-intro.html` | a self-playing intro, version A | replaced by `ui-08` (version B) |

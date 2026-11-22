@@ -270,6 +270,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-21 (seventh) — Appendix B item 2 ruled: of the § 7 table's nineteen rows eight stand and eleven are changed (items 1, 3, 5, 6, 7, 10, 12, 14, 15, 17 and 18); case 4 of `ui-19` ruled as drawn; a wrong pointer in `ui-21`'s note fixed
 - 2026-11-22 — Appendix B item 3 ruled: of twenty-eight things not drawn, six are drawn before they are built and twenty-two are built from the spec's words; three more have nothing to draw; three table entries corrected
 - 2026-11-22 (later) — Appendix B item 4, the first of four: the returning visitor's sign-in card and the builder Continue opens ruled as drawn in `ui-08`, the ← taken off the card but kept after opening a file; the builder behind `ui-08`'s cards is built as `ui-04` draws it; behind a failed sign-in is whatever was behind the card before; the sign-in card's look is `ui-17`'s everywhere
+- 2026-11-22 (third) — Appendix B item 4, the second of four: deleting an item ruled as drawn in `ui-04`, with three changes: a deleted data type's field list goes with its card; a data type has its × on its card and in its form; an answer left with no requirement carries the incomplete mark, and the engine's incomplete list gains an entry for an answer not yet made a requirement or left as a note; an item's × without hover is built from the words, a twenty-ninth thing not drawn
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -10155,3 +10156,72 @@ Answers" through a failure, which was true of `ui-08` only.
   in the scene's note — done 2026-11-22, checked
   in headless Chrome.
 - No data side.
+
+## 2026-11-22 (third) — Appendix B item 4, the second of four: deleting an item ruled as drawn, with three changes
+
+The second of the four drawings never accepted (Appendix B item 4 of `builder/ui-spec.md`):
+deleting an item, drawn in `mockups/ui-04-layout-d.html` on 2026-09-24, the evening § 1
+item 18 was ruled in words. It was checked against § 1 item 18 and § 3 item 3, and every kind
+of deletion was run in headless Chrome. It matched on where the × shows, the confirm, what
+goes, and the mark and hover text on what is left behind. Three things were put to the user.
+
+Ruled by the user:
+
+- The drawing stands as drawn, but for the three points below.
+- A deleted data type's field list goes with its card. The drawing left the list in the box
+  with no card above it, a slip.
+- A data type has its × in both places: on its card in the diagram, on hover, as drawn, and
+  in its form. § 1 item 18 had named the form only, the place a data type is edited; the
+  drawing had put it on the card, the form not being drawn.
+- An answer whose last requirement is deleted carries the same incomplete mark as an answer
+  never made a requirement. The drawing read "answer · no requirement now" with no mark,
+  while "Maybe later share it with my partner", never made a requirement, carried the mark
+  and stood in the Generate list; § 3 item 3 has the engine ask about such an answer again,
+  so the two are in the same state.
+
+Applied with the third point and ruled by the user afterwards:
+
+- Deleting a requirement that is an answer's last names that answer in the confirm, under
+  the rule already in § 1 item 18 that the confirm names what will be left incomplete.
+- The marked answer keeps the line "answer · no requirement now" and takes the hover text of
+  the other one: "Not yet a requirement. Decide whether this is something the app must do, or
+  leave it as a note."
+
+One more thing not drawn, ruled the same day. The drawing shows the × on hover only. On a
+screen without hover it always shows (§ 7 item 19), which is drawn for a slot on a phone in
+`ui-26` and for no item. Appendix B item 3 had sorted every undrawn thing into drawn first or
+built from the words, and this one was in neither list.
+
+- An item's × always shown on a screen without hover is built from the spec's words, with no
+  drawing. Item 3's count becomes twenty-nine things, twenty-three of them built from the
+  words.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 18; Appendix B's items 3 and 4, the row for § 1 item 18, the
+  list of things not drawn (the data type's form, the × without hover), and the row for
+  `ui-04` — done 2026-11-22.
+- `mockups/ui-04-layout-d.html`: the field list removed with its data type; the mark, hover
+  text and count for an answer left with no requirement; the confirm naming that answer; the
+  note above the page — done 2026-11-22, checked in headless Chrome.
+- Data side: see below.
+
+### The engine's list, ruled the same day
+
+Recording the third point showed that § 3 item 3's incomplete list, the only source of the
+map's marks and of the Generate list, had no entry for an answer with no requirement. As
+written the engine could not report the mark ruled above, nor the one already drawn on
+"Maybe later share it with my partner" in `ui-02` and `ui-04`. The user asked for a view.
+Put for adding the entry: the two drawings need it, § 3 item 3 having rejected the page
+working out for itself what is unfinished; the engine already knows, since it asks its
+question of any answer with no requirement not yet asked about; and the list already holds
+unanswered questions of this kind, a data type with no identity chosen among them. The
+alternative was to take the mark off both answers and out of the Generate list.
+
+Ruled by the user: the engine's incomplete list gains an entry for an answer not yet made a
+requirement or left as a note, whether never asked about or left so by a deletion. An answer
+the person left as a note has been asked about and gets no entry. The preview of a deletion
+returns the entry with the rest, which is what lets the confirm name the answer.
+
+Applied: `builder/ui-spec.md` § 3 item 3, the list's groups and its data-side line — done
+2026-11-22. Listed at roadmap C4: the engine's entry and the flow doc's at T19.

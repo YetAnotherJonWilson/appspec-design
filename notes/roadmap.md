@@ -180,6 +180,10 @@ ahead of the build step that first uses it, the documents before the engine each
   the document; such a type is not published at Generate; after sign-in
   it is renamed from the handle and published at the next Generate. The flow, the schema's
   name rule and the engine's naming of a new type hold none of this.
+- § 1 item 18 and § 3 item 3 (2026-11-22): the engine's incomplete list gains an entry for an
+  answer not yet made a requirement or left as a note, whether never asked about or left so
+  by a deletion; an answer left as a note has none. The preview of a deletion returns it, so
+  the confirm can name it. `notes/wizard-flow.md`: the same entry at T19.
 
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
 redesigned App Wizard, then run **new** example apps through the real implementation and feed

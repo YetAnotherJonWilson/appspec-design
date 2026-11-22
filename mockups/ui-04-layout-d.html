@@ -285,7 +285,7 @@
     <label><input type="radio" name="flow" value="dialog" checked> dialog</label>
     <label><input type="radio" name="flow" value="paused"> paused (click an item → lines)</label>
     <label><input type="radio" name="flow" value="manual"> manual (drag tiles, edit layout)</label></span>
-  <span><small><b>Deleting (item 18, ruled 2026-09-24):</b> in paused or manual, hover any item for its ×; every deletion asks first and names what it leaves incomplete; only the item goes, except that a requirement goes with its last answer; what is left pointing at it gets the mark. The first answer has no ×. <button class="btn" id="resetBtn" style="padding:0 0.4rem;font-size:0.7rem">reset</button></small></span>
+  <span><small><b>Deleting (item 18, ruled 2026-09-24; ruled as drawn 2026-11-22):</b> in paused or manual, hover any item for its ×; every deletion asks first and names what it leaves incomplete; only the item goes, except that a requirement goes with its last answer; what is left pointing at it gets the mark, and so does an answer left with no requirement. The first answer has no ×. A data type also has the × in its form, not drawn here. <button class="btn" id="resetBtn" style="padding:0 0.4rem;font-size:0.7rem">reset</button></small></span>
   <span><b>Way back (§ 7 item 1 point 3, ruled 2026-09-29: left, always to the dashboard, no confirm; the label "Dashboard" ruled 2026-10-06 under item 2; the other three kept as the record)</b>
     <label><input type="radio" name="back" value="mypage" checked> ← Dashboard</label>
     <label><input type="radio" name="back" value="handle"> ← jon.bsky.social</label>
@@ -700,6 +700,7 @@ function askDelete(item) {
       rs.forEach(r => (byId(r).dataset.to || '').split(' ').filter(Boolean).forEach(x => { if (kindOf(x) === 'component') left.push(`“${NAME(byId(x))}” will have no requirement`); })); }
   } else if (kind === 'requirement') {
     (item.dataset.to || '').split(' ').filter(Boolean).forEach(x => { if (kindOf(x) === 'component') left.push(`“${NAME(byId(x))}” will have no requirement`); if (kindOf(x) === 'data type' && !otherUsers(x, id).length) left.push(`“${NAME(byId(x))}” will be used by nothing`); });
+    document.querySelectorAll('.card[data-id^="a"]').forEach(a => { const to = (a.dataset.to || '').split(' ').filter(Boolean); if (to.length === 1 && to[0] === id) left.push(`“${NAME(a)}” will have no requirement`); });
   } else if (kind === 'data type') {
     ARROWS.filter(a => a.data === id).forEach(a => { const t = byId(a.comp); if (t) left.push(`“${NAME(t)}” will have no data`); });
   } else if (kind === 'component') {
@@ -742,9 +743,10 @@ function deleteItem(item) {
     fed.forEach(dt => { if (byId(dt) && !otherUsers(dt, id).length) dangle(dt, 'Nothing uses this data type now.', 'Bind it to a requirement, or delete it; the Generate list will ask.'); });
   }
   if (kind === 'view') { const v = document.getElementById(id); v.remove(); const other = document.querySelector('.tab:not([data-view="' + id + '"])'); item.remove(); if (other) showView(other.dataset.view); }
-  else item.remove();
+  else { if (kind === 'data type') { const f = item.nextElementSibling; if (f && f.classList.contains('fields')) f.remove(); } item.remove(); }
   document.querySelectorAll('[data-to]').forEach(s => { s.dataset.to = (s.dataset.to || '').split(' ').filter(x => x && x !== id).join(' '); });
-  document.querySelectorAll('.card[data-id^="a"]').forEach(a => { const n = (a.dataset.to || '').split(' ').filter(Boolean).length; const t = a.querySelector(':scope > .t'); if (t && !a.classList.contains('inc')) t.textContent = 'answer · ' + (n ? n + ' requirement' + (n > 1 ? 's' : '') : 'no requirement now'); });
+  document.querySelectorAll('.card[data-id^="a"]').forEach(a => { const n = (a.dataset.to || '').split(' ').filter(Boolean).length; const t = a.querySelector(':scope > .t'); if (t && !a.classList.contains('inc')) t.textContent = 'answer · ' + (n ? n + ' requirement' + (n > 1 ? 's' : '') : 'no requirement now');
+    if (!n && !a.classList.contains('inc')) dangle(a.dataset.id, 'Not yet a requirement.', 'Decide whether this is something the app must do, or leave it as a note.'); });
   refreshIncomplete(); settle();
 }
 document.getElementById('resetBtn').addEventListener('click', () => location.reload());

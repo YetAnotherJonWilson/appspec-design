@@ -56,6 +56,30 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-22 (third) — Appendix B item 4: the second of its four drawings ruled
+
+Deleting an item, drawn in `ui-04` on 2026-09-24 and never accepted, was checked against § 1
+item 18 and § 3 item 3 and run in headless Chrome for every kind of item. Ruled as drawn,
+with three changes: a deleted data type's field list goes with its card; a data type has its
+× on its card and in its form; an answer whose last requirement is deleted carries the same
+incomplete mark as an answer never made a requirement, and its hover text. The confirm names
+such an answer. Also ruled: an item's × always shown on a screen without hover is built from
+the spec's words, a twenty-ninth entry for Appendix B item 3's lists.
+
+The user asked first whether a ruling on `ui-08` was still waiting. None was: the returning
+visitor's sign-in was ruled and committed the session before.
+
+One mockup changed, `ui-04`: the field list, the mark on the answer, the confirm, the note
+above the page; checked in headless Chrome. Mockup rows: `ui-01` checked; `ui-02` checked;
+`ui-03` checked; `ui-08` checked.
+
+Data side, found while recording and ruled the same day: § 3 item 3's incomplete list had no
+entry for an answer with no requirement, so the engine could not report this mark or the one
+already drawn. The list gains an entry for an answer not yet made a requirement or left as a
+note; listed at roadmap C4 for the engine and the flow doc. Details: `notes/decisions.md`,
+2026-11-22 (third). Next: the third of the four, the
+component whose data type was deleted in `ui-02`, not yet put.
+
 ### 2026-11-22 (second) — Appendix B item 4 put; the first of its four drawings ruled
 
 Appendix B item 4 of `builder/ui-spec.md`: every current drawing was checked against the
