@@ -569,7 +569,8 @@ and writes it to both, the fields kept for a later version. Open: whether a back
 is a color only or can be a picture; whether a collector can change a collected app's
 background without making their own copy. Four drawings of the tour's example page under this idea:
 `mockups/looks/look-a-backgrounds.html`; the fourth, a picture, chosen and carried through the
-whole landing tour in `mockups/ui-14-landing-picture-background.html`, the landing since then.
+whole landing tour in `mockups/ui-14-landing-picture-background.html` and from it into
+`mockups/ui-17-tour-owner-header.html`, the landing.
 
 Ruled 2026-09-23, versions: a collected app follows its author's later versions by default. A
 per-app switch on the personal page pins it to the version the person has, flippable either way at

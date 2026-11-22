@@ -277,6 +277,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-22 (seventh) — Appendix B item 5, checked: eight things §§ 2 to 6 rule are on no row; three ruled: the generate dialog's failed step drawn with three more states; the keyboard's picked-up look drawn with the tap move and the pages' rows and columns; a builder address with no record gets the not-found page, an unreadable record a page with its reason
 - 2026-11-22 (eighth) — Appendix B item 5 ruled: one line, no rows for §§ 2 to 6; the other gaps built from the words: the focus outline 2px with a 2px gap, one spinner after `ui-02`'s, "Untitled app" for an app with no name, the cannot-be-opened tile and page, the header while signing in; a person not signed in at an app's address meets the sign-in card
 - 2026-11-22 (ninth) — Appendix B item 5, one more gap: the reason a file will not open, shown where it was opened from, is built from the words
+- 2026-11-22 (tenth) — Appendix B item 6 ruled: no mockup's verdict is wrong; eleven rows of the mockups table reworded; `ui-02`'s older colors said in its row, the file left; notes in six mockups that called ruled things unruled corrected
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -10485,3 +10486,56 @@ is: a sentence giving the reason, in place, the wording the worker's to write an
   built from the words — done 2026-11-22.
 - Data side: none.
 
+## 2026-11-22 (tenth) — Appendix B item 6 ruled: the mockups table checked; eleven rows reworded, notes in six files corrected
+
+Appendix B item 6 of `builder/ui-spec.md` asks whether the third table, one row per mockup
+file, gives each file's standing rightly: current, replaced or rejected, and for what. Each
+of the twenty-six rows (thirty files, the four in `looks/` sharing two rows) was read
+against the two tables above it and against the file's own text; the mockups were not
+opened in a browser.
+
+Found: no file's verdict is wrong. Fifteen rows stand. Eleven needed rewording.
+
+- Three worded the verdict wrongly. `ui-14` opened with "current" and said only later that
+  `ui-17` replaced it. `ui-06` gave screen 1's chain without `ui-12`. `ui-01` named `ui-04`
+  for its layout and modes and left out its card, replaced by `ui-09`.
+- Seven were right that the file is current and left out things the first two tables give
+  it: `ui-04`, the option rows (§ 1 item 15) and the way back with its label (§ 7 items 1
+  and 2); `ui-08`, the not-signed-in header; `ui-13`, § 1 item 3; `ui-15`, the first-time
+  notice (§ 1 item 21), the deck's shape (§ 7 item 17) and the header (§ 7 item 2);
+  `ui-16`, § 7 items 2 and 4; `ui-17`, § 1 item 1 and § 7 item 1's other points; `ui-19`,
+  the public page's pane (§ 7 item 4 point 4) and the line in the data type's form (§ 1
+  item 17).
+- `ui-02` still has the faint gray `#8585a0`, under an older variable name, which the
+  2026-11-09 contrast change did not reach, and its row did not say so.
+
+Found in the files' own notes, the rows being right: `ui-19` called case 4 not yet ruled as
+drawn (ruled 2026-11-21); `ui-20` called the DID's address unruled (ruled 2026-11-14);
+`ui-16` gave the breakpoint as 767px, assumed (1024px, 2026-10-30); `ui-13` situations 6
+and 7 and `ui-15` scene 6 said "Assumed, not ruled" of drawings ruled as drawn 2026-10-26,
+the assumptions with them; `ui-11`'s title said "drafts"; `looks/look-a-backgrounds.html`
+called the background idea not ruled anywhere (ruled 2026-10-04).
+
+Ruled by the user:
+
+- The ten rewordings of the first two groups go in.
+- `ui-02`: a line in its row saying its colors are an older set and are not built from,
+  the look being `ui-04`'s. The file is not changed.
+- The notes are corrected in the six current files. The looks file is left as a record.
+
+Corrected while recording: the finding said `ui-01`'s Generate was replaced by `ui-02` and
+`ui-22`. What `ui-01` draws is the Generate button and where it sits, which `ui-04`
+carries; the row says that. The rows of `ui-11` and `ui-20`, not among the eleven, gained
+a clause each saying their note changed, since the ledger check wants a changed file's row
+changed. `ui-13`'s line that situation 7's words were first drafts was corrected with its
+two "Assumed, not ruled" notes, being the same statement.
+
+### To apply
+
+- `builder/ui-spec.md`: Appendix B's item 6 and thirteen rows of the third table — done
+  2026-11-22.
+- `mockups/`: notes in `ui-13`, `ui-15`, `ui-16`, `ui-19` and `ui-20`, and `ui-11`'s title
+  — done 2026-11-22.
+- `notes/roadmap.md` C11: the line that called `ui-14` the landing — done 2026-11-22.
+- Data side: none.
+- `README.md`: the next action — done 2026-11-22.

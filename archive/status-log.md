@@ -56,6 +56,23 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-22 (seventh) — Appendix B item 6 ruled: the mockups table checked
+
+Each of the third table's twenty-six rows was read against the two tables above it and
+against its file's text. No file's verdict is wrong; fifteen rows stand and eleven are
+reworded: `ui-14` now opens with "replaced by `ui-17`"; `ui-06`'s chain gains `ui-12`;
+`ui-01` names `ui-09` for its card; seven current files gain the items the first two
+tables give them; `ui-02`'s row says its colors are an older set, the file left alone.
+Notes that called ruled things unruled were corrected in six files: `ui-11`, `ui-13`,
+`ui-15`, `ui-16`, `ui-19`, `ui-20`. `looks/look-a-backgrounds.html` keeps its note, as a
+record. Roadmap C11's line that called `ui-14` the landing was corrected with them.
+
+Mockup rows: `ui-03` checked; `ui-05` checked; `ui-07` checked; `ui-09` checked; `ui-10`
+checked; `ui-12` checked; `ui-18` checked; `ui-21` checked; `ui-22` checked; `ui-23`
+checked; `ui-24` checked; `ui-25` checked; `ui-26` checked; `look-a-editorial` checked;
+`look-a-backgrounds` checked. Data side: none. Details: `notes/decisions.md`, 2026-11-22
+(tenth). Next: item 7, whether the dates and history in the rows stay, not yet put.
+
 ### 2026-11-22 (sixth) — Appendix B item 5 ruled: one line, eight gaps placed
 
 §§ 2 to 6 were read in full against Appendix B's two tables and the mockup files' text
