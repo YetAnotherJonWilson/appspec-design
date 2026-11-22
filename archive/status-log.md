@@ -56,6 +56,40 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-22 (fifth) — Appendix B item 4: the last of its four drawings ruled
+
+The generate dialog's three parts in `ui-02`, drawn 2026-09-25 and never accepted, were
+checked against § 1 item 11, § 3 item 7 and § 6 item 15 and rendered in headless Chrome.
+Ruled: the Update wording and the breaking-change warning stand as drawn and are placed in
+the dialog as `ui-22` scene 4 draws it, `ui-02`'s dialog, a choice of three things to
+produce, not being built from; the "deployed · address" line by the button is dropped; the
+dialog for a person not signed in is an earlier form, its "Publish two lexicons" line against
+§ 6 item 15, and the drawing already owed under Appendix B item 3 takes its place, keeping the
+empty author box and the grayed-out choices with their reason. The third question was put
+again in plainer words at the user's request before it was ruled.
+
+One mockup changed, `ui-02`: the deployed-address line taken out, a note above the page;
+checked in headless Chrome. Mockup rows: `ui-01` checked; `ui-03` checked; `ui-04` checked;
+`ui-08` checked. Data side: none. Details: `notes/decisions.md`, 2026-11-22 (fifth). Appendix B
+item 4 is ruled in full. Next: item 5, whether §§ 2 to 6 get rows of their own, not yet put.
+
+### 2026-11-22 (fourth) — Appendix B item 4: the third of its four drawings ruled
+
+The component whose data type was deleted, drawn in `ui-02` on 2026-09-24 and never accepted,
+was checked against § 1 item 18, § 3 item 3 and the flow doc's generation gate, and rendered
+in headless Chrome. Ruled as drawn: the mark, the hover text and its row in the Generate
+list. The user pointed out that, as in `ui-08`, the parts sit on an old picture of the
+builder. Ruled with it: the builder under everything `ui-02` is current for is built as
+`ui-04` draws it, and `ui-02`'s five columns of cards are not built from.
+
+Put and not ruled on: the hover text's "the Generate list will ask", loose since the list
+only lists; it stands as drawn, as in `ui-04`.
+
+One mockup changed, `ui-02`: the note above the page. Mockup rows: `ui-01` checked; `ui-03`
+checked; `ui-08` checked; `ui-22` checked. Data side: none. Details: `notes/decisions.md`,
+2026-11-22 (fourth). Next: the last of the four, the generate dialog's Update button,
+breaking-change warning and download-only state in `ui-02`, not yet put.
+
 ### 2026-11-22 (third) — Appendix B item 4: the second of its four drawings ruled
 
 Deleting an item, drawn in `ui-04` on 2026-09-24 and never accepted, was checked against § 1

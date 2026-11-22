@@ -106,9 +106,6 @@
   body[data-gate="ready"] #genBtn { background: var(--accent); color: var(--bg-primary); border-color: var(--accent); }
   body[data-gate="ready"] .col[data-col="views"] .void { display: none !important; }
   body[data-gate="ready"] .col[data-col="views"] .card { display: block !important; }
-  .deployed { display: none; font-size: 0.7rem; color: var(--text-muted); background: var(--bg-surface-2); border: 1px solid var(--border-subtle); border-radius: 5px; padding: 0.3rem 0.6rem; }
-  .deployed a { color: var(--accent); text-decoration: none; }
-  body[data-gate="ready"][data-deployed="yes"] .deployed { display: block; }
 
   /* ---- the generate dialog (item 11) ---- */
   .gen { width: min(640px, 92vw); }
@@ -155,7 +152,7 @@
 <body data-show="marks" data-mark="dot" data-empty="off" data-gate="incomplete" data-deployed="no" data-signed="in">
 
 <div class="knobs">
-  <span><b>Mockup knobs</b> <small>(ruled 2026-09-15: marks on items, dot style with the orange border, the dashed empty-column note, this Generate modal — the other options stay selectable for reference) Added 2026-09-24 (item 18): a component whose data type was deleted, in the Components column and the list — one of the four cases a deletion can leave for the gate.</small></span>
+  <span><b>Mockup knobs</b> <small>(ruled 2026-09-15: marks on items, dot style with the orange border, the dashed empty-column note, this Generate modal — the other options stay selectable for reference) Added 2026-09-24 (item 18): a component whose data type was deleted, in the Components column and the list — one of the four cases a deletion can leave for the gate; ruled as drawn 2026-11-22. The builder drawn here, five columns of cards, is an early one and is not built from: everything this page is current for sits on the builder as mockup 04 draws it, where a component is a tile with no line under its name.</small></span>
   <span><b>Show incomplete as</b>
     <label><input type="radio" name="show" value="marks" checked> marks on items (hover an item) — ruled</label>
     <label><input type="radio" name="show" value="counts"> counts on column headers (hover a header)</label>
@@ -179,6 +176,7 @@
   <span><b>Signed in</b>
     <label><input type="radio" name="signed" value="in" checked> yes</label>
     <label><input type="radio" name="signed" value="out"> no — download only</label></span>
+  <span><small><b>The generate dialog, ruled 2026-11-22:</b> the Update wording (the button, the title, the start button, "replacing the version there now") and the breaking-change warning stand as drawn and are placed in the dialog as mockup 22 scene 4 draws it; this dialog, a choice of three things to produce, is not built from. The line by the button giving the deployed address was taken out. Signed in "no" is an earlier form, to be drawn again: its "Publish two lexicons" line is wrong for a person not signed in, whose types are not published; the empty author box and the grayed-out choices with their reason are kept.</small></span>
 </div>
 
 <header class="hdr">
@@ -250,7 +248,6 @@
 
   <div class="gen-corner">
     <div class="incomplete"><b id="genCount">3</b> things still incomplete</div>
-    <div class="deployed">deployed · <a href="#">grocery-list.appwizard.example</a></div>
     <button class="btn primary off" id="genBtn" title="Show what is still incomplete">Generate</button>
   </div>
 </div>

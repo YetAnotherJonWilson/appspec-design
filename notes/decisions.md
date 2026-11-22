@@ -271,6 +271,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-22 — Appendix B item 3 ruled: of twenty-eight things not drawn, six are drawn before they are built and twenty-two are built from the spec's words; three more have nothing to draw; three table entries corrected
 - 2026-11-22 (later) — Appendix B item 4, the first of four: the returning visitor's sign-in card and the builder Continue opens ruled as drawn in `ui-08`, the ← taken off the card but kept after opening a file; the builder behind `ui-08`'s cards is built as `ui-04` draws it; behind a failed sign-in is whatever was behind the card before; the sign-in card's look is `ui-17`'s everywhere
 - 2026-11-22 (third) — Appendix B item 4, the second of four: deleting an item ruled as drawn in `ui-04`, with three changes: a deleted data type's field list goes with its card; a data type has its × on its card and in its form; an answer left with no requirement carries the incomplete mark, and the engine's incomplete list gains an entry for an answer not yet made a requirement or left as a note; an item's × without hover is built from the words, a twenty-ninth thing not drawn
+- 2026-11-22 (fourth) — Appendix B item 4, the third of four: the component whose data type was deleted ruled as drawn in `ui-02`; the builder under everything `ui-02` is current for is built as `ui-04` draws it, and `ui-02`'s picture of the builder is not built from
+- 2026-11-22 (fifth) — Appendix B item 4, the last of four: the generate dialog's Update wording and breaking-change warning ruled as drawn in `ui-02`, placed in `ui-22` scene 4's dialog; `ui-02`'s dialog not built from; the deployed-address line by the button dropped; the dialog for a person not signed in an earlier form, drawn again
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -10225,3 +10227,109 @@ returns the entry with the rest, which is what lets the confirm name the answer.
 
 Applied: `builder/ui-spec.md` § 3 item 3, the list's groups and its data-side line — done
 2026-11-22. Listed at roadmap C4: the engine's entry and the flow doc's at T19.
+
+## 2026-11-22 (fourth) — Appendix B item 4, the third of four: the component whose data type was deleted ruled as drawn; `ui-02`'s builder not built from
+
+The third of the four drawings never accepted (Appendix B item 4 of `builder/ui-spec.md`):
+the component whose data type was deleted, added to `mockups/ui-02-incomplete.html` on
+2026-09-24, the evening § 1 item 18 was ruled in words. In the example grocery app the
+"Profile header" component stays in the Components column with the incomplete mark; its hover
+text reads "Its data type was deleted. Bind it to a data type, or delete it; the Generate
+list will ask."; the Generate list names it under Components with the same two sentences
+less the last clause. It was checked against § 1 item 18, § 3 item 3 and the flow doc's
+generation gate, and both states were rendered in headless Chrome. It matched: only the data
+type goes, the component stays with the mark, the hover text says what is missing, the list
+names it. The hover text is word for word what `ui-04` shows on the same deletion, ruled as
+drawn earlier the same day.
+
+The user pointed out that this is the case met in `ui-08`: the parts are drawn as ruled, on
+an old picture of the builder. `ui-02` draws five columns of plain cards, the layout of
+`ui-01`, which `ui-04` replaced. The earlier ruling named `ui-08` only ("where the builder
+stands behind a card, it is built as `ui-04` draws it"), so it did not cover `ui-02` as
+written. The user was offered the same ruling for this drawing alone or for everything
+`ui-02` is current for: the marks, the Generate list and the empty-column note of § 1
+item 6 (ruled 2026-09-15); this drawing; and the generate dialog's parts of § 1 item 11, not
+yet ruled.
+
+Ruled by the user:
+
+- The component whose data type was deleted stands as drawn: the mark, the hover text and
+  its row in the Generate list.
+- The builder these sit on is built as `ui-04` draws it, and that holds for everything
+  `ui-02` is current for. `ui-02`'s picture of the builder is not built from.
+
+What follows from it: a card's second line in `ui-02` ("badge · no data type" on the Profile
+header, "page · 2 components" on the page) is part of the old builder and is not built;
+in `ui-04` a component is a picture tile with no such line.
+
+Put to the user and not ruled on: the hover text's "the Generate list will ask" is loose,
+since the list only lists and the choice between rebinding and removing comes from the dialog
+when the person continues from the list. It stands as drawn; `ui-04` carries the same words,
+and § 3 item 3 leaves the wording per case to the flow doc.
+
+The generate dialog's parts in `ui-02` are the fourth drawing and are not ruled by this entry;
+only the builder under them is settled.
+
+### To apply
+
+- `builder/ui-spec.md`: § 1 items 6 and 18; Appendix B's item 4, the rows for § 1 items 6, 11
+  and 18, and the rows for `ui-02` and `ui-04` — done 2026-11-22.
+- `mockups/ui-02-incomplete.html`: the note above the page — done 2026-11-22.
+- Data side: none. The ruling is about which drawing is built from.
+
+## 2026-11-22 (fifth) — Appendix B item 4, the last of four: the generate dialog's Update wording and warning ruled as drawn; the signed-out dialog sent back
+
+The last of the four drawings never accepted (Appendix B item 4 of `builder/ui-spec.md`):
+three parts of the generate dialog in `mockups/ui-02-incomplete.html`, drawn 2026-09-25 with
+§ 1 item 11. Each was checked against § 1 item 11, § 3 item 7 and § 6 item 15, and rendered
+in headless Chrome.
+
+- Update. Once the app has been generated before, the button reads Update, the dialog's title
+  is "Update Grocery List", its start button reads Update, and the list of what will happen
+  says the new version replaces "the version there now".
+- The breaking-change warning. A box above the buttons: "This change breaks existing records.
+  The field quantity on Grocery item changed from text to a number. Items already written
+  with text in that field will not load in the updated app.", then two ways out, going back
+  and keeping the field as text, or updating anyway and fixing those items by hand.
+- Download only. For a person not signed in the author box is empty, the two choices with a
+  running app are grayed out with the hover reason "Needs a sign-in: a running app runs as
+  its author", and the source download alone is offered.
+
+Found:
+
+- The dialog around the three is the old one, a choice of one of three things to produce,
+  replaced 2026-10-09 by three tick boxes and drawn so in `ui-22` scene 4.
+- The drawing's knob ties Update to a deploy. § 1 item 11's words, "Once an app is built the
+  button reads Update", stand; since 2026-10-09 every generated app is built onto the
+  dashboard, deployed or not.
+- Above the button the drawing showed "deployed · grocery-list.appwizard.example". No ruling
+  was found for it and `ui-04` does not have it; § 1 item 11 puts the address on the finished
+  card and the shelf tile.
+- The warning matches § 1 item 11. Its sentences are an example: what counts as a breaking
+  change is roadmap C12's (§ 3 item 7).
+- The signed-out dialog says it will publish two lexicons under the person's handle. § 6
+  item 15 (2026-11-17) ruled that a person not signed in has nothing published and that the
+  dialog's list says so. Appendix B item 3 already has this dialog drawn again in the form of
+  `ui-22` scene 4 before it is built.
+
+Ruled by the user:
+
+- The Update wording and the warning box stand as drawn, and are placed in the dialog as
+  `ui-22` scene 4 draws it. `ui-02`'s dialog is not built from.
+- The "deployed · address" line by the button is dropped.
+- The dialog for a person not signed in, as `ui-02` draws it, is an earlier form and is not
+  built from; the drawing already owed takes its place.
+- Two things in it are kept in that drawing: the author box starts empty, and the choices
+  that need a sign-in are grayed out with the reason on hover, "Needs a sign-in: a running
+  app runs as its author".
+
+Appendix B item 4 is ruled in full with this entry.
+
+### To apply
+
+- `builder/ui-spec.md`: § 1 item 11, two places; Appendix B's item 4, the row for § 1 item 11,
+  the list of things drawn first, and the rows for `ui-02` and `ui-22` — done 2026-11-22.
+- `mockups/ui-02-incomplete.html`: the deployed-address line taken out; a note above the
+  page — done 2026-11-22, checked in headless Chrome.
+- Data side: none. The ruling is about what is drawn and built from; § 1 item 11's rules are
+  unchanged.

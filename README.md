@@ -12,9 +12,9 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-22._
 
-**Next action:** Appendix B of `builder/ui-spec.md`, item 4 of seven: four drawings to rule,
-two ruled. Next to put: the two in `ui-02` (listed in the item). Six drawings are owed (the
-list under its § 7 table).
+**Next action:** Appendix B of `builder/ui-spec.md`, items 1 to 4 of seven
+ruled. Next to put: item 5, whether §§ 2 to 6 get rows of their own. Six drawings are owed
+(the list under its § 7 table).
 Then the spec's stale
 "Where we are" paragraph, its checklist to be agreed first. Then the user picks between
 roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow doc and
