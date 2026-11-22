@@ -56,6 +56,26 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-22 (sixth) — Appendix B item 5 ruled: one line, eight gaps placed
+
+§§ 2 to 6 were read in full against Appendix B's two tables and the mockup files' text
+searched. Everything they rule that a person sees is reached through a § 1 or § 7 row, but
+for eight things on no row. Ruled: the one line, no rows for §§ 2 to 6. The generate
+dialog's failed step, with three more states, and the keyboard's picked-up look join three
+of the six drawings already owed. Built from the words: the focus outline, 2px with a 2px
+gap; one spinner, after `ui-02`'s; "Untitled app" for an app with no name; the header while
+signing in; an app that cannot be opened, its tile and the page at its address; the reason
+a file will not open. An app's
+address with no record gets the not-found page; a person not signed in there meets the
+sign-in card. § 1 item 10's first-save sentence was corrected to § 3 item 9.
+
+No mockup changed; the rows for `ui-02` and `ui-04` gained a line each. Mockup rows: `ui-01`
+checked; `ui-03` checked; `ui-08` checked; `ui-22` checked. Data side: roadmap C4, § 3 item 9's entry.
+Details: `notes/decisions.md`, 2026-11-22 (sixth) to (ninth). Two details the session
+filled in are flagged there: the outline's color on the personal page is left to the build,
+and the card at an app's address has Sign in alone. Next: item 6, the standing of each of
+the thirty mockups, not yet put.
+
 ### 2026-11-22 (fifth) — Appendix B item 4: the last of its four drawings ruled
 
 The generate dialog's three parts in `ui-02`, drawn 2026-09-25 and never accepted, were

@@ -172,7 +172,10 @@ ahead of the build step that first uses it, the documents before the engine each
 - § 3 item 9 (2026-11-08): the environment switch loses its three production overrides, every
   value derived from the page's origin, and its carried test its override cases; the page
   routes the root, `/build`, `/build/<key>` and `/@handle`, the worker's fallback handing it
-  every unknown path; a signed-in person's working record is written when the builder opens.
+  every unknown path; a signed-in person's working record is written when the builder opens;
+  `/build/<key>` with no record shows the not-found page, and with a record that cannot be
+  read the page with its reason; for a person not signed in, the sign-in card, the address
+  tried again after sign-in (2026-11-22).
   `schema/v0.md`: a validity section listing what the working bar holds, and the name rule.
 - § 6 item 15 (2026-11-17, amended 2026-11-18): a new data type made by a person not signed
   in is named `place.starting.<random string>.unpublished.<name>`, the random part sixteen

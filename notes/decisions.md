@@ -273,6 +273,10 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-22 (third) — Appendix B item 4, the second of four: deleting an item ruled as drawn in `ui-04`, with three changes: a deleted data type's field list goes with its card; a data type has its × on its card and in its form; an answer left with no requirement carries the incomplete mark, and the engine's incomplete list gains an entry for an answer not yet made a requirement or left as a note; an item's × without hover is built from the words, a twenty-ninth thing not drawn
 - 2026-11-22 (fourth) — Appendix B item 4, the third of four: the component whose data type was deleted ruled as drawn in `ui-02`; the builder under everything `ui-02` is current for is built as `ui-04` draws it, and `ui-02`'s picture of the builder is not built from
 - 2026-11-22 (fifth) — Appendix B item 4, the last of four: the generate dialog's Update wording and breaking-change warning ruled as drawn in `ui-02`, placed in `ui-22` scene 4's dialog; `ui-02`'s dialog not built from; the deployed-address line by the button dropped; the dialog for a person not signed in an earlier form, drawn again
+- 2026-11-22 (sixth) — § 1 item 10 corrected to § 3 item 9: a new app is first saved when the builder opens, not after the name card
+- 2026-11-22 (seventh) — Appendix B item 5, checked: eight things §§ 2 to 6 rule are on no row; three ruled: the generate dialog's failed step drawn with three more states; the keyboard's picked-up look drawn with the tap move and the pages' rows and columns; a builder address with no record gets the not-found page, an unreadable record a page with its reason
+- 2026-11-22 (eighth) — Appendix B item 5 ruled: one line, no rows for §§ 2 to 6; the other gaps built from the words: the focus outline 2px with a 2px gap, one spinner after `ui-02`'s, "Untitled app" for an app with no name, the cannot-be-opened tile and page, the header while signing in; a person not signed in at an app's address meets the sign-in card
+- 2026-11-22 (ninth) — Appendix B item 5, one more gap: the reason a file will not open, shown where it was opened from, is built from the words
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -10333,3 +10337,151 @@ Appendix B item 4 is ruled in full with this entry.
   page — done 2026-11-22, checked in headless Chrome.
 - Data side: none. The ruling is about what is drawn and built from; § 1 item 11's rules are
   unchanged.
+
+## 2026-11-22 (sixth) — § 1 item 10 corrected to § 3 item 9: a new app is first saved when the builder opens
+
+Found while checking §§ 2 to 6 for Appendix B item 5 of `builder/ui-spec.md`: § 1 item 10
+(2026-09-24) said a new app is saved first after the name card. § 3 item 9 (2026-11-08) ruled
+that a signed-in person's record is written the moment the builder opens, with the document
+as it then stands, so that the builder's address always finds a record. § 1 item 10 had not
+been changed to match.
+
+Ruled by the user: § 1 item 10 is corrected to § 3 item 9.
+
+### To apply
+
+- `builder/ui-spec.md`: § 1 item 10, one sentence — done 2026-11-22.
+- Data side: none. Roadmap C4's list already carries the record written at open
+  (2026-11-08).
+
+## 2026-11-22 (seventh) — Appendix B item 5, checked: eight things on no row; three ruled
+
+Appendix B item 5 of `builder/ui-spec.md` asks whether the items of §§ 2 to 6 get rows of
+their own or one line saying their drawings are found through the § 1 and § 7 rows. §§ 2 to
+6 were read in full and the mockup files' text searched; the mockups were not opened in a
+browser.
+
+Found: everything those sections rule that a person sees is reached through a § 1 or § 7
+row or the lists under the § 7 table, but for eight things.
+
+- A failed step in the generate dialog, with its reason, Retry and Close (§ 2 item 3, § 3
+  item 7, § 1 item 13). `ui-02`'s step list draws running and done only.
+- An app that cannot be opened: the shelf tile with the reason and "Download as-is" (§ 3
+  items 5 and 9, § 1 item 13). Drawn nowhere. § 1 item 13 shows the reason "wherever it was
+  opened from", which says nothing for a person arriving at `/build/<key>` directly.
+- The header while sign-in is under way, "signing in with a spinner" (§ 2 item 1). In no
+  § 1 sentence and no mockup.
+- The focus outline (§ 4 item 4 points 1 and 3). The color is ruled, the accent; thickness
+  and offset are not; no mockup draws one.
+- Moving things by keyboard (§ 4 item 4 point 1): how a picked-up thing looks and how its
+  landing place is marked. `ui-04` draws the ghost column and the lock band; `ui-13` draws
+  no drag under way.
+- Icons in place of the mockups' text characters (§ 4 item 3 point 2).
+- The spinner while the wizard waits on the network (§ 4 item 3 point 3), drawn only in
+  `ui-02`'s step list.
+- The nameless tile an abandoned New app leaves on the shelf (§ 3 item 9), with no words
+  for what it reads.
+
+Ruled by the user, three of the eight:
+
+- The failed step is drawn in the generate dialog's drawing already owed (Appendix B item
+  3), with three more states: a refused permission's row, which is neither done nor failed
+  since the app is still built and placed (§ 1 item 11); the dialog opened again after
+  Close, with the lexicons already published listed as such; and a deploy failed after the
+  app is placed on the dashboard, the dashboard's copy then being the new one and the
+  deployed copy the old. What the dialog says in the last is settled in the drawing.
+- The keyboard's picked-up look: a component tile is drawn with its move by taps, the same
+  pick-then-place act, in the drawing already owed; a pane moved and an app brought from the
+  shelf are drawn with the pages' rows and columns, also already owed; the new column and
+  the lock band need no drawing, `ui-04`'s ghost column and band being the look.
+- An app's address: with no record, the not-found page of § 7 item 4 point 2, as § 3 item 9
+  already gives every unknown path; with a record that is there and cannot be read, too
+  big, malformed or from a newer version, a page of that shape with the reason, "Download
+  as-is" and a link to the dashboard. Not chosen: opening the dashboard with the tile
+  showing its reason.
+
+Still to rule under item 5: the line itself; whether the header while sign-in is under way,
+the focus outline, the icons, the spinner and the nameless tile are built from the words;
+whether the tile of an app that cannot be opened and the page with its reason are drawn
+first; and what a person not signed in gets at `/build/<key>`.
+
+### To apply
+
+- `builder/ui-spec.md`: § 1 item 13, two entries; § 3 item 9; § 4 item 4 point 1; Appendix
+  B's item 5, the rows for § 1 items 11, 12 and 13 and § 7 items 4 and 6, and three entries
+  of the list of things drawn first — done 2026-11-22.
+- Data side, `notes/roadmap.md` C4, § 3 item 9's entry: what the page shows at
+  `/build/<key>` with no record and with a record that cannot be read — done 2026-11-22.
+
+## 2026-11-22 (eighth) — Appendix B item 5 ruled: one line; the remaining gaps built from the words; the sign-in card at an app's address
+
+The rest of Appendix B item 5 of `builder/ui-spec.md`, after the three rulings of the entry
+above. The user asked for recommendations on the four points left and accepted them as
+given.
+
+Ruled by the user:
+
+- The line. §§ 2 to 6 get no rows; one line above the § 1 table says their drawings are
+  found through the § 1 and § 7 rows. § 5 item 7 has a worker look a drawing up by screen,
+  and the screens are § 1 and § 7 items.
+- Built from the words, with no drawing:
+  - the header while a sign-in is under way (§ 2 item 1), the worker's listed choice as an
+    undrawn loading state (§ 4 item 6 point 3); § 1's header paragraph now names the state;
+  - the focus outline, 2px with a 2px gap, in the accent on the wizard's dark screens;
+  - the icons, with nothing to rule: Appendix B says the mockups' text characters stand
+    for them;
+  - the spinner, one everywhere, in the look of the one in `ui-02`'s step list;
+  - an app with no name yet reads "Untitled app", on its shelf tile and in the builder's
+    header until the name card is answered;
+  - an app that cannot be opened: its tile in the shape of `ui-13`'s inline confirms, the
+    page at its address in the shape of the not-found page of `ui-20` scene 2; the reason
+    sentences are the worker's to write and list (§ 6 item 17).
+- A person not signed in who opens `/build/<key>` meets the sign-in card with the line
+  "Sign in to open this app."; after sign-in the address is tried again, and the app opens,
+  or the not-found page or the page with a reason shows. The likeliest arrival is an app's
+  owner whose sign-in lapsed, to whom not-found would read as the app being gone; every key
+  gets the same card, so it reveals nothing; the sign-in return already carries the path
+  back (§ 2 item 1). Not chosen: the not-found page.
+
+Found while recording, and written as found:
+
+- The outline's color on the personal page. The recommendation named the darker teal of
+  `ui-13`'s arranging outline, `#0090a3`, not yet checked. Checked: it reaches 3.4 to 1 on
+  the page's paper `#f5f1e8`, and falls short on the two tinted app panels of `ui-17` (2.9)
+  and cannot be vouched for on a picture background. The spec therefore gives the bar, 3
+  to 1 against what the outline sits on, and leaves the color to the build as a listed
+  choice.
+- The card at an app's address: recorded as standing alone with Sign in its one button,
+  there being nothing to go back to and no app to continue with. These two details were
+  filled in by the session, not asked of the user.
+
+Appendix B item 5 is ruled in full with this entry.
+
+### To apply
+
+- `builder/ui-spec.md`: § 1's header paragraph; § 3 item 9; § 4 item 3 point 3; § 4 item 4
+  point 1; Appendix B's opening paragraph and item 5, the rows for the header and § 1
+  items 2, 13 and 20 and § 7 item 6, six entries of the list built from the words, and the
+  rows for `ui-02` and `ui-04` — done 2026-11-22.
+- Data side, `notes/roadmap.md` C4, § 3 item 9's entry: the sign-in card at `/build/<key>`
+  for a person not signed in — done 2026-11-22.
+- `README.md`: the next action — done 2026-11-22.
+
+## 2026-11-22 (ninth) — Appendix B item 5, one more gap: the reason a file will not open is built from the words
+
+Found while recording the entry above. § 1 item 13 of `builder/ui-spec.md` has a file that
+is not a valid AppSpec refused with the reason shown in place wherever it was opened from:
+the "Open a file" entry of the builder's menu, the "Open a file" tile on the shelf, or the
+"Open it here" link on the opening card. No mockup draws the reason in any of the three
+places, and neither list under the § 7 table had it.
+
+Ruled by the user: built from the words, as the tile of a saved app that cannot be opened
+is: a sentence giving the reason, in place, the wording the worker's to write and list
+(§ 6 item 17).
+
+### To apply
+
+- `builder/ui-spec.md`: Appendix B's item 5, the rows for § 1 items 9 and 13, and the list
+  built from the words — done 2026-11-22.
+- Data side: none.
+
