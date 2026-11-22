@@ -56,11 +56,27 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-22 (eighth) — Appendix B item 7 ruled: dates and change history out of the tables
+
+The three tables carried 129 dates. Ruled: the dates and the account of how a drawing
+changed come out of the rows and of the paragraphs around the tables; the words "ruled"
+and "ruled as drawn", the pointers, and what a drawing replaced or was replaced by stay,
+without dates. Eight rows of the § 1 table, fourteen of the § 7 table and twenty-five of
+the mockups table were changed, with the opening paragraph and the two paragraphs
+between the tables. Item 6's row count was corrected with it, twenty-eight not
+twenty-six, in the spec, the decisions log and the entry below. Raised, not ruled: the
+ledger check wants a changed mockup's row changed, and a row now has nothing to say of a
+change that alters nothing it describes.
+
+Mockup rows: `ui-01` checked; `ui-03` checked; `ui-07` checked. No mockup changed. Data
+side: none. Details: `notes/decisions.md`, 2026-11-22 (eleventh). Next: whether Appendix B
+is settled, the user's call; then the six drawings owed.
+
 ### 2026-11-22 (seventh) — Appendix B item 6 ruled: the mockups table checked
 
-Each of the third table's twenty-six rows was read against the two tables above it and
-against its file's text. No file's verdict is wrong; fifteen rows stand and eleven are
-reworded: `ui-14` now opens with "replaced by `ui-17`"; `ui-06`'s chain gains `ui-12`;
+Each of the third table's twenty-eight rows was read against the two tables above it and
+against its file's text. No file's verdict is wrong; fifteen rows stand, two changed with
+their files' notes (`ui-11`, `ui-20`) and eleven are reworded: `ui-14` now opens with "replaced by `ui-17`"; `ui-06`'s chain gains `ui-12`;
 `ui-01` names `ui-09` for its card; seven current files gain the items the first two
 tables give them; `ui-02`'s row says its colors are an older set, the file left alone.
 Notes that called ruled things unruled were corrected in six files: `ui-11`, `ui-13`,

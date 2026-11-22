@@ -278,6 +278,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-22 (eighth) — Appendix B item 5 ruled: one line, no rows for §§ 2 to 6; the other gaps built from the words: the focus outline 2px with a 2px gap, one spinner after `ui-02`'s, "Untitled app" for an app with no name, the cannot-be-opened tile and page, the header while signing in; a person not signed in at an app's address meets the sign-in card
 - 2026-11-22 (ninth) — Appendix B item 5, one more gap: the reason a file will not open, shown where it was opened from, is built from the words
 - 2026-11-22 (tenth) — Appendix B item 6 ruled: no mockup's verdict is wrong; eleven rows of the mockups table reworded; `ui-02`'s older colors said in its row, the file left; notes in six mockups that called ruled things unruled corrected
+- 2026-11-22 (eleventh) — Appendix B item 7 ruled: dates and the account of how a drawing changed come out of the three tables and the paragraphs around them; verdict words, pointers and what replaced what stay, undated; item 6's row count corrected to twenty-eight
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -10490,11 +10491,11 @@ is: a sentence giving the reason, in place, the wording the worker's to write an
 
 Appendix B item 6 of `builder/ui-spec.md` asks whether the third table, one row per mockup
 file, gives each file's standing rightly: current, replaced or rejected, and for what. Each
-of the twenty-six rows (thirty files, the four in `looks/` sharing two rows) was read
+of the twenty-eight rows (thirty files, the four in `looks/` sharing two rows) was read
 against the two tables above it and against the file's own text; the mockups were not
 opened in a browser.
 
-Found: no file's verdict is wrong. Fifteen rows stand. Eleven needed rewording.
+Found: no file's verdict is wrong. Seventeen rows stand. Eleven needed rewording.
 
 - Three worded the verdict wrongly. `ui-14` opened with "current" and said only later that
   `ui-17` replaced it. `ui-06` gave screen 1's chain without `ui-12`. `ui-01` named `ui-04`
@@ -10537,5 +10538,71 @@ two "Assumed, not ruled" notes, being the same statement.
 - `mockups/`: notes in `ui-13`, `ui-15`, `ui-16`, `ui-19` and `ui-20`, and `ui-11`'s title
   — done 2026-11-22.
 - `notes/roadmap.md` C11: the line that called `ui-14` the landing — done 2026-11-22.
+- Data side: none.
+- `README.md`: the next action — done 2026-11-22.
+
+## 2026-11-22 (eleventh) — Appendix B item 7 ruled: dates and the account of how a drawing changed come out of the tables
+
+Appendix B item 7 of `builder/ui-spec.md` asks whether the dates and history in the table
+rows stay. Counted: 129 dates in the three tables, in 8 of the § 1 table's 22 rows, 14 of
+the § 7 table's 19 and 25 of the mockups table's 28. They were of three kinds: a date beside
+a verdict or a pointer ("ruled as drawn 2026-10-26"); the account of how a drawing changed
+("drawn 2026-10-28, reworked the same day", "since 2026-10-25 situations 6 and 7"); and what
+a drawing replaced, was replaced by or had rejected, which tells a builder what not to
+build from.
+
+The one earlier word on dates is the status log's of 2026-09-21: "Dated ruling tags stripped
+from the spec's items; the decisions log carries the dates." It answered whether dated tags
+belong inside the spec's items. *Would need extending*: it named the items, not the
+appendix's rows. So the question was put fresh, with three choices: take out the dates and
+the account of changes; take out the account and keep the dates on verdicts; leave the rows.
+
+Ruled by the user:
+
+- The dates and the account of how a drawing changed come out of the rows. The words
+  "ruled" and "ruled as drawn", the pointers to items, and what a drawing replaced, was
+  replaced by or had rejected stay, without dates.
+- The paragraphs around the tables are treated the same way.
+
+Nothing is lost by it: every date taken out has an entry of that day in this log, but for
+2026-10-21, the redraw of `ui-14` and `ui-15`, which is in `archive/status-log.md`.
+
+How the ruling was applied where a row needed more than a date removed:
+
+- A "since" line became a plain statement of what the file holds: `ui-13`'s row reads
+  "Seven situations", `ui-16`'s "phones 6 and 7", `ui-04`'s names the Opened-from knob.
+- A "moved into the wizard's header" line became where the switch is: `ui-14`'s row says
+  so; `ui-15`'s already gave § 7 item 2's header in every scene, and the line went.
+- `ui-23`'s row lost its account of two reworkings and opens with "current".
+- `ui-05`'s "step 2 reworded" became "its step 2 carries § 1 item 2's heading and hint".
+- `ui-02`'s line that the deployed-address line was taken out went; the § 1 table's row
+  for item 11 still lists that line as replaced.
+- `ui-11`'s clause that its title no longer says "drafts" went. `ui-20`'s clause on its
+  note stays without its date, being a statement of what the note says.
+- The paragraph above the § 7 table lost which drawing was ruled last.
+
+Recorded with it:
+
+- When the question was put the paragraphs were said to carry dates on four lines. The
+  appendix's opening paragraph carried two more; they came out under the same ruling. Its
+  last sentence now says the tables carry no dates.
+- The checklist keeps its "Ruled" dates and the heading its date, as the items of the
+  spec's other sections do. Not asked, not changed.
+- Item 6's count was wrong: the mockups table has twenty-eight rows, not twenty-six.
+  Fifteen were left as they stood, eleven were reworded, and the rows of `ui-11` and
+  `ui-20` changed with their files. Corrected, by the user's word, in the checklist's item
+  6, in the entry above (twenty-eight read; seventeen found standing, two of which then
+  changed) and in the status log.
+
+Raised, not ruled: `scripts/check-mockup-ledger.sh` fails when a mockup changes and its row
+does not. Item 6 met that with a clause in the rows of `ui-11` and `ui-20` saying a note
+had changed. With the account of changes out of the rows, a change to a mockup that
+alters nothing its row says has no true thing to add. The script is not changed.
+
+### To apply
+
+- `builder/ui-spec.md`: Appendix B's opening paragraph, items 6 and 7 of its checklist, the
+  three tables and the two paragraphs between them — done 2026-11-22.
+- `mockups/`: none.
 - Data side: none.
 - `README.md`: the next action — done 2026-11-22.
