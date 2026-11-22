@@ -268,6 +268,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-21 (fifth) — Appendix B of the UI spec: its seven-item checklist accepted; no item ruled yet
 - 2026-11-21 (sixth) — Appendix B item 1 ruled: of the § 1 table's twenty-two rows fourteen stand and eight are changed (the header's, items 9, 10, 11, 12, 15, 17 and 21); § 1 items 1, 9 and 10 corrected to match
 - 2026-11-21 (seventh) — Appendix B item 2 ruled: of the § 7 table's nineteen rows eight stand and eleven are changed (items 1, 3, 5, 6, 7, 10, 12, 14, 15, 17 and 18); case 4 of `ui-19` ruled as drawn; a wrong pointer in `ui-21`'s note fixed
+- 2026-11-22 — Appendix B item 3 ruled: of twenty-eight things not drawn, six are drawn before they are built and twenty-two are built from the spec's words; three more have nothing to draw; three table entries corrected
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -10018,3 +10019,74 @@ again from the pane", the app running meanwhile (2026-10-12, item 9 point 5); th
 (C11, the versions paragraph) with it. No new ruling.
 
 No data side. One mockup changed, `ui-21`, a note's words only.
+
+## 2026-11-22 — Appendix B item 3 ruled: the things not drawn, six drawn first and twenty-two built from the words
+
+Appendix B item 3 of `builder/ui-spec.md` asks, of every screen or part the tables call not
+drawn, whether it is drawn before it is built or built from the spec's words. Thirty-one were
+gathered, from the two tables and from the text of §§ 1 and 7, and each was looked for in the
+mockup files. Three have nothing to draw: undo, of which the first version has none (§ 1 item
+19); the arrangement records (§ 7 item 7); and the public page's DID address and its redirect
+(§ 7 item 4 point 1), which only the item's text mentions. The other twenty-eight are still
+not drawn.
+
+The user was given a recommendation for each and ruled "all as recommended".
+
+Drawn, and ruled as drawn, before it is built, six:
+
+1. The finished card (§ 1 item 7), both states. Its sentences and its three button labels
+   were never ruled.
+2. The generate dialog running, done, and for a person not signed in (§ 1 item 11): "On your
+   dashboard" with its link, and the line saying new data types will not be published.
+   `mockups/ui-02-incomplete.html` draws the dialog as it stood before 2026-10-09: a choice
+   of three things to produce, no permission step among the running steps, and a done state
+   that gives the address alone and names "the gallery". `ui-22-library-contents.html` scene
+   4 draws the ruled dialog asking, and nothing draws it running or done.
+3. Moving a component tile by taps on a phone (§ 1 item 12). The spec says taps can do it,
+   not how.
+4. The data type's form (§ 1 item 17). `ui-19-pane-errors.html` scene 5 sketches a name,
+   three fields and the private switch as the setting for one line; the editing controls,
+   the network lexicon and the delete × were never drawn or ruled.
+5. Where a person chooses the page's background (§ 7 item 7 point 6). Nothing says where the
+   control sits or what it offers.
+6. The panes in rows and columns on the dashboard and the public page (§ 7 item 3 point 5,
+   item 4 point 5), once roadmap C9 is specified.
+
+Built from the spec's words, twenty-two: the menu under the handle; the ☰ menu open, with
+"Edit as text" and save to PDS disabled for a person not signed in; the advanced panel; the
+replace confirm; "Changed elsewhere" with Reload and Overwrite; "Saved in this browser"; the
+address on the shelf tile; the notice at a first new data type for a person not signed in;
+the Inlay list's "show incompatible" toggle; the sentence under a name already in use; an
+app opened alone at desktop width; the question on leaving arrange mode with changes not
+saved; the first-time notice at the first opening of arrange mode; the line about the
+server's old copy with its waiting button; the generated app's own notice that its private
+features are unavailable; the second line under the private switch for a person not signed
+in; the shelf shrunk to a strip; case 8 of the pane errors; the pane that cannot run on a
+phone; the generate dialog for an app already listed; the shelf tile's "Listed in the
+library" line and "Remove listing" link; and the change from the example app back to the
+person's own workspace when the builder's tour ends. Each has its words in the spec or
+reuses a shape already drawn. One is owed words first: the notice at a first new data type
+has neither its sentences nor its notice element ruled.
+
+The list stands in Appendix B under the § 7 table, and the checklist's item 3 is marked
+ruled.
+
+Three table entries the check found wrong were corrected, as the user was told they would be:
+
+- The header's row said only the "Edit as text" entry of the ☰ menu was not drawn. The menu
+  is drawn open nowhere; `ui-04` and `ui-23` show its button alone.
+- The row for § 1 item 11 named `ui-02` for the dialog asking, running and done. It now
+  names `ui-22` scene 4 for the dialog asking, lists `ui-02`'s asking state as replaced
+  (§ 7 item 6 point 6, 2026-10-09) and calls its running and done states an earlier form.
+  The things not drawn move from the "Replaced" column to the row's "Not drawn". The row for
+  `ui-02` in the mockups table is corrected with it.
+- The row for § 1 item 15 said the Inlay component list was not drawn. `ui-09` scenario B
+  shows five Inlay components as tiles under the built-in kinds; what is not drawn is the
+  ruled list, the compatible components first and the rest behind the toggle.
+
+The paragraph above the § 7 table no longer reads "No new drawing is wanted".
+
+Appendix B item 6, the check of every file's standing, is still open; whether `ui-02`'s
+running and done states count as replaced is that item's question.
+
+No data side, no mockup changed.

@@ -3448,7 +3448,8 @@ _not discussed_ unless marked.
 ## Appendix B. Where each screen is drawn — `in progress` (scope list accepted 2026-11-21)
 
 One row per item of § 1, giving the mockup that is current for it and the place on that page.
-A mockup named as replaced is kept for the record and is not to be built from. The second table
+A mockup named as replaced is kept for the record and is not to be built from. What a row lists
+as not drawn is ruled in the list under the § 7 table. The second table
 reads the other way: each file in `mockups/`, what it holds, and what stands. That third table is
 the single ledger of each mockup's standing, in place of folders by standing, since a verdict is
 per scene and the logs link the paths; a mockup is not renamed without discussion (2026-10-25).
@@ -3469,7 +3470,9 @@ _not discussed_ unless marked.
    are changed, those of items 1, 3, 5, 6, 7, 10, 12, 14, 15, 17 and 18; case 4 of
    `ui-19-pane-errors.html` is ruled as drawn with them.
 3. Things not drawn: every screen or part the tables call not drawn, each either drawn before
-   it is built or built from the spec's words.
+   it is built or built from the spec's words. Ruled 2026-11-22: of twenty-eight, six are
+   drawn first and twenty-two are built from the words, as the list under the § 7 table gives
+   them; three more have nothing to draw.
 4. Drawings not yet ruled as drawn: each ruled as drawn or sent back.
 5. §§ 2 to 6: whether their items get rows of their own, or a line saying their drawings are
    found through the § 1 and § 7 rows.
@@ -3478,7 +3481,7 @@ _not discussed_ unless marked.
 
 | § 1 item | Current drawing | Where on the page | Replaced |
 |---|---|---|---|
-| Across every screen: the header | `ui-04-layout-d.html`; `ui-08-landing-tour.html` for the not-signed-in header; `ui-11-notices.html` for the saved mark; `ui-23-builder-tour.html` for the "?" menu | the header of each; `ui-23` at `#rest`. Not drawn: the menu under the handle with Sign out (§ 2 item 1); the menu's "Edit as text" entry (item 8) | `ui-01`'s header |
+| Across every screen: the header | `ui-04-layout-d.html`; `ui-08-landing-tour.html` for the not-signed-in header; `ui-11-notices.html` for the saved mark; `ui-23-builder-tour.html` for the "?" menu | the header of each; `ui-23` at `#rest`. Not drawn: the menu under the handle with Sign out (§ 2 item 1); the ☰ menu open, a button alone in `ui-04` and `ui-23`, with its four entries, "Edit as text" (item 8) among them | `ui-01`'s header |
 | 1 Landing | `ui-17-tour-owner-header.html` (ruled 2026-10-23 under § 7 item 2, replacing `ui-14`; the strip's place and color ruled 2026-10-24, item 1 point 10) | scenes 1 to 9 (`#s1` to `#s9`), moved by arrows; scene 9 is the opening card with its two doors, the text card and the two sign-in cards behind them; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
 | 2 Sign-in | `ui-17-tour-owner-header.html` for the two cards; `ui-08-landing-tour.html` for the rest | `ui-17` scene 9, the two sign-in cards behind the doors; `ui-08` scene 9, `#signin`: `-back` for the returning visitor, `-2` to `-4` for the failures; scenes 10 and 11 (`#framing`, `#namekind`) after Continue; scene 12 (`#savedapp`) for the returning visitor's Continue | `ui-08` scene 9's card as the one card; `-skip`, the no-answer path; `ui-09` scenario G frames scene 9; step 2 of `ui-05` and `ui-06` reworded to match |
 | 3 The gallery, now arrange mode | `ui-13-dashboard-modes.html`, form A (see § 7 item 6) | situations 2, 4 and 5 | `ui-06` screen 3 and its Paths section; `ui-05` wireframe D2 |
@@ -3489,11 +3492,11 @@ _not discussed_ unless marked.
 | 8 The advanced panel | not drawn; opens over the workspace as the incomplete list does | | |
 | 9 Export and open a file | `ui-17-tour-owner-header.html` for the opening card's link; `ui-13-dashboard-modes.html` for the shelf's tile; `ui-08-landing-tour.html` for what follows the link | `ui-17` scene 9, the fine print's "Open it here"; `ui-13` form A, the "Open a file" tile after New app on the shelf; `ui-08` `#signin-back`, the sign-in card as the returning-visitor state over the file's app. Not drawn: the replace confirm | `ui-08`'s "Open it" link at `#question` |
 | 10 Save to PDS | `ui-11-notices.html` for the saved mark | scenario C steps 1 to 3, the mark reading "Saved", "Unable to save" and "Saving…"; scenario D step 2, the popover with the reason and Retry. Not drawn: "Changed elsewhere" with Reload and Overwrite; "Saved in this browser" | |
-| 11 After Generate | `ui-02-incomplete.html`; `ui-22-library-contents.html` for the dialog asking with its extras | `ui-02`, the Gate knob set to ready: the generate dialog asking, running with steps, and done with the address; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only. `ui-22` scene 4, `#s4`: the description and the author, the three extras, the picture choice under the listing, the list of what will happen | the finished card's and the shelf tile's link and "On your dashboard" are undrawn (2026-10-09); the notice at a first new data type for a person not signed in, and the dialog's line about unpublished types, are undrawn (§ 6 item 15, 2026-11-17) |
+| 11 After Generate | `ui-22-library-contents.html` for the dialog asking; `ui-02-incomplete.html` for the rest | `ui-22` scene 4, `#s4`: the description and the author, the three extras, the picture choice under the listing, the list of what will happen. `ui-02`, the Gate knob set to ready: the dialog running with steps and done with the address, both in an earlier form, without the permission step and without "On your dashboard"; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only. Not drawn: the dialog running and done as ruled, with "On your dashboard" and its link; the address on the shelf tile; the notice at a first new data type for a person not signed in, and the dialog's line about unpublished types (§ 6 item 15, 2026-11-17) | `ui-02`'s dialog asking, a choice of three things to produce (§ 7 item 6 point 6, 2026-10-09) |
 | 12 Narrow screens | `ui-10-narrow.html`; `ui-24-builder-responsive.html` for the same accordion below 1024px; `ui-26-phone-slot-controls.html` for a slot's buttons | `ui-10` phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel; `ui-24` below 1024px: the same accordion, the phone card carrying the desktop card's buttons; `ui-26` phone B: a slot's × and small "+ row" shown when the slot is tapped. Not drawn: moving a component tile by taps | `ui-10` phones 1, 3 and 4, the rejected options; `ui-26` phone A; the old builder's accordion |
 | 13 Errors and edge states | `ui-11-notices.html` | scenarios A and B (the engine and a search failing in the card, the chosen steps marked) and C (the network gone, an unexpected failure); scenario D is the rejected header-mark-alone form | |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
-| 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04`. Not drawn: the Inlay component list with its "show incompatible" toggle (§ 2 item 4); the sentence under a name already in use (§ 2 item 5) | |
+| 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04`. Not drawn: the Inlay components as the ruled list, the compatible ones first and the rest behind the "show incompatible" toggle (§ 2 item 4), scenario B showing five as tiles under the built-in kinds; the sentence under a name already in use (§ 2 item 5) | |
 | 16 The two workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
 | 17 Changing an earlier answer | `ui-04-layout-d.html` | the Workflow knob set to paused: clicking an item shows its lines, and the × shows on hover (item 18); the inline form is drawn under the manual setting. Not drawn: the data type's form, but for the line under its private switch in `ui-19-pane-errors.html` scene 5 | `ui-01`'s paused mode |
 | 18 Deleting an item | `ui-04-layout-d.html` | in paused or manual: the × on hover on every card, tile and tab but the first answer; the inline confirm naming what is left; the mark and hover text on a dangling item; a reset button in the knobs. The gate's side: `ui-02-incomplete.html` (item 6) | |
@@ -3501,9 +3504,9 @@ _not discussed_ unless marked.
 | 20 Theme | `ui-04-layout-d.html` | the page's own styles are the reference look | |
 | 21 The notice elements | `ui-11-notices.html`; `ui-15-library.html` for the first-time notice (ruled 2026-10-11); `ui-23-builder-tour.html` for the builder's welcome notice; `ui-17-tour-owner-header.html` and `ui-23` for the tour | `ui-11`, the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are; `ui-15` scene 3 (`#b3`) for the first-time notice, and `ui-23` `#after` for its fullest case, the builder's welcome notice (§ 2 item 11); the tour in `ui-17` scenes 1 to 9 and `ui-23` scenes 1 to 13 | |
 
-One row per item of § 7, the personal page. No new drawing is wanted: every item's drawing is
-ruled as drawn, item 19's on 2026-10-30 and item 15's redrawn case 4 the last (2026-11-21);
-what a row lists as not drawn is the checklist's item 3; the builder's header in `ui-04` carries the way back
+One row per item of § 7, the personal page. Every drawing a row names is ruled as drawn,
+item 19's on 2026-10-30 and item 15's redrawn case 4 the last (2026-11-21); what a row lists
+as not drawn is ruled in the list under the table; the builder's header in `ui-04` carries the way back
 to the page (item 1 point 3, ruled 2026-09-29), `ui-06` and `ui-08` still lack it, and the
 arrangement switch and its status line belong in the page's wizard header (item 2, 2026-10-18),
 drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
@@ -3530,10 +3533,54 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | 18 A first-time tour of the builder | `ui-23-builder-tour.html` (drawn 2026-10-28, reworked the same day and 2026-10-29, ruled as drawn 2026-10-29) | scenes 1 to 13 (`#s1` to `#s13`), moved by arrows, over layout D with the example grocery app as the ground, the App Preview a phone: scene 1 a welcome with nothing lit; scene 6 the dotted lines from the requirements to the data; scene 10 the lit arrows from the data to the components; scene 11 the Item list tile flying into the phone and the app running; "Skip tour" at the top right; `#after` the welcome notice with "‹ Back to tour", `#rest` the workspace with the "?" menu. Not drawn: the change from the example app back to the person's own workspace at Finish or Skip | `ui-08` scenes 1 to 8, the old tour of the workspace, the starting point |
 | 19 Breakpoints | `ui-24-builder-responsive.html` and `ui-25-page-responsive.html` (drawn and ruled as drawn 2026-10-30) | the builder, and the personal page with its Dashboard / Public page switch working, each as one page with one media query at 1024px: layout D or the ruled phone accordion; mockup 13's dashboard and mockup 20's public page, or mockup 16's phone column; resize the window to see the switch | |
 
+What the two tables list as not drawn, ruled 2026-11-22 (the checklist's item 3). Drawn and
+ruled as drawn before it is built:
+
+- the finished card in both its states, its sentences and button labels with it (§ 1 item 7);
+- the generate dialog running, done with "On your dashboard" and its link, and for a person
+  not signed in with the line about unpublished types (§ 1 item 11), in the form of `ui-22`
+  scene 4;
+- moving a component tile by taps (§ 1 item 12);
+- the data type's form (§ 1 item 17), of which `ui-19` scene 5 is a sketch;
+- where a person chooses the page's background (§ 7 item 7 point 6);
+- the panes in rows and columns on the dashboard and the public page (§ 7 item 3 point 5,
+  item 4 point 5), once roadmap C9 is specified.
+
+Built from the spec's words, with no drawing:
+
+- the header: the menu under the handle (§ 2 item 1); the ☰ menu open, with "Edit as text"
+  and, for a person not signed in, save to PDS disabled with its reason;
+- the advanced panel (§ 1 item 8);
+- the replace confirm (§ 1 item 9), in the shape of `ui-13`'s inline confirms;
+- "Changed elsewhere" with Reload and Overwrite, in the popover of `ui-11` scenario D step 2,
+  and "Saved in this browser" (§ 1 item 10);
+- the address on the shelf tile, and the notice at a first new data type for a person not
+  signed in, its sentences and its notice element to be ruled in words first (§ 1 item 11);
+- the Inlay list with its "show incompatible" toggle, and the sentence under a name already
+  in use (§ 1 item 15);
+- an app opened alone at desktop width (§ 7 item 3 point 3), after `ui-16` phone 4;
+- the question asked on leaving arrange mode with changes not saved (§ 7 item 6 point 5);
+- the first-time notice at the first opening of arrange mode (§ 7 item 7 point 2), in the
+  form of `ui-15` scene 3;
+- the line about the server's old copy and the waiting button (§ 7 item 9 point 5), on the
+  note of `ui-13` situation 7;
+- the app's own notice that its private features are unavailable (§ 7 item 12), which the
+  generated app shows, not the wizard;
+- the shelf shrunk to a strip (§ 7 item 14 point 5);
+- the second line under the private switch for a person not signed in (§ 7 item 15 case 7);
+  case 8, in the shape of the cases drawn; the pane that cannot run on a phone;
+- the generate dialog for an app already listed, and the shelf tile's "Listed in the
+  library" line and "Remove listing" link with its confirm (§ 7 item 17 point 1);
+- the change from the example app back to the person's own workspace when the tour ends
+  (§ 7 item 18).
+
+Nothing to draw: undo (§ 1 item 19); the arrangement records (§ 7 item 7); the DID's address
+and its redirect (§ 7 item 4 point 1).
+
 | Mockup | What it holds | What stands |
 |---|---|---|
 | `ui-01-dialog-columns.html` | five columns, the dialog card, Generate, the header; paused and manual modes | replaced by `ui-04`, the layout and the paused and manual modes |
-| `ui-02-incomplete.html` | the incomplete marks and counts, the Generate modal, an empty column, a dangling component; the generate dialog in its three states, Update and the breaking-change warning, download only when signed out | current (item 6; the dangling case, item 18; the generate dialog, item 11) |
+| `ui-02-incomplete.html` | the incomplete marks and counts, the Generate modal, an empty column, a dangling component; the generate dialog in its three states, Update and the breaking-change warning, download only when signed out | current (item 6; the dangling case, item 18; of item 11's generate dialog, Update, the breaking-change warning and download only when signed out); the dialog asking replaced by `ui-22` scene 4 (2026-10-09); the dialog running and done an earlier form, to be drawn again before they are built (2026-11-22) |
 | `ui-03-wireframes.html` | layouts A to D: text on the left, a diagram on the right | D chosen and drawn as `ui-04`; A to C rejected |
 | `ui-04-layout-d.html` | layout D as a working page; deleting any item; since 2026-10-25 the Opened-from knob: the builder opened on a copy of someone else's document, the "Made from" header mark and its popover, which closes on an outside click since 2026-10-26 | current (items 4, 14, 16, 17, 18, 20; the header; § 7 item 11); the three contrast tokens at § 4 item 4 point 3's values since 2026-11-09 |
 | `ui-05-landing-login.html` | landing and sign-in wireframes A to D, from scratch | D2 chosen and drawn as `ui-06` screen 3; the rest replaced by `ui-08`; step 2 reworded 2026-09-21 |

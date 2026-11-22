@@ -10,13 +10,13 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-21._
+_Updated 2026-11-22._
 
-**Next action:** Appendix B of `builder/ui-spec.md`: items 1 and 2 of its
-seven ruled; item 3, the things not drawn, not yet put. Then the spec's stale
+**Next action:** Appendix B of `builder/ui-spec.md`: items 1 to 3 of its
+seven ruled; item 4, the drawings not yet ruled as drawn, not yet put. Six drawings are owed
+(the list under its § 7 table). Then the spec's stale
 "Where we are" paragraph, its checklist to be agreed first. Then the user picks between
-roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The test against real servers
-ran 2026-11-21 and no longer blocks tasks (`notes/decisions.md`, that date). The flow doc and
+roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow doc and
 schema lag § 3's rulings by design (roadmap C4's data-side list).
 
 It waits on the user for those; nothing else blocks it: the decisions queue is empty; *Needs your eye* and *To look at*

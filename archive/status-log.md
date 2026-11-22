@@ -56,6 +56,40 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-22 — Appendix B item 3 ruled: the things not drawn
+
+Appendix B item 3 of `builder/ui-spec.md`: thirty-one things the spec calls not drawn were
+gathered from the two tables and the text of §§ 1 and 7, and each was looked for in the
+mockup files. Three have nothing to draw. The other twenty-eight are still not drawn, and the
+user ruled them "all as recommended": six are drawn and ruled as drawn before they are built
+(the finished card; the generate dialog running, done and for a person not signed in; moving
+a component tile by taps; the data type's form; where a person chooses the page's
+background; the panes in rows and columns, once roadmap C9 is specified), and twenty-two are
+built from the spec's words. The list stands in Appendix B under the § 7 table.
+
+Three table entries the check found wrong were corrected. The ☰ menu is drawn open nowhere,
+not only its "Edit as text" entry. `ui-02` draws the generate dialog as it stood before
+2026-10-09, so the row for § 1 item 11 now names `ui-22` scene 4 for the dialog asking and
+calls `ui-02`'s running and done states an earlier form; the row for `ui-02` in the mockups
+table says the same. `ui-09` scenario B shows five Inlay components as tiles, not the ruled
+list.
+
+Said along the way and corrected: the user was first told the Inlay list "itself is drawn" in
+`ui-09`. It shows tiles under the built-in kinds; the ruled list, compatible components
+first and the rest behind the toggle, is not drawn. The ruling to build it from the words
+stands.
+
+Left open: whether `ui-02`'s running and done states count as replaced is Appendix B item
+6's question. The notice at a first new data type for a person not signed in is owed its
+sentences and its notice element before it is built. The README's sentence on the
+2026-11-21 test against real servers was dropped for the word ceiling; the decisions log
+holds it.
+
+Mockup rows: `ui-22` checked.
+
+No data side, no mockup changed. Details: `notes/decisions.md`, 2026-11-22. Next: Appendix B
+item 4, the drawings not yet ruled as drawn, not yet put.
+
 ### 2026-11-21 (fourth) — Appendix B item 2 ruled; case 4 of `ui-19` ruled as drawn
 
 Appendix B item 2 of `builder/ui-spec.md`: each of the nineteen rows of the table for § 7,
