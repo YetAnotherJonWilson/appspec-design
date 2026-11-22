@@ -148,6 +148,7 @@
   .lblq { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
   .muted { color: var(--ink-3); font-size: 0.72rem; }
   .fine { font-size: 0.72rem; color: var(--ink-3); }
+  #shint { font-size: 0.85rem; color: var(--ink-2); }   /* ruled 2026-11-22: the sign-in card's look is mockup 17's, the line under the heading larger and brighter than fine print */
   .fine u { cursor: pointer; }
   .field { border: 1px solid var(--line-2); border-radius: 4px; padding: 0.4rem 0.6rem; background: var(--bg); color: var(--ink-3); position: relative; min-height: 96px; font-size: 0.95rem; }
   .field .ph { position: absolute; inset: 0.4rem 0.6rem; color: var(--ink-3); transition: opacity var(--t-fast); }
@@ -353,7 +354,7 @@
   6 Answers stay lit; the data, then the components, light again with their lines: “Requirements will help describe your data, and help select the right components.”
   7 Everything lit: “It will all come together in your working app. Your data, your app, you own it.”
   Then the picture dims and the opening question comes up in the center, placeholder rotating. Its fine print holds two links: "Sign in" to skip this (item 2) and, added 2026-09-23 for item 9, "Open it" for a person holding an exported AppSpec file, which skips the question and the two cards after sign-in and opens the sign-in card over the file's app, drawn here as the returning-visitor state.
-  9 Sign in (drawn 2026-09-21, item 2 of the UI spec): Next on the question swaps the card for the sign-in card in the same place and style, the cyan borders go (no region is lit at rest in the working page), the demo app's content leaves the picture, the answer just given sits in Answers marked as waiting, and the App Preview shows the new app at tablet width with only its own Log in button. The ← returns to the question. "Sign in to skip this" on the question, and the header's Sign in, open the same card with nothing in Answers (#signin-skip); after sign-in that person lands on the gallery (mockup 06, screen 3). The state buttons show the three failure cases: one sentence under the handle, the handle kept, ready to retry or continue without. Returning visitor (ruled 2026-09-22, the "returning visitor" button): a person who is not signed in and whose browser holds an app from an earlier visit sees no tour and no question; this card comes up at once over that app, nothing removed from the picture, the header naming the app, and the hint reads "Or continue without signing in, and keep working on the app saved in this browser." Continue opens the workspace on that app with no further cards (scene 12, Saved app); Sign in moves the app to the repo and opens the gallery with it as a tile. Open this page at #signin (or #signin-embed, screen only; add -skip for the no-answer path or -back for the returning visitor, then -2, -3 or -4 for a failure state) to land here; mockup 09's scenario G is this scene in a frame.
+  9 Sign in (drawn 2026-09-21, item 2 of the UI spec): Next on the question swaps the card for the sign-in card in the same place and style, the cyan borders go (no region is lit at rest in the working page), the demo app's content leaves the picture, the answer just given sits in Answers marked as waiting, and the App Preview shows the new app at tablet width with only its own Log in button. The ← returns to the question. "Sign in to skip this" on the question, and the header's Sign in, open the same card with nothing in Answers (#signin-skip); after sign-in that person lands on the gallery (mockup 06, screen 3). The state buttons show the three failure cases: one sentence under the handle, the handle kept, ready to retry or continue without. Returning visitor (ruled 2026-09-22, the "returning visitor" button): a person who is not signed in and whose browser holds an app from an earlier visit sees no tour and no question; this card comes up at once over that app, nothing removed from the picture, the header naming the app, and the hint reads "Or continue without signing in, and keep working on the app saved in this browser." Continue opens the workspace on that app with no further cards (scene 12, Saved app); Sign in moves the app to the repo and opens the gallery with it as a tile. Ruled 2026-11-22: this card has no ←, since this person saw no question to go back to; and wherever the builder stands behind a card in scenes 9 to 12, it is built as mockup 04 draws it, not as drawn here; the sign-in card's look is mockup 17's, and the line under its heading was redrawn here to match. Open this page at #signin (or #signin-embed, screen only; add -skip for the no-answer path or -back for the returning visitor, then -2, -3 or -4 for a failure state) to land here; mockup 09's scenario G is this scene in a frame.
   10 Framing and 11 Name and kind (drawn 2026-09-21): after "Continue without signing in", the two questions before any item, the same cards as mockup 09's scenario F, centered over the same workspace with the answer in Answers marked as kept in this browser; then the dialog card moves beside a region for the first real question. #framing and #namekind land here.</div>
 <div class="notes"><b>Ruled 2026-09-19: this replaces mockup 06's landing page.</b> The question sits over the muted workspace instead of the ring of example apps, and the header shows the tool name rather than an app. A person who arrives signed in never sees it and lands on the gallery (mockup 06, screen 3).</div>
 </section>
@@ -457,7 +458,7 @@ const STATES = [
   { h: 'alice.bsky.social', err: 'Something went wrong coming back from your PDS. Try again, or continue without signing in.' },
 ];
 const STATE_NAMES = ['sign in', 'handle not found', 'approval refused', 'return failed'];
-let sst = 0, sskip = false, sret = false;   // sskip: came by "Sign in to skip this", no answer given; sret: returning visitor with an app kept in the browser
+let sst = 0, sskip = false, sret = false, sfile = false;   // sskip: came by "Sign in to skip this", no answer given; sret: returning visitor with an app kept in the browser; sfile: came by "Open it" with a file
 const HINT = "Or continue without signing in, and your app is saved locally in this browser's storage.";
 const HINT_RET = "Or continue without signing in, and keep working on the app saved in this browser.";
 function signState(n) {
@@ -492,6 +493,7 @@ const SCENES = [
       at(GROW, () => { traces(true); reqLinks(true); arrows(true, true); }); phone.classList.add('zoom', 'glow'); plist.classList.add('glow'); phonePlay(900); } },
   { name: 'Question', dur: 0, run() { lit(ALL); at(GROW, () => { traces(true); reqLinks(true); arrows(true, false); }); veil.classList.add('in'); sheet.classList.add('in'); skip.classList.add('gone'); rotStart(); } },
   { name: 'Sign in', dur: 0, run() { lit([]); $('shint').textContent = sret ? HINT_RET : HINT;
+      $('sback').style.visibility = sret && !sfile ? 'hidden' : '';   // ruled 2026-11-22: no ← for the returning visitor, who saw no question
       if (sret) { screen.classList.add('returning'); setDev('mobile'); }   // the app kept in the browser stays in the picture
       else { screen.classList.add('signin'); screen.classList.toggle('noans', sskip); $('rq0').textContent = sskip ? 'Nothing yet.' : 'Nothing yet. Your answer becomes requirements once you sign in or continue.'; setDev('tablet'); }
       veil.classList.add('in'); $('sheet2').classList.add('in'); skip.classList.add('gone'); signState(sst); } },
@@ -524,10 +526,10 @@ function bar() {
   $('states').style.display = cur === SCENE_OF.signin ? '' : 'none';
 }
 STATE_NAMES.forEach((n, k) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = n; b.addEventListener('click', () => signState(k)); $('states').appendChild(b); });
-{ const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = 'returning visitor'; b.addEventListener('click', () => { sret = !sret; sskip = false; goto(SCENE_OF.signin, true); }); $('states').appendChild(b); }
+{ const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = 'returning visitor'; b.addEventListener('click', () => { sret = !sret; sskip = false; sfile = false; goto(SCENE_OF.signin, true); }); $('states').appendChild(b); }
 $('qnext').addEventListener('click', () => { sst = 0; sskip = false; sret = false; goto(SCENE_OF.signin); });
 $('qskip').addEventListener('click', () => { sst = 0; sskip = true; sret = false; goto(SCENE_OF.signin); });
-$('qopen').addEventListener('click', () => { sst = 0; sskip = false; sret = true; goto(SCENE_OF.signin); });   // "Open it" (item 9): the file's app takes the place of the saved app; the sign-in card comes up over it with the returning-visitor hint
+$('qopen').addEventListener('click', () => { sst = 0; sskip = false; sret = true; sfile = true; goto(SCENE_OF.signin); });   // "Open it" (item 9): the file's app takes the place of the saved app; the sign-in card comes up over it with the returning-visitor hint
 $('hsign').addEventListener('click', () => { sst = 0; sskip = true; sret = false; goto(SCENE_OF.signin); });
 $('scont').addEventListener('click', () => goto(sret ? SCENE_OF.savedapp : SCENE_OF.framing));
 $('fnext').addEventListener('click', () => goto(SCENE_OF.namekind));
@@ -541,7 +543,7 @@ skip.addEventListener('click', () => goto(SCENE_OF.signin - 1, true));
 /* #signin lands on scene 9; #signin-embed shows only the screen; -skip is the no-answer path, -back the returning visitor; a trailing -2, -3 or -4 picks a failure state */
 function fromHash() {
   const m = /^#(question|signin|framing|savedapp|namekind)(-embed)?(-skip|-back)?(?:-(\d))?$/.exec(location.hash); if (!m) return false;
-  document.body.classList.toggle('embed', !!m[2]); sskip = m[3] === '-skip'; sret = m[3] === '-back'; sst = m[4] ? +m[4] - 1 : 0; playing = false; $('playpause').textContent = 'Play';
+  document.body.classList.toggle('embed', !!m[2]); sskip = m[3] === '-skip'; sret = m[3] === '-back'; sfile = false; sst = m[4] ? +m[4] - 1 : 0; playing = false; $('playpause').textContent = 'Play';
   goto(SCENE_OF[m[1]], true); return true;
 }
 window.addEventListener('hashchange', fromHash);

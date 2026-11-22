@@ -269,6 +269,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-21 (sixth) — Appendix B item 1 ruled: of the § 1 table's twenty-two rows fourteen stand and eight are changed (the header's, items 9, 10, 11, 12, 15, 17 and 21); § 1 items 1, 9 and 10 corrected to match
 - 2026-11-21 (seventh) — Appendix B item 2 ruled: of the § 7 table's nineteen rows eight stand and eleven are changed (items 1, 3, 5, 6, 7, 10, 12, 14, 15, 17 and 18); case 4 of `ui-19` ruled as drawn; a wrong pointer in `ui-21`'s note fixed
 - 2026-11-22 — Appendix B item 3 ruled: of twenty-eight things not drawn, six are drawn before they are built and twenty-two are built from the spec's words; three more have nothing to draw; three table entries corrected
+- 2026-11-22 (later) — Appendix B item 4, the first of four: the returning visitor's sign-in card and the builder Continue opens ruled as drawn in `ui-08`, the ← taken off the card but kept after opening a file; the builder behind `ui-08`'s cards is built as `ui-04` draws it; behind a failed sign-in is whatever was behind the card before; the sign-in card's look is `ui-17`'s everywhere
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -10090,3 +10091,67 @@ Appendix B item 6, the check of every file's standing, is still open; whether `u
 running and done states count as replaced is that item's question.
 
 No data side, no mockup changed.
+
+## 2026-11-22 (later) — Appendix B item 4, the first of four: the returning visitor's sign-in ruled as drawn, without the ←; `ui-08`'s builder not built from
+
+Appendix B item 4 of `builder/ui-spec.md` asks, of every current drawing never ruled as
+drawn, whether it is ruled as drawn or sent back. Each current drawing was checked against
+this log. Every drawing of § 7 is ruled (item 2, 2026-11-21). Of § 1's, four were drawn after
+a ruling in words with no acceptance recorded: the returning visitor's sign-in in `ui-08`
+(2026-09-22); deleting an item in `ui-04` (2026-09-24); the component whose data type was
+deleted in `ui-02` (2026-09-24); and the generate dialog's Update button, breaking-change
+warning and download-only state in `ui-02` (2026-09-25). Counted as ruled already: a drawing
+the ruling was made on before the words "ruled as drawn" were in use (`ui-02`'s marks and
+modal, `ui-04`'s layout, `ui-09` scenarios A and B, `ui-10` phone 2, `ui-11`); and the three
+contrast values changed in six builder mockups on 2026-11-09, the option chosen that day
+reading "the mockups updated". The user did not object to either count.
+
+The first of the four, `mockups/ui-08-landing-tour.html` at `#signin-back` and `#savedapp`.
+The user asked whether the file is the current tour. It is the early one: its scenes 1 to 8
+are replaced, as the landing by `ui-17` and as the builder's tour by `ui-23`, and only its
+sign-in scenes, 9 to 12, are current. The user then found the sign-in card the same as
+`ui-17`'s but for what is behind it, and asked what was left to rule and whether the
+background should be checked against the newest drawing. What the scene adds to the card is
+the hint line, the builder behind the card with the saved app in it, and Continue opening
+the builder on that app with no question cards, all ruled in words 2026-09-22. The builder
+it draws is the old tour's simplified picture, with that tour's header, and does not match
+`ui-04`, the builder's current drawing; § 5 item 7 point 1 has a worker take the look from
+the drawing Appendix B names as current, which would have been this one.
+
+Ruled by the user:
+
+- The returning visitor's card and its hint line stand as drawn, and so does what Continue
+  opens.
+- The card has no ←. In the drawing it led back to the opening question, which this person
+  never saw.
+- Behind the card is the builder as `ui-04` draws it, muted, holding the saved app. `ui-08`'s
+  picture of the builder is not built from.
+- The same holds for `ui-08`'s other current scenes: where the builder stands behind a card,
+  it is built as `ui-04` draws it.
+
+Two more points, found while recording and ruled the same day. The user had been told the
+three failure messages have the builder behind them. `ui-08` draws them so, but a first-time
+visitor's sign-in card stands over the example page (`ui-17` scene 9, ruled as drawn), and
+§ 1 item 2 still said of that card that the answer "sits in Answers behind" it and "stays in
+Answers" through a failure, which was true of `ui-08` only.
+
+- Behind a failed sign-in is whatever was behind the card before it failed: the example page
+  for a first-time visitor, the builder for a returning one. The two sentences of § 1 item 2
+  now say the answer is held and shows in Answers when the builder opens.
+- A person who opened a file from the opening card meets the returning visitor's card (§ 1
+  item 9). That card keeps its ←, which leads back to the opening card.
+- The sign-in card's look is `ui-17`'s wherever it comes up, the line under the heading
+  larger and brighter than fine print, as § 1 item 2 already ruled for both cards. `ui-08`
+  drew that line small and dim, on the returning visitor's card too; it gives the words
+  only, and the line was redrawn there to match.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 2 (the app door's card, the failures, what follows, the
+  returning visitor) and item 9; Appendix B's item 4, the rows for § 1 items 2 and 9 and the
+  rows for `ui-08`, `ui-04` and `ui-17` — done 2026-11-22.
+- `mockups/ui-08-landing-tour.html`: the ← hidden on the returning visitor's card, kept where
+  the card follows the "Open it" link; the line under the heading larger and brighter; a line
+  in the scene's note — done 2026-11-22, checked
+  in headless Chrome.
+- No data side.

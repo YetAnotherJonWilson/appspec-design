@@ -89,7 +89,9 @@ an earlier visit. One card, in the place and style of the opening card, adapted 
 builder's login dialog; the two cards are drawn in scene 9 of
 `mockups/ui-17-tour-owner-header.html`, and the failure states and what follows in
 scene 9 of `mockups/ui-08-landing-tour.html`, with scenario G of mockup 09 framing the same
-scene. On both cards the line under the heading is larger and brighter than fine print.
+scene. On both cards the line under the heading is larger and brighter than fine print. The
+card's look is `ui-17`'s wherever it comes up; mockup 08 gives the words of the returning
+visitor's hint and of the failures (ruled 2026-11-22).
 
 The app door's card. Heading: "Sign in to save your app in your own repo." One-line hint:
 "Or continue without signing in, and your app is saved locally in this browser's storage." One
@@ -97,7 +99,8 @@ box, labeled "Your handle", since a handle is all sign-in needs; the PDS-address
 dropped. Under the box: "New to atproto? Make an account first." (cut to this 2026-10-03).
 Bottom row: a lone ← at the left, for rewording the opening answer
 before signing in, then "Continue without signing in" and Sign in. Nothing above the heading.
-The answer from the text card is not repeated on the card; it sits in Answers behind.
+The answer from the text card is not repeated on the card; it is held, and shows in Answers
+when the builder opens.
 "Continue without signing in" stays: potential users of the old builder liked it very much,
 and the app is then kept in the browser's local storage as the old builder does.
 
@@ -110,14 +113,17 @@ Behind the card, the example page stays, muted.
 The three failure cases: a handle that does not resolve, a refused approval
 on the PDS, and a failed return from the PDS each bring the same card back with one plain
 sentence under the box saying what went wrong, the handle still in the box, ready to retry or
-to continue without signing in; the answer stays in Answers (scene 9's states).
+to continue without signing in; the answer stays held. Behind the card is whatever was behind
+it before the failure: the example page, or for a returning visitor the builder (ruled
+2026-11-22). The sentences are drawn in mockup 08, scene 9's states.
 
 What follows. After sign-in through the app door the builder opens straight away, never
 through the dashboard (§ 7 item 1 point 2), and the framing question and the name-and-kind
 question (item 15) are asked first, as centered cards over the muted workspace, the held answer
 in Answers; then the dialog card moves beside a region for the first real question. "Continue
 without signing in" leads to the same two cards in the same place (scenes 10 and 11 of mockup
-08). After sign-in through the page door the dashboard opens in arrange mode with the library
+08; the builder behind them is built as `mockups/ui-04-layout-d.html` draws it, ruled
+2026-11-22). After sign-in through the page door the dashboard opens in arrange mode with the library
 open; after sign-in from the fine print or the header the dashboard opens, and the person opens
 their app from its tile (§ 7 item 1). Ruled 2026-10-09: the signed-in app-door path's two
 cards sit over the muted workspace as the other path's do, since the builder opens at once;
@@ -130,11 +136,14 @@ screen*).
 
 A returning visitor with an app in the browser. When a person who is not signed in arrives and
 the browser holds an app, the tour and the opening question are skipped: this card comes up at
-once over the muted workspace, with the saved app showing behind it in place of the empty
-notes. The hint reads, for this case, "Or continue without signing in, and keep working on
-the app saved in this browser." "Continue without signing in" opens the workspace on that app
-with no framing or name cards, since both were answered on the earlier visit. Sign in moves the
-app to the repo as below, and the dashboard opens with it among the person's apps.
+once over the muted workspace, with the saved app showing behind it. The hint reads, for this
+case, "Or continue without signing in, and keep working on the app saved in this browser."
+The card has no ←, since this person saw no question to go back to. "Continue without signing
+in" opens the workspace on that app with no framing or name cards, since both were answered on
+the earlier visit. Sign in moves the app to the repo as below, and the dashboard opens with it
+among the person's apps. Ruled as drawn 2026-11-22 in mockup 08, the card at `#signin-back`
+and what Continue opens at `#savedapp`, but for the builder itself, which is built as
+`mockups/ui-04-layout-d.html` draws it.
 
 When that person signs in later, the app kept in the browser is saved to the repo at once, with
 no warning, and the browser copy is cleared, the builder tour's "already shown" flag going with
@@ -271,7 +280,8 @@ shelf's tile after New app (item 3), for a signed-in person; and the opening car
 print, "Saved an app as a file? Open it here." (item 1), for a person arriving with a file. From
 the card the text card and the framing and name cards are skipped, since the file answers
 them, and the sign-in card (item 2) comes up over the file's app with the returning-visitor
-hint: keep working on this app in the browser, or sign in to save it to a repo. For a signed-in
+hint: keep working on this app in the browser, or sign in to save it to a repo. That card
+keeps its ←, which leads back to the opening card (ruled 2026-11-22). For a signed-in
 person the file opens as a new app in the repo, from any door, and is saved at once (item 10).
 For a person who continued without signing in the browser holds one app, so opening a file from
 the menu replaces it: an inline confirm says so and offers Export first. Rejected: export meaning the generated app, which is what the old builder's "Download
@@ -3473,7 +3483,14 @@ _not discussed_ unless marked.
    it is built or built from the spec's words. Ruled 2026-11-22: of twenty-eight, six are
    drawn first and twenty-two are built from the words, as the list under the § 7 table gives
    them; three more have nothing to draw.
-4. Drawings not yet ruled as drawn: each ruled as drawn or sent back.
+4. Drawings not yet ruled as drawn: each ruled as drawn or sent back. Four found, all of
+   § 1, in `ui-08`, `ui-04` and `ui-02`. The first ruled 2026-11-22: the returning visitor's
+   sign-in card and the builder Continue opens, as drawn in `ui-08` with the ← taken off;
+   wherever the builder stands behind a card in `ui-08` scenes 9 to 12 it is built as `ui-04`
+   draws it, and the sign-in card's look is `ui-17`'s everywhere. Three not yet ruled:
+   deleting an item in `ui-04` (§ 1 item 18); in `ui-02`, the component whose data type was
+   deleted (§ 1 items 6 and 18) and the generate dialog's Update button, breaking-change
+   warning and download-only state (§ 1 item 11).
 5. §§ 2 to 6: whether their items get rows of their own, or a line saying their drawings are
    found through the § 1 and § 7 rows.
 6. The mockups table, thirty files: each file's standing is right.
@@ -3483,14 +3500,14 @@ _not discussed_ unless marked.
 |---|---|---|---|
 | Across every screen: the header | `ui-04-layout-d.html`; `ui-08-landing-tour.html` for the not-signed-in header; `ui-11-notices.html` for the saved mark; `ui-23-builder-tour.html` for the "?" menu | the header of each; `ui-23` at `#rest`. Not drawn: the menu under the handle with Sign out (§ 2 item 1); the ☰ menu open, a button alone in `ui-04` and `ui-23`, with its four entries, "Edit as text" (item 8) among them | `ui-01`'s header |
 | 1 Landing | `ui-17-tour-owner-header.html` (ruled 2026-10-23 under § 7 item 2, replacing `ui-14`; the strip's place and color ruled 2026-10-24, item 1 point 10) | scenes 1 to 9 (`#s1` to `#s9`), moved by arrows; scene 9 is the opening card with its two doors, the text card and the two sign-in cards behind them; `#visitor` for the stranger's view | `ui-08` scenes 1 to 8 (the tour of the workspace); `ui-06` screen 1 (the ring of example apps); `ui-07` (the intro, version A); `ui-05` wireframes A to D |
-| 2 Sign-in | `ui-17-tour-owner-header.html` for the two cards; `ui-08-landing-tour.html` for the rest | `ui-17` scene 9, the two sign-in cards behind the doors; `ui-08` scene 9, `#signin`: `-back` for the returning visitor, `-2` to `-4` for the failures; scenes 10 and 11 (`#framing`, `#namekind`) after Continue; scene 12 (`#savedapp`) for the returning visitor's Continue | `ui-08` scene 9's card as the one card; `-skip`, the no-answer path; `ui-09` scenario G frames scene 9; step 2 of `ui-05` and `ui-06` reworded to match |
+| 2 Sign-in | `ui-17-tour-owner-header.html` for the two cards and the sign-in card's look wherever it comes up; `ui-08-landing-tour.html` for the words of the returning visitor's hint and of the failures, and for what follows; `ui-04-layout-d.html` for the builder behind `ui-08`'s cards (2026-11-22) | `ui-17` scene 9, the two sign-in cards behind the doors; `ui-08` scene 9, `#signin`: `-back` for the returning visitor, `-2` to `-4` for the failures, their sentences, the card standing over whatever was behind it before (2026-11-22); scenes 10 and 11 (`#framing`, `#namekind`) after Continue; scene 12 (`#savedapp`) for the returning visitor's Continue; `-back` and scene 12 ruled as drawn 2026-11-22, the card without a ← | `ui-08`'s picture of the builder in scenes 9 to 12; `ui-08` scene 9's card as the one card; `-skip`, the no-answer path; `ui-09` scenario G frames scene 9; step 2 of `ui-05` and `ui-06` reworded to match |
 | 3 The gallery, now arrange mode | `ui-13-dashboard-modes.html`, form A (see § 7 item 6) | situations 2, 4 and 5 | `ui-06` screen 3 and its Paths section; `ui-05` wireframe D2 |
 | 4 Workspace | `ui-04-layout-d.html` | the working page: columns, diagram, device toggle, lock, rows and columns of a view | `ui-03` layouts A to D (D chosen); `ui-01` five columns |
 | 5 The dialog card | `ui-09-question-cards.html` | scenarios A (one small card per step) and B (a wide card for a form) | `ui-01`'s card |
 | 6 The incomplete list | `ui-02-incomplete.html` | the marks, the counts, the Generate modal, an empty column; a component whose data type was deleted (item 18) in the Components column and the modal | |
 | 7 The finished card | not drawn | | |
 | 8 The advanced panel | not drawn; opens over the workspace as the incomplete list does | | |
-| 9 Export and open a file | `ui-17-tour-owner-header.html` for the opening card's link; `ui-13-dashboard-modes.html` for the shelf's tile; `ui-08-landing-tour.html` for what follows the link | `ui-17` scene 9, the fine print's "Open it here"; `ui-13` form A, the "Open a file" tile after New app on the shelf; `ui-08` `#signin-back`, the sign-in card as the returning-visitor state over the file's app. Not drawn: the replace confirm | `ui-08`'s "Open it" link at `#question` |
+| 9 Export and open a file | `ui-17-tour-owner-header.html` for the opening card's link; `ui-13-dashboard-modes.html` for the shelf's tile; `ui-08-landing-tour.html` for what follows the link | `ui-17` scene 9, the fine print's "Open it here"; `ui-13` form A, the "Open a file" tile after New app on the shelf; `ui-08` `#signin-back`, the sign-in card as the returning-visitor state over the file's app, drawn there without the ← this card keeps (2026-11-22). Not drawn: the replace confirm | `ui-08`'s "Open it" link at `#question` |
 | 10 Save to PDS | `ui-11-notices.html` for the saved mark | scenario C steps 1 to 3, the mark reading "Saved", "Unable to save" and "Saving…"; scenario D step 2, the popover with the reason and Retry. Not drawn: "Changed elsewhere" with Reload and Overwrite; "Saved in this browser" | |
 | 11 After Generate | `ui-22-library-contents.html` for the dialog asking; `ui-02-incomplete.html` for the rest | `ui-22` scene 4, `#s4`: the description and the author, the three extras, the picture choice under the listing, the list of what will happen. `ui-02`, the Gate knob set to ready: the dialog running with steps and done with the address, both in an earlier form, without the permission step and without "On your dashboard"; the Deployed-before knob for Update and the breaking-change warning; the Signed-in knob for download only. Not drawn: the dialog running and done as ruled, with "On your dashboard" and its link; the address on the shelf tile; the notice at a first new data type for a person not signed in, and the dialog's line about unpublished types (§ 6 item 15, 2026-11-17) | `ui-02`'s dialog asking, a choice of three things to produce (§ 7 item 6 point 6, 2026-10-09) |
 | 12 Narrow screens | `ui-10-narrow.html`; `ui-24-builder-responsive.html` for the same accordion below 1024px; `ui-26-phone-slot-controls.html` for a slot's buttons | `ui-10` phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel; `ui-24` below 1024px: the same accordion, the phone card carrying the desktop card's buttons; `ui-26` phone B: a slot's × and small "+ row" shown when the slot is tapped. Not drawn: moving a component tile by taps | `ui-10` phones 1, 3 and 4, the rejected options; `ui-26` phone A; the old builder's accordion |
@@ -3582,11 +3599,11 @@ and its redirect (§ 7 item 4 point 1).
 | `ui-01-dialog-columns.html` | five columns, the dialog card, Generate, the header; paused and manual modes | replaced by `ui-04`, the layout and the paused and manual modes |
 | `ui-02-incomplete.html` | the incomplete marks and counts, the Generate modal, an empty column, a dangling component; the generate dialog in its three states, Update and the breaking-change warning, download only when signed out | current (item 6; the dangling case, item 18; of item 11's generate dialog, Update, the breaking-change warning and download only when signed out); the dialog asking replaced by `ui-22` scene 4 (2026-10-09); the dialog running and done an earlier form, to be drawn again before they are built (2026-11-22) |
 | `ui-03-wireframes.html` | layouts A to D: text on the left, a diagram on the right | D chosen and drawn as `ui-04`; A to C rejected |
-| `ui-04-layout-d.html` | layout D as a working page; deleting any item; since 2026-10-25 the Opened-from knob: the builder opened on a copy of someone else's document, the "Made from" header mark and its popover, which closes on an outside click since 2026-10-26 | current (items 4, 14, 16, 17, 18, 20; the header; § 7 item 11); the three contrast tokens at § 4 item 4 point 3's values since 2026-11-09 |
+| `ui-04-layout-d.html` | layout D as a working page; deleting any item; since 2026-10-25 the Opened-from knob: the builder opened on a copy of someone else's document, the "Made from" header mark and its popover, which closes on an outside click since 2026-10-26 | current (items 4, 14, 16, 17, 18, 20; the header; § 7 item 11; the builder behind `ui-08`'s cards, § 1 item 2, 2026-11-22); the three contrast tokens at § 4 item 4 point 3's values since 2026-11-09 |
 | `ui-05-landing-login.html` | landing and sign-in wireframes A to D, from scratch | D2 chosen and drawn as `ui-06` screen 3; the rest replaced by `ui-08`; step 2 reworded 2026-09-21 |
 | `ui-06-landing.html` | the opening question ringed by example apps; step 2; the gallery | replaced throughout: screen 1 by `ui-08`, then `ui-14`, then `ui-17`; screen 3 and the Paths section by `ui-13` form A (item 3, 2026-10-09) |
 | `ui-07-landing-intro.html` | a self-playing intro, version A | replaced by `ui-08` (version B) |
-| `ui-08-landing-tour.html` | the tour, the opening question, the sign-in card and its states, the two questions after Continue, the saved app | scenes 1 to 8 replaced as the landing by `ui-12` (2026-09-28) and the starting point for the builder's own first-time tour, § 7 item 18, drawn in `ui-23` in their lit-region form (2026-10-28); scenes 9 to 12 current (§ 1 items 2 and 9) |
+| `ui-08-landing-tour.html` | the tour, the opening question, the sign-in card and its states, the two questions after Continue, the saved app | scenes 1 to 8 replaced as the landing by `ui-12` (2026-09-28) and the starting point for the builder's own first-time tour, § 7 item 18, drawn in `ui-23` in their lit-region form (2026-10-28); scenes 9 to 12 current (§ 1 items 2 and 9), of the sign-in card its words only, the look being `ui-17`'s and the line under the heading redrawn to match 2026-11-22; the returning visitor's card and scene 12 ruled as drawn 2026-11-22, the ← taken off that card the same day; the builder drawn behind them is not built from, `ui-04` being its drawing |
 | `ui-09-question-cards.html` | scenarios A to G: the card runs, the four controls, the return from sign-in, the sign-in card framed | current (items 5, 15); G points at `ui-08`; the three contrast tokens at § 4 item 4 point 3's values since 2026-11-09 |
 | `ui-10-narrow.html` | four phones, one per option for how the diagram behaves on a phone; the device-toggle side question as a knob | phone 2 current (item 12); phones 1, 3 and 4 rejected; the three contrast tokens at § 4 item 4 point 3's values since 2026-11-09 |
 | `ui-11-notices.html` | the two new notice elements of item 21 in the situations of item 13 (the saved mark's popover closes on an outside click since 2026-10-26): the card in place with the engine failing (A) and a search failing (B), the banner for the network gone and an unexpected failure (C), and the header mark alone as the alternative for the network case (D); the saved mark of item 10 drawn as far as these scenes need | current (items 10, 13, 21; the header's saved mark); A step 3, B step 2, D and the right-edge knob rejected, D step 2's popover standing for item 10; the three contrast tokens at § 4 item 4 point 3's values since 2026-11-09 |
@@ -3597,7 +3614,7 @@ and its redirect (§ 7 item 4 point 1).
 | `ui-13-dashboard-modes.html` | the dashboard at rest and while arranging, in two forms: A, arranging in place with a shelf of what is not on the dashboard; B, a separate screen of tiles with a switch per page. Five situations: three apps at rest and arranging, one finished app, one unfinished app, a new person through the page door. Since 2026-10-18 the switch and its status line are in the wizard's header, and situations 1 and 2 show three sides: the dashboard, the owner's public page as the visitor sees it, and the public page turned off; since 2026-10-20 the status line opens the status popover, the switch, "Open my public page" and "Copy link"; since 2026-10-25 situations 6 and 7: the copy's tile beside its original on the shelf, the two inline confirms the shelf × asks (the delete one with its typed name and in the error color since 2026-10-26), and a pane whose app needs a new permission; the status popover closes on an outside click since 2026-10-26 | form A current (§ 1 item 9's shelf tile; § 7 item 1 point 5, items 2, 3 and 6; ruled 2026-09-30, header redrawn 2026-10-18 and ruled 2026-10-19, the popover 2026-10-20; situations 6 and 7 drawn 2026-10-25 for items 9, 10, 11 and 13 and ruled as drawn 2026-10-26; the refused tile on situation 2's public side is an earlier form, the ruled one being `ui-21` scene 3); form B rejected; its library row in situation 5 is replaced by `ui-15` |
 | `ui-15-library.html` | the library under § 7 item 8: the way in as the last tile of the shelf's row; the library opening as a second deck above the row, the page drawing back further; each entry with a picture, the author, the permissions in plain words, where it can go, Collect and "Make my own copy", in two forms, A cards with everything on them and B a list with the chosen entry opened beside it; the first-time notice of § 1 item 21 drawn for the first time; the collected app's tile arriving on the shelf with the pin switch; the new person through the page door with the library already open; since 2026-10-25 scene 6, Collect refused, the line under Collect | form B current (§ 7 item 8, ruled 2026-10-11; item 10's pin switch on scene 4's tile); form A rejected; the questions its last note raised are § 7 item 17's; its masthead switch moved into the wizard's header (item 2, 2026-10-18; redrawn 2026-10-21); scene 6 drawn 2026-10-25 for item 9 point 4 and ruled as drawn 2026-10-26 |
 | `ui-16-narrow-page.html` | the personal page below the phone breakpoint, seven phones: the dashboard at rest, the public page as the owner sees it and as a stranger sees it, an app opened alone, and the dashboard while arranging with the shelf as a sheet; one column of panes in placed order, each app laid out by its pane's width; mockup 14's page, look and background, mockup 13's arranging controls; since 2026-10-20 two more phones, the status sheet open and the public page turned off | current (§ 7 item 14, ruled 2026-10-14); the five points it drew unruled were ruled as drawn 2026-11-18 (§ 6 item 18), and phone 4 was redrawn that day with no wizard's header (§ 7 item 3 point 3); not drawn: the shelf shrunk to a strip; the switch and status line in the wizard's header since 2026-10-19, ruled 2026-10-20 as a segmented control with the status line opening the status sheet (item 14 point 4), phones 6 and 7 added for the sheet and the turned-off page; the second-row header rejected |
-| `ui-17-tour-owner-header.html` | `ui-14`'s tour drawn one other way for the question its redraw raised, whose header the tour shows: Maya's header in every scene, the switch, the status line and her handle, and the tour's own controls, the dots, Sign in and "Make your own page", in a strip floating in the bottom right corner of the page, light, with a knob for the dark one first drawn; the stranger's view unchanged | current (ruled 2026-10-23 under § 7 item 2; the strip's place and color 2026-10-24, item 1 point 10), replacing `ui-14` as the landing; also § 1 item 9's link on the opening card and item 21's tour; the centered and the dark strip rejected |
+| `ui-17-tour-owner-header.html` | `ui-14`'s tour drawn one other way for the question its redraw raised, whose header the tour shows: Maya's header in every scene, the switch, the status line and her handle, and the tour's own controls, the dots, Sign in and "Make your own page", in a strip floating in the bottom right corner of the page, light, with a knob for the dark one first drawn; the stranger's view unchanged | current (ruled 2026-10-23 under § 7 item 2; the strip's place and color 2026-10-24, item 1 point 10), replacing `ui-14` as the landing; also § 1 item 9's link on the opening card and item 21's tour; the sign-in card's look wherever it comes up (§ 1 item 2, 2026-11-22); the centered and the dark strip rejected |
 | `ui-18-tour-two-bars.html` | `ui-14`'s tour drawn a third way for the same question: two bars, the visitor's own header across the top in every scene, the wizard's name, the dots, Sign in and "Make your own page", and Maya's whole screen framed and scaled down beneath it, her header with the switch, the status line and her handle over her page, a small "Maya's screen" label over the frame's corner (a knob turns it off); the arrows in the margins outside the frame; the stranger's view unchanged | rejected 2026-10-23 (§ 7 item 2); kept as the record of the choice |
 | `ui-19-pane-errors.html` | § 7 item 15's errors and edge states on Maya's page as mockup 17 draws it, the picture background and each app a panel on its own colors: the pane that cannot run on the dashboard, the same shape in each of item 15's cases (the author removed the app, the recorded version fails to load, a pinned version asks a dropped permission, one app revoked at the server), its "couldn't load" twin on the public page, the reconnect banner with every pane not connected, the "can't be reached" page a visitor gets when the owner's server is down, in the wizard's own plain style since nothing of the owner's can be read, and the builder's data type form with the standing line under the private switch | current (§ 7 item 15, ruled as drawn 2026-10-26; case 4 redrawn 2026-11-20 for § 6 item 24 and ruled as drawn 2026-11-21; item 12's line) |
 | `ui-20-public-page.html` | § 7 item 4's public page at a desktop width, on Maya's page as mockup 17 draws it: the page at its address under three headers, a stranger's with Sign in, a signed-in visitor's with their own handle and menu, and the owner's with the switch, the status line and Arrange, the page under each the same, in viewer mode with the footer door; the browser's address bar drawn over the screen as a knob; the pane that couldn't load as a knob, mockup 19's shape; the not-found page, one sentence and the footer door, the same whether the page is off, never made or the handle unknown | current (§ 7 item 4, ruled as drawn 2026-10-26) |

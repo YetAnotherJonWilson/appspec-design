@@ -56,6 +56,37 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-22 (second) — Appendix B item 4 put; the first of its four drawings ruled
+
+Appendix B item 4 of `builder/ui-spec.md`: every current drawing was checked against the
+decisions log for a record of the user accepting it. Every drawing of § 7 is ruled. Of § 1's,
+four were drawn after a ruling in words and never accepted: the returning visitor's sign-in in
+`ui-08`; deleting an item in `ui-04`; the component whose data type was deleted in `ui-02`;
+and the generate dialog's Update button, breaking-change warning and download-only state in
+`ui-02`. A drawing the ruling was made on, and the contrast values of 2026-11-09, were
+counted as ruled already.
+
+The first was ruled. The user asked whether `ui-08` is the current tour; it is the early one,
+current only for its sign-in scenes. Ruled: the returning visitor's card, its hint line and
+what Continue opens stand as drawn; the card has no ←, there being no question to go back to;
+the builder behind any of `ui-08`'s cards is built as `ui-04` draws it, `ui-08`'s old picture
+of it not built from; behind a failed sign-in is whatever was behind the card before; a person
+who opened a file from the opening card keeps the ←, leading back to that card; the sign-in
+card's look is `ui-17`'s everywhere, `ui-08` giving words only. Two sentences of § 1 item 2
+that put the answer "in Answers behind" the card were corrected.
+
+Said along the way and corrected: the user was told the three failure messages have the
+builder behind them. `ui-08` draws them so; a first-time visitor's card stands over the
+example page.
+
+One mockup changed, `ui-08`: the ← hidden on the returning visitor's card, the line under the
+heading larger and brighter, a line in the scene's note; checked in headless Chrome. Mockup
+rows: `ui-01` checked; `ui-03` checked; `ui-04` checked; `ui-05` checked; `ui-06` checked; `ui-07` checked; `ui-09` checked;
+`ui-12` checked; `ui-14` checked; `ui-23` checked.
+
+No data side. Details: `notes/decisions.md`, 2026-11-22 (later). Next: the second of the
+four, deleting an item in `ui-04`, not yet put.
+
 ### 2026-11-22 — Appendix B item 3 ruled: the things not drawn
 
 Appendix B item 3 of `builder/ui-spec.md`: thirty-one things the spec calls not drawn were
