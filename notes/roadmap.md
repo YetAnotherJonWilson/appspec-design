@@ -569,8 +569,8 @@ when the person built every app to match, or restyles each collected app to matc
 pages show apps as panels whose backgrounds differ from the page's. Ruled 2026-10-10
 (`ui-spec.md` § 7 item 7 point 6): each arrangement stores its own background, so the dashboard
 and the public page may differ; ruled 2026-10-30 that the first version asks for one background
-and writes it to both, the fields kept for a later version. Open: whether a background
-is a color only or can be a picture; whether a collector can change a collected app's
+and writes it to both, the fields kept for a later version; ruled 2026-11-23 that a
+background is a color or a picture. Open: whether a collector can change a collected app's
 background without making their own copy. Four drawings of the tour's example page under this idea:
 `mockups/looks/look-a-backgrounds.html`; the fourth, a picture, chosen and carried through the
 whole landing tour in `mockups/ui-14-landing-picture-background.html` and from it into
@@ -593,7 +593,9 @@ added here the same day, and an entry leaves when `schema/v0.md` or the lexicon 
 - A field in the AppSpec document naming a copy's origin: the author, the source document's
   address and the version copied (§ 7 item 11, 2026-10-13). `schema/v0.md` has none.
 - The arrangement record's lexicon: per pane, which app and where it sits, plus the page's
-  background; the public page's on/off field on its own record (§ 7 item 7, 2026-10-10). On
+  background, a color or a picture, the picture a file in the person's repo that the
+  record points at, and whether the text over it is light or dark (§ 7 item 7 point 6,
+  2026-11-23); the public page's on/off field on its own record (§ 7 item 7, 2026-10-10). On
   both pages "where it sits" is a slot in C9's rows and columns (§ 7 item 3 point 5 and
   item 4 point 5, 2026-11-16), in the form C9's specification gives the tree.
 - The pool entry of a collected app: the reference to the author's document, the version the

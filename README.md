@@ -12,12 +12,11 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-23._
 
-**Next action:** the two drawings Appendix B of `builder/ui-spec.md` still owes (the list
-under its § 7 table), one a session; where a person chooses the page's background is first.
-It can be drawn now; the panes in rows and columns wait on roadmap C9.
-Then the spec's stale
+**Next action:** the spec's stale
 "Where we are" paragraph, its checklist to be agreed first. Then the user picks between
-roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow doc and
+roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). One drawing Appendix B of
+`builder/ui-spec.md` still owes, the panes in rows and columns, waits on roadmap C9. Found 2026-11-23 and not ruled:
+what arrange mode does when Done cannot save (`notes/decisions.md`, 2026-11-23 (third)). The flow doc and
 schema lag § 3's rulings by design (roadmap C4's data-side list).
 
 It waits on the user; nothing else blocks it: the decisions queue, *Needs your eye* and *To look at*

@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-23 (fourth) — where a person chooses the page's background drawn and ruled as drawn
+
+The fifth of the six drawings Appendix B owed: `mockups/ui-31-page-background.html`, four
+scenes with a working panel, its six proposals ruled one at a time and the drawing ruled as
+drawn the same session, the words on screen with it. Ruled: a Background button in the
+header while arranging; the change previewed at once and saved at Done; a color or a
+picture; light or dark text, the wizard's pick and the person's to switch; a picture saved
+in the person's repo with a standing line saying so, no fourth first-time notice; a new page
+starts on cream with dark text; two sentences, ruled in words, for a picture that cannot be
+read or saved, nothing saved at Done when it fails. Written into § 7 item 7 point 6, § 6 and Appendix B. Data
+side: roadmap C11's entry for the arrangement record. Details: `notes/decisions.md`,
+2026-11-23 (third). Next: the spec's "Where we are" paragraph, its checklist first; the last
+drawing owed waits on roadmap C9.
+
 ### 2026-11-23 (third) — the data type's form drawn and ruled as drawn
 
 The fourth of the six drawings Appendix B owed: `mockups/ui-30-data-type-form.html`, a

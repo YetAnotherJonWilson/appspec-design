@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 31 — where a person chooses their page's background</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  :root {
+    --bg: #0c0c14; --paper: #16161f; --fill: #1e1e2a; --fill-2: #262634; --ink: #d8d8e4; --ink-2: #9a9ab0; --ink-3: #62627a;
+    --line: #3a3a4c; --line-2: #55556a; --sel: #00e5ff; --sel-dim: rgba(0,229,255,0.14);
+    --t-fast: 180ms; --t-slow: 500ms;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink);
+    font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro, .notes { color: var(--ink-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro b, .notes b { color: var(--ink); font-weight: 600; }
+  .intro { margin-bottom: 1rem; }
+  .notes { margin-top: 0.6rem; }
+  .notes ol { padding-left: 1.3rem; margin-top: 0.2rem; }
+  .btn { display: inline-block; border: 1px solid var(--line-2); border-radius: 4px; padding: 0.3rem 0.8rem; color: var(--ink); background: var(--fill); font-size: 0.78rem; white-space: nowrap; cursor: pointer; }
+  .btn.sm { padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+  .btn.cur { border-color: var(--sel); color: var(--sel); }
+  .btn.go { background: var(--sel); border-color: var(--sel); color: var(--bg); font-weight: 600; }
+  .ctl { font-size: 0.72rem; color: var(--ink-3); margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .ctl .lb { width: 4.2rem; }
+
+  /* ---- the screen ---- */
+  .screen { width: 1280px; height: 720px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+    position: relative; overflow: hidden; font-size: 0.78rem; color: var(--ink-2);
+    --serif: 'Newsreader', Georgia, serif; --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --mono: 'IBM Plex Mono', Menlo, monospace; }
+
+  /* the wizard's header bar, signed in, arranging (mockup 13) */
+  .hdr { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem; color: var(--ink); background: var(--paper); position: relative; z-index: 12; }
+  .hdr .name { font-weight: 600; }
+  .hdr .sp { flex: 1; }
+  .hdr .hand { color: var(--ink-2); font-size: 0.74rem; }
+  .hdr .menu { color: var(--ink-2); font-size: 1rem; }
+  .hdr .sep { width: 1px; height: 18px; background: var(--line-2); }
+  .hdr .mode { display: flex; gap: 16px; font-size: 0.76rem; letter-spacing: 0.02em; }
+  .hdr .mode span { position: relative; padding: 2px 0 3px; color: var(--ink-2); }
+  .hdr .mode .md { color: var(--ink); font-weight: 600; }
+  .hdr .mode .md::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--sel); }
+  .hdr .stat { color: var(--ink-3); font-size: 0.72rem; white-space: nowrap; }
+  .hdr .stat .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); margin-right: 6px; vertical-align: 1px; }
+  .hdr .stat .chev { color: var(--ink-3); margin-left: 4px; font-size: 0.8rem; }
+
+  /* the new thing: the Background button, shown only while arranging, and the panel it opens */
+  .bgw { position: relative; }
+  .bgw .btn .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; border: 1px solid var(--line-2); margin-right: 6px; vertical-align: -1px; }
+  .bgw.open > .btn { border-color: var(--sel); color: var(--sel); }
+  .pop { position: absolute; top: 34px; right: -8px; width: 332px; background: var(--paper); border: 1px solid var(--line-2); border-radius: 8px; padding: 12px 14px 12px; box-shadow: 0 14px 40px rgba(0,0,0,0.5); z-index: 40; cursor: default; white-space: normal; }
+  .pop::before { content: ''; position: absolute; top: -6px; right: 40px; width: 10px; height: 10px; background: var(--paper); border-left: 1px solid var(--line-2); border-top: 1px solid var(--line-2); transform: rotate(45deg); }
+  .pop h3 { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+  .pop .s { font-size: 0.68rem; color: var(--ink-2); margin-top: 1px; }
+  .pop .lab { font-size: 0.68rem; color: var(--ink-2); margin: 12px 0 5px; }
+  .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 5px; overflow: hidden; font-size: 0.72rem; }
+  .seg span { padding: 4px 12px; color: var(--ink-2); cursor: pointer; user-select: none; }
+  .seg span + span { border-left: 1px solid var(--line-2); }
+  .seg span.on { background: var(--sel-dim); color: var(--sel); font-weight: 600; }
+  .kind { margin-top: 10px; }
+  .sws { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin-top: 10px; }
+  .sws .c { aspect-ratio: 1; border-radius: 4px; border: 1px solid var(--line-2); cursor: pointer; position: relative; }
+  .sws .c.on { outline: 2px solid var(--sel); outline-offset: 2px; }
+  .sws .c.own { background: var(--fill); display: flex; align-items: center; justify-content: center; color: var(--ink-2); font-size: 0.9rem; overflow: hidden; }
+  .sws .c.own input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .hex { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 0.68rem; color: var(--ink-3); margin-top: 7px; }
+  .pic { display: flex; gap: 12px; align-items: center; margin-top: 10px; }
+  .pic .th { flex: 0 0 auto; width: 104px; height: 62px; border-radius: 4px; border: 1px solid var(--line-2); }
+  .pic .th.none { border-style: dashed; display: flex; align-items: center; justify-content: center; color: var(--ink-3); font-size: 0.66rem; }
+  .pic .fn { font-size: 0.68rem; color: var(--ink-3); margin-top: 5px; }
+  .pop .pub { font-size: 0.68rem; color: var(--ink-2); margin-top: 9px; }
+
+  /* ---- Maya's dashboard, each app a panel on its own colors (mockup 25); the background and the ink over it are what this drawing changes ---- */
+  .page { position: absolute; inset: 44px 0 0 0; color: var(--p-ink); font-family: var(--sans); font-size: 12px; overflow: hidden; transition: background-color var(--t-fast); }
+  .page.light { --p-ink: #f6efe0; --p-ink-2: #d9cfe0; --p-rule: rgba(246,239,224,0.35); }
+  .page.dark { --p-ink: #1b1a17; --p-ink-2: #5f5a51; --p-rule: rgba(27,26,23,0.3); }
+  .pg { padding: 0 72px; transform-origin: top center; transform: scale(0.8); }
+  .mast { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: 44px 0 16px; border-bottom: 1px solid var(--p-ink); }
+  .mast .nm { font-family: var(--serif); font-weight: 400; font-size: 58px; line-height: 0.95; letter-spacing: -0.02em; font-variation-settings: 'opsz' 72; }
+  .mast .nm i { font-weight: 300; }
+  .mast .meta { text-align: right; font-size: 12px; color: var(--p-ink-2); line-height: 1.6; }
+  .mast .meta .hd { color: var(--p-ink); font-weight: 500; }
+  .sub-rule { height: 3px; border-bottom: 1px solid var(--p-rule); }
+  .spread { display: grid; grid-template-columns: 5.2fr 3fr 3.8fr; column-gap: 22px; align-items: start; margin-top: 70px; }
+  .spread > section { position: relative; background: var(--p-paper); color: var(--p-ink); outline: 2px dashed #0090a3; outline-offset: 3px; }
+  .bands { --p-paper: #f5f1e8; --p-ink: #1b1a17; --p-ink-2: #6f695f; --p-rule: #cfc7b8; --p-accent: #c8412a; padding: 22px 24px 20px; }
+  .habits { --p-paper: #e3dfec; --p-ink: #201c2b; --p-ink-2: #655f75; --p-rule: #c3bdd2; --p-accent: #6a4fb3; padding: 16px 20px 14px; }
+  .shows { --p-paper: #1b1a17; --p-ink: #f1ead9; --p-ink-2: #a59d8d; --p-rule: #4b463e; --p-accent: #e3b23c; padding: 18px 22px 16px; border-top: 6px solid var(--p-accent); }
+
+  .bands h2 { margin-bottom: 12px; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 30px; line-height: 1; letter-spacing: -0.01em; }
+  .bands ol { list-style: none; padding: 0; }
+  .bands li { display: grid; grid-template-columns: 22px 62px 1fr auto; align-items: baseline; padding: 3px 0 5px; border-top: 1px solid var(--p-rule); }
+  .bands li:first-child { border-top: 1px solid var(--p-ink); }
+  .bands .n { font-family: var(--serif); font-weight: 300; font-size: 46px; line-height: 1; font-variant-numeric: lining-nums; font-variation-settings: 'opsz' 72; }
+  .bands li:first-child .n { color: var(--p-accent); }
+  .bands .g { font-family: var(--serif); font-size: 22px; line-height: 1.1; font-weight: 500; letter-spacing: -0.01em; }
+  .bands .m { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-ink-2); white-space: nowrap; }
+  .bands .m b { font-family: var(--serif); font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--p-ink); margin-left: 4px; }
+  .drag { font-family: var(--mono); font-size: 12px; color: var(--p-rule); align-self: center; }
+  .addl { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--p-rule); }
+  .addl .inp { flex: 1; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--p-ink-2); border-bottom: 1px solid var(--p-ink); padding-bottom: 3px; white-space: nowrap; overflow: hidden; }
+  .addl .abtn { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--p-paper); background: var(--p-ink); padding: 5px 10px; }
+  .habits h2 { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 2px solid var(--p-ink); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .habits h2 .priv { font-family: var(--mono); font-weight: 400; font-size: 9.5px; letter-spacing: 0.04em; text-transform: none; color: var(--p-accent); text-align: right; }
+  .hab { display: grid; grid-template-columns: 18px 1fr; column-gap: 12px; align-items: start; padding: 12px 0 11px; border-bottom: 1px solid var(--p-rule); }
+  .hab .hb { width: 13px; height: 13px; border: 1px solid var(--p-ink); margin-top: 4px; }
+  .hab .hb.on { background: var(--p-ink); box-shadow: inset 0 0 0 2px var(--p-paper); }
+  .hab .t { font-family: var(--serif); font-size: 19px; line-height: 1.15; }
+  .hab .st { display: block; font-size: 11.5px; color: var(--p-ink-2); margin-top: 1px; }
+  .shows h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -0.015em; font-variation-settings: 'opsz' 40; }
+  .shows .by { font-family: var(--mono); font-size: 10.5px; color: var(--p-ink-2); margin: 6px 0 12px; }
+  .shows .by span { color: var(--p-accent); }
+  .shows .gig { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: start; padding: 11px 0; border-top: 1px dashed var(--p-rule); }
+  .shows .d { font-family: var(--mono); text-align: center; line-height: 1; border: 1px solid var(--p-ink-2); padding: 5px 0 6px; }
+  .shows .d .dd { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; font-variation-settings: 'opsz' 60; }
+  .shows .d .wk, .shows .d .mo { display: block; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .shows .d .wk { margin-bottom: 2px; color: var(--p-ink-2); }
+  .shows .d .mo { margin-top: 2px; }
+  .shows .a { font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.15; }
+  .shows .v { display: block; font-size: 12px; color: var(--p-ink-2); margin-top: 3px; }
+  .shows .rs { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; margin-top: 3px; background: var(--p-accent); color: var(--p-paper); }
+  .shows .rs.maybe { background: none; color: var(--p-ink); border: 1px solid var(--p-ink); padding: 1px 6px; }
+
+  /* arranging, as mockup 13 draws it: a bar on each app, the shelf */
+  .pbar { display: flex; position: absolute; left: -3px; right: -3px; top: -39px; height: 34px; align-items: center; gap: 10px; padding: 0 12px;
+    background: var(--paper); color: var(--ink); border-radius: 6px 6px 0 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; }
+  .pbar .grip { color: var(--ink-3); font-family: var(--mono); }
+  .pbar .pn { font-weight: 600; white-space: nowrap; }
+  .pbar .own { color: var(--ink-3); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pbar .sp { flex: 1; }
+  .pbar .lk { color: var(--sel); font-size: 12px; white-space: nowrap; }
+  .pbar .x { color: var(--ink-2); }
+  .shelf { position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 1px solid var(--sel); box-shadow: 0 -12px 36px rgba(0,0,0,0.35); padding: 12px 20px 14px; z-index: 5; color: var(--ink); }
+  .shelf .sh { display: flex; align-items: baseline; gap: 10px; font-size: 0.72rem; color: var(--ink-2); margin-bottom: 8px; }
+  .shelf .sh b { color: var(--ink); font-weight: 600; font-size: 0.8rem; }
+  .shelf .sh .sp { flex: 1; }
+  .tiles { display: flex; gap: 10px; }
+  .tl { width: 196px; height: 100px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--fill); padding: 8px 10px; display: flex; flex-direction: column; font-size: 0.72rem; }
+  .tl.new { border-style: dashed; align-items: center; justify-content: center; color: var(--ink-2); background: none; font-size: 0.8rem; }
+  .tl .nm { font-weight: 600; color: var(--ink); font-size: 0.8rem; display: flex; gap: 6px; }
+  .tl .nm .grip { color: var(--ink-3); font-family: 'IBM Plex Mono', Menlo, monospace; font-weight: 400; }
+  .tl .mt { color: var(--ink-3); font-size: 0.68rem; line-height: 1.35; }
+  .tl .ac { margin-top: auto; display: flex; gap: 10px; align-items: center; }
+  .tl .ac .lk { color: var(--sel); font-size: 0.68rem; }
+  .tl .ac .x { margin-left: auto; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<h1>Mockup 31 — where a person chooses their page's background</h1>
+<div class="intro">
+  <p><b>Ruled as drawn 2026-11-23, the words on screen with it.</b> § 7 item 7 point 6 rules that every person chooses the background of their own pages, that the first version asks for one background
+  and writes it to both the dashboard and the public page, and that it is stored as a field on each arrangement record. This drawing is where the person chooses it and what a background can be.
+  The page is Maya's dashboard while arranging, mockup 13's situation 2 in mockup 25's look.</p>
+  <p>The panel works: the Color and Picture tabs, the swatches, the square with a + (any color), and Light and Dark all change the page behind. "Choose a picture…" does nothing here.</p>
+</div>
+
+<div class="ctl"><span class="lb">Scene</span><span id="scenes"></span></div>
+<div class="ctl"><span class="lb"></span><span id="which"></span></div>
+<div class="screen" id="scr"></div>
+
+<div class="notes"><b>The six things ruled.</b>
+  <ol>
+    <li><b>Where — ruled 2026-11-23.</b> In arrange mode, a Background button in the wizard's header, left of Done, shown only while arranging; a small square on it shows the current background. It opens a panel under it, in the wizard's dark style like the other arranging controls. The same button and panel on the dashboard side and the public side, since there is one background.</li>
+    <li><b>When it takes effect — ruled 2026-11-23.</b> The page behind changes at once, as a preview, and the change is held until Done with the rest of the arranging (§ 7 item 6 point 5); leaving another way asks the same three-way question. The panel has no Save of its own and closes on a click outside it.</li>
+    <li><b>What a background can be — ruled 2026-11-23.</b> A color or a picture. A color is one of eight swatches or any color from the browser's own color picker (the + square). A picture is one file from the person's device; it fills the page, cropped to fit, and stays still while the page scrolls. No position, zoom or tint controls in the first version.</li>
+    <li><b>The text on the page — ruled 2026-11-23.</b> The name and handle at the top of the page sit straight on the background, so they are light or dark. The wizard picks whichever reads better and the person can switch it. Each app keeps its own colors on its panel, untouched.</li>
+    <li><b>Where a picture is stored — ruled 2026-11-23.</b> In the person's own repo, as a file anyone can fetch, since a visitor's browser must load it with no server of the wizard's. The panel says so in one standing line, "Saved to your repo, where anyone can see it.", rather than a fourth first-time notice. The wizard shrinks a large picture in the browser before saving it, so the person never meets a size limit.</li>
+    <li><b>Before a person has chosen (scene 4) — ruled 2026-11-23.</b> A new page starts on the first swatch, a cream paper with dark text. Some starting value is needed; this one is the mockups' earlier plain paper.</li>
+  </ol>
+</div>
+<div class="notes"><b>Not drawn, built from the words.</b> A phone, where the panel is a sheet from the bottom, as the status sheet of mockup 16 phone 6 is. The public side, which is the same button and panel. A picture that cannot be read or saved: a sentence in the panel under the button, in the warning color. Chosen and not readable: "That file isn't a picture the wizard can read. Choose another." Not saved at Done: "Your picture couldn't be saved. Press Done to try again, or choose another background.", arrange mode staying open and nothing saved.</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const PICTURE = `radial-gradient(120% 60% at 20% 118%, #15172a 0 60%, transparent 60.3%), radial-gradient(110% 55% at 85% 120%, #1e2140 0 60%, transparent 60.3%), linear-gradient(180deg, #232a55 0%, #5b4a85 36%, #c9697a 62%, #f0a56b 80%, #f6cf94 100%)`;
+const SWATCHES = ['#f5f1e8', '#e3dfec', '#dde5df', '#d8c7a3', '#c8412a', '#2f6f5e', '#232a55', '#1b1a17'];
+const SCENES = [
+  ['1 Arranging, the button in the header', { open: false, kind: 'picture', color: '#f5f1e8', ink: 'light', has: true }, 'arranging: the Background button left of Done, its square showing the picture Maya has'],
+  ['2 The panel open, on her picture', { open: true, kind: 'picture', color: '#f5f1e8', ink: 'light', has: true }, 'the panel open on the Picture tab: the picture she has, the way to choose another, and where it is saved'],
+  ['3 A color chosen', { open: true, kind: 'color', color: '#2f6f5e', ink: 'light', has: true }, 'the Color tab: she picks a green and the page behind changes at once; nothing is saved until Done'],
+  ['4 A person who has never chosen', { open: true, kind: 'color', color: '#f5f1e8', ink: 'dark', has: false }, 'a new page: the first swatch, cream with dark text, is what every page starts on'],
+];
+let scene = 1, st = { ...SCENES[0][1] };
+
+/* the wizard's pick of light or dark text for a color: by how bright the color is */
+const inkFor = hex => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) > 140 ? 'dark' : 'light'; };
+
+const bands = `<section class="bands">
+  <div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Favorite bands</span><span class="own">yours · also on the public page</span><span class="sp"></span><span class="lk">Edit in builder</span><span class="x">×</span></div>
+  <h2>Favorite bands</h2>
+  <ol>${[['Stereolab', 2019], ['Broadcast', 2021], ['Cate Le Bon', 2023], ['Arthur Russell', 2024]].map((b, i) =>
+    `<li><span class="drag">⋮⋮</span><span class="n">${i + 1}</span><span class="g">${b[0]}</span><span class="m">since<b>${b[1]}</b></span></li>`).join('')}</ol>
+  <div class="addl"><span class="inp">Add a band…</span><span class="abtn">Add</span></div>
+</section>`;
+const habits = `<section class="habits">
+  <div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Habits</span><span class="own">private</span><span class="sp"></span><span class="lk">Edit in builder</span><span class="x">×</span></div>
+  <h2>Habits <span class="priv">only you see this</span></h2>
+  ${[['Practice cello', '12-day streak', 1], ['Walk before work', '3 days', 1], ['No phone after ten', 'missed yesterday', 0]].map(h =>
+    `<div class="hab"><span class="hb${h[2] ? ' on' : ''}"></span><span><div class="t">${h[0]}</div><span class="st">${h[1]}</span></span></div>`).join('')}
+</section>`;
+const shows = `<section class="shows">
+  <div class="pbar"><span class="grip">⋮⋮</span><span class="pn">Upcoming shows</span><span class="sp"></span><span class="lk">Make my own copy</span><span class="x">×</span></div>
+  <h2>Upcoming shows</h2>
+  <div class="by">made by <span>@tomas.example.social</span></div>
+  ${[['Thu', 8, 'Oct', 'Cate Le Bon', 'Union Chapel', 'going'], ['Sat', 24, 'Oct', 'Stereolab', 'Roundhouse', 'going']].map(g =>
+    `<div class="gig"><span class="d"><span class="wk">${g[0]}</span><span class="dd">${g[1]}</span><span class="mo">${g[2]}</span></span><span><span class="a">${g[3]}</span><span class="v">${g[4]}</span></span><span class="rs">${g[5]}</span></div>`).join('')}
+</section>`;
+const shelf = `<div class="shelf"><div class="sh"><b>Not on your dashboard</b><span>drag one up to place it</span><span class="sp"></span><span class="btn sm">Browse the library ›</span></div>
+  <div class="tiles"><div class="tl new">+ New app</div><div class="tl new">Open a file</div>
+  <div class="tl"><div class="nm"><span class="grip">⋮⋮</span>Reading log</div><div class="mt">yours · on the public page only</div><div class="ac"><span class="lk">Edit in builder</span><span class="x">×</span></div></div></div></div>`;
+
+function panel() {
+  const usingPic = st.kind === 'picture';
+  const color = `<div class="sws">${SWATCHES.map(c => `<span class="c${!usingPic && st.color === c ? ' on' : ''}" data-c="${c}" style="background:${c}" title="${c}"></span>`).join('')}<label class="c own${SWATCHES.includes(st.color) ? '' : ' on'}" title="Any color" ${SWATCHES.includes(st.color) ? '' : `style="background:${st.color}"`}>${SWATCHES.includes(st.color) ? '+' : ''}<input type="color" id="anyc" value="${st.color}"></label></div>
+    <div class="hex">${st.color}</div>`;
+  const picture = `<div class="pic">${st.has ? `<span class="th" style="background:${PICTURE}"></span>` : '<span class="th none">no picture yet</span>'}
+      <span><span class="btn sm" title="Opens the device's file picker">${st.has ? 'Choose a different picture…' : 'Choose a picture…'}</span>${st.has ? '<div class="fn">dusk-over-the-ridge.jpg</div>' : ''}</span></div>
+    <div class="pub">Saved to your repo, where anyone can see it.</div>`;
+  return `<div class="pop" id="pop"><h3>Page background</h3><div class="s">One background, for your dashboard and your public page.</div>
+    <div class="kind"><span class="seg" id="kind"><span data-k="color"${usingPic ? '' : ' class="on"'}>Color</span><span data-k="picture"${usingPic ? ' class="on"' : ''}>Picture</span></span></div>
+    ${usingPic ? picture : color}
+    <div class="lab">Text on the page</div>
+    <span class="seg" id="ink"><span data-i="light"${st.ink === 'light' ? ' class="on"' : ''}>Light</span><span data-i="dark"${st.ink === 'dark' ? ' class="on"' : ''}>Dark</span></span></div>`;
+}
+
+function render() {
+  /* a Picture tab with no picture chosen leaves the page on its color until one is chosen */
+  const showPic = st.kind === 'picture' && st.has;
+  const bg = showPic ? PICTURE : st.color;
+  $('scr').innerHTML = `<div class="hdr"><span class="name">AppSpec wizard</span><span class="sep"></span><span class="mode"><span class="md">Dashboard</span><span class="mp">Public page</span></span>
+      <span class="stat"><span class="dot"></span>Only you see this<span class="chev">›</span></span><span class="sp"></span>
+      <span class="bgw${st.open ? ' open' : ''}" id="bgw"><span class="btn sm" id="bgb"><span class="sw" style="background:${bg}"></span>Background</span>${st.open ? panel() : ''}</span>
+      <span class="btn go sm">Done</span><span class="hand">@maya.example.social</span><span class="menu">≡</span></div>
+    <div class="page ${st.ink}" style="background:${bg}"><div class="pg">
+      <header class="mast"><div><div class="nm">Maya <i>Lindqvist</i></div></div><div class="meta"><div class="hd">@maya.example.social</div></div></header>
+      <div class="sub-rule"></div><div class="spread">${bands}${habits}${shows}</div></div></div>${shelf}`;
+  $('bgb').onclick = () => { st.open = !st.open; render(); };
+  if (st.open) {
+    $('kind').querySelectorAll('span').forEach(e => e.onclick = () => { st.kind = e.dataset.k; if (st.kind === 'picture' && st.has) st.ink = 'light'; else st.ink = inkFor(st.color); render(); });
+    $('ink').querySelectorAll('span').forEach(e => e.onclick = () => { st.ink = e.dataset.i; render(); });
+    document.querySelectorAll('.sws .c[data-c]').forEach(e => e.onclick = () => { st.color = e.dataset.c; st.ink = inkFor(st.color); render(); });
+    const any = $('anyc'); if (any) any.onchange = () => { st.color = any.value; st.ink = inkFor(st.color); render(); };
+  }
+  document.querySelectorAll('#scenes .btn').forEach((b, i) => b.classList.toggle('cur', i + 1 === scene));
+  $('which').textContent = `scene ${scene}: ${SCENES[scene - 1][2]}`;
+  history.replaceState(null, '', '#s' + scene);
+}
+function go(n) { scene = n; st = { ...SCENES[n - 1][1] }; render(); }
+SCENES.forEach((s, i) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = s[0]; b.onclick = () => go(i + 1); $('scenes').appendChild(b); $('scenes').append(' '); });
+/* a popover closes on a click outside it (ruled 2026-10-26, every popover) */
+document.addEventListener('click', e => { if (st.open && !e.target.closest('#bgw, #scenes')) { st.open = false; render(); } });
+const h = location.hash.match(/^#s([1-4])$/);
+go(h ? +h[1] : 1);
+</script>
+</body>
+</html>

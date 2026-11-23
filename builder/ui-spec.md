@@ -2440,6 +2440,8 @@ Already ruled "not in the first version" or "a later story" in their own section
   2026-10-30). Not in the first version, which asks for one background and writes it to both
   arrangements. Each arrangement record keeps its own field, for a later version to let them
   differ.
+- Position, zoom and tint controls for a background picture (§ 7 item 7 point 6; ruled
+  2026-11-23). None in the first version: the picture fills the page, cropped to fit.
 - A tablet layout (§ 7 item 19; ruled 2026-10-30). None in the first version: the phone
   layout below 1024px and the desktop layout from 1024px, so a tablet in portrait gets the
   phone layout and in landscape the desktop one. The tablet size of a view's device toggle
@@ -2994,6 +2996,43 @@ one by one:
    the look of their apps, and every person chooses the background of their own pages; no one
    background is the wizard's for everyone, and the mockups' cream paper and Maya's picture are
    two examples of a chosen background, not a fixed look.
+   Where it is chosen, ruled 2026-11-23: in arrange mode, a Background button in the wizard's
+   header, left of Done, shown only while arranging, a small square on it showing the current
+   background. It opens a panel under it in the wizard's dark style. The same button and panel
+   on the dashboard side and the public side. Drawn in `mockups/ui-31-page-background.html`.
+   When it takes effect, ruled 2026-11-23: the page behind changes at once, as a preview, and
+   the change is held until Done with the rest of the arranging (item 6 point 5); leaving
+   another way asks the same question. The panel has no Save of its own and closes on a click
+   outside it.
+   What a background can be, ruled 2026-11-23: a color or a picture. A color is one of eight
+   swatches or any color from the browser's own color picker. A picture is one file from the
+   person's device; it fills the page, cropped to fit, and stays still while the page scrolls.
+   No position, zoom or tint controls in the first version.
+   The text on the page, ruled 2026-11-23: the name and handle at the top of the page sit
+   straight on the background, so they are light or dark. The wizard picks whichever reads
+   better and the person can switch it in the panel, Light or Dark; the choice is stored with
+   the background. Each app keeps its own colors on its panel.
+   Where a picture is stored, ruled 2026-11-23: in the person's own repo, as a file anyone
+   can fetch, since a visitor's browser must load it with no server of the wizard's. The
+   panel says so in one standing line under the picture, "Saved to your repo, where anyone
+   can see it.", in place of a fourth first-time notice (point 2's rule): the line is there
+   every time. The wizard shrinks a large picture in the browser before saving it, so the
+   person never meets a size limit.
+   Before a person has chosen, ruled 2026-11-23: a new page starts on the first swatch, a
+   cream paper with dark text, which the person changes like any other.
+   The drawing is ruled as drawn 2026-11-23, the words on screen with it: "Page background",
+   "One background, for your dashboard and your public page.", "Color", "Picture", "Choose a
+   picture…" or "Choose a different picture…", "Text on the page", "Light", "Dark". Not
+   drawn, built from the words: on a phone the panel is a sheet from the bottom, as the
+   status sheet is (item 14 point 4); a picture that cannot be read or saved.
+   A picture that fails, ruled 2026-11-23 in words: a sentence in the panel under the
+   button, in the warning color. A file that cannot be read as a picture, found when it is
+   chosen: "That file isn't a picture the wizard can read. Choose another."; the page keeps
+   the background it had. A picture that cannot be saved to the repo, found at Done: "Your
+   picture couldn't be saved. Press Done to try again, or choose another background.";
+   arrange mode stays open with every change in hand, the panel opens to show the sentence,
+   and nothing is saved, the rest of the arranging included, so no saved page points at a
+   picture that is not there.
 
 **8. Collecting an app — ruled 2026-10-10.** A person finds
 an app in the library and adds it to their pool, from which they place it (item 6). Collecting
@@ -3744,7 +3783,7 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 | 4 The public page | `ui-20-public-page.html` at desktop width (ruled as drawn); `ui-16-narrow-page.html` on a phone; `ui-19-pane-errors.html` for point 4's first drawing; point 5's rows and columns drawn nowhere | `ui-20` scene 1 with the Who's looking control, `#s1-stranger`, `#s1-tomas`, `#s1-maya`: the page at its address under the stranger's, a signed-in visitor's and the owner's header, the Address bar knob, `-dead` for the pane that couldn't load; scene 2 with the Cause control, `#s2-off`, `#s2-none`, `#s2-nohandle`: the not-found page, the same in every case, and the same at a builder address with no record (§ 3 item 9). `ui-16` phones 2 and 3, the owner's and the stranger's views; `ui-19` scene 2 | |
 | 5 Viewer mode | `ui-21-viewer-mode.html` (ruled as drawn, every scene; the addresses in scene 2 ruled under point 1) | scene 1 with the App control, `#s1-bands`, `#s1-prof`: an app as its owner sees it and in viewer mode, the mixed view with its add line and handles gone, the audience-split app showing its visitor view; scene 2, `#s2`: one bundle at four addresses, with and without a subject, the page passing the DID and the hand-written link the handle, in a pane and on its own; scene 3, `#s3`: the reckoning from the AppSpec and the dimmed tile with its reason, the ruled form of arrange mode's refusal (item 6 point 4). `ui-13` situation 2 on the public side, `#a2-pub`, shows the refused tile in an earlier form, not dimmed, the reason standing on the tile | |
 | 6 Arrange mode | `ui-13-dashboard-modes.html`, form A (ruled) | situations 2, 4 and 5, `#a2`, `#a4`, `#a5`. Not drawn: the question asked on leaving with changes not saved (point 5); a pane moved and an app brought from the shelf by keyboard (§ 4 item 4 point 1); the tile of an app with no name yet (§ 3 item 9) | form B of the same file; `ui-06` screen 3, the gallery |
-| 7 Where the arrangements are stored | nothing drawn; the records themselves have nothing to draw | Not drawn: the first-time notice at the first opening of arrange mode (point 2), its form that of `ui-15` scene 3; where a person chooses the page's background (point 6) | |
+| 7 Where the arrangements are stored | `ui-31-page-background.html` for where a person chooses the page's background (point 6; ruled as drawn); the records themselves have nothing to draw | scenes 1 to 4, `#s1` to `#s4`: the Background button in the header while arranging; its panel open on a picture; a color chosen; a person who has never chosen. Not drawn: the first-time notice at the first opening of arrange mode (point 2), its form that of `ui-15` scene 3; the background's panel on a phone; a picture that cannot be read or saved | |
 | 8 Collecting an app | `ui-15-library.html`, form B (ruled) | scene 1, the way in at the end of the shelf's row; scene 2, the library open as a second deck above the row, a list with the chosen entry beside it; scene 3, the first-time notice; scene 4, the collected app's tile on the shelf; scene 5, the new person through the page door; `#b1` to `#b5` | form A of the same file, entries as cards; `ui-13` situation 5's library row, a first sketch |
 | 9 Sign-in and permissions | `ui-15-library.html` for a refusal (point 4); `ui-13-dashboard-modes.html` for a permission that grew (point 5), its wait for the server's copy drawn nowhere; the PDS draws the consent screen itself | `ui-15` scene 6, `#b6`: the line under Collect, the entry still open; `ui-13` situation 7, `#a7`: the note above the running app in its pane, with its one button | |
 | 10 Versions, the pin switch | `ui-15-library.html` and `ui-13-dashboard-modes.html` for the switch; `ui-13` for an update that asks for more | `ui-15` scene 4, `#b4`, and `ui-13` situation 6, `#a6`: "stay on this version" on the collected app's tile on the shelf; `ui-13` situation 7, `#a7`: the note on a followed app whose update asks a new permission (item 9 point 5) | |
@@ -3761,7 +3800,6 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 What the two tables list as not drawn (the checklist's items 3 and 5). Drawn and
 ruled as drawn before it is built:
 
-- where a person chooses the page's background (§ 7 item 7 point 6);
 - the panes in rows and columns on the dashboard and the public page (§ 7 item 3 point 5,
   item 4 point 5), once roadmap C9 is specified, a pane moved and an app brought from the
   shelf by keyboard with them (§ 4 item 4 point 1).
@@ -3787,6 +3825,9 @@ Built from the spec's words, with no drawing:
   in use (§ 1 item 15);
 - an item's × always shown on a screen without hover (§ 1 item 18, § 7 item 19);
 - the data type's form on a phone (§ 1 item 17);
+- the background's panel on a phone, a sheet from the bottom as the status sheet of `ui-16`
+  phone 6 is, and the two sentences for a picture that cannot be read or saved (§ 7 item 7
+  point 6);
 - the focus outline (§ 4 item 4 point 1), and the spinner wherever the wizard waits on the
   network, after the one in `ui-02`'s step list (§ 4 item 3 point 3);
 - an app opened alone at desktop width (§ 7 item 3 point 3), after `ui-16` phone 4;
@@ -3843,3 +3884,4 @@ and its redirect (§ 7 item 4 point 1).
 | `ui-28-finished-card.html` | the finished card of § 1 item 7, mockup 09's card over a sketch of layout D with mockup 04's grocery app left with nothing incomplete, three scenes: the description complete and the app not yet built, the card in the center with no arrow, everything behind it dimmed, the Generate button enabled, a heading, one sentence, Back, "Change something" and Generate as buttons and Close as a link; the app built, the heading saying it is on the dashboard, the address in mockup 27 scene 2's row with its link, or no row, "Open the dashboard" the main button, Back dimmed and the corner button reading Update; the same card for an app changed since the build, the heading saying so, a sentence, the dashboard and the address each in a row with its link, Update the main button; after Close, no card, the map clickable and the header reading "workflow: paused" with Resume. A control puts the card beside the Generate button with its arrow on it | current (§ 1 item 7), ruled as drawn, every scene, the words on screen with it; the card beside the Generate button rejected; the builder behind the card is not built from, `ui-04` being its drawing |
 | `ui-29-move-tile-taps-keys.html` | moving a component without a drag (§ 1 item 12, § 4 item 4 point 1), two working frames on mockup 04's grocery app in the manual workflow, at three moments chosen by a control: by taps in the stacked diagram of mockup 26 phone B, a tapped tile or placed component showing a Place or Move button, the picked-up component filled in the accent and labeled, a line pinned above Generate naming it with "Put it back", every place it can land a dashed strip before and after each component and filling each empty slot, a tap on a view's tab keeping it held; by keyboard on mockup 04's components column and App Preview, the focus outline, Enter picking up, the same strips with the one it will land on solid, the arrow keys moving that mark and going on into the next view, Enter dropping, Esc putting back; under each frame the sentence a screen reader reads out; the phone's layout switch works | current (§ 1 item 12; § 4 item 4 point 1, the component tile), ruled as drawn, both frames, the words on screen with it; ruled with it: the Place and Move buttons show on a tap by finger or pen at any width and never on a mouse click, which the phone frame, worked by a mouse, does not show |
 | `ui-30-data-type-form.html` | the data type's form of § 1 item 17 and deleting the type from it (§ 1 item 18), a working form over a sketch of layout D with mockup 04's grocery app in the paused dialog: on a type the person made, the name, several or one, the fields each with a name, a kind and a required tick, a second line under a kind that needs more, the Private switch with its standing line, Save and Cancel; a field's × on hover or always shown; the question at Save when a removed field is one a list is sorted by; a × in the top row that closes the form, and Delete in the bottom row with the inline confirm in its place; a name already in use; the row asking whether people work on the same records; on a type adopted from the network, the name, the published address and the fields listed and locked | current (§ 1 items 17 and 18), ruled as drawn, the words on screen with it; ruled with it: the check at Save for a removed field that a list names; the × in the corner closes and Delete is a button; the builder behind the form is not built from, `ui-04` being its drawing; the Item list sorted by addedAt is made up for the drawing |
+| `ui-31-page-background.html` | where a person chooses their page's background (§ 7 item 7 point 6), on Maya's dashboard while arranging, mockup 13's situation 2 in mockup 25's look, four scenes: a Background button in the wizard's header left of Done; its panel open on her picture, with the way to choose another and the line saying where it is saved; a color chosen from eight swatches or any color, the page behind changing at once; and a person who has never chosen, on cream with dark text; in every scene a choice of light or dark for the text that sits on the background | current (§ 7 item 7 point 6), ruled as drawn, the words on screen with it; not drawn: a phone, a picture that cannot be read or saved |

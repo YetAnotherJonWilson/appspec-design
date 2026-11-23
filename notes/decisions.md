@@ -285,6 +285,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-22 (fifteenth) — the finished card drawn in `ui-28` and ruled as drawn 2026-11-23, gone through in eight things: the card centered with everything behind it dimmed; Back, "Change something" and Generate as buttons and Close as a link; once built, "Open the dashboard" as the main button, and Update only when the app has changed since the build
 - 2026-11-23 — moving a component by taps and by keyboard drawn in `ui-29` and ruled as drawn: Place and Move buttons, the picked-up look, every landing place a strip, the arrow keys running on into the next view; the buttons on a finger or pen tap at any width, never on a mouse click
 - 2026-11-23 (second) — the data type's form drawn in `ui-30` and ruled as drawn, gone through in ten things: a panel beside the card with Save and Cancel; the corner × closes and Delete is a button; a check at Save for a removed field that a list names; the engine's trial run extended to a changed item
+- 2026-11-23 (third) — where a person chooses the page's background drawn in `ui-31` and ruled as drawn, gone through in six things: a Background button in the header while arranging; previewed at once, saved at Done; a color or a picture; light or dark text, the wizard's pick, the person's to switch; a picture saved in the person's repo with a standing line saying so; a new page starts on cream; two sentences for a picture that cannot be read or saved, nothing saved at Done when it fails
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11110,3 +11111,61 @@ Ruled:
 - Data side, on roadmap C4's list: the engine's trial run taking a changed item; the
   incomplete list's entry for a list naming a field that is gone; the rename carried into
   the lists that name the field.
+
+## 2026-11-23 (third) — where a person chooses the page's background drawn and ruled as drawn; a color or a picture; a standing line in place of a fourth first-time notice
+
+The fifth of the six drawings Appendix B owes was made: `mockups/ui-31-page-background.html`,
+where a person chooses their page's background (§ 7 item 7 point 6), on Maya's dashboard
+while arranging, in four scenes with a working panel. The spec said who chooses and where
+the choice is stored, not where it is made or what a background can be; the drawing proposed
+six things and the user ruled each, one at a time, with "yes". The whole drawing is ruled as
+drawn, the words on screen with it.
+
+Ruled:
+
+1. Where: in arrange mode, a Background button in the wizard's header, left of Done, shown
+   only while arranging, a small square on it showing the current background; a panel opens
+   under it in the wizard's dark style. The same on the dashboard side and the public side.
+2. When it takes effect: the page behind changes at once, as a preview; the change is held
+   until Done with the rest of the arranging (§ 7 item 6 point 5), and leaving another way
+   asks the same question. No Save in the panel; it closes on a click outside it.
+3. What a background can be: a color or a picture, which closes roadmap C11's question. A
+   color is one of eight swatches or any color from the browser's color picker. A picture
+   is one file from the person's device, filling the page, cropped to fit, still while the
+   page scrolls. No position, zoom or tint controls in the first version.
+4. The text on the page: the name and handle sit straight on the background, so they are
+   light or dark; the wizard picks whichever reads better and the person can switch it.
+   Each app keeps its own colors.
+5. Where a picture is stored: in the person's own repo, as a file anyone can fetch. The
+   panel carries a standing line, "Saved to your repo, where anyone can see it.", in place
+   of a fourth first-time notice. The wizard shrinks a large picture in the browser before
+   saving it.
+6. Before a person has chosen: a new page starts on the first swatch, cream with dark text.
+   The user was reminded of the 2026-10-30 statement that no one background is the wizard's
+   for everyone; a starting value each person can change stands with it.
+
+Not drawn, built from the words: the panel on a phone, a sheet from the bottom as the status
+sheet is; the public side, the same button and panel; a picture that cannot be read or
+saved.
+
+Ruled after, in words, the same day: a picture that fails shows a sentence in the panel
+under the button, in the warning color. Not readable as a picture, found when chosen: "That
+file isn't a picture the wizard can read. Choose another."; the page keeps the background it
+had. Not saved to the repo, found at Done: "Your picture couldn't be saved. Press Done to
+try again, or choose another background."; arrange mode stays open with every change in
+hand, the panel opens to show the sentence, and nothing is saved, the rest of the arranging
+included. Found and left unruled, the user's choice: what happens when Done cannot save for
+any other reason, such as the network gone.
+
+### To apply
+
+- `mockups/ui-31-page-background.html`: the drawing and its notes — done 2026-11-23.
+- `builder/ui-spec.md`: § 7 item 7 point 6, the six rulings and the drawing named; § 6, the
+  entry for a picture's position, zoom and tint controls; Appendix B, the § 7 table's row
+  for item 7, the drawing taken off the list of drawings owed, the phone and the failed
+  picture added to the list built from the words, and the mockups table's row for `ui-31`
+  — done 2026-11-23.
+- `notes/roadmap.md` C11: the color-or-picture question closed; the arrangement record's
+  entry on the data-side list now names the color or picture, the picture's file in the
+  repo and the text's light or dark — done 2026-11-23.
+- `README.md`: the next action — done 2026-11-23.
