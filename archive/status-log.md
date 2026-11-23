@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-22 (eleventh) — the generate dialog drawn and ruled as drawn
+
+The first of the six drawings Appendix B owed: `mockups/ui-27-generate-dialog.html`, eight
+scenes, gone through with the user one thing at a time and ruled as drawn, the words on
+screen with it. Ruled with it: the permission stays at Generate, its step waiting for a
+press of a button; "Stop generating" while it runs, a time limit on every step, and
+"Continue generating" after a stop; the list of what will happen in the future tense
+(`ui-22` scene 4 reworded); the button reads Update once the app is on the dashboard; the
+ticks start fresh every time the dialog opens; "your PDS" in the on-screen sentences that
+named the person's server (`ui-13`'s two confirms with them). Written into § 1 items 11, 13
+and 21, § 3 item 7, § 6 items 22 and 24, § 7 items 9 and 13, and Appendix B. Data side:
+none. Mockup rows: `ui-04` checked; `ui-06` checked; `ui-13` checked; `ui-22` checked.
+Details: `notes/decisions.md`, 2026-11-22 (fourteenth). Next: the five drawings still owed,
+the finished card first.
+
 ### 2026-11-22 (tenth) — Appendix B settled
 
 The user said Appendix B is closed, all seven items ruled; its heading reads `settled`. The

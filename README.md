@@ -12,9 +12,9 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-22._
 
-**Next action:** the six drawings Appendix B of `builder/ui-spec.md` owes (the list under
-its § 7 table), one a session: five can be drawn now, the generate dialog proposed first;
-the panes in rows and columns wait on roadmap C9.
+**Next action:** the five drawings Appendix B of `builder/ui-spec.md` still owes (the list
+under its § 7 table), one a session; the finished card in both its states is first.
+Four can be drawn now; the panes in rows and columns wait on roadmap C9.
 Then the spec's stale
 "Where we are" paragraph, its checklist to be agreed first. Then the user picks between
 roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow doc and

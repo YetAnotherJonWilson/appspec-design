@@ -281,6 +281,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-22 (eleventh) — Appendix B item 7 ruled: dates and the account of how a drawing changed come out of the three tables and the paragraphs around them; verdict words, pointers and what replaced what stay, undated; item 6's row count corrected to twenty-eight
 - 2026-11-22 (twelfth) — the mockups-table check: a changed mockup's row is either changed or marked checked in the status log; the check no longer fails for want of a row change
 - 2026-11-22 (thirteenth) — Appendix B settled, the user's word, all seven items ruled; the undated phrases of history left in its rows stay; a slip in its opening paragraph fixed
+- 2026-11-22 (fourteenth) — the generate dialog drawn in `ui-27` and ruled as drawn, gone through in fifteen things: the permission stays at Generate, its step waiting for a press of a button; "Stop generating" and a time limit on every step; the button reads Update once the app is on the dashboard; seven sentences say "your PDS" for the person's server
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -10660,3 +10661,222 @@ Ruled with it:
   done 2026-11-22.
 - `README.md`: the next action — done 2026-11-22.
 - Data side: none.
+
+## 2026-11-22 (fourteenth) — the generate dialog drawn and ruled as drawn; the permission stays at Generate and waits for a press; "Stop generating"; "your PDS" in seven sentences
+
+The first of the six drawings Appendix B owes was made: `mockups/ui-27-generate-dialog.html`,
+the generate dialog running, done, for a person not signed in, with a step failed, a
+permission refused, opened again after Close, and with the deploy failed after the app was
+placed. It was then gone through with the user and ruled as drawn (below). Reading its
+permission step, the user asked two things and ruled on both.
+
+Ruled:
+
+- The permission is still asked for at Generate (§ 7 item 9 point 2), where the dialog has
+  just listed what the app will ask for. Found while drawing: the step cannot open the
+  server's window by itself, as § 1 item 11 had it, since a browser lets a page open a
+  window only in the few seconds after a press and the press of Generate is by then past.
+  So the step waits, and a button in its row opens the window. Rejected: the app's pane
+  asking the first time it runs, which would take the step and the blocked window out of
+  the dialog and let Generate finish unattended, but end it on a pane that needs a
+  permission instead of a working app.
+- Three sentences that name the person's server say "your PDS": "Ask your PDS for the
+  app's permission" (first drawn in `ui-22` scene 4's list; since item 6 below the step's
+  label, the list's line being "Your PDS will ask you to allow the app."), the waiting row's "Your PDS
+  will ask you to allow Weeknight plans", and § 6 item 24's line, now "Your PDS hasn't
+  caught up with this update yet. This will be ready in a few minutes." The user asked
+  whether the server meant was the PDS, and wanted that plain.
+
+- Asked next about the three other on-screen sentences that said "your server", the user
+  ruled the same for them: the two shelf confirms, "Your records stay on your PDS; collect
+  it again to see them" and "Records you made with it stay on your PDS" (`ui-13`, § 7 item
+  13), and § 6 item 22's reason, "Your PDS didn't grant private storage. It may not support
+  it yet." No on-screen sentence in the spec or the mockups says "your server" now. The
+  spec's own prose keeps "the person's server".
+
+The drawing gone through with the user one thing at a time, fifteen in all, its scenes
+and what it assumed; with the fifteenth the whole drawing is ruled as drawn, the words on
+screen with it:
+
+1. Scene 1, the look of the running dialog, moments 1, 2, 4 and 5: ruled as drawn. The
+   dialog keeps its place, the fields and ticks give way to the list of what will happen as
+   five steps run from the top, a step not reached faint with an empty ring, the running
+   step with the spinner, a finished step ticked, the lexicons named one under the other
+   below the first step, the heading "Generating Weeknight plans" over "This can take a
+   minute."
+2. Closing the dialog while it runs. Drawn with no button at all. The user asked what
+   happens if it gets stuck, the internet going down for one. A lost connection fails the
+   running step (§ 1 item 13), which brings Retry and Close; a step that hangs without
+   failing had no way out. Ruled: while it runs the dialog has one button, "Stop
+   generating" ("Stop updating" on an update), and no Close; and every step has a time
+   limit, a step past it counting as failed with that as its reason, the length of the
+   limit the build's to set and list. Stopping gives up the step in hand and runs none
+   after it; it undoes nothing, and a step given up may still have landed, which does no
+   harm since running a step again is safe (§ 6 item 20). On the label: the user would
+   have "Stop generating" or "Cancel", never a bare "Stop", which he does not meet on the
+   web. "Stop generating" is the chat tools' label and pairs with Generate; "Cancel" is
+   the deploy tools' (GitHub Actions, Vercel, Netlify), where finished steps also stay,
+   but here the dialog's first screen already has a Cancel that means nothing happens.
+   Rejected: no way out but a failure; a Close that leaves the run going, which needs a
+   notice outside the dialog for the result; "Stop"; "Cancel". Drawn for it and not yet
+   gone through: the timed-out step as a second case of scene 4, and the dialog after a
+   stop as scene 8.
+3. Scene 1 moment 3, the permission step waiting: ruled as drawn, its words with it. The
+   line under the heading reads "The app is built and on your dashboard. One step needs
+   you."; the row reads "Your PDS will ask you to allow Weeknight plans", with an arrow
+   mark, not the spinner, the dialog waiting on the person; its button is "Review and
+   allow", the words of the pane's button in `ui-13` situation 7, with "opens your PDS's
+   own screen in a small window" beside it; "The rest follows once you have answered." at
+   the bottom left; "Stop generating" stays.
+4. The order of the steps: ruled as drawn. They run one at a time in the order the first
+   screen lists them. Nothing else runs while the permission step waits; a failed step
+   stops the ones after it, the listing after a failed deploy included; a refused
+   permission does not (§ 1 item 11). Rejected: the deploy and the listing going ahead
+   while the permission step waits, which ends sooner for a person who steps away but
+   leaves the list no longer read from top to bottom.
+5. Scene 2, done: ruled as drawn, its words with it. The heading becomes "Weeknight plans
+   is built"; the list of steps stays, all ticked; under it a box of two rows, "On your
+   dashboard" over "Opens your dashboard with the app in view." with the link "Open the
+   dashboard ›", and "At its address" over the address with the link "Open the app ›", an
+   app generated without the deploy having the first row alone; Close is the only button.
+6. Scene 3, the first screen for a person not signed in. Ruled first, on the list of what
+   will happen: the user found its lines, "Build the app", "Download the source as…", at
+   odds with the future tense of their heading, and with two doers, the wizard building
+   and the person downloading. Ruled: on the first screen each line is a sentence in the
+   future tense with the thing as its subject, "The app will be built.", "The source will
+   download as `weeknight-plans.zip`"; "Not published: your 2 new data types…" stands.
+   The signed-in list the same: "2 lexicons will be published: …", "The app will be built
+   and put on your dashboard.", "Your PDS will ask you to allow the app.", "The app will
+   be deployed to its address.", "The app will be listed in the library with the wizard's
+   picture." Changed in the three drawings of the first screen that are built from:
+   `ui-27` scenes 3 and 6 and `ui-22` scene 4; `ui-02`'s list is left, its dialog not
+   being built from, and its ruled "replacing the version there now" fits the new form
+   unchanged. Once the run starts the lines are steps and keep their short labels, "Build
+   the app and put it on your dashboard", a ticked "will be built" reading wrong. Rejected:
+   the heading changed to "Generate will:" over the short lines, which leaves "download
+   the source" with the wrong doer.
+   Then the rest of the scene, its case with no private type: ruled as drawn, its words
+   with it. The header has Sign in for the handle and "Saved in this browser"; the Author
+   box starts empty; deploy and the listing are grayed out with their reason on hover;
+   "Download the source" is ticked and cannot be unticked, with "what Generate makes
+   without a sign-in" beside it, the download being all Generate makes for this person;
+   under the list's first line, "Sign in and they are published under your own handle at
+   the next Generate. Records this download has written under the placeholder names are
+   left behind then."; Generate closes the dialog to the browser's download, so this
+   person sees neither the running nor the done screen.
+7. Scene 3, its case with one type marked private: ruled as drawn, its words with it. The
+   list gains one line between "Not published…" and "The app will be built.": "The
+   download will not ask for private storage, since the description of your private type,
+   the nights you plan, is not published either.", and under it in small type "Its
+   private features will show as unavailable. Signing in and generating again publishes
+   the description, and the app then asks." (§ 6 item 15).
+8. Scene 4, a step failed with an error: ruled as drawn, its words with it. The heading
+   becomes "Generating Weeknight plans failed"; the failed step has the error mark, the
+   lexicon published before it ticked "published" and the one that failed marked "not
+   published", the steps after it faint and never started; under the failed step, inside
+   the list, `ui-11`'s failure block in the error color: "Couldn't publish
+   ana.kitchen.night", then "The first lexicon is published and stays published. Nothing
+   after this step has run, and your app is as it was. Retry picks up from here.", then
+   the reason as returned; the bottom row has Close and Retry, Retry the main button.
+   Retry is in the dialog's bottom row and not in the failure block, where § 1 item 21
+   puts it for a card: the bottom row is where this dialog's buttons are, and Close sits
+   beside it.
+9. Scene 4's second case, a step past its time limit: ruled as drawn, its words with it.
+   As the error case, with two lines of the failure block changed: its first line reads
+   "Publishing ana.kitchen.night took too long", and its reason "publish
+   ana.kitchen.night: no answer within the time limit". The block does not say that the
+   step may have finished unseen; running it again is safe (§ 6 item 20), so nothing the
+   person does changes.
+10. Scene 5, the permission refused by the person. One sentence reworded by the user: the
+   note under the row reads "The permission wasn't granted. The app is on your dashboard,
+   and its pane there asks again.", the draft's "all the same" after "dashboard" dropped.
+   The rest ruled as drawn, its words with it: the heading "Weeknight plans is built", as
+   after a clean run; the permission step with a dash in the warning color, neither tick
+   nor error mark, its label "The app's permission was not given"; the note under it a
+   plain one, not the failure block; the other four steps ticked, the deploy and the
+   listing among them; in the result box, under "On your dashboard", 'Its pane says
+   "needs a new permission", with a button that asks again.'; Close the only button, the
+   pane's button being the way to ask again.
+11. Scene 5's second case, an update whose new permission the PDS refuses while it holds
+   its old copy of the app's permission file (§ 6 item 24): ruled as drawn, its words with
+   it. The heading is "Weeknight plans is updated"; the first step reads "Publish 1
+   lexicon", the new one ticked under it and, under that, "Already published: …" naming
+   the others, as the first screen's list does; the build and deploy steps carry
+   "replacing the version there now" and the last reads "Keep it listed in the library
+   with the wizard's picture"; the permission step has the dash, its label "The app's new
+   permission is not given yet", and under it § 6 item 24's two sentences and then "Until
+   then the app runs with the permission it has, and its pane on your dashboard asks for
+   the new one."; in the result box, under "On your dashboard", 'Its pane says "needs a
+   new permission"; its button works in a few minutes.'; Close the only button. The step
+   does not wait for a press here: the refusal comes before any window is needed, so the
+   row never shows "Review and allow".
+12. Scene 6, the dialog opened again after a failed run was closed: ruled as drawn. The
+   description and the author are as they were; the list starts "1 lexicon will be
+   published: …" with "Already published: …" in small type under it (§ 1 item 13); the
+   three extras are back at their starting ticks, deploy on, the download and the listing
+   off, although the listing was ticked for the run that failed. § 1 item 11's "The three
+   extras are asked again each time" is said of an update; ruled here to hold every time
+   the dialog opens, a failed first run included. Rejected: the ticks of a run that did
+   not finish remembered, which has the wizard keep a failed run's choices and shows a
+   person back days later ticks they do not remember; Retry is there for the same run
+   again.
+13. Scene 7, the deploy failed after the app was placed on the dashboard: ruled as drawn,
+   its words with it. The heading is "Weeknight plans is built, but not deployed"; the
+   first three steps are ticked, the deploy has the error mark and the listing is faint,
+   not run; under the deploy, the failure block: "Couldn't deploy Weeknight plans to its
+   address", then "The app is on your dashboard and works there. It is not at its
+   address, and it is not listed in the library. Retry picks up at the deploy.", then the
+   reason as returned, what stands said before what is missing; under the list the result
+   box with the one row "On your dashboard" and its link, and no address row; Close and
+   Retry, Retry the main button.
+14. The builder's button after a run that did not finish. § 1 item 11 says "Once an app is
+   built the button reads Update"; § 1 item 13 says of a failed run "the button stays
+   Generate or Update as before", written with a failure before anything is built in
+   mind. Ruled: the button reads Update from the moment the app is on the dashboard, the
+   end of the build step, however the run ends after that. A run that fails, passes its
+   time limit or is stopped before the build step finishes leaves the button as it was; one
+   that does so after leaves it reading Update, and the finished card reads "On your
+   dashboard". The dialog opened after scene 7's Close is the Update one, its build line
+   with "replacing the version there now" and its deploy line without, nothing being
+   deployed. The user asked whether she can then deploy without replacing the dashboard
+   copy: only by Retry while the dialog is open; after Close, Update builds again from the
+   builder, replaces the dashboard copy and deploys, which changes nothing for an app not
+   edited since and sends an edited one to both places. Rejected: a deploy on its own,
+   a new feature that lets the two copies differ, where § 1 item 11 has every update keep
+   them the same version.
+15. Scene 8, the run stopped by the person: ruled as drawn with two changes, its words with
+   it. Pressing "Stop generating" stops at once, with no question first, since stopping
+   loses nothing. The heading is "You stopped generating Weeknight plans"; the steps
+   finished are ticked, the step given up has a square stop mark in place of the spinner,
+   the rest are faint; under the stopped step a plain note, not the failure block,
+   nothing having gone wrong; Close, and a main button that resumes at the stopped step.
+   Changed by the user: the main button reads "Continue generating" ("Continue updating"
+   on an update), the draft's "Keep generating" being what a button says to decline
+   stopping a run still going, and "Continue generating" what ChatGPT showed beside "Stop
+   generating" for an answer cut off; and the note reads "Stopped here. The two lexicons
+   are published and stay published. Nothing after this step has run.", the draft's "and
+   your app is as it was" dropped, since a step given up may still have landed (thing 2)
+   and the app then be on the dashboard. Scene 4's failure block keeps its "your app is
+   as it was", its failure coming before the build.
+
+### To apply
+
+- `mockups/ui-27-generate-dialog.html`: the three sentences; "Stop generating", the
+  timed-out case and scene 8; the list's future tense; the two rewordings (things 10 and
+  15); its notes marked ruled and its list of assumptions emptied and removed — done
+  2026-11-22.
+- `mockups/ui-22-library-contents.html` scene 4: the list's five lines — done 2026-11-22.
+- `mockups/ui-13-dashboard-modes.html`: the two shelf confirms and the note that quotes
+  them — done 2026-11-22.
+- `builder/ui-spec.md`: § 1 item 11, the permission step and the three sentences; § 7 item 9
+  point 2, kept at Generate and the rejection; § 7 item 9 point 5 and § 6 item 24, the line;
+  § 7 item 13, the two confirms; § 6 item 22, the reason; § 1 item 11, the order of the
+  steps, "Stop generating", the drawing named, the button reading Update from the end of
+  the build step, the ticks starting afresh, the dialog for a person not signed in; § 1
+  item 13, the failed step rewritten with the time limit and the button, and stopping
+  added; § 3 item 7, a step timed out or given up; Appendix B, the § 1 table's rows for
+  items 11 and 13, the generate dialog taken off the list of drawings owed, and the
+  mockups table's rows for `ui-27` and `ui-02` — done 2026-11-22.
+- `README.md`: the next action — done 2026-11-22.
+- Data side: none; nothing ruled here is stored. § 3 item 7 carries the one line on how the
+  run treats a step timed out or given up.

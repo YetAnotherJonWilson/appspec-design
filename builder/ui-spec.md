@@ -343,22 +343,48 @@ permission the app will ask for, the deploy, the download, the listing; and a si
 starts it. Lexicons are published as part of generating, as the old builder did,
 so the list doubles as the confirm. When the app has a private type, the publish step is not
 finished until that type's storage description can be found, since a server that looks too
-early refuses the app's sign-in for half an hour (§ 6 item 22, 2026-11-21). The permission step opens the server's consent screen in a
-popup, as collecting an app does (§ 7 item 9), since the app runs on the dashboard as the person
-and needs its own grant; refused, by the person or by a server still holding its old copy of a
+early refuses the app's sign-in for half an hour (§ 6 item 22, 2026-11-21). The permission step waits for a press: its row
+carries a button, and the button opens the server's consent screen in a popup, as collecting
+an app does (§ 7 item 9), since the app runs on the dashboard as the person and needs its own
+grant. The step cannot open the popup itself: a browser lets a page open a window only in the
+few seconds after a press, and the press of Generate is by then past (ruled 2026-11-22). The
+lines of the list of what will happen are sentences in the future tense with the thing as
+their subject, to match the heading, as in "The app will be built and put on your
+dashboard."; once the run starts the same lines are steps with short labels, as in "Build the
+app and put it on your dashboard" (ruled 2026-11-22). The sentences that name the person's
+server say "your PDS" (ruled 2026-11-22): the list's "Your PDS will ask you to allow the
+app.", the step's "Ask your PDS for the app's permission", the waiting row's, and § 6 item
+24's line; with them the two shelf confirms of § 7 item 13 and § 6 item 22's reason. Refused, by the person or by a server still holding its old copy of a
 regenerated app's permission file (§ 6 item 24), the app is still built and placed, and its pane shows "needs a
 new permission" with a button that asks again (§ 7 item 9 point 5).
 The same modal shows progress step by step, since a build or deploy can take time; a download
-needs no progress of its own, the browser's download UI handles it. When it finishes the modal
+needs no progress of its own, the browser's download UI handles it. The steps run one at a
+time in the order the list gives them (ruled 2026-11-22): nothing else runs while the
+permission step waits; a failed step stops the ones after it, the listing after a failed
+deploy included; a refused permission does not, its row being neither done nor failed, and
+when it is the server that refuses (§ 6 item 24) the step does not wait for a press, the
+refusal coming before any window is needed. While the run goes on the dialog has one button,
+"Stop generating" ("Stop updating" on an update), and no Close (ruled 2026-11-22); what
+stopping does, and a step that hangs, are item 13's. When it finishes the modal
 reads "On your dashboard" with a link that opens the dashboard with the app in view, and the
 deployed address with its open link when there is one; the finished card (item 7) shows the
-same from then on, and the app's tile in arrange mode (item 3) gains the address too. Rejected:
+same from then on, and the app's tile in arrange mode (item 3) gains the address too. The
+dialog running, done and with a permission refused is drawn in
+`mockups/ui-27-generate-dialog.html`, scenes 1, 2 and 5, ruled as drawn 2026-11-22, the words
+on screen with them. Rejected:
 a dialog that makes the person choose between the page and a deploy, since the page is where
-every built app lives and deploy is an addition, not an alternative.
+every built app lives and deploy is an addition, not an alternative; the deploy and the
+listing going ahead while the permission step waits, which leaves the list no longer read
+from top to bottom; a Close that leaves the run going, which needs a notice outside the
+dialog for the result; the button reading "Stop", or "Cancel", which the dialog's first
+screen already uses to mean nothing happens.
 
-Once an app is built the button reads Update. Updating replaces the dashboard copy and, if the
+Once an app is built the button reads Update: from the end of the build step, when the app is
+on the dashboard, however the run ends after that (ruled 2026-11-22; item 13). Updating replaces the dashboard copy and, if the
 app is deployed, the deployed version; the old one is not kept. The three extras are asked again
-each time, the listing and its picture included. A change that would break the
+each time, the listing and its picture included; they start at their starting ticks every
+time the dialog opens, the ticks of a run that failed or was stopped not kept (ruled
+2026-11-22). A change that would break the
 records people have already written, such as a removed or retyped field, is warned about in the
 generate dialog before the person confirms. Both are drawn in `mockups/ui-02-incomplete.html`,
 ruled as drawn 2026-11-22: the button, the dialog's title and its start button read Update,
@@ -400,11 +426,14 @@ without sign-in under a name the person picks, first come first served; publishi
 sign-in under a random name with a secret in the browser to recognize the person's return,
 which would be the first thing stored that identifies a browser to the server; a first part
 the person picks, or none, since two makers' `todoItem` would then share one place in the repo
-of anyone using both apps. The dialog for a person not signed in is drawn again before it is
-built, in the form of `ui-22` scene 4 (Appendix B). `mockups/ui-02-incomplete.html` draws it in
-an earlier form that is not built from, of which two things are kept (2026-11-22): the author
-box starts empty, and the choices that need a sign-in are grayed out, with the reason on
-hover, "Needs a sign-in: a running app runs as its author". The notice is not drawn.
+of anyone using both apps. The dialog for a person not signed in is drawn in
+`mockups/ui-27-generate-dialog.html` scene 3, with and without a private type, ruled as drawn
+2026-11-22, the words on screen with it: the author box starts empty, and the choices that
+need a sign-in are grayed out, with the reason on hover, "Needs a sign-in: a running app runs
+as its author", both kept from the earlier form in `mockups/ui-02-incomplete.html`, which is
+not built from; the download is ticked and cannot be unticked, being all Generate makes for
+this person; and Generate closes the dialog to the browser's download, with no progress
+screen. The notice is not drawn.
 The warning about breaking records checks against the last generated AppSpec, kept in the app's
 record (ruled, § 3 item 7, 2026-11-07). Failures,
 the deploy service or the lexicon publish failing, are item 13's.
@@ -463,14 +492,32 @@ elements; none adds an element of its own. Drawn, for the two new elements, in
   dashboard, and an address with no record gets the not-found page itself (ruled 2026-11-22). A
   file that will not open shows the reason in place wherever it was opened from, the menu entry, the
   shelf tile or the opening card's link (item 9), and the app already open is untouched.
-- A deploy or lexicon publish failing partway (item 11): the generate dialog's step list shows
-  the failed step with the reason as returned, the steps before it as done, and offers Retry,
-  which resumes from the failed step and leaves the steps before it done, and Close. Lexicons already published stay published and are listed as such
-  the next time the dialog opens. The app's deployed state is what it was before; the button
-  stays Generate or Update as before. Drawn before it is built, with the dialog running
-  (Appendix B; ruled 2026-11-22): the failed step; a refused permission's row, which is neither
-  done nor failed (item 11); the dialog opened again after Close; and what the dialog says when
-  a deploy fails after the app is already placed on the dashboard.
+- A step of the generate run failing partway (item 11): the generate dialog's step list shows
+  the failed step with the reason as returned, in the failure block under the step, the steps
+  before it as done and the ones after it not started, and offers Retry,
+  which resumes from the failed step and leaves the steps before it done, and Close, both in
+  the dialog's bottom row. Every step has a time limit, and a step past it counts as failed
+  with that as its reason, so a step that hangs cannot leave the dialog running; how long the
+  limit is is the build's to set, listed for the user at the merge (ruled 2026-11-22).
+  Lexicons already published stay published and are listed as such
+  the next time the dialog opens. The app's deployed state is what it was before. A run that
+  fails before the build step finishes leaves the button Generate or Update as before; one
+  that fails after it leaves the app on the dashboard and the button reading Update (item
+  11), and the dialog says what stands before what is missing (ruled 2026-11-22). After
+  Close, Update builds again from the builder, replaces the dashboard copy and deploys;
+  rejected, a deploy on its own, which would let the two copies differ.
+- The person stopping the run with "Stop generating" (item 11; ruled 2026-11-22): the dialog
+  stops at once, with no question first. The step in hand is given up and none after it
+  runs; nothing done is undone, and a step given up may still have landed, which does no
+  harm since running a step again is safe (§ 6 item 20). The dialog shows the step given up
+  with a stop mark and a plain note under it, not the failure block, and offers "Continue
+  generating" ("Continue updating" on an update), which resumes at that step, and Close. The
+  button afterward follows the same rule as after a failure. Rejected: "Keep generating",
+  which is what a button says to decline stopping a run still going.
+- Both are drawn in `mockups/ui-27-generate-dialog.html`, ruled as drawn 2026-11-22, the
+  words on screen with it: scene 4, a step failed, by an error and by passing its time
+  limit; scene 6, the dialog opened again after Close; scene 7, the deploy failed after the
+  app was placed; scene 8, stopped by the person. A refused permission is item 11's.
 - A failure the page did not expect: the banner with the reason and Reload; the AppSpec is
   wherever item 10 left it.
 
@@ -684,7 +731,10 @@ personal page; the ninth is the tour.
   popover, this one and the status popover of § 7 item 2 included, closes on a click anywhere
   outside it (ruled 2026-10-26).
 - The modal (items 6, 11): takes the screen for something that needs it, a list to work
-  through or a process with progress and a result. Never for a plain message.
+  through or a process with progress and a result. Never for a plain message. A failed step
+  of the generate dialog shows the card's failure block under that step, with Retry in the
+  dialog's bottom row beside Close, where the dialog's buttons are, not in the block (item
+  13; ruled 2026-11-22).
 - New, the card in place: an open dialog card, or a search inside one, shows its own failure
   inside itself, under its content, with the reason and Retry as a button in the failure block,
   keeping what the person typed;
@@ -1421,6 +1471,9 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    that. The UI keeps each finished step's result as it goes, the published lexicons'
    addresses and the build reference; when a step fails its row shows the reason as returned,
    the rows before stay done, and Retry re-calls that step and continues (§ 1 item 13).
+   A step past its time limit, and a step given up when the person stops the run, are the
+   same to the UI: it stops waiting for that call and makes no later one, and Retry or
+   "Continue generating" re-calls it (§ 1 item 13, ruled 2026-11-22).
    Nothing done is redone or undone. The generator holds no run state and knows only the call
    it is answering, the same in the browser or as a service, which leaves C12's question of
    where it runs open. Rejected: run state inside the generator with a resume token; Retry
@@ -2105,7 +2158,7 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     refusals differing only in the permission the message names. The app reads the list and
     sends no such request. When the Spaces permission is missing, the private features show as
     unavailable with one reason that covers both possible causes, the server having no Spaces
-    or the person having turned the permission off on the consent screen, such as "Your server
+    or the person having turned the permission off on the consent screen, such as "Your PDS
     didn't grant private storage. It may not support it yet." A server that gains Spaces later
     is noticed only when the person grants the app its permissions again. Rejected: the
     request alone; the list plus the request, telling the two causes apart by the wording of
@@ -2200,7 +2253,7 @@ Assumed about the server, not verified; each needs a check, or a ruling that hol
     first Generate. The page tells the case without reading the error's wording: the
     server refused although every permission asked for is in the app's current file. It
     shows no error. The app runs on with the permissions it has, the pane's "needs a new
-    permission" note gains the line "Your server hasn't caught up with this update yet. This will be ready in a few minutes."
+    permission" note gains the line "Your PDS hasn't caught up with this update yet. This will be ready in a few minutes."
     and its button waits; the page asks the server again quietly about once a minute,
     and when the request is accepted the line goes and the button works. For the author,
     Generate finishes and places the app, and the permission is asked for from the pane.
@@ -2930,8 +2983,10 @@ points gone over one by one:
    "What it will ask for" on the library entry; for the person's own apps, at Generate, which
    also places the app. An own app regenerated with an added permission can meet point 5's
    wait; Generate then finishes and places the app, and the permission is asked for from
-   the pane (ruled 2026-11-20, § 6 item 24). Rejected: at first placing on the dashboard, which would open the consent
-   in the middle of a drag, away from the entry that explained the permissions. An app that sits
+   the pane (ruled 2026-11-20, § 6 item 24). Kept at Generate 2026-11-22, where the dialog has just listed what the app
+   will ask for; the step waits for a press of its button (§ 1 item 11). Rejected: at first placing on the dashboard, which would open the consent
+   in the middle of a drag, away from the entry that explained the permissions; the app's pane
+   asking the first time it runs, which ends a Generate on a pane that needs a permission. An app that sits
    in the pool unplaced, or placed only on the public page in viewer mode, holds a grant it does
    not use; item 13 drops the connection when the app leaves the pool.
 3. How the consent screen is shown — ruled 2026-10-12. In a popup window opened from the press of
@@ -2954,7 +3009,7 @@ points gone over one by one:
    Ruled 2026-11-20 (§ 6 item 24): for up to 10 minutes after the author's regeneration the
    person's server may still hold its old copy of the app's permission file and refuse the
    request before its screen. The page tells this from a refusal of a request whose every
-   permission is in the app's current file. The note then gains the line "Your server hasn't caught up with this update yet. This
+   permission is in the app's current file. The note then gains the line "Your PDS hasn't caught up with this update yet. This
    will be ready in a few minutes."
    and the button waits. The page asks the server again quietly about once a minute, and
    when the request is accepted the line goes and the button works. Not drawn.
@@ -3085,14 +3140,14 @@ app, the sentence saying what goes and what stays. The points gone over one by o
    collection asks it to show its consent screen regardless (`prompt=consent`; § 6 item 23,
    ruled 2026-11-19). The person's records come back on their own, since the re-collected app
    reads the same collections. The removal confirm says so: "Removes Grocery list from your
-   apps. Your records stay on your server; collect it again to see them." Rejected: keeping the
+   apps. Your records stay on your PDS; collect it again to see them." Rejected: keeping the
    removed pool entry aside so that re-collecting restores the pin setting and placements, a
    hidden store of removed apps for little gain.
 5. The confirm before deleting an own app — ruled 2026-10-14, closing the user's question of
    2026-09-30; the sentence and a typed name added 2026-10-26. The inline confirm, as every
    deletion has (§ 1 item 18), with the warning in its sentence: "Deletes Grocery list for good.
    It will be erased from your App collection on your Personal Data Server, and it will stop
-   working here. Records you made with it stay on your server." Then a field, "Type Grocery list
+   working here. Records you made with it stay on your PDS." Then a field, "Type Grocery list
    to confirm", Delete disabled until the name matches, and Keep. The typed name is for own apps
    only: deleting destroys the design itself, while a removed collected app (point 4) comes back
    by collecting again, so Remove / Keep stays one press. No dialog, so § 1 item 21 stands, the
@@ -3575,9 +3630,9 @@ _not discussed_ unless marked.
 | 8 The advanced panel | not drawn; opens over the workspace as the incomplete list does | | |
 | 9 Export and open a file | `ui-17-tour-owner-header.html` for the opening card's link; `ui-13-dashboard-modes.html` for the shelf's tile; `ui-08-landing-tour.html` for what follows the link | `ui-17` scene 9, the fine print's "Open it here"; `ui-13` form A, the "Open a file" tile after New app on the shelf; `ui-08` `#signin-back`, the sign-in card as the returning-visitor state over the file's app, drawn there without the ← this card keeps. Not drawn: the replace confirm; the reason a file will not open, in place where it was opened from (item 13) | `ui-08`'s "Open it" link at `#question` |
 | 10 Save to PDS | `ui-11-notices.html` for the saved mark | scenario C steps 1 to 3, the mark reading "Saved", "Unable to save" and "Saving…"; scenario D step 2, the popover with the reason and Retry. Not drawn: "Changed elsewhere" with Reload and Overwrite; "Saved in this browser" | |
-| 11 After Generate | `ui-22-library-contents.html` for the dialog; `ui-02-incomplete.html` for the Update wording and the breaking-change warning (ruled as drawn), on the builder as `ui-04-layout-d.html` draws it | `ui-22` scene 4, `#s4`: the description and the author, the three extras, the picture choice under the listing, the list of what will happen. `ui-02`, the Gate knob set to ready and the Deployed-before knob to yes: the button, the dialog's title and its start button reading Update, the list's "replacing the version there now", and the warning box above the buttons, all placed in `ui-22` scene 4's dialog. In `ui-02` in an earlier form, not built from: the dialog running with steps and done with the address, without the permission step and without "On your dashboard"; the dialog for a person not signed in (the Signed-in knob), of which the empty author box and the grayed-out choices with their reason are kept. Not drawn: the dialog running and done as ruled, with "On your dashboard" and its link; the dialog for a person not signed in as ruled, with its line about unpublished types (§ 6 item 15); the address on the shelf tile; the notice at a first new data type for a person not signed in; the dialog with a step failed, a permission refused, opened again after Close, and a deploy failed after the app is placed (item 13) | `ui-02`'s dialog, a choice of three things to produce (§ 7 item 6 point 6); `ui-02`'s line by the button giving the deployed address |
+| 11 After Generate | `ui-22-library-contents.html` for the dialog's first screen; `ui-27-generate-dialog.html` for the dialog once started and for a person not signed in (ruled as drawn); `ui-02-incomplete.html` for the Update wording and the breaking-change warning (ruled as drawn), on the builder as `ui-04-layout-d.html` draws it | `ui-22` scene 4, `#s4`: the description and the author, the three extras, the picture choice under the listing, the list of what will happen. `ui-02`, the Gate knob set to ready and the Deployed-before knob to yes: the button, the dialog's title and its start button reading Update, the list's "replacing the version there now", and the warning box above the buttons, all placed in `ui-22` scene 4's dialog. `ui-27`: scene 1, `#s1-m1` to `#s1-m5`, the dialog running, the permission step waiting for its button at `#s1-m3`; scene 2, `#s2`, done, with "On your dashboard" and the address, each with its link; scene 3, `#s3-public` and `#s3-private`, a person not signed in, without and with a private type; scene 5, `#s5-deny` and `#s5-server`, a permission refused by the person and by a server holding its old copy. In `ui-02` in an earlier form, not built from: the dialog running with steps and done with the address, without the permission step and without "On your dashboard"; the dialog for a person not signed in (the Signed-in knob), of which the empty author box and the grayed-out choices with their reason are kept. Not drawn: the address on the shelf tile; the notice at a first new data type for a person not signed in | `ui-02`'s dialog, a choice of three things to produce (§ 7 item 6 point 6); `ui-02`'s line by the button giving the deployed address |
 | 12 Narrow screens | `ui-10-narrow.html`; `ui-24-builder-responsive.html` for the same accordion below 1024px; `ui-26-phone-slot-controls.html` for a slot's buttons | `ui-10` phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel; `ui-24` below 1024px: the same accordion, the phone card carrying the desktop card's buttons; `ui-26` phone B: a slot's × and small "+ row" shown when the slot is tapped. Not drawn: moving a component tile by taps or by keyboard, the picked-up tile and its landing place (§ 4 item 4 point 1) | `ui-10` phones 1, 3 and 4, the rejected options; `ui-26` phone A; the old builder's accordion |
-| 13 Errors and edge states | `ui-11-notices.html` | scenarios A and B (the engine and a search failing in the card, the chosen steps marked) and C (the network gone, an unexpected failure); scenario D is the rejected header-mark-alone form. Not drawn: the generate dialog's failed step, which is item 11's row; an app that cannot be opened, its tile on the shelf and the page at its address; the reason a file will not open, which is item 9's row | |
+| 13 Errors and edge states | `ui-11-notices.html`; `ui-27-generate-dialog.html` for the generate dialog (ruled as drawn) | `ui-11`: scenarios A and B (the engine and a search failing in the card, the chosen steps marked) and C (the network gone, an unexpected failure); scenario D is the rejected header-mark-alone form. `ui-27`: scene 4, `#s4-error` and `#s4-slow`, a step failed, by an error and by passing its time limit; scene 6, `#s6`, the dialog opened again after Close; scene 7, `#s7`, the deploy failed with the app already placed; scene 8, `#s8`, the run stopped by the person; the refused permission is item 11's row. Not drawn: an app that cannot be opened, its tile on the shelf and the page at its address; the reason a file will not open, which is item 9's row | |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
 | 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04`. Not drawn: the Inlay components as the ruled list, the compatible ones first and the rest behind the "show incompatible" toggle (§ 2 item 4), scenario B showing five as tiles under the built-in kinds; the sentence under a name already in use (§ 2 item 5) | |
 | 16 The two workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
@@ -3619,11 +3674,6 @@ What the two tables list as not drawn (the checklist's items 3 and 5). Drawn and
 ruled as drawn before it is built:
 
 - the finished card in both its states, its sentences and button labels with it (§ 1 item 7);
-- the generate dialog running, done with "On your dashboard" and its link, and for a person
-  not signed in with the line about unpublished types (§ 1 item 11), in the form of `ui-22`
-  scene 4, the last keeping `ui-02`'s empty author box and grayed-out choices with their
-  reason; with it the dialog with a step failed, a permission refused, opened again after
-  Close, and a deploy failed after the app is placed (§ 1 item 13);
 - moving a component tile by taps (§ 1 item 12), and by keyboard in the same drawing, the
   picked-up tile and its landing place (§ 4 item 4 point 1);
 - the data type's form (§ 1 item 17), its × with it (§ 1 item 18), of which `ui-19` scene 5
@@ -3678,7 +3728,7 @@ and its redirect (§ 7 item 4 point 1).
 | Mockup | What it holds | What stands |
 |---|---|---|
 | `ui-01-dialog-columns.html` | five columns, the dialog card, Generate, the header; paused and manual modes | replaced: the layout, the header with its Generate button and the paused and manual modes by `ui-04`; the card by `ui-09` |
-| `ui-02-incomplete.html` | the incomplete marks and counts, the Generate modal, an empty column, a dangling component; the generate dialog in its three states, Update and the breaking-change warning, download only when signed out | current (item 6; the dangling case, item 18, ruled as drawn; of item 11's generate dialog, the Update wording and the breaking-change warning, ruled as drawn and placed in `ui-22` scene 4's dialog); its picture of the builder, five columns of cards, not built from, everything it is current for sitting on the builder as `ui-04` draws it; the dialog itself, a choice of three things to produce, replaced by `ui-22` scene 4 and not built from; the dialog running, done and for a person not signed in an earlier form, to be drawn again before they are built; the spinner on its step list's running step is the look of the spinner everywhere (§ 4 item 3 point 3); its colors are an older set, its faint gray below § 4 item 4 point 3's bar, and are not built from, the look being `ui-04`'s (§ 1 item 20) |
+| `ui-02-incomplete.html` | the incomplete marks and counts, the Generate modal, an empty column, a dangling component; the generate dialog in its three states, Update and the breaking-change warning, download only when signed out | current (item 6; the dangling case, item 18, ruled as drawn; of item 11's generate dialog, the Update wording and the breaking-change warning, ruled as drawn and placed in `ui-22` scene 4's dialog); its picture of the builder, five columns of cards, not built from, everything it is current for sitting on the builder as `ui-04` draws it; the dialog itself, a choice of three things to produce, replaced by `ui-22` scene 4 and not built from; the dialog running, done and for a person not signed in an earlier form, not built from, `ui-27` being their drawing; the spinner on its step list's running step is the look of the spinner everywhere (§ 4 item 3 point 3); its colors are an older set, its faint gray below § 4 item 4 point 3's bar, and are not built from, the look being `ui-04`'s (§ 1 item 20) |
 | `ui-03-wireframes.html` | layouts A to D: text on the left, a diagram on the right | D chosen and drawn as `ui-04`; A to C rejected |
 | `ui-04-layout-d.html` | layout D as a working page; deleting any item; the Opened-from knob: the builder opened on a copy of someone else's document, the "Made from" header mark and its popover, which closes on an outside click | current (items 4, 14, 16, 17, 18, 20; item 15's option rows; the header; § 7 items 1 and 2, the way back and its label; § 7 item 11; the builder behind `ui-08`'s cards, § 1 item 2, and under everything current in `ui-02`); deleting an item ruled as drawn, a deleted data type's field list going with its card and an answer left with no requirement marked; the three contrast tokens at § 4 item 4 point 3's values; its ghost column and lock band are the look of those two moves made by keyboard (§ 4 item 4 point 1) |
 | `ui-05-landing-login.html` | landing and sign-in wireframes A to D, from scratch | D2 chosen and drawn as `ui-06` screen 3; the rest replaced by `ui-08`; its step 2 carries § 1 item 2's heading and hint |
@@ -3705,3 +3755,4 @@ and its redirect (§ 7 item 4 point 1).
 | `ui-24-builder-responsive.html` | § 7 item 19's builder: layout D (mockup 04, its default state, no knobs) at 1024px and above, the ruled phone accordion (mockup 10 phone 2) below, one page filling the browser with one media query; the same moment in both, the Item list card; the preview frame scaled down whole when its lane is narrower, with the percentage in its header; the text column folded to a rail when the lane would be narrower than the tablet frame, opening as a drawer. Ruled with it: the phone card carries the desktop card's buttons; the Item list tile and the "list" arrow lit on the phone; the rail's look and the drawer | current (§ 7 item 19, ruled as drawn; § 1 item 12); the three contrast tokens at § 4 item 4 point 3's values |
 | `ui-25-page-responsive.html` | § 7 item 19's personal page: mockup 13's dashboard (form A, situation 1) and mockup 20's public page at 1024px and above, mockup 16's phones 1 and 2 below, one page with one media query and the header's Dashboard / Public page switch working; `#public` opens on the public side. Ruled with it: one set of records at both widths, mockup 13's; the header sticky. The dashboard is on the same background as the public side at both widths, each app a panel on its own colors, under item 7 point 6's one-background rule | current (§ 7 item 19, ruled as drawn; the dashboard's background, items 3 and 7) |
 | `ui-26-phone-slot-controls.html` | two phones for § 6 item 16, the manual workflow in the stacked diagram: a view's hover-only buttons (the × on a slot, the small "+ row" inside a slot) always shown, or shown when a slot is tapped; the size switch works, the mobile layout at true size and the tablet and desktop layouts scaled down | phone B current (§ 1 item 12, ruled); phone A rejected |
+| `ui-27-generate-dialog.html` | the generate dialog of § 1 item 11 after its start button is pressed, and § 1 item 13's states of it, in the form of mockup 22 scene 4 and on its app, eight scenes: running, stepped through five moments, the list of what will happen become the list of steps, the lexicons named one by one, the permission step waiting with its button, "Stop generating" the one button; done, with "On your dashboard" and the address, each with its link; a person not signed in, the author empty, deploy and the listing grayed out with their reason, the download ticked and fixed, the placeholder names in the list, with and without a private type; the publish step failed partway, by an error and by passing its time limit; a permission refused, by the person or by a server holding its old copy, the second on an update; the dialog opened again after Close; the deploy failed with the app already placed; the run stopped by the person, with "Continue generating" | current (§ 1 items 11 and 13, ruled as drawn, every scene, the words on screen with it; the reasons in its failure blocks are invented examples) |

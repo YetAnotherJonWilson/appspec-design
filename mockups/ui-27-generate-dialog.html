@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 27 — the generate dialog: running, done, for a person not signed in, its failures, and stopped</title>
+<style>
+  /* ===== theme tokens, copied from mockup 04; the two error tokens are mockup 11's ===== */
+  :root {
+    --color-bg: #08080f; --color-surface: #14141f; --color-surface-2: #1a1a28; --color-elevated: #22222e;
+    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #9090aa;
+    --color-accent: #00e5ff; --color-accent-glow: rgba(0,229,255,0.15); --color-accent-line: rgba(0,229,255,0.3);
+    --color-warn: #ffb547; --color-warn-glow: rgba(255,181,71,0.15);
+    --color-error: #ff6b7a; --color-error-glow: rgba(255,107,122,0.15);
+    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.4);
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: ui-monospace, Menlo, monospace;
+    --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px;
+    --line-thin: 1px; --shadow-card: 0 12px 40px rgba(0,0,0,0.6);
+    --motion-fast: 150ms;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font-ui); background: var(--color-bg); color: var(--color-text); font-size: 0.9rem; line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro, .notes { color: var(--color-text-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro b, .notes b { color: var(--color-text); font-weight: 600; }
+  .intro { margin-bottom: 1rem; }
+  .notes { margin-top: 0.6rem; }
+  .notes ol { padding-left: 1.4rem; margin-top: 0.2rem; }
+  .notes li { margin-bottom: 0.15rem; }
+
+  /* ---- mockup controls (not part of the design) ---- */
+  .ctl { font-size: 0.72rem; color: var(--color-text-3); margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .ctl .lb { width: 4.2rem; }
+  .pick { display: inline-block; border: 1px solid var(--color-border-2); border-radius: 4px; padding: 0.15rem 0.5rem; color: var(--color-text); background: var(--color-surface-2); font-size: 0.7rem; white-space: nowrap; cursor: pointer; }
+  .pick.cur { border-color: var(--color-accent); color: var(--color-accent); }
+
+  /* ---- the screen: mockup 22 scene 4's, the builder muted behind the dialog ---- */
+  .screen { width: 1280px; height: 800px; background: var(--color-surface); border: 1px solid var(--color-border-2); border-radius: 6px; position: relative; overflow: hidden; font-size: 0.78rem; color: var(--color-text-2); }
+  .hdr { height: 44px; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; padding: 0 1rem; gap: 0.8rem; color: var(--color-text); background: var(--color-surface-2); }
+  .hdr .name { font-weight: 600; }
+  .hdr .sp { flex: 1; }
+  .hdr .mk { color: var(--color-text-3); font-size: 0.68rem; }
+  .hdr .hand { color: var(--color-text-2); font-size: 0.74rem; }
+  .hdr .menu { color: var(--color-text-2); font-size: 1rem; }
+  .ws { position: absolute; inset: 44px 0 0 0; display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 16px; padding: 20px; opacity: 0.35; }
+  .ws .col { border: 1px solid var(--color-border-2); border-radius: 6px; padding: 12px; }
+  .ws .col b { display: block; color: var(--color-text); font-size: 0.78rem; margin-bottom: 10px; }
+  .ws .col i { display: block; height: 34px; border: 1px solid var(--color-border-2); border-radius: 4px; margin-bottom: 8px; }
+  .veil { position: absolute; inset: 0; background: rgba(5,5,10,0.55); z-index: 20; display: flex; align-items: center; justify-content: center; }
+
+  /* ---- the dialog: mockup 22 scene 4's shape ---- */
+  .gd { width: 620px; background: var(--color-surface); border: 1px solid var(--color-border-2); border-radius: 8px; box-shadow: 0 24px 80px rgba(0,0,0,0.7); padding: 18px 22px 16px; color: var(--color-text); }
+  .gd h3 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; }
+  .gd .lead { color: var(--color-text-2); font-size: 0.76rem; margin: -6px 0 10px; }
+  .gd code { font-family: var(--font-mono); font-size: 0.66rem; color: var(--color-text-2); word-break: break-all; }
+  .gd .f { display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: start; margin-bottom: 8px; font-size: 0.76rem; }
+  .gd .f label { color: var(--color-text-3); padding-top: 4px; }
+  .gd .in { border: 1px solid var(--color-border-2); border-radius: 4px; padding: 4px 8px; background: var(--color-surface-2); color: var(--color-text); line-height: 1.4; min-height: 1.95rem; }
+  .gd .ex { margin: 12px 0 10px; padding: 10px 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+  .gd .tk { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; padding: 4px 0; position: relative; }
+  .gd .tk .mt { color: var(--color-text-3); font-size: 0.68rem; margin-left: 4px; }
+  .gd .bx { width: 13px; height: 13px; border: 1px solid var(--color-border-2); border-radius: 3px; display: inline-block; flex: none; }
+  .gd .bx.on { background: var(--color-accent); border-color: var(--color-accent); box-shadow: inset 0 0 0 2px var(--color-surface); }
+  /* the disabled control (§ 1 item 21): dimmed where it is, the reason on hover or tap */
+  .gd .tk.off > .bx, .gd .tk.off > .lbl { opacity: 0.45; }
+  .gd .tk.off { cursor: not-allowed; }
+  .gd .tk.fixed > .bx { opacity: 0.6; }
+  .gd .why { display: none; position: absolute; left: 196px; top: 1px; background: var(--color-elevated); border: 1px solid var(--color-border-2); border-radius: 4px; padding: 2px 8px; font-size: 0.68rem; color: var(--color-text); box-shadow: var(--shadow-card); white-space: nowrap; z-index: 2; }
+  .gd .tk.off:hover .why, .gd .tk.off.show .why { display: block; }
+  .gd .wh { font-size: 0.74rem; color: var(--color-text-2); }
+  .gd .wh > b { color: var(--color-text); font-weight: 600; display: block; margin-bottom: 4px; }
+  .gd .wh ol { padding-left: 18px; }
+  .gd .wh li { padding: 1px 0; }
+  .gd .wh li small { display: block; color: var(--color-text-3); font-size: 0.68rem; line-height: 1.4; }
+  .gd .row2 { display: flex; gap: 8px; margin-top: 14px; justify-content: flex-end; align-items: center; }
+  .gd .row2 .hint { color: var(--color-text-3); font-size: 0.7rem; margin-right: auto; }
+  .btn { display: inline-block; background: transparent; border: 1px solid var(--color-border-2); color: var(--color-text-2); padding: 0.3rem 0.8rem; border-radius: 5px; font-size: 0.76rem; white-space: nowrap; cursor: pointer; }
+  .btn.primary { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); font-weight: 600; }
+  .btn.sm { padding: 0.12rem 0.6rem; font-size: 0.72rem; }
+
+  /* ---- the step list: the list of what will happen, each line gaining its state ---- */
+  .steps { list-style: none; padding: 0; border-top: 1px solid var(--color-border); }
+  .steps > li { display: grid; grid-template-columns: 18px 1fr; gap: 2px 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--color-border); font-size: 0.78rem; color: var(--color-text-3); }
+  .steps > li > .ic { margin-top: 3px; }
+  .steps li.run, .steps li.wait, .steps li.fail, .steps li.skip, .steps li.stop { color: var(--color-text); }
+  .steps li.done { color: var(--color-text-2); }
+  .steps .more { grid-column: 2; }
+  .steps .sub { display: grid; grid-template-columns: 14px 1fr; gap: 8px; align-items: center; padding: 2px 0; font-size: 0.74rem; color: var(--color-text-3); }
+  .steps .sub.done { color: var(--color-text-2); }
+  .steps .sub.run, .steps .sub.fail { color: var(--color-text); }
+  .steps .sub .ic { width: 11px; height: 11px; font-size: 0.5rem; line-height: 11px; }
+  .steps .sub.done .ic, .steps .sub.fail .ic { line-height: 11px; }
+  .steps .note { color: var(--color-text-2); font-size: 0.72rem; line-height: 1.45; margin-top: 2px; }
+  .steps .act { margin-top: 6px; display: flex; gap: 10px; align-items: center; color: var(--color-text-3); font-size: 0.7rem; }
+  .ic { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--color-border-2); display: inline-block; font-size: 0.6rem; font-weight: 700; text-align: center; line-height: 11px; flex: none; }
+  /* the spinner, mockup 02's (§ 4 item 3 point 3) */
+  .run > .ic { border-color: var(--color-accent); border-top-color: transparent; animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .done > .ic { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-bg); }
+  .fail > .ic { background: var(--color-error); border-color: var(--color-error); color: var(--color-bg); }
+  .skip > .ic { border-color: var(--color-warn); color: var(--color-warn); }
+  .wait > .ic { border-color: var(--color-accent); color: var(--color-accent); }
+  .stop > .ic { border-color: var(--color-text-2); color: var(--color-text-2); font-size: 0.42rem; }
+  /* the failure block, mockup 11's */
+  .failb { border-left: 3px solid var(--color-error); background: var(--color-error-glow); border-radius: 0 5px 5px 0; padding: 0.45rem 0.65rem; margin-top: 6px; }
+  .failb .h { font-weight: 600; color: var(--color-text); font-size: 0.76rem; }
+  .failb .p { font-size: 0.72rem; color: var(--color-text-2); }
+  .failb .reason { font-family: var(--font-mono); font-size: 0.66rem; color: var(--color-text-3); margin-top: 0.3rem; word-break: break-all; }
+  /* the result */
+  .res { margin-top: 12px; border: 1px solid var(--color-accent-line); border-radius: 6px; background: var(--color-surface-2); }
+  .res .r { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 9px 12px; }
+  .res .r + .r { border-top: 1px solid var(--color-border); }
+  .res .r b { font-weight: 600; color: var(--color-text); font-size: 0.82rem; }
+  .res .r .d { grid-column: 1; color: var(--color-text-2); font-size: 0.72rem; }
+  .res .r .lk { grid-row: 1 / span 2; grid-column: 2; color: var(--color-accent); font-size: 0.76rem; cursor: pointer; white-space: nowrap; }
+  .res .r.one .lk { grid-row: 1; }
+</style>
+</head>
+<body>
+<h1>Mockup 27 — the generate dialog: running, done, for a person not signed in, its failures, and stopped</h1>
+<div class="intro">
+  <p><b>Drawn and ruled 2026-11-22, scene by scene, the words on screen with them.</b> The generate dialog of § 1 item 11 after its start button is pressed, and the states § 1 item 13 adds, drawn before they are built as Appendix B asks. The dialog is mockup 22 scene 4's, the same box, fields and ticks, and the same app: Ana Costa generating Weeknight plans with deploy and the listing ticked. The five lines of its list of what will happen become five steps, each gaining its state. On the first screen the lines are sentences in the future tense, to match their heading ("The app will be built and put on your dashboard."); as steps they are short labels ("Build the app and put it on your dashboard"); ruled 2026-11-22, mockup 22 scene 4's list reworded with it. The colors are mockup 04's (§ 1 item 20), with mockup 11's error color; the spinner is mockup 02's (§ 4 item 3 point 3). The builder behind is mockup 22 scene 4's muted sketch and is not built from; mockup 04 is its drawing. The marks in the step rows, ✓ ! – › ■, stand for icons (§ 4 item 3 point 2). The reasons shown in the failure blocks are invented examples of what a service might return.</p>
+</div>
+
+<div class="ctl"><span class="lb">Scene</span><span id="scenes"></span></div>
+<div class="ctl" id="subctl"><span class="lb" id="sublb"></span><span id="subs"></span></div>
+<div id="stage"></div>
+<div class="ctl"><span id="which"></span></div>
+
+<div class="notes"><b>Scene 1, running.</b> Ana pressed Generate in mockup 22 scene 4. The dialog keeps its place and width; the fields and ticks give way to the five lines of "What will happen", now a list of steps run one at a time from the top, in the order listed (ruled 2026-11-22): nothing else runs while the permission step waits, and a failed step stops the ones after it, the listing after a failed deploy included, where a refused permission does not. A step not yet reached is faint with an empty ring; the running step has the spinner; a finished step has a tick. The lexicons are named one by one under the first step, each with its own mark, since they are published one by one. The Moment control steps through the run. At the third step the run waits for her (ruled 2026-11-22, and ruled as drawn, its words with it): a browser lets a page open a window only in the few seconds after a press, and the press of Generate is by then well past, so the row carries a button of its own. The row says her PDS will ask, and the button, "Review and allow", the words of the pane's button in mockup 13 situation 7, opens her PDS's own screen in a small window (not drawn; the server draws it, § 7 item 9 point 3); "Stop generating" is there too, the way out for a person who will not answer now. While the run goes on the dialog has one button, "Stop generating", and no Close (ruled 2026-11-22); on an update it reads "Stop updating".</div>
+<div class="notes"><b>Scene 2, done (ruled as drawn 2026-11-22, its words with it).</b> Every step ticked, the heading changed, and under the list the result: "On your dashboard" with the link that opens the dashboard with the app in view, and the deployed address with its open link (§ 1 item 11). An app generated with deploy unticked has the first row alone. Close is the only button. From here the builder's button reads Update and the finished card says the same two things (§ 1 item 7).</div>
+<div class="notes"><b>Scene 3, a person not signed in (ruled as drawn 2026-11-22, both cases, their words with them).</b> The same app made by someone who continued without signing in: the header has Sign in where the handle would be, and the mark reads "Saved in this browser". Kept from mockup 02: the author box starts empty, and the two choices that need a sign-in, deploy and the listing, are grayed out where they stand with the reason on hover, "Needs a sign-in: a running app runs as its author", drawn open on the first. The download is what this person gets, so its tick is on and cannot be turned off. The list says, where the published names would be, that the new data types are not published and gives their placeholder names, and under them what signing in changes and that records written under the placeholder names are left behind then (§ 1 item 11). The Case control adds a private type: the list then also says the download does not ask for private storage (§ 6 item 15). There is no dashboard step and no permission step. Generate closes the dialog and the browser shows the download, a download needing no progress of its own (§ 1 item 11), so this person never sees scenes 1 and 2.</div>
+<div class="notes"><b>Scene 4, a step failed (ruled as drawn 2026-11-22, both cases, their words with them).</b> The publish step failed partway: the first lexicon is published and ticked, the second failed. The step carries the error mark and, under it, mockup 11's failure block with what happened, what Retry does and the reason as returned. The steps after it were never started. Retry resumes from the failed step; Close leaves the app as it was, not built, the builder's button still Generate (§ 1 item 13). The Case control shows the other way a step fails (ruled 2026-11-22): every step has a time limit, and one that runs past it counts as failed, with that as its reason, so a step that hangs cannot leave the dialog spinning. How long the limit is belongs to the build.</div>
+<div class="notes"><b>Scene 5, a permission refused (ruled 2026-11-22, both cases, their words with them).</b> The row is neither done nor failed: a dash in the warning color, and the run goes on past it to the end (§ 1 item 11). Two cases by the Case control. In the first Ana pressed Deny in her server's window, or closed it: the row says the permission wasn't granted and that the app's pane asks again, after the line under Collect in mockup 15 scene 6. In the second she is updating the app with a third data type, and her server still holds its old copy of the app's permission file: the step did not wait for a press and no window opened, the row carries § 6 item 24's sentence, "your PDS" in it, and the app runs with the permission it has. In both the result says the app is on her dashboard, and its pane there shows "needs a new permission" with the button (§ 7 item 9 point 5). The second case reads Update throughout, with § 1 item 11's replacing words and "Keep it listed".</div>
+<div class="notes"><b>Scene 6, opened again after Close (ruled as drawn 2026-11-22).</b> After scene 4 Ana pressed Close, and later Generate again. The dialog asks afresh: the description and author as they were, the three extras back at their starting ticks, deploy on, the download and the listing off, although Ana had ticked the listing for the run that failed: they start fresh every time the dialog opens (ruled 2026-11-22; § 1 item 11). The list names the one lexicon still to publish and, on a line under it, the one already published (§ 1 item 13).</div>
+<div class="notes"><b>Scene 7, the deploy failed after the app was placed (ruled as drawn 2026-11-22, its words with it).</b> The first three steps are ticked, so the app is built, on Ana's dashboard and allowed. The deploy failed: its row has the error mark and the failure block, which says first what stands, the app works on her dashboard, then what is missing, its address and its listing. The result row "On your dashboard" shows under the list with its link, as in scene 2, and no address row. Retry resumes at the deploy; Close leaves it there, and the builder's button then reads Update and its finished card "On your dashboard", the app being on the dashboard (ruled 2026-11-22: the button reads Update from the end of the build step, however the run ends after it). The dialog opened next is the Update one, its deploy line without "replacing the version there now".</div>
+<div class="notes"><b>Scene 8, stopped by the person (ruled 2026-11-22, its words with it).</b> Ana pressed "Stop generating" while the app was being built. The dialog stops at once, with no question first, since stopping loses nothing. The step in hand is given up and the later ones are not run. The list shows what stands: the publish step ticked, the build with a stopped mark and a line under it, the rest not reached. Nothing is undone, so the published lexicons stay published. The line under the stopped step is a plain note, not the failure block, nothing having gone wrong. "Continue generating" resumes at the stopped step, and reads "Continue updating" on an update; Close leaves it there.</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const SCENES = ['1 Running', '2 Done', '3 Not signed in', '4 A step failed', '5 A permission refused', '6 Opened again after Close', '7 The deploy failed, the app already placed', '8 Stopped by the person'];
+const SUBS = {
+  1: ['Moment', [['m1', '1 publishing'], ['m2', '2 building'], ['m3', '3 the permission, waiting for her'], ['m4', '4 deploying'], ['m5', '5 listing']]],
+  3: ['Case', [['public', 'no private type'], ['private', 'one type marked private']]],
+  4: ['Case', [['error', 'the service answered with an error'], ['slow', 'the step ran past its time limit']]],
+  5: ['Case', [['deny', 'she pressed Deny, or closed the window'], ['server', 'an update; her server holds its old copy']]],
+};
+let scene = 1, sub = { 1: 'm1', 3: 'public', 4: 'error', 5: 'deny' };
+
+const APP = 'Weeknight plans', ADDR = 'starting.place/apps/ana.example.social/weeknight-plans';
+const DESC = 'What we are cooking this week, and the recipes each night comes from. Plan on Sunday, shop once.';
+const MARK = { done: '✓', fail: '!', skip: '–', wait: '›', stop: '■', run: '', todo: '' };
+const ic = s => `<span class="ic">${MARK[s]}</span>`;
+
+/* ---- the screen ---- */
+function screen(dialog, signedIn = true) {
+  return `<div class="screen"><div class="hdr"><span class="name">${APP}</span><span class="mk">${signedIn ? 'Saved' : 'Saved in this browser'}</span><span class="sp"></span><span class="hand">?</span><span class="hand">Dialog</span>${signedIn ? '<span class="hand">@ana.example.social</span>' : '<span class="btn sm">Sign in</span>'}<span class="menu">≡</span></div>
+    <div class="ws"><div class="col"><b>Answers</b><i></i><i></i><i></i></div><div class="col"><b>Requirements</b><i></i><i></i><i></i><i></i></div><div class="col"><b>App</b><i></i><i></i></div></div>
+    <div class="veil"><div class="gd">${dialog}</div></div></div>`;
+}
+
+/* ---- the step list: st is one state per step; lex is the state of each lexicon under the first ---- */
+function steps(st, o = {}) {
+  const upd = o.update;
+  const lex = (o.lex || []).map(l => `<div class="sub ${l[1]}">${ic(l[1])}<span><code>${l[0]}</code>${l[2] ? ` · ${l[2]}` : ''}</span></div>`).join('');
+  const rows = [
+    [upd ? 'Publish 1 lexicon' : 'Publish 2 lexicons', lex + (upd ? `<div class="note">Already published: <code>ana.kitchen.recipe</code>, <code>ana.kitchen.night</code></div>` : '') + (o.after1 || '')],
+    [upd ? 'Build the app and put it on your dashboard, replacing the version there now' : 'Build the app and put it on your dashboard', o.after2 || ''],
+    [o.perm || `Ask your PDS for the app's permission`, o.after3 || ''],
+    [upd ? 'Deploy it to its address, replacing the version there now' : 'Deploy it to its address', o.after4 || ''],
+    [upd ? `Keep it listed in the library with the wizard's picture` : `List it in the library with the wizard's picture`, ''],
+  ];
+  return `<ul class="steps">${rows.map((r, i) => `<li class="${st[i]}">${ic(st[i])}<span>${r[0]}</span>${r[1] ? `<div class="more">${r[1]}</div>` : ''}</li>`).join('')}</ul>`;
+}
+const LEX_DONE = [['ana.kitchen.recipe', 'done', 'published'], ['ana.kitchen.night', 'done', 'published']];
+const failb = (h, p, reason) => `<div class="failb"><div class="h">${h}</div><div class="p">${p}</div><div class="reason">${reason}</div></div>`;
+const resDash = d => `<div class="r"><b>On your dashboard</b><span class="d">${d}</span><span class="lk">Open the dashboard ›</span></div>`;
+const resAddr = `<div class="r"><b>At its address</b><span class="d"><code>${ADDR}</code></span><span class="lk">Open the app ›</span></div>`;
+
+/* ---- scene 1: running ---- */
+function running(m) {
+  const S = {
+    m1: [['run', 'todo', 'todo', 'todo', 'todo'], { lex: [['ana.kitchen.recipe', 'done', 'published'], ['ana.kitchen.night', 'run', 'publishing']] }],
+    m2: [['done', 'run', 'todo', 'todo', 'todo'], { lex: LEX_DONE }],
+    m3: [['done', 'done', 'wait', 'todo', 'todo'], { lex: LEX_DONE, perm: `Your PDS will ask you to allow ${APP}`, after3: `<div class="act"><span class="btn primary sm">Review and allow</span><span>opens your PDS's own screen in a small window</span></div>` }],
+    m4: [['done', 'done', 'done', 'run', 'todo'], { lex: LEX_DONE }],
+    m5: [['done', 'done', 'done', 'done', 'run'], { lex: LEX_DONE }],
+  }[m];
+  return `<h3>Generating ${APP}</h3><div class="lead">${m === 'm3' ? 'The app is built and on your dashboard. One step needs you.' : 'This can take a minute.'}</div>${steps(S[0], S[1])}
+    <div class="row2"><span class="hint">${m === 'm3' ? 'The rest follows once you have answered.' : ''}</span><span class="btn">Stop generating</span></div>`;
+}
+
+/* ---- scene 2: done ---- */
+function done() {
+  return `<h3>${APP} is built</h3>${steps(['done', 'done', 'done', 'done', 'done'], { lex: LEX_DONE })}
+    <div class="res">${resDash('Opens your dashboard with the app in view.')}${resAddr}</div>
+    <div class="row2"><span class="btn">Close</span></div>`;
+}
+
+/* ---- the asking form, mockup 22 scene 4's ---- */
+function form(o) {
+  return `<h3>Generate ${APP}</h3>
+    <div class="f"><label>Description</label><div class="in">${DESC}</div></div>
+    <div class="f"><label>Author</label><div class="in">${o.author}</div></div>
+    <div class="ex">${o.ticks}</div>
+    <div class="wh"><b>What will happen</b><ol>${o.list}</ol></div>
+    <div class="row2"><span class="btn">Cancel</span><span class="btn primary">Generate</span></div>`;
+}
+
+/* ---- scene 3: not signed in ---- */
+function signedOut(c) {
+  const why = '<span class="why">Needs a sign-in: a running app runs as its author</span>';
+  const P = 'place.starting.q7m2x9c4h1t8b5wk.unpublished';
+  return form({ author: '',
+    ticks: `<div class="tk off show"><span class="bx"></span><span class="lbl">Deploy to an address</span>${why}</div>
+      <div class="tk fixed"><span class="bx on"></span><span class="lbl">Download the source</span><span class="mt">what Generate makes without a sign-in</span></div>
+      <div class="tk off"><span class="bx"></span><span class="lbl">List in the library</span>${why}</div>`,
+    list: `<li>Not published: your 2 new data types, since you are not signed in. Their names are placeholders:<code style="display:block">${P}.recipe</code><code style="display:block">${P}.night</code>
+        <small>Sign in and they are published under your own handle at the next Generate. Records this download has written under the placeholder names are left behind then.</small></li>
+      ${c === 'private' ? `<li>The download will not ask for private storage, since the description of your private type, the nights you plan, is not published either.
+        <small>Its private features will show as unavailable. Signing in and generating again publishes the description, and the app then asks.</small></li>` : ''}
+      <li>The app will be built.</li><li>The source will download as <code>weeknight-plans.zip</code></li>` });
+}
+
+/* ---- scene 4: the publish step failed partway ---- */
+function failed(c) {
+  const slow = c === 'slow';
+  return `<h3>Generating ${APP} failed</h3>${steps(['fail', 'todo', 'todo', 'todo', 'todo'], { lex: [['ana.kitchen.recipe', 'done', 'published'], ['ana.kitchen.night', 'fail', 'not published']],
+      after1: failb(slow ? `Publishing ana.kitchen.night took too long` : `Couldn't publish ana.kitchen.night`, `The first lexicon is published and stays published. Nothing after this step has run, and your app is as it was. Retry picks up from here.`, slow ? 'publish ana.kitchen.night: no answer within the time limit' : 'publish ana.kitchen.night: 503 Service Unavailable (upstream timed out after 30s)') })}
+    <div class="row2"><span class="btn">Close</span><span class="btn primary">Retry</span></div>`;
+}
+
+/* ---- scene 5: the permission refused; the run goes on to the end ---- */
+function refused(c) {
+  if (c === 'server') return `<h3>${APP} is updated</h3>${steps(['done', 'done', 'skip', 'done', 'done'], { update: true, lex: [['ana.kitchen.shop', 'done', 'published']],
+      perm: `The app's new permission is not given yet`, after3: `<div class="note">Your PDS hasn't caught up with this update yet. This will be ready in a few minutes. Until then the app runs with the permission it has, and its pane on your dashboard asks for the new one.</div>` })}
+    <div class="res">${resDash('Its pane says "needs a new permission"; its button works in a few minutes.')}${resAddr}</div>
+    <div class="row2"><span class="btn">Close</span></div>`;
+  return `<h3>${APP} is built</h3>${steps(['done', 'done', 'skip', 'done', 'done'], { lex: LEX_DONE,
+      perm: `The app's permission was not given`, after3: `<div class="note">The permission wasn't granted. The app is on your dashboard, and its pane there asks again.</div>` })}
+    <div class="res">${resDash('Its pane says "needs a new permission", with a button that asks again.')}${resAddr}</div>
+    <div class="row2"><span class="btn">Close</span></div>`;
+}
+
+/* ---- scene 6: opened again after scene 4's Close ---- */
+function again() {
+  return form({ author: '@ana.example.social',
+    ticks: `<div class="tk"><span class="bx on"></span><span class="lbl">Deploy to an address</span><span class="mt">${ADDR}</span></div>
+      <div class="tk"><span class="bx"></span><span class="lbl">Download the source</span></div>
+      <div class="tk"><span class="bx"></span><span class="lbl">List in the library</span><span class="mt">so other people can collect it</span></div>`,
+    list: `<li>1 lexicon will be published: <code>ana.kitchen.night</code><small>Already published: <code>ana.kitchen.recipe</code></small></li>
+      <li>The app will be built and put on your dashboard.</li><li>Your PDS will ask you to allow the app.</li><li>The app will be deployed to its address.</li>` });
+}
+
+/* ---- scene 7: the deploy failed, the app already on the dashboard ---- */
+function deployFailed() {
+  return `<h3>${APP} is built, but not deployed</h3>${steps(['done', 'done', 'done', 'fail', 'todo'], { lex: LEX_DONE,
+      after4: failb(`Couldn't deploy ${APP} to its address`, `The app is on your dashboard and works there. It is not at its address, and it is not listed in the library. Retry picks up at the deploy.`, 'deploy: 502 Bad Gateway from the deploy service') })}
+    <div class="res">${resDash('Opens your dashboard with the app in view.')}</div>
+    <div class="row2"><span class="btn">Close</span><span class="btn primary">Retry</span></div>`;
+}
+
+/* ---- scene 8: Stop generating pressed during the build ---- */
+function stopped() {
+  return `<h3>You stopped generating ${APP}</h3>${steps(['done', 'stop', 'todo', 'todo', 'todo'], { lex: LEX_DONE,
+      after2: `<div class="note">Stopped here. The two lexicons are published and stay published. Nothing after this step has run.</div>` })}
+    <div class="row2"><span class="btn">Close</span><span class="btn primary">Continue generating</span></div>`;
+}
+
+function render() {
+  const st = $('stage'); let say;
+  const s = SUBS[scene];
+  $('subctl').style.display = s ? '' : 'none';
+  if (s) { $('sublb').textContent = s[0]; $('subs').innerHTML = s[1].map(c => `<span class="pick${sub[scene] === c[0] ? ' cur' : ''}" data-k="${c[0]}">${c[1]}</span>`).join(' '); }
+  if (scene === 1) { st.innerHTML = screen(running(sub[1])); say = { m1: 'the first lexicon published, the second on its way; the steps below not reached', m2: 'both lexicons published; the app being built and placed on her dashboard', m3: 'the run waits for Ana: the button opens her server\'s own screen in a small window', m4: 'allowed; the app going to its address', m5: 'deployed; the library entry being made with the wizard\'s picture' }[sub[1]]; }
+  if (scene === 2) { st.innerHTML = screen(done()); say = 'every step ticked; "On your dashboard" with its link, and the address with its link; Close'; }
+  if (scene === 3) { st.innerHTML = screen(signedOut(sub[3]), false); say = sub[3] === 'private' ? 'not signed in, one type private: the list also says the download does not ask for private storage' : 'not signed in: the author empty, deploy and the listing grayed out with their reason, the placeholder names where the published names would be'; }
+  if (scene === 4) { st.innerHTML = screen(failed(sub[4])); say = sub[4] === 'slow' ? 'the second lexicon got no answer within the time limit: the step counts as failed, the same block, Retry resumes here' : 'the publish step failed at its second lexicon: the first stays published, the reason as returned, Retry resumes here'; }
+  if (scene === 5) { st.innerHTML = screen(refused(sub[5])); say = sub[5] === 'server' ? 'an update: her server still holds its old copy of the permission file; no window opened, the run finished, the pane will ask' : 'Deny pressed, or the window closed: the row neither done nor failed, the run finished, the pane asks again'; }
+  if (scene === 6) { st.innerHTML = screen(again()); say = 'after scene 4\'s Close: the dialog asks afresh, the published lexicon listed as already published'; }
+  if (scene === 7) { st.innerHTML = screen(deployFailed()); say = 'built, placed and allowed; the deploy failed: the dashboard link stands, Retry resumes at the deploy'; }
+  if (scene === 8) { st.innerHTML = screen(stopped()); say = 'Stop generating pressed during the build: the finished step ticked, the build marked stopped, the rest not run; Continue generating resumes here'; }
+  $('which').textContent = `scene ${scene}: ${say}`;
+  document.querySelectorAll('#scenes .pick').forEach((b, i) => b.classList.toggle('cur', i + 1 === scene));
+  document.querySelectorAll('#subs .pick').forEach(b => b.onclick = () => { sub[scene] = b.dataset.k; render(); });
+  history.replaceState(null, '', '#s' + scene + (s ? '-' + sub[scene] : ''));
+}
+SCENES.forEach((t, i) => { const b = document.createElement('span'); b.className = 'pick'; b.textContent = t; b.onclick = () => { scene = i + 1; render(); }; $('scenes').appendChild(b); $('scenes').append(' '); });
+const h = location.hash.match(/^#s([1-8])(?:-([a-z0-9]+))?$/);
+if (h) { scene = +h[1]; if (h[2] && SUBS[scene] && SUBS[scene][1].some(c => c[0] === h[2])) sub[scene] = h[2]; }
+render();
+</script>
+</body>
+</html>
