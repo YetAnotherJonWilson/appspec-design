@@ -283,6 +283,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-22 (thirteenth) — Appendix B settled, the user's word, all seven items ruled; the undated phrases of history left in its rows stay; a slip in its opening paragraph fixed
 - 2026-11-22 (fourteenth) — the generate dialog drawn in `ui-27` and ruled as drawn, gone through in fifteen things: the permission stays at Generate, its step waiting for a press of a button; "Stop generating" and a time limit on every step; the button reads Update once the app is on the dashboard; seven sentences say "your PDS" for the person's server
 - 2026-11-22 (fifteenth) — the finished card drawn in `ui-28` and ruled as drawn 2026-11-23, gone through in eight things: the card centered with everything behind it dimmed; Back, "Change something" and Generate as buttons and Close as a link; once built, "Open the dashboard" as the main button, and Update only when the app has changed since the build
+- 2026-11-23 — moving a component by taps and by keyboard drawn in `ui-29` and ruled as drawn: Place and Move buttons, the picked-up look, every landing place a strip, the arrow keys running on into the next view; the buttons on a finger or pen tap at any width, never on a mouse click
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -10972,3 +10973,59 @@ Ruled:
 - Data side: none new; nothing ruled here is stored, and whether the app has changed since
   the build is read from the last generated AppSpec the working record already holds (§ 3
   item 7).
+
+## 2026-11-23 — moving a component by taps and by keyboard drawn and ruled as drawn; the buttons on a finger or pen tap at any width, never on a mouse click
+
+The third of the six drawings Appendix B owes was made:
+`mockups/ui-29-move-tile-taps-keys.html`, a component moved into a view, to a new place in
+it or to another view without a drag, by taps (§ 1 item 12) and by keyboard (§ 4 item 4
+point 1), in two working frames. The drawing had to decide seven things the spec leaves
+open; they were listed to the user, who asked for the two about another view to be
+explained and then said "this looks great to me". The whole drawing is ruled as drawn, the
+words on screen with it.
+
+Ruled:
+
+1. Two button words. A tapped tile in Components shows "Place", since that adds the
+   component to a view and the tile stays, as the drag in `ui-04` does; a tapped component
+   already in a view shows "Move". The button picks the component up.
+2. Every place a held component can land shows at once, a dashed strip in the accent, 24px
+   tall, before and after each component and filling each empty slot, so the view grows
+   while something is held. A slot holds a stack of components, as `ui-04`'s drop has it.
+3. The picked-up component is filled in the accent, lifted and labeled "picked up"; a line
+   names it, with "Put it back", pinned above Generate on the phone and under the diagram
+   in the desktop frame.
+4. Another view by taps: a tap on a view's tab shows that view with the component still
+   held.
+5. Another view by keyboard: the arrow keys move a solid strip reading "lands here", down
+   or right to the next place and up or left to the one before; past a view's last place
+   the mark goes on into the next view, whose tab opens, and from the last view round to
+   the first. The other course told to the user, a separate key for changing views, was not
+   taken.
+6. Where the keyboard's mark starts: at the place after the component's own; for a tile, at
+   the view's first empty slot.
+7. While a component is held, the layout's "+ col" and "+ row" are dimmed and do nothing.
+8. Each step is read out by a screen reader, in the sentences drawn under each frame, as in
+   "Item list put above Add-item form in My list."
+9. Where the Place and Move buttons show, which the drawing did not answer, drawing them in
+   the phone layout only. The drafter's lean was on any tap or click at every width. The
+   user: "I don't see what purpose it is to show the buttons on click if a user on a
+   laptop, say, is trying to click and drag." Ruled: on a tap by finger or pen, at any
+   width, a tablet held sideways included; never on a mouse click, which selects as before.
+   The browser reports which of the three a press came from.
+10. The keyboard at any width: the user, "as long as Tab reaches the component and Enter
+    picks it up, and that works at any width, then that's what I'm asking for". No button
+    shows for the keyboard.
+
+### To apply
+
+- `mockups/ui-29-move-tile-taps-keys.html`: its note, ruled as drawn and where the buttons
+  show — done 2026-11-23.
+- `builder/ui-spec.md`: § 1 item 12, the move by taps in words and the drawing named; § 4
+  item 4 point 1, the move by keyboard in words; Appendix B, the § 1 table's row for item
+  12, the drawing taken off the list of drawings owed, and the mockups table's row for
+  `ui-29` — done 2026-11-23.
+- `README.md`: the next action — done 2026-11-23.
+- Data side: none new; a move changes the view's layout, whose record is roadmap C9's, and
+  what a move at one screen size does to the other two layouts is left to the lock (§ 1
+  item 4) and C9.

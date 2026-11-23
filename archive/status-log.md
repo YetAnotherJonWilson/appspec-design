@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-23 (second) — moving a component by taps and by keyboard drawn and ruled as drawn
+
+The third of the six drawings Appendix B owed: `mockups/ui-29-move-tile-taps-keys.html`, two
+working frames, a phone for taps and a part of the desktop builder for the keyboard, ruled
+as drawn the same session, the words on screen with it. Ruled with it: the Place and Move
+buttons show on a tap by finger or pen at any width and never on a mouse click; the keyboard
+picks up by Enter at any width, with no button. Written into § 1 item 12, § 4 item 4 point 1
+and Appendix B. Data side: none new. Mockup rows: `ui-04` checked; `ui-26` checked. Details:
+`notes/decisions.md`, 2026-11-23. Next: the three drawings still owed, the data type's form
+first.
+
 ### 2026-11-23 — the finished card drawn and ruled as drawn
 
 The second of the six drawings Appendix B owed: `mockups/ui-28-finished-card.html`, three

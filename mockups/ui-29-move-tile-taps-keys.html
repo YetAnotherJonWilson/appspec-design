@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 29 — moving a component by taps and by keyboard</title>
+<style>
+  :root {
+    --color-bg: #08080f; --color-surface: #14141f; --color-surface-2: #1a1a28; --color-elevated: #22222e;
+    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #9090aa;
+    --color-accent: #00e5ff; --color-accent-glow: rgba(0,229,255,0.15); --color-accent-strong: rgba(0,229,255,0.38);
+    --color-warn: #ffb547;
+    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.4);
+    --color-arrow: #8a8aa6;
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-pill: 99px;
+    --line-thin: 1px; --arrow-width: 5px;
+    --motion-quick: 150ms; --motion-slide: 320ms;
+    --phone-w: 360px; --phone-h: 760px;
+    --tap: 24px; /* the smallest size a finger hits reliably, as in mockup 26 */
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font-ui); background: var(--color-bg); color: var(--color-text); font-size: 0.9rem; line-height: 1.5; padding: 1rem 1.5rem 3rem; }
+  button { font: inherit; }
+  h1 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro { color: var(--color-text-3); font-size: 0.8rem; max-width: 1000px; margin-bottom: 1.2rem; }
+  .intro code { color: var(--color-text-2); }
+  .intro b { color: var(--color-text-2); font-weight: 600; }
+  .knobs { background: #000; border: 1px dashed #333; padding: 0.4rem 1rem; font-size: 0.72rem; color: #9a9; display: flex; gap: 0.6rem 1.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.2rem; max-width: 1000px; }
+  .knobs b { color: #cfc; font-weight: 600; margin-right: 0.3rem; }
+  .knobs label { margin-right: 0.5rem; cursor: pointer; }
+  .row { display: flex; gap: 2.5rem; align-items: flex-start; flex-wrap: wrap; }
+  .opt { flex: none; }
+  .opt h2 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .opt h2 span { color: var(--color-accent); margin-right: 0.4rem; }
+  .opt .cap { font-size: 0.72rem; color: var(--color-text-3); min-height: 5.8em; margin-bottom: 0.6rem; line-height: 1.45; }
+  .opt .cap b { color: var(--color-text-2); font-weight: 600; }
+  .opt .said { font-size: 0.72rem; color: var(--color-text-3); margin-top: 0.6rem; line-height: 1.45; min-height: 3em; }
+  .opt .said b { color: var(--color-text-2); font-weight: 600; }
+  .frame:focus { outline: none; }
+
+  /* the phone, as in mockup 26 phone B */
+  .phone { width: var(--phone-w); height: var(--phone-h); border: 2px solid var(--color-border-2); border-radius: 22px; background: var(--color-bg); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .scr { flex: 1; overflow-y: auto; min-height: 0; }
+  .hdr { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); flex: none; font-size: 0.8rem; }
+  .hdr .name { font-weight: 600; }
+  .hdr .name small { color: var(--color-text-3); font-weight: 400; margin-left: 0.3rem; }
+  .hdr .spacer { flex: 1; }
+  .hdr .mode { font-size: 0.66rem; color: var(--color-text-3); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-pill); padding: 0 0.5rem; white-space: nowrap; }
+  .hdr .mode span { color: var(--color-accent); }
+  .burger { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); border-radius: 5px; padding: 0.05rem 0.45rem; font-size: 1rem; }
+  .acc-h { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.75rem; background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); font-size: 0.8rem; font-weight: 600; color: var(--color-text-2); }
+  .acc-h .n { font-size: 0.66rem; color: var(--color-text-3); font-weight: 400; margin-left: 0.4rem; }
+  .acc-h .car { color: var(--color-text-3); font-size: 0.7rem; }
+  .acc.open > .acc-h { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+  .acc.open > .acc-h .car { transform: rotate(90deg); color: var(--color-accent); }
+  .acc-b { padding: 0.5rem 0.75rem 0.9rem; background: var(--color-surface); border-bottom: var(--line-thin) solid var(--color-border); }
+  .card { position: relative; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 0.4rem 0.6rem; margin-bottom: 0.35rem; font-size: 0.76rem; }
+  .card .t { font-size: 0.66rem; color: var(--color-text-3); }
+  .fields { font-size: 0.66rem; color: var(--color-text-3); padding: 0 0.3rem 0.2rem; }
+  .box { background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); }
+  .box .bh { padding: 0.3rem 0.55rem; font-size: 0.66rem; font-weight: 600; color: var(--color-text-2); border-bottom: var(--line-thin) solid var(--color-border); background: var(--color-surface-2); border-radius: var(--radius-lg) var(--radius-lg) 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .box .bb { padding: 0.4rem; }
+  .containers { display: flex; gap: 0.5rem; }
+  .containers .box { flex: 1; min-width: 0; }
+  .varrows { height: 46px; position: relative; }
+  .varrows svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .varrows .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width); opacity: 0.55; }
+  .varrows .al { font-size: 9px; fill: var(--color-text-3); font-family: var(--font-ui); }
+  .varrows .hd { fill: var(--color-arrow); opacity: 0.55; }
+  .slab { font-size: 0.6rem; color: var(--color-text-3); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin: 0.5rem 0 0.3rem; }
+  .gen { display: flex; justify-content: flex-end; padding: 0.5rem 0.75rem; border-top: var(--line-thin) solid var(--color-border); background: var(--color-surface-2); flex: none; }
+  .btn { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); padding: 0.3rem 0.8rem; border-radius: 5px; font-size: 0.76rem; }
+
+  /* the desktop excerpt: the components column and the App Preview of mockup 04 */
+  .desk { width: 560px; border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-lg); background: var(--color-surface); overflow: hidden; }
+  .desk .dh { padding: 0.4rem 0.75rem; font-size: 0.72rem; color: var(--color-text-3); background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); }
+  .desk .db { display: flex; gap: 1rem; padding: 0.6rem 0.75rem 1rem; }
+  .desk .ccol { width: 112px; flex: none; }
+  .desk .vcol { flex: 1; min-width: 0; }
+  .desk .slab { margin-top: 0; }
+  .desk .tiles { flex-direction: column; flex-wrap: nowrap; }
+  .desk .tile { flex: none; }
+  .desk .preview { width: 100%; }
+
+  /* a component tile, and a drawn component; --s shrinks it when a larger layout is drawn scaled down */
+  .tiles { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .tile { position: relative; flex: 1 1 22%; min-width: 0; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 3px; background: var(--color-surface-2); cursor: pointer; }
+  .tile.inc { border-color: var(--color-warn); }
+  .tile.inc::after { content: ""; position: absolute; top: -3px; left: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-warn); }
+  .pic { background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-sm); padding: calc(5px * var(--s, 1)); min-height: calc(30px * var(--s, 1)); }
+  .pic .ttl { font-size: 0.62rem; color: var(--color-text-3); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .preview .pic .ttl { font-size: calc(0.62rem * var(--s, 1)); }
+  .pic .in { height: calc(9px * var(--s, 1)); background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: 2px; margin-bottom: 3px; }
+  .pic .bt { width: 26px; max-width: 60%; height: calc(9px * var(--s, 1)); background: var(--color-border-2); border-radius: 2px; margin-left: auto; }
+  .pic .li { display: flex; align-items: center; gap: 5px; margin-bottom: calc(4px * var(--s, 1)); }
+  .pic .li i { width: calc(7px * var(--s, 1)); height: calc(7px * var(--s, 1)); border: var(--line-thin) solid var(--color-border-2); border-radius: 1px; flex: none; }
+  .pic .li b { height: calc(4px * var(--s, 1)); background: var(--color-border-2); border-radius: 2px; }
+  .pic .who { display: flex; align-items: center; gap: 6px; }
+  .pic .av { width: calc(12px * var(--s, 1)); height: calc(12px * var(--s, 1)); border-radius: 50%; background: var(--color-border-2); flex: none; }
+  .pic .nm { height: calc(5px * var(--s, 1)); background: var(--color-border-2); border-radius: 2px; flex: 1; }
+  .pic.p-button .bt { margin: 2px auto; width: 60%; }
+
+  /* the view: tabs, device toggle, the layout */
+  .viewbar { display: flex; align-items: center; gap: 5px; margin-bottom: 0.4rem; flex-wrap: wrap; }
+  .tab { font-size: 0.66rem; padding: 0.15rem 0.6rem; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-3); background: transparent; }
+  button.tab { cursor: pointer; min-height: var(--tap); }
+  .tab.on { color: var(--color-accent); border-color: var(--color-accent); }
+  .viewbar .sp { flex: 1; }
+  .devtog { display: flex; align-items: center; gap: 2px; }
+  .devtog .tab { padding: 0.15rem 0.4rem; }
+  .devtog .lock { font-size: 0.7rem; margin-left: 4px; opacity: 0.6; }
+  .scale { font-size: 0.62rem; color: var(--color-text-3); text-align: center; margin-bottom: 0.3rem; min-height: 1.4em; }
+  .preview { margin: 0 auto; width: 310px; border: var(--line-thin) solid var(--color-border-2); border-radius: 14px; padding: 12px 10px 10px; background: var(--color-surface); }
+  .vrow { display: flex; align-items: stretch; gap: 4px; margin-bottom: 10px; }
+  .slots { flex: 1; display: flex; gap: 10px; min-width: 0; }
+  .slot { flex: 1; min-width: 0; min-height: calc(44px * var(--s, 1)); padding: 4px; border-radius: var(--radius-sm); border: var(--line-thin) dashed var(--color-border-2); position: relative; }
+  .slot.multi { padding-bottom: 14px; }
+  .slot > .slot { margin-bottom: 8px; }
+  .slot .hint { display: block; font-size: 0.6rem; color: var(--color-text-3); font-style: italic; text-align: center; padding: calc(8px * var(--s, 1)) 0; }
+  .slot.sel { border-style: solid; border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-glow); }
+  .inst { position: relative; border-radius: var(--radius-sm); cursor: pointer; }
+  .inst + .inst { margin-top: 4px; }
+  .inst.landed { animation: slidein var(--motion-slide) ease-out; }
+  @keyframes slidein { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .colh, .rowh { font-size: 0.6rem; color: var(--color-text-2); background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: 3px; padding: 0 3px; }
+  .colh { width: var(--tap); flex: none; writing-mode: vertical-rl; padding: 6px 0; }
+  .rowh { display: block; width: 100%; min-height: var(--tap); text-align: center; border-style: dashed; }
+  .delh { position: absolute; top: -9px; right: -9px; width: var(--tap); height: var(--tap); border-radius: 50%; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border-2); color: var(--color-text-2); font-size: 0.85rem; line-height: 1; text-align: center; padding: 0; z-index: 2; }
+  .rowh.small { position: absolute; left: 12%; right: 12%; width: auto; bottom: -9px; min-height: 20px; font-size: 0.55rem; line-height: 1.3; z-index: 1; }
+
+  /* ---- what this mockup draws ---- */
+  /* keyboard focus: 2px in the accent with a 2px gap (§ 4 item 4 point 1) */
+  .tile:focus-visible, .inst:focus-visible, .tile.focus, .inst.focus, button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .tile:focus, .inst:focus { outline: none; }
+  .tile:focus-visible, .inst:focus-visible { outline: 2px solid var(--color-accent); }
+  /* selected by a tap: the accent border, and the button that picks it up */
+  .tile.sel { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-glow); }
+  .inst.sel > .pic { border-color: var(--color-accent); }
+  .mv { position: absolute; right: -4px; bottom: -11px; z-index: 3; min-height: var(--tap); padding: 0 0.6rem; border-radius: var(--radius-pill); border: 0; background: var(--color-accent); color: #001318; font-size: 0.68rem; font-weight: 600; cursor: pointer; }
+  /* picked up: filled in the accent, lifted, and labeled */
+  .held { background: var(--color-accent-glow); border-color: var(--color-accent) !important; box-shadow: 0 0 0 1px var(--color-accent), 0 8px 18px rgba(0,0,0,0.7); transform: translateY(-3px); transition: transform var(--motion-quick), box-shadow var(--motion-quick); }
+  .held > .pic { border-color: var(--color-accent); background: transparent; }
+  .held::before { content: "picked up"; position: absolute; top: -9px; left: 6px; z-index: 3; font-size: 0.55rem; font-weight: 600; line-height: 1.5; padding: 0 0.4rem; border-radius: var(--radius-pill); background: var(--color-accent); color: #001318; }
+  .tile.held.inc::after { display: none; }
+  /* a place it can land: a dashed strip in the accent, as tall as a finger needs; the one the arrow keys are on is solid */
+  .land { display: block; width: 100%; min-height: var(--tap); margin: 4px 0; padding: 0; border: var(--line-thin) dashed var(--color-accent); border-radius: var(--radius-sm); background: var(--color-accent-glow); color: var(--color-accent); font-size: 0.6rem; line-height: 1.2; cursor: pointer; animation: grow var(--motion-quick) ease-out; }
+  .land.whole { min-height: calc(36px * var(--s, 1) + 8px); margin: 0; }
+  .land.cur { border: 2px solid var(--color-accent); background: var(--color-accent-strong); color: #fff; font-weight: 600; }
+  @keyframes grow { from { min-height: 0; height: 0; opacity: 0; } to { opacity: 1; } }
+  /* while something is held, the layout's own buttons stand back */
+  .holding .colh, .holding .rowh { opacity: 0.3; pointer-events: none; }
+  /* the line that says what is held and how to put it down: pinned above Generate on the phone, under the diagram on desktop */
+  .movebar { display: none; flex: none; align-items: center; gap: 0.6rem; padding: 0.45rem 0.75rem; background: var(--color-elevated); border-top: var(--line-thin) solid var(--color-accent); font-size: 0.72rem; color: var(--color-text-2); line-height: 1.35; }
+  .holding .movebar { display: flex; }
+  .movebar .txt { flex: 1; }
+  .movebar b { color: var(--color-text); font-weight: 600; }
+  .movebar .cancel { flex: none; min-height: 28px; white-space: nowrap; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .land, .inst.landed, .held { animation: none; transition: none; } }
+</style>
+</head>
+<body>
+
+<h1>Moving a component by taps and by keyboard (§ 1 item 12, § 4 item 4 point 1)</h1>
+<p class="intro">Dragging a component into a view, to a new place in it or to another view, is drawn in <code>ui-04-layout-d.html</code>. This draws the same move made without a drag, twice: by taps on a phone, in the stacked diagram of <code>ui-26-phone-slot-controls.html</code> phone B, and by keyboard, on the components column and the App Preview of <code>ui-04</code> (the rest of layout D is left out). The app is the Grocery List, in the manual workflow. Both work the same way in three steps: <b>pick it up</b>, <b>see every place it can land</b>, <b>choose one</b>. The picked-up component and the landing places look the same in both; only how a place is chosen differs. Both frames work: tap or click in the phone, Tab and the keys in the desktop frame. Not drawn here: what a move at one screen size does to the view's other two layouts, which is the lock's (§ 1 item 4) and roadmap C9's. Ruled as drawn 2026-11-23, the words on screen with it. Ruled with it: the Place and Move buttons show on a tap by finger or pen, at any width, and never on a mouse click, which selects and shows no button; in this file a mouse click in the phone stands in for a tap.</p>
+<div class="knobs"><b>Moment:</b>
+  <label><input type="radio" name="moment" value="rest"> at rest</label>
+  <label><input type="radio" name="moment" value="selected"> tapped, or reached by Tab</label>
+  <label><input type="radio" name="moment" value="picked" checked> picked up</label>
+  <span><b>Phone's layout:</b>
+  <label><input type="radio" name="size" value="mobile" checked> mobile, true size</label>
+  <label><input type="radio" name="size" value="tablet"> tablet, scaled down</label>
+  <label><input type="radio" name="size" value="desktop"> desktop, scaled down</label></span>
+  <button id="reset" class="btn">Start over</button></div>
+
+<div class="row">
+
+<div class="opt" style="width: var(--phone-w)">
+  <h2><span>A</span>By taps, on a phone</h2>
+  <div class="cap">Tap a component and it is selected and shows a button: <b>Place</b> on a tile in Components, <b>Move</b> on one already in the view. That button picks it up. A line pinned above Generate says what is held, so it stays in sight while the page scrolls. Every place it can land is a dashed strip; tap one. A tap on a view's tab shows that view with the component still held. <b>Put it back</b> ends it with nothing changed.</div>
+  <div class="phone frame" id="taps" tabindex="-1">
+    <div class="hdr"><span class="name">Grocery List<small>●</small></span><span class="spacer"></span><span class="mode"><span>manual</span> ▸</span><button class="burger" tabindex="-1">☰</button></div>
+    <div class="scr">
+      <div class="acc"><div class="acc-h">Answers<span class="n">3</span><span class="car">▶</span></div></div>
+      <div class="acc"><div class="acc-h">Requirements<span class="n">3</span><span class="car">▶</span></div></div>
+      <div class="acc open"><div class="acc-h">App diagram<span class="car">▶</span></div>
+        <div class="acc-b">
+          <div class="containers">
+            <div class="box"><div class="bh">App user’s repo (PDS)</div><div class="bb"><div class="card">Grocery item<div class="t">record · 3 fields</div></div><div class="fields">name, done, addedAt</div></div></div>
+            <div class="box"><div class="bh">Bluesky appview</div><div class="bb"><div class="card">Profile<div class="t">actor.profile · read only</div></div><div class="fields">displayName, avatar</div></div></div>
+          </div>
+          <div class="varrows"><svg viewBox="0 0 330 46" preserveAspectRatio="none">
+            <path class="wide" d="M52 46 L78 6"/><polygon class="hd" points="72,0 86,2 76,12"/><text class="al" x="30" y="30">create</text>
+            <path class="wide" d="M96 0 L156 40"/><polygon class="hd" points="162,46 148,44 156,34"/><text class="al" x="132" y="18">list</text>
+            <path class="wide" d="M250 0 L272 40"/><polygon class="hd" points="276,46 262,42 272,34"/><text class="al" x="278" y="20">profile</text>
+          </svg></div>
+          <div class="slab top">Components</div>
+          <div class="tiles"></div>
+          <div class="slab">App Preview</div>
+          <div class="viewbar"><span class="vtabs"></span><span class="sp"></span>
+            <span class="devtog"><span class="tab" data-size="desktop">desktop</span><span class="tab" data-size="tablet">tablet</span><span class="tab" data-size="mobile">mobile</span><span class="lock">🔒</span></span></div>
+          <div class="scale"></div>
+          <div class="preview"></div>
+        </div></div>
+    </div>
+    <div class="movebar" role="status"><span class="txt"></span><button class="btn cancel">Put it back</button></div>
+    <div class="gen"><button class="btn" tabindex="-1">Generate</button></div>
+  </div>
+  <div class="said"></div>
+</div>
+
+<div class="opt" style="width: 560px">
+  <h2><span>B</span>By keyboard</h2>
+  <div class="cap">Tab reaches every tile and every component in the view; the one with focus has the outline. <b>Enter</b> picks it up. The same strips appear, and one of them is solid: where it will land. The <b>arrow keys</b> move that mark from place to place, down or right to the next, up or left to the one before, and past a view's last place on into the next view, whose tab opens. <b>Enter</b> drops it; <b>Esc</b> puts it back. Focus stays on the component throughout.</div>
+  <div class="desk frame" id="keys" tabindex="-1">
+    <div class="dh">App diagram, the components column and the App Preview only · manual workflow · tablet layout</div>
+    <div class="db">
+      <div class="ccol"><div class="slab">Components</div><div class="tiles"></div></div>
+      <div class="vcol"><div class="slab">App Preview</div>
+        <div class="viewbar"><span class="vtabs"></span><span class="sp"></span>
+          <span class="devtog"><span class="tab">desktop</span><span class="tab on">tablet</span><span class="tab">mobile</span><span class="lock">🔒</span></span></div>
+        <div class="preview"></div>
+      </div>
+    </div>
+    <div class="movebar" role="status"><span class="txt"></span><button class="btn cancel" tabindex="-1">Put it back</button></div>
+  </div>
+  <div class="said"></div>
+</div>
+
+</div>
+
+<script>
+// The four components of the Grocery List, drawn as in mockups 10 and 26.
+const COMP = {
+  H: { name: 'Profile header', pic: '<div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div>' },
+  F: { name: 'Add-item form', pic: '<div class="pic"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div>' },
+  L: { name: 'Item list', pic: '<div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div></div>' },
+  B: { name: 'Share button', pic: '<div class="pic p-button"><div class="ttl">Share button</div><div class="bt"></div></div>' },
+};
+const SIZES = { mobile: { width: 0, s: 1 }, tablet: { width: 768, s: 0.75 }, desktop: { width: 1280, s: 0.6 } };
+// A slot holds a stack of components (items), or a stack of slots. A row is a list of slots; a view has one list of rows per size.
+const S = (...items) => ({ items });
+const freshViews = () => ({
+  v1: { name: 'My list', L: {
+    mobile:  [[S('H')], [S('F')], [S('L')], [S()]],
+    tablet:  [[S('H')], [S('F'), S('L')], [S()]],
+    desktop: [[S('H')], [S('F'), S('L'), { stack: [S(), S()] }], [S()]] } },
+  v2: { name: 'Settings', L: { mobile: [[S()]], tablet: [[S()]], desktop: [[S()]] } },
+});
+const FRAMES = {
+  taps: { root: document.getElementById('taps'), taps: true, size: 'mobile' },
+  keys: { root: document.getElementById('keys'), taps: false, size: 'tablet' },
+};
+const VIEW_IDS = ['v1', 'v2'];
+const same = (a, b) => a && b && a.slot === b.slot && a.idx === b.idx && a.tile === b.tile;
+
+function reset(f) { Object.assign(f, { views: freshViews(), view: 'v1', sel: null, held: null, cur: -1, landed: null, fake: null, focusAt: null, kb: false, said: '' }); }
+
+function render(f) {
+  const R = f.root, h = f.held, rows = f.views[f.view].L[f.size];
+  f.places = []; f.after = -1;
+  R.classList.toggle('holding', !!h);
+  // the tiles
+  const placed = c => VIEW_IDS.some(v => JSON.stringify(f.views[v].L[f.size]).includes(`"${c}"`));
+  R.querySelector('.tiles').innerHTML = Object.keys(COMP).map(c => {
+    const me = { tile: c }, cls = ['tile'];
+    if (!placed(c)) cls.push('inc'); if (same(f.sel, me)) cls.push('sel'); if (same(f.fake, me)) cls.push('focus'); if (h && h.tile === c) cls.push('held');
+    return `<div class="${cls.join(' ')}" data-c="${c}" tabindex="0" role="button" aria-label="${COMP[c].name}, component${placed(c) ? '' : ', in no view'}"${same(f.focusAt, me) ? ' data-focus' : ''}>${COMP[c].pic}${same(f.sel, me) && !h ? '<button class="mv" tabindex="-1">Place</button>' : ''}</div>`;
+  }).join('');
+  // the view's tabs
+  R.querySelector('.vtabs').innerHTML = VIEW_IDS.map(v => `<button class="tab viewtab${v === f.view ? ' on' : ''}" data-v="${v}">${f.views[v].name}</button>`).join(' ');
+  // the layout, with a landing place before each component and at the end of each slot while something is held
+  f.insts = [];
+  const land = (slot, i) => {
+    if (!h) return '';
+    if (h.slot === slot && (i === h.idx || i === h.idx + 1)) return ''; // where it already is
+    const n = f.places.push({ slot, idx: i }) - 1, whole = !slot.items.length, cur = n === f.cur;
+    return `<button class="land${whole ? ' whole' : ''}${cur ? ' cur' : ''}" data-p="${n}" tabindex="-1" aria-label="${where(f, f.places[n])}">${cur ? 'lands here' : whole ? 'here' : ''}</button>`;
+  };
+  const slotHtml = (slot, multi) => {
+    if (slot.stack) return `<div class="slot${multi ? ' multi' : ''}">${slot.stack.map(x => slotHtml(x, false)).join('')}</div>`;
+    let out = '', selHere = false;
+    slot.items.forEach((c, i) => {
+      const me = { slot, idx: i }, cls = ['inst'], isHeld = h && h.slot === slot && h.idx === i;
+      if (same(f.sel, me)) { cls.push('sel'); selHere = true; } if (same(f.fake, me)) cls.push('focus'); if (isHeld) cls.push('held'); if (same(f.landed, me)) cls.push('landed');
+      const n = f.insts.push(me) - 1;
+      out += land(slot, i) + `<div class="${cls.join(' ')}" data-n="${n}" tabindex="0" role="button" aria-label="${COMP[c].name}, in ${f.views[f.view].name}"${same(f.focusAt, me) ? ' data-focus' : ''}>${COMP[c].pic}${same(f.sel, me) && !h ? '<button class="mv" tabindex="-1">Move</button>' : ''}</div>`;
+      if (isHeld) f.after = f.places.length;
+    });
+    out += slot.items.length ? land(slot, slot.items.length) : (h ? land(slot, 0) : '<span class="hint">drop a component here</span>');
+    // a tapped slot shows its own buttons too, as mockup 26 phone B has it
+    if (selHere && !h) out += '<button class="delh" tabindex="-1" title="Remove this slot">×</button>' + (multi ? '<button class="rowh small" tabindex="-1">+ row</button>' : '');
+    return `<div class="slot${multi ? ' multi' : ''}${selHere && !h ? ' sel' : ''}">${out}</div>`;
+  };
+  const pv = R.querySelector('.preview');
+  pv.style.setProperty('--s', SIZES[f.size].s);
+  pv.innerHTML = rows.map(r => `<div class="vrow"><div class="slots">${r.map(x => slotHtml(x, r.length > 1)).join('')}</div><button class="colh" tabindex="-1">+ col</button></div>`).join('') + '<button class="rowh" tabindex="-1">+ row</button>';
+  if (f.taps) {
+    R.querySelectorAll('.devtog .tab').forEach(t => t.classList.toggle('on', t.dataset.size === f.size));
+    const L = SIZES[f.size];
+    R.querySelector('.scale').textContent = L.width ? `${f.size} layout, ${L.width}px wide, drawn at ${Math.round(310 / L.width * 100)}%` : 'mobile layout, at true size';
+  }
+  // the pinned line
+  if (h) R.querySelector('.movebar .txt').innerHTML = `<b>${COMP[h.cid].name}</b> picked up. ` + (h.by === 'key' ? 'Arrow keys choose a place, Enter drops it, Esc puts it back.' : 'Tap a marked place to put it there.');
+  R.closest('.opt').querySelector('.said').innerHTML = f.said ? `<b>Read out by a screen reader:</b> “${f.said}”` : '';
+  if (f.kb) { (R.querySelector('[data-focus]') || R).focus(); const c = R.querySelector('.land.cur'); if (c) c.scrollIntoView({ block: 'nearest' }); }
+}
+
+// a landing place in words, for the screen reader and the line under each frame
+function where(f, p) {
+  const v = f.views[f.view].name, it = p.slot.items;
+  if (!it.length) return `an empty slot in ${v}`;
+  return p.idx < it.length ? `above ${COMP[it[p.idx]].name} in ${v}` : `below ${COMP[it[it.length - 1]].name} in ${v}`;
+}
+
+function pickUp(f, src, by) {
+  const cid = src.tile || src.slot.items[src.idx];
+  f.held = { ...src, cid, by, view: f.view }; f.sel = null; f.fake = null; f.landed = null; f.cur = -1; f.focusAt = src;
+  render(f); // counts the places
+  if (by === 'key') { // the mark starts at the place after where it is; for a tile, at the first empty slot
+    const empty = f.places.findIndex(p => !p.slot.items.length);
+    f.cur = src.tile ? Math.max(empty, 0) : Math.min(f.after, f.places.length - 1);
+  }
+  f.said = `${COMP[cid].name} picked up. ${f.places.length} places in ${f.views[f.view].name}.` + (by === 'key' ? ` ${cap(where(f, f.places[f.cur]))}.` : '');
+  render(f);
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+function step(f, d) {
+  let n = f.cur + d;
+  if (n < 0 || n >= f.places.length) { // past the end of this view: on into the next
+    f.view = VIEW_IDS[(VIEW_IDS.indexOf(f.view) + d + VIEW_IDS.length) % VIEW_IDS.length];
+    f.cur = -1; render(f); n = d > 0 ? 0 : f.places.length - 1;
+  }
+  f.cur = n; f.said = cap(where(f, f.places[n])) + '.'; render(f);
+}
+
+function drop(f, n) {
+  const p = f.places[n], h = f.held; if (!p) return;
+  const text = `${COMP[h.cid].name} put ${where(f, p)}.`;
+  let idx = p.idx;
+  if (h.slot) { h.slot.items.splice(h.idx, 1); if (h.slot === p.slot && idx > h.idx) idx--; }
+  p.slot.items.splice(idx, 0, h.cid);
+  f.held = null; f.cur = -1; f.landed = f.focusAt = { slot: p.slot, idx }; f.said = text; render(f);
+}
+
+function putBack(f) {
+  const h = f.held; if (!h) return;
+  f.view = h.view; f.held = null; f.cur = -1; f.said = `${COMP[h.cid].name} put back.`; render(f);
+}
+
+const srcOf = (f, el) => el.classList.contains('tile') ? { tile: el.dataset.c } : f.insts[el.dataset.n];
+
+Object.values(FRAMES).forEach(f => {
+  f.root.addEventListener('click', e => {
+    const t = e.target; f.kb = false; f.fake = null;
+    if (t.closest('.land')) { drop(f, +t.closest('.land').dataset.p); return; }
+    if (t.closest('.cancel')) { putBack(f); return; }
+    if (t.closest('.viewtab')) { f.view = t.closest('.viewtab').dataset.v; f.sel = null; f.cur = -1; render(f); return; }
+    if (f.held) return;
+    if (t.closest('.mv')) { pickUp(f, srcOf(f, t.closest('.tile, .inst')), 'tap'); return; }
+    const item = t.closest('.tile, .inst');
+    f.sel = item && f.taps ? srcOf(f, item) : null; f.landed = null; render(f);
+  });
+  f.root.addEventListener('keydown', e => {
+    const k = e.key, item = e.target.closest('.tile, .inst');
+    if (f.held) {
+      if (k === 'ArrowDown' || k === 'ArrowRight') step(f, 1);
+      else if (k === 'ArrowUp' || k === 'ArrowLeft') step(f, -1);
+      else if (k === 'Enter' || k === ' ') { if (f.cur >= 0) drop(f, f.cur); }
+      else if (k === 'Escape') putBack(f);
+      else return;
+      f.kb = true; e.preventDefault(); render(f);
+    } else if (item && (k === 'Enter' || k === ' ')) { e.preventDefault(); f.kb = true; pickUp(f, srcOf(f, item), 'key'); }
+  });
+});
+
+// The moment each frame opens on.
+function show(moment) {
+  const A = FRAMES.taps, B = FRAMES.keys; reset(A); reset(B);
+  const listOf = f => { for (const r of f.views.v1.L[f.size]) for (const s of r) if (s.items && s.items[0] === 'L') return { slot: s, idx: 0 }; };
+  if (moment === 'selected') { A.sel = { tile: 'B' }; B.fake = listOf(B); render(A); render(B); }
+  else if (moment === 'picked') { pickUp(A, { tile: 'B' }, 'tap'); pickUp(B, listOf(B), 'key'); B.fake = null; }
+  else { render(A); render(B); }
+  document.querySelectorAll('input[name="moment"]').forEach(r => { r.checked = r.value === moment; });
+  const scr = A.root.querySelector('.scr'); scr.scrollTop = A.root.querySelector('.slab.top').offsetTop - scr.offsetTop - 4; // down to the components and the view
+}
+const moment = () => document.querySelector('input[name="moment"]:checked').value;
+document.querySelectorAll('input[name="moment"]').forEach(r => r.addEventListener('change', () => show(moment())));
+document.querySelectorAll('input[name="size"]').forEach(r => r.addEventListener('change', e => { FRAMES.taps.size = e.target.value; show(moment()); }));
+document.getElementById('reset').addEventListener('click', () => show(moment()));
+const start = location.hash.slice(1); // #rest, #selected or #picked opens at that moment
+show(['rest', 'selected', 'picked'].includes(start) ? start : 'picked');
+</script>
+</body>
+</html>
