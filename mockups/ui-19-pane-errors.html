@@ -247,7 +247,7 @@ function page(body, withFoot) {
 const form = () => `<div class="ws"><div class="col"><div class="ch">Data types</div><div class="card">Habit<div class="t">record · 3 fields · private</div></div><div class="card dim">Profile<div class="t">app.bsky.actor.profile · read only</div></div></div>
   <div class="form"><h3>Habit</h3><div class="fh">a data type of Maya's · one record per habit</div>
     <div class="fields"><div class="row"><span class="k">Fields</span><span class="v">name</span><span class="ty">text</span></div><div class="row"><span class="k"></span><span class="v">done on</span><span class="ty">list of dates</span></div><div class="row"><span class="k"></span><span class="v">how often</span><span class="ty">choice</span></div></div>
-    <div class="row"><span class="k">Private</span><span class="v">only you can read these records</span><span class="sw${priv ? ' on' : ''}" id="sw"></span></div>
+    <div class="row"><span class="k">Private</span><span class="v">each person’s records can be read only by them</span><span class="sw${priv ? ' on' : ''}" id="sw"></span></div>
     <div class="line${priv ? ' on' : ''}">Private data is experimental. It needs a Personal Data Server that runs Spaces, which are in beta, and may change.</div>
     <div class="fa"><span class="btn sm go">Save</span><span class="btn sm ghost">Cancel</span></div></div></div>`;
 

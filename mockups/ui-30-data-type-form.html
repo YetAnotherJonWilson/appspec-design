@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 30 — the data type's form, and deleting the type from it</title>
+<style>
+  /* ===== theme tokens, copied from mockup 04 ===== */
+  :root {
+    --color-bg: #08080f; --color-surface: #14141f; --color-surface-2: #1a1a28; --color-elevated: #22222e;
+    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #9090aa;
+    --color-accent: #00e5ff; --color-accent-glow: rgba(0,229,255,0.15); --color-accent-line: rgba(0,229,255,0.3);
+    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.4);
+    --color-arrow: #8a8aa6;
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: ui-monospace, Menlo, monospace;
+    --font-size-base: 0.9rem; --font-size-sm: 0.78rem; --font-size-xs: 0.68rem; --font-size-2xs: 0.6rem;
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+    --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-pill: 99px;
+    --line-thin: 1px; --arrow-width: 6px;
+    --shadow-card: 0 12px 40px rgba(0,0,0,0.6);
+    --motion-fast: 150ms;
+    --card-w: 340px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font-ui); background: var(--color-bg); color: var(--color-text); font-size: var(--font-size-base); line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro, .notes { color: var(--color-text-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro b, .notes b { color: var(--color-text); font-weight: 600; }
+  .intro { margin-bottom: 1rem; }
+  .notes { margin-top: 0.6rem; }
+  .notes ol { padding-left: 1.4rem; margin-top: 0.2rem; }
+  .notes li { margin-bottom: 0.25rem; }
+
+  /* ---- mockup controls (not part of the design) ---- */
+  .ctl { font-size: 0.72rem; color: var(--color-text-3); margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .ctl .lb { width: 7.4rem; }
+  .pick { display: inline-block; border: 1px solid var(--color-border-2); border-radius: 4px; padding: 0.15rem 0.5rem; color: var(--color-text); background: var(--color-surface-2); font-size: 0.7rem; white-space: nowrap; cursor: pointer; }
+  .pick.cur { border-color: var(--color-accent); color: var(--color-accent); }
+
+  /* ================= the screen: layout D at 1280 × 760, sketched after mockups 04 and 23 ================= */
+  .screen { width: 1280px; height: 760px; position: relative; overflow: hidden; background: var(--color-bg); border: 1px solid var(--color-border-2); border-radius: 6px; display: flex; flex-direction: column; }
+  .screen button { font: inherit; }
+
+  /* ---- header (mockup 04; the "?" of mockup 23; the saved mark of mockup 11) ---- */
+  .hdr { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); flex: none; }
+  .hdr .back { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--color-text-2); text-decoration: none; font-size: var(--font-size-sm); padding: 0.2rem 0.5rem 0.2rem 0.3rem; border-radius: 5px; margin-left: calc(-1 * var(--space-2)); }
+  .hdr .back .arr { font-size: 1rem; line-height: 1; }
+  .hdr .sep { color: var(--color-border); font-size: 1.1rem; margin: 0 calc(-1 * var(--space-1)); }
+  .hdr .name { font-weight: 600; font-size: 0.95rem; }
+  .hdr .name small { color: var(--color-text-3); font-weight: 400; margin-left: var(--space-2); }
+  .hdr .smark { color: var(--color-text-3); font-size: var(--font-size-xs); }
+  .hdr .spacer { flex: 1; }
+  .btn { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); padding: 0.35rem 0.8rem; border-radius: 5px; font-size: var(--font-size-sm); cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: var(--color-elevated); }
+  .btn.primary { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); font-weight: 600; }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+  .burger { font-size: 1.1rem; padding: 0.2rem 0.55rem; }
+  .hdr .mode { font-size: 0.72rem; color: var(--color-text-3); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-pill); padding: 0.1rem 0.6rem; }
+  .hdr .mode span { color: var(--color-accent); }
+  .hdr .mode .reenter { display: inline-block; margin-left: var(--space-2); background: transparent; border: var(--line-thin) solid var(--color-accent); color: var(--color-accent); border-radius: var(--radius-pill); padding: 0 0.5rem; font-size: 0.68rem; cursor: pointer; }
+
+  /* ---- main: left box + diagram ---- */
+  .main { flex: 1; display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); min-height: 0; position: relative; }
+  .left { width: 300px; flex: none; font-size: var(--font-size-sm); display: flex; flex-direction: column; background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+  .left .divider { height: var(--line-thin); background: var(--color-border); flex: none; }
+  .sec-h { padding: 0.45rem var(--space-3); background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); }
+  .sec-h h3 { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-2); }
+  .sec-b { padding: var(--space-2); }
+  .left .sec-b { padding-left: calc(var(--space-2) + 16px); }
+  .card { position: relative; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 0.45rem 0.6rem; margin-bottom: 0.35rem; font-size: var(--font-size-sm); }
+  .card .t { font-size: var(--font-size-xs); color: var(--color-text-3); }
+
+  .diagram { flex: 1; position: relative; border: var(--line-thin) dashed var(--color-border-2); border-radius: var(--radius-lg); padding: 1.4rem var(--space-3) var(--space-3); min-width: 0; }
+  .diagram > .lbl { position: absolute; top: 6px; left: 12px; font-size: var(--font-size-2xs); color: var(--color-text-3); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .lanes { display: flex; height: 100%; }
+  .lane.containers { width: 180px; flex: none; display: flex; flex-direction: column; gap: var(--space-3); }
+  .lane.arrows { width: 84px; flex: none; }
+  .lane.components { width: 196px; flex: none; }
+  .lane.views { flex: 1; min-width: 0; margin-left: var(--space-3); display: flex; flex-direction: column; padding: var(--space-1); }
+  .box { background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); display: flex; flex-direction: column; }
+  .box .bh, .lane.views .bh { padding: 0.35rem 0.6rem; font-size: var(--font-size-xs); font-weight: 600; color: var(--color-text-2); border-bottom: var(--line-thin) solid var(--color-border); background: var(--color-surface-2); border-radius: var(--radius-lg) var(--radius-lg) 0 0; white-space: nowrap; }
+  .box .bb { padding: var(--space-2); }
+  .fields { font-size: var(--font-size-xs); color: var(--color-text-3); padding: 0 0.3rem; line-height: 1.4; }
+  .lane.components .box { height: 100%; }
+  .tile { position: relative; margin-bottom: var(--space-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 3px; background: var(--color-surface-2); }
+  .pic { background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-sm); padding: 6px; min-height: 30px; }
+  .pic .ttl { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: 4px; }
+  .pic .in { height: 11px; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: 2px; margin-bottom: 4px; }
+  .pic .bt { width: 30px; height: 10px; background: var(--color-border-2); border-radius: 2px; margin-left: auto; }
+  .pic .li { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .pic .li i { width: 8px; height: 8px; border: var(--line-thin) solid var(--color-border-2); border-radius: 1px; flex: none; }
+  .pic .li b { height: 4px; background: var(--color-border-2); border-radius: 2px; }
+  .pic .who { display: flex; align-items: center; gap: 8px; }
+  .pic .av { width: 14px; height: 14px; border-radius: 50%; background: var(--color-border-2); flex: none; }
+  .pic .nm { height: 5px; background: var(--color-border-2); border-radius: 2px; flex: 1; max-width: 120px; }
+  .lane.views .bh { margin-bottom: var(--space-2); }
+  .viewbar { display: flex; align-items: center; gap: 6px; margin-bottom: var(--space-2); }
+  .tab { font-size: var(--font-size-xs); padding: 0.2rem 0.7rem; border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-sm); color: var(--color-text); background: var(--color-surface-2); font-weight: 600; }
+  .addtab { font-size: var(--font-size-xs); color: var(--color-text-3); background: none; border: none; padding: 0 0.3rem; }
+  .viewbar .sp { flex: 1; }
+  .lockbtn { background: transparent; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-3); font-size: 0.75rem; padding: 0.1rem 0.4rem; }
+  .devtoggle { display: flex; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; }
+  .devtoggle button { background: transparent; border: none; color: var(--color-text-2); font-size: var(--font-size-xs); padding: 0.2rem 0.6rem; }
+  .devtoggle button.on { background: var(--color-border-2); color: var(--color-text); font-weight: 600; }
+  .view { background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-md); padding: var(--space-2); }
+  .view .vh { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: var(--space-2); display: flex; justify-content: space-between; }
+  .view .vh .dev { font-style: italic; }
+  .view .slot { padding: 4px; margin-bottom: 6px; }
+  .view .pic .ttl { display: none; }
+
+  /* ---- overlay: the wide arrows (mockup 04) ---- */
+  svg.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+  svg .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width); opacity: 0.7; }
+  svg .pill rect { fill: var(--color-elevated); stroke: var(--color-border-2); }
+  svg .pill text { fill: var(--color-text-2); font-size: 9px; font-family: var(--font-ui); text-anchor: middle; }
+
+  /* ---- Generate, lower-right corner (mockup 04): enabled, nothing left incomplete ---- */
+  .gen-corner { position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 4; }
+
+  /* ---- tokens this drawing adds to mockup 28's set, both mockup 04's ---- */
+  :root { --color-warn: #ffb547; --form-w: 480px; }
+
+  /* ---- a data type's card: clickable in the paused dialog and the manual workflow (§ 1 item 17) ---- */
+  .card.dt { cursor: pointer; }
+  .card.dt:hover { border-color: var(--color-border-2); }
+  .card.dt.cur { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-glow); }
+  .inc { border-color: var(--color-warn) !important; }
+  .mark { display: none; position: absolute; top: 5px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-warn); }
+  .inc > .mark { display: block; }
+  /* while the form is open everything but the card it belongs to is dimmed and cannot be clicked */
+  .screen[data-form="open"] .left, .screen[data-form="open"] .lane.components, .screen[data-form="open"] .lane.views,
+  .screen[data-form="open"] svg.overlay, .screen[data-form="open"] .gen-corner, .screen[data-form="open"] .box:not(.cur) { opacity: 0.4; pointer-events: none; }
+  .screen[data-form="open"] .card.dt { pointer-events: none; }
+
+  /* ================= the data type's form: the dialog card's frame (mockup 09), wider ================= */
+  .dtf { position: absolute; z-index: 6; width: var(--form-w); background: var(--color-elevated); border: var(--line-thin) solid var(--color-accent); border-radius: var(--radius-lg); box-shadow: var(--shadow-card), 0 0 0 4px var(--color-accent-glow); padding: 0.8rem var(--space-4) 0.9rem; font-size: 0.8rem; }
+  .screen[data-form="closed"] .dtf { display: none; }
+  .dtf .arrow { position: absolute; width: 12px; height: 12px; background: var(--color-elevated); border-left: var(--line-thin) solid var(--color-accent); border-bottom: var(--line-thin) solid var(--color-accent); left: -7px; transform: rotate(45deg); }
+  .dtf .top { display: flex; align-items: center; gap: var(--space-2); margin-bottom: 0.5rem; }
+  .dtf .top .cap { font-size: var(--font-size-xs); color: var(--color-text-3); text-transform: uppercase; letter-spacing: 0.04em; flex: 1; }
+  .dtf input[type="text"], .dtf select { background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); color: var(--color-text); padding: 0.28rem 0.45rem; border-radius: var(--radius-sm); font: inherit; font-size: 0.78rem; min-width: 0; }
+  .dtf input[type="text"]:focus, .dtf select:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  .dtf input.bad { border-color: var(--color-warn); }
+  .dtf .sec { border-top: var(--line-thin) solid var(--color-border); padding: 0.55rem 0; }
+  .dtf .lab { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: 0.25rem; }
+  .dtf .name { width: 100%; font-weight: 600; }
+  .dtf .err { display: none; color: var(--color-warn); font-size: 0.72rem; margin-top: 0.25rem; line-height: 1.4; }
+  .dtf .err.on { display: block; }
+  .dtf .pub { font-size: 0.72rem; color: var(--color-text-2); margin-top: 0.35rem; }
+  .dtf .pub code { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-text); }
+  .dtf .hint { font-size: 0.72rem; color: var(--color-text-3); line-height: 1.45; }
+  .dtf .line2 { display: flex; align-items: center; gap: var(--space-2); }
+  .dtf .line2 .k { width: 7.6rem; flex: none; color: var(--color-text-2); white-space: nowrap; }
+  .dtf .line2 .v { color: var(--color-text-2); font-size: 0.74rem; flex: 1; }
+  /* two options side by side, one chosen */
+  .seg { display: inline-flex; border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-sm); overflow: hidden; }
+  .seg button { background: transparent; border: none; color: var(--color-text-2); font-size: 0.74rem; padding: 0.22rem 0.6rem; cursor: pointer; }
+  .seg button + button { border-left: var(--line-thin) solid var(--color-border-2); }
+  .seg button.on { background: var(--color-accent); color: var(--color-bg); font-weight: 600; }
+  .seg.unset { border-color: var(--color-warn); }
+  .dtf .unsetnote { color: var(--color-warn); font-size: 0.72rem; margin-left: var(--space-2); }
+
+  /* ---- the fields ---- */
+  .frows { max-height: 300px; overflow-y: auto; margin: 0 -4px; padding: 2px 4px; }
+  .frow { position: relative; display: grid; grid-template-columns: 1fr 190px auto 18px; gap: 6px; align-items: center; padding: 3px 0; }
+  .frow .req { font-size: 0.72rem; color: var(--color-text-2); white-space: nowrap; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+  .frow .req input { accent-color: var(--color-accent); }
+  .frow.fixed { color: var(--color-text-2); font-size: 0.76rem; }
+  .frow.fixed .fn { padding-left: 0.45rem; color: var(--color-text); }
+  .frow.fixed .fk, .frow.fixed .fr { color: var(--color-text-3); font-size: 0.72rem; }
+  .fmore { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 2px 0 4px 0.9rem; font-size: 0.72rem; color: var(--color-text-2); border-left: 2px solid var(--color-border-2); margin-left: 0.3rem; }
+  .fmore .chip { display: inline-flex; align-items: center; gap: 4px; border: var(--line-thin) solid var(--color-accent-line); border-radius: var(--radius-pill); padding: 0 0.2rem 0 0.5rem; color: var(--color-text); }
+  .fmore .chip button { background: none; border: none; color: var(--color-text-3); cursor: pointer; font-size: 0.8rem; line-height: 1; padding: 0 0.2rem; }
+  .fmore .chip button:hover { color: var(--color-warn); }
+  .fmore input[type="text"] { width: 8rem; padding: 0.15rem 0.4rem; font-size: 0.72rem; }
+  .fmore .none { color: var(--color-text-3); font-style: italic; }
+  .fmore.sub { display: block; padding-right: 0; }
+  .fmore.sub .lab { margin-bottom: 0; }
+  .fmore.sub .frow { grid-template-columns: 1fr 170px auto 18px; }
+  .fmore.sub .frow > input[type="text"] { width: 100%; }
+  .fmore.sub .addf { margin-top: 0.15rem; padding: 0.12rem 0.5rem; font-size: 0.7rem; }
+  .addf { background: none; border: var(--line-thin) dashed var(--color-border-2); color: var(--color-text-2); border-radius: var(--radius-sm); font-size: 0.74rem; padding: 0.22rem 0.6rem; cursor: pointer; margin-top: 0.3rem; }
+  .addf:hover { border-color: var(--color-accent-line); color: var(--color-text); }
+
+  /* ---- the ×: mockup 04's round × (§ 1 item 18). On a field it removes the field, and shows on hover, or always on a screen without hover; on the form's top row it always shows and closes the form ---- */
+  .delx { width: 16px; height: 16px; border-radius: 50%; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border-2); color: var(--color-text-2); font-size: 11px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0 0 2px; flex: none; }
+  .delx:hover { border-color: var(--color-warn); color: var(--color-warn); }
+  .frow .delx { visibility: hidden; }
+  .frow:hover .delx, .frow:focus-within .delx, .dtf[data-hover="none"] .frow .delx { visibility: visible; }
+  .btn.warn { border-color: var(--color-warn); color: var(--color-warn); }
+  /* the inline confirm, mockup 04's */
+  .confirm { display: none; border: var(--line-thin) solid var(--color-warn); background: var(--color-surface-2); border-radius: var(--radius-sm); padding: 0.4rem 0.5rem; font-size: var(--font-size-xs); color: var(--color-text); margin-bottom: 0.55rem; line-height: 1.45; }
+  .confirm.on { display: block; }
+  .confirm .fix { color: var(--color-text-3); margin: 0.15rem 0 0.35rem; }
+  .confirm .btn { padding: 0.15rem 0.5rem; font-size: var(--font-size-xs); margin-right: 0.3rem; }
+  .confirm .btn.warn { border-color: var(--color-warn); color: var(--color-warn); }
+
+  /* ---- the private switch and its standing line (§ 7 item 12; mockup 19 scene 5) ---- */
+  .sw { margin-left: auto; width: 38px; height: 23px; border-radius: 12px; background: var(--color-border-2); position: relative; cursor: pointer; flex: none; border: none; padding: 0; }
+  .sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: #fff; }
+  .sw.on { background: var(--color-accent); }
+  .sw.on::after { left: auto; right: 3px; }
+  .privline { display: none; font-size: 0.72rem; color: var(--color-text-2); line-height: 1.45; padding: 0.3rem 0 0 calc(7.6rem + var(--space-2)); }
+  .privline.on { display: block; }
+
+  .dtf .foot { display: flex; gap: 0.4rem; border-top: var(--line-thin) solid var(--color-border); padding-top: 0.65rem; }
+</style>
+</head>
+<body>
+<h1>Mockup 30 — the data type's form, and deleting the type from it</h1>
+<div class="intro">
+  <p><b>Drawn 2026-11-23 and ruled as drawn the same day, gone through one thing at a time, the words on screen with it.</b> The form a click on a data type's card opens (§ 1 item 17), with the way to delete the type from inside it (§ 1 item 18), drawn before it is built as Appendix B asks. Mockup 19 scene 5 is the sketch it starts from. The app is mockup 04's grocery list in the paused dialog, with nothing left incomplete. The builder behind the form is a sketch of layout D after mockups 04 and 28 and is not built from; mockup 04 is its drawing, and it draws the × on the card. The colors are mockup 04's (§ 1 item 20). The form works: type in it, change a kind, add and remove fields, Save, Cancel.</p>
+</div>
+
+<div class="ctl"><span class="lb">Type</span><span id="whichs"></span></div>
+<div class="ctl"><span class="lb">Moment</span><span id="moments"></span> <span class="pick" id="resetBtn" title="Puts the app back as it was">reset the app</span></div>
+<div class="ctl" id="hoverctl"><span class="lb">Pointer</span><span id="hovers"></span></div>
+<div class="ctl" id="sharedctl"><span class="lb">Read from others</span><span id="shareds"></span></div>
+
+<div class="screen" id="screen" data-form="closed">
+  <header class="hdr">
+    <a class="back" href="#" title="Back to your dashboard"><span class="arr">&#8592;</span><span class="lbl">Dashboard</span></a><span class="sep">/</span>
+    <div class="name">Grocery list <small>grocery.appspec.json</small></div>
+    <span class="smark">Saved</span>
+    <span class="mode">workflow: <span>paused</span><button class="reenter" id="resumeBtn" title="Brings the card back">Resume</button></span>
+    <div class="spacer"></div>
+    <button class="btn" title="signed in as jon.bsky.social">jon.bsky.social</button>
+    <button class="btn" title="Help">?</button>
+    <button class="btn burger" title="Save to PDS · Export · Open a file · Edit as text">&#9776;</button>
+  </header>
+
+  <div class="main" id="main">
+    <svg class="overlay" id="overlay"></svg>
+
+    <div class="left">
+      <div class="sec-h"><h3>Answers</h3></div>
+      <div class="sec-b">
+        <div class="card">I want to keep a grocery list I can add things to and tick off<div class="t">answer · 2 requirements</div></div>
+        <div class="card">Show the person their own name and avatar<div class="t">answer · 1 requirement</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="sec-h"><h3>Requirements</h3></div>
+      <div class="sec-b">
+        <div class="card">Add an item to my list<div class="t">write · from answer 1</div></div>
+        <div class="card">See my list and tick items off<div class="t">read · from answer 1</div></div>
+        <div class="card">Show my name and avatar<div class="t">read · from answer 2</div></div>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <div class="lbl">App diagram</div>
+      <div class="lanes">
+        <div class="lane containers">
+          <div class="box" data-box="d1">
+            <div class="bh">App user’s repo (PDS)</div>
+            <div class="bb"><div class="card dt" data-id="d1"></div><div class="fields" id="f-d1"></div></div>
+          </div>
+          <div class="box" data-box="d2">
+            <div class="bh">Bluesky appview</div>
+            <div class="bb"><div class="card dt" data-id="d2"></div><div class="fields" id="f-d2"></div></div>
+          </div>
+        </div>
+        <div class="lane arrows"></div>
+        <div class="lane components">
+          <div class="box">
+            <div class="bh">Components</div>
+            <div class="bb">
+              <div class="tile" data-id="c1"><div class="pic"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div></div>
+              <div class="tile" data-id="c2"><div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div><div class="li"><i></i><b style="width:45%"></b></div></div></div>
+              <div class="tile" data-id="c3"><div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="lane views">
+          <div class="bh">App Preview</div>
+          <div class="viewbar">
+            <button class="tab">My list</button><button class="addtab">+</button><span class="sp"></span>
+            <button class="lockbtn">&#128274;</button>
+            <div class="devtoggle"><button>desktop</button><button class="on">tablet</button><button>mobile</button></div>
+          </div>
+          <div class="view">
+            <div class="vh"><span>My list · page</span><span class="dev">tablet</span></div>
+            <div class="slot"><div class="pic"><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+            <div class="slot"><div class="pic"><div class="in"></div><div class="in"></div><div class="bt"></div></div></div>
+            <div class="slot"><div class="pic"><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div><div class="li"><i></i><b style="width:45%"></b></div><div class="li"><i></i><b style="width:60%"></b></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- the data type's form -->
+    <div class="dtf" id="dtf" data-hover="hover">
+      <div class="arrow" id="dtfArrow"></div>
+      <div id="dtfBody"></div>
+    </div>
+
+    <div class="gen-corner"><button class="btn primary" id="genBtn">Generate</button></div>
+  </div>
+</div>
+<div class="ctl"><span id="which"></span></div>
+
+<div class="notes"><b>The form on a type the person made.</b> In the paused dialog or the manual workflow, a click on a data type's card opens its form beside the card (§ 1 item 17). It holds, from the top: the name; whether a person keeps several of these or just one; the fields, one row each, a name, a kind and whether it is required; and the Private switch with its standing line (§ 7 item 12, ruled in mockup 19 scene 5). The kind menu is the ten rows of mockup 09 scenario E. A kind that needs more shows a second line under its row: which type a reference points to, the values of a fixed set, whether a file is uploaded or a link, the catalogs an outside reference may point to, and for a list of smaller records the details each one has, rows of the same shape one step in. Nothing reaches the app until Save; Cancel or Esc drops the changes.</div>
+<div class="notes"><b>Removing a field, closing, and deleting the type.</b> A field's × shows when the pointer is over its row, and always on a screen without hover (§ 7 item 19); it takes the row out at once, and Cancel brings it back. The × at the right of the form's top row closes the form without saving, as Cancel does. Delete sits in the bottom row, opposite Save and Cancel. It asks with mockup 04's inline confirm, in place of the bottom row, naming what will be marked incomplete; Remove deletes the type and closes the form, Keep brings the buttons back. The confirm's second line reads "Marked incomplete:" where it read "Left incomplete, with the mark:" (ruled 2026-11-23, and changed in mockup 04 with it).</div>
+<div class="notes"><b>The form on a type adopted from the network.</b> The name is the person's own label and can be changed. Under it is the type's published address. The fields are listed and cannot be changed, since the published definition sets them; the list is the fields this app uses. Several-or-one is read from the definition and shown as a sentence. There is no Private switch. The ×, Save, Cancel and Delete are the same.</div>
+<div class="notes"><b>The ten things this drawing had to decide. Drawn 2026-11-23; all ten ruled.</b>
+  <ol>
+    <li>Where the form opens. Ruled 2026-11-23, as drawn: a panel beside the type's card with an arrow on the card, in the dialog card's frame and 480px wide, after the sketch in mockup 19 scene 5. Everything else on the screen is dimmed and cannot be clicked until the form closes. Not chosen: a panel centered on the screen; the map left bright and clickable behind the form.</li>
+    <li>How a change is kept. Ruled 2026-11-23, as drawn: Save and Cancel, as the sketch and the old builder's record form have them. Nothing changes in the app until Save, and Esc cancels. Not chosen: every change kept as it is made, with no buttons.</li>
+    <li>What the form holds for a type the person made, and in what order. Ruled 2026-11-23, as drawn: the name, several or one, the fields, Private. Nothing else: no description, and no published address, since the builder asks for none.</li>
+    <li>A field's row. Ruled 2026-11-23, as drawn: a name box, the kind menu, a "required" tick, and a second line for a reference, a fixed set of values and a file. Fields stay in the order they were added. Drawn after that ruling and ruled as drawn the same day: the second line of a reference to an outside catalog, "Catalogs" with a chip each and "any catalog" when none is named; and of a list of smaller records, "Each one has" over rows of the same shape, each a detail with its own ×, the kind menu there without a list of smaller records, and "+ Add a detail".</li>
+    <li>A field's ×. Ruled 2026-11-23, as drawn: on hover, always shown without hover, and no confirm; the same for a detail, a value and a catalog. A field is not one of § 1 item 18's five kinds of item, and Cancel undoes the removal. Ruled the same day, the check at Save: before anything is written the builder asks the engine what the changed type would leave incomplete. When a list is sorted by, filtered by or started from a field that was removed, the form shows the inline confirm in place of its buttons, “Item list” is sorted by “addedAt”, which you removed. It will be marked incomplete., with "Save anyway" and "Go back"; after "Save anyway" the component carries the mark and the Generate list asks about it. A renamed field is not a removed one: Save carries the new name into the lists that name it, with no warning. The app's description does not record which fields a component shows, only how a list is fetched, so that is all the check can catch. The Item list sorted by addedAt is made up for this drawing. For the spec, both ruled 2026-11-23: the engine's incomplete list gains the entry, a list naming a field that is gone; and the engine's trial run of § 3 item 3, which today tries a deletion on a copy and returns what would newly be incomplete, is extended to take a changed item as well as a deletion.</li>
+    <li>Deleting the type from the form, and the top row's ×. Ruled 2026-11-23, changed from the first drawing: the × at the right of the top row closes the form without saving, as Cancel does; deleting is a button, "Delete", in the bottom row opposite Save and Cancel. Ruled as drawn the same day: the Delete button in the warning color; the inline confirm taking the bottom row's place; the × and Cancel dropping changes not saved without asking. Rejected: the × in the corner deleting the type, alone or with the word "Delete" beside it, since a × there reads as close. § 1 item 18 changed with it.</li>
+    <li>A name already in use. Ruled 2026-11-23, as drawn, the sentences with it: the box takes the warning color, a sentence shows under it and Save is disabled (§ 3 item 8's rule). The words: "Another data type is already called “Profile”. Choose a different name." for a field, "This data type already has a field called “name”."; for a detail, "This list already has a detail called “shop”."; and for a name with no letter or digit in it, "A name needs at least one letter or digit." A new field whose name is still empty disables Save with no sentence.</li>
+    <li>The "Working together" row. Ruled 2026-11-23, as drawn, the words with it: shown only when the app reads this type from other people's repos, which is when the dialog asks the question. Until it is answered the row carries the warning color and "not chosen yet". "The same ones" adds a field named id that the app fills in, shown locked. The "Read from others" control shows it. Ruled with it: the hover text on a data type with this answer missing, in mockup 04 and in mockup 02's tip and Generate list, reads "Not chosen: whether people work on the same grocery items. Open the data type and choose." where it read "No identity chosen. Pick which field tells one grocery item from another, or let the app number them.", the words of an older design; and the label under the type's field names in mockups 04, 10, 23 and 24 reads "working together: not chosen yet" where it read "no identity yet".</li>
+    <li>The adopted type's form. Ruled 2026-11-23, as drawn, as the paragraph above says: name changeable, address shown, fields listed and locked, several-or-one read out as a sentence, no Private switch. It has no way to swap the type for another published one; the person deletes it and adopts another.</li>
+    <li>The words on screen. Ruled 2026-11-23, as drawn, with one change: beside "Private" the form reads "each person's records can be read only by them" where the sketch read "only you can read these records", since the records belong to whoever uses the app, not to the person building it; mockup 19 scene 5 changed with it. The hover texts with them: "Close without saving", "Remove this field", "Delete this data type", and "A name needs changing first" on a disabled Save. The words: the top row's "Data type"; "A person keeps", "Several" and "Just one"; "Fields", "required", "+ Add a field"; "points to", "another one of these"; "Values", "add a value"; "Stored as", "Uploaded", "A link"; "Catalogs", "add a catalog", "any catalog"; "Each one has", "detail name", "+ Add a detail"; "Working together", "The same ones", "Each their own"; "Private", "each person's records can be read only by them"; "Save", "Cancel", "Delete"; "Published as"; "Its fields are set by the published definition, so none are changed here."; "one record per person".</li>
+  </ol>
+  Not drawn: the form on a phone; the second line under the Private switch for a person not signed in (§ 7 item 15 case 7), which is built from the spec's words.
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const screen = $('screen'), main = $('main'), svg = $('overlay'), dtf = $('dtf');
+const NS = 'http://www.w3.org/2000/svg';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---- the app: mockup 04's grocery list ---- */
+const KINDS = [['text', 'Text'], ['number', 'Number'], ['yesno', 'Yes or no'], ['date', 'Date'], ['enum', 'One of a fixed set of values'], ['file', 'A file or picture'], ['objlist', 'A list of smaller records'], ['extid', 'A reference to an outside catalog'], ['ref', 'A reference to another data type'], ['reflist', 'A list of references to another data type']];
+const START = () => ({
+  d1: { name: 'Grocery item', source: 'new', many: true, priv: false, collab: null, fields: [{ name: 'name', kind: 'text', req: true }, { name: 'done', kind: 'yesno', req: true }, { name: 'addedAt', kind: 'date', req: false }] },
+  d2: { name: 'Profile', source: 'adopted', nsid: 'app.bsky.actor.profile', many: false, fields: [{ name: 'displayName', kindText: 'text' }, { name: 'avatar', kindText: 'picture' }] },
+});
+let TYPES = START();
+const COMPS = { c1: 'Add-item form', c2: 'Item list', c3: 'Profile header' };
+/* made up for this drawing: the Item list is sorted by addedAt, so that removing that field has something to warn about */
+const START_ARROWS = () => [{ data: 'd1', comp: 'c1', label: 'create', dir: 'push' }, { data: 'd1', comp: 'c2', label: 'list', dir: 'pull', sortBy: 'addedAt' }, { data: 'd2', comp: 'c3', label: 'profile', dir: 'pull' }];
+let ARROWS = START_ARROWS();
+let BROKEN = {}; /* a component whose list names a field that is gone */
+
+/* ---- the mockup's controls ---- */
+const WHICH = [['d1', 'a type the person made'], ['d2', 'a type adopted from the network']];
+const MOMENTS = [['rest', 'the form just opened'], ['ref', 'a reference field added'], ['list', 'a list of smaller records added'], ['catalog', 'an outside catalog added'], ['dup', 'a name already in use'], ['warn', 'a field a list is sorted by removed, Save pressed'], ['delete', 'Delete pressed'], ['closed', 'the form closed']];
+const HOVERS = [['hover', 'a mouse: a field’s × on hover'], ['none', 'no hover: always shown']];
+const SHARED = [['no', 'no'], ['yes', 'yes: the row shows']];
+let which = 'd1', moment = 'rest', hover = 'hover', shared = 'no';
+let draft = null, asking = false, warning = null;
+
+/* § 3 item 8's rule: two names are the same when they agree after trimming, lowercasing and dropping everything but letters and digits */
+const fold = s => s.trim().toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+/* ---- the map's two data cards ---- */
+const byId = id => screen.querySelector(`[data-id="${id}"]`);
+function cards() {
+  for (const id of ['d1', 'd2']) {
+    const t = TYPES[id], box = screen.querySelector(`[data-box="${id}"]`);
+    box.style.display = t ? '' : 'none';
+    if (!t) continue;
+    const c = byId(id);
+    c.innerHTML = `${esc(t.name)}<div class="t">${t.source === 'adopted' ? esc(t.nsid) + ' · read only' : 'record · ' + t.fields.length + ' field' + (t.fields.length === 1 ? '' : 's') + (t.priv ? ' · private' : '')}</div>`;
+    c.title = 'Click to open this data type’s form';
+    c.classList.toggle('cur', draft !== null && which === id);
+    box.classList.toggle('cur', draft !== null && which === id);
+    $('f-' + id).textContent = t.fields.map(f => f.name).join(', ');
+  }
+  for (const cid in COMPS) { const tile = byId(cid), dead = !ARROWS.some(a => a.comp === cid), inc = dead || !!BROKEN[cid]; tile.classList.toggle('inc', inc); tile.title = dead ? 'Incomplete: its data type was deleted. Bind it to a data type, or delete it; the Generate list will ask.' : BROKEN[cid] ? `Incomplete: it is sorted by “${BROKEN[cid]}”, a field that was removed. Sort it by another field, or delete it; the Generate list will ask.` : ''; if (inc && !tile.querySelector('.mark')) tile.insertAdjacentHTML('beforeend', '<span class="mark"></span>'); }
+  const n = Object.keys(COMPS).filter(cid => !ARROWS.some(a => a.comp === cid) || BROKEN[cid]).length;
+  $('genBtn').disabled = n > 0; $('genBtn').title = n ? n + ' thing' + (n > 1 ? 's' : '') + ' incomplete' : '';
+}
+
+/* ---- the wide arrows (mockup 04) ---- */
+function rel(el) { const r = el.getBoundingClientRect(), m = main.getBoundingClientRect(); return { l: r.left - m.left, r: r.right - m.left, t: r.top - m.top, cy: r.top + r.height / 2 - m.top }; }
+function mk(tag, attrs, parent = svg) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+const bez = (x1, y1, x2, y2) => { const dx = (x2 - x1) / 2; return `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`; };
+function arrows() {
+  svg.innerHTML = '';
+  const m = mk('marker', { id: 'ah', markerWidth: 3, markerHeight: 3, refX: 2, refY: 1.5, orient: 'auto', markerUnits: 'strokeWidth' }, mk('defs', {}));
+  mk('path', { d: 'M0,0 L3,1.5 L0,3 z', style: 'fill:var(--color-arrow)' }, m);
+  for (const a of ARROWS) {
+    const D = rel(byId(a.data)), C = rel(byId(a.comp));
+    mk('path', { d: a.dir === 'push' ? bez(C.l, C.cy, D.r, D.cy) : bez(D.r, D.cy, C.l, C.cy), class: 'wide', 'marker-end': 'url(#ah)' });
+    const g = mk('g', { class: 'pill' }), x = (D.r + C.l) / 2, y = (D.cy + C.cy) / 2, w = a.label.length * 5.6 + 12;
+    mk('rect', { x: x - w / 2, y: y - 8, width: w, height: 15, rx: 7 }, g);
+    mk('text', { x, y: y + 3 }, g).textContent = a.label;
+  }
+}
+
+/* ---- the form ---- */
+const seg = (key, val, opts) => `<span class="seg${val === null ? ' unset' : ''}">${opts.map(([v, t]) => `<button data-seg="${key}" data-v="${v}" class="${String(val) === v ? 'on' : ''}">${t}</button>`).join('')}</span>`;
+/* a field is named by its place: "2" is the third field, "2.0" the first detail of a list of smaller records */
+const F = path => path.split('.').reduce((o, k, n) => n === 0 ? draft.fields[+k] : o.sub[+k], null);
+const listOf = path => path.includes('.') ? F(path.slice(0, path.lastIndexOf('.'))).sub : draft.fields;
+const chips = (f, path, list, label, hint, empty) => `<div class="fmore">${label} ${(f[list] || []).map((v, j) => `<span class="chip">${esc(v)}<button data-f="${path}" data-list="${list}" data-val="${j}" title="Remove this one">×</button></span>`).join('')}${(f[list] || []).length ? '' : `<span class="none">${empty}</span>`}<input type="text" data-f="${path}" data-p="newval" data-list="${list}" placeholder="${hint}"></div>`;
+function more(f, path) {
+  if (f.kind === 'ref' || f.kind === 'reflist')
+    return `<div class="fmore">points to <select data-f="${path}" data-p="target">${Object.keys(TYPES).filter(id => TYPES[id]).map(id => `<option value="${id}"${f.target === id ? ' selected' : ''}>${esc(id === which ? draft.name : TYPES[id].name)}${id === which ? ' (another one of these)' : ''}</option>`).join('')}</select></div>`;
+  if (f.kind === 'enum') return chips(f, path, 'values', 'Values', 'add a value', '');
+  if (f.kind === 'extid') return chips(f, path, 'authorities', 'Catalogs', 'add a catalog', 'any catalog');
+  if (f.kind === 'file')
+    return `<div class="fmore">Stored as <span class="seg">${[['upload', 'Uploaded'], ['link', 'A link']].map(([v, t]) => `<button data-f="${path}" data-store="${v}" class="${(f.store || 'upload') === v ? 'on' : ''}">${t}</button>`).join('')}</span></div>`;
+  if (f.kind === 'objlist')
+    return `<div class="fmore sub"><div class="lab">Each one has</div>${(f.sub || []).map((g, j) => fieldRow(g, path + '.' + j)).join('')}<button class="addf" data-addsub="${path}">+ Add a detail</button></div>`;
+  return '';
+}
+function fieldRow(f, path) {
+  if (f.locked) return `<div class="frow fixed"><span class="fn">id</span><span class="fk">filled in by the app</span><span class="fr">required</span><span></span></div>`;
+  const nested = String(path).includes('.');
+  return `<div class="frow"><input type="text" data-f="${path}" data-p="name" value="${esc(f.name)}" placeholder="${nested ? 'detail name' : 'field name'}" aria-label="${nested ? 'Detail name' : 'Field name'}">
+    <select data-f="${path}" data-p="kind" aria-label="Kind">${KINDS.filter(([k]) => !(nested && k === 'objlist')).map(([k, t]) => `<option value="${k}"${f.kind === k ? ' selected' : ''}>${t}</option>`).join('')}</select>
+    <label class="req"><input type="checkbox" data-f="${path}" data-p="req"${f.req ? ' checked' : ''}>required</label>
+    <button class="delx" data-delf="${path}" title="Remove this ${nested ? 'detail' : 'field'}">×</button>
+    <div class="err" data-ferr="${path}" style="grid-column: 1 / -1; margin-top: 0"></div>${more(f, String(path))}</div>`;
+}
+function form() {
+  const t = draft, adopted = t.source === 'adopted';
+  const left = ARROWS.filter(a => a.data === which).map(a => `“${COMPS[a.comp]}” will have no data`);
+  let h = `<div class="top"><span class="cap">Data type</span><button class="delx" id="closex" title="Close without saving">×</button></div>
+    <div class="sec" style="border-top: none; padding-top: 0"><div class="lab">Name</div><input type="text" class="name" id="tname" value="${esc(t.name)}" aria-label="Name"><div class="err" id="terr"></div>
+      ${adopted ? `<div class="pub">Published as <code>${esc(t.nsid)}</code></div>` : ''}</div>`;
+  if (adopted) {
+    h += `<div class="sec"><div class="lab">Fields</div><div class="hint" style="margin-bottom: 0.3rem">Its fields are set by the published definition, so none are changed here.</div>
+      ${t.fields.map(f => `<div class="frow fixed"><span class="fn">${esc(f.name)}</span><span class="fk">${f.kindText}</span><span class="fr">optional</span><span></span></div>`).join('')}</div>
+      <div class="sec"><div class="line2"><span class="k">A person keeps</span><span class="v">one record per person</span></div></div>`;
+  } else {
+    h += `<div class="sec"><div class="line2"><span class="k">A person keeps</span>${seg('many', t.many, [['true', 'Several'], ['false', 'Just one']])}</div></div>
+      <div class="sec"><div class="lab">Fields</div><div class="frows">${t.fields.map((f, i) => fieldRow(f, String(i))).join('')}</div><button class="addf" id="addf">+ Add a field</button></div>`;
+    if (shared === 'yes') h += `<div class="sec"><div class="line2"><span class="k">Working together</span>${seg('collab', t.collab, [['yes', 'The same ones'], ['no', 'Each their own']])}${t.collab === null ? '<span class="unsetnote">not chosen yet</span>' : ''}</div>
+      <div class="hint" style="padding: 0.3rem 0 0 calc(7.6rem + var(--space-2))">${t.collab === 'yes' ? `Two people can update the same ${esc(t.name)}: when one ticks it off or removes it, both see that.` : t.collab === 'no' ? `Each person’s ${esc(t.name)} records stay separate.` : `If two people each have a ${esc(t.name)}, do they work on the same one?`}</div></div>`;
+    h += `<div class="sec"><div class="line2"><span class="k">Private</span><span class="v">each person’s records can be read only by them</span><button class="sw${t.priv ? ' on' : ''}" id="sw" role="switch" aria-checked="${t.priv}" aria-label="Private"></button></div>
+      <div class="privline${t.priv ? ' on' : ''}">Private data is experimental. It needs a Personal Data Server that runs Spaces, which are in beta, and may change.</div></div>`;
+  }
+  /* the bottom row: Save and Cancel, Delete opposite them; a question about to remove something takes the row's place */
+  h += asking ? `<div class="foot" style="display: block"><div class="confirm on" style="margin-bottom: 0">Delete this data type, “${esc(TYPES[which].name)}”?<div class="fix">${left.length ? `Marked incomplete: ${left.join('; ')}. Nothing else is removed.` : 'Nothing depends on it.'}</div><span class="btn warn" data-act="remove">Remove</span><span class="btn" data-act="keep">Keep</span></div><button id="save" hidden></button></div>`
+    : warning ? `<div class="foot" style="display: block"><div class="confirm on" style="margin-bottom: 0">${warning.map(w => `“${esc(COMPS[w.comp])}” is sorted by “${esc(w.field)}”, which you removed.`).join(' ')} ${warning.length > 1 ? 'They' : 'It'} will be marked incomplete.<div class="fix"></div><span class="btn warn" data-act="saveanyway">Save anyway</span><span class="btn" data-act="goback">Go back</span></div><button id="save" hidden></button></div>`
+    : `<div class="foot"><button class="btn primary" id="save">Save</button><button class="btn" id="cancel">Cancel</button><span style="flex: 1"></span><button class="btn warn" data-ask title="Delete this data type">Delete</button></div>`;
+  $('dtfBody').innerHTML = h;
+  dtf.dataset.hover = hover;
+  check();
+}
+/* a name already in use, or with no letter or digit in it: the sentence under the box, and Save disabled */
+function check() {
+  if (!draft) return;
+  let bad = false;
+  const tn = fold(draft.name), other = Object.keys(TYPES).find(id => id !== which && TYPES[id] && fold(TYPES[id].name) === tn);
+  const tmsg = !tn ? 'A name needs at least one letter or digit.' : other ? `Another data type is already called “${TYPES[other].name}”. Choose a different name.` : '';
+  $('terr').textContent = tmsg; $('terr').classList.toggle('on', !!tmsg); $('tname').classList.toggle('bad', !!tmsg); bad = bad || !!tmsg;
+  const names = (list, pre, what) => list.forEach((f, i) => {
+    if (f.locked) return;
+    const path = pre + i, fn = fold(f.name), first = list.findIndex(g => !g.locked && fold(g.name) === fn);
+    const msg = !fn ? (f.name.trim() ? 'A name needs at least one letter or digit.' : '') : first !== i ? `${what} already has a ${pre ? 'detail' : 'field'} called “${list[first].name}”.` : '';
+    const e = dtf.querySelector(`[data-ferr="${path}"]`), inp = dtf.querySelector(`input[data-f="${path}"][data-p="name"]`);
+    e.textContent = msg; e.classList.toggle('on', !!msg); inp.classList.toggle('bad', !!msg); bad = bad || !!msg || !fn;
+    if (f.kind === 'objlist') names(f.sub || [], path + '.', 'This list');
+  });
+  if (draft.source === 'new') names(draft.fields, '', 'This data type');
+  $('save').disabled = bad; $('save').title = bad ? 'A name needs changing first' : '';
+}
+/* beside the card, the arrow level with it; kept inside the screen */
+function put() {
+  if (!draft) return;
+  const c = rel(byId(which)), m = main.getBoundingClientRect();
+  const top = Math.max(8, Math.min(c.cy - 34, m.height - dtf.offsetHeight - 8));
+  dtf.style.left = (c.r + 16) + 'px'; dtf.style.top = top + 'px';
+  $('dtfArrow').style.top = (c.cy - top - 6) + 'px';
+}
+function open(id) { which = id; draft = JSON.parse(JSON.stringify(TYPES[id])); draft.fields.forEach(f => f.was = f.name); asking = false; warning = null; }
+/* at Save: a field that was there and is gone, and a list sorted by it. A renamed field is not gone: its new name is carried into the list */
+const lost = () => ARROWS.filter(a => a.data === which && a.sortBy && !draft.fields.some(f => f.was === a.sortBy)).map(a => ({ comp: a.comp, field: a.sortBy }));
+function save() {
+  lost().forEach(w => { BROKEN[w.comp] = w.field; });
+  ARROWS.forEach(a => { const f = draft.fields.find(f => f.was && f.was === a.sortBy); if (a.data === which && f) a.sortBy = f.name; });
+  draft.fields.forEach(f => delete f.was); TYPES[which] = draft; close(); moment = 'closed'; render();
+}
+function close() { draft = null; asking = false; warning = null; }
+function syncId() { /* "The same ones" adds the field the app fills in; the other answer takes it away again */
+  draft.fields = draft.fields.filter(f => !f.locked);
+  if (shared === 'yes' && draft.collab === 'yes') draft.fields.unshift({ locked: true, name: 'id' });
+}
+
+dtf.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'tname') draft.name = t.value;
+  else if (t.dataset.p === 'name') F(t.dataset.f).name = t.value;
+  else return;
+  check();
+});
+dtf.addEventListener('change', e => {
+  const t = e.target, f = t.dataset.f !== undefined ? F(t.dataset.f) : null;
+  if (!f) return;
+  if (t.dataset.p === 'kind') { f.kind = t.value; if (f.kind === 'ref' || f.kind === 'reflist') f.target = f.target || which; if (f.kind === 'objlist') f.sub = f.sub || [{ name: '', kind: 'text', req: false }]; form(); put(); }
+  else if (t.dataset.p === 'target') f.target = t.value;
+  else if (t.dataset.p === 'req') f.req = t.checked;
+});
+dtf.addEventListener('keydown', e => {
+  const t = e.target;
+  if (e.key === 'Enter' && t.dataset.p === 'newval' && t.value.trim()) { const f = F(t.dataset.f), k = t.dataset.list; f[k] = f[k] || []; if (!f[k].includes(t.value.trim())) f[k].push(t.value.trim()); form(); put(); dtf.querySelector(`input[data-f="${t.dataset.f}"][data-p="newval"]`).focus(); }
+});
+dtf.addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('[data-ask]')) { asking = true; warning = null; form(); put(); return; }
+  if (t.dataset.act === 'keep') { asking = false; form(); put(); return; }
+  if (t.dataset.act === 'remove') { TYPES[which] = null; ARROWS = ARROWS.filter(a => a.data !== which); close(); moment = 'closed'; render(); return; }
+  if (t.dataset.delf !== undefined) { const d = t.dataset.delf; listOf(d).splice(+d.slice(d.lastIndexOf('.') + 1), 1); form(); put(); return; }
+  if (t.dataset.store) { F(t.dataset.f).store = t.dataset.store; form(); put(); return; }
+  if (t.dataset.addsub !== undefined) { const f = F(t.dataset.addsub); f.sub.push({ name: '', kind: 'text', req: false }); form(); put(); dtf.querySelector(`input[data-f="${t.dataset.addsub}.${f.sub.length - 1}"][data-p="name"]`).focus(); return; }
+  if (t.dataset.val !== undefined) { F(t.dataset.f)[t.dataset.list].splice(+t.dataset.val, 1); form(); put(); return; }
+  if (t.dataset.seg) {
+    const k = t.dataset.seg, v = t.dataset.v;
+    if (k === 'many') draft.many = v === 'true'; else if (k === 'collab') { draft.collab = v; syncId(); }
+    form(); put(); return;
+  }
+  if (t.id === 'sw') { draft.priv = !draft.priv; form(); put(); return; }
+  if (t.id === 'addf') { draft.fields.push({ name: '', kind: 'text', req: false }); form(); put(); dtf.querySelector(`input[data-f="${draft.fields.length - 1}"][data-p="name"]`).focus(); return; }
+  if (t.id === 'save' && !t.disabled) { const w = lost(); if (w.length) { warning = w; form(); put(); } else save(); return; }
+  if (t.dataset.act === 'saveanyway') { save(); return; }
+  if (t.dataset.act === 'goback') { warning = null; form(); put(); return; }
+  if (t.id === 'cancel' || t.id === 'closex') { close(); moment = 'closed'; render(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && draft) { close(); moment = 'closed'; render(); } });
+screen.addEventListener('click', e => { const c = e.target.closest('.card.dt'); if (c && !draft) { which = c.dataset.id; moment = 'rest'; render(); } });
+
+function picks(el, list, cur, set) {
+  el.innerHTML = '';
+  list.forEach(([k, t]) => { const b = document.createElement('span'); b.className = 'pick' + (k === cur ? ' cur' : ''); b.textContent = t; b.onclick = () => { set(k); render(); }; el.appendChild(b); el.append(' '); });
+}
+/* a control press sets the form to that moment from the app as it stands; typing and clicking inside the form go on from there */
+function render() {
+  if (!TYPES[which]) { which = Object.keys(TYPES).find(id => TYPES[id]) || which; }
+  if (!TYPES[which]) { TYPES = START(); ARROWS = START_ARROWS(); BROKEN = {}; which = 'd1'; }
+  const adopted = TYPES[which].source === 'adopted';
+  if (adopted && ['ref', 'list', 'catalog', 'warn'].includes(moment)) moment = 'rest';
+  if (moment === 'closed') close();
+  else {
+    open(which);
+    if (moment === 'ref') draft.fields.push({ name: 'Goes with', kind: 'ref', target: 'd1', req: false });
+    if (moment === 'list') draft.fields.push({ name: 'Shops', kind: 'objlist', req: false, sub: [{ name: 'shop', kind: 'text', req: true }, { name: 'price', kind: 'number', req: false }] });
+    if (moment === 'catalog') draft.fields.push({ name: 'Product', kind: 'extid', req: false, authorities: ['gtin'] });
+    if (moment === 'dup') draft.name = adopted ? 'grocery-item' : 'profile';
+    if (moment === 'delete') asking = true;
+    if (moment === 'warn') { draft.fields = draft.fields.filter(f => f.name !== 'addedAt'); warning = lost(); if (!warning.length) warning = null; }
+    syncId();
+  }
+  screen.dataset.form = draft ? 'open' : 'closed';
+  picks($('whichs'), WHICH.filter(([id]) => TYPES[id]), which, k => { which = k; if (moment === 'closed') moment = 'rest'; });
+  picks($('moments'), MOMENTS.filter(([k]) => !(adopted && ['ref', 'list', 'catalog', 'warn'].includes(k))), moment, k => moment = k);
+  picks($('hovers'), HOVERS, hover, k => hover = k);
+  picks($('shareds'), SHARED, shared, k => shared = k);
+  $('hoverctl').style.display = $('sharedctl').style.display = adopted ? 'none' : '';
+  cards();
+  if (draft) form();
+  arrows(); put();
+  $('which').textContent = moment === 'closed' ? 'the paused map: click a data type’s card to open its form'
+    : (adopted ? 'the form on Profile, adopted from the network: ' : 'the form on Grocery item: ') + {
+      rest: adopted ? 'the name, the published address, the fields listed and locked, one record per person' : 'the name, several or one, the three fields, Private' + (shared === 'yes' ? ', and the Working together row not yet chosen' : ''),
+      ref: 'a fourth field, “Goes with”, a reference, with its second line saying which type it points to',
+      list: 'a fourth field, “Shops”, a list of smaller records, with its own two details under it',
+      catalog: 'a fourth field, “Product”, a reference to an outside catalog, with the catalogs it may point to',
+      dup: 'the name changed to one another type has: the sentence under the box, Save disabled',
+      warn: 'the field “addedAt” removed and Save pressed: the Item list is sorted by it, so the form asks before saving',
+      delete: 'Delete pressed: the inline confirm in place of the bottom row, naming what will be marked incomplete',
+    }[moment];
+  history.replaceState(null, '', '#' + (which === 'd1' ? 'new' : 'adopted') + (moment === 'rest' ? '' : '-' + moment) + (shared === 'yes' && !adopted ? '-shared' : '') + (hover === 'none' && !adopted ? '-nohover' : ''));
+}
+$('resetBtn').onclick = () => { TYPES = START(); ARROWS = START_ARROWS(); BROKEN = {}; document.querySelectorAll('.tile .mark').forEach(m => m.remove()); moment = 'rest'; render(); };
+/* #new, #adopted; then "-ref", "-list", "-catalog", "-dup", "-warn", "-delete" or "-closed"; then "-shared", "-nohover" */
+const h = location.hash.match(/^#(new|adopted)(?:-(ref|list|catalog|dup|warn|delete|closed))?(-shared)?(-nohover)?$/);
+if (h) { which = h[1] === 'new' ? 'd1' : 'd2'; if (h[2]) moment = h[2]; if (h[3]) shared = 'yes'; if (h[4]) hover = 'none'; }
+render();
+window.addEventListener('resize', () => { arrows(); put(); });
+</script>
+</body>
+</html>

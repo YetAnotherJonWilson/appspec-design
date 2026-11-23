@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-23 (third) — the data type's form drawn and ruled as drawn
+
+The fourth of the six drawings Appendix B owed: `mockups/ui-30-data-type-form.html`, a
+working form, gone through in ten things and ruled as drawn the same session, the words on
+screen with it. Ruled with it: the corner × closes and Delete is a button in the bottom row;
+at Save a check for a removed field that a list is sorted by, filtered by or started from,
+for which the engine's trial run is extended to a changed item and its incomplete list gains
+an entry; "Marked incomplete:" in the delete confirm; the missing-answer wording about
+working together in `ui-04`, `ui-02`, `ui-10`, `ui-23` and `ui-24`; the text beside the
+Private switch, in `ui-19` too. Written into § 1 items 17 and 18, § 3 item 3 and Appendix B.
+Data side: three entries on roadmap C4's list. Mockup rows: `ui-01` checked; `ui-02` checked;
+`ui-03` checked; `ui-04` checked; `ui-08` checked; `ui-10` checked; `ui-22` checked; `ui-23`
+checked; `ui-24` checked; `ui-28` checked. Details: `notes/decisions.md`, 2026-11-23
+(second). Next: the two drawings still owed, the page's background first.
+
 ### 2026-11-23 (second) — moving a component by taps and by keyboard drawn and ruled as drawn
 
 The third of the six drawings Appendix B owed: `mockups/ui-29-move-tile-taps-keys.html`, two

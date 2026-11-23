@@ -284,6 +284,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-22 (fourteenth) — the generate dialog drawn in `ui-27` and ruled as drawn, gone through in fifteen things: the permission stays at Generate, its step waiting for a press of a button; "Stop generating" and a time limit on every step; the button reads Update once the app is on the dashboard; seven sentences say "your PDS" for the person's server
 - 2026-11-22 (fifteenth) — the finished card drawn in `ui-28` and ruled as drawn 2026-11-23, gone through in eight things: the card centered with everything behind it dimmed; Back, "Change something" and Generate as buttons and Close as a link; once built, "Open the dashboard" as the main button, and Update only when the app has changed since the build
 - 2026-11-23 — moving a component by taps and by keyboard drawn in `ui-29` and ruled as drawn: Place and Move buttons, the picked-up look, every landing place a strip, the arrow keys running on into the next view; the buttons on a finger or pen tap at any width, never on a mouse click
+- 2026-11-23 (second) — the data type's form drawn in `ui-30` and ruled as drawn, gone through in ten things: a panel beside the card with Save and Cancel; the corner × closes and Delete is a button; a check at Save for a removed field that a list names; the engine's trial run extended to a changed item
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11029,3 +11030,83 @@ Ruled:
 - Data side: none new; a move changes the view's layout, whose record is roadmap C9's, and
   what a move at one screen size does to the other two layouts is left to the lock (§ 1
   item 4) and C9.
+
+## 2026-11-23 (second) — the data type's form drawn and ruled as drawn; the corner × closes and Delete is a button; a check at Save for a removed field a list names; the engine's trial run extended to a changed item
+
+The fourth of the six drawings Appendix B owes was made: `mockups/ui-30-data-type-form.html`,
+the form a click on a data type's card opens (§ 1 item 17) and the way to delete the type
+from inside it (§ 1 item 18), a working form over a sketch of layout D. The drawing had to
+decide ten things; the user went through them one at a time. The whole drawing is ruled as
+drawn, the words on screen with it.
+
+Ruled:
+
+1. Where it opens, as drawn: a panel beside the type's card with an arrow on the card, in
+   the dialog card's frame, 480px wide, everything else dimmed and not clickable. Not
+   chosen: a centered panel; the map left bright and clickable.
+2. How a change is kept, as drawn: Save and Cancel; nothing changes in the app until Save.
+   Not chosen: every change kept as it is made.
+3. What it holds for a type the person made, as drawn: the name, several or one, the fields,
+   Private. No description, no published address.
+4. A field's row, as drawn: a name, the kind menu of ten rows, a "required" tick, a second
+   line for a reference, a fixed set of values and a file. The user asked for the two second
+   lines left out to be drawn, and ruled them as drawn: "Catalogs" with a chip each for a
+   reference to an outside catalog, "any catalog" when none; "Each one has" over rows of the
+   same shape for a list of smaller records, its kind menu without a list of smaller records.
+5. A field's ×, as drawn: on hover, always shown without hover, no confirm. § 1 item 18's
+   "every deletion asks" names five kinds of item and a field is none of them; it was not
+   extended.
+6. What becomes of a component that used a removed field. The user: "Can we check at 'Save',
+   and if there is a component that used a remove field, show a warning before saving?"
+   Found: the document records no fields per component for a type the person made, only the
+   field a list is sorted by, filtered by or started from. Ruled within that: at Save the
+   builder asks the engine what the changed type would leave incomplete, and shows the inline
+   confirm in place of the buttons, "“Item list” is sorted by “addedAt”, which you removed. It
+   will be marked incomplete.", with "Save anyway" and "Go back". A renamed field is carried
+   into the lists that name it, with no warning.
+7. Two things that ruling needed, both ruled. The engine's incomplete list gains an entry: a
+   list naming a field that is gone. § 3 item 3's "it runs the deletion on a copy and returns
+   the incomplete entries that are new" named a deletion only (*would need extending*); the
+   user: "I rule that the trial run is extended to cover a changed item as well as a
+   deletion". Not chosen: the builder working out for itself which lists name the field.
+8. The wording "Left incomplete, with the mark:" in the delete confirm becomes "Marked
+   incomplete:", everywhere it stood: `ui-04` and `ui-30`.
+9. Deleting the type from the form. Drawn first as a × in the corner, with a control adding
+   the word "Delete"; the drafter leaned to the word. The user: "let's leave the x, but use
+   it to close the box, and let's place a Delete option in the bottom row opposite Save and
+   Cancel". Ruled so, and as redrawn: Delete in the warning color; its inline confirm takes
+   the bottom row's place; the × and Cancel drop changes not saved without asking. This
+   changes § 1 item 18's 2026-11-22 line that the form has a ×.
+10. A name already in use, as drawn, with four sentences: "Another data type is already
+    called “Profile”. Choose a different name."; "This data type already has a field called
+    “name”."; "This list already has a detail called “shop”."; "A name needs at least one
+    letter or digit."
+11. The "Working together" row, as drawn: shown only when the app reads the type from other
+    people's repos; "The same ones" or "Each their own"; "not chosen yet" in the warning
+    color until answered; "The same ones" adds the locked id field. With it the hover text
+    for the missing answer, "No identity chosen. Pick which field tells one grocery item from
+    another, or let the app number them.", the words of the superseded pick-a-field design,
+    becomes "Not chosen: whether people work on the same grocery items. Open the data type
+    and choose." in `ui-04` and `ui-02`; and the label "no identity yet" becomes "working
+    together: not chosen yet" in `ui-04`, `ui-10`, `ui-23` and `ui-24`.
+12. The adopted type's form, as drawn: the name changeable, the published address shown, the
+    fields listed and locked, several or one read out, no Private switch.
+13. The words on screen, as drawn, with one change: beside "Private", "each person's records
+    can be read only by them" where the sketch had "only you can read these records", the
+    records being the app's users' and not the builder's; `ui-19` scene 5 changed with it.
+
+### To apply
+
+- `mockups/ui-30-data-type-form.html`: the drawing and its notes — done 2026-11-23.
+- `mockups/ui-04-layout-d.html`, `ui-02-incomplete.html`, `ui-10-narrow.html`,
+  `ui-23-builder-tour.html`, `ui-24-builder-responsive.html`, `ui-19-pane-errors.html`: the
+  wordings of 8, 9, 11 and 13 — done 2026-11-23.
+- `builder/ui-spec.md`: § 1 item 17, the form in words and the drawing named; § 1 item 18,
+  Delete as a button and "Marked incomplete:"; § 3 item 3, the trial run and the new entry;
+  Appendix B, the § 1 table's rows for items 17 and 18, the drawing taken off the list of
+  drawings owed, the form on a phone added to the list built from the words, and the
+  mockups table's row for `ui-30` — done 2026-11-23.
+- `README.md`: the next action — done 2026-11-23.
+- Data side, on roadmap C4's list: the engine's trial run taking a changed item; the
+  incomplete list's entry for a list naming a field that is gone; the rename carried into
+  the lists that name the field.

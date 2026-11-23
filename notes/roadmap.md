@@ -187,6 +187,10 @@ ahead of the build step that first uses it, the documents before the engine each
   answer not yet made a requirement or left as a note, whether never asked about or left so
   by a deletion; an answer left as a note has none. The preview of a deletion returns it, so
   the confirm can name it. `notes/wizard-flow.md`: the same entry at T19.
+- § 1 item 17 and § 3 item 3 (2026-11-23): the preview that returns the new holes takes a
+  changed item as well as a deletion; the incomplete list gains an entry for a list sorted
+  by, filtered by or started from a field that is gone; a field renamed in the data type's
+  form is renamed in every read that names it. `notes/wizard-flow.md`: the same entry at T19.
 
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
 redesigned App Wizard, then run **new** example apps through the real implementation and feed

@@ -12,9 +12,9 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-23._
 
-**Next action:** the three drawings Appendix B of `builder/ui-spec.md` still owes (the list
-under its § 7 table), one a session; the data type's form with its × is first.
-Two can be drawn now; the panes in rows and columns wait on roadmap C9.
+**Next action:** the two drawings Appendix B of `builder/ui-spec.md` still owes (the list
+under its § 7 table), one a session; where a person chooses the page's background is first.
+It can be drawn now; the panes in rows and columns wait on roadmap C9.
 Then the spec's stale
 "Where we are" paragraph, its checklist to be agreed first. Then the user picks between
 roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). The flow doc and

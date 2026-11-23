@@ -691,12 +691,51 @@ idea changed wholesale starts a new app from arrange mode's New app tile (item 3
 one stay as they are; the engine re-asks only about the changed item (§ 3 item 3, 2026-11-07). Rejected:
 the first answer as read-only.
 
+The data type's form, drawn in `mockups/ui-30-data-type-form.html` and ruled as drawn
+2026-11-23, the words on screen with it. It opens as a panel beside the type's card with an
+arrow on the card, in the dialog card's frame, 480px wide; everything else on the screen is
+dimmed and cannot be clicked until it closes. Nothing changes in the app until Save; Cancel,
+Esc and the × in the corner close it and drop what was not saved, without asking. For a type
+the person made it holds, in order: the name; whether a person keeps several or just one; the
+fields; and the Private switch with its line (§ 7 item 12), the text beside the switch
+reading "each person's records can be read only by them". It holds no description and no
+published address. A field is one row, a name, a kind from item 15's ten rows and a
+"required" tick, in the order added, with a second line for a kind that needs more: which
+type a reference points to; the values of a fixed set; whether a file is uploaded or a link;
+the catalogs an outside reference may point to, "any catalog" when none is named; and for a
+list of smaller records the details each one has, rows of the same shape whose kind menu
+leaves out a list of smaller records. A field's × shows on hover, and always on a screen
+without hover; it removes the row with no confirm, as does a detail's, a value's and a
+catalog's, a field not being one of item 18's five kinds and Cancel bringing it back. A name
+already in use (§ 3 item 8) turns its box the warning color, shows a sentence under it and
+disables Save: "Another data type is already called “Profile”. Choose a different name.",
+"This data type already has a field called “name”.", "This list already has a detail called
+“shop”.", and for a name with no letter or digit "A name needs at least one letter or
+digit."; a new field with its name still empty disables Save with no sentence. A row,
+"Working together", shows only when the app reads the type from other people's repos, which
+is when the flow asks its question: "The same ones" or "Each their own", in the warning
+color with "not chosen yet" until answered; "The same ones" adds a locked field, id, "filled
+in by the app". At Save the builder first asks the engine what the changed type would leave
+incomplete (§ 3 item 3): when a list is sorted by, filtered by or started from a field that
+was removed, the inline confirm takes the bottom row's place, as in "“Item list” is sorted by
+“addedAt”, which you removed. It will be marked incomplete.", with "Save anyway" and "Go
+back"; after "Save anyway" the component carries the mark and the gate lists it. A renamed
+field is not a removed one: Save carries the new name into the lists that name it. The
+document does not record which fields a component shows, only how a list is fetched, so the
+check catches nothing else. A type adopted from the network has the same form with its name
+changeable, "Published as" and its address under the name, its fields listed and locked
+under "Its fields are set by the published definition, so none are changed here.", several
+or one read out as a sentence, and no Private switch; there is no swapping it for another
+published type. Not drawn: the form on a phone.
+
 **18. Deleting an item — ruled.** Delete lives where the item is edited (item 17): a small × shown
 on hover, and always on a screen without hover (§ 7 item 19, ruled 2026-10-30), in the manual
 workflow or the paused dialog, on an answer or requirement card in the
-left box, on a data type's card, component tile or view tab in the diagram, and in the data
-type's form as well as on its card (2026-11-22). It is the
-slot's × of item 4 applied to every item. There is no delete inside a dialog card, since a card
+left box, on a data type's card, component tile or view tab in the diagram. It is the
+slot's × of item 4 applied to every item. A data type is also deleted from its form (2026-11-22),
+there by a Delete button in the bottom row opposite Save and Cancel, in the warning color, the
+confirm taking the bottom row's place; the × in the form's corner closes the form without
+saving, as Cancel does (2026-11-23). There is no delete inside a dialog card, since a card
 is either unanswered or being replaced. The shelf tile's always-visible × (item 3) stays as drawn.
 Every deletion asks inline before it happens, Remove / Keep, so a stray click removes nothing;
 the confirm names what will be left incomplete when there is anything.
@@ -730,8 +769,9 @@ the × on answers the engine needs (there are none as cards); dropping the first
 exception. There is no undo of a deletion in v1 (item 19). Drawn in `mockups/ui-04-layout-d.html` (the ×, the
 confirm, the dangling mark), ruled as drawn 2026-11-22, and `mockups/ui-02-incomplete.html` (a
 dangling component in the Generate list), ruled as drawn the same day on the builder as `ui-04`
-draws it. Not drawn: the × in the data type's form, drawn with
-the form; the × always shown on a screen without hover, built from the words.
+draws it. The Delete button in the data type's form is drawn in
+`mockups/ui-30-data-type-form.html`, ruled as drawn 2026-11-23. The confirm's second line begins
+"Marked incomplete:" (2026-11-23). Not drawn: the × always shown on a screen without hover, built from the words.
 
 **19. Undo — ruled.** There is no undo in v1: no shortcut, no menu entry, no "Undo" after a
 delete. The ways back are the card's Back (item 15), which re-shows a recent answer for
@@ -1309,7 +1349,9 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    classification. Nothing below the deleted item is touched. For the confirm, the engine
    answers one question first, what deleting this item would leave incomplete: it runs the
    deletion on a copy and returns the incomplete entries that are new, the old reference
-   finder's idea (§ 2 item 9) delivered through the incomplete list. Rejected: a cascade below
+   finder's idea (§ 2 item 9) delivered through the incomplete list. The same trial run takes
+   a changed item as well as a deletion (2026-11-23): the data type's form asks it at Save
+   (§ 1 item 17). Rejected: a cascade below
    (§ 1 item 18); a reference finder of its own; the UI performing the cascade rules.
    _One incomplete list._ The engine computes one list of what is unfinished from the
    document, the records item 2 asked for, and it feeds the Generate gate's modal (§ 1 item 6),
@@ -1321,7 +1363,8 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    requirement or data type is gone, a composite with an empty slot, a menu item pointing at a
    gone page; and (2026-11-22) an answer not yet made a requirement or left as a note, whether
    never asked about or left so by a deletion (§ 1 item 18), an answer the person left as a
-   note having no entry. Consequence for item 8's validator: since § 1 item 18 keeps the pointer, a
+   note having no entry; and (2026-11-23) a list sorted by, filtered by or started from a
+   field that is gone (§ 1 item 17). Consequence for item 8's validator: since § 1 item 18 keeps the pointer, a
    working document may carry an id that resolves to nothing; the validator accepts it, the
    list reports it, emit alone refuses it, so a valid working document and a valid finished
    AppSpec are two bars. The one case the engine cannot see, a component realized by an Inlay
@@ -3632,7 +3675,7 @@ _not discussed_ unless marked.
    draws it, and the sign-in card's look is `ui-17`'s everywhere. The second ruled 2026-11-22:
    deleting an item, as drawn in `ui-04` with three changes: a deleted data type's field list
    goes with its card, an answer left with no requirement carries the incomplete mark, and a
-   data type has its × in its form as well as on its card (§ 1 item 18). The third ruled
+   data type is deleted from its form as well as from its card (§ 1 item 18). The third ruled
    2026-11-22: the component whose data type was deleted, as drawn in `ui-02`, its mark, its
    hover text and its row in the Generate list (§ 1 items 6 and 18); the builder under
    everything `ui-02` is current for is built as `ui-04` draws it, and `ui-02`'s five columns
@@ -3681,8 +3724,8 @@ _not discussed_ unless marked.
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
 | 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile); the option rows of `ui-04`. Not drawn: the Inlay components as the ruled list, the compatible ones first and the rest behind the "show incompatible" toggle (§ 2 item 4), scenario B showing five as tiles under the built-in kinds; the sentence under a name already in use (§ 2 item 5) | |
 | 16 The two workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
-| 17 Changing an earlier answer | `ui-04-layout-d.html` | the Workflow knob set to paused: clicking an item shows its lines, and the × shows on hover (item 18); the inline form is drawn under the manual setting. Not drawn: the data type's form, but for the line under its private switch in `ui-19-pane-errors.html` scene 5 | `ui-01`'s paused mode |
-| 18 Deleting an item | `ui-04-layout-d.html` (ruled as drawn) | in paused or manual: the × on hover on every card, tile and tab but the first answer; the inline confirm naming what is left; the mark and hover text on a dangling item and on an answer left with no requirement; a reset button in the knobs. The gate's side: `ui-02-incomplete.html` (item 6), ruled as drawn. Not drawn: the × in the data type's form; the × always shown on a screen without hover (§ 7 item 19) | |
+| 17 Changing an earlier answer | `ui-04-layout-d.html` | the Workflow knob set to paused: clicking an item shows its lines, and the × shows on hover (item 18); the inline form is drawn under the manual setting. The data type's form: `ui-30-data-type-form.html` (ruled as drawn), `#new` and `#adopted` for the two kinds of type, then `-ref`, `-list`, `-catalog`, `-dup`, `-warn`, `-delete` or `-closed` for the moment, `-shared` for the Working together row, `-nohover` for a field's × always shown. Not drawn: the form on a phone | `ui-01`'s paused mode; `ui-19-pane-errors.html` scene 5's sketch of the form, but for the line under the private switch |
+| 18 Deleting an item | `ui-04-layout-d.html` (ruled as drawn) | in paused or manual: the × on hover on every card, tile and tab but the first answer; the inline confirm naming what is left; the mark and hover text on a dangling item and on an answer left with no requirement; a reset button in the knobs. The gate's side: `ui-02-incomplete.html` (item 6), ruled as drawn. The Delete button in the data type's form: `ui-30-data-type-form.html`, `#new-delete` (ruled as drawn). Not drawn: the × always shown on a screen without hover (§ 7 item 19) | |
 | 19 Undo | not drawn; none in v1 | | |
 | 20 Theme | `ui-04-layout-d.html`; `ui-02-incomplete.html` for the spinner | the page's own styles are the reference look; `ui-02`, the Gate knob set to ready, the running step of the dialog's list. Not drawn: the focus outline (§ 4 item 4 point 1); the spinner anywhere else | |
 | 21 The notice elements | `ui-11-notices.html`; `ui-15-library.html` for the first-time notice (ruled); `ui-23-builder-tour.html` for the builder's welcome notice; `ui-17-tour-owner-header.html` and `ui-23` for the tour | `ui-11`, the two new elements only: the card in place (A step 2, B step 3) and the banner (C); the five ruled ones are drawn where their items are; `ui-15` scene 3 (`#b3`) for the first-time notice, and `ui-23` `#after` for its fullest case, the builder's welcome notice (§ 2 item 11); the tour in `ui-17` scenes 1 to 9 and `ui-23` scenes 1 to 13 | |
@@ -3718,8 +3761,6 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 What the two tables list as not drawn (the checklist's items 3 and 5). Drawn and
 ruled as drawn before it is built:
 
-- the data type's form (§ 1 item 17), its × with it (§ 1 item 18), of which `ui-19` scene 5
-  is a sketch;
 - where a person chooses the page's background (§ 7 item 7 point 6);
 - the panes in rows and columns on the dashboard and the public page (§ 7 item 3 point 5,
   item 4 point 5), once roadmap C9 is specified, a pane moved and an app brought from the
@@ -3745,6 +3786,7 @@ Built from the spec's words, with no drawing:
 - the Inlay list with its "show incompatible" toggle, and the sentence under a name already
   in use (§ 1 item 15);
 - an item's × always shown on a screen without hover (§ 1 item 18, § 7 item 19);
+- the data type's form on a phone (§ 1 item 17);
 - the focus outline (§ 4 item 4 point 1), and the spinner wherever the wizard waits on the
   network, after the one in `ui-02`'s step list (§ 4 item 3 point 3);
 - an app opened alone at desktop width (§ 7 item 3 point 3), after `ui-16` phone 4;
@@ -3789,7 +3831,7 @@ and its redirect (§ 7 item 4 point 1).
 | `ui-16-narrow-page.html` | the personal page below the phone breakpoint, seven phones: the dashboard at rest, the public page as the owner sees it and as a stranger sees it, an app opened alone, and the dashboard while arranging with the shelf as a sheet; one column of panes in placed order, each app laid out by its pane's width; mockup 14's page, look and background, mockup 13's arranging controls; phones 6 and 7, the status sheet open and the public page turned off | current (§ 7 item 14, ruled; item 2's header and status sheet on a phone, phones 1, 2, 5, 6 and 7; item 4's public page on a phone, phones 2 and 3); § 6 item 18's five points ruled as drawn, phone 4 with no wizard's header (§ 7 item 3 point 3); not drawn: the shelf shrunk to a strip; the switch and status line in the wizard's header, ruled as a segmented control with the status line opening the status sheet (item 14 point 4), phones 6 and 7 for the sheet and the turned-off page; the second-row header rejected |
 | `ui-17-tour-owner-header.html` | `ui-14`'s tour drawn one other way for the question its redraw raised, whose header the tour shows: Maya's header in every scene, the switch, the status line and her handle, and the tour's own controls, the dots, Sign in and "Make your own page", in a strip floating in the bottom right corner of the page, light, with a knob for the dark one first drawn; the stranger's view unchanged | current (§ 1 item 1 and § 7 item 1 points 1, 2, 4 and 6 to 10; ruled under § 7 item 2; the strip's place and color under item 1 point 10), replacing `ui-14` as the landing; also § 1 item 9's link on the opening card and item 21's tour; the sign-in card's look wherever it comes up (§ 1 item 2); the centered and the dark strip rejected |
 | `ui-18-tour-two-bars.html` | `ui-14`'s tour drawn a third way for the same question: two bars, the visitor's own header across the top in every scene, the wizard's name, the dots, Sign in and "Make your own page", and Maya's whole screen framed and scaled down beneath it, her header with the switch, the status line and her handle over her page, a small "Maya's screen" label over the frame's corner (a knob turns it off); the arrows in the margins outside the frame; the stranger's view unchanged | rejected (§ 7 item 2); kept as the record of the choice |
-| `ui-19-pane-errors.html` | § 7 item 15's errors and edge states on Maya's page as mockup 17 draws it, the picture background and each app a panel on its own colors: the pane that cannot run on the dashboard, the same shape in each of item 15's cases (the author removed the app, the recorded version fails to load, a pinned version asks a dropped permission, one app revoked at the server), its "couldn't load" twin on the public page, the reconnect banner with every pane not connected, the "can't be reached" page a visitor gets when the owner's server is down, in the wizard's own plain style since nothing of the owner's can be read, and the builder's data type form with the standing line under the private switch | current (§ 7 item 15, ruled as drawn; case 4 as § 6 item 24 rules it, ruled as drawn; item 12's line, which is also § 1 item 17's; scene 2 for item 4 point 4) |
+| `ui-19-pane-errors.html` | § 7 item 15's errors and edge states on Maya's page as mockup 17 draws it, the picture background and each app a panel on its own colors: the pane that cannot run on the dashboard, the same shape in each of item 15's cases (the author removed the app, the recorded version fails to load, a pinned version asks a dropped permission, one app revoked at the server), its "couldn't load" twin on the public page, the reconnect banner with every pane not connected, the "can't be reached" page a visitor gets when the owner's server is down, in the wizard's own plain style since nothing of the owner's can be read, and the builder's data type form with the standing line under the private switch | current (§ 7 item 15, ruled as drawn; case 4 as § 6 item 24 rules it, ruled as drawn; item 12's line, which is also § 1 item 17's; scene 2 for item 4 point 4); the form around scene 5's line is a sketch and not built from, `ui-30` being the form's drawing |
 | `ui-20-public-page.html` | § 7 item 4's public page at a desktop width, on Maya's page as mockup 17 draws it: the page at its address under three headers, a stranger's with Sign in, a signed-in visitor's with their own handle and menu, and the owner's with the switch, the status line and Arrange, the page under each the same, in viewer mode with the footer door; the browser's address bar drawn over the screen as a knob; the pane that couldn't load as a knob, mockup 19's shape; the not-found page, one sentence and the footer door, the same whether the page is off, never made or the handle unknown | current (§ 7 item 4, ruled as drawn); its note on the DID's address gives point 1's ruling |
 | `ui-21-viewer-mode.html` | viewer mode, § 7 item 5, in three scenes: an app as its owner sees it beside the same app in viewer mode, Favorite bands and the Profile; the same bundle at four addresses, two in panes of the page and two opened on its own, as whoever is signed in or in viewer mode by whether a subject is in the address, the page passing the DID and a hand-written link the handle; the page's reckoning of which apps qualify, as a table, and arrange mode's dimmed tile with its reason, which mockup 13 shows in an earlier form in situation 2 on the public side. The apps are mockup 13's and 20's, the page's ground mockup 17's; the addresses ruled (item 5 point 1), the "running as" strips a drawing device | current (§ 7 item 5), ruled as drawn, every scene |
 | `ui-22-library-contents.html` | § 7 item 17's contents of the library, on mockup 15's deck in form B over Maya's page as mockup 17 draws it: the list newest listed first with the listing date on each row; the opened entry with the picture, the author's description under the author and the wizard's permission block under that, in four cases chosen by a control, the wizard's picture, the app rendered with no data on its panel background, a picture with the author's own data by their choice, no picture, the name on the panel background, and an app with no description; a search for "recipes" that finds two apps by their description and their permission sentence, the matched words lit; the library on a phone, three phones, the list full screen with the search box at the top, an entry opened full screen with the way back and the picture at phone width, and a dashboard-only entry; and the generate dialog of § 1 item 11, drawn for the first time, with the listing extra ticked and the three picture choices under it. The entries are invented examples | current (§ 7 item 17, ruled as drawn, every scene, its last note's assumptions with it; scene 4 for § 1 item 11, the dialog `ui-02`'s Update wording and warning box are placed in) |
@@ -3800,3 +3842,4 @@ and its redirect (§ 7 item 4 point 1).
 | `ui-27-generate-dialog.html` | the generate dialog of § 1 item 11 after its start button is pressed, and § 1 item 13's states of it, in the form of mockup 22 scene 4 and on its app, eight scenes: running, stepped through five moments, the list of what will happen become the list of steps, the lexicons named one by one, the permission step waiting with its button, "Stop generating" the one button; done, with "On your dashboard" and the address, each with its link; a person not signed in, the author empty, deploy and the listing grayed out with their reason, the download ticked and fixed, the placeholder names in the list, with and without a private type; the publish step failed partway, by an error and by passing its time limit; a permission refused, by the person or by a server holding its old copy, the second on an update; the dialog opened again after Close; the deploy failed with the app already placed; the run stopped by the person, with "Continue generating" | current (§ 1 items 11 and 13, ruled as drawn, every scene, the words on screen with it; the reasons in its failure blocks are invented examples) |
 | `ui-28-finished-card.html` | the finished card of § 1 item 7, mockup 09's card over a sketch of layout D with mockup 04's grocery app left with nothing incomplete, three scenes: the description complete and the app not yet built, the card in the center with no arrow, everything behind it dimmed, the Generate button enabled, a heading, one sentence, Back, "Change something" and Generate as buttons and Close as a link; the app built, the heading saying it is on the dashboard, the address in mockup 27 scene 2's row with its link, or no row, "Open the dashboard" the main button, Back dimmed and the corner button reading Update; the same card for an app changed since the build, the heading saying so, a sentence, the dashboard and the address each in a row with its link, Update the main button; after Close, no card, the map clickable and the header reading "workflow: paused" with Resume. A control puts the card beside the Generate button with its arrow on it | current (§ 1 item 7), ruled as drawn, every scene, the words on screen with it; the card beside the Generate button rejected; the builder behind the card is not built from, `ui-04` being its drawing |
 | `ui-29-move-tile-taps-keys.html` | moving a component without a drag (§ 1 item 12, § 4 item 4 point 1), two working frames on mockup 04's grocery app in the manual workflow, at three moments chosen by a control: by taps in the stacked diagram of mockup 26 phone B, a tapped tile or placed component showing a Place or Move button, the picked-up component filled in the accent and labeled, a line pinned above Generate naming it with "Put it back", every place it can land a dashed strip before and after each component and filling each empty slot, a tap on a view's tab keeping it held; by keyboard on mockup 04's components column and App Preview, the focus outline, Enter picking up, the same strips with the one it will land on solid, the arrow keys moving that mark and going on into the next view, Enter dropping, Esc putting back; under each frame the sentence a screen reader reads out; the phone's layout switch works | current (§ 1 item 12; § 4 item 4 point 1, the component tile), ruled as drawn, both frames, the words on screen with it; ruled with it: the Place and Move buttons show on a tap by finger or pen at any width and never on a mouse click, which the phone frame, worked by a mouse, does not show |
+| `ui-30-data-type-form.html` | the data type's form of § 1 item 17 and deleting the type from it (§ 1 item 18), a working form over a sketch of layout D with mockup 04's grocery app in the paused dialog: on a type the person made, the name, several or one, the fields each with a name, a kind and a required tick, a second line under a kind that needs more, the Private switch with its standing line, Save and Cancel; a field's × on hover or always shown; the question at Save when a removed field is one a list is sorted by; a × in the top row that closes the form, and Delete in the bottom row with the inline confirm in its place; a name already in use; the row asking whether people work on the same records; on a type adopted from the network, the name, the published address and the fields listed and locked | current (§ 1 items 17 and 18), ruled as drawn, the words on screen with it; ruled with it: the check at Save for a removed field that a list names; the × in the corner closes and Delete is a button; the builder behind the form is not built from, `ui-04` being its drawing; the Item list sorted by addedAt is made up for the drawing |

@@ -285,7 +285,7 @@
     <label><input type="radio" name="flow" value="dialog" checked> dialog</label>
     <label><input type="radio" name="flow" value="paused"> paused (click an item → lines)</label>
     <label><input type="radio" name="flow" value="manual"> manual (drag tiles, edit layout)</label></span>
-  <span><small><b>Deleting (item 18, ruled 2026-09-24; ruled as drawn 2026-11-22):</b> in paused or manual, hover any item for its ×; every deletion asks first and names what it leaves incomplete; only the item goes, except that a requirement goes with its last answer; what is left pointing at it gets the mark, and so does an answer left with no requirement. The first answer has no ×. A data type also has the × in its form, not drawn here. <button class="btn" id="resetBtn" style="padding:0 0.4rem;font-size:0.7rem">reset</button></small></span>
+  <span><small><b>Deleting (item 18, ruled 2026-09-24; ruled as drawn 2026-11-22):</b> in paused or manual, hover any item for its ×; every deletion asks first and names what it leaves incomplete; only the item goes, except that a requirement goes with its last answer; what is left pointing at it gets the mark, and so does an answer left with no requirement. The first answer has no ×. A data type is also deleted from its form, by a Delete button, drawn in mockup 30. <button class="btn" id="resetBtn" style="padding:0 0.4rem;font-size:0.7rem">reset</button></small></span>
   <span><b>Way back (§ 7 item 1 point 3, ruled 2026-09-29: left, always to the dashboard, no confirm; the label "Dashboard" ruled 2026-10-06 under item 2; the other three kept as the record)</b>
     <label><input type="radio" name="back" value="mypage" checked> ← Dashboard</label>
     <label><input type="radio" name="back" value="handle"> ← jon.bsky.social</label>
@@ -352,8 +352,8 @@
           <div class="bh">App user’s repo (PDS)</div>
           <div class="bb">
             <div class="card inc" data-id="d1" data-to=""><span class="delh item" title="Delete this data type">×</span>Grocery item<div class="t">record · 3 fields</div><span class="mark"></span>
-              <div class="tip"><b>Incomplete</b>No identity chosen.<div class="fix">Pick which field tells one grocery item from another, or let the app number them.</div></div></div>
-            <div class="fields">name, done, addedAt<br><span class="w">no identity yet</span></div>
+              <div class="tip"><b>Incomplete</b>Not chosen: whether people work on the same grocery items.<div class="fix">Open the data type and choose.</div></div></div>
+            <div class="fields">name, done, addedAt<br><span class="w">working together: not chosen yet</span></div>
           </div>
         </div>
         <div class="box region" data-region="data2">
@@ -712,7 +712,7 @@ function askDelete(item) {
     ids.forEach(cid => { if (!document.querySelector(`.view:not(#${id}) .inst[data-c="${cid}"]`)) left.push(`“${NAME(byId(cid))}” will be in no view`); });
     if (document.querySelectorAll('.tab').length <= 1) left.push('the app will have no page');
   }
-  const fix = left.length ? `<div class="fix">Left incomplete, with the mark: ${[...new Set(left)].join('; ')}. Nothing else is removed.</div>` : `<div class="fix">Nothing depends on it.</div>`;
+  const fix = left.length ? `<div class="fix">Marked incomplete: ${[...new Set(left)].join('; ')}. Nothing else is removed.</div>` : `<div class="fix">Nothing depends on it.</div>`;
   c.innerHTML = `${head}${fix}<span class="btn warn" data-act="remove">Remove</span><span class="btn" data-act="keep">Keep</span>`;
   item.appendChild(c); settle();
 }
