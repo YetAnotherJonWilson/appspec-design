@@ -282,6 +282,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-22 (twelfth) — the mockups-table check: a changed mockup's row is either changed or marked checked in the status log; the check no longer fails for want of a row change
 - 2026-11-22 (thirteenth) — Appendix B settled, the user's word, all seven items ruled; the undated phrases of history left in its rows stay; a slip in its opening paragraph fixed
 - 2026-11-22 (fourteenth) — the generate dialog drawn in `ui-27` and ruled as drawn, gone through in fifteen things: the permission stays at Generate, its step waiting for a press of a button; "Stop generating" and a time limit on every step; the button reads Update once the app is on the dashboard; seven sentences say "your PDS" for the person's server
+- 2026-11-22 (fifteenth) — the finished card drawn in `ui-28` and ruled as drawn 2026-11-23, gone through in eight things: the card centered with everything behind it dimmed; Back, "Change something" and Generate as buttons and Close as a link; once built, "Open the dashboard" as the main button, and Update only when the app has changed since the build
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -10880,3 +10881,94 @@ screen with it:
 - `README.md`: the next action — done 2026-11-22.
 - Data side: none; nothing ruled here is stored. § 3 item 7 carries the one line on how the
   run treats a step timed out or given up.
+
+## 2026-11-22 (fifteenth) — the finished card drawn and ruled as drawn; centered and dimmed behind; Back, "Change something", Generate and Close; "Open the dashboard" once built, Update when changed since
+
+The second of the six drawings Appendix B owes was made: `mockups/ui-28-finished-card.html`,
+the finished card of § 1 item 7 with the description complete, with the app built, and
+after its Close. The drawing had to decide eight things the spec leaves open, listed in its
+last note, and was gone through with the user one thing at a time, on 2026-11-22 and
+2026-11-23; with the last the whole drawing is ruled as drawn, the words on screen with it.
+
+Ruled:
+
+1. Where the card sits: in the center of the workspace, with no arrow, as the two cards
+   before any item do (§ 1 item 15). Rejected: beside the Generate button, on its left with
+   its arrow on the button, which was the drawing's first form, on the reasoning that the
+   button is the one thing the last answer changed (§ 1 item 5). The rejected place stays
+   in the file under its Place control.
+2. The card's actions: Back, "Change something" and Generate as buttons and Close as a
+   link, as first drawn, and what each does as first drawn: Back returns to the last
+   question; "Change something" leaves the questions for the manual workflow (§ 1 item
+   16); Close is the pause every card has (§ 1 item 5), the header reading "workflow:
+   paused" with Resume; Generate opens the generate dialog. § 1 item 7's "save everything"
+   is not said, saving being automatic since § 1 item 10. How the ruling was reached: the
+   user asked what told the three apart, and was told that the last two overlap, a paused
+   workspace already letting an item be edited or deleted (§ 1 items 17 and 18); the
+   drafter's lean was to drop Close. The user first dropped "Change something" and kept
+   Close, "it's clear that it will close the dialog, and 'Change something' doesn't make
+   that clear", and the card was redrawn with Back, Close and Generate. That left a
+   finished app no way into the manual workflow, where alone a person adds an item, drags
+   a tile or edits a layout, and the user was asked whether Close should land there
+   instead of paused. Told the difference between the two, paused holding the dialog's
+   place and allowing an edit or a delete, manual allowing everything by hand and the
+   wizard reading the app afresh on the way back, the user had the three put back "just
+   as they were".
+3. Once the app is built, the card's main button is "Open the dashboard". The drawing had
+   Update there, to match the corner button (§ 1 item 11). The user asked whether there
+   was ever a use for building again at once with nothing changed, and was told three,
+   none the usual next step: changing the extras, which are asked afresh each time;
+   finishing a run that failed or was stopped after the app reached the dashboard; and
+   bringing back an app no longer served after 12 months unopened (§ 6 item 19). The corner
+   button still reads Update. Drawn and not yet ruled: the card without any Update; the
+   drafter's lean, Update on the card only when the map has changed since the last build,
+   was not taken up or refused.
+4. Ruled 2026-11-23: everything behind the card is dimmed. The drawing had the whole map at
+   full brightness with nothing outlined, on the reasoning that the card is about all of
+   it, and the corner Generate button working beside the card's. Asked whether the map
+   stays lit, the user said "No, dim everything behind it". The Generate button is dimmed
+   with the map, and nothing behind the card can be clicked while it is open, which is
+   § 1 item 5's rule for every card; the button is enabled all the same, and works once
+   the card is gone.
+5. Ruled 2026-11-23: the words of the card before the build stand as drawn, the heading
+   "Grocery list is ready to generate." and under it "Every question is answered and
+   nothing on the map is left incomplete. Generate builds the app and puts it on your
+   dashboard.", the second sentence being the builder tour's for Generate (`ui-23` scene
+   12) turned to the present. The user: "the wording stands".
+6. Ruled 2026-11-23: the built card stands as drawn in the three things about it not yet
+   ruled. Its heading reads "Grocery list is built and on your dashboard." An app with an
+   address shows one row under the heading, "At its address", the address and the link
+   "Open the app", which is `ui-27` scene 2's second row; an app with none has no row. The
+   card is 420px wide, 80px wider than other cards, so that Back, "Change something" and
+   "Open the dashboard" fit on one row, the last a longer label than the Update first
+   drawn there.
+7. Ruled 2026-11-23: the built card says when the app has changed since it was built, and
+   offers Update then and only then. As drawn the card said nothing of it and never
+   offered Update, the corner button alone reading Update. The drafter's lean, taken: a
+   person can change the app after building it, the card would go on saying it is built
+   and on the dashboard when what is there is an older version, and the wizard can tell,
+   the last generated AppSpec being kept in the app's record (§ 3 item 7).
+8. Ruled 2026-11-23: that card as then drawn. Its heading reads "Grocery list has changed
+   since it was built."; under it, "The version on your dashboard and at its address is
+   the one you built before. Update builds the app again and replaces it.", without "and
+   at its address" for an app with none; the dashboard and the address are each a row
+   with its link, `ui-27` scene 2's two rows; and the main button is Update, in place of
+   "Open the dashboard", which is the first row's link. The user: "it stands as drawn".
+
+### To apply
+
+- `mockups/ui-28-finished-card.html`: the card centered, the other place marked rejected;
+  the built card's heading, its address row and "Open the dashboard", the card wider there
+  so the three buttons fit — done 2026-11-22; everything behind the card dimmed — done
+  2026-11-23; the built card for an app changed since the build, under the Since control —
+  done 2026-11-23.
+- `builder/ui-spec.md`: § 1 item 7, the labels, their form and what each does, the card's
+  place, the dimming behind it, its words before the build, the built card's heading, row,
+  width and main button, the card for an app changed since the build, and the drawing
+  named; § 1 item 11, "says the same"; § 7 item 6 point 6, the link become the main button;
+  Appendix B, the § 1 table's row for item 7, the finished card taken off the list of
+  drawings owed, and the mockups table's row for `ui-28` — done 2026-11-23.
+- `README.md`: the next action — done 2026-11-23.
+- Data side: none new; nothing ruled here is stored, and whether the app has changed since
+  the build is read from the last generated AppSpec the working record already holds (§ 3
+  item 7).

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI mockup 28 — the finished card: the description complete, and the app built</title>
+<style>
+  /* ===== theme tokens, copied from mockup 04 ===== */
+  :root {
+    --color-bg: #08080f; --color-surface: #14141f; --color-surface-2: #1a1a28; --color-elevated: #22222e;
+    --color-text: #e8e8f0; --color-text-2: #b0b0c0; --color-text-3: #9090aa;
+    --color-accent: #00e5ff; --color-accent-glow: rgba(0,229,255,0.15); --color-accent-line: rgba(0,229,255,0.3);
+    --color-border: rgba(255,255,255,0.08); --color-border-2: rgba(255,255,255,0.4);
+    --color-arrow: #8a8aa6;
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: ui-monospace, Menlo, monospace;
+    --font-size-base: 0.9rem; --font-size-sm: 0.78rem; --font-size-xs: 0.68rem; --font-size-2xs: 0.6rem;
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+    --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-pill: 99px;
+    --line-thin: 1px; --arrow-width: 6px;
+    --shadow-card: 0 12px 40px rgba(0,0,0,0.6);
+    --motion-fast: 150ms;
+    --card-w: 340px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font-ui); background: var(--color-bg); color: var(--color-text); font-size: var(--font-size-base); line-height: 1.5; padding: 1.5rem 2rem 4rem; }
+  h1 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .intro, .notes { color: var(--color-text-2); font-size: 0.82rem; max-width: 76rem; }
+  .intro b, .notes b { color: var(--color-text); font-weight: 600; }
+  .intro { margin-bottom: 1rem; }
+  .notes { margin-top: 0.6rem; }
+  .notes ol { padding-left: 1.4rem; margin-top: 0.2rem; }
+  .notes li { margin-bottom: 0.25rem; }
+
+  /* ---- mockup controls (not part of the design) ---- */
+  .ctl { font-size: 0.72rem; color: var(--color-text-3); margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .ctl .lb { width: 4.2rem; }
+  .pick { display: inline-block; border: 1px solid var(--color-border-2); border-radius: 4px; padding: 0.15rem 0.5rem; color: var(--color-text); background: var(--color-surface-2); font-size: 0.7rem; white-space: nowrap; cursor: pointer; }
+  .pick.cur { border-color: var(--color-accent); color: var(--color-accent); }
+
+  /* ================= the screen: layout D at 1280 × 760, sketched after mockups 04 and 23 ================= */
+  .screen { width: 1280px; height: 760px; position: relative; overflow: hidden; background: var(--color-bg); border: 1px solid var(--color-border-2); border-radius: 6px; display: flex; flex-direction: column; }
+  .screen button { font: inherit; }
+
+  /* ---- header (mockup 04; the "?" of mockup 23; the saved mark of mockup 11) ---- */
+  .hdr { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); flex: none; }
+  .hdr .back { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--color-text-2); text-decoration: none; font-size: var(--font-size-sm); padding: 0.2rem 0.5rem 0.2rem 0.3rem; border-radius: 5px; margin-left: calc(-1 * var(--space-2)); }
+  .hdr .back .arr { font-size: 1rem; line-height: 1; }
+  .hdr .sep { color: var(--color-border); font-size: 1.1rem; margin: 0 calc(-1 * var(--space-1)); }
+  .hdr .name { font-weight: 600; font-size: 0.95rem; }
+  .hdr .name small { color: var(--color-text-3); font-weight: 400; margin-left: var(--space-2); }
+  .hdr .smark { color: var(--color-text-3); font-size: var(--font-size-xs); }
+  .hdr .spacer { flex: 1; }
+  .btn { background: transparent; border: var(--line-thin) solid var(--color-border); color: var(--color-text-2); padding: 0.35rem 0.8rem; border-radius: 5px; font-size: var(--font-size-sm); cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: var(--color-elevated); }
+  .btn.primary { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); font-weight: 600; }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+  .burger { font-size: 1.1rem; padding: 0.2rem 0.55rem; }
+  .hdr .mode { font-size: 0.72rem; color: var(--color-text-3); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-pill); padding: 0.1rem 0.6rem; }
+  .hdr .mode span { color: var(--color-accent); }
+  .hdr .mode .reenter { display: none; margin-left: var(--space-2); background: transparent; border: var(--line-thin) solid var(--color-accent); color: var(--color-accent); border-radius: var(--radius-pill); padding: 0 0.5rem; font-size: 0.68rem; cursor: pointer; }
+  .screen[data-flow="paused"] .hdr .mode .reenter { display: inline-block; }
+
+  /* ---- main: left box + diagram ---- */
+  .main { flex: 1; display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); min-height: 0; position: relative; }
+  /* while the finished card is open everything behind it is dimmed, the Generate button with the map, and none of it is clickable (ruled 2026-11-23) */
+  .screen[data-flow="dialog"] .left, .screen[data-flow="dialog"] .diagram, .screen[data-flow="dialog"] svg.overlay, .screen[data-flow="dialog"] .gen-corner { opacity: 0.4; pointer-events: none; }
+  .left { width: 300px; flex: none; font-size: var(--font-size-sm); display: flex; flex-direction: column; background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+  .left .divider { height: var(--line-thin); background: var(--color-border); flex: none; }
+  .sec-h { padding: 0.45rem var(--space-3); background: var(--color-surface-2); border-bottom: var(--line-thin) solid var(--color-border); }
+  .sec-h h3 { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-2); }
+  .sec-b { padding: var(--space-2); }
+  .left .sec-b { padding-left: calc(var(--space-2) + 16px); }
+  .card { position: relative; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 0.45rem 0.6rem; margin-bottom: 0.35rem; font-size: var(--font-size-sm); }
+  .card .t { font-size: var(--font-size-xs); color: var(--color-text-3); }
+
+  .diagram { flex: 1; position: relative; border: var(--line-thin) dashed var(--color-border-2); border-radius: var(--radius-lg); padding: 1.4rem var(--space-3) var(--space-3); min-width: 0; }
+  .diagram > .lbl { position: absolute; top: 6px; left: 12px; font-size: var(--font-size-2xs); color: var(--color-text-3); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .lanes { display: flex; height: 100%; }
+  .lane.containers { width: 180px; flex: none; display: flex; flex-direction: column; gap: var(--space-3); }
+  .lane.arrows { width: 84px; flex: none; }
+  .lane.components { width: 196px; flex: none; }
+  .lane.views { flex: 1; min-width: 0; margin-left: var(--space-3); display: flex; flex-direction: column; padding: var(--space-1); }
+  .box { background: var(--color-surface); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-lg); display: flex; flex-direction: column; }
+  .box .bh, .lane.views .bh { padding: 0.35rem 0.6rem; font-size: var(--font-size-xs); font-weight: 600; color: var(--color-text-2); border-bottom: var(--line-thin) solid var(--color-border); background: var(--color-surface-2); border-radius: var(--radius-lg) var(--radius-lg) 0 0; white-space: nowrap; }
+  .box .bb { padding: var(--space-2); }
+  .fields { font-size: var(--font-size-xs); color: var(--color-text-3); padding: 0 0.3rem; line-height: 1.4; }
+  .lane.components .box { height: 100%; }
+  .tile { position: relative; margin-bottom: var(--space-2); border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-md); padding: 3px; background: var(--color-surface-2); }
+  .pic { background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-sm); padding: 6px; min-height: 30px; }
+  .pic .ttl { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: 4px; }
+  .pic .in { height: 11px; background: var(--color-surface-2); border: var(--line-thin) solid var(--color-border); border-radius: 2px; margin-bottom: 4px; }
+  .pic .bt { width: 30px; height: 10px; background: var(--color-border-2); border-radius: 2px; margin-left: auto; }
+  .pic .li { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .pic .li i { width: 8px; height: 8px; border: var(--line-thin) solid var(--color-border-2); border-radius: 1px; flex: none; }
+  .pic .li b { height: 4px; background: var(--color-border-2); border-radius: 2px; }
+  .pic .who { display: flex; align-items: center; gap: 8px; }
+  .pic .av { width: 14px; height: 14px; border-radius: 50%; background: var(--color-border-2); flex: none; }
+  .pic .nm { height: 5px; background: var(--color-border-2); border-radius: 2px; flex: 1; max-width: 120px; }
+  .lane.views .bh { margin-bottom: var(--space-2); }
+  .viewbar { display: flex; align-items: center; gap: 6px; margin-bottom: var(--space-2); }
+  .tab { font-size: var(--font-size-xs); padding: 0.2rem 0.7rem; border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-sm); color: var(--color-text); background: var(--color-surface-2); font-weight: 600; }
+  .addtab { font-size: var(--font-size-xs); color: var(--color-text-3); background: none; border: none; padding: 0 0.3rem; }
+  .viewbar .sp { flex: 1; }
+  .lockbtn { background: transparent; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-3); font-size: 0.75rem; padding: 0.1rem 0.4rem; }
+  .devtoggle { display: flex; border: var(--line-thin) solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; }
+  .devtoggle button { background: transparent; border: none; color: var(--color-text-2); font-size: var(--font-size-xs); padding: 0.2rem 0.6rem; }
+  .devtoggle button.on { background: var(--color-border-2); color: var(--color-text); font-weight: 600; }
+  .view { background: var(--color-surface); border: var(--line-thin) solid var(--color-border-2); border-radius: var(--radius-md); padding: var(--space-2); }
+  .view .vh { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: var(--space-2); display: flex; justify-content: space-between; }
+  .view .vh .dev { font-style: italic; }
+  .view .slot { padding: 4px; margin-bottom: 6px; }
+  .view .pic .ttl { display: none; }
+
+  /* ---- overlay: the wide arrows (mockup 04) ---- */
+  svg.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+  svg .wide { fill: none; stroke: var(--color-arrow); stroke-width: var(--arrow-width); opacity: 0.7; }
+  svg .pill rect { fill: var(--color-elevated); stroke: var(--color-border-2); }
+  svg .pill text { fill: var(--color-text-2); font-size: 9px; font-family: var(--font-ui); text-anchor: middle; }
+
+  /* ---- Generate, lower-right corner (mockup 04): enabled, nothing left incomplete ---- */
+  .gen-corner { position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 4; }
+
+  /* ---- the dialog card (mockup 09, § 1 item 5) ---- */
+  .dlg { position: absolute; z-index: 6; background: var(--color-elevated); border: var(--line-thin) solid var(--color-accent); border-radius: var(--radius-lg); padding: 0.9rem var(--space-4); box-shadow: var(--shadow-card), 0 0 0 4px var(--color-accent-glow); width: var(--card-w); font-size: 0.82rem; }
+  .dlg .q { font-weight: 600; margin-bottom: var(--space-2); }
+  .dlg .why { color: var(--color-text-3); font-size: 0.72rem; line-height: 1.5; }
+  .dlg .row { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.7rem; }
+  .dlg .row .sp { flex: 1; }
+  .dlg .row.links { margin-top: 0.4rem; gap: 0.8rem; }
+  .dlg .lnk { background: none; border: none; color: var(--color-text-3); font-size: 0.72rem; cursor: pointer; text-decoration: underline; padding: 0; }
+  .dlg .lnk:hover { color: var(--color-text-2); }
+  /* the built card is wider, so that its three buttons fit on one row (ruled 2026-11-23) */
+  .dlg.built { width: 420px; }
+  .dlg .arrow { position: absolute; width: 12px; height: 12px; background: var(--color-elevated); border-left: var(--line-thin) solid var(--color-accent); border-top: var(--line-thin) solid var(--color-accent); right: -7px; transform: rotate(135deg); }
+  .dlg.centered { left: 50% !important; top: 170px !important; transform: translateX(-50%); }
+  .dlg.centered .arrow { display: none; }
+  .screen[data-flow="paused"] .dlg { display: none; }
+  /* the address, mockup 27 scene 2's row at the card's width */
+  .res { margin: 0.2rem 0 0; border: var(--line-thin) solid var(--color-accent-line); border-radius: var(--radius-md); background: var(--color-surface-2); }
+  .res .r { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 8px 10px; }
+  .res .r + .r { border-top: var(--line-thin) solid var(--color-border); }
+  .res .r b { font-weight: 600; color: var(--color-text); font-size: 0.8rem; }
+  .res .r .d { grid-column: 1; color: var(--color-text-2); font-size: 0.7rem; line-height: 1.4; }
+  .res .r .d code { font-family: var(--font-mono); font-size: 0.64rem; overflow-wrap: anywhere; }
+  .res .r .lk { grid-row: 1 / span 2; grid-column: 2; color: var(--color-accent); font-size: 0.74rem; cursor: pointer; white-space: nowrap; }
+  /* at the card's width the address takes a line of its own, so it is not broken mid-word */
+  .res .r.wide .d { grid-column: 1 / -1; }
+  .res .r.wide .lk { grid-row: 1; }
+  .dlg .why + .res { margin-top: 0.6rem; }
+</style>
+</head>
+<body>
+<h1>Mockup 28 — the finished card: the description complete, and the app built</h1>
+<div class="intro">
+  <p><b>Drawn 2026-11-22 and ruled as drawn 2026-11-23, gone through one thing at a time, the words on screen with it.</b> The finished card of § 1 item 7 in its two states, drawn before it is built as Appendix B asks, its sentences and button labels with it. The card is mockup 09's (§ 1 item 5). The app is mockup 04's grocery list, here with nothing left incomplete: two answers, three requirements, two data types, three components, one view. The builder behind the card is a sketch of layout D after mockups 04 and 23 and is not built from; mockup 04 is its drawing. The colors are mockup 04's (§ 1 item 20). The address row of scene 2 is mockup 27 scene 2's.</p>
+</div>
+
+<div class="ctl"><span class="lb">Scene</span><span id="scenes"></span></div>
+<div class="ctl" id="casectl"><span class="lb">Case</span><span id="cases"></span></div>
+<div class="ctl" id="sincectl"><span class="lb">Since</span><span id="sinces"></span></div>
+<div class="ctl" id="placectl"><span class="lb">Place</span><span id="places"></span></div>
+
+<div class="screen" id="screen" data-flow="dialog">
+  <header class="hdr">
+    <a class="back" href="#" title="Back to your dashboard"><span class="arr">&#8592;</span><span class="lbl">Dashboard</span></a><span class="sep">/</span>
+    <div class="name">Grocery list <small>grocery.appspec.json</small></div>
+    <span class="smark">Saved</span>
+    <span class="mode">workflow: <span id="modeLbl">dialog</span><button class="reenter" id="resumeBtn" title="Brings the card back">Resume</button></span>
+    <div class="spacer"></div>
+    <button class="btn" title="signed in as jon.bsky.social">jon.bsky.social</button>
+    <button class="btn" title="Help">?</button>
+    <button class="btn burger" title="Save to PDS · Export · Open a file · Edit as text">&#9776;</button>
+  </header>
+
+  <div class="main" id="main">
+    <svg class="overlay" id="overlay"></svg>
+
+    <div class="left">
+      <div class="sec-h"><h3>Answers</h3></div>
+      <div class="sec-b">
+        <div class="card">I want to keep a grocery list I can add things to and tick off<div class="t">answer · 2 requirements</div></div>
+        <div class="card">Show the person their own name and avatar<div class="t">answer · 1 requirement</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="sec-h"><h3>Requirements</h3></div>
+      <div class="sec-b">
+        <div class="card">Add an item to my list<div class="t">write · from answer 1</div></div>
+        <div class="card">See my list and tick items off<div class="t">read · from answer 1</div></div>
+        <div class="card">Show my name and avatar<div class="t">read · from answer 2</div></div>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <div class="lbl">App diagram</div>
+      <div class="lanes">
+        <div class="lane containers">
+          <div class="box">
+            <div class="bh">App user’s repo (PDS)</div>
+            <div class="bb"><div class="card" data-id="d1">Grocery item<div class="t">record · 3 fields</div></div><div class="fields">name, done, addedAt</div></div>
+          </div>
+          <div class="box">
+            <div class="bh">Bluesky appview</div>
+            <div class="bb"><div class="card" data-id="d2">Profile<div class="t">app.bsky.actor.profile · read only</div></div><div class="fields">displayName, avatar</div></div>
+          </div>
+        </div>
+        <div class="lane arrows"></div>
+        <div class="lane components">
+          <div class="box">
+            <div class="bh">Components</div>
+            <div class="bb">
+              <div class="tile" data-id="c1"><div class="pic"><div class="ttl">Add-item form</div><div class="in"></div><div class="in"></div><div class="bt"></div></div></div>
+              <div class="tile" data-id="c2"><div class="pic"><div class="ttl">Item list</div><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div><div class="li"><i></i><b style="width:45%"></b></div></div></div>
+              <div class="tile" data-id="c3"><div class="pic"><div class="ttl">Profile header</div><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="lane views">
+          <div class="bh">App Preview</div>
+          <div class="viewbar">
+            <button class="tab">My list</button><button class="addtab">+</button><span class="sp"></span>
+            <button class="lockbtn">&#128274;</button>
+            <div class="devtoggle"><button>desktop</button><button class="on">tablet</button><button>mobile</button></div>
+          </div>
+          <div class="view">
+            <div class="vh"><span>My list · page</span><span class="dev">tablet</span></div>
+            <div class="slot"><div class="pic"><div class="who"><div class="av"></div><div class="nm"></div></div></div></div>
+            <div class="slot"><div class="pic"><div class="in"></div><div class="in"></div><div class="bt"></div></div></div>
+            <div class="slot"><div class="pic"><div class="li"><i></i><b style="width:70%"></b></div><div class="li"><i></i><b style="width:50%"></b></div><div class="li"><i></i><b style="width:80%"></b></div><div class="li"><i></i><b style="width:45%"></b></div><div class="li"><i></i><b style="width:60%"></b></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- the finished card -->
+    <div class="dlg" id="dlg">
+      <div class="arrow" id="dlgArrow"></div>
+      <div class="q" id="dlgQ"></div>
+      <div id="dlgBody"></div>
+      <div class="row">
+        <button class="btn" id="backBtn">Back</button><span class="sp"></span><button class="btn" id="changeBtn" title="Stops the questions and opens the map for changes by hand: the manual workflow">Change something</button><button class="btn primary" id="goBtn"></button>
+      </div>
+      <div class="row links">
+        <button class="lnk" id="closeBtn" title="Closes this card and leaves the map as it is; Resume in the header brings the card back">Close</button>
+      </div>
+    </div>
+
+    <div class="gen-corner"><button class="btn primary" id="genBtn"></button></div>
+  </div>
+</div>
+<div class="ctl"><span id="which"></span></div>
+
+<div class="notes"><b>Scene 1, the description complete, the app not yet built.</b> The last question is answered and nothing on the map carries an incomplete mark. The card that comes up says so in one heading and one sentence, the sentence being the builder tour's own for Generate (mockup 23 scene 12) turned to the present (the words ruled 2026-11-23). At the same moment the Generate button in the corner loses its count of incomplete things and is enabled (§ 1 items 4 and 7). The card sits in the center of the workspace with no arrow, as the two cards before any item do (mockup 09 scenario F), since it is about no one part of the map (ruled 2026-11-22). Rejected, and kept under the Place control: beside the Generate button with its arrow on it. Everything behind the card is dimmed, the map and the Generate button with it, as the workspace is behind the two cards before any item, and none of it can be clicked while the card is open (§ 1 item 5; ruled 2026-11-23). Rejected: the map at full brightness behind the card. The card has three buttons and a link (ruled 2026-11-22). Back, as every card has, returns to the last question with its answer shown. "Change something" leaves the questions for the manual workflow (§ 1 item 16), where the person adds, changes and removes things by hand, drags tiles and edits a view's layout. "Generate", the main button, opens the generate dialog (mockup 22 scene 4), as the corner button does once the card is gone. "Close", a link where every other card has Pause, takes the card away and leaves the map as it is.</div>
+<div class="notes"><b>Scene 2, the app built.</b> What the card shows from the end of a generate run on (§ 1 items 7 and 11), and whenever the builder is opened later on this app with nothing to ask. The heading says the app is built and on the dashboard. The main button is "Open the dashboard", which opens the dashboard with the app in view (ruled 2026-11-22): after a build the next step is to look at the app, and building again with nothing changed is rare. An app with an address shows it in a row under the heading, with its link; the Case control shows an app generated with deploy unticked, or whose deploy failed, which has none. The corner button reads Update (§ 1 item 11). The Since control shows the app changed after it was built (ruled 2026-11-23: the card says so and offers Update then, the wizard telling by the last built version kept in the app's record, § 3 item 7). Ruled as drawn 2026-11-23, its words with it: the heading says the app has changed since it was built; one sentence says the version on the dashboard is the one built before and what Update does; the dashboard and the address are each a row with its link, mockup 27 scene 2's two rows; and the main button is Update, which opens the generate dialog. With nothing changed the card has no Update of its own. The card is 80px wider than in scene 1, so that Back, "Change something" and "Open the dashboard" fit on one row. The heading, the address row and the width are ruled as drawn (2026-11-23). Back is dimmed here: the card has been opened on a day with no run of questions before it, so there is no card to go back to (§ 3 item 2).</div>
+<div class="notes"><b>Scene 3, after Close (ruled 2026-11-22).</b> The card is gone and the map is whole and clickable. Close is the pause every card has (§ 1 item 5) under a plainer name: the header reads "workflow: paused" and its Resume button brings the finished card back. A paused workspace lets an item be edited or deleted (§ 1 items 17 and 18); adding an item, dragging a tile and editing a layout are the manual workflow's, which "Change something" opens, the header then reading "workflow: manual" with "Switch to dialog workflow" beside it, as mockup 04 draws under its Workflow knob. The Generate button stays enabled.</div>
+<div class="notes"><b>The eight things this drawing had to decide, all ruled.</b>
+  <ol>
+    <li>Where the card sits. Ruled 2026-11-22: centered, with no arrow. Rejected: beside the Generate button with its arrow on it, which the Place control still shows.</li>
+    <li>The map behind it. Ruled 2026-11-23: everything behind the card is dimmed, the Generate button included, and none of it can be clicked while the card is open. Rejected: the map at full brightness with the Generate button working, as first drawn.</li>
+    <li>Scene 1's words. Ruled 2026-11-23, as drawn: the heading "Grocery list is ready to generate." and under it "Every question is answered and nothing on the map is left incomplete. Generate builds the app and puts it on your dashboard."</li>
+    <li>The actions' labels and form. Ruled 2026-11-22, as first drawn: Back, "Change something" and "Generate" as buttons, "Close" as a link where every other card has Pause. Item 7's "save everything" is not said: saving is automatic (§ 1 item 10) and the header's mark already reads "Saved".</li>
+    <li>What the two ways out do. Ruled 2026-11-22, as first drawn: Close is the standard pause, and "Change something" the standard exit to the manual workflow, so the card adds no new state to the builder.</li>
+    <li>Back. Ruled 2026-11-22, as first drawn: kept, since every card has one (§ 1 item 15); it returns to the last question with its answer shown, and is dimmed when the card opens with no questions before it.</li>
+    <li>Scene 2. Ruled 2026-11-22: the main button is "Open the dashboard". Ruled 2026-11-23, as drawn: the heading "Grocery list is built and on your dashboard."; the address row, "At its address", the address and "Open the app", and no row for an app with no address; the card 80px wider than scene 1's so the three buttons fit on one row.</li>
+    <li>Whether the card says anything, or offers Update, when the app has changed since it was last built. Ruled 2026-11-23: it says so and offers Update then, and only then. That card ruled as drawn the same day: the heading "Grocery list has changed since it was built.", the sentence "The version on your dashboard and at its address is the one you built before. Update builds the app again and replaces it.", the two rows with their links, and Update as the main button in place of "Open the dashboard".</li>
+  </ol>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const screen = $('screen'), main = $('main'), svg = $('overlay'), dlg = $('dlg');
+const NS = 'http://www.w3.org/2000/svg';
+const APP = 'Grocery list', ADDR = 'starting.place/apps/jon.bsky.social/grocery-list';
+const SCENES = ['1 Complete, not yet built', '2 Built', '3 After Close'];
+const CASES = [['addr', 'deployed to an address'], ['dash', 'on the dashboard only']];
+const SINCES = [['same', 'nothing changed since the build'], ['changed', 'the app changed since the build']];
+const PLACES = [['center', 'centered, no arrow (ruled)'], ['gen', 'beside the Generate button (rejected)']];
+let scene = 1, kase = 'addr', since = 'same', place = 'center';
+
+/* ---- the wide arrows between the data types and the components (mockup 04) ---- */
+const ARROWS = [{ data: 'd1', comp: 'c1', label: 'create', dir: 'push' }, { data: 'd1', comp: 'c2', label: 'list', dir: 'pull' }, { data: 'd2', comp: 'c3', label: 'profile', dir: 'pull' }];
+const byId = id => screen.querySelector(`[data-id="${id}"]`);
+function rel(el) { const r = el.getBoundingClientRect(), m = main.getBoundingClientRect(); return { l: r.left - m.left, r: r.right - m.left, cy: r.top + r.height / 2 - m.top }; }
+function mk(tag, attrs, parent = svg) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+const bez = (x1, y1, x2, y2) => { const dx = (x2 - x1) / 2; return `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`; };
+function arrows() {
+  svg.innerHTML = '';
+  const m = mk('marker', { id: 'ah', markerWidth: 3, markerHeight: 3, refX: 2, refY: 1.5, orient: 'auto', markerUnits: 'strokeWidth' }, mk('defs', {}));
+  mk('path', { d: 'M0,0 L3,1.5 L0,3 z', style: 'fill:var(--color-arrow)' }, m);
+  for (const a of ARROWS) {
+    const D = rel(byId(a.data)), C = rel(byId(a.comp));
+    mk('path', { d: a.dir === 'push' ? bez(C.l, C.cy, D.r, D.cy) : bez(D.r, D.cy, C.l, C.cy), class: 'wide', 'marker-end': 'url(#ah)' });
+    const g = mk('g', { class: 'pill' }), x = (D.r + C.l) / 2, y = (D.cy + C.cy) / 2, w = a.label.length * 5.6 + 12;
+    mk('rect', { x: x - w / 2, y: y - 8, width: w, height: 15, rx: 7 }, g);
+    mk('text', { x, y: y + 3 }, g).textContent = a.label;
+  }
+}
+
+/* ---- the card's two states ---- */
+const row = (b, d, lk, cls = '') => `<div class="r ${cls}"><b>${b}</b><span class="d">${d}</span><span class="lk">${lk} ›</span></div>`;
+function card() {
+  const built = scene === 2, changed = built && since === 'changed', addr = kase === 'addr';
+  dlg.classList.toggle('built', built);
+  const rowAddr = row('At its address', `<code>${ADDR}</code>`, 'Open the app', 'wide');
+  $('dlgQ').textContent = changed ? `${APP} has changed since it was built.` : built ? `${APP} is built and on your dashboard.` : `${APP} is ready to generate.`;
+  $('dlgBody').innerHTML = changed
+    ? `<div class="why">The version on your dashboard${addr ? ' and at its address' : ''} is the one you built before. Update builds the app again and replaces it.</div>
+       <div class="res">${row('On your dashboard', 'Opens your dashboard with the app in view.', 'Open the dashboard')}${addr ? rowAddr : ''}</div>`
+    : built ? (addr ? `<div class="res">${rowAddr}</div>` : '')
+    : `<div class="why">Every question is answered and nothing on the map is left incomplete. Generate builds the app and puts it on your dashboard.</div>`;
+  $('goBtn').textContent = changed ? 'Update' : built ? 'Open the dashboard' : 'Generate';
+  $('goBtn').title = changed ? 'Opens the generate dialog, reading Update' : built ? 'Opens your dashboard with the app in view' : 'Opens the generate dialog';
+  $('genBtn').textContent = built ? 'Update' : 'Generate';
+  $('backBtn').disabled = built;
+  $('backBtn').title = built ? 'No questions were asked before this card today' : 'Back to the last question, its answer shown';
+}
+/* centered, with no arrow (ruled 2026-11-22); or the rejected place, beside the Generate button with the arrow level with it */
+function put() {
+  dlg.classList.toggle('centered', place === 'center');
+  if (place === 'center') return;
+  const m = main.getBoundingClientRect(), g = $('genBtn').getBoundingClientRect();
+  const top = g.bottom - m.top - dlg.offsetHeight + 12;
+  dlg.style.left = (g.left - m.left - 14 - dlg.offsetWidth) + 'px';
+  dlg.style.top = top + 'px';
+  $('dlgArrow').style.top = (g.top + g.height / 2 - m.top - top - 6) + 'px';
+}
+
+function picks(el, list, cur, set) {
+  el.innerHTML = '';
+  list.forEach(([k, t]) => { const b = document.createElement('span'); b.className = 'pick' + (k === cur ? ' cur' : ''); b.textContent = t; b.onclick = () => { set(k); render(); }; el.appendChild(b); el.append(' '); });
+}
+function render() {
+  screen.dataset.flow = scene === 3 ? 'paused' : 'dialog';
+  $('modeLbl').textContent = scene === 3 ? 'paused' : 'dialog';
+  picks($('scenes'), SCENES.map((t, i) => [i + 1, t]), scene, k => scene = k);
+  picks($('cases'), CASES, kase, k => kase = k);
+  picks($('sinces'), SINCES, since, k => since = k);
+  picks($('places'), PLACES, place, k => place = k);
+  $('casectl').style.display = $('sincectl').style.display = scene === 2 ? '' : 'none';
+  $('placectl').style.display = scene === 3 ? 'none' : '';
+  card(); arrows(); put();
+  $('which').textContent = 'scene ' + scene + ': ' + [
+    'the last question answered; the card ' + (place === 'center' ? 'centered, with no arrow' : 'beside the Generate button, the rejected place') + '; Back, Change something and Generate, and Close as a link',
+    since === 'changed' ? 'built, and changed since: the heading says so, the sentence says what is on the dashboard and what Update does, the dashboard' + (kase === 'addr' ? ' and the address each in a row with its link' : ' in a row with its link') + ', Update the main button'
+    : kase === 'addr' ? 'built and deployed: the heading, the address with its link, and "Open the dashboard" as the main button; the corner button reads Update' : 'built, not deployed: the heading and "Open the dashboard"; the corner button reads Update',
+    'Close pressed: no card, the map clickable, the header "workflow: paused" with Resume, Generate still enabled',
+  ][scene - 1];
+  history.replaceState(null, '', '#s' + scene + (scene === 2 ? '-' + kase + (since === 'changed' ? '-changed' : '') : '') + (scene !== 3 && place === 'gen' ? '-beside' : ''));
+}
+$('closeBtn').onclick = () => { scene = 3; render(); };
+$('resumeBtn').onclick = () => { scene = 1; render(); };
+/* #s1, #s2-addr, #s2-dash, #s3; "-changed" after the second two for an app changed since the build; "-beside" last for the rejected place */
+const h = location.hash.match(/^#s([1-3])(?:-(addr|dash))?(?:-(changed))?(?:-(beside))?$/);
+if (h) { scene = +h[1]; if (h[2]) kase = h[2]; if (h[3]) since = 'changed'; if (h[4]) place = 'gen'; }
+render();
+window.addEventListener('resize', () => { arrows(); put(); });
+</script>
+</body>
+</html>

@@ -242,12 +242,38 @@ the builder that is not built from: what the file draws sits on the builder as `
 opened from the disabled Generate button, listing every incomplete item with some detail, and
 three actions: close, continue in the dialog workflow, continue in the manual workflow.
 
-**7. The finished card — ruled.** When the description is complete the last card says so and
-offers three actions: change something (drops into the manual workflow), save everything and
-close the dialogs (the workspace stands alone), or generate. Generate is enabled at the same time.
-Once the app is built (item 11) the card reads "On your dashboard", with a link that opens the
-dashboard with the app in view, and the deployed address with its link when there is one
-(§ 7 item 6 point 6).
+**7. The finished card — ruled.** When the description is complete the last card says so, under
+the app's name, as in "Grocery list is ready to generate." and "Every question is answered
+and nothing on the map is left incomplete. Generate builds the app and puts it on your
+dashboard." (ruled 2026-11-23), and
+offers three actions beside the Back every card has (item 15): "Change something", a button,
+which drops into the manual workflow (item 16); "Close", a link where every other card has
+Pause, which pauses the dialog as that link does (item 5), so the workspace stands alone and
+Resume brings the card back; and "Generate", the main button, which opens the generate dialog
+as the corner button does (the labels, their form and what each does ruled 2026-11-22).
+Generate is enabled at the same time.
+Once the app is built (item 11) the card says it is on the dashboard, as in "Grocery list is
+built and on your dashboard.", and its main button is
+"Open the dashboard", which opens the dashboard with the app in view (ruled 2026-11-22); the
+card shows the deployed address when there is one, in a row reading "At its address" with the
+link "Open the app", and no row when there is none
+(§ 7 item 6 point 6); the built card is wider than other cards, 420px, so that its three
+buttons fit on one row (the heading, the row and the width ruled 2026-11-23). When the app
+has been changed since it was built, the document differing from the last generated AppSpec
+kept in the app's record (§ 3 item 7), the built card says so and offers Update, and only
+then (ruled 2026-11-23): its heading reads "Grocery list has changed since it was built.",
+a sentence under it "The version on your dashboard and at its address is the one you built
+before. Update builds the app again and replaces it.", the dashboard and the address are each
+a row with its link, "Open the dashboard" and "Open the app", and the main button is Update,
+which opens the generate dialog. The card sits in the center of the workspace with no arrow, as the two
+cards before any item do (item 15), since it is about no one part of the map (ruled
+2026-11-22). While it is open everything behind it is dimmed, the Generate button with the
+map, and none of it can be clicked (ruled 2026-11-23). Rejected: beside the Generate button
+with its arrow on it; the map at full brightness behind the card; the card without
+"Change something", which would leave a finished app no way into the manual workflow;
+"save everything" in Close's label, saving being automatic (item 10); Update as the built
+card's main button, building again with nothing changed being rare. Drawn in
+`mockups/ui-28-finished-card.html`, ruled as drawn 2026-11-23, the words on screen with it.
 
 **8. The advanced panel — ruled (reopened 2026-09-23).** The AppSpec as text, for a person who
 wants to see the document they are building and change it directly. Opened from the header
@@ -367,8 +393,8 @@ refusal coming before any window is needed. While the run goes on the dialog has
 "Stop generating" ("Stop updating" on an update), and no Close (ruled 2026-11-22); what
 stopping does, and a step that hangs, are item 13's. When it finishes the modal
 reads "On your dashboard" with a link that opens the dashboard with the app in view, and the
-deployed address with its open link when there is one; the finished card (item 7) shows the
-same from then on, and the app's tile in arrange mode (item 3) gains the address too. The
+deployed address with its open link when there is one; the finished card (item 7) says the
+same from then on, in that item's form, and the app's tile in arrange mode (item 3) gains the address too. The
 dialog running, done and with a permission refused is drawn in
 `mockups/ui-27-generate-dialog.html`, scenes 1, 2 and 5, ruled as drawn 2026-11-22, the words
 on screen with them. Rejected:
@@ -2842,8 +2868,9 @@ gone over one by one:
    puts it on the dashboard: the default outcome, no choice asked, no public address needed.
    The generate dialog's "what to produce" question (§ 1 item 11) becomes two optional extras,
    ticked on or off: deploy to an address under the wizard's origin, and a source download.
-   The finished card (§ 1 item 7) says "On your dashboard" with a link that opens the dashboard
-   with the app in view, plus the deployed address when there is one. Once deployed the button
+   The finished card (§ 1 item 7) says the app is on the dashboard, with a main button, "Open
+   the dashboard", that opens the dashboard with the app in view, plus the deployed address
+   when there is one. Once deployed the button
    reads Update as before, and updating also refreshes the dashboard copy. Rejected: a dialog
    that makes the person choose between page and deploy, since the page is where every built
    app lives and deploy is an addition, not an alternative. Applied to § 1 items 7 and 11
@@ -3626,7 +3653,7 @@ _not discussed_ unless marked.
 | 4 Workspace | `ui-04-layout-d.html` | the working page: columns, diagram, device toggle, lock, rows and columns of a view | `ui-03` layouts A to D (D chosen); `ui-01` five columns |
 | 5 The dialog card | `ui-09-question-cards.html` | scenarios A (one small card per step) and B (a wide card for a form) | `ui-01`'s card |
 | 6 The incomplete list | `ui-02-incomplete.html`, on the builder as `ui-04-layout-d.html` draws it | the marks, the counts, the Generate modal, an empty column; a component whose data type was deleted (item 18), ruled as drawn: its mark, its hover text and its row in the modal. Not built from: the file's five columns of cards, and the line under a card's name with them | |
-| 7 The finished card | not drawn | | |
+| 7 The finished card | `ui-28-finished-card.html` (ruled as drawn) | scene 1, `#s1`: the description complete, the card in the center with no arrow, everything behind it dimmed, the heading, the sentence, Back, "Change something" and Generate, and Close as a link; scene 2, `#s2-addr` and `#s2-dash`: the app built, the heading saying it is on the dashboard, the address with its link or none, "Open the dashboard" the main button, the corner button reading Update; `-changed` after either for the app changed since the build, the heading saying so, a sentence, the dashboard and the address each in a row with its link, Update the main button; scene 3, `#s3`: after Close, no card and the header reading "workflow: paused" with Resume | the card beside the Generate button with its arrow on it, `-beside` last |
 | 8 The advanced panel | not drawn; opens over the workspace as the incomplete list does | | |
 | 9 Export and open a file | `ui-17-tour-owner-header.html` for the opening card's link; `ui-13-dashboard-modes.html` for the shelf's tile; `ui-08-landing-tour.html` for what follows the link | `ui-17` scene 9, the fine print's "Open it here"; `ui-13` form A, the "Open a file" tile after New app on the shelf; `ui-08` `#signin-back`, the sign-in card as the returning-visitor state over the file's app, drawn there without the ← this card keeps. Not drawn: the replace confirm; the reason a file will not open, in place where it was opened from (item 13) | `ui-08`'s "Open it" link at `#question` |
 | 10 Save to PDS | `ui-11-notices.html` for the saved mark | scenario C steps 1 to 3, the mark reading "Saved", "Unable to save" and "Saving…"; scenario D step 2, the popover with the reason and Retry. Not drawn: "Changed elsewhere" with Reload and Overwrite; "Saved in this browser" | |
@@ -3673,7 +3700,6 @@ drawn in `ui-13`, `ui-14`, `ui-15`, `ui-16` and `ui-17`.
 What the two tables list as not drawn (the checklist's items 3 and 5). Drawn and
 ruled as drawn before it is built:
 
-- the finished card in both its states, its sentences and button labels with it (§ 1 item 7);
 - moving a component tile by taps (§ 1 item 12), and by keyboard in the same drawing, the
   picked-up tile and its landing place (§ 4 item 4 point 1);
 - the data type's form (§ 1 item 17), its × with it (§ 1 item 18), of which `ui-19` scene 5
@@ -3756,3 +3782,4 @@ and its redirect (§ 7 item 4 point 1).
 | `ui-25-page-responsive.html` | § 7 item 19's personal page: mockup 13's dashboard (form A, situation 1) and mockup 20's public page at 1024px and above, mockup 16's phones 1 and 2 below, one page with one media query and the header's Dashboard / Public page switch working; `#public` opens on the public side. Ruled with it: one set of records at both widths, mockup 13's; the header sticky. The dashboard is on the same background as the public side at both widths, each app a panel on its own colors, under item 7 point 6's one-background rule | current (§ 7 item 19, ruled as drawn; the dashboard's background, items 3 and 7) |
 | `ui-26-phone-slot-controls.html` | two phones for § 6 item 16, the manual workflow in the stacked diagram: a view's hover-only buttons (the × on a slot, the small "+ row" inside a slot) always shown, or shown when a slot is tapped; the size switch works, the mobile layout at true size and the tablet and desktop layouts scaled down | phone B current (§ 1 item 12, ruled); phone A rejected |
 | `ui-27-generate-dialog.html` | the generate dialog of § 1 item 11 after its start button is pressed, and § 1 item 13's states of it, in the form of mockup 22 scene 4 and on its app, eight scenes: running, stepped through five moments, the list of what will happen become the list of steps, the lexicons named one by one, the permission step waiting with its button, "Stop generating" the one button; done, with "On your dashboard" and the address, each with its link; a person not signed in, the author empty, deploy and the listing grayed out with their reason, the download ticked and fixed, the placeholder names in the list, with and without a private type; the publish step failed partway, by an error and by passing its time limit; a permission refused, by the person or by a server holding its old copy, the second on an update; the dialog opened again after Close; the deploy failed with the app already placed; the run stopped by the person, with "Continue generating" | current (§ 1 items 11 and 13, ruled as drawn, every scene, the words on screen with it; the reasons in its failure blocks are invented examples) |
+| `ui-28-finished-card.html` | the finished card of § 1 item 7, mockup 09's card over a sketch of layout D with mockup 04's grocery app left with nothing incomplete, three scenes: the description complete and the app not yet built, the card in the center with no arrow, everything behind it dimmed, the Generate button enabled, a heading, one sentence, Back, "Change something" and Generate as buttons and Close as a link; the app built, the heading saying it is on the dashboard, the address in mockup 27 scene 2's row with its link, or no row, "Open the dashboard" the main button, Back dimmed and the corner button reading Update; the same card for an app changed since the build, the heading saying so, a sentence, the dashboard and the address each in a row with its link, Update the main button; after Close, no card, the map clickable and the header reading "workflow: paused" with Resume. A control puts the card beside the Generate button with its arrow on it | current (§ 1 item 7), ruled as drawn, every scene, the words on screen with it; the card beside the Generate button rejected; the builder behind the card is not built from, `ui-04` being its drawing |

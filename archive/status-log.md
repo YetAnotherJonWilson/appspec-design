@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-23 — the finished card drawn and ruled as drawn
+
+The second of the six drawings Appendix B owed: `mockups/ui-28-finished-card.html`, three
+scenes, gone through with the user in eight things over 2026-11-22 and 2026-11-23 and ruled
+as drawn, the words on screen with it. Ruled with it: the card sits in the center with no
+arrow, everything behind it dimmed; Back, "Change something" and Generate are buttons and
+Close a link, Close pausing and "Change something" opening the manual workflow ("Change
+something" was dropped, then put back once paused and manual were told apart); the words of
+the card before the build; once built, "Open the dashboard" is the main button, the address
+sits in a row, and the card is 420px wide; an app changed since the build gets a card that
+says so and offers Update. Written into § 1 items 7 and 11, § 7 item 6 point 6 and Appendix
+B. Data side: none new. Mockup rows: `ui-04` checked. Details: `notes/decisions.md`,
+2026-11-22 (fifteenth). Next: the four drawings still owed, moving a component tile by taps
+and by keyboard first.
+
 ### 2026-11-22 (eleventh) — the generate dialog drawn and ruled as drawn
 
 The first of the six drawings Appendix B owed: `mockups/ui-27-generate-dialog.html`, eight
