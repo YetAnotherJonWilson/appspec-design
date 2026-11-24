@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-23 (fifth) — a Done that cannot save while arranging ruled; the "Where we are" paragraph rewritten
+
+Two things. First, the finding the day's earlier session left unruled: what happens when a
+person arranging their page presses Done and the save fails. Drawn as scenes 5 to 8 of
+`mockups/ui-31-page-background.html` and ruled as drawn: nothing is saved and arranging
+stays open whatever the cause; a banner under the header gives the reason and one button,
+"Stop without saving", which drops the changes and shows the page as last saved; the same
+banner for the network gone and for a picture not saved; nothing retries by itself; a page
+rearranged elsewhere gets no rule. Written into § 7 item 6 point 5, § 7 item 7 point 6 and
+Appendix B. No data side: nothing new is stored. Second, the paragraph at the top of
+`builder/ui-spec.md` rewritten to an eight-item checklist the user accepted as drafted.
+Details: `notes/decisions.md`, 2026-11-23 (fourth) and (fifth). Both committed. Next: the
+user picks between roadmap C12 and drafting the first tasks.
+
 ### 2026-11-23 (fourth) — where a person chooses the page's background drawn and ruled as drawn
 
 The fifth of the six drawings Appendix B owed: `mockups/ui-31-page-background.html`, four
