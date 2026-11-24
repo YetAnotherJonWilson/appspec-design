@@ -11240,3 +11240,16 @@ The checklist, every item met:
 
 - `builder/ui-spec.md`: the paragraph — done 2026-11-23.
 - `README.md`: the next action — done 2026-11-23.
+
+## 2026-11-24 — the generator spec opened: its file and its scope list
+
+The user chose to begin specifying the generator (roadmap C12) while the first UI tasks are
+drafted. A twelve-item scope list was proposed and accepted as drafted by the user; the spec
+lives in a new file, `builder/generator-spec.md`, beside the UI spec, also the user's ruling.
+The file lists what is already ruled elsewhere and does not reopen it. No item is discussed
+yet.
+
+### To apply
+
+- `builder/generator-spec.md`: created with the list — done 2026-11-24.
+- `notes/roadmap.md` § C12: status and pointer — done 2026-11-24.

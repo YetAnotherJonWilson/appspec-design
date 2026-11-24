@@ -623,7 +623,7 @@ added here the same day, and an entry leaves when `schema/v0.md` or the lexicon 
   the pool record, and the same flag kept in the browser for a person not signed in, moved to the
   repo on sign-in (§ 7 item 18, 2026-10-17).
 
-### C12. The generator and its deploy service: AppSpec → running app — `idea` (captured 2026-09-25, out of the item 11 ruling)
+### C12. The generator and its deploy service: AppSpec → running app — `exploring` (spec begun 2026-11-24 in `builder/generator-spec.md`; captured 2026-09-25, out of the item 11 ruling)
 
 **Blocked on:** C4 step 5 (the browser UI) far enough along to have a Generate button to put it
 behind; nothing for research or for reading what the old builder's generator does.
