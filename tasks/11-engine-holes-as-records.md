@@ -1,0 +1,66 @@
+# Task 11 — The engine reports each unfinished item as a record
+
+Status: draft
+Serves: roadmap C4, big-picture parts 4.3 "The engine" and 4.11 "Validation and completeness"
+
+## Work
+Background. A hole is something a working document still lacks before the engine will write
+the finished AppSpec. `Engine.holes` in `../appspec-wizard/src/engine/engine.ts` returns
+holes as plain sentences for a developer. `builder/ui-spec.md` § 3 item 2 (ruled 2026-11-07)
+rules that each hole is a record naming the item and what is missing. Task 10 has written the
+four holes into `schema/v0.md` § Validity, "The finished AppSpec", each with its path, its
+condition and its sentence. Task 09 has given the engine the exported record type for a
+refusal, with a `where`, a `path` and a `sentence`. Build from those two.
+
+1. `Engine.holes` returns a list of records of that same type, each with
+   `where: "document"`, the path the schema's line gives, and the schema's sentence word for
+   word. The four conditions do not change; only what is returned for each does.
+2. `Engine.emit` still refuses a document with holes. Its refusal carries the records.
+3. In `src/driver/driver.ts`, the `incomplete-document` wall and `peek` carry the records in
+   place of strings. `src/driver/cli.ts` prints them as it printed the strings.
+4. Four existing assertions read the old strings: `src/engine/engine.test.ts`, the tests "refuses
+   an incomplete document, naming the holes" and the two `mergeIdentity` assertions near it,
+   and `src/driver/driver.test.ts`, "incomplete-document: quiescent but emission refuses,
+   holes named". Change each to read the record's `path` and `sentence`, and change nothing
+   else in them.
+5. `docs/driving.md` says what a hole looks like in three places; bring them up to date.
+
+## Needs
+nobody
+
+## After
+task 09, task 10
+
+## Reading
+The reviewer's result line: under 50 words.
+
+## Cost
+Estimated: 30 minutes, 300k tokens.   Actual: —
+
+## Done check
+In `../appspec-wizard`, `npm run typecheck` passes and `npm test` passes, the 18 replay tests
+among them. New tests, named for this task, check:
+- a fresh engine reports two holes, one whose path reaches `app` and one whose path reaches
+  `archetype`;
+- a data type without `cardinality` gives one hole whose path reaches that data type's
+  `cardinality`;
+- a written data type read from beyond the person's own records, with no `mergeIdentity`,
+  gives one hole whose path reaches that data type's `mergeIdentity`, and the same type under
+  a read an external contract answers gives none;
+- every hole's sentence equals the sentence on its line in `schema/v0.md` § Validity, "The
+  finished AppSpec";
+- `Engine.emit` on a document with holes refuses and the refusal carries the same records;
+- a document with no holes emits as before.
+
+## Scope
+In `../appspec-wizard`: `Engine.holes` and `Engine.emit` in `src/engine/engine.ts`;
+`src/driver/driver.ts`; `src/driver/cli.ts`; the assertions named in point 4 of Work; new
+test files beside them; `docs/driving.md`. Nothing else.
+
+## Must not
+Do not add a hole or change when one is reported. The generation gate's three cases, the
+items a deletion leaves pointing at nothing, an answer with no requirement, and a list that
+uses a field that is gone are `builder/ui-spec.md` § 3 item 3's, built in a later task. Do
+not add a "fix offered" part to the record. Do not reword a sentence; if a sentence in the
+schema reads wrong, add a _needs a ruling_ line. Do not edit a replay script or a fixture.
+Do not edit `package.json`, or anything in `../appspec-design`.
