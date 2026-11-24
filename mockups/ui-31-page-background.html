@@ -74,6 +74,17 @@
   .pic .th.none { border-style: dashed; display: flex; align-items: center; justify-content: center; color: var(--ink-3); font-size: 0.66rem; }
   .pic .fn { font-size: 0.68rem; color: var(--ink-3); margin-top: 5px; }
   .pop .pub { font-size: 0.68rem; color: var(--ink-2); margin-top: 9px; }
+  .pop .perr { font-size: 0.7rem; color: #ffb547; margin-top: 9px; }
+
+  /* scenes 5 to 8: the banner for a Done that could not save, as mockup 11 draws the banner: full width under the header, in the warning color, the button right after the text */
+  .banner { position: absolute; top: 44px; left: 0; right: 0; height: 34px; z-index: 11; display: flex; align-items: center; gap: 0.75rem; padding: 0 1rem;
+    font-size: 0.78rem; color: var(--ink); background: #392e25; border-bottom: 1px solid var(--line); border-left: 3px solid #ffb547; }
+  .banner .ico { font-weight: 700; color: #ffb547; }
+  .banner small { color: var(--ink-2); margin-left: 0.4rem; font-size: 0.72rem; }
+  .screen.failed .page { top: 78px; }
+  /* the page at rest, arranging over */
+  .page.rest .spread > section { outline: none; }
+  .page.rest .pbar { display: none; }
 
   /* ---- Maya's dashboard, each app a panel on its own colors (mockup 25); the background and the ink over it are what this drawing changes ---- */
   .page { position: absolute; inset: 44px 0 0 0; color: var(--p-ink); font-family: var(--sans); font-size: 12px; overflow: hidden; transition: background-color var(--t-fast); }
@@ -156,7 +167,7 @@
   <p><b>Ruled as drawn 2026-11-23, the words on screen with it.</b> § 7 item 7 point 6 rules that every person chooses the background of their own pages, that the first version asks for one background
   and writes it to both the dashboard and the public page, and that it is stored as a field on each arrangement record. This drawing is where the person chooses it and what a background can be.
   The page is Maya's dashboard while arranging, mockup 13's situation 2 in mockup 25's look.</p>
-  <p>The panel works: the Color and Picture tabs, the swatches, the square with a + (any color), and Light and Dark all change the page behind. "Choose a picture…" does nothing here.</p>
+  <p>The panel works: the Color and Picture tabs, the swatches, the square with a + (any color), and Light and Dark all change the page behind. "Choose a picture…" does nothing here. Scenes 5 to 8, ruled as drawn the same day, are what happens when Done cannot save (§ 7 item 6 point 5). In them, "Stop without saving" works.</p>
 </div>
 
 <div class="ctl"><span class="lb">Scene</span><span id="scenes"></span></div>
@@ -173,7 +184,18 @@
     <li><b>Before a person has chosen (scene 4) — ruled 2026-11-23.</b> A new page starts on the first swatch, a cream paper with dark text. Some starting value is needed; this one is the mockups' earlier plain paper.</li>
   </ol>
 </div>
-<div class="notes"><b>Not drawn, built from the words.</b> A phone, where the panel is a sheet from the bottom, as the status sheet of mockup 16 phone 6 is. The public side, which is the same button and panel. A picture that cannot be read or saved: a sentence in the panel under the button, in the warning color. Chosen and not readable: "That file isn't a picture the wizard can read. Choose another." Not saved at Done: "Your picture couldn't be saved. Press Done to try again, or choose another background.", arrange mode staying open and nothing saved.</div>
+<div class="notes"><b>Scenes 5 to 8, ruled as drawn 2026-11-23, the six points with them.</b> What happens when Done cannot save, whatever the cause.
+  <ol>
+    <li><b>Nothing is saved and arranging stays open</b> with every change in hand, whatever the cause, as in the picture case.</li>
+    <li><b>The banner (scene 5).</b> Mockup 11's banner under the header, in the warning color: "Your changes couldn't be saved. Press Done to try again.", the reason as returned after it in small text, and one button right after the text, "Stop without saving".</li>
+    <li><b>The network gone (scene 6).</b> The same banner; only the reason differs. It takes the place of the builder's "Can't reach the server" banner with Try now, since Done is the retry here.</li>
+    <li><b>The picture not saved (scene 7).</b> This case shows the banner as well. The panel still opens on its own sentence, as ruled earlier the same day.</li>
+    <li><b>Stop without saving (scene 8).</b> One press drops the changes in hand, leaves arranging and shows the page as last saved. It asks nothing first. The button is shown only in this banner.</li>
+    <li><b>No retry by itself,</b> the network coming back included, since a save also leaves arranging. The person presses Done.</li>
+    <li><b>Leaving another way while it cannot save</b> asks the three-way question as always; a "save your changes and continue" that fails keeps the person on the page with the banner.</li>
+  </ol>
+</div>
+<div class="notes"><b>Not drawn, built from the words.</b> A phone, where the panel is a sheet from the bottom, as the status sheet of mockup 16 phone 6 is. The public side, which is the same button and panel. A picture that cannot be read, found when it is chosen: a sentence in the panel under the button, in the warning color, "That file isn't a picture the wizard can read. Choose another."</div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -184,8 +206,15 @@ const SCENES = [
   ['2 The panel open, on her picture', { open: true, kind: 'picture', color: '#f5f1e8', ink: 'light', has: true }, 'the panel open on the Picture tab: the picture she has, the way to choose another, and where it is saved'],
   ['3 A color chosen', { open: true, kind: 'color', color: '#2f6f5e', ink: 'light', has: true }, 'the Color tab: she picks a green and the page behind changes at once; nothing is saved until Done'],
   ['4 A person who has never chosen', { open: true, kind: 'color', color: '#f5f1e8', ink: 'dark', has: false }, 'a new page: the first swatch, cream with dark text, is what every page starts on'],
+  ['5 Done could not save', { open: false, kind: 'color', color: '#2f6f5e', ink: 'light', has: true, fail: 'other' }, 'she chose a green and pressed Done, and the save failed: the banner under the header, arranging still open with her green in hand, nothing saved'],
+  ['6 The same, the network gone', { open: false, kind: 'color', color: '#2f6f5e', ink: 'light', has: true, fail: 'net' }, 'the same banner when the cause is the network: only the reason differs'],
+  ['7 The same, the picture not saved', { open: true, kind: 'picture', color: '#f5f1e8', ink: 'dark', has: true, newpic: true, fail: 'pic' }, 'she chose a new picture and pressed Done, and the picture could not be saved: the banner, and the panel open on its own sentence'],
+  ['8 After Stop without saving', { open: false, kind: 'picture', color: '#f5f1e8', ink: 'light', has: true, arr: false }, 'she pressed Stop without saving: arranging is over, what she changed is dropped, and the page is as it was last saved'],
 ];
-let scene = 1, st = { ...SCENES[0][1] };
+const REASONS = { other: 'The server answered “Internal Server Error”.', net: 'Can’t reach the server.', pic: 'The picture couldn’t be saved.' };
+const PICTURE2 = `linear-gradient(180deg, #9fd3e6 0%, #d7eef2 44%, #3f7f96 44.3%, #1f4f66 100%)`;
+const BASE = { arr: true, fail: null };
+let scene = 1, st = { ...BASE, ...SCENES[0][1] };
 
 /* the wizard's pick of light or dark text for a color: by how bright the color is */
 const inkFor = hex => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) > 140 ? 'dark' : 'light'; };
@@ -218,8 +247,9 @@ function panel() {
   const usingPic = st.kind === 'picture';
   const color = `<div class="sws">${SWATCHES.map(c => `<span class="c${!usingPic && st.color === c ? ' on' : ''}" data-c="${c}" style="background:${c}" title="${c}"></span>`).join('')}<label class="c own${SWATCHES.includes(st.color) ? '' : ' on'}" title="Any color" ${SWATCHES.includes(st.color) ? '' : `style="background:${st.color}"`}>${SWATCHES.includes(st.color) ? '+' : ''}<input type="color" id="anyc" value="${st.color}"></label></div>
     <div class="hex">${st.color}</div>`;
-  const picture = `<div class="pic">${st.has ? `<span class="th" style="background:${PICTURE}"></span>` : '<span class="th none">no picture yet</span>'}
-      <span><span class="btn sm" title="Opens the device's file picker">${st.has ? 'Choose a different picture…' : 'Choose a picture…'}</span>${st.has ? '<div class="fn">dusk-over-the-ridge.jpg</div>' : ''}</span></div>
+  const picture = `<div class="pic">${st.has ? `<span class="th" style="background:${st.newpic ? PICTURE2 : PICTURE}"></span>` : '<span class="th none">no picture yet</span>'}
+      <span><span class="btn sm" title="Opens the device's file picker">${st.has ? 'Choose a different picture…' : 'Choose a picture…'}</span>${st.has ? `<div class="fn">${st.newpic ? 'harbor-at-noon.jpg' : 'dusk-over-the-ridge.jpg'}</div>` : ''}</span></div>
+    ${st.fail === 'pic' ? '<div class="perr">Your picture couldn’t be saved. Press Done to try again, or choose another background.</div>' : ''}
     <div class="pub">Saved to your repo, where anyone can see it.</div>`;
   return `<div class="pop" id="pop"><h3>Page background</h3><div class="s">One background, for your dashboard and your public page.</div>
     <div class="kind"><span class="seg" id="kind"><span data-k="color"${usingPic ? '' : ' class="on"'}>Color</span><span data-k="picture"${usingPic ? ' class="on"' : ''}>Picture</span></span></div>
@@ -231,15 +261,18 @@ function panel() {
 function render() {
   /* a Picture tab with no picture chosen leaves the page on its color until one is chosen */
   const showPic = st.kind === 'picture' && st.has;
-  const bg = showPic ? PICTURE : st.color;
+  const bg = showPic ? (st.newpic ? PICTURE2 : PICTURE) : st.color;
+  const banner = st.fail ? `<div class="banner"><span class="ico">!</span><span>Your changes couldn’t be saved. Press Done to try again.<small>${REASONS[st.fail]}</small></span><span class="btn sm" id="stop">Stop without saving</span></div>` : '';
+  $('scr').classList.toggle('failed', !!st.fail);
   $('scr').innerHTML = `<div class="hdr"><span class="name">AppSpec wizard</span><span class="sep"></span><span class="mode"><span class="md">Dashboard</span><span class="mp">Public page</span></span>
       <span class="stat"><span class="dot"></span>Only you see this<span class="chev">›</span></span><span class="sp"></span>
-      <span class="bgw${st.open ? ' open' : ''}" id="bgw"><span class="btn sm" id="bgb"><span class="sw" style="background:${bg}"></span>Background</span>${st.open ? panel() : ''}</span>
-      <span class="btn go sm">Done</span><span class="hand">@maya.example.social</span><span class="menu">≡</span></div>
-    <div class="page ${st.ink}" style="background:${bg}"><div class="pg">
+      ${st.arr ? `<span class="bgw${st.open ? ' open' : ''}" id="bgw"><span class="btn sm" id="bgb"><span class="sw" style="background:${bg}"></span>Background</span>${st.open ? panel() : ''}</span>
+      <span class="btn go sm">Done</span>` : '<span class="btn sm">Arrange</span>'}<span class="hand">@maya.example.social</span><span class="menu">≡</span></div>
+    ${banner}<div class="page ${st.ink}${st.arr ? '' : ' rest'}" style="background:${bg}"><div class="pg">
       <header class="mast"><div><div class="nm">Maya <i>Lindqvist</i></div></div><div class="meta"><div class="hd">@maya.example.social</div></div></header>
-      <div class="sub-rule"></div><div class="spread">${bands}${habits}${shows}</div></div></div>${shelf}`;
-  $('bgb').onclick = () => { st.open = !st.open; render(); };
+      <div class="sub-rule"></div><div class="spread">${bands}${habits}${shows}</div></div></div>${st.arr ? shelf : ''}`;
+  if ($('bgb')) $('bgb').onclick = () => { st.open = !st.open; render(); };
+  if ($('stop')) $('stop').onclick = () => go(8);
   if (st.open) {
     $('kind').querySelectorAll('span').forEach(e => e.onclick = () => { st.kind = e.dataset.k; if (st.kind === 'picture' && st.has) st.ink = 'light'; else st.ink = inkFor(st.color); render(); });
     $('ink').querySelectorAll('span').forEach(e => e.onclick = () => { st.ink = e.dataset.i; render(); });
@@ -250,11 +283,11 @@ function render() {
   $('which').textContent = `scene ${scene}: ${SCENES[scene - 1][2]}`;
   history.replaceState(null, '', '#s' + scene);
 }
-function go(n) { scene = n; st = { ...SCENES[n - 1][1] }; render(); }
+function go(n) { scene = n; st = { ...BASE, ...SCENES[n - 1][1] }; render(); }
 SCENES.forEach((s, i) => { const b = document.createElement('span'); b.className = 'btn sm'; b.textContent = s[0]; b.onclick = () => go(i + 1); $('scenes').appendChild(b); $('scenes').append(' '); });
 /* a popover closes on a click outside it (ruled 2026-10-26, every popover) */
 document.addEventListener('click', e => { if (st.open && !e.target.closest('#bgw, #scenes')) { st.open = false; render(); } });
-const h = location.hash.match(/^#s([1-4])$/);
+const h = location.hash.match(/^#s([1-8])$/);
 go(h ? +h[1] : 1);
 </script>
 </body>

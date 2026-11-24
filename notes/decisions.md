@@ -286,6 +286,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-23 — moving a component by taps and by keyboard drawn in `ui-29` and ruled as drawn: Place and Move buttons, the picked-up look, every landing place a strip, the arrow keys running on into the next view; the buttons on a finger or pen tap at any width, never on a mouse click
 - 2026-11-23 (second) — the data type's form drawn in `ui-30` and ruled as drawn, gone through in ten things: a panel beside the card with Save and Cancel; the corner × closes and Delete is a button; a check at Save for a removed field that a list names; the engine's trial run extended to a changed item
 - 2026-11-23 (third) — where a person chooses the page's background drawn in `ui-31` and ruled as drawn, gone through in six things: a Background button in the header while arranging; previewed at once, saved at Done; a color or a picture; light or dark text, the wizard's pick, the person's to switch; a picture saved in the person's repo with a standing line saying so; a new page starts on cream; two sentences for a picture that cannot be read or saved, nothing saved at Done when it fails
+- 2026-11-23 (fourth) — a Done that cannot save while arranging, drawn in `ui-31` scenes 5 to 8 and ruled as drawn: nothing saved and arranging stays open whatever the cause; a banner with the reason and one button, "Stop without saving"; the same banner for the network gone and for a picture not saved; no retry by itself; no rule for a page rearranged elsewhere
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11169,3 +11170,46 @@ any other reason, such as the network gone.
   entry on the data-side list now names the color or picture, the picture's file in the
   repo and the text's light or dark — done 2026-11-23.
 - `README.md`: the next action — done 2026-11-23.
+
+## 2026-11-23 (fourth) — a Done that cannot save while arranging: one banner whatever the cause, with "Stop without saving"
+
+The third entry of the day left one thing unruled: what happens when a person arranging
+their page presses Done and the save fails for a reason other than the picture. The user
+ruled it the same day. The first proposal gave the person Done to retry and the question
+asked on leaving; the user pointed out that every path either stayed on the page or tried
+the failing save again, and that the one way out took two presses and went somewhere else.
+"Stop without saving" was proposed in answer, drawn in `mockups/ui-31-page-background.html`
+as scenes 5 to 8, and the scenes were ruled as drawn with "yes, they stand as drawn".
+
+Ruled:
+
+1. Whatever the cause, a Done that cannot save saves nothing, and arrange mode stays open
+   with every change in hand.
+2. The banner of § 1 item 21 comes up under the header in the warning color: "Your changes
+   couldn't be saved. Press Done to try again.", the reason as returned after it in small
+   text, and one button right after the text, "Stop without saving".
+3. The network gone: the same banner, its reason "Can't reach the server.", in place of
+   § 1 item 13's banner with Try now, since Done is the retry here and a banner carries at
+   most one button.
+4. The picture not saved: this banner as well, the user's ruling in words, "when the cause
+   is the picture, that case should show this banner as well". The panel still opens on
+   its own sentence, as the third entry rules.
+5. "Stop without saving" drops the changes in hand, leaves arrange mode and shows the page
+   as last saved. It asks nothing first. It is shown only in this banner.
+6. Nothing retries by itself, the network coming back included, since a save also leaves
+   arrange mode. Leaving another way while the save still fails asks the question of § 7
+   item 6 point 5, and a "save your changes and continue" that fails keeps the person on
+   the page with the banner.
+
+Not ruled, the user's word: a page rearranged in another tab or on another device since
+this one loaded it gets no rule of its own ("I don't think we need to create a special rule
+... Ignore that.").
+
+### To apply
+
+- `mockups/ui-31-page-background.html`: scenes 5 to 8 and their notes — done 2026-11-23.
+- `builder/ui-spec.md`: § 7 item 6 point 5, the ruling; § 7 item 7 point 6, the banner in
+  the picture case and the picture not saved taken off what is not drawn; Appendix B, the
+  § 7 table's rows for items 6 and 7, the list built from the words, and the mockups
+  table's row for `ui-31` — done 2026-11-23.
+- `README.md`: the unruled finding taken off the next action — done 2026-11-23.
