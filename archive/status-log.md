@@ -56,6 +56,22 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-24 — the first tasks drafted, task 08 run, ids and widgets ruled, the generator spec opened
+
+Tasks 08 to 15 were drafted by the task-preparer from `builder/ui-spec.md` § 5 items 5 and
+10; it left eight questions. Task 08 (the validity rules and the name rule in the schema and
+the flow) ran and passed on the first attempt with two reservations, queued as DQ-72 and
+DQ-73, and was merged. Question 1 was ruled: the engine makes every new item's id, the
+kind's letters and one more than the highest number in use, counting ids and references; a
+supplied id already in use is refused; the group made by combining two components is
+numbered like the rest. Written into § 3 item 8, the schema and the flow; task 12 redrafted
+for every kind. Out of that, the unused widgets list was removed from the schema, a shared
+definition for several components noted on roadmap E, and task 16 drafted for the engine.
+The generator spec was opened in `builder/generator-spec.md` with a twelve-item scope list,
+no item discussed. The secret scan before going public became a to-do. Details:
+`notes/decisions.md`, 2026-11-24 and (second) and (third). Next: DQ-72 and DQ-73, then
+questions 2 to 8, then the generator's item 1.
+
 ### 2026-11-23 (fifth) — a Done that cannot save while arranging ruled; the "Where we are" paragraph rewritten
 
 Two things. First, the finding the day's earlier session left unruled: what happens when a

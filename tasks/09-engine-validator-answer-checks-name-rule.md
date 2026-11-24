@@ -99,3 +99,10 @@ Do not build the call that takes a whole document, deletion, the saved record's 
 anything else of `builder/ui-spec.md` § 3 items 3, 5, 6, 7 or 9. Do not add a dependency.
 Do not edit `package.json`, `tsconfig.json`, or anything in `../appspec-design` or
 `../atproto-app-builder`.
+
+One thing is not ruled, and this draft is not to be marked ready until the user has answered
+it: whether this is one task or a chain of three. `builder/ui-spec.md` § 5 item 10 point 2
+makes each piece one engine task, so the validator, the answer checks for every template,
+refusals as records, the name rule and the carried functions are all here, guessed at four
+hours. DQ-72 and DQ-73 (`notes/decisions-queue.md`) also come first: both change which rules
+the validator holds.

@@ -136,7 +136,7 @@ guided/incremental rebuild process; C4 is about getting a working implementation
 (the browser UI) is being specified with the user in `builder/ui-spec.md` (begun 2026-09-12);
 tasks are drafted from its settled sections only.
 
-**Tasks:** `tasks/08-validity-and-name-rule-in-the-documents.md` (draft), `tasks/09-engine-validator-answer-checks-name-rule.md` (draft), `tasks/10-holes-in-the-schema.md` (draft), `tasks/11-engine-holes-as-records.md` (draft), `tasks/12-engine-gives-a-new-answer-its-id.md` (draft), `tasks/13-ui-setup.md` (draft), `tasks/14-browser-session-over-the-engine.md` (draft), `tasks/15-first-path-three-questions-to-an-answer-card.md` (draft)
+**Tasks:** `archive/tasks/08-validity-and-name-rule-in-the-documents.md` (done), `tasks/09-engine-validator-answer-checks-name-rule.md` (draft), `tasks/10-holes-in-the-schema.md` (draft), `tasks/11-engine-holes-as-records.md` (draft), `tasks/12-engine-gives-a-new-answer-its-id.md` (draft), `tasks/13-ui-setup.md` (draft), `tasks/14-browser-session-over-the-engine.md` (draft), `tasks/15-first-path-three-questions-to-an-answer-card.md` (draft)
 
 **What the flow, the schema and the engine must gain from § 3's rulings** (opened 2026-11-07;
 worked in the order § 5 item 10 rules: items 8 and 2 before the first path, each other item

@@ -288,6 +288,9 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-23 (third) — where a person chooses the page's background drawn in `ui-31` and ruled as drawn, gone through in six things: a Background button in the header while arranging; previewed at once, saved at Done; a color or a picture; light or dark text, the wizard's pick, the person's to switch; a picture saved in the person's repo with a standing line saying so; a new page starts on cream; two sentences for a picture that cannot be read or saved, nothing saved at Done when it fails
 - 2026-11-23 (fourth) — a Done that cannot save while arranging, drawn in `ui-31` scenes 5 to 8 and ruled as drawn: nothing saved and arranging stays open whatever the cause; a banner with the reason and one button, "Stop without saving"; the same banner for the network gone and for a picture not saved; no retry by itself; no rule for a page rearranged elsewhere
 - 2026-11-23 (fifth) — the spec's "Where we are" paragraph rewritten to an eight-item checklist the user accepted as drafted: all sections settled, one drawing owed, tasks next, no day-to-day status
+- 2026-11-24 — the generator spec opened in `builder/generator-spec.md` with a twelve-item scope list, accepted as drafted
+- 2026-11-24 (second) — the engine makes every new item's id: the kind's letters and one more than the highest number in use, counting ids and references; a supplied id already in use is refused; the combined group numbered like the rest
+- 2026-11-24 (third) — the unused widgets list removed from the schema; one definition shared by several components noted on roadmap E
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 

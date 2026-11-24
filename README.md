@@ -10,17 +10,20 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-23._
+_Updated 2026-11-24._
 
-**Next action:** the user picks between
-roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). One drawing Appendix B of
-`builder/ui-spec.md` still owes, the panes in rows and columns, waits on roadmap C9. The flow doc and
-schema lag § 3's rulings by design (roadmap C4's data-side list).
+**Next action:** *Needs your eye* in `tasks/README.md` first: two lines from task 08,
+queued as DQ-72 and DQ-73 (`notes/decisions-queue.md`); tasks 09 and 10 wait on both. Then the
+questions task drafting left, each at the foot of the draft it holds up (tasks 09, 10, 13
+and 15). Tasks 09 to 16 are drafts; 16 has no open question.
+Beside these, the generator spec (`builder/generator-spec.md`, roadmap C12): item 1 next. One drawing Appendix B of `builder/ui-spec.md` still owes, the panes in
+rows and columns, waits on roadmap C9. The flow doc and schema lag § 3's rulings by design
+(roadmap C4's data-side list).
 
-It waits on the user; nothing else blocks it: the decisions queue, *Needs your eye* and *To look at*
-(`tasks/README.md`) are empty; no task is `walled`; no branch waits. Before the repo
+It waits on the user. *To look at* is empty; no task is `walled`; no
+branch waits. Uncommitted: this wrap-up's edits. Before the repo
 goes public, about 2026-11-28: a secret scan of the repo and its history, to do
-(the user asked for it 2026-11-24). Strategy ruled 2026-11-17
+(asked for 2026-11-24). Strategy ruled 2026-11-17
 (`~/.claude/plans/wizard-strategy/thread-queue.md`). Work goes on main; the user approves each commit message, then commits.
 Branches only for the task pipeline and for rule or process changes. Example-run state:
 `examples/queue.md` *Next up*.
