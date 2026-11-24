@@ -12,8 +12,7 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-23._
 
-**Next action:** the spec's stale
-"Where we are" paragraph, its checklist to be agreed first. Then the user picks between
+**Next action:** the user picks between
 roadmap C12 and drafting the first tasks (§ 5 items 5 and 10). One drawing Appendix B of
 `builder/ui-spec.md` still owes, the panes in rows and columns, waits on roadmap C9. The flow doc and
 schema lag § 3's rulings by design (roadmap C4's data-side list).

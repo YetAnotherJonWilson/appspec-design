@@ -4,12 +4,12 @@ _Started 2026-09-12. Written with the user over several sessions, one topic at a
 any task is drafted from it. The task pipeline (`.claude/workflows/run-task.js`) takes over
 only once a section is **settled**; nothing here is a task yet._
 
-**Where we are:** every topic has a scope list, accepted as drafted 2026-09-19 (§ 7's on
-2026-09-23). § 1 is settled (2026-09-26): its twenty-one items are current-state statements,
-every one ruled, and Appendix B says where each is drawn. § 7 is settled the same way
-(2026-10-30): its nineteen items ruled and drawn. Work order now: §§ 2 to 5, in order. The
-round-by-round history lives in `notes/decisions.md`. A topic closes only when its list is
-checked off and the user says so.
+**Where we are:** every section, §§ 1 to 7 and both appendices, is settled; each heading
+carries its dates. One drawing is still owed: the personal page's panes laid out in rows and
+columns (§ 7 item 3 point 5), which waits on roadmap C9. Next, tasks are drafted from the
+spec as § 5 sets out; none exists yet. What is being worked on now is in `README.md`'s
+Current status. The round-by-round history lives in `notes/decisions.md`. A section that is
+reopened or added closes only when its list is checked off and the user says so.
 
 Each section carries a status: `not started` · `in progress` · `settled`. Settled points are
 written as plain statements; open points are written as questions.

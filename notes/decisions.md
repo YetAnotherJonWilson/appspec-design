@@ -287,6 +287,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-23 (second) — the data type's form drawn in `ui-30` and ruled as drawn, gone through in ten things: a panel beside the card with Save and Cancel; the corner × closes and Delete is a button; a check at Save for a removed field that a list names; the engine's trial run extended to a changed item
 - 2026-11-23 (third) — where a person chooses the page's background drawn in `ui-31` and ruled as drawn, gone through in six things: a Background button in the header while arranging; previewed at once, saved at Done; a color or a picture; light or dark text, the wizard's pick, the person's to switch; a picture saved in the person's repo with a standing line saying so; a new page starts on cream; two sentences for a picture that cannot be read or saved, nothing saved at Done when it fails
 - 2026-11-23 (fourth) — a Done that cannot save while arranging, drawn in `ui-31` scenes 5 to 8 and ruled as drawn: nothing saved and arranging stays open whatever the cause; a banner with the reason and one button, "Stop without saving"; the same banner for the network gone and for a picture not saved; no retry by itself; no rule for a page rearranged elsewhere
+- 2026-11-23 (fifth) — the spec's "Where we are" paragraph rewritten to an eight-item checklist the user accepted as drafted: all sections settled, one drawing owed, tasks next, no day-to-day status
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11213,3 +11214,29 @@ this one loaded it gets no rule of its own ("I don't think we need to create a s
   § 7 table's rows for items 6 and 7, the list built from the words, and the mockups
   table's row for `ui-31` — done 2026-11-23.
 - `README.md`: the unruled finding taken off the next action — done 2026-11-23.
+
+## 2026-11-23 (fifth) — the spec's "Where we are" paragraph rewritten to an agreed checklist
+
+The paragraph at the top of `builder/ui-spec.md` still said "Work order now: §§ 2 to 5",
+written when only §§ 1 and 7 were settled. A checklist was drafted, amended once in
+discussion, and accepted as drafted by the user; the paragraph was rewritten to it.
+
+The checklist, every item met:
+
+1. It says every section, §§ 1 to 7 and both appendices, is settled, and leaves the dates
+   and item counts to the headings.
+2. The line "Work order now: §§ 2 to 5, in order" goes.
+3. It names the one drawing still owed: the personal page's panes in rows and columns,
+   waiting on roadmap C9.
+4. It says tasks are drafted next as § 5 sets out and that none exists yet; the intro line
+   above it, "nothing here is a task yet", was read and still holds.
+5. It keeps the pointer to `notes/decisions.md` for history.
+6. It keeps the rule that a section closes only when its list is checked off and the user
+   says so, reworded for a section reopened or added.
+7. It carries no day-to-day status and points to `README.md`'s Current status for it.
+8. No other file needed the same fix; `builder/README.md` was read and stands.
+
+### To apply
+
+- `builder/ui-spec.md`: the paragraph — done 2026-11-23.
+- `README.md`: the next action — done 2026-11-23.
