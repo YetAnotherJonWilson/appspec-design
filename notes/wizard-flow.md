@@ -201,6 +201,11 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   the inherited wizard asks it up front) and an optional one-line description, setting `app.name` /
   `app.description?`; `app.author` is derived from the signed-in identity, never asked. Closes the
   audit gap (no step authored the `app{}` object).
+- **Name already in use** (`builder/ui-spec.md` § 3 item 8, 2026-11-08): under the schema's name
+  rule (`schema/v0.md` § Validity, "The name rule") the app name is a kind of its own, and § 3
+  item 8 names nothing an app's name is compared with, so this step compares it with nothing.
+  It refuses only a name that folds to nothing, and the sentence shows under the box: "A name
+  needs at least one letter or digit." *(draft sentence)*
 - **Queues:** T2 with archetype-tuned prompt phrasing.
 
 ### T2 — Capture a free-text intent  *(extrapolated; required to produce Answer nodes)*
@@ -363,6 +368,13 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   consulted lexicon's record-key scheme (finding 15, 2026-07-27) — and where the records come
   from is the read's own declaration at the loop's end (the whose-records follow-up below); no
   type-level question follows. A `skip for now` writes nothing (session ledger).
+- **Proposed name** (`builder/ui-spec.md` § 3 item 8, 2026-11-08): when the adopted lexicon's
+  last name segment is the same as an existing data type's name (the name rule,
+  `schema/v0.md` § Validity), the card's pre-filled name is the second-to-last segment and the
+  last, as words ("feed post"), which the person may change. If that name is in use too, T8's
+  name-already-in-use sentence shows under the box. No other type is renamed. Adopting a
+  lexicon the app has already adopted is refused, with a sentence naming the data type that
+  has it: "This app already uses that data type, as “<type name>”." *(draft sentence)*
 - **Whose-records follow-up (reads refactor, 2026-09-01 — re-shapes finding 13's read-serving
   follow-up):** asked for EVERY read, once, on the answer that concludes the attach loop (the
   `nothing else` decline — once per read, not per attach, DQ-64; a `skip for now` defers this
@@ -408,6 +420,11 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   `free-text` for the name itself.
 - **Mutation:** sets the type's name. Creates the DataType node and writes the routing
   requirement's `dataTypeIds` edge (finding 9, 2026-07-22).
+- **Name already in use** (`builder/ui-spec.md` § 3 item 8, 2026-11-08): the name is compared,
+  under the schema's name rule (`schema/v0.md` § Validity, "The name rule"), with the names of
+  the app's data types, new and adopted together. A name already in use is refused, and the
+  sentence shows under the box: "Another data type is already called “<name>”. Choose a
+  different name." *(draft sentence)*
 - **Queues:** T9.
 
 ### T9 — Add a field  *(extrapolated for the slot; field-type list and the reference framing are grounded — verbatim in decisions.md; enum branch grounded — decisions.md 2026-05-30 / DQ-10; `list-of-reference` and the self-reference entries — DQ-71, 2026-09-03)*
@@ -440,6 +457,12 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   typed edge to that DataType. If `enum` is chosen, sub-flows into T9-enum; if
   `file / media`, into **T9-media**; if `a list of …`, into **T9-object**; if
   `a reference to an external catalog`, into **T9-external-id**.
+- **Name already in use** (`builder/ui-spec.md` § 3 item 8, 2026-11-08): the field name is
+  compared, under the schema's name rule (`schema/v0.md` § Validity, "The name rule"), with the
+  names of the other fields of the one data type. A name already in use is refused, and the
+  sentence shows under the box: "This data type already has a field called “<name>”." Enum
+  values keep exact match: two values are the same only when spelled the same. *(draft
+  sentence)*
 - **Queues:** T9 again (offer another field), T9-enum / T9-media / T9-object / T9-external-id
   (per the chosen branch), or exit sub-flow.
 - **Existing-lexicon (DQ-19, 2026-06-04):** T9 is **skipped/deferred** when the data type's
@@ -794,6 +817,11 @@ drill-down detail views, as a side effect).
   on **several** views (`card:component-reuse` — #7's `c-header`, #10's `c-profile-display`). A view
   entry may carry **`inputs: [{ name, type, startsFrom? }]`** — the view's own typed inputs, with the
   same checks as a read's (DQ-69 + DQ-70, 2026-09-04); no example declares one yet.
+- **Name already in use** (`builder/ui-spec.md` § 3 item 8, 2026-11-08): a view's name is
+  compared, under the schema's name rule (`schema/v0.md` § Validity, "The name rule"), with the
+  names of the app's other views. A name already in use is refused, and the sentence shows
+  under the box: "Another view is already called “<name>”. Choose a different name." *(draft
+  sentence)*
 - **Response mode:** `closed-choice` (keep the one-view default / split) → `free-text` (view name) +
   `select-from-prior` (placement).
 - **Mutation:** creates/updates `views[]` (`id`, `name`, ordered `componentIds`).
