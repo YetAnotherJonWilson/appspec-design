@@ -19,8 +19,8 @@ schema lag § 3's rulings by design (roadmap C4's data-side list).
 
 It waits on the user; nothing else blocks it: the decisions queue, *Needs your eye* and *To look at*
 (`tasks/README.md`) are empty; no task is `walled`; no branch waits. Before the repo
-goes public, about 2026-11-28: a secret scan of the repo and its history, offered, not yet
-asked for. Strategy ruled 2026-11-17
+goes public, about 2026-11-28: a secret scan of the repo and its history, to do
+(the user asked for it 2026-11-24). Strategy ruled 2026-11-17
 (`~/.claude/plans/wizard-strategy/thread-queue.md`). Work goes on main; the user approves each commit message, then commits.
 Branches only for the task pipeline and for rule or process changes. Example-run state:
 `examples/queue.md` *Next up*.
