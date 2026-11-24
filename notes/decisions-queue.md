@@ -35,7 +35,7 @@ _Empty (2026-09-04) — DQ-69 and DQ-70 were ruled together and promoted; the ne
 
 - **Raised by:** task 08 (the worker's reservation) — 2026-11-24
 - **Status:** queued
-- **Maps to:** a new question. Source: `tasks/08-validity-and-name-rule-in-the-documents.md`; `schema/v0.md` § Validity, "The working document", rules 21 and 28 (lines 1200 and 1213 on branch `task/08`); `builder/ui-spec.md` § 3 item 8.
+- **Maps to:** a new question. Source: `tasks/08-validity-and-name-rule-in-the-documents.md`; `schema/v0.md` § Validity, "The working document", rules 20 and 27 (lines 1200 and 1213 on branch `task/08`); `builder/ui-spec.md` § 3 item 8.
 - **What the run hit:** task 08 collected the rules `## Shape` states into one numbered list that a document must pass while it is being worked on. Two of them are unmet for a stretch of every ordinary interview. A component "carries exactly one of the three" realizations (`componentType`, `inlayComponentRef`, `contentNodes`), yet a component is formed at T15 and gets its realization at T12, so it has none in between. A data type's `mergeIdentity` is "required iff" the app writes the type and a read draws it from beyond the person's own repo, yet it is set at T14, after that read is declared; `## Shape` itself says "Emission refuses a document whose written, client-merged type has none", and the engine reports the missing value as an unfinished item today. The worker left both in the working list, worded as `## Shape` words them.
 - **Options:**
   - Keep both in the working list as written. Costs: the check of the whole document (the validator, task 09), run after every answer, would refuse the document between T15 and T12 and between the read's declaration and T14, unless the engine treats those rules specially.

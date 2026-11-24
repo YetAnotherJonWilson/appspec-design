@@ -71,7 +71,7 @@ summarizer (lowest risk — purely additive, reads only).
 
 The example slate so far was **coverage-driven**: each app was designed to force a known gap.
 That method is essentially spent — the axes are covered and even the unexercised-schema tail
-(procedure `output`, `widgets[]`) is small. The next phase inverts the direction: take the
+(procedure `output`) is small. The next phase inverts the direction: take the
 user's **long-standing list of real app ideas** (accumulated over years, outside this repo) and
 run them through the system as found, to:
 
@@ -715,12 +715,20 @@ data).
 ## E. Small known gaps — pointer
 
 The residual one-off items are already tracked in `examples/queue.md` (*Next up*: the optional
-accordion tick, dormant `widgets[]`, procedure `output`, the DQ-7 curated-promotion pathway).
+accordion tick, procedure `output`, the DQ-7 curated-promotion pathway).
 They stay tracked there; listed here only so this file's picture of "what's left" is complete.
 One more, noted 2026-09-05 at the typed-inputs propagation: a **free-text value cannot be a typed
 input** (DQ-69 point 8), so a search term that must change what a read *fetches* (a server-side
 search across the network) has no expression; a search that narrows what a component already holds
 is rendering and keeps the bare `parameterizes` edge. Unforced — waits for an app that needs it.
+Another, noted 2026-11-24: **one definition, several
+components**. A component can already sit on several views, which is one component shown in
+several places. What has no expression is two separate `open` components sharing one
+description, each with its own requirements and data, say two timers; today each carries its
+own copy of the words. A way to do it: an optional pointer on an `open` component to another
+whose description it takes. It belongs with the save-for-reuse library the schema's
+Terminology note names, and changes what the generator does for open components. Unforced —
+waits for an app that needs it.
 
 ## F. The reads refactor — implementation trial — `active` (ratified 2026-09-01; trial reported 2026-09-02; **GO ruled 2026-09-03**, DQ-71 landed on the branch)
 

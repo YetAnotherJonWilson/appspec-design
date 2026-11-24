@@ -91,7 +91,7 @@ what nobody has settled.
 
 The description of the app. Node arrays: answers (the person's own sentences), requirements,
 data types, reads (what a screen fetches and from whose records), methods (a dormant door for
-procedures), widgets, components, views. The chain runs Answer → Requirement → Data or Read →
+procedures), components, views. The chain runs Answer → Requirement → Data or Read →
 Component → View; a component is the join node that binds requirements to data and carries
 exactly one way of being drawn. Reads declare what they return, whose repos they draw from, and
 who answers them, never their logic. Reads, components, and views can declare **typed inputs**,
@@ -105,7 +105,7 @@ named parameters like props, each with an optional starting value and an optiona
 - **Built:** `src/types/appspec.ts` transcribes the schema; 18 frozen example documents as
   fixtures.
 - **Open:** the validator (the schema's prose constraints are a checklist in a file header,
-  not code). Dormant doors: procedures (OQ10), `widgets[]`, scope-grammar widenings (OQ9), a
+  not code). Dormant doors: procedures (OQ10), scope-grammar widenings (OQ9), a
   free-text value as an input (roadmap E). Editing doors not yet shaped: splitting a group,
   revising a view, editing or removing a field, changing or retiring a read.
 
@@ -390,7 +390,7 @@ unstarted parts of the product and none has an item.
 
 ## 8. Open items (collected)
 
-- 4.1: validator; procedures; widgets; scope-grammar widenings; free-text inputs; the editing
+- 4.1: validator; procedures; scope-grammar widenings; free-text inputs; the editing
   doors.
 - 4.2: the returning-person flow.
 - 4.3: payload validation in the driver.

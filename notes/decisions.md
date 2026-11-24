@@ -11282,3 +11282,34 @@ again. Rejected: the browser session making ids; a per-session counter; UUIDs.
 - `schema/v0.md` § Validity, *Ids*; `notes/wizard-flow.md` *Template structure*; `archive/wizard-flow-updates.md` — done 2026-11-24.
 - `tasks/12-engine-gives-a-new-answer-its-id.md`: redrafted for every kind, the refusal widened — done 2026-11-24 (still a draft).
 - Found while redrafting: the engine already makes the id of a combined group from its name. Ruled by the user the same day: numbered like the rest. Written into task 12, step 7.
+
+## 2026-11-24 (third) — the widgets list removed from the schema
+
+Found while giving every kind of item its id letters: no saved example has a widget, no
+template makes one, and the engine only passes the list through. The list was inherited from
+the old builder's NonDataElement and kept as a dormant door (2026-07-03, "awaits a
+NonDataElement-only forcing example"). Since 2026-05-31 an interaction that touches no data
+is a `do-ui` requirement, and example 3's timer, the case the list was kept for, is an `open`
+component. The one thing a widget had that an `open` component lacks is being defined once
+and pointed at by several components.
+
+Ruled by the user: the `widgets` list and a component's `widgetId` leave the schema. A
+component placed on several views covers reuse of one component; one definition shared by
+several components is noted on the roadmap (§ E) until an app needs it. Rejected for now:
+adding that pointer to `open` components today.
+
+Left as they stand, being records of their day: the example write-ups under `examples/apps/`,
+`tasks/checks/08.md`, `builder/transcription-notes.md`, `notes/reads-refactor.md`, and the
+earlier entries of this file.
+
+### To apply
+
+- `schema/v0.md`: the list, `widgetId`, the conventions' and rules' mentions, the name rule's
+  and *Ids*' entries; rules 18 to 84 renumbered 17 to 83 — done 2026-11-24.
+- `notes/decisions-queue.md` DQ-72: its two rule numbers, now 20 and 27 — done 2026-11-24.
+- `builder/ui-spec.md` § 3 item 8, the name rule's kinds — done 2026-11-24.
+- `notes/wizard-flow.md` T12; `notes/big-picture.md`; `notes/roadmap.md` §§ B and E — done 2026-11-24.
+- The engine's types and two pass-through lines: task 16, drafted.
+- `.claude/agents/wizard-interviewer.md`: "+ widget" dropped from its line on what a component
+  binds, on main at the user's direction; its summary of the old wizard's types still names
+  the widget, being true of that code — done 2026-11-24.

@@ -44,6 +44,7 @@ build step starts.
 | 13 | Set up the browser UI: an empty page in the theme, the run command and the check command | draft | none | `../appspec-wizard`: a new UI folder under `src/`, a new HTML page, new Vite and Playwright config, a new browser-tests folder, the import-check script, `package.json`, `package-lock.json`, `tsconfig.json`, `.gitignore`, `README.md` |
 | 14 | The browser session: the UI's wrapper around the engine | draft | 12, 13 | `../appspec-wizard`: new files in the UI's folder and their unit tests |
 | 15 | The first path: three questions answered, ending on an answer card | draft | 14 | `../appspec-wizard`: files in the UI's folder, the page's HTML, new browser tests |
+| 16 | Remove the unused widgets list from the engine | draft | none | `../appspec-wizard`: `src/types/appspec.ts`, two places in `src/engine/engine.ts`, one line of `src/engine/replay.ts` |
 
 ## Preparer notes
 

@@ -31,7 +31,7 @@ All paths below are relative to the `appspec-design` repo root unless absolute.
    against those before relying on a notes claim.
 2. **The linkage chain includes Component.** Account for **every** column:
    `Answer → Requirement → (Data type | dataless) → Component → View`. Component is the join
-   node that binds requirements + data + widget and carries the render; it is where
+   node that binds requirements + data and carries the render; it is where
    multiplicity lives. Do not drop it.
 
 ## Grounding — read before you run

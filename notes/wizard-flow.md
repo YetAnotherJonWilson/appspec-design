@@ -1081,7 +1081,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
     component (absent = still blocking): the completion predicate then permits the open-realization
     component (the realization-layer parallel to DQ-2 orphan answers / DQ-47 implicit requirements),
     at the cost of a not-fully-derivable render — and the judgment is computable from the document
-    alone. Common case: a `do-ui` requirement whose realization is a widget kind
+    alone. Common case: a `do-ui` requirement whose realization is an interactive element
     (timer, calculator, video-player) not yet in the closed set — e.g. #3's `c-timer`, accepted open.
   - a **reconcile-`form`** (DQ-43, 2026-06-28 — the #18 conflict resolver) — `componentType:"form"` with
     `componentConfig:{ mode:"reconcile", snapshotField:"<the record-snapshot field>" }`. Binds the
@@ -1132,7 +1132,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
   view's `componentIds` (the composite represents it — T20 note) but stays first-class in `components[]`;
   sitting in a slot counts as placement for T19's gate. **Linkage:** the composite binds only its own
   requirement (T15 note). A supplied slot value is a **contract fill** — distinct in kind from DQ-46's
-  freestanding content; the dormant `widgets[]` question stays unopened (adjacency noted only).
+  freestanding content.
 - **inputs (DQ-69 + DQ-70, 2026-09-04):** a component may declare its own typed inputs here, with its
   realization — `inputs: [{ name, type, startsFrom? }]`, the same three types and the same starting-source
   checks as a read's (T16), on any realization but composed content. A **control's own input** may take

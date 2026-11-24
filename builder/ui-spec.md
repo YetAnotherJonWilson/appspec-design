@@ -1621,7 +1621,7 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    code symbol, and they would collide there unseen from the map. The spelling typed is kept as
    the label; a name that folds to nothing is refused. The rule holds within one kind and never
    across kinds, as the forms list says: the app name; data types, new and adopted together;
-   fields within one data type; views; components; widgets; reads that carry a name. Enum
+   fields within one data type; views; components; reads that carry a name. Enum
    values and input names keep their exact-match distinctness, being values and code names
    rather than labels. Adopting the same published lexicon twice is refused, the sentence
    naming the type that has it. The engine exports the rule as one pure function: the card
