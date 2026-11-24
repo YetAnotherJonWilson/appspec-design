@@ -1,6 +1,6 @@
 # Task 08 — Write the validity rules and the name rule into the schema and the flow
 
-Status: ready 2026-11-24, by the user
+Status: done 2026-11-24 (with reservations)
 Serves: roadmap C4, big-picture parts 4.1 "The AppSpec document (the schema)", 4.2 "The dialog flow (the templates)" and 4.11 "Validation and completeness"
 
 ## Work
@@ -75,7 +75,7 @@ rules is reference; the checklist covers it. The user merges this task because i
 `notes/wizard-flow.md`.
 
 ## Cost
-Estimated: 30 minutes, 250k tokens.   Actual: —
+Estimated: 30 minutes, 250k tokens.   Actual: 25 minutes, 266k tokens (all three agents).
 
 ## Done check
 A checklist at `tasks/checks/08.md`, each line yes or no:
