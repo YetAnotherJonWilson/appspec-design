@@ -104,5 +104,5 @@ One thing is not ruled, and this draft is not to be marked ready until the user 
 it: whether this is one task or a chain of three. `builder/ui-spec.md` § 5 item 10 point 2
 makes each piece one engine task, so the validator, the answer checks for every template,
 refusals as records, the name rule and the carried functions are all here, guessed at four
-hours. DQ-72 and DQ-73 (`notes/decisions-queue.md`) also come first: both change which rules
-the validator holds.
+hours. DQ-73 (`notes/decisions-queue.md`) also comes first: it changes which rules the
+validator holds.

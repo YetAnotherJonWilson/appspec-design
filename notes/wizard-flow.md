@@ -920,6 +920,8 @@ Draws the **`parameterizes`** edge — a component's output supplies a parameter
     Data-determined; the master-detail edge, **view-level structure** on the component. A detail view
     minted here is reached by the `parameterizes` edge, so it is **not top-level** for T10's purposes
     (DQ-66): it neither counts toward the navigation trigger nor enters the default menu proposal.
+    The edge to a view is always the bare id, whatever inputs the view declares (2026-11-24): it
+    carries the selected record and names no input.
 - **Species B — do-ui input → read component (in-place).**
   - **Trigger:** a `do-ui` input component and the **read it drives** were realized as **separate**
     components (T15 chose two, not one integrated component — the consumer-cardinality criterion).
@@ -947,6 +949,12 @@ Draws the **`parameterizes`** edge — a component's output supplies a parameter
     generator reads the saved record's field, which is the input's *starting* source, not the
     form). A source that declares its own typed inputs must hold one of the same type as the input
     it fills (#25's picker: one value of `Resource.division`, filling the feed's `division`).
+- **Asked again when the target gains an input (2026-11-24).** A bare edge may come to point at a
+  component that declares an input: the read's question was revisited and added one (T16), or the
+  component's own inputs were declared after the edge was drawn (T12). The answer that adds the
+  input is accepted. Species B's question is then asked again for that edge's source, and its
+  answer must name the input the edge fills. Until it is answered the bare edge is a hole of the
+  finished AppSpec (`schema/v0.md` § Validity).
 - **Both species:** the target id resolves by namespace (a view vs. a component), and that determines
   whether the edge navigates — not stored separately. The edge is **not a requirement, not chrome**.
   Species B replaces the former "app-level wiring, no schema edge" disposition (DQ-20b), now superseded

@@ -177,6 +177,12 @@ ahead of the build step that first uses it, the documents before the engine each
   already appears as an id or a reference. The schema states the rule and the letters of each
   kind; the flow doc says once, under *Template structure*, that a new item's id may be left
   out. The documents are done (2026-11-24); task 12 drafts the engine half for every kind.
+- § 3 item 8, the DQ-72 amendment (2026-11-24): the validator leaves out what is only missing;
+  the engine reports four more holes, a component with no realization, an `enum` field with no
+  values, an `object-list` field with no fields, and a bare `parameterizes` edge whose target
+  component declares an input (tasks 10 and 11, drafts); and it asks the edge's question
+  again when a read's revisit or a component's own inputs give the target an input (no task
+  drafted yet). The documents are done (2026-11-24).
 - § 3 item 9 (2026-11-08): the environment switch loses its three production overrides, every
   value derived from the page's origin, and its carried test its override cases; the page
   routes the root, `/build`, `/build/<key>` and `/@handle`, the worker's fallback handing it

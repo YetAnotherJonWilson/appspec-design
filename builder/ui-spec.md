@@ -1656,6 +1656,14 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    to make its own; a counter kept only while the page is open, which starts again on reopen;
    UUIDs, which give two sessions with the same answers different documents. Data side, listed
    at roadmap C4.
+   Amended 2026-11-24 (DQ-72). _Missing and wrong._ The validator refuses what is wrong and
+   lets through what is only missing; whatever it lets through is a hole (item 2), so emit's
+   bar still catches it. A person is never refused because a question still to come has not
+   yet filled a required slot. Four holes join the four the engine reports: a component with
+   no realization, an `enum` field with no values, an `object-list` field with no fields, and
+   a bare `parameterizes` edge whose target component declares an input. For the last the
+   engine asks the edge's question again when the target gains the input. The validator
+   refuses a component with more than one realization. Data side, listed at roadmap C4.
 9. Hosting and deployment of the wizard itself. Data side of § 2 item 9 (2026-11-03): the
    builder's own address and what the browser's back does from the builder, § 7 ruling the
    page's and viewer mode's addresses only; a workable default is one address per open app,

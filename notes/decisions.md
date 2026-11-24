@@ -291,6 +291,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-24 — the generator spec opened in `builder/generator-spec.md` with a twelve-item scope list, accepted as drafted
 - 2026-11-24 (second) — the engine makes every new item's id: the kind's letters and one more than the highest number in use, counting ids and references; a supplied id already in use is refused; the combined group numbered like the rest
 - 2026-11-24 (third) — the unused widgets list removed from the schema; one definition shared by several components noted on roadmap E
+- 2026-11-24 (fourth) — DQ-72: the check after each answer refuses what is wrong, what is missing waits as a hole; four more holes; the edge question asked again when its target gains an input
+- 2026-11-24 (fifth) — a list's edge to a page is always the bare id and names no input; a page with two inputs of the list's record type is a noted gap
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11316,3 +11318,82 @@ earlier entries of this file.
 - `.claude/agents/wizard-interviewer.md`: "+ widget" dropped from its line on what a component
   binds, on main at the user's direction; its summary of the old wizard's types still names
   the widget, being true of that code — done 2026-11-24.
+
+## 2026-11-24 (fourth) — DQ-72: what is missing waits, what is wrong is refused
+
+Task 08 gathered every rule `## Shape` states into one list a document must pass after each
+answer. Two of them are unmet for a stretch of every ordinary interview: a component has no
+realization between the question that forms it (T15) and the one that sets it (T12), and a
+written type read from beyond the person's own repo has no `mergeIdentity` until T14. Checking
+the other conditional rules against the question order found two more of the kind, an `enum`
+field's `values` and an `object-list` field's `fields`, each an empty list until the next
+question fills it, and one of another kind: a bare `parameterizes` edge can be left pointing at
+a component that later gains an input, with no question to put it right.
+
+Ruled by the user, as five principles and what follows from them.
+
+1. A person is not blocked from continuing because the order of the questions leaves a
+   required item unfilled while a question that fills it is still to come.
+2. The check of the whole document is there to catch a broken rule that the questions still
+   to come will not catch.
+3. Whatever that check lets through is a hole, so nothing reaches generation between the two
+   lists.
+4. What is missing can wait; what is wrong cannot. A missing value is a hole; a value that
+   breaks a rule is refused when it is written.
+5. A rule may wait only where a question is pending that will meet it. Where none is, the
+   engine refuses the answer or asks such a question.
+
+What follows:
+
+- `mergeIdentity`: a hole, as the engine already reports it; it leaves the working list.
+- A component's realization: more than one is refused by the working check; none is a hole,
+  a new one.
+- An `enum` field with no values and an `object-list` field with no fields pass the working
+  check and are holes, two new ones. Until now only the pending question stood in the way, so
+  a document applied whole from the advanced panel could be generated with an empty list.
+- A bare `parameterizes` edge whose target component declares an input: the answer that adds
+  the input is accepted, the edge's question (T11, the input-to-read form) is asked again for
+  that edge, and until it is answered the edge is a hole, a new one. Rejected: refusing the
+  answer that adds the input, against principle 1.
+
+A page that declares inputs and is opened from a list was left for its own ruling, the next
+entry.
+
+### To apply
+
+- `schema/v0.md` § Validity, *The working document*: the `mergeIdentity` rule out, the
+  realization rule "at most one", the edge rule's required half out, the list of what the
+  check does not require; rules 21 to 83 renumbered 20 to 82 — done 2026-11-24.
+- `notes/wizard-flow.md` T11; `archive/wizard-flow-updates.md` — done 2026-11-24.
+- `builder/ui-spec.md` § 3 item 8: the amendment — done 2026-11-24.
+- `notes/roadmap.md` § C4, the engine list — done 2026-11-24.
+- `tasks/10-holes-in-the-schema.md` and `tasks/11-engine-holes-as-records.md`: eight holes
+  in place of four; `tasks/09-engine-validator-answer-checks-name-rule.md`: DQ-72 no longer
+  awaited — done 2026-11-24 (all three still drafts).
+- `notes/decisions-queue.md`: DQ-72 moved to `archive/decisions-queue-resolved.md`;
+  `tasks/README.md` *Needs your eye*: its line deleted — done 2026-11-24.
+- The engine asking the edge question again: no task drafted yet.
+
+## 2026-11-24 (fifth) — a list's edge to a page names no input
+
+Left open by the entry above: must a list's `parameterizes` edge to a page name an input the
+page declares, as an edge to a component must?
+
+Ruled by the user: no. The edge to a page is always the bare id. A control's edge to a
+component carries a value the person picks, and the component may declare several inputs, so
+the edge says which it fills. A list's edge to a page carries one thing, the selected record,
+as `## Shape` has it ("parameterizes it by the selected item"). A page's declared inputs are
+other values, filled by a control on the page or by a starting source (2026-09-04, points 1
+and 2). So a bare edge to a page is complete whatever the page declares: no hole, no question
+asked again.
+
+Noted gap, met by no example: a page that declares two inputs of the list's record type (a
+page comparing two recipes, `left` and `right`), where the edge cannot say which one the
+selection fills. Rejected for now: letting the edge name a page's input, a new form of the
+edge and a question with one possible answer in every example so far.
+
+### To apply
+
+- `schema/v0.md` § Validity, *The working document*: the sentence and the gap — done 2026-11-24.
+- `notes/wizard-flow.md` T11, the drill-down form; `archive/wizard-flow-updates.md` — done 2026-11-24.
+- `notes/roadmap.md` § C4 and `README.md`: the "not ruled" lines removed — done 2026-11-24.

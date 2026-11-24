@@ -12,7 +12,6 @@ finishing", Reservations). Read these before committing anything. Delete a line 
 ruled on it, decided it needs no ruling, or looked at the choice. `/wrap-up` quotes any open line here and puts it first
 in the next action; a session may end with lines open.
 
-- 08, _needs a ruling_: queued as DQ-72 in `notes/decisions-queue.md`. `## Shape` states some rules without saying when they start to hold, and the interview leaves them unmet for a while: a component has no realization between T15 and T12 ("exactly one of the three"), and a shared type has no `mergeIdentity` between its read's declaration and T14 (`## Shape` says emission refuses it). Are these rules of the working document, or of the finished one only? Options seen: keep them in the working list as written; move them to "The finished AppSpec" (task 10); keep them with a "once set" condition. Left as `## Shape` words them, in the working list. `schema/v0.md` lines 1200 and 1213, on branch `task/08`.
 - 08, _needs a ruling_ (reviewer): queued as DQ-73 in `notes/decisions-queue.md`. `## Shape` states conditions that fit none of the six kinds and appear in no numbered rule: "Max one menu per app" (`schema/v0.md` line 847), a component's `inputs` allowed "on any realization but composed content" (line 974), a data type's `origin` "meaningful ONLY on owned types" (line 232). The checklist asked for none of them. Does the check of the whole document hold conditions outside the six kinds, and which? `schema/v0.md` line 1167 onward, on branch `task/08`.
 
 ## To look at

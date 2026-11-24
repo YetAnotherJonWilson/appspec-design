@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-24 (second) — DQ-72 ruled, and a list's edge to a page
+
+DQ-72 was ruled as five principles: the check after each answer refuses what is wrong, and
+what is only missing waits as a hole while a question still to come will fill it. Checking
+the other conditional rules against the question order found the same in an `enum` field's
+values and an `object-list` field's fields, and a bare `parameterizes` edge left short when
+its target component gains an input. So `mergeIdentity` leaves the working list, a
+component's realization reads "at most one", four holes join the engine's four, and the
+edge's question is asked again when its target gains an input. Then ruled: a list's edge to a
+page is always the bare id; a page with two inputs of the list's record type is a noted gap.
+Schema rules renumbered 20 to 82; the flow, § 3 item 8 and roadmap C4 carry it; tasks 09 to
+11 redrafted, still drafts. The engine's asking again has no task yet. Details:
+`notes/decisions.md`, 2026-11-24 (fourth) and (fifth). Next: DQ-73, then the questions task
+drafting left, then the generator's item 1.
+
 ### 2026-11-24 — the first tasks drafted, task 08 run, ids and widgets ruled, the generator spec opened
 
 Tasks 08 to 15 were drafted by the task-preparer from `builder/ui-spec.md` § 5 items 5 and

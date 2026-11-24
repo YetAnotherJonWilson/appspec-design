@@ -663,3 +663,15 @@ paragraph under *Template structure*: an answer may leave a new item's id out an
 makes it; a supplied id is refused if it already appears as an id or a reference. The form is in
 `schema/v0.md` § Validity, *Ids*. **Rejected:** the browser session making ids; a per-session
 counter; UUIDs. Record: `notes/decisions.md` 2026-11-24 (second).
+
+**Update 2026-11-24 (DQ-72):** incorporated. **What forced it:** an answer that gives a component
+an input after a bare `parameterizes` edge already points at it left the edge short of the input
+it must name, with no question to put it right. **What changed:** one bullet in T11: the answer
+that adds the input is accepted, species B's question is asked again for the edge's source, and
+the bare edge is a hole until it is answered. **Rejected:** refusing the answer that adds the
+input, which blocks the person. Record: `notes/decisions.md` 2026-11-24 (fourth).
+
+**Update 2026-11-24 (a list's edge to a page):** incorporated. **What forced it:** DQ-72's ruling
+left open whether a list's edge to a page must name an input the page declares. **What changed:**
+one sentence in T11's drill-down form: the edge to a view is always the bare id. **Rejected:**
+letting the edge name a page's input. Record: `notes/decisions.md` 2026-11-24 (fifth).

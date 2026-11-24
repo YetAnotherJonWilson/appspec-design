@@ -20,10 +20,15 @@ Task 08 has added `## Validity` to `schema/v0.md`, with a one-sentence subsectio
    has no holes.
 2. Say what a hole's record holds: the path to the item or slot, and one sentence for a
    person saying what is missing.
-3. List the four holes the engine reports today, one numbered line each: the app has no
+3. List eight holes, one numbered line each. Four the engine reports today: the app has no
    name (`app`); the app has no kind (`archetype`); a data type has no `cardinality`; a data
    type the app writes and reads from beyond the person's own records has no
-   `mergeIdentity`. For each give the path, the condition in the words `## Shape` uses for
+   `mergeIdentity`. Four ruled 2026-11-24 (`notes/decisions.md`, the fourth entry of that
+   day; `### The working document` lists them as what its check does not require): a
+   component has none of `componentType`, `inlayComponentRef` and `contentNodes`; an `enum`
+   field's `values` is an empty list; an `object-list` field's nested `fields` is an empty
+   list; a bare `parameterizes` edge points at a component that declares an input, its own
+   or a bound read's. For each give the path, the condition in the words `## Shape` uses for
    that slot, and a drafted sentence for a person. The condition for the fourth is the one
    `Engine.holes` and the comment on `mergeIdentity` in `## Shape` already state; copy it,
    do not restate it differently. Write the sentences in the plain style of
@@ -37,7 +42,7 @@ nobody
 task 08
 
 ## Reading
-The four drafted sentences and the two lines above them: about 120 words.
+The eight drafted sentences and the two lines above them: about 220 words.
 
 ## Cost
 Estimated: 15 minutes, 120k tokens.   Actual: —
@@ -46,9 +51,10 @@ Estimated: 15 minutes, 120k tokens.   Actual: —
 A checklist at `tasks/checks/10.md`, each line yes or no:
 - Does `### The finished AppSpec` in `schema/v0.md` say a hole's record holds a path and a
   sentence?
-- Does it list exactly four holes, naming `app`, `archetype`, `cardinality` and
-  `mergeIdentity`?
-- Does each of the four lines give a path, a condition and a sentence, and is each sentence
+- Does it list exactly eight holes: `app`, `archetype`, `cardinality`, `mergeIdentity`, a
+  component with no realization, an `enum` field with no values, an `object-list` field with
+  no fields, and a bare `parameterizes` edge to a component that declares an input?
+- Does each of the eight lines give a path, a condition and a sentence, and is each sentence
   free of template numbers (no "T1", "T7", "T14")?
 - Does `git diff --stat` show only `schema/v0.md` changed, and only inside
   `### The finished AppSpec`?
@@ -69,5 +75,4 @@ piece. Do not change when `mergeIdentity` is required. Do not edit `### The work
 
 One thing is not ruled, and this draft is not to be marked ready until the user has answered
 it: where the rules for an unfinished document are written. No ruling names a place; this
-draft puts them in `schema/v0.md` § Validity. DQ-72 (`notes/decisions-queue.md`) also comes
-first: one of its options moves rules into the subsection this task writes.
+draft puts them in `schema/v0.md` § Validity.
