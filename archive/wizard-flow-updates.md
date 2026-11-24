@@ -656,3 +656,10 @@ is gone is left out on purpose: an empty slot is legal working state with its ow
 **Rejected:** a cascade that takes everything derived from the deleted item; a gate case for the
 empty view slot. The choices at each case may be refined when the engine's side is designed
 (Browser UI § 3 item 3); the cases are fixed. Record: `notes/decisions.md` 2026-09-24 (evening).
+
+**Update 2026-11-24 (Browser UI § 3 item 8, the ids amendment):** incorporated. **What forced it:**
+a person in the browser cannot supply an id, and the engine made none. **What changed:** one
+paragraph under *Template structure*: an answer may leave a new item's id out and the engine
+makes it; a supplied id is refused if it already appears as an id or a reference. The form is in
+`schema/v0.md` § Validity, *Ids*. **Rejected:** the browser session making ids; a per-session
+counter; UUIDs. Record: `notes/decisions.md` 2026-11-24 (second).

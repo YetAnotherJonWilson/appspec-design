@@ -1642,6 +1642,20 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    checks, refusals as records and the exported name rule; the flow doc the duplicate sentence
    at the name steps (T1, T8, T9, T20) and the proposed default at T6's already-on-network
    branch; the schema a validity section listing what the working bar holds and the name rule.
+   Amended 2026-11-24, out of drafting the first tasks. _Ids._ The engine makes the id of every
+   new item, of every kind, when the answer carries none: the letters the kind's ids start with
+   in the frozen examples (`a` for an answer, `dt` for a data type), then one more than the
+   highest number those letters carry anywhere in the snapshot, the document and the session
+   ledger both, counting an item's own id and every reference to one, a reference left by a
+   deletion among them. So a new item never takes the id a leftover reference still names,
+   in the same session or a later one, and the same answers always give the same document.
+   No id is made from a name, the group made by combining two components included, which the
+   engine named from the group's name until now. An answer may still carry an id, as the replay scripts and the
+   headless driver do; the engine refuses one that already appears in the snapshot as an id or
+   as a reference. Rejected: the browser session making ids, which leaves every later caller
+   to make its own; a counter kept only while the page is open, which starts again on reopen;
+   UUIDs, which give two sessions with the same answers different documents. Data side, listed
+   at roadmap C4.
 9. Hosting and deployment of the wizard itself. Data side of § 2 item 9 (2026-11-03): the
    builder's own address and what the browser's back does from the builder, § 7 ruling the
    page's and viewer mode's addresses only; a workable default is one address per open app,

@@ -141,6 +141,11 @@ Each template specifies:
 - **Spec mutation** — what gets added/changed in the spec graph as a result.
 - **What it queues next** — templates this invocation pushes onto the worklist.
 
+**Ids (2026-11-24).** Wherever a template's spec mutation adds an item, the answer may leave
+that item's id out and the engine makes it; an id the answer does carry is used, and refused
+if it already appears as an id or a reference. The form and the rule: `schema/v0.md`
+§ Validity, *Ids*.
+
 ## Templates
 
 Numbered for reference, not for order. Order is determined by the worklist's

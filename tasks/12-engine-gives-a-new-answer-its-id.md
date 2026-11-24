@@ -1,32 +1,46 @@
-# Task 12 — The engine gives a new answer its id
+# Task 12 — The engine makes the id of every new item
 
 Status: draft
 Serves: roadmap C4, big-picture part 4.3 "The engine"
 
 ## Work
-Background. Every item in an AppSpec has an id. In `../appspec-wizard` the engine makes none
-of them: whoever answers supplies the id inside the answer. The third question of a new
-session, "what should the app do" (the template T2, `src/templates/t2-intent.ts`), takes
-`{ id, text }`, and `Engine.answer` in `src/engine/engine.ts` reads that id to tag the
-questions that follow. The replay scripts and the headless driver supply ids this way, and
-`builder/README.md` requires that they can ("Node ids must be injectable").
-`builder/ui-spec.md` § 2 item 12 says of the new builder that "every id in the document is
-the engine's", and no ruling says the browser supplies one. The browser UI's first path
-(`builder/ui-spec.md` § 5 item 5) ends on this question, so the engine needs the piece first.
+Background. Every item in an AppSpec has an id. In `../appspec-wizard` the engine makes almost
+none of them: whoever answers supplies the id inside the answer. The replay scripts and the
+headless driver supply ids this way, and `builder/README.md` requires that they can ("Node
+ids must be injectable"). A person in the browser cannot supply one. Ruled 2026-11-24
+(`builder/ui-spec.md` § 3 item 8, the ids amendment; written out in `schema/v0.md`
+§ Validity, *Ids*, which is the source for every step below): the engine makes the id when
+the answer carries none, for every kind of item.
 
-**Not yet ruled, and this draft is not to be marked ready until the user writes it here:**
-the form of the id the engine makes for a new answer. The frozen examples in `fixtures/` use
-`a1`, `a2` and so on; that is what exists, not a ruling.
+1. One pure function in a new file under `src/engine/` makes an id. It takes the snapshot (the
+   document and the session ledger) and a kind, and returns the kind's letters followed by
+   one more than the highest number those letters carry anywhere in the snapshot, counting an
+   item's own id and every reference to one; with none, 1. The letters of each kind and what
+   counts as carrying a number are in *Ids*.
+2. Every template whose answer carries an id for an item the answer creates accepts the
+   answer without that id, and the engine makes it with the function. A quick search on
+   2026-11-24 found these, which the worker confirms by reading each template: T2 `id`;
+   T3.5 `id`; T6 `typeId` on the already-on-network choice; T8 `id`; T11 `detailViewId`;
+   T15 `componentId`; T16 `readId`; T18's four ids; T20 `viewId` and each split view's `id`;
+   T10 `componentId`. An id that names an item which already exists is not one of these and
+   stays required.
+3. Each of those templates still accepts the id when given, and uses it, as today.
+4. A given id for a new item is refused when it already appears anywhere in the snapshot, as
+   an item's id or as a reference to one. The refusal is a record in the shape task 09 gave
+   refusals, its sentence naming the id.
+5. `Engine.answer` tags the questions that follow a T2 answer with the id the answer ended up
+   with, whichever way it came.
+6. Task 09's answer checks for these templates accept a missing id for a new item and still
+   refuse one that is present and not a non-empty string.
 
-Form of the id: _to be written by the user._
-
-1. T2 accepts an answer of `{ text }` with no `id`. The engine then makes the id, in the form
-   written above, different from every id already in the document.
-2. T2 still accepts `{ id, text }` and uses the id given, as today.
-3. `Engine.answer` tags the questions that follow with the id the answer ended up with,
-   whichever way it came.
-4. Task 09's answer check for T2 accepts a missing `id` and still refuses an `id` that is
-   present and not a non-empty string, or that another item already has.
+7. The group made when two components are combined (`combineComponents` in
+   `src/engine/engine.ts`) gets its id the same way. Today the engine makes it from the
+   group's name (`c-feed-viewer`) and checks only other components' ids for a collision.
+   Ruled 2026-11-24: numbered like the rest. The event takes an optional `id`, used and
+   refused as step 4 says; without one the function makes it. The replay script of example
+   21 (`src/engine/replay-21.test.ts`) passes `id: "c-feed-viewer"` on its combine event, so
+   the frozen example is unchanged; the two expectations in `src/engine/engine.test.ts` that
+   an id comes from the name change to the numbered id.
 
 ## Needs
 nobody
@@ -38,29 +52,42 @@ task 11
 The reviewer's result line: under 50 words.
 
 ## Cost
-Estimated: 20 minutes, 200k tokens.   Actual: —
+Estimated: 60 minutes, 700k tokens.   Actual: —
 
 ## Done check
 In `../appspec-wizard`, `npm run typecheck` passes and `npm test` passes, the 18 replay tests
-among them, none edited. New tests, named for this task, check:
+among them, none edited but the one line of example 21's script that Work step 7 names. New tests, named for this task, check:
+- the function gives `a1` for an empty document; `a2` for one holding `a1`; `a6` for one
+  holding answers `a1` and `a3` and a reference to a missing `a5`; `dt1` for one whose only
+  data type is `dt-event`; `r1` for one whose only ids starting with `r` are `read1` and
+  `read2`;
+- the function counts a reference held only in the session ledger;
 - on a fresh engine with the first two questions answered, answering the third with
-  `{ text }` adds one answer whose `text` is the text given and whose `id` has the form
-  written in Work;
-- the next question's `answerId` is that id;
-- a second `{ text }` answer, given at the engine's next "anything else" question, gets an
-  id different from the first;
+  `{ text }` adds one answer whose `text` is the text given and whose `id` is `a1`, and the
+  next question's `answerId` is that id;
 - `{ id: "a1", text }` gives an answer whose id is `a1`;
-- two fresh sessions given the same three answers, none carrying an id, hold equal documents.
+- `{ id: "a5", text }` given to the document with the reference to a missing `a5` is
+  refused, the refusal's sentence naming `a5`;
+- for each template listed in Work step 2, one test answers it without the new item's id and
+  finds the item in the document under an id of its kind's form, and one answers it with a
+  supplied id and finds that id;
+- combining two components with no id given makes a group whose id is `c` and a number, not
+  made from the name; with `id: "c-feed-viewer"` the group has that id; with an id already
+  in use it is refused;
+- two fresh sessions given the same answers, none carrying an id, hold equal documents.
 
 ## Scope
-In `../appspec-wizard`: `src/templates/t2-intent.ts`; the lines of `Engine.answer` in
-`src/engine/engine.ts` that read the T2 answer's id; a new test file beside them. Nothing
-else.
+In `../appspec-wizard`: one new file under `src/engine/` for the function; the answer types
+and the lines that read a new item's id in the templates Work step 2 lists, under
+`src/templates/`; the lines of `Engine.answer` in `src/engine/engine.ts` that read the T2
+answer's id; `combineComponents` there, the combine event's type in `src/engine/replay.ts` and
+`src/driver/driver.ts`, the one event line in `src/engine/replay-21.test.ts` and the two
+expectations in `src/engine/engine.test.ts`; the answer checks task 09 added for those templates; new test files beside
+them; `docs/driving.md`, the lines that say an answer must carry ids. Nothing else.
 
 ## Must not
-Do not choose the form of the id; if the line in Work is still unwritten, stop and report a
-wall. Do not make ids for any other kind of item. Requirements, data types, components,
-views and reads take ids from the answer today as well, and each is a later path step's
-question. Do not remove the supplied-id path. Do not edit a replay script, a fixture or an
-existing test. Do not edit `notes/wizard-flow.md` or `schema/v0.md`; if the form of an id
-belongs in either, say so in the report.
+Do not change the form of the id from the one *Ids* gives. Do not remove the supplied-id
+path. Do not edit a fixture. Do not edit a replay script or an existing test beyond the lines
+Work step 7 names. Do not edit `notes/wizard-flow.md` or `schema/v0.md`.
+Do not make the id of anything that is not an item with an `id` in `schema/v0.md` (a field,
+an input, an enum value).

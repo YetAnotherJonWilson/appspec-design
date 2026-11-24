@@ -171,6 +171,12 @@ ahead of the build step that first uses it, the documents before the engine each
   and a duplicate adoption refused; the carried collision functions reworked, renames dropped,
   the proposal kept, the case helpers as the folding. `notes/wizard-flow.md`: the duplicate
   sentence at T1, T8, T9 and T20; the proposed default at T6's already-on-network branch.
+- § 3 item 8, the ids amendment (2026-11-24): the engine makes a new item's id when the answer
+  carries none, the kind's letters and one more than the highest number in use, counting ids
+  and references across the document and the session ledger; it refuses a supplied id that
+  already appears as an id or a reference. The schema states the rule and the letters of each
+  kind; the flow doc says once, under *Template structure*, that a new item's id may be left
+  out. The documents are done (2026-11-24); task 12 drafts the engine half for every kind.
 - § 3 item 9 (2026-11-08): the environment switch loses its three production overrides, every
   value derived from the page's origin, and its carried test its override cases; the page
   routes the root, `/build`, `/build/<key>` and `/@handle`, the worker's fallback handing it

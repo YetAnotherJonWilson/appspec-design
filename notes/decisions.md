@@ -11253,3 +11253,32 @@ yet.
 
 - `builder/generator-spec.md`: created with the list — done 2026-11-24.
 - `notes/roadmap.md` § C12: status and pointer — done 2026-11-24.
+
+## 2026-11-24 (second) — the engine makes every new item's id; the form and the collision rule
+
+Out of drafting the first tasks (question 1 of the eight the drafting raised). The engine
+makes no ids today: whoever answers supplies them, and a person in the browser cannot.
+`builder/ui-spec.md` § 2 item 12 says "every id in the document is the engine's", given as
+the reason the old id maker is left behind, never ruled as a point and silent on the form.
+
+Ruled by the user, for every kind of item:
+
+1. The engine makes the id when the answer carries none: the kind's letters, then one more
+   than the highest number those letters carry anywhere in the snapshot (the document and the
+   session ledger), counting ids and references, a reference left by a deletion among them.
+2. An id handed in is still used, and is refused if it already appears as an id or as a
+   reference.
+
+The user's two questions shaped it. A counter kept for one session would hand out a deleted
+item's id again in a later session, so the rule reads what is saved, not a counter. And a
+hand-picked id such as `dt-event`, deleted with a reference left behind, is never remade from
+a new item's name, since no id is made from a name; point 2 covers a script handing it in
+again. Rejected: the browser session making ids; a per-session counter; UUIDs.
+
+### To apply
+
+- `builder/ui-spec.md` § 3 item 8: the ids amendment — done 2026-11-24.
+- `notes/roadmap.md` § C4, the data-side list — done 2026-11-24.
+- `schema/v0.md` § Validity, *Ids*; `notes/wizard-flow.md` *Template structure*; `archive/wizard-flow-updates.md` — done 2026-11-24.
+- `tasks/12-engine-gives-a-new-answer-its-id.md`: redrafted for every kind, the refusal widened — done 2026-11-24 (still a draft).
+- Found while redrafting: the engine already makes the id of a combined group from its name. Ruled by the user the same day: numbered like the rest. Written into task 12, step 7.
