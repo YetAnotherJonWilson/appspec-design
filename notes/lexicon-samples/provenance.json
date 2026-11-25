@@ -3,7 +3,7 @@
     {
       "lexicon": 1,
       "id": "place.starting.sample.provenance",
-      "description": "AppSpec kind provenance: ref to #_source, the object {sourceUri: string (at-uri), author: string (did)} as a named definition in the same document, on the reserved _source field (task 06).",
+      "description": "AppSpec kind provenance: ref to #importedFrom, the object {sourceUri: string (at-uri), author: string (did)} as a named definition in the same document, on the reserved importedFrom field (task 06).",
       "defs": {
         "main": {
           "type": "record",
@@ -11,17 +11,17 @@
           "record": {
             "type": "object",
             "required": [
-              "_source"
+              "importedFrom"
             ],
             "properties": {
-              "_source": {
+              "importedFrom": {
                 "type": "ref",
-                "ref": "#_source"
+                "ref": "#importedFrom"
               }
             }
           }
         },
-        "_source": {
+        "importedFrom": {
           "type": "object",
           "required": [
             "sourceUri",
@@ -43,7 +43,7 @@
   ],
   "record": {
     "$type": "place.starting.sample.provenance",
-    "_source": {
+    "importedFrom": {
       "sourceUri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/place.starting.sample.place/3jui7kd54zh2y",
       "author": "did:plc:ewvi7nxzyoun6zhxrhs64oiz"
     }

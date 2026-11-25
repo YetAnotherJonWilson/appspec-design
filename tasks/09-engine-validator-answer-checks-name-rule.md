@@ -104,5 +104,5 @@ One thing is not ruled, and this draft is not to be marked ready until the user 
 it: whether this is one task or a chain of three. `builder/ui-spec.md` § 5 item 10 point 2
 makes each piece one engine task, so the validator, the answer checks for every template,
 refusals as records, the name rule and the carried functions are all here, guessed at four
-hours. The list in `schema/v0.md` § Validity is also completed first (DQ-73, roadmap C4; no
-task drafted yet): the validator holds every rule in it.
+hours. The validator holds every rule of the list in `schema/v0.md` § Validity, completed
+2026-11-25 (DQ-73): 107 rules.

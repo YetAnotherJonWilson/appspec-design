@@ -183,14 +183,19 @@ ahead of the build step that first uses it, the documents before the engine each
   component declares an input (tasks 10 and 11, drafts); and it asks the edge's question
   again when a read's revisit or a component's own inputs give the target an input (no task
   drafted yet). The documents are done (2026-11-24).
-- § 3 item 8, the DQ-73 amendment (2026-11-24): `schema/v0.md` § Validity is read against
+- § 3 item 8, the DQ-73 amendment (2026-11-24): `schema/v0.md` § Validity was read against
   `## Shape` again and every condition found is listed, under a new heading where it fits none
-  of the six, each placed as wrong or only missing (DQ-72); task 09 waits on it. `## Shape`
+  of the six, each placed as wrong or only missing (DQ-72) (done 2026-11-25; the engine's
+  validator holds the list, task 09). `## Shape`
   states the two conditions ruled with it (done 2026-11-24). A data type's `origin` may sit on
   a type adopted from a published lexicon, so the flow needs a rule for when T17's question,
   "Where do this type's records come from?", is asked of such a type; today it is asked only
   of a type the app defines, and of an adopted type the app only reads it makes no sense. T14
   and T17 offer no choice that adds a field to an adopted type. No task drafted yet.
+- The wizard's own field names (ruled 2026-11-25): on a data type the app defines, a field
+  the person names is refused when it folds to `id`, `importedFrom` or `userEdited`; the
+  engine refuses it, and the flow doc says so at the field-naming step (T9). The rename
+  itself is done in both repos. No task drafted yet.
 - § 3 item 9 (2026-11-08): the environment switch loses its three production overrides, every
   value derived from the page's origin, and its carried test its override cases; the page
   routes the root, `/build`, `/build/<key>` and `/@handle`, the worker's fallback handing it

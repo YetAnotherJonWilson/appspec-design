@@ -721,14 +721,14 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 - **Re-sync follow-up (any non-manual kind — DQ-42, 2026-06-28, #18):** then ask **"does this source re-check
   over time — re-pulling to add new records and refresh existing ones — or is it a one-time import?"** If
   recurring, set **`origin.refresh = "recurring"`** (default/absent ⇒ `"once"`, the one-time import — #8/#14/#15/
-  #16/#17 unaffected). A recurring origin **dedups implicitly** on the reserved `_source` provenance field (set
+  #16/#17 unaffected). A recurring origin **dedups implicitly** on the reserved `importedFrom` provenance field (set
   `provenance:"per-record"` alongside — DQ-41): match ⇒ update/skip, no match ⇒ insert. **No separate `syncKey`
   slot** (DQ-42 ruling — recurring + provenance ⇒ dedup on it). Then ask the **three-way edit-precedence
   question**: **"when the source changes a record you've edited by hand, what should happen — keep yours, take
   the source's, or ask you each time?"** → set **`origin.onConflict`** to `"keep-user-edit"` (default),
   `"prefer-source"`, or **`"ask-user"`** (which **fires T18**, the conflict-review flow). Precedence is
-  **enforced per-record** (DQ-42 ruling — per-record over per-origin): it **auto-adds a reserved `_userEdited`
-  `yes-no` field** (framework-owned, not T9-selectable, `required:false` — the id/_source pattern) so only
+  **enforced per-record** (DQ-42 ruling — per-record over per-origin): it **auto-adds a reserved `userEdited`
+  `yes-no` field** (framework-owned, not T9-selectable, `required:false` — the id/importedFrom pattern) so only
   records the user has edited are protected; untouched records take source updates silently. **Honesty lines
   hold:** the **cadence** (interval/schedule/fetch) is never asked (implementation, line 1); the type still
   has **one writer, its owner** — the "other writer" is the source over time, not a concurrent peer, so
@@ -1194,7 +1194,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
   unbounded typed kinds. The render is a **display-time** merge of the user's own collections — distinct
   from a network read gathered across repos and from a derived read. Its server-side twin is a read's
   **multi-type return** (`returns.dataTypeIds`, DQ-69 point 4 — interleaved where the records are
-  gathered; that component is a plain `list` with no union). The field-level `union` type (wizard.ts)
+  gathered; that component carries no union). The field-level `union` type (wizard.ts)
   stays parked; a reusable top-level `unions[]` is deferred (block-on-Red).
 - **Settings / customizable UI (DQ-32, 2026-06-14):** a "customizable" or preferences requirement needs
   **no special construct.** Two readings: *ephemeral* view state (collapse/expand, week-vs-month that
@@ -1317,7 +1317,7 @@ picture's component a *size* input.
     done where the records are gathered; every timeline, notifications feed and search result
     has this shape (#25's division feed: Resource and Idea, newest first). DQ-31's client-side
     union over the reader's *own* collections is the display-time sibling — a multi-type
-    return's component is a plain `list` with **no** `bindings.union`. Every rule below that
+    return's component, of any realization, carries **no** `bindings.union`. Every rule below that
     says "the returned type" applies to *every* returned type: `scope.by`, the follow's
     `dedupeBy`, `orderBy`, the facet's pointing rule, T14's trigger and the scope headers' sort.
   - **inputs** (DQ-69 + DQ-70): the read's typed inputs, `[{ name, type, startsFrom? }]`.

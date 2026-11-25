@@ -12,7 +12,7 @@ re-sync + review** → #19 subscriptions).
 
 **Prereq: #17 `complete`.** Re-sync's dedup, and the conflict-review's "which event is this a change to,"
 both rest on the **per-record provenance** #17 ratified (DQ-41 — each pulled-in record carries a reserved
-`_source` stamp of where it came from). #18 **reuses** that, opening no parallel provenance question.
+`importedFrom` stamp of where it came from). #18 **reuses** that, opening no parallel provenance question.
 
 **WILL block on Red — by design (the #16 first-run posture), but only ONCE.** The re-scope's **conflict-review
 construct** was **ratified in co-spec review (DQ-43, 2026-06-28)** — a `record-snapshot` field type + a
@@ -59,7 +59,7 @@ and for the merge engine).
 > (cadence/fetch/diff, which is implementation)?
 
 Candidates (context, **not** pre-decided): `origin.refresh?: "once" | "recurring"` (default `once`, so #8 is
-unaffected); dedup **implicit** from `provenance:"per-record"` (recurring ⇒ dedup on the reserved `_source`
+unaffected); dedup **implicit** from `provenance:"per-record"` (recurring ⇒ dedup on the reserved `importedFrom`
 field — no separate `syncKey` slot); `origin.onConflict?: "keep-user-edit" | "prefer-source" | "ask-user"`
 (per-origin policy; default `keep-user-edit`). The `"ask-user"` value is the bridge into Layer 2.
 
@@ -99,12 +99,12 @@ drill-down, `view:multi-nav` (#7, already covered).
 ## The honesty guardrails — FOUR lines to hold for #18
 
 1. **Declare the shape, never the sync logic (re-sync, the headline).** The spec declares *the origin refreshes,
-   dedups on `_source`, and on conflict asks the user* — never cadence, schedule, fetch, or the field-diff
+   dedups on `importedFrom`, and on conflict asks the user* — never cadence, schedule, fetch, or the field-diff
    computation. No `pollEvery` / cron / fetch-config field. `c-event-sync` is an `open` trigger that *invokes*
    the recurring origin.
 2. **Re-sync dedup ≠ multi-writer-merge (#2).** Single-writer; the "other writer" is the **source over time**
    (temporal), not a **concurrent peer** (cross-user). The dedup *shape* rhymes (a key field — here #17's
-   `_source`), but do **not** reuse `topology:multi-writer-merge`.
+   `importedFrom`), but do **not** reuse `topology:multi-writer-merge`.
 3. **The conflict is data + UI + action, not a merge engine (the new line for Layer 2).** Model the
    **proposed-update record**, the **review screen**, and the **per-field choice** — all visible app surface.
    Do **not** model *how* the app detected which fields differ (the comparison of the user's copy against the
@@ -124,7 +124,7 @@ drill-down, `view:multi-nav` (#7, already covered).
     `cardinality:"collection"`,
     `origin:{ kind:"seeded", source:{ name:"<external event source>" }, provenance:"per-record",
     refresh:"recurring", onConflict:"ask-user" }`. The `refresh` / `onConflict` slots are **Layer-1 Red**;
-    `provenance:"per-record"` is **Green** (DQ-41) and auto-adds the reserved `_source` field.
+    `provenance:"per-record"` is **Green** (DQ-41) and auto-adds the reserved `importedFrom` field.
   - `dt-pending-update` — `ProposedUpdate { event: reference→dt-event, incoming: record-snapshot of dt-event }`,
     `source:"new"`, `topology:"single-writer"`, `cardinality:"collection"`. The `incoming` field is the new
     **`record-snapshot`** type (DQ-43 — `snapshotOf:"dt-event"`, an embedded partial of the event's editable
@@ -183,7 +183,7 @@ This is the "how does the builder get here" side the user asked to work through.
 **One Red — the re-sync core, at T17:**
 
 1. **Layer-1 Red (re-scoped DQ-42) at T17** — the `origin` sub-object has no slot for `refresh` (recurrence) or
-   `onConflict` (the now three-valued precedence, incl. `"ask-user"`); dedup wants to lean on `_source` but its
+   `onConflict` (the now three-valued precedence, incl. `"ask-user"`); dedup wants to lean on `importedFrom` but its
    re-sync role is undeclarable. The one Red: the re-sync construct (recurrence + dedup-via-provenance +
    three-valued precedence).
 
@@ -217,8 +217,8 @@ schema field (implementation, line 1); collapse to multi-writer-merge (#2, line 
 
 The first run was delegated over the *minimal* co-spec (re-sync core only, no conflict-review). It built the #8
 + #17 Green prefix (1 answer · 3 reqs · `dt-event` with `origin:{kind:"seeded", source:{name}}` +
-`provenance:"per-record"` and its reserved `_source` field · `c-event-sync`/`c-event-form`/`c-event-list` ·
-`v-calendar`) and **blocked at T17 on DQ-42** (the re-sync construct: recurrence + dedup-via-`_source` +
+`provenance:"per-record"` and its reserved `importedFrom` field · `c-event-sync`/`c-event-form`/`c-event-list` ·
+`v-calendar`) and **blocked at T17 on DQ-42** (the re-sync construct: recurrence + dedup-via-`importedFrom` +
 edit-precedence). All three then-honesty-lines held (shape-not-logic; not multi-writer-merge; edits survive). A
 clarification on the edit-precedence sub-point — *what happens when an event is edited locally and then changed
 remotely* — surfaced that whole-record `keep-user-edit` silently drops the remote change, which led the user to
@@ -234,7 +234,7 @@ Re-run over this re-scoped co-spec under block-on-Red. The **full Green prefix**
 core), exactly as anticipated. No surprise Red. All FOUR honesty lines held. The Green graph (the Red carries
 this concrete graph):
 
-**Counts:** 1 answer · 5 requirements · 2 data types (dt-event + reserved `_source`; dt-pending-update with the
+**Counts:** 1 answer · 5 requirements · 2 data types (dt-event + reserved `importedFrom`; dt-pending-update with the
 `record-snapshot` field) · 0 methods · 5 components · 2 views.
 
 **T0/T1:** `do-led` (own/maintain a calendar; the recurring seed + review are ingestion/curation affordances —
@@ -258,9 +258,9 @@ PDS data is the spine).
   (T9): `title:text!`, `date:date!`, `location:text?`. **T17 origin (Green portion):**
   `origin:{ kind:"seeded", source:{ name:"<external event source>" }, provenance:"per-record" }` — `ref` absent
   (co-spec names no concrete service, the #8 shape); `provenance:"per-record"` is **Green via DQ-41** and
-  auto-adds the reserved `{ name:"_source", type:"provenance", required:false }` field (the re-sync dedup key's
+  auto-adds the reserved `{ name:"importedFrom", type:"provenance", required:false }` field (the re-sync dedup key's
   *referent*, reused from #17, not re-opened). **BLOCKED on DQ-42:** `origin.refresh:"recurring"` (recurrence)
-  and `origin.onConflict:"ask-user"` (the now three-valued precedence) have **no slot**, and `_source`'s re-sync
+  and `origin.onConflict:"ask-user"` (the now three-valued precedence) have **no slot**, and `importedFrom`'s re-sync
   **dedup role is undeclarable**. ← the wall.
 - `dt-pending-update` — `ProposedUpdate`, `cardinality:collection`, `source:new`, `topology:single-writer`
   (the #8 settings precedent: persisted app state is ordinary owned data). Fields: `event:reference→dt-event`
@@ -290,7 +290,7 @@ PDS data is the spine).
 
 **The one Red — DQ-42 at T17 (Layer 1 / re-sync core).** After the origin `kind`/`source`/`derivesFrom`/
 `provenance` choices, the `origin` sub-object has no slot for **recurrence** (`refresh`), no slot to declare that
-re-sync **dedups on the `_source` provenance field** (the referent exists via DQ-41; its re-sync *role* is
+re-sync **dedups on the `importedFrom` provenance field** (the referent exists via DQ-41; its re-sync *role* is
 undeclarable), and no slot for the now **three-valued edit-precedence** (`keep-user-edit` / `prefer-source` /
 **`ask-user`**). The run stopped and queued/confirmed DQ-42 rather than inventing the slots. The `"ask-user"`
 value is the **bridge into Layer 2** — which is built Green above, awaiting only that trigger.
@@ -313,14 +313,14 @@ authored onto the Green prefix from the re-run, making the whole graph a self-co
 **The re-sync slots authored (DQ-42, Layer 1) — on `dt-event.origin`:**
 - `refresh: "recurring"` — the seed re-pulls over time (default/absent `"once"`). Cadence NOT authored (line 1).
 - `onConflict: "ask-user"` — three-valued per-record edit-precedence, set to ask-the-user (the bridge that fires T18).
-- **Dedup implicit** on the reserved `_source` field (DQ-41): `refresh:"recurring"` + `provenance:"per-record"`
-  ⇒ dedup on `_source`. No `syncKey` slot.
-- **Auto-added reserved field** `{name:"_userEdited", type:"yes-no", required:false}` on `dt-event` (the
-  per-record `onConflict` ⇒ per-record edit-state; framework-owned, not T9-selectable; the id/`_source` pattern).
+- **Dedup implicit** on the reserved `importedFrom` field (DQ-41): `refresh:"recurring"` + `provenance:"per-record"`
+  ⇒ dedup on `importedFrom`. No `syncKey` slot.
+- **Auto-added reserved field** `{name:"userEdited", type:"yes-no", required:false}` on `dt-event` (the
+  per-record `onConflict` ⇒ per-record edit-state; framework-owned, not T9-selectable; the id/`importedFrom` pattern).
 
 **Completed `dt-event.origin` shape:**
 `{ kind:"seeded", source:{name:"external event source"}, provenance:"per-record", refresh:"recurring", onConflict:"ask-user" }`
-with **two reserved auto-added fields** on `dt-event`: `_source` (`provenance`, DQ-41) and `_userEdited`
+with **two reserved auto-added fields** on `dt-event`: `importedFrom` (`provenance`, DQ-41) and `userEdited`
 (`yes-no`, DQ-42). User-authored fields: `title:text!`, `date:date!`, `location:text?`.
 
 **Layer-2 constructs (carried forward Green from the re-run, DQ-43):** `dt-pending-update` =

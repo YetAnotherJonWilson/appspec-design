@@ -294,6 +294,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-24 (fourth) — DQ-72: the check after each answer refuses what is wrong, what is missing waits as a hole; four more holes; the edge question asked again when its target gains an input
 - 2026-11-24 (fifth) — a list's edge to a page is always the bare id and names no input; a page with two inputs of the list's record type is a noted gap
 - 2026-11-24 (sixth) — DQ-73: the document check holds every condition the schema states, the six kinds are headings only; `origin` may sit on any data type; the wizard adds no field to an adopted format
+- 2026-11-25 — The wizard's own three fields are named `id`, `importedFrom` and `userEdited`, no underscore, and the names are reserved
+- 2026-11-25 (second) — the readings made in completing the validity list (DQ-73), confirmed one at a time
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11442,5 +11444,71 @@ Not ruled: a repeating import into an adopted format.
   2026-11-24 (still a draft).
 - `notes/decisions-queue.md`: DQ-73 moved to `archive/decisions-queue-resolved.md`;
   `tasks/README.md` *Needs your eye*: its line deleted — done 2026-11-24.
-- `schema/v0.md` § Validity read against `## Shape` again and completed: no task drafted yet.
+- `schema/v0.md` § Validity read against `## Shape` again and completed — done 2026-11-25.
 - `notes/wizard-flow.md` T14 and T17 on an adopted type: no task drafted yet.
+
+## 2026-11-25 — The wizard's own three fields: `id`, `importedFrom`, `userEdited`
+
+The wizard adds three fields to a data type on its own: the shared id of a type several
+people edit together, the per-record source of an imported record, and the flag that a
+person has edited a record since import. The last two were named `_source` and
+`_userEdited` since DQ-41 and DQ-42 (2026-06-27 and 2026-06-28), with no reason recorded
+for the underscore; `id` never had one.
+
+Ruled by the user: the three are named `id`, `importedFrom` and `userEdited`, none with a
+leading underscore. The reasons given to him: each becomes a property of the lexicon the app
+publishes, where plain camelCase names are the convention and other apps read them; the
+underscore prevented no collision, since the name rule drops it when it compares two names;
+one convention in place of two. `source` alone was passed over as a name a person may want
+for a field of their own. With it, on a data type the app defines a field the person names
+is refused when it folds to one of the three; a type adopted from a published lexicon keeps
+its lexicon's names.
+
+### To apply
+
+- `schema/v0.md`: the names throughout `## Shape`; § Validity rules 103 to 105; the name
+  rule — done 2026-11-25.
+- `notes/wizard-flow.md` T17, `notes/coverage-matrix.md`, `notes/lexicon-ledger.md`,
+  `notes/lexicon-samples/provenance.json`, examples #17 and #18 (the documents and their
+  write-ups) — done 2026-11-25.
+- `../appspec-wizard`: `src/templates/t17-origin.ts`, `src/templates/support.ts`,
+  `src/types/appspec.ts`, the two fixtures, the replays of #17 and #18,
+  `docs/replay-authoring.md`; typecheck and all 187 tests pass — done 2026-11-25.
+- The refusal of a person's field that folds to one of the three: the engine, and the flow
+  doc at the field-naming step (T9). Listed at `notes/roadmap.md` § C4; no task drafted yet.
+
+## 2026-11-25 (second) — The readings made in completing the validity list
+
+Completing the list in `schema/v0.md` § Validity against `## Shape` (DQ-73) took five
+readings where the schema's words left room. The user ruled on each.
+
+1. § Validity rules 103 to 105: a data type whose setting calls for one of the wizard's own
+   fields must have that field. `## Shape` says only that the wizard adds it; a document
+   written by hand could lack it, and the generated app could not then match up copies of a
+   record. Confirmed.
+2. § Validity rule 93: a component showing a read that returns several types carries no
+   `union`, and may be of any realization. `## Shape` said "its component is a plain `list`";
+   read literally that refused a community component or an open one there, an exception
+   nothing else in the schema makes. Ruled: the looser reading. `## Shape` reworded in both
+   places.
+3. Every condition added to the list is placed as wrong, refused when written, and none as
+   only missing (DQ-72): for none of them is a question still to come that would meet it.
+   Confirmed.
+4. § Validity rule 98: a field setting that belongs to one kind of field is refused on a
+   field of any other kind (`refTarget`, `snapshotOf`, `values`, `tombstoneValue`, `accept`,
+   `maxSize`, the nested `fields`, `authorities`). `## Shape` said where each applies and
+   never that it is refused elsewhere, so the list first left them out. Ruled: refuse. Only
+   a document edited by hand can break it; refused, the advanced panel names the field when
+   the person applies the text; let through, the setting is ignored unseen and the generated
+   app shows, say, a text box where a choice was meant. `## Shape` now states it.
+5. § Validity rule 106: at most one forward-back navigation per app, beside at most one
+   menu. `## Shape` stated the limit for the menu only, so the list first left it out; the
+   ruling behind it (DQ-37, 2026-06-23, "max one menu / one forward-back per app") covers
+   both, and the flow doc offers "forward-back (max 1)". Confirmed; `## Shape` now states it.
+
+### To apply
+
+- `schema/v0.md` § Validity rules 93, 98 and 106, and the matching comments in `## Shape`;
+  `notes/wizard-flow.md`, the two places on a multi-type return's component — done
+  2026-11-25.
+- The engine's validator holds the list: task 09 (a draft).

@@ -296,25 +296,25 @@ run authored the one unblocked slot over the first run's Green prefix and emitte
 - `dt-recipe.origin = { kind:"community", source:{ name:"community recipes" }, provenance:"per-record" }` (the
   `provenance` follow-up added to #15's type-level origin via T17).
 - The presence of `provenance:"per-record"` **auto-adds the reserved field** to `dt-recipe.fields[]`:
-  `{ name:"_source", type:"provenance", required:false }` — composite `{ sourceUri, author }`, reserved /
+  `{ name:"importedFrom", type:"provenance", required:false }` — composite `{ sourceUri, author }`, reserved /
   not T9-selectable (the `id`/system-id parallel), `required:false` (mixed origin).
-- `c-community-import` (`open`, terminal) **captures** `_source` at fork time (a stored snapshot — AT-URI +
+- `c-community-import` (`open`, terminal) **captures** `importedFrom` at fork time (a stored snapshot — AT-URI +
   author DID); `c-recipe-list` (`list`) **renders** the attribution ("forked from @author"). A from-scratch
-  recipe written via `c-recipe-form` carries no `_source` (mixed origin, `required:false`).
+  recipe written via `c-recipe-form` carries no `importedFrom` (mixed origin, `required:false`).
 
 **Final graph (unchanged counts from the Green prefix — the slot fills inside `dt-recipe`):**
-**1 answer · 3 requirements · 1 data type (+1 reserved `_source` field) · 0 methods · 3 components · 1 view.**
+**1 answer · 3 requirements · 1 data type (+1 reserved `importedFrom` field) · 0 methods · 3 components · 1 view.**
 Emitted: `examples/apps/17-recipe-fork-attribution.appspec.json`.
 
 **All THREE honesty lines held — now satisfied, not deferred:**
-1. **Per-record provenance ≠ type-level `origin`.** `origin.provenance:"per-record"` + the reserved `_source`
+1. **Per-record provenance ≠ type-level `origin`.** `origin.provenance:"per-record"` + the reserved `importedFrom`
    field hold the *instance* (which specific upstream recipe, by which author); `origin.kind:"community"` +
    `source.name` hold the *class* (which feed/NSID). The slot the type-level mark could not provide is now the
    distinct facet that does.
-2. **`_source` is a stored snapshot, not a live read.** Captured at fork time onto the owned editable copy; the
+2. **`importedFrom` is a stored snapshot, not a live read.** Captured at fork time onto the owned editable copy; the
    *content* shown is the owned copy, only the *attribution* names the origin; the credit may **dangle** if the
    upstream is later edited/deleted while the fork stands. No `methods[]`, no `read-appview` re-fetch.
-3. **Provenance (attributional) ≠ DQ-22 reference (functional).** `_source` records *where my copy came from*
+3. **Provenance (attributional) ≠ DQ-22 reference (functional).** `importedFrom` records *where my copy came from*
    (may dangle, app still works) — a dedicated composite carrying the author DID no existing kind cleanly
    holds — distinct from DQ-22's `reference` (the pointer a record *is about*, resolved to show target data).
 
@@ -328,6 +328,6 @@ terminal (`c-community-import`).
 **`complete`** — completion run 2026-06-27 over the ratified, propagated DQ-41. The self-contained AppSpec is at
 `examples/apps/17-recipe-fork-attribution.appspec.json`; coverage is entered (the new per-record provenance /
 fork attribution axis, first exercise). `dt-recipe.origin.provenance = "per-record"` auto-adds the reserved
-`{ name:"_source", type:"provenance", required:false }` field. **#18 is now unblocked** — its re-sync dedup key
+`{ name:"importedFrom", type:"provenance", required:false }` field. **#18 is now unblocked** — its re-sync dedup key
 reuses this per-record provenance identity (DQ-42). **Next action:** run #18 (`apps/18-calendar-resync.md`),
 expected to block on Red by design (prospective DQ-42).
