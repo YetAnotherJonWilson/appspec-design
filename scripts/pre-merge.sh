@@ -29,6 +29,8 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$BRANCH" ] || { echo "usage: sh scripts/pre-merge.sh <branch> [--repo <path>] [--task <file>] [--apply]" >&2; exit 2; }
 REPO="$(cd "$REPO" && pwd)"
+# A relative --task path is relative to where the script was called from, not to --repo.
+case "$TASK" in ""|/*) ;; *) TASK="$PWD/$TASK" ;; esac
 cd "$REPO"
 git show-ref --verify --quiet "refs/heads/$BRANCH" || { echo "no branch $BRANCH in $REPO" >&2; exit 2; }
 
