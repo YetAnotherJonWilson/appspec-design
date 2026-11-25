@@ -194,8 +194,8 @@ ahead of the build step that first uses it, the documents before the engine each
   and T17 offer no choice that adds a field to an adopted type. No task drafted yet.
 - The wizard's own field names (ruled 2026-11-25): on a data type the app defines, a field
   the person names is refused when it folds to `id`, `importedFrom` or `userEdited`; the
-  engine refuses it, and the flow doc says so at the field-naming step (T9). The rename
-  itself is done in both repos. No task drafted yet.
+  engine refuses it. The flow doc says so at T9 and the rename itself is done in both repos
+  (2026-11-25). No task drafted yet for the engine's refusal.
 - § 3 item 9 (2026-11-08): the environment switch loses its three production overrides, every
   value derived from the page's origin, and its carried test its override cases; the page
   routes the root, `/build`, `/build/<key>` and `/@handle`, the worker's fallback handing it

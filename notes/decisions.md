@@ -11474,8 +11474,9 @@ its lexicon's names.
 - `../appspec-wizard`: `src/templates/t17-origin.ts`, `src/templates/support.ts`,
   `src/types/appspec.ts`, the two fixtures, the replays of #17 and #18,
   `docs/replay-authoring.md`; typecheck and all 187 tests pass — done 2026-11-25.
-- The refusal of a person's field that folds to one of the three: the engine, and the flow
-  doc at the field-naming step (T9). Listed at `notes/roadmap.md` § C4; no task drafted yet.
+- The refusal of a person's field that folds to one of the three: the flow doc at the
+  field-naming step (T9) — done 2026-11-25. The engine: listed at `notes/roadmap.md` § C4; no
+  task drafted yet.
 
 ## 2026-11-25 (second) — The readings made in completing the validity list
 

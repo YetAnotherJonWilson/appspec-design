@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-25 — the validity list completed, its readings ruled, the wizard's own fields renamed
+
+The list in `schema/v0.md` § Validity was read against `## Shape` again and completed on
+main, without a task: 82 rules became 107, under four new headings. One rule was wrong: the
+condition that an edge's source binds a `do-ui` requirement held for every edge and would
+have refused a list that opens a detail page; it now holds only for an edge to a component,
+as the engine applies it. Five readings were put to the user one at a time and ruled. The
+wizard's own three fields were ruled to be named `id`, `importedFrom` and `userEdited`, with
+no underscore and the names reserved; the rename is done in both repos, and the engine's 187
+tests pass. The engine's refusal of a reserved name has no task yet (roadmap C4). Details:
+`notes/decisions.md`, 2026-11-25 and (second). Next: the questions task drafting left, then
+the generator's item 1.
+
 ### 2026-11-24 (third) — DQ-73 ruled
 
 DQ-73 was ruled in three parts. The check of the whole document holds every condition the

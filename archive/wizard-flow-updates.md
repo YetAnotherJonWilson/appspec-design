@@ -675,3 +675,11 @@ input, which blocks the person. Record: `notes/decisions.md` 2026-11-24 (fourth)
 left open whether a list's edge to a page must name an input the page declares. **What changed:**
 one sentence in T11's drill-down form: the edge to a view is always the bare id. **Rejected:**
 letting the edge name a page's input. Record: `notes/decisions.md` 2026-11-24 (fifth).
+
+**Update 2026-11-25 (the wizard's own field names; a multi-type return's component):** the
+per-record source field and the edited-since-import flag are named `importedFrom` and
+`userEdited` at T17, in place of `_source` and `_userEdited`. T9 gains a bullet: a field name
+that agrees with `id`, `importedFrom` or `userEdited` under the name rule is refused. The two
+sentences on the component of a read that returns several types now say it carries no
+`union` and may be of any realization, in place of "a plain `list`". Record:
+`notes/decisions.md`, 2026-11-25 and 2026-11-25 (second).

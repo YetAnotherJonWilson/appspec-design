@@ -468,6 +468,10 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   sentence shows under the box: "This data type already has a field called “<name>”." Enum
   values keep exact match: two values are the same only when spelled the same. *(draft
   sentence)*
+- **Names the wizard keeps** (ruled 2026-11-25): a field name that agrees, under the same name
+  rule, with `id`, `importedFrom` or `userEdited` is refused, and the sentence shows under the
+  box: "The app builder uses the name “<name>” for a field of its own. Choose another."
+  *(draft sentence)*
 - **Queues:** T9 again (offer another field), T9-enum / T9-media / T9-object / T9-external-id
   (per the chosen branch), or exit sub-flow.
 - **Existing-lexicon (DQ-19, 2026-06-04):** T9 is **skipped/deferred** when the data type's
