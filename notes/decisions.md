@@ -297,6 +297,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-25 — The wizard's own three fields are named `id`, `importedFrom` and `userEdited`, no underscore, and the names are reserved
 - 2026-11-25 (second) — the readings made in completing the validity list (DQ-73), confirmed one at a time
 - 2026-11-25 (third) — the task drafts' eight questions answered: task 09 split into a chain of three; the first path waits on the first three questions' finished words; four points of the first path ruled
+- 2026-11-25 (fourth) — an open component the person has not accepted is a ninth hole of the finished AppSpec
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11553,3 +11554,22 @@ brackets.
 - Tasks 09, 10, 13 and 15 redrafted; tasks 17 to 20 drafted; the index, the roadmap's task
   list and tasks 11, 12 and 16 brought into line — done 2026-11-25.
 - The flow and the engine gain the words and the button label: tasks 19 and 20 (drafts).
+
+## 2026-11-25 (fourth) — An open component not accepted is a ninth hole
+
+Reading task 10, the user asked whether its eight holes still held after DQ-73. They do:
+DQ-73 is about what is wrong, and the readings of 2026-11-25 (second), point 3, placed every
+added condition as wrong and none as missing. One case was in neither list. `## Shape` says of
+a component whose `componentType` is `"open"` that `acceptedAsTerminal` absent is "still a
+blocking hole"; the eight did not name it, the engine does not report it, and
+`builder/ui-spec.md` § 3 item 3's groups did not hold it.
+
+Ruled by the user: it is a ninth hole, written with the other eight in task 10. Not taken:
+leaving it for the later piece that builds § 3 item 3's cases.
+
+### To apply
+
+- `schema/v0.md` § Validity, the list of what the working document's check does not require;
+  `builder/ui-spec.md` § 3 item 3, the incomplete list's groups; tasks 10 and 11 (drafts) —
+  done 2026-11-25.
+- `schema/v0.md` § Validity, "The finished AppSpec": task 10. The engine: task 11.

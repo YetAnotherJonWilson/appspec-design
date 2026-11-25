@@ -183,6 +183,8 @@ ahead of the build step that first uses it, the documents before the engine each
   component declares an input (tasks 10 and 11, drafts); and it asks the edge's question
   again when a read's revisit or a component's own inputs give the target an input (no task
   drafted yet). The documents are done (2026-11-24).
+- A ninth hole (ruled 2026-11-25): the engine reports a component of the open kind with no
+  `acceptedAsTerminal` (tasks 10 and 11, drafts).
 - § 3 item 8, the DQ-73 amendment (2026-11-24): `schema/v0.md` § Validity was read against
   `## Shape` again and every condition found is listed, under a new heading where it fits none
   of the six, each placed as wrong or only missing (DQ-72) (done 2026-11-25; the engine's
