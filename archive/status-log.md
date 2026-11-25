@@ -56,6 +56,14 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-25 (later) — the task drafts' questions answered
+
+The seven questions task drafting had left, and an eighth that came up, were put to the user
+one at a time and ruled (`notes/decisions.md`, 2026-11-25, third). Task 09 became a chain of
+three (09, 17, 18). The first path now waits on the first three questions' finished words,
+drafted as tasks 19 (the flow) and 20 (the engine). Tasks 09 to 20 are drafts with no open
+question; none is marked ready. No code changed and no task ran.
+
 ### 2026-11-25 — the validity list completed, its readings ruled, the wizard's own fields renamed
 
 The list in `schema/v0.md` § Validity was read against `## Shape` again and completed on

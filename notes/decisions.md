@@ -296,6 +296,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-24 (sixth) — DQ-73: the document check holds every condition the schema states, the six kinds are headings only; `origin` may sit on any data type; the wizard adds no field to an adopted format
 - 2026-11-25 — The wizard's own three fields are named `id`, `importedFrom` and `userEdited`, no underscore, and the names are reserved
 - 2026-11-25 (second) — the readings made in completing the validity list (DQ-73), confirmed one at a time
+- 2026-11-25 (third) — the task drafts' eight questions answered: task 09 split into a chain of three; the first path waits on the first three questions' finished words; four points of the first path ruled
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11513,3 +11514,42 @@ readings where the schema's words left room. The user ruled on each.
   `notes/wizard-flow.md`, the two places on a multi-type return's component — done
   2026-11-25.
 - The engine's validator holds the list: task 09 (a draft).
+
+## 2026-11-25 (third) — The task drafts' questions answered
+
+Task drafting had left seven questions at the foot of four drafts; drafting the words task
+raised an eighth. Put to the user one at a time and ruled. Where each lives now is in
+brackets.
+
+1. The engine side of `builder/ui-spec.md` § 3 item 8 is a chain of three tasks, not one:
+   refusals as records with the name rule and the carried functions (task 09), the validator
+   (task 17), the answer checks (task 18). Rejected: one task, where a failed review of the
+   validator sends the answer checks back with it. [§ 5 item 10 point 2]
+2. What makes a document unfinished is written in `schema/v0.md` § Validity, "The finished
+   AppSpec". Rejected: the flow document, beside each question. [§ 5 item 10 point 2]
+3. The Cloudflare worker, its config and its Vite plugin are not part of the setup task's
+   tooling; they come in a task of their own ahead of the first step that calls a route.
+   [§ 5 item 11 point 3]
+4. The first path shows the first three questions in their finished words, written into the
+   flow (task 19) and then the engine (task 20) first. Rejected, against the session's lean:
+   the engine's placeholder words on the first path, the finished words after.
+   [§ 5 item 5 point 2]
+5. The second card's button reads "Open the workspace", and the label comes from the engine
+   with the question's other words; a question that sets none gets Next.
+   [§ 5 item 5 point 2, § 3 item 2]
+6. After the third answer the first path shows no card, only until the build step that adds
+   the fourth question's control. Nothing is ruled about the finished wizard, which goes on
+   to the fourth question. [§ 5 item 5 point 2]
+7. On each of the three cards the button cannot be used until an option is chosen or
+   something other than spaces is typed, and no option is chosen in advance.
+   [§ 5 item 5 point 2]
+8. The third question's card in the workspace has a wording for each kind of app, the kind
+   being known by then. "What would you like to build?" stays the landing's alone, asked
+   before the kind is known; no person meets both. Rejected, against the session's first
+   lean: the landing's wording on the workspace card too. [§ 5 item 5 point 2]
+
+### To apply
+
+- Tasks 09, 10, 13 and 15 redrafted; tasks 17 to 20 drafted; the index, the roadmap's task
+  list and tasks 11, 12 and 16 brought into line — done 2026-11-25.
+- The flow and the engine gain the words and the button label: tasks 19 and 20 (drafts).
