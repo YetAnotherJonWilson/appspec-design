@@ -293,6 +293,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-24 (third) — the unused widgets list removed from the schema; one definition shared by several components noted on roadmap E
 - 2026-11-24 (fourth) — DQ-72: the check after each answer refuses what is wrong, what is missing waits as a hole; four more holes; the edge question asked again when its target gains an input
 - 2026-11-24 (fifth) — a list's edge to a page is always the bare id and names no input; a page with two inputs of the list's record type is a noted gap
+- 2026-11-24 (sixth) — DQ-73: the document check holds every condition the schema states, the six kinds are headings only; `origin` may sit on any data type; the wizard adds no field to an adopted format
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11397,3 +11398,49 @@ edge and a question with one possible answer in every example so far.
 - `schema/v0.md` § Validity, *The working document*: the sentence and the gap — done 2026-11-24.
 - `notes/wizard-flow.md` T11, the drill-down form; `archive/wizard-flow-updates.md` — done 2026-11-24.
 - `notes/roadmap.md` § C4 and `README.md`: the "not ruled" lines removed — done 2026-11-24.
+
+## 2026-11-24 (sixth) — DQ-73: every condition the schema states is checked; `origin` on any type; no field added to an adopted format
+
+Task 08 listed the rules of the six kinds `builder/ui-spec.md` § 3 item 8 names. `## Shape`
+also states conditions that fit none of the six. The worker filed some under the nearest kind,
+and three were in no rule: one menu per app, no `inputs` on composed content, and a data
+type's `origin` "meaningful ONLY on owned types (source:"new")".
+
+Ruled by the user, in three parts.
+
+1. Every condition the schema states on the document is in the list the check of the whole
+   document holds. The kinds bar no condition from the list: they are headings only, and a
+   new heading is added when a condition fits none. § 3 item 8 already read so, "the rules
+   the schema states in prose", the six being what was found at the time.
+2. `origin` may sit on any data type, new or adopted; the owned-only condition is dropped.
+   DQ-30 (2026-06-14) set it when an adopted type could only be read. Since the reads ruling
+   of 2026-09-01 an app may write records in an adopted format, and an `origin` is itself a
+   statement that the app writes the type's records into the person's own repo. Rejected:
+   keeping the limit until an example app needs it, since the first version is close and a
+   clear use is enough; limiting `origin` to types the app writes, which refuses nothing the
+   dropped condition allows.
+3. The wizard adds no field to an adopted format. From the lexicon spec
+   (atproto.com/specs/lexicon, "Authority and Control"): "Third parties can technically insert
+   any additional fields they want into data. This is not the recommended way to extend
+   applications, but it is not specifically disallowed." The risk it names is the format's
+   owner later adding a field of the same name with another type. So the three fields the
+   wizard adds on its own are never added to an adopted type: the shared `id`
+   (`mergeIdentity:"system-id"`), the per-record source `_source` (`origin.provenance`) and
+   the edited-since-import flag `_userEdited`. On a type the app defines all three work as
+   before.
+
+Not ruled: a repeating import into an adopted format.
+
+### To apply
+
+- `schema/v0.md`: the `origin` comment; the no-added-field note at `lexicon` and at the three
+  fields; § Validity, the opening of *The working document* — done 2026-11-24.
+- `notes/coverage-matrix.md` A8 — done 2026-11-24.
+- `builder/ui-spec.md` § 3 item 8: the amendment — done 2026-11-24.
+- `notes/roadmap.md` § C4, the engine list — done 2026-11-24.
+- `tasks/09-engine-validator-answer-checks-name-rule.md`: waits on the completed list — done
+  2026-11-24 (still a draft).
+- `notes/decisions-queue.md`: DQ-73 moved to `archive/decisions-queue-resolved.md`;
+  `tasks/README.md` *Needs your eye*: its line deleted — done 2026-11-24.
+- `schema/v0.md` § Validity read against `## Shape` again and completed: no task drafted yet.
+- `notes/wizard-flow.md` T14 and T17 on an adopted type: no task drafted yet.

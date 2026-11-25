@@ -1664,6 +1664,13 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    a bare `parameterizes` edge whose target component declares an input. For the last the
    engine asks the edge's question again when the target gains the input. The validator
    refuses a component with more than one realization. Data side, listed at roadmap C4.
+   Amended 2026-11-24 (DQ-73). _Every condition._ The validator holds every condition
+   `schema/v0.md` states on the document. The six kinds the first part names are headings in
+   the schema's list and bar nothing from it; a condition that fits none gets a new heading.
+   Two conditions were ruled with it. A data type's `origin` may sit on any type, new or
+   adopted. The wizard adds no field to an adopted format, so the shared `id`, the per-record
+   source and the edited-since-import flag are never added to such a type. Data side, listed
+   at roadmap C4.
 9. Hosting and deployment of the wizard itself. Data side of § 2 item 9 (2026-11-03): the
    builder's own address and what the browser's back does from the builder, § 7 ruling the
    page's and viewer mode's addresses only; a workable default is one address per open app,

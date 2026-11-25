@@ -156,10 +156,10 @@ the A7 ledger.
 
 ### A8 — Data origin (`origin:*`)
 
-Where an **owned** data type's records come from (DQ-30 / OQ6, 2026-06-14). Distinct from A4 (which
-lexicon) and A7 (where reads draw from): A8 is *how the records got into the owned, editable collection*. Lives
-on `dataTypes[].origin` (absent ⇒ the unmarked manual default). Meaningful only on owned types
-(`source:"new"`) — live-external data is a `reads:network-external` read (A7), not an origin.
+Where a data type's records come from (DQ-30 / OQ6, 2026-06-14). Distinct from A4 (which
+lexicon) and A7 (where reads draw from): A8 is *how the records got into the person's own, editable collection*. Lives
+on `dataTypes[].origin` (absent ⇒ the unmarked manual default). Allowed on any data type, new or
+adopted (DQ-73, 2026-11-24) — live-external data is a `reads:network-external` read (A7), not an origin.
 
 | Value | Meaning |
 |---|---|

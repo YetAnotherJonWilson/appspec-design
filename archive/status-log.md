@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-24 (third) — DQ-73 ruled
+
+DQ-73 was ruled in three parts. The check of the whole document holds every condition the
+schema states; the six kinds are headings only. A data type's `origin` may sit on any type,
+new or adopted. The wizard adds no field to an adopted format, after the lexicon spec's advice
+against it, so the shared `id`, the per-record source and the edited-since-import flag stay
+off an adopted type. A repeating import into an adopted format was left unruled. The schema,
+the coverage matrix, § 3 item 8 and roadmap C4 carry it; task 09 now waits on the schema's
+list being completed against `## Shape`, which has no task yet. Details: `notes/decisions.md`,
+2026-11-24 (sixth). Next: draft that task, then the questions task drafting left, then the
+generator's item 1.
+
 ### 2026-11-24 (second) — DQ-72 ruled, and a list's edge to a page
 
 DQ-72 was ruled as five principles: the check after each answer refuses what is wrong, and

@@ -12,7 +12,6 @@ finishing", Reservations). Read these before committing anything. Delete a line 
 ruled on it, decided it needs no ruling, or looked at the choice. `/wrap-up` quotes any open line here and puts it first
 in the next action; a session may end with lines open.
 
-- 08, _needs a ruling_ (reviewer): queued as DQ-73 in `notes/decisions-queue.md`. `## Shape` states conditions that fit none of the six kinds and appear in no numbered rule: "Max one menu per app" (`schema/v0.md` line 847), a component's `inputs` allowed "on any realization but composed content" (line 974), a data type's `origin` "meaningful ONLY on owned types" (line 232). The checklist asked for none of them. Does the check of the whole document hold conditions outside the six kinds, and which? `schema/v0.md` line 1167 onward, on branch `task/08`.
 
 ## To look at
 

@@ -28,17 +28,3 @@ linked OQ/P, without replaying the run. Number the next entry one past the highe
 `archive/decisions-queue-resolved.md`.
 
 ## Queue
-
-### DQ-73 — Which conditions of `## Shape` outside § 3 item 8's six kinds does the check of the whole document hold?
-
-- **Raised by:** task 08 (the reviewer, on reading the list against `## Shape`) — 2026-11-24
-- **Status:** queued
-- **Maps to:** a new question. Source: `archive/tasks/08-validity-and-name-rule-in-the-documents.md`; `schema/v0.md` § Validity, "The working document" (line 1167 onward on branch `task/08`); `builder/ui-spec.md` § 3 item 8.
-- **What the run hit:** § 3 item 8 names six kinds of rule, and task 08 asked for every rule of those kinds. `## Shape` also states conditions that fit none of the six. The worker listed some under the nearest kind (a navigation component's `componentType` equal to its `navControlType`; exactly one realization; `rowFacet` and `orderBy` never on a derived read; where `openDescription` is legal). Others appear in no rule: "Max one menu per app" (the comment on `nav` `items`, `schema/v0.md` line 847); a component's `inputs` allowed "on any realization but composed content" (line 974); a data type's `origin` "meaningful ONLY on owned types (source:"new")" (line 232). Task 08's checklist asked for none of the three, so the task passed without them.
-- **Options:**
-  - The six kinds are the whole list: conditions outside them are not checked on the whole document, and the ones the worker filed under a nearest kind come out. Costs: a document can break a condition `## Shape` states and still pass.
-  - Every condition `## Shape` states on the document is in the list: a seventh kind is added and the three missing ones go in. Costs: § 3 item 8's sentence naming six kinds needs amending, and the list has to be read against `## Shape` again for others of the same sort.
-  - Keep what the worker listed and leave the rest out until an example needs them. Costs: the line between listed and unlisted is where the checklist happened to fall.
-- **At stake:** what the engine's check refuses, and whether `schema/v0.md` § Validity can be read as the full statement of what a valid document is.
-- **What would resolve it / what the run needs to proceed:** a ruling on whether the list is bounded by the six kinds or by `## Shape`, and, if the latter, a task to complete it.
-- **Blocks:** task 09 (it writes one check per numbered rule).
