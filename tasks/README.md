@@ -42,7 +42,7 @@ build step starts.
 | 13 | Set up the browser UI: an empty page in the theme, the run command and the check command | draft | none | `../appspec-wizard`: a new UI folder under `src/`, a new HTML page, new Vite and Playwright config, a new browser-tests folder, the import-check script, `package.json`, `package-lock.json`, `tsconfig.json`, `.gitignore`, `README.md` |
 | 14 | The browser session: the UI's wrapper around the engine | draft | 12, 13 | `../appspec-wizard`: new files in the UI's folder and their unit tests |
 | 15 | The first path: three questions answered, ending on an answer card | draft | 14, 20 | `../appspec-wizard`: files in the UI's folder, the page's HTML, new browser tests |
-| 16 | Remove the unused widgets list from the engine | draft | none | `../appspec-wizard`: `src/types/appspec.ts`, two places in `src/engine/engine.ts`, one line of `src/engine/replay.ts` |
+| 16 | Remove the unused widgets list from the engine | done | none | `../appspec-wizard`: `src/types/appspec.ts`, two places in `src/engine/engine.ts`, one line of `src/engine/replay.ts` |
 | 17 | The engine checks the whole document after every answer | draft | 09 | `../appspec-wizard`: `src/engine/engine.ts`, one new validator file under `src/engine/`, new tests, `docs/driving.md` |
 | 18 | Each question checks its answer before writing | draft | 17 | `../appspec-wizard`: `src/templates/*.ts`, `src/engine/engine.ts`, new files under `src/engine/`, new tests, `docs/driving.md` |
 | 19 | Write the finished words of the first three questions into the flow | draft | none | `notes/wizard-flow.md` § Template structure and T0, T1, T2; one entry in `archive/wizard-flow-updates.md` |
