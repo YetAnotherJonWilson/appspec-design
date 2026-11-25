@@ -1366,7 +1366,8 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    never asked about or left so by a deletion (§ 1 item 18), an answer the person left as a
    note having no entry; and (2026-11-23) a list sorted by, filtered by or started from a
    field that is gone (§ 1 item 17); and (2026-11-25) a component of the open kind the person
-   has not accepted as it stands. Consequence for item 8's validator: since § 1 item 18 keeps the pointer, a
+   has not accepted as it stands, a requirement that changes or shows data with no data
+   attached, unless marked as met by the app as a whole, and a data type with no fields. Consequence for item 8's validator: since § 1 item 18 keeps the pointer, a
    working document may carry an id that resolves to nothing; the validator accepts it, the
    list reports it, emit alone refuses it, so a valid working document and a valid finished
    AppSpec are two bars. The one case the engine cannot see, a component realized by an Inlay

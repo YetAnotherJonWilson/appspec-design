@@ -8,7 +8,7 @@ Background. A hole is something a working document still lacks before the engine
 the finished AppSpec. `Engine.holes` in `../appspec-wizard/src/engine/engine.ts` returns
 holes as plain sentences for a developer. `builder/ui-spec.md` § 3 item 2 (ruled 2026-11-07)
 rules that each hole is a record naming the item and what is missing. Task 10 has written the
-nine holes into `schema/v0.md` § Validity, "The finished AppSpec", each with its path, its
+eleven holes into `schema/v0.md` § Validity, "The finished AppSpec", each with its path, its
 condition and its sentence. Task 09 has given the engine the exported record type for a
 refusal, with a `where`, a `path` and a `sentence`. Build from those two.
 
@@ -18,8 +18,10 @@ refusal, with a `where`, a `path` and a `sentence`. Build from those two.
    for each does. Add the four ruled 2026-11-24, each on the condition its line in the
    schema gives: a component with no realization, an `enum` field with no values, an
    `object-list` field with no fields, and a bare `parameterizes` edge whose target component
-   declares an input. Add the one ruled 2026-11-25, on the condition its line gives: a
-   component whose `componentType` is `"open"` with no `acceptedAsTerminal`.
+   declares an input. Add the three ruled 2026-11-25, each on the condition its line gives: a
+   component whose `componentType` is `"open"` with no `acceptedAsTerminal`; a `do-data`
+   or `read` requirement with neither `dataTypeIds` nor `readIds` and no
+   `realization: "implicit"`; and a data type whose `fields` is an empty list.
 2. `Engine.emit` still refuses a document with holes. Its refusal carries the records.
 3. In `src/driver/driver.ts`, the `incomplete-document` wall and `peek` carry the records in
    place of strings. `src/driver/cli.ts` prints them as it printed the strings.
@@ -62,6 +64,13 @@ among them. New tests, named for this task, check:
 - a component whose `componentType` is `"open"` with no `acceptedAsTerminal` gives one hole
   whose path reaches that component's `acceptedAsTerminal`, and the same component with
   `acceptedAsTerminal: true` gives none;
+- a `do-data` requirement and a `read` requirement, each with neither `dataTypeIds` nor
+  `readIds`, give one hole apiece whose path reaches that requirement's `dataTypeIds`; the
+  same requirement with either list, or with `realization: "implicit"`, gives none, and so
+  does a bare `show` or `do-ui` requirement;
+- a data type whose `fields` is an empty list gives one hole whose path reaches that data
+  type's `fields`, for a `source` of `new` and of `existing-lexicon` alike, and a type with
+  one field gives none;
 - every hole's sentence equals the sentence on its line in `schema/v0.md` § Validity, "The
   finished AppSpec";
 - `Engine.emit` on a document with holes refuses and the refusal carries the same records;
@@ -73,7 +82,7 @@ In `../appspec-wizard`: `Engine.holes` and `Engine.emit` in `src/engine/engine.t
 test files beside them; `docs/driving.md`. Nothing else.
 
 ## Must not
-Do not add a hole beyond the nine in the schema, or change when one of today's four is
+Do not add a hole beyond the eleven in the schema, or change when one of today's four is
 reported. Do not make the engine ask the edge's question again; that is a later task. The generation gate's three cases, the
 items a deletion leaves pointing at nothing, an answer with no requirement, and a list that
 uses a field that is gone are `builder/ui-spec.md` § 3 item 3's, built in a later task. Do

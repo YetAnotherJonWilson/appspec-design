@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-25 (evening) — task 16 run; three unfinished items added to task 10
+
+Task 16, the first engine task through the pipeline, passed review on its first attempt in
+about 4 minutes and is merged into `../appspec-wizard` main: the unused widgets list is gone
+and 191 tests pass. The merge gate script failed on a relative task path when given another
+repo; fixed on main at the user's word. Reading task 10, the user asked whether its list of
+unfinished items had had the pass the validity list had; it had not. `## Shape` was read
+through in the session and three items were ruled in: an open component not accepted, a data
+requirement with no data attached, and a data type with no fields (`notes/decisions.md`,
+2026-11-25, fourth to sixth). Tasks 10 and 11 carry eleven; both are drafts. Not done: the
+flow doc read question by question for what a skipped question leaves; the worktree and
+branch `task/16` in `../appspec-wizard` still stand.
+
 ### 2026-11-25 (later) — the task drafts' questions answered
 
 The seven questions task drafting had left, and an eighth that came up, were put to the user

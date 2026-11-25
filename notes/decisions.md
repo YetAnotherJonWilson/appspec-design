@@ -298,6 +298,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-25 (second) — the readings made in completing the validity list (DQ-73), confirmed one at a time
 - 2026-11-25 (third) — the task drafts' eight questions answered: task 09 split into a chain of three; the first path waits on the first three questions' finished words; four points of the first path ruled
 - 2026-11-25 (fourth) — an open component the person has not accepted is a ninth hole of the finished AppSpec
+- 2026-11-25 (fifth) — a data requirement with no data attached is a tenth hole, unless marked implicit
+- 2026-11-25 (sixth) — a data type with no fields, new or adopted, is an eleventh hole
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11572,4 +11574,52 @@ leaving it for the later piece that builds § 3 item 3's cases.
 - `schema/v0.md` § Validity, the list of what the working document's check does not require;
   `builder/ui-spec.md` § 3 item 3, the incomplete list's groups; tasks 10 and 11 (drafts) —
   done 2026-11-25.
+- `schema/v0.md` § Validity, "The finished AppSpec": task 10. The engine: task 11.
+
+## 2026-11-25 (fifth) — A data requirement with no data attached is a tenth hole
+
+The user asked for the pass the validity list had (DQ-73) to be made for the holes: `## Shape`
+read through for every condition on a finished document. Every one is among the nine or among
+`builder/ui-spec.md` § 3 item 3's cases, but for one. `## Shape` says a `do-data` and a `read`
+requirement are "always data-bound", and that "an implicit-marked requirement may stay bare".
+The question that attaches the data offers "skip for now", which writes nothing. So a
+requirement of either type can be left with neither `dataTypeIds` nor `readIds`, and nothing
+reported it.
+
+Ruled by the user: it is a tenth hole, written with the others in task 10. A requirement
+marked `realization: "implicit"` is not one. Not taken: leaving it for the later piece that
+builds § 3 item 3's cases; not counting it as unfinished.
+
+Not read in the pass: `notes/wizard-flow.md`, question by question, for what each skipped
+question leaves behind.
+
+### To apply
+
+- `schema/v0.md` § Validity, the list of what the working document's check does not require;
+  `builder/ui-spec.md` § 3 item 3, the incomplete list's groups; `notes/roadmap.md` § C4;
+  tasks 10 and 11 (drafts) — done 2026-11-25.
+- `schema/v0.md` § Validity, "The finished AppSpec": task 10. The engine: task 11.
+
+## 2026-11-25 (sixth) — A data type with no fields is an eleventh hole
+
+Found in the same pass as the tenth, by likeness and not from a stated condition: `## Shape`
+said nothing of a data type's empty `fields`, while an empty nested `fields` of an
+`object-list` field was already a hole. It arises two ways. A new type's field question is
+skipped. An adopted type has no fields until a component picks some: unlike the existing
+builder, which copies every field of the published format in at adoption, the wizard records
+only the fields the app's displays use (DQ-19, 2026-06-04). The records themselves are read
+and written under the published format's own identifier; the field list is the app's note of
+what it uses.
+
+Ruled by the user: a data type whose `fields` is an empty list is an eleventh hole, for a new
+type and an adopted one alike.
+
+Noted, not ruled: `builder/generator-spec.md` does not yet say how the generated app gets an
+adopted format's full published definition.
+
+### To apply
+
+- `schema/v0.md`: the FIELDS comment in `## Shape`, and § Validity, the list of what the
+  working document's check does not require; `builder/ui-spec.md` § 3 item 3, the incomplete
+  list's groups; `notes/roadmap.md` § C4; tasks 10 and 11 (drafts) — done 2026-11-25.
 - `schema/v0.md` § Validity, "The finished AppSpec": task 10. The engine: task 11.
