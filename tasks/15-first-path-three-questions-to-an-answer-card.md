@@ -32,17 +32,24 @@ Next, and the left box with its answer cards.
    (§ 1 item 5, § 4 item 4 point 2).
 3. The words. Every word of a question on a card comes from the question the session gives:
    its prompt, its hint when it has one, and its choices. None is typed into the UI's code.
-4. The three questions, as the engine has them today.
+4. The three questions, in their finished words (`builder/ui-spec.md` § 5 item 5 point 2),
+   which the engine holds once task 20 is done.
    First, how central repo data is to the app: the choices as option rows (scenario F, and
    the option rows of `ui-04`), and Next.
    Second, the kind of app and its name: the choices as option rows, one line of text
-   labeled as the name, and Next. Both are needed before Next can be used.
+   labeled as the name, and the button, which reads "Open the workspace", the label the
+   question gives. Both are needed before the button can be used.
    Third, what the app should do: a box for a sentence of text, in the look of the text box
    in scenario D, and Next.
 5. The answer card. When the third answer is accepted, a card with the typed sentence joins
    the Answers list, in the look of the answer cards in `ui-04`, arriving as § 1 item 14
    rules: it slides in, and with reduced motion on it fades in in place (§ 4 item 4
    point 4).
+   On the first and third cards Next cannot be used until an option is chosen or something
+   other than spaces is typed, and no option is chosen in advance.
+   After the third answer the dialog shows no card, though the engine has a fourth
+   question ready. This holds only until the build step that adds that question's control;
+   it is not how the finished wizard behaves (§ 5 item 5 point 2).
 6. Keys. Tab reaches every control, Enter or Space operates it, and focus shows the 2px
    accent outline with a 2px gap (§ 4 item 4 point 1). Each control is the browser's own
    button or form field, with a label (§ 4 item 4 point 2).
@@ -56,7 +63,7 @@ token; write the markup fresh; copy neither mockup's script nor its knobs bar (�
 nobody
 
 ## After
-task 14
+task 14, task 20
 
 ## Reading
 The _To look at_ entry the reviewer writes, and any _visible choice_ lines: about 150 words.
@@ -102,14 +109,3 @@ Do not edit any file under `src/engine/`, `src/templates/`, `src/types/` or `src
 or the session's files from task 14 beyond calling them; anything the engine or the session
 lacks is a wall to report (§ 4 item 6 point 2). Do not add a package. Do not compare
 screenshots (§ 5 item 2 point 2).
-
-Four things are not ruled, and this draft is not to be marked ready until the user has
-answered each; if any is still open when the task runs, stop and report a wall:
-- whether the cards show the engine's words as they are today, which are placeholders
-  (`do-led` as a choice; one prompt holding three variants for the third question), or the
-  words scenario F draws, which the flow and the engine do not hold;
-- whether the second card's button reads Next (§ 5 item 5 point 2) or "Open the workspace"
-  (scenario F);
-- what the dialog shows after the third answer, when the engine's fourth question is one
-  this task builds no control for;
-- whether Next can be used on the first and third cards before anything is chosen or typed.

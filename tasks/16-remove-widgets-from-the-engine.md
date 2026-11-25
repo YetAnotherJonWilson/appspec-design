@@ -25,7 +25,7 @@ brings `../appspec-wizard` in line. It removes; it adds nothing.
 nobody
 
 ## After
-none. It shares `src/engine/engine.ts` with tasks 09, 11 and 12, so it does not run while
+none. It shares `src/engine/engine.ts` with tasks 09, 11, 12, 17, 18 and 20, so it does not run while
 one of them is running.
 
 ## Reading

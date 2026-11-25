@@ -33,7 +33,7 @@ refusal, with a `where`, a `path` and a `sentence`. Build from those two.
 nobody
 
 ## After
-task 09, task 10
+task 18, task 10
 
 ## Reading
 The reviewer's result line: under 50 words.

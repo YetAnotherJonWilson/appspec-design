@@ -92,8 +92,3 @@ the step that first uses it (§ 5 item 11). Do not add a package beyond the four
 not add a second theme or follow the device's light or dark setting. Do not change a token's
 value from the mockup's. Do not loosen `tsconfig.json`'s strict settings. Do not edit any
 engine file or test. Do not copy the mockup's script or its knobs bar (§ 5 item 7).
-
-One thing is not ruled, and this draft is not to be marked ready until the user has answered
-it: whether "the tooling" that comes in with setup (`builder/ui-spec.md` § 5 item 11 point 3)
-includes the Cloudflare worker, its config and its Vite plugin. § 5 item 5 point 1's own list
-does not name them, so this draft leaves them out.

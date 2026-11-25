@@ -72,7 +72,3 @@ piece. Do not change when `mergeIdentity` is required. Do not edit `### The work
 `### The name rule`, `## Shape`, `notes/wizard-flow.md`, `notes/decisions.md`,
 `notes/open-questions.md`, `notes/roadmap.md`, `builder/ui-spec.md`, or anything under
 `../appspec-wizard`.
-
-One thing is not ruled, and this draft is not to be marked ready until the user has answered
-it: where the rules for an unfinished document are written. No ruling names a place; this
-draft puts them in `schema/v0.md` § Validity.

@@ -1262,7 +1262,8 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    driver's is evidence for a wall report, which the builder never writes; the Back stack holds
    what Back needs, and a history for an activity log or a bug report is not in the first version (§ 6 item 3).
    _What the engine exposes._ The next question as presented, title, prompt, hint, response
-   mode, choices with their group headers and the proposed default; an answer in, a refusal
+   mode, choices with their group headers and the proposed default, and the label of the
+   card's button when the question sets one (ruled 2026-11-25; Next when it sets none); an answer in, a refusal
    returned as accepted-or-not plus the reason, which § 1 item 13's failure strip shows; the
    snapshot, the document plus the session ledger plus the worklist, from which the UI draws
    the map (item 4: it keeps no copy); the holes list behind the Generate gate;
@@ -1975,13 +1976,29 @@ unless marked.
       passes, with one test that the page loads.
    2. The first path: the page opens straight on the workspace with the dialog card, run by
       the real engine in the browser, with no landing tour, sign-in or saving. The person
-      answers the engine's first three questions as they stand: how central repo data is to
+      answers the engine's first three questions in their finished words: how central repo data is to
       the app, a choice from a list; what kind of app it is and its name, a choice and one
       line of text; what the app should do, a sentence of free text. It ends when that
       sentence shows as an answer card in the left box. Built: the card, those two controls,
       Next and the left box. Left out: Back, Skip for now, pause, the diagram's contents and
       the phone layout; at 360px the tests check only that the path can be finished and the
-      page does not scroll sideways.
+      page does not scroll sideways. The finished words come first (ruled 2026-11-25): a
+      prose task writes the three questions' words into `notes/wizard-flow.md` (task 19),
+      an engine task brings them into the templates (task 20), and the first path waits on
+      both (item 10
+      point 2's order). The third question's card has a wording for each kind of app, the
+      kind being known by then; "What would you like to build?" stays the landing's alone
+      (§ 1 item 1), asked before the kind is known, and no person meets both. Rejected: the engine's placeholder words on the first path, with
+      the finished words after it. The second card's button reads "Open the workspace", as
+      scenario F draws it (ruled 2026-11-25); the label comes from the engine with the
+      question's other words (§ 3 item 2), and a question that sets none gets Next. After
+      the third answer the dialog shows no card (ruled 2026-11-25), only until the build
+      step that adds the fourth question's control; the finished wizard goes on to the
+      fourth question's card. Rejected: that card with no working controls; a notice that
+      the build stops here. On each of the three cards the button cannot be used until an
+      option is chosen or something other than spaces is typed, and no option is chosen in
+      advance (ruled 2026-11-25). Rejected: a button always usable with the refusal shown,
+      which needs the failure strip this step leaves out.
    3. Its done check: a browser test walks the path by keys alone in all three browsers and
       at both widths, and checks the answer card shows the typed sentence, the scanner
       reports nothing at each state, the reduced-motion run reaches the same end, and the
@@ -2089,6 +2106,13 @@ unless marked.
        `notes/wizard-flow.md` and `schema/v0.md` up to § 3's ruling, then the engine task
        written from them, as the engine was built and as the validator's citing of schema
        lines requires. Rejected: code first with the documents filled in after to match it.
+       The engine side of § 3 item 8 is a chain of three tasks (ruled 2026-11-25): refusals
+       as records, the name rule and the carried functions; then the validator; then the
+       answer checks. Rejected: one task, where a failed review of the validator sends the
+       answer checks back with it. What makes a document unfinished (§ 3 item 2) is written
+       in `schema/v0.md` § Validity, "The finished AppSpec" (ruled 2026-11-25), beside the
+       working document's rules, where the engine task can cite it by number. Rejected: the
+       flow document, beside each question that fills a gap, one list in eight places.
     3. The two jobs § 3 left to the build. Which ledger entries each kind of edit clears
        (§ 3 item 3): a table drafted in the task that builds the forgetting rule, which the
        user sees and may change when marking the task ready. A test per template that a
@@ -2109,7 +2133,11 @@ unless marked.
        code sitting unused whose ruled rework may change before it is needed.
     3. Two pieces come in elsewhere: the tooling with the setup task (item 5 point 1); the
        name-collision functions and case helpers inside the engine task for the name rule
-       (§ 3 item 8), which reworks them.
+       (§ 3 item 8), which reworks them. The tooling here is what item 5 point 1 lists; the
+       Cloudflare worker, its config and its Vite plugin are not in it (ruled 2026-11-25)
+       and come in a task of their own ahead of the first step that calls one of the
+       worker's routes, as point 2 rules. Rejected: with setup, where nothing calls a route
+       and the routes' ruled changes may be revised before one is needed.
 12. The pipeline's rules for UI tasks: what `notes/task-format.md` and the instructions of
     the task-preparer, test-writer, worker and reviewer agents gain from items 2, 4, 7, 8
     and 9. _Ruled_ in six points. A process change, made on a branch and merged by the user
