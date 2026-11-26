@@ -1,9 +1,10 @@
 # Task 19 — Write the finished words of the first three questions into the flow
 
-Status: draft
+Status: ready 2026-11-26
 Serves: roadmap C4, big-picture part 4.3 "The engine"
 
 ## Work
+
 Background. The flow document, `notes/wizard-flow.md`, gives every question placeholder words
 marked _(phrasing TBD)_, and the engine copies them. `builder/ui-spec.md` § 1 item 15 rules
 that each question's words are decided as its card is drawn, and § 5 item 5 point 2 (ruled
@@ -38,20 +39,26 @@ Change no code.
 6. One dated entry in `archive/wizard-flow-updates.md`.
 
 ## Needs
+
 nobody
 
 ## After
+
 none
 
 ## Reading
+
 The words written for the three questions: about 230 words. The third question's are drafts
 to accept or reword.
 
 ## Cost
-Estimated: 30 minutes, 0.3M tokens.   Actual: —
+
+Estimated: 30 minutes, 0.3M tokens. Actual: —
 
 ## Done check
+
 A checklist at `tasks/checks/19.md`, each line answered yes or no:
+
 - Does `## Template structure` name the six kinds of words in item 1?
 - Do T0's title, question, explanation and three choice labels match scenario F's first card
   character for character, each label beside its stored value?
@@ -68,10 +75,12 @@ A checklist at `tasks/checks/19.md`, each line answered yes or no:
   T0, T1 and T2?
 
 ## Scope
+
 `notes/wizard-flow.md`: `## Template structure` and the Prompt, Response mode and Options
 bullets of T0, T1 and T2. `archive/wizard-flow-updates.md`: one entry. Nothing else.
 
 ## Must not
+
 Do not change what a question does: its trigger, its mutation, what it queues, or a stored
 value. Do not write finished words for any other question; each is decided as its card is
 drawn (§ 1 item 15). Do not reword anything scenario F draws. Do not leave out the line
