@@ -55,6 +55,11 @@ Next, and the left box with its answer cards.
    button or form field, with a label (§ 4 item 4 point 2).
 7. At 360px only this is required: the path can be finished and the page does not scroll
    sideways (§ 5 item 5 point 2).
+8. The hidden heading. Task 13 left the page a main region holding one top-level heading,
+   "App Wizard", read by a screen reader and not drawn, so that the empty page passes the
+   scan (kept as built, ruled 2026-11-26). If the workspace brings a top-level heading of its
+   own, remove the hidden one, so the page has one top-level heading; if it brings none, the
+   hidden one stays.
 
 Take sizes, spacing and layout from the two mockups' CSS, each raw value replaced by a theme
 token; write the markup fresh; copy neither mockup's script nor its knobs bar (§ 5 item 7).

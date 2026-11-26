@@ -722,6 +722,38 @@ did, or a service); what the deploy service is and what it costs (strategy `big-
 § 4.10 hosting); what "breaks existing records" means precisely; whether the GitHub export
 survives; and C1's question of a design framework chosen at generation time.
 
+### C13. Where the tests live in `../appspec-wizard`, and what they are called — `idea` (captured 2026-11-26, out of task 13's review)
+
+**Blocked on:** the user's rulings on the three questions below. The task that applies them
+then runs only while no other task on `../appspec-wizard` is open, because it moves files
+those tasks add to.
+
+Every test file sits beside the code it checks. In `src/engine/` that is 26 test files among
+6 source files, so the code is hard to find; `src/driver/` has 2 tests and `src/templates/`
+has 1. Task 13 added the first test of the whole project, `src/13-ui-setup.test.ts`, which
+has no file to sit beside and went to the top of `src/`. The user's lean, not ruled: a
+`tests/` folder inside each folder that has tests.
+
+Three questions for the user:
+
+1. Where a folder's tests go: beside the code, as now, or in a `tests/` folder inside that
+   folder.
+2. Where a test of the whole project goes.
+3. Whether a test file keeps a task-number name
+   (`09-engine-refusal-records-and-name-rule.test.ts`) or is named for what it checks.
+
+One task then applies the rulings: it moves and renames the files and corrects every written
+path. What that reaches: the imports and fixture paths inside each moved test; the six task
+files in `tasks/` that name a test path such as `src/engine/replay-NN.test.ts`;
+`notes/task-format.md` and the agents' definitions where they say where a test goes or what
+it is named; the engine repo's `README.md` and `docs/`. The test runner already reads every
+`*.test.ts` under `src/`, so its setting needs no change unless question 2's answer is
+outside `src/`.
+
+Sooner is cheaper: every engine task adds test files and every draft names paths.
+
+---
+
 ## D. Lexicon-coverage audit — `standing ledger` (agreed 2026-07-12; built 2026-09-08..11, tasks 01–07)
 
 **Blocked on:** nothing. The ledger (`notes/lexicon-ledger.md`, three sections, three check scripts) is built and every candidate is ruled (`decisions.md` § 2026-09-11); it now grows only when a forcing example adds a kind or a ruling reopens a construct.

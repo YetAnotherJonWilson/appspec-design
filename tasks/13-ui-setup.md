@@ -1,6 +1,6 @@
 # Task 13 — Set up the browser UI: an empty page in the theme, the run command and the check command
 
-Status: ready 2026-11-26
+Status: done 2026-11-26
 Serves: roadmap C4, big-picture part 4.4 "The wizard's user interface"; build step "the first path" (a path step), not the last task
 
 ## Work
@@ -63,7 +63,7 @@ ruling gives it): under 80 words.
 
 ## Cost
 
-Estimated: 60 minutes, 600k tokens. Actual: —
+Estimated: 60 minutes, 600k tokens. Actual: about 12 minutes, 212k tokens (test-writer, worker, first review and hand-back; the second review not counted).
 
 ## Done check
 
