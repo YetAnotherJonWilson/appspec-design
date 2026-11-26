@@ -683,3 +683,15 @@ that agrees with `id`, `importedFrom` or `userEdited` under the name rule is ref
 sentences on the component of a read that returns several types now say it carries no
 `union` and may be of any realization, in place of "a plain `list`". Record:
 `notes/decisions.md`, 2026-11-25 and 2026-11-25 (second).
+
+**Update 2026-11-25 (a checklist's setting):** incorporated. T12's `componentType` bullet now
+says what a `checklist` asks for with its realization: `labelField`, `checkedField`, and for an
+`enum` field `checkedValue` and `uncheckedValue`. Forced by the read of the flow for what a
+skipped question leaves: the schema named no keys, and the examples' `lifecycleField` said
+nothing of which value is checked. `lifecycleField` is renamed `checkedField`, the existing
+builder's name. Record: `notes/decisions.md`, 2026-11-25 (eighth).
+
+**Update 2026-11-25 (no skip on three questions):** incorporated. T13, T16 when reached from
+the whose-records answer, and T11's input-to-read question offer no `skip for now`. Each is
+asked only because of an answer the session ledger holds, so its skip would leave no trace in
+the document. Record: `notes/decisions.md`, 2026-11-25 (ninth).

@@ -12,16 +12,16 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-25._
 
-**Next action:** the user marks task drafts ready; tasks 09 to 15 and 17 to 20 are drafts
-with no open question. Those that wait on nothing: 09, 10, 13 and 19. Task 10 lists eleven unfinished items; the flow doc is unread for what a skipped question
-leaves behind. Beside these, the generator spec
+**Next action:** the user marks task drafts ready; tasks 09 to 15 and 17 to 21 are drafts
+with no open question. Waiting on nothing: 09, 10, 13, 19 and 21. Task 10 lists fifteen unfinished items. Beside these, the generator spec
 (`builder/generator-spec.md`, roadmap C12): item 1 next. One drawing Appendix B of
 `builder/ui-spec.md` owes, the panes in rows and columns, waits on roadmap C9. The flow
 doc and schema lag § 3's rulings by design (roadmap C4's data-side list, which also holds
 engine work with no task yet).
 
-It waits on the user. *To look at* is empty; nothing is `walled` or queued. Uncommitted: the
-tenth and eleventh unfinished items and this wrap-up. Before the repo goes public, about
+It waits on the user. *To look at* is empty; nothing is `walled` or queued. Before any engine
+task runs: `../appspec-wizard` main has one failing test, task 16's check of its own branch
+(`archive/status-log.md`, top). Before the repo goes public, about
 2026-11-28: a secret scan of the repo and its history, to do. Strategy ruled 2026-11-17
 (`~/.claude/plans/wizard-strategy/thread-queue.md`). Work goes on main; the user approves each
 commit message, then commits. Branches only for the task pipeline and for rule or process

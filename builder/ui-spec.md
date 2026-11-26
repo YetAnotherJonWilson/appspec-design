@@ -231,7 +231,11 @@ active one; on the right by default, on the left when there is no room. It holds
 answered or dismissed; nothing else on the screen is clickable while it is open. Its bottom
 row holds Back, Skip for now and Next: Back returns to the previous card with
 its answer shown, so a wrong recent answer is corrected in place (item 15); Skip for now defers
-the question. Below them, two ways out as links: pause, which closes the card, makes items
+the question. Two cards have no Skip for now (ruled 2026-11-25): the one that asks which set
+of people a list draws from or who answers it, when it follows the answer that the list shows
+more than the person's own records, and the one that asks which list a control drives, when
+it follows the answer that the two are separate pieces. Each finishes an answer just given
+and its skip would leave no trace in the document; Back reopens that answer. Below them, two ways out as links: pause, which closes the card, makes items
 clickable, and sets the header to "workflow: paused" with a Resume button that restores the
 dialog exactly where it was; and exit into the manual workflow. Rejected: a popover over the
 column, a strip below it, replacing the column body.
@@ -619,7 +623,8 @@ sub-templates, the card needs these controls:
   itself does not change. Drawn as scenario C of `mockups/ui-09-question-cards.html`: a wide
   card with the two tabs, then a preview card whose primary button reads "Adopt this type".
 - an escape beside the options: neither, both, that's everything, nothing else, skip for now.
-  Skip for now is drawn as a button in the card's bottom row.
+  Skip for now is drawn as a button in the card's bottom row, on every card but the two item
+  5 names.
 
 A question is a run of small cards, one step per card, with a step counter
 (drawn in `mockups/ui-09-question-cards.html`, scenario A: the six steps of declaring a network
@@ -1367,7 +1372,9 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    note having no entry; and (2026-11-23) a list sorted by, filtered by or started from a
    field that is gone (§ 1 item 17); and (2026-11-25) a component of the open kind the person
    has not accepted as it stands, a requirement that changes or shows data with no data
-   attached, unless marked as met by the app as a whole, and a data type with no fields. Consequence for item 8's validator: since § 1 item 18 keeps the pointer, a
+   attached, unless marked as met by the app as a whole, a data type with no fields, a
+   re-imported data type set to ask about each conflict with no review set up, a checklist with
+   no field roles, a page with no components, and an app with no answers. Consequence for item 8's validator: since § 1 item 18 keeps the pointer, a
    working document may carry an id that resolves to nothing; the validator accepts it, the
    list reports it, emit alone refuses it, so a valid working document and a valid finished
    AppSpec are two bars. The one case the engine cannot see, a component realized by an Inlay

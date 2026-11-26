@@ -131,7 +131,7 @@ methods, no `parameterizes`, **one view** by construction.
 - **Components:**
   - `c-heading` — `show` content component (`contentNodes: [heading]`), binds `r5`. First-party.
   - `c-chores` — `componentType:"checklist"` over `dt-chore`, binds `r1`+`r2` (`card:req-fanin`, the #2 c3
-    pattern; `componentConfig` maps `name`→label, `status`→lifecycle).
+    pattern; `componentConfig` maps `name`→label, `status`→checkbox).
   - `c-add-chore` — `form` over `dt-chore`, binds `r1`.
   - `c-groceries` — `componentType:"checklist"` over `dt-grocery`, binds `r3`+`r4`.
   - `c-add-grocery` — `form` over `dt-grocery`, binds `r3`.
@@ -227,10 +227,10 @@ Green prefix (the #1/#2 owned-checklist machinery — chain resolved end-to-end 
   - **`c-heading`** — `show` content component, binds `r5`; `contentNodes: [ { type:"heading", text:"Home
     hub" } ]` (DQ-46: its own small component; no decorative content on any data component).
   - **`c-chores`** — `componentType:"checklist"` over `dt-chore`, binds `r1`+`r2`;
-    `componentConfig { labelField:"name", lifecycleField:"status" }`.
+    `componentConfig { labelField:"name", checkedField:"status", checkedValue:"done", uncheckedValue:"open" }`.
   - **`c-add-chore`** — `componentType:"form"` over `dt-chore`, binds `r1`.
   - **`c-groceries`** — `componentType:"checklist"` over `dt-grocery`, binds `r3`+`r4`;
-    `componentConfig { labelField:"name", lifecycleField:"status" }`.
+    `componentConfig { labelField:"name", checkedField:"status", checkedValue:"bought", uncheckedValue:"needed" }`.
   - **`c-add-grocery`** — `componentType:"form"` over `dt-grocery`, binds `r3`.
   - **🟥 BLOCKED at T15 → DQ-49: the tabbed unit (`c-tabs`) was NOT formed.** Forming its component node
     already presumes answers the schema does not have — what its `bindings` may contain (a slot surface?),

@@ -606,6 +606,10 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   affordance, as for T16). Nothing else — but note the sweep: the moment this node lands, a
   written returned type meets T14's structural condition and the identity question dispatches
   next (it is family).
+- **No skip** (ruled 2026-11-25): this question finishes the whose-records answer, which lives
+  in the session ledger, so a skip would leave a plain read of the person's own records and
+  nothing in the document to say otherwise. `skip for now` is not offered; going back reopens
+  the whose-records answer.
 - **Not exercised end-to-end:** no session has chosen the literal or data-derived form, or
   declared a typed input or a multi-type return on a set read (#2 carries `configured`).
 
@@ -935,7 +939,10 @@ Draws the **`parameterizes`** edge — a component's output supplies a parameter
     queued item outlives trigger sweeps on that answer's authority.
   - **Prompt:** "When someone supplies a value in *<this input>*, which read does it drive?"
     *(phrasing TBD)*
-  - **Response mode:** `select-from-prior` — pick the consuming read component.
+  - **Response mode:** `select-from-prior` — pick the consuming read component. **No skip**
+    (ruled 2026-11-25): the question finishes T15's two-linked or wire answer, which lives in
+    the session ledger, so a skip would leave a control wired to nothing with no mark in the
+    document. `skip for now` is not offered; going back reopens T15's answer.
   - **Mutation — the live source of a typed input (DQ-69 + DQ-70, 2026-09-04):** the answer
     `{ species:"input-to-read", readComponentId, input? }` sets the input component's
     **`parameterizes`**. Where the target component declares typed inputs (its own, or those of the
@@ -1064,8 +1071,13 @@ It runs after a view's requirements are defined and before T12 realizes each com
   - a framework **`componentType`** (closed-top set `list`/`detail`/`form`/`table`/`card`/`menu`/
     `text`/`checklist`/`forward-back`/`direct` — the last two added by DQ-45, 2026-07-03, the chrome
     nav siblings of `menu`, must-match `navControlType`) — render **derived** from the type + the
-    bound data type's fields; some primitives need a small field→role config (`componentConfig`,
-    e.g. label/checkbox fields). NB **`group`** (DQ-57, 2026-08-15) is in the closed set but
+    bound data type's fields; some primitives need a small field→role config (`componentConfig`).
+    A **`checklist`** asks for it in the same answer (ruled 2026-11-25): which `text` field is
+    each row's label (`labelField`), and which field the checkbox reads and writes
+    (`checkedField`), a `yes-no` field or an `enum` field; for an `enum` field, which of its
+    values is checked and which unchecked (`checkedValue`, `uncheckedValue`), two different
+    values, neither the `tombstoneValue`. The rules: `schema/v0.md` § Validity, "A checklist's
+    setting". NB **`group`** (DQ-57, 2026-08-15) is in the closed set but
     **event-minted only** — created by the "combine components" user event, never offered on this
     menu;
   - an **`inlayComponentRef`** (open-bottom AT-URI of a chosen/authored Inlay component) — when the
@@ -1464,6 +1476,9 @@ picture's component a *size* input.
     links from a type back to itself), so nothing acceptable is hidden and nothing unacceptable
     is shown; #24 sees `mergedInto` and `mergedFrom` under each header, both true — one per
     role.
+- **No skip when reached from the whose-records answer** (ruled 2026-11-25): as at T13,
+  `skip for now` is not offered and going back reopens that answer. Reached from the
+  revisit-read event, the question may be left: the read stands as it was.
 - **Step 2 — bind it, both edges (DQ-60 2b, 2026-08-19):** the component binds the **read**
   (DQ-23 / P7 — render derived from `returns`), rather than the raw output data type. T16
   maintains the two-sided symmetry itself, order-independently: it writes the target

@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-25 (night) — the flow read for skipped questions; fifteen unfinished items; a failing test on the engine's main
+
+`notes/wizard-flow.md` was read question by question for what a skipped question leaves.
+Four more unfinished items were ruled into task 10, fifteen in all. A checklist's setting got
+its four keys and rules 108 to 111, with task 21 drafted for the engine's fixtures and task
+17 moved after it. The questions that finish an answer held only in the session lost their
+"Skip for now" (`notes/decisions.md`, 2026-11-25, seventh to ninth). The worktree and branch
+`task/16` are removed. Found and not fixed: `npm test` on `../appspec-wizard` main fails one
+test, in `src/engine/16-remove-widgets-from-the-engine.test.ts`, which checks that the
+branch's changes name three files and so fails once merged; its neighbor, "no test or
+fixture differs from the branch's start", will fail on any later task that edits one. Two
+parts to the fix: remove those two tests, and change the test-writer's definition so checks
+of a branch's changes do not go into tests that stay.
+
 ### 2026-11-25 (evening) — task 16 run; three unfinished items added to task 10
 
 Task 16, the first engine task through the pipeline, passed review on its first attempt in

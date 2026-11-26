@@ -300,6 +300,9 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-25 (fourth) — an open component the person has not accepted is a ninth hole of the finished AppSpec
 - 2026-11-25 (fifth) — a data requirement with no data attached is a tenth hole, unless marked implicit
 - 2026-11-25 (sixth) — a data type with no fields, new or adopted, is an eleventh hole
+- 2026-11-25 (seventh) — the flow read question by question for what a skip leaves: four more holes, fifteen in all; a repeating import without source tracking not added; skips that leave no trace in the document ruled the same day (ninth)
+- 2026-11-25 (eighth) — a checklist's setting: `labelField`, `checkedField`, and for an `enum` field `checkedValue` and `uncheckedValue`; `lifecycleField` renamed
+- 2026-11-25 (ninth) — no "skip for now" on the questions that finish an answer held only in the session: the set and who-answers questions, and which list a control drives
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11623,3 +11626,108 @@ adopted format's full published definition.
   working document's check does not require; `builder/ui-spec.md` § 3 item 3, the incomplete
   list's groups; `notes/roadmap.md` § C4; tasks 10 and 11 (drafts) — done 2026-11-25.
 - `schema/v0.md` § Validity, "The finished AppSpec": task 10. The engine: task 11.
+
+## 2026-11-25 (seventh) — The flow read for what a skipped question leaves: four more holes
+
+`notes/wizard-flow.md` was read question by question, at the user's word, for what each
+question leaves in the document when it is skipped. Most skips land on one of the eleven
+holes or on `builder/ui-spec.md` § 3 item 3's cases. Six cases did not; the user ruled on
+five.
+
+Ruled holes, with the eleven making fifteen:
+
+1. A data type whose `origin.onConflict` is `"ask-user"` while no data type holds a
+   `record-snapshot` field whose `snapshotOf` names it. The person chose to review each
+   conflict and skipped T18, which makes the proposed-update type, the list and the form; the
+   app would have the setting and nowhere to review. The condition is T18's own trigger.
+2. A component whose `componentType` is `"checklist"` with no `componentConfig`: nothing
+   says which field is the label and which the checkbox.
+3. A view whose `componentIds` is an empty list.
+4. A document whose `answers` is an empty list: an app with a name and a kind and nothing
+   else.
+
+Not added, by the user's word: a repeating import (`origin.refresh:"recurring"`) with no
+`provenance:"per-record"`. The flow says to set the two together and the engine's note says
+"not enforced here"; § Validity has no rule for it.
+
+Ruled the same day (ninth): skips that leave no trace in the document. T13 and T16 are asked only
+because of the whose-records answer, and T11's input-to-read question only because of T15's
+"two linked components"; both earlier answers live in the session ledger. A skip there leaves
+a plain read of the person's own records, or a control wired to nothing, and § 3 item 3
+computes the incomplete list from the document. The engine has "skip for now" on T6 alone,
+while `builder/ui-spec.md` § 1 puts it on every card.
+
+The schema named no keys for a checklist's `componentConfig`; ruled the same day (eighth).
+
+### To apply
+
+- `schema/v0.md`: four comments in `## Shape`, and § Validity, the list of what the working
+  document's check does not require; `builder/ui-spec.md` § 3 item 3, the incomplete list's
+  groups; `notes/roadmap.md` § C4; tasks 10 and 11 (drafts) — done 2026-11-25.
+- `schema/v0.md` § Validity, "The finished AppSpec": task 10. The engine: task 11.
+
+## 2026-11-25 (eighth) — A checklist's setting: four keys
+
+`## Shape` said a checklist's `componentConfig` is "a small field→role map" and named no
+keys. The two examples with checklists (#2, #20) wrote `labelField` and `lifecycleField`, the
+second naming an `enum` field such as pending / done / removed; nothing said which value is
+the ticked one. The existing builder's `ChecklistConfig` has `labelField` and `checkedField`,
+a yes/no field. A generator could not build a checklist from the document.
+
+Ruled by the user, as drafted:
+
+- `labelField`: a `text` field of the data type the checklist binds, shown as each row's text.
+- `checkedField`: the field the checkbox reads and writes, a `yes-no` field or an `enum`
+  field. The existing builder's name; `lifecycleField` is renamed.
+- `checkedValue` and `uncheckedValue`: required when `checkedField` is an `enum` field, two
+  different values of it, neither its `tombstoneValue`; refused with a `yes-no` field.
+- A setting that breaks any of these is refused as wrong. A checklist with no setting at all
+  stays a hole (seventh, point 2).
+
+Not taken: taking the checklist item back out of the holes, which leaves a checklist nothing
+can build and puts the same ruling off to the generator spec; leaving the keys to the
+generator spec with the hole checking only that a setting is there.
+
+Noted, not ruled: #20's two checklists remove a row by setting `status` to `removed`, and
+their fields carry no `tombstoneValue`, so nothing in the document says which value means
+removed.
+
+### To apply
+
+- `schema/v0.md`: the `componentConfig` comment and § Validity rules 108 to 111;
+  `notes/wizard-flow.md` T12 and its update log; the two example apps, four files;
+  `notes/roadmap.md` § C4; task 17's rule count and After line — done 2026-11-25.
+- `../appspec-wizard`, the fixtures, three test files and the type: task 21 (draft). The
+  checks: tasks 17 and 18 (drafts).
+- The card that asks for the picks: not drawn (`builder/ui-spec.md`), noted on the roadmap.
+
+## 2026-11-25 (ninth) — No skip on the questions that finish an answer the document does not hold
+
+The case left open in the seventh entry. T13 and T16 are asked because the person answered
+that a read shows a set of people, the whole network, or something worked out from other
+data; T11's input-to-read question because the person answered at T15 that a control and the
+read it drives are two pieces. Both earlier answers live in the session ledger. Skipped, the
+document shows a plain read of the person's own records, or a control wired to nothing, and
+both are legal, so the incomplete list (`builder/ui-spec.md` § 3 item 3, computed from the
+document) cannot report them.
+
+Ruled by the user: those cards offer no "Skip for now". Back reopens the earlier answer, so
+the person finishes the thought or takes it back. It is an exception to
+`builder/ui-spec.md` § 1 item 5, where every card has Skip.
+
+Applied as written, to the questions when they follow the earlier answer. T16 reached from
+the revisit-read event keeps its skip: the read stands as it was.
+
+Rejected: writing the earlier answer into the document, two new fields in the schema with
+their rules and engine work; counting every skipped question as unfinished, which would stop
+the incomplete list coming from the document alone and lose the entries on export.
+
+Left: a person who pauses on such a card and never resumes leaves the question outstanding
+in the session only.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 5 and 15; `notes/wizard-flow.md` T13, T16 and T11, and its
+  update log; `notes/roadmap.md` § C4 — done 2026-11-25.
+- The engine: no task yet. `mockups/ui-09-question-cards.html`, scenario "Who answers",
+  still draws the shared Skip button; not changed.

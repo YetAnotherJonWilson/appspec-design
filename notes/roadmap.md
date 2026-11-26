@@ -183,9 +183,20 @@ ahead of the build step that first uses it, the documents before the engine each
   component declares an input (tasks 10 and 11, drafts); and it asks the edge's question
   again when a read's revisit or a component's own inputs give the target an input (no task
   drafted yet). The documents are done (2026-11-24).
-- Three more holes (ruled 2026-11-25), eleven in all: the engine reports a component of the
+- Seven more holes (ruled 2026-11-25), fifteen in all: the engine reports a component of the
   open kind with no `acceptedAsTerminal`, a `do-data` or `read` requirement with no data
-  attached and no implicit mark, and a data type with no fields (tasks 10 and 11, drafts).
+  attached and no implicit mark, a data type with no fields, an `"ask-user"` data type with
+  no review set up, a `checklist` with no `componentConfig`, a view with no components, and
+  an empty `answers` (tasks 10 and 11, drafts).
+- A checklist's setting (ruled 2026-11-25): `labelField`, `checkedField`, and for an `enum`
+  field `checkedValue` and `uncheckedValue`; § Validity rules 108 to 111. The engine's
+  fixtures and tests: task 21 (draft); the checks come with tasks 17 and 18. Owed: the card
+  that asks for these picks is not drawn in `builder/ui-spec.md`; and which value means
+  removed on a checklist whose field has no `tombstoneValue` (#20) is not ruled.
+- No skip on three questions (ruled 2026-11-25): T13, T16 after the whose-records answer, and
+  T11's input-to-read question. No task yet; the engine has `skip for now` on T6 alone, and
+  what it records for a skip on any other card is not specified. Owed: scenario "Who
+  answers" of `mockups/ui-09-question-cards.html` draws the shared Skip button.
 - § 3 item 8, the DQ-73 amendment (2026-11-24): `schema/v0.md` § Validity was read against
   `## Shape` again and every condition found is listed, under a new heading where it fits none
   of the six, each placed as wrong or only missing (DQ-72) (done 2026-11-25; the engine's

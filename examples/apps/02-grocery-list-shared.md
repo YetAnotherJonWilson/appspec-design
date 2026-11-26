@@ -155,7 +155,7 @@ views (`v1` picker, `v2` single list), `archetype: do-led`.
     `dt-item`; fulfilled by setting `status` to `removed`). Same T3 → T3.5 → T4 path as `r5`.
   - **Components for r5/r6 — folded onto `c3`.** T6 binds both to existing `dt-item`. T12
     realizes `c3` as `componentType: "checklist"` (already in DQ-7's closed-top set — no new
-    framework vocabulary) with `componentConfig: { labelField: "name", lifecycleField: "status" }`.
+    framework vocabulary) with `componentConfig: { labelField: "name", checkedField: "status", checkedValue: "done", uncheckedValue: "pending" }`.
     Both r5 (check off → toggle `status` between `pending`/`done`) and r6 (remove → set
     `status` to the tombstoneValue `removed`) operate on the same `status` field on the same
     `dt-item` records `c3` already shows — natural req-fanin onto one component. `c3.bindings.requirementIds`

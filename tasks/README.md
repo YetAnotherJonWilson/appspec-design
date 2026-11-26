@@ -43,10 +43,11 @@ build step starts.
 | 14 | The browser session: the UI's wrapper around the engine | draft | 12, 13 | `../appspec-wizard`: new files in the UI's folder and their unit tests |
 | 15 | The first path: three questions answered, ending on an answer card | draft | 14, 20 | `../appspec-wizard`: files in the UI's folder, the page's HTML, new browser tests |
 | 16 | Remove the unused widgets list from the engine | done | none | `../appspec-wizard`: `src/types/appspec.ts`, two places in `src/engine/engine.ts`, one line of `src/engine/replay.ts` |
-| 17 | The engine checks the whole document after every answer | draft | 09 | `../appspec-wizard`: `src/engine/engine.ts`, one new validator file under `src/engine/`, new tests, `docs/driving.md` |
+| 17 | The engine checks the whole document after every answer | draft | 09, 21 | `../appspec-wizard`: `src/engine/engine.ts`, one new validator file under `src/engine/`, new tests, `docs/driving.md` |
 | 18 | Each question checks its answer before writing | draft | 17 | `../appspec-wizard`: `src/templates/*.ts`, `src/engine/engine.ts`, new files under `src/engine/`, new tests, `docs/driving.md` |
 | 19 | Write the finished words of the first three questions into the flow | draft | none | `notes/wizard-flow.md` § Template structure and T0, T1, T2; one entry in `archive/wizard-flow-updates.md` |
 | 20 | The engine gives the first three questions in their finished words | draft | 19 | `../appspec-wizard`: `src/templates/support.ts`, the T0, T1 and T2 templates, the presented question in `src/engine/engine.ts`, `src/driver/cli.ts`, new tests, `docs/driving.md` |
+| 21 | The engine's examples and tests use the ruled checklist setting | draft | none | `../appspec-wizard`: two fixtures, the named lines of `src/engine/replay-02.test.ts`, `src/engine/replay-20.test.ts` and `src/engine/engine.test.ts`, `ComponentConfig` in `src/types/appspec.ts` |
 
 ## Preparer notes
 

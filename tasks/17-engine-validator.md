@@ -9,7 +9,7 @@ document after every answer and refuse what is wrong; § 5 item 10 rules it is b
 the browser UI's first path, as a chain of three tasks. This is the second. Task 09 has
 given the engine the exported record type for a refusal (`Problem`), the way a refusal's
 list of records reaches the caller, and the two name functions. Read § 3 item 8 in full. The
-rules are in `schema/v0.md` § Validity, completed 2026-11-25 (DQ-73): 107 rules. Build from
+rules are in `schema/v0.md` § Validity, completed 2026-11-25 (DQ-73), with a checklist's setting added the same day: 111 rules. Build from
 those.
 
 1. The validator. One function in a new file under `src/engine/` that takes a working
@@ -28,7 +28,8 @@ those.
 nobody
 
 ## After
-task 09
+task 09, task 21 (the fixtures must hold the ruled checklist setting before rules 108
+to 111 are checked)
 
 ## Reading
 The reviewer's result line and the reservations, if any: under 100 words. The code is

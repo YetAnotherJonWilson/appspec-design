@@ -115,9 +115,9 @@
     {
       "id": "c-chores",
       "name": "chores checklist — see, check off, and remove chores",
-      "//bindings": "T15: the checklist binds its section's pair r1+r2 (card:req-fanin, the #2 c3 pattern). T12: componentType 'checklist' over dt-chore; componentConfig maps name->label, status->lifecycle. A slotted child (c-tabs.bindings.slots.tab1Panel) — first-class here with all its own bindings (DQ-49 ruling 4), represented in v-hub by the composite.",
+      "//bindings": "T15: the checklist binds its section's pair r1+r2 (card:req-fanin, the #2 c3 pattern). T12: componentType 'checklist' over dt-chore; componentConfig maps name->label, status->checkbox (done / open). A slotted child (c-tabs.bindings.slots.tab1Panel) — first-class here with all its own bindings (DQ-49 ruling 4), represented in v-hub by the composite.",
       "componentType": "checklist",
-      "componentConfig": { "labelField": "name", "lifecycleField": "status" },
+      "componentConfig": { "labelField": "name", "checkedField": "status", "checkedValue": "done", "uncheckedValue": "open" },
       "origin": "first-party",
       "bindings": {
         "requirementIds": ["r1", "r2"],
@@ -140,7 +140,7 @@
       "name": "groceries checklist — see, check off, and remove groceries",
       "//bindings": "T15: binds r3+r4 (card:req-fanin), the grocery twin of c-chores. T12: componentType 'checklist' over dt-grocery. A slotted child (tab2Panel).",
       "componentType": "checklist",
-      "componentConfig": { "labelField": "name", "lifecycleField": "status" },
+      "componentConfig": { "labelField": "name", "checkedField": "status", "checkedValue": "bought", "uncheckedValue": "needed" },
       "origin": "first-party",
       "bindings": {
         "requirementIds": ["r3", "r4"],

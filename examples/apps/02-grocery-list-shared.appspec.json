@@ -174,7 +174,9 @@
       },
       "componentConfig": {
         "labelField": "name",
-        "lifecycleField": "status"
+        "checkedField": "status",
+        "checkedValue": "done",
+        "uncheckedValue": "pending"
       }
     },
     {
