@@ -695,3 +695,13 @@ builder's name. Record: `notes/decisions.md`, 2026-11-25 (eighth).
 the whose-records answer, and T11's input-to-read question offer no `skip for now`. Each is
 asked only because of an answer the session ledger holds, so its skip would leave no trace in
 the document. Record: `notes/decisions.md`, 2026-11-25 (ninth).
+
+**Update 2026-11-26 (the first three questions' words):** incorporated. `## Template structure`
+names the words a question on a card has, each given by its template: a title, the question,
+an explanation, each choice's label and second line, a label for each part of an answer, and
+the button's label when it is not Next. T0 and T1 carry the words of scenario F's two cards
+(`mockups/ui-09-question-cards.html`), each choice label against the value it stores, and
+lose their _(phrasing TBD)_ marks. T2 carries, for its first asking, a title, a question for
+each of `do-led`, `know-led` and `mixed`, and an explanation, each marked _(draft)_ until the
+user accepts or rewords it; the re-offer's words are unchanged. Rulings: `builder/ui-spec.md`
+§ 1 item 15, § 3 item 2 and § 5 item 5 point 2 (2026-11-25).
