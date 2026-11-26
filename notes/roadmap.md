@@ -794,6 +794,11 @@ own copy of the words. A way to do it: an optional pointer on an `open` componen
 whose description it takes. It belongs with the save-for-reuse library the schema's
 Terminology note names, and changes what the generator does for open components. Unforced —
 waits for an app that needs it.
+Another, noted 2026-11-26 after task 13's install: **`npm audit` in `../appspec-wizard` flags
+six issues**, all in development packages. Three sit under Vite (`nanoid`, `postcss`,
+`source-map-js`) and `npm audit fix` updates them; two sit under Vitest (`tinypool`,
+`@vitest/mocker`) and need Vitest moved from version 3 to 4, a breaking change. A small task
+of its own, since it changes `package.json`.
 
 ## F. The reads refactor — implementation trial — `active` (ratified 2026-09-01; trial reported 2026-09-02; **GO ruled 2026-09-03**, DQ-71 landed on the branch)
 

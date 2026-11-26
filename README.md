@@ -12,19 +12,20 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-26._
 
-**Next action:** the user marks task drafts ready; tasks 09, 11 to 15 and 17 to 20 are
-drafts with no open question. Waiting on nothing: 09, 13 and 19; 09 first, since 17, 18, 11
-and 12 follow it in a chain. Beside these, the generator spec
-(`builder/generator-spec.md`, roadmap C12): item 1 next. One drawing Appendix B of
-`builder/ui-spec.md` owes, the panes in rows and columns, waits on roadmap C9. The flow
-doc and schema lag § 3's rulings by design (roadmap C4's data-side list, which also holds
-engine work with no task yet).
+**Next action:** three questions for the user, then task drafts to mark ready:
+whether an accented letter becomes its plain form when a name is folded
+(`notes/decisions.md`, 2026-11-26, "Not ruled"); the third question's draft words, marked
+_(draft)_ under T2 in `notes/wizard-flow.md`, which task 20 builds on; and two gaps task 19
+left in the flow (the `19` lines under *Preparer notes*, `tasks/README.md`). Drafts waiting
+on nothing: 17 and 20, one at a time (they share a file); 17 first, since 18, 11, 12,
+14 and 15 follow. Beside these: the generator spec (`builder/generator-spec.md`, roadmap
+C12), item 1 next; one drawing Appendix B of `builder/ui-spec.md` owes, waiting on roadmap
+C9. The flow doc and schema lag § 3's rulings by design (roadmap C4).
 
-*To look at* is empty; nothing is `walled` or queued. Before the repo goes public, about
-2026-11-28: a secret scan of the repo and its history, to do. Strategy ruled 2026-11-17
-(`~/.claude/plans/wizard-strategy/thread-queue.md`). Work goes on main; the user approves each
-commit message, then commits. Branches only for the task pipeline and for rule or process
-changes. Example-run state: `examples/queue.md` *Next up*.
+*Needs your eye* and *To look at* are empty; nothing is `walled` or queued. Before the repo
+goes public, about 2026-11-28: a secret scan of its history. Work goes on main;
+the user approves each commit message, then commits. Branches only for the task pipeline and
+rule or process changes. Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
 

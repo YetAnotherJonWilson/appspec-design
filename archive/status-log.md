@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-26 (later) — tasks 09, 19 and 13 run and merged; the letters of a folded name ruled (DQ-75)
+
+Task 09 gave the engine a refusal as a list of records and the name rule's two functions;
+task 19 wrote the finished words of the first two questions into the flow and drafted the
+third's; task 13 set up the browser UI: an empty themed page, `npm run dev` and
+`npm run check`. Engine main `9862798`, 231 unit tests and 57 browser tests. In every run the
+agents' commits were refused, the task stopped as walled, and the session made the commit at
+the user's word and sent the task to the reviewer itself. Ruled: only a to z and 0 to 9
+count when a name is folded (DQ-75; `notes/decisions.md`, 2026-11-26); the page's title is
+"App Wizard"; the hidden heading and `jsdom` stay. Captured: roadmap C13, where the engine
+repo's tests live and what they are called; the audit notice on the engine repo's
+development packages (roadmap E). Not ruled: accented letters when a name is folded; the
+third question's draft words; two gaps task 19 left in the flow.
+
 ### 2026-11-26 — tasks 10 and 21 run and merged; a record's path ruled (DQ-74)
 
 Task 10 wrote the fifteen unfinished items into `schema/v0.md`, each with a path, a
