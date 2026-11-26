@@ -307,6 +307,9 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-26 — when a name is folded, only a to z and 0 to 9 count as letters and digits (DQ-75)
 - 2026-11-26 (second) — when a name is folded, an accented letter becomes its plain form first; ø, ß, æ and ł are dropped
 - 2026-11-26 (third) — the words of the third question's card, on its first asking, accepted as drafted
+- 2026-11-26 (fourth) — the first card is answered only by picking one of its choices; no typed answer; a fourth choice, "It keeps no data"
+- 2026-11-26 (fifth) — the third question's words when the person starts a new line of thought: "Another thing"
+- 2026-11-26 (sixth) — the third question's words when the wizard asks again: "Anything else", and the way out "That's everything"
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11828,9 +11831,92 @@ Ruled by the user: accepted as drafted, for the first time the question is asked
 Rejected: for the app where both matter, "What is one thing a person should be able to do or
 find in this app?"
 
-Not ruled: the words when the question is asked again.
+The words when the person starts a new thing (fifth) and when the wizard asks again (sixth)
+were ruled the same day.
 
 ### To apply
 
 - `notes/wizard-flow.md` T2, the draft marks removed — done 2026-11-26.
 - The engine's template takes these words in task 20.
+
+## 2026-11-26 (fourth) — The first card is answered only by picking a choice
+
+The first card asks whether keeping and showing data is the heart of the app, and scenario F
+of `mockups/ui-09-question-cards.html` draws it as a list of choices. The flow still said the
+card was answered by typing, or by a choice; task 19 wrote the choices in and was not told
+what that line becomes.
+
+Ruled by the user: a choice from the list only. No typed answer.
+
+Why: the card as drawn has no box to type in, and nothing is recorded, so typed words would go
+nowhere.
+
+### To apply
+
+- `notes/wizard-flow.md` T0, Response mode — done 2026-11-26.
+
+### A fourth choice, the same day
+
+The card's three choices ran from "The heart of it" to "A small feature on the side" and
+gave no answer to a person whose app keeps no data, which the wizard builds (example app 4,
+the static info page). No earlier ruling left the choice out on purpose.
+
+Ruled by the user: a fourth choice, last in the list, "It keeps no data", stored as `no-data`.
+Like the others it is recorded nowhere and changes nothing that follows.
+
+### To apply
+
+- `notes/wizard-flow.md` T0, Options — done 2026-11-26.
+- `mockups/ui-09-question-cards.html` scenario F's first card, and the same card in
+  `mockups/ui-08-landing-tour.html` — done 2026-11-26.
+- The engine's template (`../appspec-wizard` `src/templates/t0-fit-framing.ts`): a choice
+  only, its choices the four stored values — done 2026-11-26. The labels come in task 20,
+  whose text now names four.
+
+## 2026-11-26 (fifth) — The third question's words when the person starts a new thing
+
+The third question is asked in three situations: the first time; again each time the wizard
+has finished with one thing; and when the person, in the middle of something else, starts a
+new thing the app should do. One placeholder line once served all three. Task 19 replaced it
+with the first situation's words and kept the second's, which left the third with none.
+
+Ruled by the user: accepted as proposed.
+
+- Title: "Another thing"
+- When the app is mainly something people do: "What is another thing a person should be able
+  to do in this app?"
+- When it is mainly something people learn or look up: "What is another thing a person should
+  be able to learn or look up in this app?"
+- When both matter: "What is another thing a person should be able to do, or to learn or look
+  up, in this app?"
+- Explanation: "Write it in your own words; a sentence is enough."
+
+### To apply
+
+- `notes/wizard-flow.md` T2 — done 2026-11-26.
+- The engine's template takes these words in task 20, whose text now names this situation.
+
+## 2026-11-26 (sixth) — The third question's words when the wizard asks again
+
+Each time the wizard has finished with one thing the app should do, it asks the third
+question again, on a card with a way out: a choice saying the person has nothing more to add
+(DQ-61). The flow had one line for it, "Is there anything else this app should do?", its
+wording not settled, and no title, wording per kind of app or explanation.
+
+Ruled by the user: accepted as proposed.
+
+- Title: "Anything else"
+- When the app is mainly something people do: "Is there anything else a person should be able
+  to do in this app?"
+- When it is mainly something people learn or look up: "Is there anything else a person should
+  be able to learn or look up in this app?"
+- When both matter: "Is there anything else a person should be able to do, or to learn or look
+  up, in this app?"
+- Explanation: "Write it in your own words; a sentence is enough. If there is nothing more,
+  choose "That's everything". You can add more later."
+- The way out: "That's everything"
+
+### To apply
+
+- `notes/wizard-flow.md` T2 — done 2026-11-26.
+- The engine's template takes these words in task 20, whose text now names this situation.

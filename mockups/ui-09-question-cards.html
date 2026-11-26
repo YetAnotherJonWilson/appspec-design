@@ -358,7 +358,7 @@ const held = `<div class="held">Your answer, waiting: <i>“A grocery list I can
 const F = [
   { centered: true, n: 'Before your first app', q: 'Is keeping and showing data in people’s repos the heart of this app, or a smaller part of it?',
     why: 'This wizard builds the part of an app that keeps data in AT Protocol repos and lets people see and act on it. The closer that is to the heart of your app, the more it builds for you; the rest is yours to write. Your answer here is only for you; nothing is recorded.',
-    body: held + opt('The heart of it', '', 'on') + opt('One of several parts') + opt('A small feature on the side') },
+    body: held + opt('The heart of it', '', 'on') + opt('One of several parts') + opt('A small feature on the side') + opt('It keeps no data') },
   { centered: true, noskip: true, n: 'Name and kind', okText: 'Open the workspace', q: 'What is the app called, and what kind of app is it?',
     why: 'The name is yours to change later. The kind sets how the wizard asks its questions: about things people do, things they look up, or both. Neither can be skipped.',
     body: held + `<div class="lbl">Name</div><input type="text" placeholder="Grocery list"><div class="lbl">One line about it (optional)</div><input type="text" placeholder="A list I keep on my phone and tick off in the shop">

@@ -12,8 +12,7 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-26._
 
-**Next action:** one question for the user, then task drafts to mark ready: two gaps task 19
-left in the flow (the `19` lines under *Preparer notes*, `tasks/README.md`). Drafts waiting
+**Next action:** task drafts to mark ready. Drafts waiting
 on nothing: 17 and 20, one at a time (they share a file); 17 first, since 18, 11, 12,
 14 and 15 follow. Beside these: the generator spec (`builder/generator-spec.md`, roadmap
 C12), item 1 next; one drawing Appendix B of `builder/ui-spec.md` owes, waiting on roadmap

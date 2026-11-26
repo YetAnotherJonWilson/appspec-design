@@ -179,12 +179,13 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   - Explanation: "This wizard builds the part of an app that keeps data in AT Protocol repos and lets
     people see and act on it. The closer that is to the heart of your app, the more it builds for you;
     the rest is yours to write. Your answer here is only for you; nothing is recorded."
-- **Response mode:** `free-text` (or a light `closed-choice`, the three choices under Options) —
-  **advisory only**. Not recorded in the spec.
+- **Response mode:** `closed-choice`, the choices under Options, and no typed answer (ruled
+  2026-11-26) — **advisory only**. Not recorded in the spec.
 - **Options:** each stored value, then the label of its choice. No choice has a second line.
   - `core`: "The heart of it".
   - `one-of-several-parts`: "One of several parts".
   - `a-small-feature`: "A small feature on the side".
+  - `no-data`: "It keeps no data" (added 2026-11-26: the wizard builds apps that keep none).
 - **Mutation:** **none.** T0 produces no node and sets no field — it is pure framing/onboarding, never a
   schema construct (so it imposes nothing on `schema/v0.md`). This is deliberate: the fit judgment is the
   user's, the Wizard only informs it.
@@ -261,8 +262,26 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   - Explanation: "Write it in your own words; a sentence is enough. Give one thing for now. The
     wizard asks for the next when it has finished with this one."
 
-  Re-offers carry the continuation framing instead: "Is
-  there anything else this app should do?" *(phrasing TBD)*
+  When the person starts a new line of thought, the words (accepted by the user 2026-11-26):
+  - Title: "Another thing"
+  - Question for `do-led`: "What is another thing a person should be able to do in this app?"
+  - Question for `know-led`: "What is another thing a person should be able to learn or look up
+    in this app?"
+  - Question for `mixed`: "What is another thing a person should be able to do, or to learn or
+    look up, in this app?"
+  - Explanation: "Write it in your own words; a sentence is enough."
+
+  Re-offers carry the continuation framing instead; the words (accepted by the user
+  2026-11-26):
+  - Title: "Anything else"
+  - Question for `do-led`: "Is there anything else a person should be able to do in this app?"
+  - Question for `know-led`: "Is there anything else a person should be able to learn or look up
+    in this app?"
+  - Question for `mixed`: "Is there anything else a person should be able to do, or to learn or
+    look up, in this app?"
+  - Explanation: "Write it in your own words; a sentence is enough. If there is nothing more,
+    choose "That's everything". You can add more later."
+  - The exit's label: "That's everything"
 - **Response mode:** `free-text`, plus — on re-offers only — a **"that's everything"**
   exit (`closed-choice` escape). The exit **closes wizard-led intake**: no further
   re-offer is queued, and a later thought requires the explicit "new line of thought"
