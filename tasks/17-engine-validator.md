@@ -1,9 +1,10 @@
 # Task 17 — The engine checks the whole document after every answer
 
-Status: draft
+Status: ready 2026-11-26
 Serves: roadmap C4, big-picture parts 4.3 "The engine" and 4.11 "Validation and completeness"
 
 ## Work
+
 Background. `builder/ui-spec.md` § 3 item 8 (ruled 2026-11-08) has the engine check the whole
 document after every answer and refuse what is wrong; § 5 item 10 rules it is built before
 the browser UI's first path, as a chain of three tasks. This is the second. Task 09 has
@@ -25,23 +26,29 @@ those.
    are those task 08 wrote in the flow's `**Name already in use**` bullets, word for word.
 
 ## Needs
+
 nobody
 
 ## After
+
 task 09, task 21 (the fixtures must hold the ruled checklist setting before rules 108
 to 111 are checked)
 
 ## Reading
+
 The reviewer's result line and the reservations, if any: under 100 words. The code is
 reference.
 
 ## Cost
-Estimated: 120 minutes, 1.2M tokens.   Actual: —
+
+Estimated: 120 minutes, 1.2M tokens. Actual: —
 
 ## Done check
+
 In `../appspec-wizard`, `npm run typecheck` passes and `npm test` passes, the 18 replay tests
 (`src/engine/replay-NN.test.ts`) and every test that exists when the task starts among them,
 none edited. New tests, named for this task, check:
+
 - for each numbered rule of `schema/v0.md` § Validity, "The working document", a document
   breaking that rule alone is refused with a record whose `path` reaches the offending place;
 - a document with a reference to an item that does not exist passes;
@@ -53,11 +60,13 @@ none edited. New tests, named for this task, check:
   `DriverSession.answer` returns.
 
 ## Scope
+
 In `../appspec-wizard`: `src/engine/engine.ts`; one new file under `src/engine/` for the
 validator; new test files beside it; `docs/driving.md`, where it describes a refusal.
 Nothing else.
 
 ## Must not
+
 Do not loosen or skip a rule, and do not edit a fixture, a replay script or an existing test,
 to make the suite pass. A fixture or replay that the validator refuses is a finding: stop and
 report it as a wall. Do not build a template's checks of its answer (task 18). Do not change
