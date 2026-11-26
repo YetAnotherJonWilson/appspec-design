@@ -705,3 +705,10 @@ lose their _(phrasing TBD)_ marks. T2 carries, for its first asking, a title, a 
 each of `do-led`, `know-led` and `mixed`, and an explanation, each marked _(draft)_ until the
 user accepts or rewords it; the re-offer's words are unchanged. Rulings: `builder/ui-spec.md`
 § 1 item 15, § 3 item 2 and § 5 item 5 point 2 (2026-11-25).
+
+**Update 2026-11-26 (the first and third questions, ruled):** incorporated. T0 is answered by
+a choice only and has a fourth choice, `no-data`, "It keeps no data". T2's words for its first
+asking lose their _(draft)_ marks; T2 gains words for a person starting a new line of thought
+("Another thing") and, in place of the unsettled line, for a re-offer ("Anything else", the
+exit's label "That's everything"), each with a question per kind of app. Record:
+`notes/decisions.md`, 2026-11-26 (third to sixth).

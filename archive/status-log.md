@@ -56,6 +56,20 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-26 (evening) — the three open questions ruled; a fourth choice on the first card
+
+Ruled, each in `notes/decisions.md` under 2026-11-26: an accented letter becomes its plain
+form before a name is folded, and ø, ß, æ and ł are dropped (second); the third question's
+words on its first asking, accepted as drafted (third); the first card is answered only by
+picking a choice, and gains a fourth, "It keeps no data" (fourth); the third question's words
+when the person starts a new thing, "Another thing" (fifth), and when the wizard asks again,
+"Anything else" with the way out "That's everything" (sixth). Applied the same session, by
+the session and not by a task: the schema's name rule, the flow's T0 and T2, both drawings of
+the first card, and in the engine the accent stripping and the first card's four choices.
+Engine main `4c16b01`, 233 unit tests. Task 20's text grew to carry the fourth choice and
+all three situations of the third question; its estimate is unchanged.
+Mockup rows: `ui-08` checked; `ui-09` checked.
+
 ### 2026-11-26 (later) — tasks 09, 19 and 13 run and merged; the letters of a folded name ruled (DQ-75)
 
 Task 09 gave the engine a refusal as a list of records and the name rule's two functions;
