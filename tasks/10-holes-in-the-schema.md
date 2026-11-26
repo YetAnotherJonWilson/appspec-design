@@ -1,9 +1,10 @@
 # Task 10 — Write what makes a document unfinished into the schema
 
-Status: draft
+Status: ready 2026-11-25
 Serves: roadmap C4, big-picture parts 4.1 "The AppSpec document (the schema)" and 4.11 "Validation and completeness"
 
 ## Work
+
 Background. A hole is something a working document still lacks before the engine will write
 the finished AppSpec. The engine in `../appspec-wizard` lists holes today as plain sentences
 for a developer, such as "app metadata is unset (T1)" (`Engine.holes` in
@@ -46,19 +47,25 @@ Task 08 has added `## Validity` to `schema/v0.md`, with a one-sentence subsectio
    accept or reword.
 
 ## Needs
+
 nobody
 
 ## After
+
 task 08
 
 ## Reading
+
 The fifteen drafted sentences and the two lines above them: about 390 words.
 
 ## Cost
-Estimated: 15 minutes, 120k tokens.   Actual: —
+
+Estimated: 15 minutes, 120k tokens. Actual: —
 
 ## Done check
+
 A checklist at `tasks/checks/10.md`, each line yes or no:
+
 - Does `### The finished AppSpec` in `schema/v0.md` say a hole's record holds a path and a
   sentence?
 - Does it list exactly fifteen holes: `app`, `archetype`, `cardinality`, `mergeIdentity`, a
@@ -75,9 +82,11 @@ A checklist at `tasks/checks/10.md`, each line yes or no:
 - Does `sh scripts/check-lexicon-ledger.sh` still pass?
 
 ## Scope
+
 `schema/v0.md`: the subsection `### The finished AppSpec` under `## Validity` only.
 
 ## Must not
+
 Do not add any other entry. The three cases the generation gate asks about, the items a
 deletion leaves pointing at nothing, an answer with no requirement, and a list that uses a
 field that is gone all belong to `builder/ui-spec.md` § 3 item 3, a later piece of § 5
