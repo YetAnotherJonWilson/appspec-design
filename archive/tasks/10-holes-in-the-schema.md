@@ -60,7 +60,7 @@ The fifteen drafted sentences and the two lines above them: about 390 words.
 
 ## Cost
 
-Estimated: 15 minutes, 120k tokens. Actual: 11 minutes; tokens to be filled in by the session from the run ledger.
+Estimated: 15 minutes, 120k tokens. Actual: 11 minutes, 177k tokens.
 
 ## Done check
 
