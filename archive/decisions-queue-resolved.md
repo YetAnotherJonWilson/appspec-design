@@ -5478,3 +5478,17 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
 - **At stake:** what the engine's check refuses, and whether `schema/v0.md` § Validity can be read as the full statement of what a valid document is.
 - **What would resolve it / what the run needs to proceed:** a ruling on whether the list is bounded by the six kinds or by `## Shape`, and, if the latter, a task to complete it.
 - **Blocks:** task 09 (it writes one check per numbered rule).
+
+### DQ-74 — How does the path in one unfinished-item record pick out one particular item of a list?
+
+- **Raised by:** task 10 (the worker's reservation) — 2026-11-25
+- **Status:** promoted → `decisions.md` 2026-11-25 (tenth). Earlier: queued
+- **Maps to:** a new question. Source: `tasks/10-holes-in-the-schema.md`; `schema/v0.md` on branch `task/10`, § Validity, "The finished AppSpec", lines 1498–1499 (the sentence above the list) and the paths in the fifteen lines below it; `builder/ui-spec.md` § 3 item 2 and § 3 item 8.
+- **What the run hit:** task 10 wrote the fifteen things that make a document unfinished into the schema, each with a path, a condition and a sentence for a person. Twelve of the fifteen paths go through a list (`dataTypes[].cardinality`, `components[]`, `views[].componentIds`, `dataTypes[].fields[].values`), and each is written in the general form `## Shape` uses for a slot, with empty brackets. The subsection says the path is "written as `## Shape` writes the slot" and does not say what stands in the brackets when the engine reports one record about one data type, component, view, requirement or field. `builder/ui-spec.md` § 3 item 8 says a record is "a path in the document or the answer plus a sentence for the person" and that the UI places each record by its path; it does not give the form either. Task 11 (draft) tells the engine to return "the path the schema's line gives" for each record. Task 09 (draft) describes the record's `path` as "the keys and indexes from the root, as a list"; that is a draft task's wording, not a ruling.
+- **Options:**
+  - By position in the list (`dataTypes[2].cardinality`). Costs: a position changes when an item before it is deleted or the list is reordered, so a record is good only for the document it was made from; the UI finds the item by counting.
+  - By the item's id (`dataTypes[<id>].cardinality`). Costs: the path is no longer plain keys and indexes, so it differs from the form task 09's draft gives for a refusal's path, and a nested field (`dataTypes[].fields[].values`) needs a rule for what names a field, which has a name and no id.
+  - Leave the schema as written and let task 11's task file fix the form. Costs: the form of a path the UI reads is then stated in a task file and in the engine's code, and the schema, which § 5 item 10 point 2 rules is written first, does not hold it.
+- **At stake:** how the UI finds the item to mark as unfinished and to lead the person to (§ 3 item 2), and whether a refusal's records (task 09) and an unfinished item's records (task 11) give their paths in one form or two.
+- **What would resolve it / what the run needs to proceed:** a ruling on the form, and on where it is written down: the schema's subsection, or task 11's task file.
+- **Blocks:** task 11 (its Work returns "the path the schema's line gives" and its tests check that a path "reaches" one item). Task 09's draft names a path form for refusals and may need the same answer.

@@ -16,7 +16,8 @@ documents: `schema/v0.md` § Validity, and the bullets labeled `**Name already i
 1. Refusals as records. A refusal carries a list of records. Each record says whether it is
    about the document or about the answer, gives a path to the place, and gives one sentence
    for a person. This draft names the exported type `Problem`, with fields `where`
-   (`"document"` or `"answer"`), `path` (the keys and indexes from the root, as a list) and
+   (`"document"` or `"answer"`), `path` (the keys and positions from the top, as a list, the form `schema/v0.md` § Validity
+   rules) and
    `sentence`. `DriverSession.answer` and `DriverSession.event` in `src/driver/driver.ts`
    return, on a refusal, `accepted: false` with `problems`, the list, and keep `error` as the
    sentences joined. How `Engine.answer` passes the list up, thrown or returned, is yours to

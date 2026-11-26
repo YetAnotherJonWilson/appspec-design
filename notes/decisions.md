@@ -303,6 +303,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-25 (seventh) — the flow read question by question for what a skip leaves: four more holes, fifteen in all; a repeating import without source tracking not added; skips that leave no trace in the document ruled the same day (ninth)
 - 2026-11-25 (eighth) — a checklist's setting: `labelField`, `checkedField`, and for an `enum` field `checkedValue` and `uncheckedValue`; `lifecycleField` renamed
 - 2026-11-25 (ninth) — no "skip for now" on the questions that finish an answer held only in the session: the set and who-answers questions, and which list a control drives
+- 2026-11-25 (tenth) — a record's path is the keys and positions from the top of the document, for both a refusal and an unfinished item (DQ-74); sentence 5 of the fifteen reworded
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11731,3 +11732,32 @@ in the session only.
   update log; `notes/roadmap.md` § C4 — done 2026-11-25.
 - The engine: no task yet. `mockups/ui-09-question-cards.html`, scenario "Who answers",
   still draws the shared Skip button; not changed.
+
+## 2026-11-25 (tenth) — A record's path is keys and positions from the top (DQ-74)
+
+Task 10 wrote the fifteen unfinished items into `schema/v0.md`, each with a path in the
+general form `## Shape` uses (`dataTypes[].cardinality`), and did not say how the path in
+one record points at one particular data type, component or field.
+
+Ruled by the user: by position. A record's path is a list, the keys and positions from the
+top of the document to the item or slot. It is written in the schema, and it holds for both
+kinds of record: a refusal's (something wrong) and an unfinished item's.
+
+Why: a field has a name and no id, so a path by id needs a second rule; task 09's draft
+already gave a refusal's path this form, so the UI follows one form; and the engine makes
+the records fresh from the current document, so a position does not go stale.
+
+Rejected: by the item's id; leaving the form to task 11's task file, which would keep it out
+of the schema.
+
+Also ruled by the user, the same day: positions count from 0; where a slot is absent the
+path is to where it would be.
+
+The same day the user accepted the fifteen drafted sentences, with the fifth reworded to
+"This component does not say yet what it shows or how."
+
+### To apply
+
+- `schema/v0.md` § Validity, "The working document" (on main) and "The finished AppSpec"
+  (on branch `task/10`, with the fifth sentence); `builder/ui-spec.md` § 3 item 8; tasks 09
+  and 11 — done 2026-11-25.

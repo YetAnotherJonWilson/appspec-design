@@ -1,6 +1,6 @@
 # Task 10 — Write what makes a document unfinished into the schema
 
-Status: ready 2026-11-25
+Status: done 2026-11-25 (with reservations)
 Serves: roadmap C4, big-picture parts 4.1 "The AppSpec document (the schema)" and 4.11 "Validation and completeness"
 
 ## Work
@@ -60,7 +60,7 @@ The fifteen drafted sentences and the two lines above them: about 390 words.
 
 ## Cost
 
-Estimated: 15 minutes, 120k tokens. Actual: —
+Estimated: 15 minutes, 120k tokens. Actual: 11 minutes; tokens to be filled in by the session from the run ledger.
 
 ## Done check
 

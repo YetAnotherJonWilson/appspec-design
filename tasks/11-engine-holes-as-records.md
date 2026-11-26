@@ -13,7 +13,8 @@ condition and its sentence. Task 09 has given the engine the exported record typ
 refusal, with a `where`, a `path` and a `sentence`. Build from those two.
 
 1. `Engine.holes` returns a list of records of that same type, each with
-   `where: "document"`, the path the schema's line gives, and the schema's sentence word for
+   `where: "document"`, the path the schema's line gives with each `[]` filled by the item's
+   position, counted from 0, and the schema's sentence word for
    word. The four conditions the engine checks today do not change; only what is returned
    for each does. Add the four ruled 2026-11-24, each on the condition its line in the
    schema gives: a component with no realization, an `enum` field with no values, an

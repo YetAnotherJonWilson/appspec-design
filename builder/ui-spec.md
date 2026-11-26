@@ -1620,7 +1620,9 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    test per template that a correctly entered answer forms the right document comes with the
    build (§ 5 item 10). Rejected: checking in the UI only, leaving the driver and any later caller
    unprotected. _Errors as records._ A refusal returns a list of records, each a path in the
-   document or the answer plus a sentence for the person, the shape item 2 gave the holes. The
+   document or the answer plus a sentence for the person, the shape item 2 gave the holes. A
+   path in the document is the keys and positions from its top (`schema/v0.md` § Validity;
+   ruled 2026-11-25, DQ-74). The
    UI places each by its path: on a box of the open form, under that box (§ 1 *Look*, the forms
    list); otherwise the failure strip (§ 1 item 13); the advanced panel lists them all above
    the text (§ 1 item 8). The templates' existing messages gain a path as they are touched.
