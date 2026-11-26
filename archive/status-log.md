@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-25 (late night) — the failing test fixed; the test-writer's rule; task 10 marked ready
+
+The two tests in `../appspec-wizard`'s `src/engine/16-remove-widgets-from-the-engine.test.ts`
+that read the branch's own changes are removed; `npm test` on its main passes, 189 tests in
+25 files (`e7ff4ff`). Its `.gitignore` line is now `node_modules`, so the link a task's
+worktree makes is ignored too. `.claude/agents/test-writer.md` now says no test reads a
+branch's changes or holds a count later tasks add to, and such conditions are listed for the
+reviewer; `.claude/agents/task-review.md` says the reviewer runs every command of the check
+itself. Both were changed on main at the user's word. The user marked task 10 `ready`.
+
 ### 2026-11-25 (night) — the flow read for skipped questions; fifteen unfinished items; a failing test on the engine's main
 
 `notes/wizard-flow.md` was read question by question for what a skipped question leaves.
