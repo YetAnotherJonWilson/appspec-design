@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-26 — tasks 10 and 21 run and merged; a record's path ruled (DQ-74)
+
+Task 10 wrote the fifteen unfinished items into `schema/v0.md`, each with a path, a
+condition and a sentence; the user accepted the sentences with the fifth reworded. Its
+reservation became DQ-74, ruled the same session: a record's path is the keys and positions
+from the top of the document, counted from 0, for a refusal and an unfinished item alike
+(`notes/decisions.md`, 2026-11-25, tenth); tasks 09 and 11 and `builder/ui-spec.md` § 3 item
+8 follow it. Task 21 gave the engine's two examples and their tests the ruled checklist
+keys; engine main `8483b3b`, 197 tests. The test-writer's commit there was refused by a
+permission check and the session made it at the user's word. Agreed: the session may commit
+on a task's branch once the user has seen the message. Raised and not ruled: a fixed form
+for the worker's commit messages, which reach main at the merge.
+
 ### 2026-11-25 (late night) — the failing test fixed; the test-writer's rule; task 10 marked ready
 
 The two tests in `../appspec-wizard`'s `src/engine/16-remove-widgets-from-the-engine.test.ts`

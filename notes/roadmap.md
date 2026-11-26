@@ -190,7 +190,7 @@ ahead of the build step that first uses it, the documents before the engine each
   an empty `answers` (tasks 10 and 11, drafts).
 - A checklist's setting (ruled 2026-11-25): `labelField`, `checkedField`, and for an `enum`
   field `checkedValue` and `uncheckedValue`; § Validity rules 108 to 111. The engine's
-  fixtures and tests: task 21 (draft); the checks come with tasks 17 and 18. Owed: the card
+  fixtures and tests: task 21, done 2026-11-26; the checks come with tasks 17 and 18. Owed: the card
   that asks for these picks is not drawn in `builder/ui-spec.md`; and which value means
   removed on a checklist whose field has no `tombstoneValue` (#20) is not ruled.
 - No skip on three questions (ruled 2026-11-25): T13, T16 after the whose-records answer, and

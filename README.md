@@ -12,9 +12,9 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-26._
 
-**Next action:** the user marks task drafts ready; tasks 09, 11 to 15 and 17 to 21 are
-drafts with no open question. Waiting on nothing: 09, 13, 19 and 21. Task 10 is done: the
-schema lists fifteen unfinished items. Beside these, the generator spec
+**Next action:** the user marks task drafts ready; tasks 09, 11 to 15 and 17 to 20 are
+drafts with no open question. Waiting on nothing: 09, 13 and 19; 09 first, since 17, 18, 11
+and 12 follow it in a chain. Beside these, the generator spec
 (`builder/generator-spec.md`, roadmap C12): item 1 next. One drawing Appendix B of
 `builder/ui-spec.md` owes, the panes in rows and columns, waits on roadmap C9. The flow
 doc and schema lag § 3's rulings by design (roadmap C4's data-side list, which also holds
