@@ -305,6 +305,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-25 (ninth) — no "skip for now" on the questions that finish an answer held only in the session: the set and who-answers questions, and which list a control drives
 - 2026-11-25 (tenth) — a record's path is the keys and positions from the top of the document, for both a refusal and an unfinished item (DQ-74); sentence 5 of the fifteen reworded
 - 2026-11-26 — when a name is folded, only a to z and 0 to 9 count as letters and digits (DQ-75)
+- 2026-11-26 (second) — when a name is folded, an accented letter becomes its plain form first; ø, ß, æ and ł are dropped
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11770,8 +11771,8 @@ that is not a letter or a digit", and did not say which characters those are. Ta
 the folding from the two case helpers carried from the old wizard, which count only a to z
 and 0 to 9.
 
-Ruled by the user: as built. Only a to z and 0 to 9 count. So "café" and "caf" are one name,
-and a name written wholly in another script folds to nothing and is refused.
+Ruled by the user: as built. Only a to z and 0 to 9 count. A name written wholly in another
+script folds to nothing and is refused.
 
 Why, as discussed before the ruling: a lexicon's name segment allows only a to z and digits,
 so with this rule two names the wizard tells apart never make the same identifier or an
@@ -11779,10 +11780,28 @@ empty one, and no second rule is needed for making identifiers.
 
 Rejected: every letter and digit of any script.
 
-Not ruled: whether an accented letter is turned into its plain form before folding, so that
-"café" folds to "cafe".
+Accented letters were ruled the same day (second).
 
 ### To apply
 
 - `schema/v0.md` § Validity, "The name rule" — done 2026-11-26. The engine's folding
   (`../appspec-wizard` `src/engine/names.ts`, on branch `task/09`) already does this.
+
+## 2026-11-26 (second) — An accented letter becomes its plain form before a name is folded
+
+DQ-75 left one thing open: under it an accented letter was dropped, so "café" folded to "caf".
+
+Ruled by the user: the accent is stripped first. An accented letter is one that Unicode
+writes as a plain letter and a mark (é, ü, ñ, ç); the mark is dropped and the letter stays. So
+"café" folds to "cafe": "café" and "cafe" are one name, and "café" and "caf" are two. A letter
+with no such form (ø, ß, æ, ł) is still dropped, and no table of substitutions is kept.
+
+Why: a person who types "Café" and later "Cafe" means one thing, and an identifier made from
+the name reads "cafe". The folded result is still only a to z and 0 to 9, so DQ-75's reason
+holds.
+
+### To apply
+
+- `schema/v0.md` § Validity, "The name rule" — done 2026-11-26.
+- The engine (`../appspec-wizard` `src/engine/names.ts`): the marks are stripped in
+  `toPascalCase`, which the folding and the identifiers are both built from — done 2026-11-26.
