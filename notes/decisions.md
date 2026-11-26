@@ -306,6 +306,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-25 (tenth) — a record's path is the keys and positions from the top of the document, for both a refusal and an unfinished item (DQ-74); sentence 5 of the fifteen reworded
 - 2026-11-26 — when a name is folded, only a to z and 0 to 9 count as letters and digits (DQ-75)
 - 2026-11-26 (second) — when a name is folded, an accented letter becomes its plain form first; ø, ß, æ and ł are dropped
+- 2026-11-26 (third) — the words of the third question's card, on its first asking, accepted as drafted
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11805,3 +11806,31 @@ holds.
 - `schema/v0.md` § Validity, "The name rule" — done 2026-11-26.
 - The engine (`../appspec-wizard` `src/engine/names.ts`): the marks are stripped in
   `toPascalCase`, which the folding and the identifiers are both built from — done 2026-11-26.
+
+## 2026-11-26 (third) — The third question's words accepted as drafted
+
+The third question, the first card in the workspace, asks for the first thing the app should
+do, with a wording for each kind of app (2026-11-25, `builder/ui-spec.md` § 5 item 5 point 2).
+No card is drawn for it, so task 19 wrote its words into `notes/wizard-flow.md` (T2) as drafts.
+
+Ruled by the user: accepted as drafted, for the first time the question is asked.
+
+- Title: "The first thing"
+- When the app is mainly something people do: "What is one thing a person should be able to
+  do in this app?"
+- When it is mainly something people learn or look up: "What is one thing a person should be
+  able to learn or look up in this app?"
+- When both matter: "What is one thing a person should be able to do, or to learn or look up,
+  in this app?"
+- Explanation: "Write it in your own words; a sentence is enough. Give one thing for now. The
+  wizard asks for the next when it has finished with this one."
+
+Rejected: for the app where both matter, "What is one thing a person should be able to do or
+find in this app?"
+
+Not ruled: the words when the question is asked again.
+
+### To apply
+
+- `notes/wizard-flow.md` T2, the draft marks removed — done 2026-11-26.
+- The engine's template takes these words in task 20.

@@ -251,16 +251,15 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   intake continuation — no additional re-offer is queued, the DQ-61 no-double-fire rule).
 - **Prompt:** archetype-tuned. The first time it is asked, on a card in the workspace, the
   question has a wording for each kind of app (`builder/ui-spec.md` § 5 item 5 point 2). No
-  card is drawn for it; these words are drafts for the user to accept or reword:
-  - Title: "The first thing" *(draft)*
+  card is drawn for it; the words were accepted by the user 2026-11-26:
+  - Title: "The first thing"
   - Question for `do-led`: "What is one thing a person should be able to do in this app?"
-    *(draft)*
   - Question for `know-led`: "What is one thing a person should be able to learn or look up in
-    this app?" *(draft)*
+    this app?"
   - Question for `mixed`: "What is one thing a person should be able to do, or to learn or look
-    up, in this app?" *(draft)*
+    up, in this app?"
   - Explanation: "Write it in your own words; a sentence is enough. Give one thing for now. The
-    wizard asks for the next when it has finished with this one." *(draft)*
+    wizard asks for the next when it has finished with this one."
 
   Re-offers carry the continuation framing instead: "Is
   there anything else this app should do?" *(phrasing TBD)*
