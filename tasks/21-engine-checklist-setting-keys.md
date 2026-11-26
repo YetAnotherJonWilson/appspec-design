@@ -1,6 +1,6 @@
 # Task 21 — The engine's examples and tests use the ruled checklist setting
 
-Status: ready 2026-11-25
+Status: done 2026-11-26
 Serves: roadmap C4, big-picture parts 4.1 "The AppSpec document (the schema)" and 4.3 "The engine"
 
 ## Work
@@ -42,7 +42,7 @@ The reviewer's result line: under 50 words.
 
 ## Cost
 
-Estimated: 15 minutes, 150k tokens. Actual: —
+Estimated: 15 minutes, 150k tokens. Actual: 6 minutes, 119k tokens.
 
 ## Done check
 
