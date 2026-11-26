@@ -146,6 +146,17 @@ that item's id out and the engine makes it; an id the answer does carry is used,
 if it already appears as an id or a reference. The form and the rule: `schema/v0.md`
 § Validity, *Ids*.
 
+**A question's words (2026-11-26).** A question on a card has these words, each given by its
+template and none by the UI (`builder/ui-spec.md` § 1 item 15, § 3 item 2):
+
+- a short **title**;
+- the **question**;
+- an **explanation** shown under the question, when it has one;
+- for each choice, a **label** and, when it has one, a **second line**, both apart from the
+  value that is stored;
+- a **label for each part** of an answer that has more than one part;
+- the **label of the card's button**, when it is not Next.
+
 ## Templates
 
 Numbered for reference, not for order. Order is determined by the worklist's
@@ -160,12 +171,20 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   **not** build the non-data bulk of an app (rendering engines, game loops, real-time, client business
   logic) — that is the developer's, the same boundary the **meta-pattern** draws per-feature ("the
   sync/generate logic is implementation"), stated here once for the whole app.
-- **Prompt (framing, then a soft self-check):** "This builder helps you design the part of your app that
-  works with data in AT Protocol repos — what data it needs, and how people view and act on it. The closer
-  that is to the heart of your app, the more this builder does for you. **Is working with PDS data the core
-  of your app, or a smaller side feature?**" *(phrasing TBD)*
-- **Response mode:** `free-text` (or a light `closed-choice`: *core* / *one of several parts* / *a small
-  feature*) — **advisory only**. Not recorded in the spec.
+- **Prompt (framing, then a soft self-check):** the words of scenario F's first card
+  (`mockups/ui-09-question-cards.html`):
+  - Title: "Before your first app"
+  - Question: "Is keeping and showing data in people’s repos the heart of this app, or a smaller part
+    of it?"
+  - Explanation: "This wizard builds the part of an app that keeps data in AT Protocol repos and lets
+    people see and act on it. The closer that is to the heart of your app, the more it builds for you;
+    the rest is yours to write. Your answer here is only for you; nothing is recorded."
+- **Response mode:** `free-text` (or a light `closed-choice`, the three choices under Options) —
+  **advisory only**. Not recorded in the spec.
+- **Options:** each stored value, then the label of its choice. No choice has a second line.
+  - `core`: "The heart of it".
+  - `one-of-several-parts`: "One of several parts".
+  - `a-small-feature`: "A small feature on the side".
 - **Mutation:** **none.** T0 produces no node and sets no field — it is pure framing/onboarding, never a
   schema construct (so it imposes nothing on `schema/v0.md`). This is deliberate: the fit judgment is the
   user's, the Wizard only informs it.
@@ -196,11 +215,20 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 ### T1 — Onboarding: pick an archetype  *(directly grounded — `arch:*` axis)*
 
 - **Trigger:** new empty spec, **after T0's framing.**
-- **Prompt:** "What kind of app is this — one where users mainly *do something*, one
-  where users mainly *learn or look something up*, or one where both matter?"
-  *(phrasing TBD)*
+- **Prompt:** the words of scenario F's second card (`mockups/ui-09-question-cards.html`):
+  - Title: "Name and kind"
+  - Question: "What is the app called, and what kind of app is it?"
+  - Explanation: "The name is yours to change later. The kind sets how the wizard asks its
+    questions: about things people do, things they look up, or both. Neither can be skipped."
+  - Part labels: "Name" for the app's name; "One line about it (optional)" for the one-line
+    description; "Kind" for the kind of app.
+  - Button: "Open the workspace"
 - **Response mode:** `closed-choice`.
-- **Options:** `do-led` / `know-led` / `mixed`.
+- **Options:** each stored value, then the label of its choice and the second line, when it
+  has one.
+  - `do-led`: "Mainly something people do", second line "add, tick off, post, book".
+  - `know-led`: "Mainly something people learn or look up", second line "read, browse, find".
+  - `mixed`: "Both matter", no second line.
 - **Mutation:** sets the spec's top-level `archetype` field.
 - **App metadata (DQ-48, 2026-07-03):** T1 also collects the app's **name** (`free-text`, required —
   the inherited wizard asks it up front) and an optional one-line description, setting `app.name` /
@@ -221,9 +249,20 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   or the user explicitly starting a new line of thought (which survives as a mid-chain
   *interrupt*, no longer the only door; an interrupt's pending T2 **is** that round's
   intake continuation — no additional re-offer is queued, the DQ-61 no-double-fire rule).
-- **Prompt:** archetype-tuned. For `do-led`: "In your own words — what's something a
-  user should be able to *do* in this app?" For `know-led`: "…what should a user be
-  able to *learn or look up*?" Re-offers carry the continuation framing instead: "Is
+- **Prompt:** archetype-tuned. The first time it is asked, on a card in the workspace, the
+  question has a wording for each kind of app (`builder/ui-spec.md` § 5 item 5 point 2). No
+  card is drawn for it; these words are drafts for the user to accept or reword:
+  - Title: "The first thing" *(draft)*
+  - Question for `do-led`: "What is one thing a person should be able to do in this app?"
+    *(draft)*
+  - Question for `know-led`: "What is one thing a person should be able to learn or look up in
+    this app?" *(draft)*
+  - Question for `mixed`: "What is one thing a person should be able to do, or to learn or look
+    up, in this app?" *(draft)*
+  - Explanation: "Write it in your own words; a sentence is enough. Give one thing for now. The
+    wizard asks for the next when it has finished with this one." *(draft)*
+
+  Re-offers carry the continuation framing instead: "Is
   there anything else this app should do?" *(phrasing TBD)*
 - **Response mode:** `free-text`, plus — on re-offers only — a **"that's everything"**
   exit (`closed-choice` escape). The exit **closes wizard-led intake**: no further
