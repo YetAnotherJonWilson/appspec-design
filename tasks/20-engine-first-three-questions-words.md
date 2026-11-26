@@ -1,9 +1,10 @@
 # Task 20 — The engine gives the first three questions in their finished words
 
-Status: draft
+Status: ready 2026-11-26
 Serves: roadmap C4, big-picture part 4.3 "The engine"
 
 ## Work
+
 Background. A question the engine in `../appspec-wizard` presents holds a developer's title,
 one prompt, an optional hint (`guidance`) and its choices as plain strings, and every prompt
 is a placeholder. `builder/ui-spec.md` § 5 item 5 point 2 (ruled 2026-11-25) rules that the
@@ -31,21 +32,27 @@ the words of T0, T1 and T2. Build from those.
 4. `docs/driving.md`, where it describes a presented question, names the new slots.
 
 ## Needs
+
 nobody
 
 ## After
+
 task 19
 
 ## Reading
+
 The reviewer's result line and the reservations, if any: under 100 words.
 
 ## Cost
-Estimated: 60 minutes, 0.6M tokens.   Actual: —
+
+Estimated: 60 minutes, 0.6M tokens. Actual: —
 
 ## Done check
+
 In `../appspec-wizard`, `npm run typecheck` passes and `npm test` passes, the 18 replay tests
 and every test that exists when the task starts among them, none edited. New tests, named
 for this task, check:
+
 - the first question presents the title, question, explanation and four choice labels the
   flow gives, and its `choices` are `core`, `one-of-several-parts`, `a-small-feature` and
   `no-data`;
@@ -62,6 +69,7 @@ for this task, check:
   outside `choices`.
 
 ## Scope
+
 In `../appspec-wizard`: `src/templates/support.ts`, `src/templates/t0-fit-framing.ts`,
 `src/templates/t1-archetype.ts`, `src/templates/t2-intent.ts`; the presented question's type
 and the place it is built in `src/engine/engine.ts`; `src/driver/cli.ts`; new test files;
@@ -69,6 +77,7 @@ and the place it is built in `src/engine/engine.ts`; `src/driver/cli.ts`; new te
 16, 17 and 18, so it does not run while one of them is running. Nothing else.
 
 ## Must not
+
 Do not change a word the flow gives, and do not write words for any other template. Do not
 change an answer type's values, a trigger, a mutation or what a template queues. Do not edit
 a fixture, a replay script or an existing test to make the suite pass; a replay that answers
