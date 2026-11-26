@@ -5492,3 +5492,41 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
 - **At stake:** how the UI finds the item to mark as unfinished and to lead the person to (§ 3 item 2), and whether a refusal's records (task 09) and an unfinished item's records (task 11) give their paths in one form or two.
 - **What would resolve it / what the run needs to proceed:** a ruling on the form, and on where it is written down: the schema's subsection, or task 11's task file.
 - **Blocks:** task 11 (its Work returns "the path the schema's line gives" and its tests check that a path "reaches" one item). Task 09's draft names a path form for refusals and may need the same answer.
+
+### DQ-75 — Which characters count as "a letter or a digit" when a name is folded
+
+- **Raised by:** task 09 (`tasks/09-engine-refusal-records-and-name-rule.md`) — 2026-11-26
+- **Status:** promoted → `decisions.md` 2026-11-26. Earlier: queued
+- **Maps to:** a new question, under `schema/v0.md` § Validity, "The name rule"
+  (`builder/ui-spec.md` § 3 item 8).
+- **What the run hit:** the name rule says two names are the same when they agree after
+  folding: "trim, lowercase, then drop every character that is not a letter or a digit". It
+  does not say which characters are letters and digits. Task 09 built the folding
+  (`foldName` in `../appspec-wizard` `src/engine/names.ts`, line 14 and after) from the two
+  case helpers carried from the old wizard, as § 3 item 8 rules ("the case helpers become the
+  folding"), and those helpers count only a to z and 0 to 9. So, as built, "café" and "caf"
+  are one name, and a name written wholly in another script (Greek, Japanese) folds to
+  nothing, which the rule says is refused.
+- **Options:**
+  - **a to z and 0 to 9 only (as built).** The folding stays the carried helpers, so a
+    comparison of names and an identifier later made from the same helpers agree. Costs: an
+    accented letter is dropped, so names that differ only by one are the same name; a name
+    with no a-to-z letter or digit cannot be given at all, for an app, a data type, a field,
+    a view or a component.
+  - **Every letter and digit of any script.** A name in any script is kept and compared as
+    written. Costs: the folding is no longer the carried helpers alone, which § 3 item 8
+    named as its source; an identifier made from a name (a lexicon name segment allows only
+    a to z and digits) can then be empty or the same for two names the name rule tells
+    apart, so that step needs its own rule; whether an accented letter and its plain form
+    are one name ("café", "cafe") is a further choice inside this option.
+- **At stake:** whether a person who does not write in English letters can name anything in
+  the wizard; and whether "same name" in the wizard always means "same identifier" in what
+  is generated. The choice reaches every check that uses the name rule: the whole-document
+  check (task 17), each question's check of its answer (task 18), and the name-already-in-use
+  and proposed-name sentences in `notes/wizard-flow.md` (T1, T6, T8, T9, T20).
+- **What would resolve it / what the run needs to proceed:** a ruling on the set of
+  characters, written into `schema/v0.md` § Validity, "The name rule"; if it is not the
+  as-built set, a task to change `foldName` and its tests.
+- **Blocks:** no example branch. Task 17 names task 09's two name functions in its Work, so
+  by `notes/task-format.md` § "Running and finishing" it waits until this is promoted;
+  task 18 comes after task 17.

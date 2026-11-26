@@ -1,6 +1,6 @@
 # Task 19 — Write the finished words of the first three questions into the flow
 
-Status: ready 2026-11-26
+Status: done 2026-11-26
 Serves: roadmap C4, big-picture part 4.3 "The engine"
 
 ## Work
@@ -53,7 +53,7 @@ to accept or reword.
 
 ## Cost
 
-Estimated: 30 minutes, 0.3M tokens. Actual: —
+Estimated: 30 minutes, 0.3M tokens. Actual: about 5 minutes, 114k tokens (test-writer and worker; the review not counted).
 
 ## Done check
 

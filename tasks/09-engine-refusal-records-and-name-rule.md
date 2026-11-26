@@ -1,6 +1,6 @@
 # Task 09 — A refusal is a list of records, and the engine can tell when two names are the same
 
-Status: ready 2026-11-26
+Status: done 2026-11-26
 Serves: roadmap C4, big-picture parts 4.3 "The engine" and 4.11 "Validation and completeness"
 
 ## Work
@@ -53,7 +53,7 @@ reference.
 
 ## Cost
 
-Estimated: 60 minutes, 0.6M tokens. Actual: —
+Estimated: 60 minutes, 0.6M tokens. Actual: 8 minutes, 250k tokens (all five agent runs).
 
 ## Done check
 

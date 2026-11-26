@@ -304,6 +304,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-25 (eighth) — a checklist's setting: `labelField`, `checkedField`, and for an `enum` field `checkedValue` and `uncheckedValue`; `lifecycleField` renamed
 - 2026-11-25 (ninth) — no "skip for now" on the questions that finish an answer held only in the session: the set and who-answers questions, and which list a control drives
 - 2026-11-25 (tenth) — a record's path is the keys and positions from the top of the document, for both a refusal and an unfinished item (DQ-74); sentence 5 of the fifteen reworded
+- 2026-11-26 — when a name is folded, only a to z and 0 to 9 count as letters and digits (DQ-75)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11761,3 +11762,27 @@ The same day the user accepted the fifteen drafted sentences, with the fifth rew
 - `schema/v0.md` § Validity, "The working document" (on main) and "The finished AppSpec"
   (on branch `task/10`, with the fifth sentence); `builder/ui-spec.md` § 3 item 8; tasks 09
   and 11 — done 2026-11-25.
+
+## 2026-11-26 — When a name is folded, only a to z and 0 to 9 count (DQ-75)
+
+The name rule in `schema/v0.md` § Validity says a name is folded by dropping "every character
+that is not a letter or a digit", and did not say which characters those are. Task 09 built
+the folding from the two case helpers carried from the old wizard, which count only a to z
+and 0 to 9.
+
+Ruled by the user: as built. Only a to z and 0 to 9 count. So "café" and "caf" are one name,
+and a name written wholly in another script folds to nothing and is refused.
+
+Why, as discussed before the ruling: a lexicon's name segment allows only a to z and digits,
+so with this rule two names the wizard tells apart never make the same identifier or an
+empty one, and no second rule is needed for making identifiers.
+
+Rejected: every letter and digit of any script.
+
+Not ruled: whether an accented letter is turned into its plain form before folding, so that
+"café" folds to "cafe".
+
+### To apply
+
+- `schema/v0.md` § Validity, "The name rule" — done 2026-11-26. The engine's folding
+  (`../appspec-wizard` `src/engine/names.ts`, on branch `task/09`) already does this.
