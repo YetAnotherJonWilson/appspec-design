@@ -45,7 +45,19 @@ If the Status line is not `ready`, stop and say so. Nothing is delegated unless 
 **Engine work** (Scope names files under `../appspec-wizard`): test files in the worktree, on
 the task branch, named after the task (`NN-short-name.test.ts` next to the code it tests, or
 where the Done check says). One test per condition in the Done check, each named in plain
-words for what it checks. Run the suite once: the new tests must fail or be skipped before the
+words for what it checks.
+
+A test file stays in the repo after the branch is merged, so every test in it must be about
+the state of the files, true on main for as long as the work stands. A condition about the
+branch's own changes is never a test: which files the diff names, "none edited", "only these
+files changed", what a line of the diff adds, or anything else read from `git diff`,
+`git status` or the branch's starting commit. Nor is a count of things later tasks will add
+to, such as how many tests or fixtures exist. Such a test passes on the branch and fails on
+main the moment the branch is merged, or on the next task that touches the same files (task
+16, 2026-11-25). Leave each such condition to the reviewer, who runs every command of the
+Done check and compares the diff with Scope, and list it in your card.
+
+Run the suite once: the new tests must fail or be skipped before the
 work exists and the rest of the suite must still pass; note the counts. Commit on the branch:
 `git add -A && git commit -m "task NN: tests"`. This is the only commit you make.
 
@@ -127,6 +139,8 @@ A card, at most one screen, plain English:
 - What you wrote: the test file(s) or the checklist path, and how many conditions it holds.
 - For engine and UI work, the suite counts before the work: new tests failing, existing tests
   passing.
+- For engine and UI work, the Done check conditions you left to the reviewer because they are
+  about the branch's changes, each quoted, or "none".
 - For UI work, the saved states and stored responses you made, and any _visible choice_ line
   you wrote, verbatim.
 - Walls, if any: the condition, why it cannot be mechanical, and the one-sentence change to
@@ -142,6 +156,8 @@ A card, at most one screen, plain English:
   `notes/wizard-flow.md`, `schema/v0.md`, `notes/task-format.md`, or agent definitions.
 - Never weaken a condition to make it testable; narrow the *test*, and name what it leaves
   uncovered in the card.
+- Never write a test that reads the branch's changes or its starting commit; that condition is
+  the reviewer's.
 - Never touch the main checkout of `../appspec-wizard` or any worktree but the one named.
 - Never commit in the main checkout of either repo; the checklist stays uncommitted for the
   user to commit. Commit only on the task branch. Never merge, and never push.

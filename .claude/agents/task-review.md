@@ -41,7 +41,8 @@ All paths are relative to the `appspec-design` repo root unless absolute.
    file, read the diff of that file and confirm only that part changed. Anything outside:
    fail, naming the file and the hunk.
 2. **Must not.** Read the diff for each Must-not line. A violated one: fail, quoting it.
-3. **Done check.** Run every command; answer every checklist question, writing yes or no beside
+3. **Done check.** Run every command yourself, whether or not a test covers it: a condition
+   about the branch's changes (`git diff`, "none edited") is never a test and is yours alone; answer every checklist question, writing yes or no beside
    it in `tasks/checks/NN.md`; for engine work run `npm run typecheck && npm test` in the
    worktree and record counts; for UI work run the one check command the Done check names, which
    must pass in Chromium, Firefox and WebKit. If main has moved since the branch point (`git log
