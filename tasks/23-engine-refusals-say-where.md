@@ -1,6 +1,6 @@
 # Task 23 — A question's refusal says which part of the answer is wrong, and a bug is not reported as a refusal
 
-Status: draft
+Status: ready 2026-11-27
 Serves: roadmap C4, big-picture parts 4.3 "The engine" and 4.11 "Validation and completeness"
 
 ## Work
