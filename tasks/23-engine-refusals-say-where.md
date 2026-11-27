@@ -23,7 +23,8 @@ problem with their answer.
 3. The driver. `DriverSession.answer` and `DriverSession.event` return a refusal for a
    `Refusal` only. Any other error is thrown to the caller, and the session's document and
    bookkeeping are as they were before the call.
-4. `problemsOf` is removed if nothing uses it.
+4. `problemsOf` is removed if nothing uses it. The comment on `joinSentences` stops saying
+   its result is what `error` holds beside `problems`; task 22 removed `error`.
 5. `docs/driving.md`, where it describes a refusal, says the two cases apart.
 
 ## Needs
