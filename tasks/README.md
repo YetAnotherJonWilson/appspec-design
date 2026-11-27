@@ -50,6 +50,7 @@ build step starts.
 | 21  | The engine's examples and tests use the ruled checklist setting                          | done             | none           | `../appspec-wizard`: two fixtures, the named lines of `src/engine/replay-02.test.ts`, `src/engine/replay-20.test.ts` and `src/engine/engine.test.ts`, `ComponentConfig` in `src/types/appspec.ts`                                                                               |
 | 22  | A question's choices are one list, each with its value and its label                    | done                        | 18             | `../appspec-wizard`: `src/templates/`, `src/engine/engine.ts`, one line of `src/engine/replay.ts`, `src/driver/driver.ts`, `src/driver/cli.ts`, the existing tests that read the old form, new tests, `docs/driving.md` |
 | 23  | A question's refusal says which part of the answer is wrong, and a bug is not reported as a refusal | done   | 22             | `../appspec-wizard`: `src/templates/*.ts`, the catch in `Engine.answer`, `src/engine/problems.ts`, `src/driver/driver.ts`, the existing tests that expect a bug as a refusal, new tests, `docs/driving.md` |
+| 24  | Clear the engine repo's security alerts: Vitest 4, and vite-node listed directly         | draft            | none           | `../appspec-wizard`: `package.json`, `package-lock.json`, `vitest.config.ts`, test files only to fit Vitest 4's changed calls, version lines of `README.md` and `docs/driving.md`                                                                                              |
 
 ## Preparer notes
 
