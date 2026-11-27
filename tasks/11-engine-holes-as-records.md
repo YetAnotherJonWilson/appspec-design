@@ -1,9 +1,10 @@
 # Task 11 — The engine reports each unfinished item as a record
 
-Status: draft
+Status: ready 2026-11-26
 Serves: roadmap C4, big-picture parts 4.3 "The engine" and 4.11 "Validation and completeness"
 
 ## Work
+
 Background. A hole is something a working document still lacks before the engine will write
 the finished AppSpec. `Engine.holes` in `../appspec-wizard/src/engine/engine.ts` returns
 holes as plain sentences for a developer. `builder/ui-spec.md` § 3 item 2 (ruled 2026-11-07)
@@ -26,7 +27,8 @@ refusal, with a `where`, a `path` and a `sentence`. Build from those two.
    `origin.onConflict` is `"ask-user"` that no `record-snapshot` field's `snapshotOf` names;
    a component whose `componentType` is `"checklist"` with no `componentConfig`; a view
    whose `componentIds` is an empty list; and an empty `answers`.
-2. `Engine.emit` still refuses a document with holes. Its refusal carries the records.
+2. `Engine.emit` still refuses a document with holes. It throws a `Refusal` carrying the
+   records, not a plain `Error`: since task 23, a plain error is a bug.
 3. In `src/driver/driver.ts`, the `incomplete-document` wall and `peek` carry the records in
    place of strings. `src/driver/cli.ts` prints them as it printed the strings.
 4. Four existing assertions read the old strings: `src/engine/engine.test.ts`, the tests "refuses
@@ -35,22 +37,36 @@ refusal, with a `where`, a `path` and a `sentence`. Build from those two.
    holes named". Change each to read the record's `path` and `sentence`, and change nothing
    else in them.
 5. `docs/driving.md` says what a hole looks like in three places; bring them up to date.
+6. Three existing tests in `src/engine/engine.test.ts` write out a finished document:
+   "'already covered' marks the requirement implicit and clears the gate", which builds
+   its document by hand, and "reproduces committed fixture #11…" and "reconstructs
+   committed fixture #21…", which build theirs from a fixture. If the hand-built one
+   trips one of the eleven new holes, give its document the one missing piece the hole
+   names, and change nothing else in it. If either fixture test trips one, that is a wall.
 
 ## Needs
+
 nobody
 
 ## After
+
 task 18, task 10
 
 ## Reading
+
 The reviewer's result line: under 50 words.
 
 ## Cost
-Estimated: 30 minutes, 300k tokens.   Actual: —
+
+Estimated: 30 minutes, 300k tokens. Actual: —
 
 ## Done check
+
 In `../appspec-wizard`, `npm run typecheck` passes and `npm test` passes, the 18 replay tests
-among them. New tests, named for this task, check:
+among them. Existing tests are edited only at the four assertions Work step 4 names, and
+in the hand-built test step 6 names, as far as those steps allow; none is deleted. New tests,
+named for this task, check:
+
 - a fresh engine reports three holes, whose paths reach `app`, `archetype` and `answers`;
 - a data type without `cardinality` gives one hole whose path reaches that data type's
   `cardinality`;
@@ -88,15 +104,20 @@ among them. New tests, named for this task, check:
 - a document with no holes emits as before.
 
 ## Scope
+
 In `../appspec-wizard`: `Engine.holes` and `Engine.emit` in `src/engine/engine.ts`;
-`src/driver/driver.ts`; `src/driver/cli.ts`; the assertions named in point 4 of Work; new
+`src/driver/driver.ts`; `src/driver/cli.ts`; the assertions named in point 4 of Work and the
+hand-built test named in point 6; new
 test files beside them; `docs/driving.md`. Nothing else.
 
 ## Must not
+
 Do not add a hole beyond the fifteen in the schema, or change when one of today's four is
 reported. Do not make the engine ask the edge's question again; that is a later task. The generation gate's three cases, the
 items a deletion leaves pointing at nothing, an answer with no requirement, and a list that
 uses a field that is gone are `builder/ui-spec.md` § 3 item 3's, built in a later task. Do
 not add a "fix offered" part to the record. Do not reword a sentence; if a sentence in the
-schema reads wrong, add a _needs a ruling_ line. Do not edit a replay script or a fixture.
+schema reads wrong, add a _needs a ruling_ line. Do not edit an existing test beyond what
+Work steps 4 and 6 allow: each edit reads the new form or adds the one missing piece, and
+none checks less than before. Do not edit a replay script or a fixture.
 Do not edit `package.json`, or anything in `../appspec-design`.
