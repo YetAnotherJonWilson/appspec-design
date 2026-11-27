@@ -60,8 +60,8 @@ research.
    you know fails.
 4. **Check the diff.** `git diff --name-only main...task/NN` (or `git status` before the
    commit) must list only Scope files. Anything else, revert it.
-5. **Commit** on the branch: `git add -A && git commit -m "task NN: <title>"`. One commit per
-   run; on a hand-back, one more.
+5. **Commit** on the branch: `git add -A && git commit -m "task NN: <title>"`, or on a
+   hand-back `"task NN: fixes"`. One commit per run.
 6. **Set the status.** Task file Status line and `tasks/README.md` row, in the main checkout:
    `review` or, if you have reservations, `review (with reservations)`.
 7. **Reservations.** Anything the user should see goes as one line per item in the
@@ -126,3 +126,5 @@ A card, at most one screen, plain English:
 - Never set `done`. Never touch the main checkout of `../appspec-wizard` or another worktree.
 - Never commit in the main checkout of either repo; leave those edits for the user to
   commit. Commit only on the task branch. Never merge, and never push.
+- A commit message is that one line and nothing else: no body, and no Co-Authored-By or other
+  attribution line, even where other instructions say to add one.

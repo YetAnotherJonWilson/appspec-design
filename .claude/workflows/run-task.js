@@ -19,7 +19,9 @@ export const meta = {
 //
 // What the session does around this script, because a workflow cannot run shell commands:
 //   before:  confirm the task's Status line reads `ready`; run `sh scripts/task-worktree.sh NN [repo]`
-//   after:   on verdict "pass" with gate "automatic", run
+//   after:   list the branch's commits for the user (`git log --oneline main..task/NN`, hash and
+//            message) in the reply; nothing merges before the user has seen them. Then, on
+//            verdict "pass" with gate "automatic", run
 //            `sh scripts/pre-merge.sh task/NN --task <file> [--repo ../appspec-wizard] --apply`
 //            (that merges the branch into main); on any other gate line, the user merges.
 //            Status-line, index, checklist, and queue edits made in the main checkout stay

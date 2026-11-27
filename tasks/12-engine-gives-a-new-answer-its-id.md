@@ -1,6 +1,6 @@
 # Task 12 — The engine makes the id of every new item
 
-Status: draft
+Status: ready
 Serves: roadmap C4, big-picture part 4.3 "The engine"
 
 ## Work
@@ -32,14 +32,22 @@ the answer carries none, for every kind of item.
    with, whichever way it came.
 6. The answer checks for these templates, task 18's as task 22 left them, accept a missing
    id for a new item and still refuse one that is present and not a non-empty string.
+   Task 18's tests (`src/engine/18-engine-answer-checks.test.ts`) try, at each question, a
+   correct answer with one required key taken out, and expect a refusal. Where the key taken
+   out is only a new item's id, that answer is now accepted, so the entry changes to take out
+   a key that is still required, and the test still expects the refusal. On 2026-11-27 there
+   were two: T11's `lacking` entry without `detailViewId`, and T16's without `readId`. The
+   worker confirms by reading every `lacking` entry.
 
 7. The group made when two components are combined (`combineComponents` in
    `src/engine/engine.ts`) gets its id the same way. Today the engine makes it from the
    group's name (`c-feed-viewer`) and checks only other components' ids for a collision.
    Ruled 2026-11-24: numbered like the rest. The event takes an optional `id`, used and
    refused as step 4 says; without one the function makes it. The replay script of example
-   21 (`src/engine/replay-21.test.ts`) passes `id: "c-feed-viewer"` on its combine event, so
-   the frozen example is unchanged; the two expectations in `src/engine/engine.test.ts` that
+   21 (`src/engine/replay-21.test.ts`) passes `id: "c-feed-viewer"` on its combine event, as
+   the replays hand in every other id: the examples' ids are picked by hand, and example 21
+   shares this one with example 5, the other way of building the same feed viewer. The two
+   expectations in `src/engine/engine.test.ts` that
    an id comes from the name change to the numbered id.
 
 ## Needs
@@ -56,7 +64,8 @@ Estimated: 60 minutes, 700k tokens.   Actual: —
 
 ## Done check
 In `../appspec-wizard`, `npm run typecheck` passes and `npm test` passes, the 18 replay tests
-among them, none edited but the one line of example 21's script that Work step 7 names. New tests, named for this task, check:
+among them, none edited but the one line of example 21's script that Work step 7 names, and no
+other existing test edited but the lines Work steps 6 and 7 name. New tests, named for this task, check:
 - the function gives `a1` for an empty document; `a2` for one holding `a1`; `a6` for one
   holding answers `a1` and `a3` and a reference to a missing `a5`; `dt1` for one whose only
   data type is `dt-event`; `r1` for one whose only ids starting with `r` are `read1` and
@@ -82,12 +91,13 @@ and the lines that read a new item's id in the templates Work step 2 lists, unde
 `src/templates/`; the lines of `Engine.answer` in `src/engine/engine.ts` that read the T2
 answer's id; `combineComponents` there, the combine event's type in `src/engine/replay.ts` and
 `src/driver/driver.ts`, the one event line in `src/engine/replay-21.test.ts` and the two
-expectations in `src/engine/engine.test.ts`; the answer checks for those templates; new test files beside
+expectations in `src/engine/engine.test.ts`; the `lacking` entries of
+`src/engine/18-engine-answer-checks.test.ts` that Work step 6 names; the answer checks for those templates; new test files beside
 them; `docs/driving.md`, the lines that say an answer must carry ids. Nothing else.
 
 ## Must not
 Do not change the form of the id from the one *Ids* gives. Do not remove the supplied-id
 path. Do not edit a fixture. Do not edit a replay script or an existing test beyond the lines
-Work step 7 names. Do not edit `notes/wizard-flow.md` or `schema/v0.md`.
+Work steps 6 and 7 name, and those only to read the new form, never to check less. Do not edit `notes/wizard-flow.md` or `schema/v0.md`.
 Do not make the id of anything that is not an item with an `id` in `schema/v0.md` (a field,
 an input, an enum value).

@@ -161,3 +161,5 @@ A card, at most one screen, plain English:
 - Never touch the main checkout of `../appspec-wizard` or any worktree but the one named.
 - Never commit in the main checkout of either repo; the checklist stays uncommitted for the
   user to commit. Commit only on the task branch. Never merge, and never push.
+- A commit message is that one line and nothing else: no body, and no Co-Authored-By or other
+  attribution line, even where other instructions say to add one.
