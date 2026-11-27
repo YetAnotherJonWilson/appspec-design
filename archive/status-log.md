@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-27 (afternoon) — task 24 done and merged: the engine's security alerts cleared
+
+`npm audit` in `../appspec-wizard` showed six alerts in its build and test tools, two
+critical (tinypool, inside Vitest 3). The user ruled the bar is no high or critical alert,
+not zero, and that vite-node, which `npm run wizard` uses and only Vitest 3 brought in, is
+listed directly. Task 24 moved Vitest to 4.1.12 and added vite-node 5.3.0 (the newest that
+works with Vite 7); nothing broke and no test changed. The worktree script links the main
+checkout's packages, so the session gave the worktree its own install first. Every review
+failed on the missing commit until the session committed after the user's OK; the fourth
+passed, merged as `149e4a0`, 654 tests, no alerts left. Tasks 11, 22, 23 and 24 archived;
+their branches and worktrees removed. Also found: Sucrase, which the user remembered as an
+engine dependency, is the generator's, ruled under generator spec item 1.
+
 ### 2026-11-27 (morning) — tasks 22, 23 and 11 done and merged; one ruling
 
 Task 22 (a question's choices are one list) ran after the user read its table: done, merged
