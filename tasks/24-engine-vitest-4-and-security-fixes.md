@@ -44,7 +44,7 @@ The reviewer's result line and the report's list of test edits: under 150 words.
 
 ## Cost
 
-Estimated: 25 minutes, 250k tokens. Actual: about 6 minutes, 133k tokens (7 agents: test-writer, worker x3, reviewer x3; the earlier attempts failed only on a missing commit).
+Estimated: 25 minutes, 250k tokens. Actual: about 7 minutes, 157k tokens (8 agents: test-writer, worker x3, reviewer x4; the first three reviews failed only on a missing commit).
 
 ## Done check
 
