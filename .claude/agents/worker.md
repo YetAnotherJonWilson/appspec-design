@@ -86,7 +86,9 @@ research.
 
 You have hit a wall when finishing would need any of: an edit outside Scope; a direction Must
 not forbids; an answer to a question the task does not fix and no ratified decision fixes;
-a Work step that cannot be done as written and cannot be resolved inside Scope. Then:
+a Work step that cannot be done as written and cannot be resolved inside Scope; a shape the
+task asks for whose only reason is to leave an existing test or caller unchanged
+(`notes/task-format.md` § "Existing tests follow the code"). Then:
 
 - stop where you are; commit what is done on the branch (`"task NN: partial, walled"`);
 - append a `## Wall` section to the task file, in the main checkout: what you were doing,

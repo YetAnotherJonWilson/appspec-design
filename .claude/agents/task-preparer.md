@@ -51,6 +51,11 @@ All paths are relative to the `appspec-design` repo root unless absolute.
 - **Scopes must not overlap.** List the exact files each task may touch. Two tasks that must
   touch the same file either become one task or a chain (the second names the first in
   `After`). Aim for many independent tasks (`After: none`), not many tasks.
+- **Existing tests follow the code.** Give the code the right shape, and name in Work, the
+  Done check and Must not the existing tests that must change with it. Never write a task
+  that keeps an old form beside a new one so that a test or a caller is left unchanged
+  (`notes/task-format.md` § "Existing tests follow the code"). Replay scripts and fixtures
+  change only where a ruling changed the session they record.
 - **Chains refer to outputs, not methods.** A task later in a chain describes the files and
   facts the earlier task's Done check guarantees exist, never how the earlier task produced
   them.

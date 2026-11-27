@@ -1,7 +1,7 @@
 # The task format and the ready rule
 
 _Drafted 2026-09-07 (process redesign step 1, `notes/process-efficiency.md` § "Agreed
-2026-09-06"); accepted by the user 2026-09-07; reservation tags added 2026-09-11 from the 2026-09-10 process finding; the _visible choice_ tag added 2026-11-10 from `builder/ui-spec.md` § 4 item 6; UI work added 2026-11-11 from `builder/ui-spec.md` § 5 item 12. Changing this file is a change to the process
+2026-09-06"); accepted by the user 2026-09-07; reservation tags added 2026-09-11 from the 2026-09-10 process finding; the _visible choice_ tag added 2026-11-10 from `builder/ui-spec.md` § 4 item 6; UI work added 2026-11-11 from `builder/ui-spec.md` § 5 item 12; existing tests follow the code added 2026-11-27 from task 20's two lists of choices. Changing this file is a change to the process
 itself, so the user merges it._
 
 ## What a task is
@@ -74,6 +74,27 @@ The seven fields, and what each is for:
   Two tasks whose scopes overlap never run at the same time.
 - **Must not.** The directions to refuse. This is where product judgment is fenced off: a task
   that would need a ruling on one of these stops and reports a wall instead of guessing.
+
+## Existing tests follow the code
+
+A task gives the code the right shape and names the existing tests that change with it. It
+never keeps an old form beside a new one, a second field, an alias, an optional part or a
+fallback, so that a test or a caller is left unchanged. Task 20 did: its Work said "`choices`
+keeps holding the values, so no existing test, replay or driver call changes", and the
+engine got a second list repeating every value of the first (`notes/decisions.md`,
+2026-11-27).
+
+- **In the draft.** Where the work changes a form that existing tests or callers read, Work
+  says so, and the Done check and Must not name which existing tests may be edited and
+  how far: to read the new form, never to assert less. A sentence of the kind "X stays as
+  it is so no test changes" is a defect in the draft.
+- **The worker's rule is a different one and stands.** A worker does not edit an existing
+  test to make the suite pass, beyond the edits its task names. That guards against a test
+  being weakened to hide a failure; it is not a reason to shape the code around the tests.
+  A worker who finds that the task's shape exists only to spare a test reports a wall.
+- **Replay scripts and fixtures are not tests in this sense.** Each records a session the
+  user ruled on. A task changes one only where a ruling changed what that session does, and
+  names the line.
 
 ## The ready rule
 
