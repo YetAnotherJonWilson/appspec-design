@@ -12,7 +12,6 @@ finishing", Reservations). Read these before committing anything. Delete a line 
 ruled on it, decided it needs no ruling, or looked at the choice. `/wrap-up` quotes any open line here and puts it first
 in the next action; a session may end with lines open.
 
-- 18 · _needs a ruling_ · Queued as DQ-79 (`notes/decisions-queue.md`). The task gives the wording of one check sentence (T9's kept names). The others a person may see under a box are unruled: "The answer is missing “name”.", "“fit” must be one of: core, ….", "“required” must be true or false.", "There is no data type with the id “dt-x”."; an empty name uses the flow's T1 sentence, "A name needs at least one letter or digit." Options seen: the flow gives each its sentence; these stand as draft sentences. `../appspec-wizard/src/engine/answer-checks.ts` lines 55 to 170.
 
 
 

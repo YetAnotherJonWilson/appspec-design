@@ -323,6 +323,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-27 — a question's choices are one list, each choice with its value and its label; a question whose values are known gets them now, with today's phrase as a draft label (DQ-78, in part)
 - 2026-11-27 (second) — a choice's value is the piece of the answer it settles, an object of the answer's own keys, for every question
 - 2026-11-27 (third) — the eight questions whose choices wait for their cards keep task 18's checks until then; no stopgap list of values (DQ-78 closed)
+- 2026-11-27 (fourth) — the sentences of the engine's answer checks stand as written; those a person can reach, about names, were already ruled (DQ-79)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12287,3 +12288,27 @@ its card's words are written.
   `archive/decisions-queue-resolved.md` — done 2026-11-27.
 - `tasks/README.md`, the line under Needs your eye, and task 18's Status — done 2026-11-27.
 - `notes/roadmap.md`, the entry beside the one on skips — done 2026-11-27.
+
+## 2026-11-27 (fourth) — The sentences of the engine's answer checks stand as written (DQ-79)
+
+Raised by task 18. Each record of a refused answer carries a sentence. The task gave the
+wording of one; the worker wrote the rest, among them "The answer is missing “name”.",
+"“required” must be true or false." and "There is no data type with the id “dt-x”."
+
+Ruled by the user: they stand as written, and the flow does not word them.
+
+Why: the sentences a person in the browser can reach are the ones about names, the empty
+name, a name in use and a name the wizard keeps, and those were already ruled
+(`builder/ui-spec.md` § 1, the forms list; `notes/wizard-flow.md`). The rest fire only on a
+malformed answer, which the browser does not send, since it builds its answers from the
+engine's own choices. Their reader is a caller that writes answers as JSON, and for that
+reader naming the answer's part is the useful thing to say. A task that changes a check may
+reword its sentence in the same style. Not taken: wording each kind of check in the flow;
+marking them drafts until a browser task shows one.
+
+### To apply
+
+- `notes/decisions-queue.md`, DQ-79 promoted and moved to
+  `archive/decisions-queue-resolved.md` — done 2026-11-27.
+- `tasks/README.md`, the line under Needs your eye, and task 18's Status — done 2026-11-27.
+- `tasks/22-engine-one-list-of-choices.md`, Work step 4 — done 2026-11-27.

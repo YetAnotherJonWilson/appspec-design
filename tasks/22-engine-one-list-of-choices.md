@@ -47,7 +47,8 @@ that is intended.
    T19's list becomes a computed one: it looks its target up among the document's
    requirements, components and views, and offers that kind's choices only.
 4. The check. Where every choice of a question has a value, the question's check refuses an
-   answer that holds none of the offered values, with a `where: "answer"` record. An answer
+   answer that holds none of the offered values, with a `where: "answer"` record whose
+   sentence is yours to write, in the style of task 18's (ruled 2026-11-27). An answer
    holds a value when each key of the value is in the answer with that content. Two
    exceptions stand: T0 accepts `{}` (ruled 2026-11-26), and an exit that is not a choice
    (T9's `{ done: true }`) passes. The checks task 18 wrote that this one now covers are
