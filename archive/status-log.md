@@ -56,6 +56,31 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-27 — task 18 done and merged; one list of choices ruled; tasks 22 and 23 drafted
+
+Task 18 (each question checks its answer before writing) ran. Its first run stopped at the
+test-writer on a defect in the task: two questions have no required part. Its second
+stopped at a wall, an old test expecting an unknown requirement id to be ignored. Both were
+ruled (`notes/decisions.md` 2026-11-26, fifteenth and sixteenth), review passed, and it
+merged into `../appspec-wizard` main as `f47e385`, 585 tests. The merge script declined,
+the task having open questions, so the session merged by hand at the user's word.
+
+The user found that task 20 had added a second list, `choiceLabels`, beside `choices` so
+that no existing test would change. An audit of tasks 09, 16, 17, 20 and 21 found that
+case and a few smaller duplications, none needing a rerun. Four rulings followed
+(`notes/decisions.md` 2026-11-27): a question's choices are one list; a choice's value is
+the piece of the answer it settles, for every question; the eight questions whose choices
+wait for their cards keep task 18's checks (DQ-78 closed); the checks' sentences stand as
+written (DQ-79). The flow's "A question's words" and `builder/ui-spec.md` § 3 item 8 carry
+them.
+
+Drafted: task 22 (one list of choices, one title, the driver's doubled `error` removed) and
+task 23 (a question's refusal names the part of the answer at fault; a bug is no longer
+reported as a refusal). Tasks 12 and 15 were brought in line. `notes/task-format.md` gained
+"Existing tests follow the code", merged by the user from a branch. The roadmap gained the
+unruled question of how Skip for now reaches the engine. Tasks 17, 18 and 20 moved to
+`archive/tasks/`.
+
 ### 2026-11-26 (late night) — task 20 done and merged; the exit and adding another thing ruled
 
 Task 20 (the engine gives the first three questions in their finished words) ran: the

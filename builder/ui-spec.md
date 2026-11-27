@@ -1623,7 +1623,11 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    them before the template writes. A missing key fails the same checks, which is what protects
    the driver; in the browser the UI builds the answer, so the value checks are the point. A
    test per template that a correctly entered answer forms the right document comes with the
-   build (§ 5 item 10). Rejected: checking in the UI only, leaving the driver and any later caller
+   build (§ 5 item 10). Amended 2026-11-27: a question lists its choices once, each with its
+   label and the piece of the answer it settles, and "one of the choices offered" is checked
+   as the answer holding one of those pieces; the eight questions whose choices wait for
+   their cards are checked for their parts being there only; the checks' sentences stand as
+   the engine has them (`notes/decisions.md`, 2026-11-27, first to fourth). Rejected: checking in the UI only, leaving the driver and any later caller
    unprotected. _Errors as records._ A refusal returns a list of records, each a path in the
    document or the answer plus a sentence for the person, the shape item 2 gave the holes. A
    path in the document is the keys and positions from its top (`schema/v0.md` § Validity;

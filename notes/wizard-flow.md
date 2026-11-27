@@ -152,8 +152,9 @@ template and none by the UI (`builder/ui-spec.md` § 1 item 15, § 3 item 2):
 - a short **title**;
 - the **question**;
 - an **explanation** shown under the question, when it has one;
-- for each choice, a **label** and, when it has one, a **second line**, both apart from the
-  value that is stored;
+- for each choice, a **label** and, when it has one, a **second line**, held in one list
+  with the choice's value, which is the piece of the answer the choice settles (ruled
+  2026-11-27); a question whose choices wait for its card lists labels only;
 - a **label for each part** of an answer that has more than one part;
 - the **label of the card's button**, when it is not Next;
 - the **label of an exit**, when the question offers one apart from its choices (T2's

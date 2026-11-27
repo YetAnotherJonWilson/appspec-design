@@ -734,3 +734,7 @@ the wording for `mixed` when no kind is set. Record: `notes/decisions.md`, 2026-
 **Update 2026-11-26 (a piece naming no requirement):** incorporated. T3.5's Attach arm says a
 piece that names a requirement that does not exist is refused. Record: `notes/decisions.md`,
 2026-11-26 (sixteenth).
+
+**Update 2026-11-27 (one list of choices):** incorporated. "A question's words" in § Template
+structure says a choice's label is held in one list with its value, the piece of the answer
+it settles. Record: `notes/decisions.md`, 2026-11-27 (first to third).
