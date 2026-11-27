@@ -717,3 +717,16 @@ exit's label "That's everything"), each with a question per kind of app. Record:
 each gain a **Name already in use** bullet with its sentence, "Another component is already
 called “<name>”. Choose a different name." and the same for a read. Record:
 `notes/decisions.md`, 2026-11-26 (seventh).
+
+**Update 2026-11-26 (an exit's label):** incorporated. "A question's words" in § Template
+structure gains the label of an exit, apart from the choices. Record: `notes/decisions.md`,
+2026-11-26 (twelfth).
+
+**Update 2026-11-26 (adding another thing):** incorporated. T2's Trigger says a new line of
+thought is not offered while a re-offer is waiting, the browser UI withholding the control,
+and is the way back in after the exit.
+Record: `notes/decisions.md`, 2026-11-26 (thirteenth).
+
+**Update 2026-11-26 (no kind of app set):** incorporated. T2's Prompt says the question takes
+the wording for `mixed` when no kind is set. Record: `notes/decisions.md`, 2026-11-26
+(fourteenth).

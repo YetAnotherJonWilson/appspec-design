@@ -12,8 +12,8 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-26._
 
-**Next action:** run task 20, marked ready, then mark task 18 ready; 17 is done and merged,
-and 11, 12, 14 and 15 follow 18. Beside these: the generator spec (`builder/generator-spec.md`, roadmap
+**Next action:** mark task 18 ready and run it; 17 and 20 are done and merged, and 11, 12,
+14 and 15 follow 18. Beside these: the generator spec (`builder/generator-spec.md`, roadmap
 C12), item 2 next; one drawing Appendix B of `builder/ui-spec.md` owes, waiting on roadmap
 C9. The flow doc and schema lag § 3's rulings by design (roadmap C4).
 

@@ -315,6 +315,9 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-26 (ninth) — a generated app is written in TypeScript: the ZIP holds the source as a normal project, the deployed copy is the same source with its types stripped in the browser; replaces the eighth's plain JavaScript
 - 2026-11-26 (tenth) — a generated app's files: the source project keeps every kind of file the old generator writes and gains `appspec.json`; the deployed copy has only what a browser loads
 - 2026-11-26 (eleventh) — what is carried from the old generator's code: the files that read nothing of the design as code, the files that read data types in structure, the component and view files not at all
+- 2026-11-26 (twelfth) — a question's exit ("That's everything") is a label in its own slot, not a choice; the card carries the label only
+- 2026-11-26 (thirteenth) — adding another thing is not offered while the wizard's own "Anything else" card is waiting: the browser UI withholds the control, the engine does not refuse; it is the way back in after "That's everything", no longer a way to interrupt (DQ-76)
+- 2026-11-26 (fourteenth) — with no kind of app set, the third question takes the wording for `mixed`; the engine does not refuse the request (DQ-77)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12083,3 +12086,72 @@ point, so this ruling is cheap to revise.
 ### To apply
 
 - `builder/generator-spec.md` § 1 point 3 — done 2026-11-26.
+
+## 2026-11-26 (twelfth) — A question's exit is a label in its own slot, not a choice
+
+Raised by task 20's worker: the third question's re-offer has an exit, "That's everything",
+and the task's list of a question's words had no place for its label. The worker added a
+slot for it and asked whether the exit should instead be a choice with a stored value.
+
+Ruled by the user: kept as built.
+
+1. The exit's label is one of a question's words, in its own slot (`exitLabel` in the
+   engine), apart from the choices.
+2. The exit is not a choice. A choice is a value written into the document; the exit writes
+   nothing there and is answered as before, `{ done: true }`.
+3. The presented question carries the exit's label only, not the answer to send. The browser
+   UI knows that answer itself, as it knows every question's answer shape.
+
+### To apply
+
+- `notes/wizard-flow.md` § Template structure, "A question's words" — done 2026-11-26.
+
+## 2026-11-26 (thirteenth) — Adding another thing is not offered while the wizard's own "Anything else" card is waiting (DQ-76)
+
+Raised by task 20. After the builder answers the third question, the wizard's own "Anything
+else" card waits in line until that answer's follow-up questions are finished. If the builder
+asks to add another thing in that time, the engine keeps the one waiting card where it is:
+the request changes nothing, and the card that later arrives is "Anything else" with its
+exit. DQ-76 asked which words that card takes. The user found the larger problem: a request
+that has no effect.
+
+Ruled by the user: the builder is not given the option to add another thing while the
+wizard's own "Anything else" card is waiting.
+
+1. While that card is waiting, the wizard asks on its own when the follow-ups finish, and
+   that is the only way the next thing is taken.
+2. After the builder chooses "That's everything", nothing is waiting, and adding another
+   thing is offered. It brings the "Another thing" card, with no exit.
+3. This revises one sentence of the 2026-08-17 ruling (DQ-61, sub-ruling 4), "The event
+   survives as what it honestly is: a way to interrupt early, no longer the only door": it
+   is no longer a way to interrupt. A real interruption, leaving one answer's follow-ups
+   half done, was considered and not taken; it would reverse the order of one answer at a
+   time (DQ-50).
+4. DQ-76's case cannot happen, so the flow needs no words for it.
+5. The browser UI withholds the control. The engine does not refuse the request: sent while
+   the card is waiting, it still changes nothing. The UI tells whether the card is waiting
+   from the snapshot's worklist.
+
+### To apply
+
+- `notes/wizard-flow.md` § T2, Trigger — done 2026-11-26.
+- `builder/ui-spec.md` § 5, where the engine's events are listed — done 2026-11-26.
+- `../appspec-wizard`: no change in behavior. Its code comments, in
+  `src/engine/engine.ts` and `src/templates/t2-intent.ts`, reworded — done 2026-11-26.
+
+## 2026-11-26 (fourteenth) — With no kind of app set, the third question takes the wording for `mixed` (DQ-77)
+
+Raised by task 20. The third question's wording goes by the kind of app, which the second
+question sets. The engine accepts the request to add another thing at any time, so the third
+question can be asked with no kind set, and the flow gave no wording for that. No builder in
+the browser reaches the case: the control is in the workspace, which opens after the second
+question, and is offered only after "That's everything" (thirteenth entry). A caller driving
+the engine from the command line can.
+
+Ruled by the user: option 1. With no kind set, the question takes the wording for `mixed`,
+as task 20 built it. The engine does not refuse the request, and no new words are written.
+
+### To apply
+
+- `notes/wizard-flow.md` § T2, Prompt — done 2026-11-26.
+- `../appspec-wizard`: no change; `src/templates/t2-intent.ts` already does this.

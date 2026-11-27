@@ -155,7 +155,9 @@ template and none by the UI (`builder/ui-spec.md` § 1 item 15, § 3 item 2):
 - for each choice, a **label** and, when it has one, a **second line**, both apart from the
   value that is stored;
 - a **label for each part** of an answer that has more than one part;
-- the **label of the card's button**, when it is not Next.
+- the **label of the card's button**, when it is not Next;
+- the **label of an exit**, when the question offers one apart from its choices (T2's
+  re-offer). An exit is not a choice: it stores nothing in the document.
 
 ## Templates
 
@@ -247,10 +249,12 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 - **Trigger:** spec needs a new Answer node — initial intake (queued by T1), the
   **chain-drain re-offer** (DQ-61, decisions.md 2026-08-17: answering a T2 with intent
   text queues the next T2 at its chain's tail, so it dispatches once the chain drains),
-  or the user explicitly starting a new line of thought (which survives as a mid-chain
-  *interrupt*, no longer the only door; an interrupt's pending T2 **is** that round's
-  intake continuation — no additional re-offer is queued, the DQ-61 no-double-fire rule).
-- **Prompt:** archetype-tuned. The first time it is asked, on a card in the workspace, the
+  or the user explicitly starting a new line of thought. That is not offered while a
+  re-offer is waiting: the browser UI withholds the control, and the engine does not
+  refuse the event. It is the way back in after the "that's everything" exit
+  (decisions.md 2026-11-26, thirteenth).
+- **Prompt:** archetype-tuned; with no kind of app set, the wording for `mixed`
+  (decisions.md 2026-11-26, fourteenth). The first time it is asked, on a card in the workspace, the
   question has a wording for each kind of app (`builder/ui-spec.md` § 5 item 5 point 2). No
   card is drawn for it; the words were accepted by the user 2026-11-26:
   - Title: "The first thing"

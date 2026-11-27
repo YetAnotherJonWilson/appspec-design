@@ -1275,7 +1275,9 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    returned as accepted-or-not plus the reason, which § 1 item 13's failure strip shows; the
    snapshot, the document plus the session ledger plus the worklist, from which the UI draws
    the map (item 4: it keeps no copy); the holes list behind the Generate gate;
-   the five out-of-loop events, new line of thought, request generation, revisit a data type's
+   the five out-of-loop events, new line of thought (the UI withholds its control while the
+   wizard's own "Anything else" card is waiting, which the snapshot's worklist shows; the
+   engine does not refuse it; ruled 2026-11-26), request generation, revisit a data type's
    fields, revisit a read, combine two components; emit with the author, where item 7's
    generation boundary begins; save and load of the snapshot as plain JSON, which item 5's
    session mechanism builds on. Data side, an engine change: the holes list is prose strings

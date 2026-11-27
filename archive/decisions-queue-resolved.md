@@ -5530,3 +5530,60 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
 - **Blocks:** no example branch. Task 17 names task 09's two name functions in its Work, so
   by `notes/task-format.md` § "Running and finishing" it waits until this is promoted;
   task 18 comes after task 17.
+
+### DQ-76 — Which words the "what else" question shows when a person starts a new line of thought while the wizard's own "anything else" question is already waiting
+
+- **Raised by:** task 20 (`tasks/20-engine-first-three-questions-words.md`) — 2026-11-26
+- **Status:** promoted → decisions.md 2026-11-26 (thirteenth)
+- **Maps to:** a new question; `notes/wizard-flow.md` § T2, Prompt and Trigger.
+- **What the run hit:** the third question (T2, "capture a free-text intent") has three sets
+  of words in the flow: for its first asking ("The first thing"), for a person starting a
+  new line of thought ("Another thing"), and for the wizard asking again on its own once an
+  answer's questions are finished, the re-offer ("Anything else", with the exit "That's
+  everything"). After any answered T2 a re-offer is waiting in the worklist. If the person
+  starts a new line of thought then, the engine keeps the one waiting question and adds no
+  second (the flow's no-double-fire rule), and the card it presents carries the re-offer's
+  words and exit. The flow gives the words for each asking but does not say which apply to
+  this case. In `../appspec-wizard`, branch `task/20`: `src/templates/t2-intent.ts` line 32
+  (`t2Asking`).
+- **Options:**
+  - Leave it: the card shows the re-offer's words, "Anything else", with the exit. Costs
+    nothing to build. The person who has just said they have another thing is asked whether
+    there is anything else, and is offered "That's everything".
+  - Show the new-line words, "Another thing", with no exit. The engine must then record on
+    the waiting question that the person asked for it, which is a change outside what task
+    20 built; and choosing the exit is no longer possible on that card, so the flow must say
+    whether the wizard's own asking still follows.
+  - Something else, for example the new-line words with the exit kept.
+- **At stake:** what a person sees in the middle of a session after asking to add something;
+  whether the exit, which closes the wizard's own asking, can be reached from a card the
+  person opened themselves.
+- **What would resolve it / what the run needs to proceed:** one sentence in the flow's T2
+  saying which words this case takes, and whether the exit shows.
+- **Blocks:** nothing running. Any later task whose Work names the third question's words
+  when a new line of thought is started in the middle of a session waits for this.
+
+### DQ-77 — What the "what else" question says when the kind of app is not yet set
+
+- **Raised by:** task 20 (`tasks/20-engine-first-three-questions-words.md`) — 2026-11-26
+- **Status:** promoted → decisions.md 2026-11-26 (fourteenth)
+- **Maps to:** a new question; `notes/wizard-flow.md` § T2, Prompt, and § T1.
+- **What the run hit:** the third question's wording goes by the kind of app (`do-led`,
+  `know-led`, `mixed`), and the flow gives one wording for each. The engine accepts the
+  "new line of thought" event at any time, so it can be sent before the second question,
+  which sets the kind, is answered. The flow gives no wording for that. The code on branch
+  `task/20` uses the `mixed` wording there, as a stand-in and not a decision: in
+  `../appspec-wizard`, `src/templates/t2-intent.ts` line 79 (`doc.archetype ?? "mixed"`).
+- **Options:**
+  - Keep the `mixed` wording when no kind is set. Costs nothing; the question then reads
+    "... to do, or to learn or look up ...", whatever kind the person goes on to pick.
+  - Refuse the "new line of thought" event until the kind is set. The case then cannot
+    arise; it needs a rule in the flow for the event, a refusal sentence, and a change to
+    the engine's event outside what task 20 built.
+  - Other words, written for the case.
+- **At stake:** small while the UI offers the event only in the workspace, which opens after
+  the second question; an agent driving the engine from the command line can reach it today.
+- **What would resolve it / what the run needs to proceed:** one sentence in the flow saying
+  either what the question says with no kind set, or that the event is refused until it is.
+- **Blocks:** nothing running. Any later task whose Work names the "new line of thought"
+  event before the second question is answered waits for this.

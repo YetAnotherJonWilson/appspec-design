@@ -1,6 +1,6 @@
 # Task 20 — The engine gives the first three questions in their finished words
 
-Status: ready 2026-11-26
+Status: done 2026-11-26
 Serves: roadmap C4, big-picture part 4.3 "The engine"
 
 ## Work
@@ -45,7 +45,7 @@ The reviewer's result line and the reservations, if any: under 100 words.
 
 ## Cost
 
-Estimated: 60 minutes, 0.6M tokens. Actual: —
+Estimated: 60 minutes, 0.6M tokens. Actual: about 12 minutes, about 290k tokens (the four runs before the second review 7 minutes and 196k, measured; the second review about 5 minutes and 90k, estimated).
 
 ## Done check
 

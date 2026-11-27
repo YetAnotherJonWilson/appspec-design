@@ -56,6 +56,22 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-26 (late night) — task 20 done and merged; the exit and adding another thing ruled
+
+Task 20 (the engine gives the first three questions in their finished words) ran: the
+pipeline stopped at the commit as usual, the user approved the message, review passed, and
+it merged into `../appspec-wizard` main as `c180259`, 529 unit tests. The worktree and
+branch are removed.
+
+Three rulings (`notes/decisions.md` 2026-11-26, twelfth to fourteenth). The third question's
+exit, "That's everything", is a label in its own slot and not a choice; the card carries the
+label only. Adding another thing is not offered while the wizard's own "Anything else" card
+is waiting: the browser UI withholds the control and the engine does not refuse the request
+(DQ-76); this revises one sentence of DQ-61, the request being no longer a way to interrupt.
+With no kind of app set, the third question takes the wording for `mixed` (DQ-77). The flow's
+T2 and list of a question's words, `builder/ui-spec.md` § 5 and three engine comments carry
+them.
+
 ### 2026-11-26 (night) — task 17 done and merged; generator spec item 1 ruled
 
 Task 17 (the engine checks the whole document after every answer) ran, stopped on five things
