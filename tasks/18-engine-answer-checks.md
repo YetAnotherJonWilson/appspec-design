@@ -1,6 +1,6 @@
 # Task 18 — Each question checks its answer before writing
 
-Status: done 2026-11-26 (with reservations: DQ-78, DQ-79)
+Status: done 2026-11-26 (with reservations: DQ-79)
 Serves: roadmap C4, big-picture parts 4.3 "The engine" and 4.11 "Validation and completeness"
 
 ## Work

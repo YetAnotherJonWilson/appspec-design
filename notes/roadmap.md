@@ -201,6 +201,10 @@ ahead of the build step that first uses it, the documents before the engine each
   engine on the other cards, as a value of its own the way T6 takes it or some other way,
   and what the engine records for it. With it: whether T0 and T9-external-id, which have no
   required key, go on accepting an empty answer (`notes/decisions.md` 2026-11-26, fifteenth).
+- Eight questions list phrases with no value (ruled 2026-11-27, DQ-78): T3, T8, T9-enum, T10,
+  T11, T13, T15 and T16. Their answers are checked for their parts being there and no more.
+  Owed with each one's card: its choices, each with the piece of the answer it settles, and
+  the check that reads them. No task yet.
 - § 3 item 8, the DQ-73 amendment (2026-11-24): `schema/v0.md` § Validity was read against
   `## Shape` again and every condition found is listed, under a new heading where it fits none
   of the six, each placed as wrong or only missing (DQ-72) (done 2026-11-25; the engine's

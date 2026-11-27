@@ -12,7 +12,6 @@ finishing", Reservations). Read these before committing anything. Delete a line 
 ruled on it, decided it needs no ruling, or looked at the choice. `/wrap-up` quotes any open line here and puts it first
 in the next action; a session may end with lines open.
 
-- 18 · _needs a ruling_ · Queued as DQ-78 (`notes/decisions-queue.md`). In 16 of the 26 questions the choices offered are not the values the answer carries, as the task says of T7 (T3, T6, T7, T9, T9-enum, T9-media, T10, T11, T12, T13, T14, T15, T16, T17, T19, T20). As the task directs, those values are not checked, only that the key is there, so `{"subject":"component","action":"zap"}` at T19 or `{"storage":"zzz"}` at T9-media is still accepted. Options seen: offer the answer's values as the choices, as T0 now does; check against the answer type's values and leave the offered words alone; leave as is. `../appspec-wizard/src/templates/t19-generation-gate.ts` line 76, and the comment above `checks` in each of the 16.
 - 18 · _needs a ruling_ · Queued as DQ-79 (`notes/decisions-queue.md`). The task gives the wording of one check sentence (T9's kept names). The others a person may see under a box are unruled: "The answer is missing “name”.", "“fit” must be one of: core, ….", "“required” must be true or false.", "There is no data type with the id “dt-x”."; an empty name uses the flow's T1 sentence, "A name needs at least one letter or digit." Options seen: the flow gives each its sentence; these stand as draft sentences. `../appspec-wizard/src/engine/answer-checks.ts` lines 55 to 170.
 
 

@@ -5587,3 +5587,40 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
   either what the question says with no kind set, or that the event is refused until it is.
 - **Blocks:** nothing running. Any later task whose Work names the "new line of thought"
   event before the second question is answered waits for this.
+
+### DQ-78 — Whether a question checks an answer's value when the choices offered are not the values the answer carries
+
+- **Raised by:** task 18 (`tasks/18-engine-answer-checks.md`) — 2026-11-26
+- **Status:** promoted → decisions.md 2026-11-27 (first, second and third entries of that day)
+- **Maps to:** a new question; `builder/ui-spec.md` § 3 item 8 ("a choice is one of the
+  choices offered"), and the Options and answer of each question named below in
+  `notes/wizard-flow.md`.
+- **What the run hit:** in 16 of the 26 questions the engine offers one set of words and the
+  answer carries another: T3, T6, T7, T9, T9-enum, T9-media, T10, T11, T12, T13, T14, T15,
+  T16, T17, T19, T20. T7 offers `"yes"` and `"no"` and its answer carries a true-or-false
+  `several`; T19 offers phrases such as "build it" and its answer carries `subject` and
+  `action`. Task 18's Must not said to write no check for such a value, so on branch
+  `task/18` those values are checked only for being there:
+  `{"subject":"component","action":"zap"}` at T19 and `{"storage":"zzz"}` at T9-media are
+  accepted by the answer check. Only T0, T1 and T3.5 check a choice against the choices
+  offered. In `../appspec-wizard`: `src/templates/t19-generation-gate.ts` line 76, and the
+  comment above `checks` in each of the 16. `docs/driving.md` on the branch says every
+  question checks that "a choice is one of those offered", which reads wider than what the
+  16 do.
+- **Options:**
+  - Offer the answer's values as the choices, as T0 does. The check of § 3 item 8 then
+    applies as written; it changes the choices of 16 questions, which the flow words and
+    which the UI shows as labels, so each needs its label kept somewhere else.
+  - Check against the answer type's values and leave the offered words alone. No question's
+    words change; the check is then against a list the question does not offer, which § 3
+    item 8 does not describe.
+  - Leave as is. A wrong value in these 16 is caught, if at all, by the question as it
+    writes or by the check of the whole document, and its record may not be about the
+    answer.
+- **At stake:** whether a wrong value sent to one of these questions is refused with a
+  record the UI can show under the box. The choice also sets what task 12 changes, since its
+  Scope names task 18's answer checks, and what the sentence in `docs/driving.md` should say.
+- **What would resolve it / what the run needs to proceed:** one ruling on which of the
+  three holds, for all 16 or question by question.
+- **Blocks:** nothing running. Task 12, and any later task whose Work names the choices or
+  the answer values of one of the 16 questions, waits for this.

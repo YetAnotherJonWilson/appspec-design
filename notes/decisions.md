@@ -320,6 +320,9 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-26 (fourteenth) — with no kind of app set, the third question takes the wording for `mixed`; the engine does not refuse the request (DQ-77)
 - 2026-11-26 (fifteenth) — the two questions with no required part, the first card and the external-catalog question, go on accepting an empty answer; how a skip reaches the engine is still to rule
 - 2026-11-26 (sixteenth) — at the keep-as-one-or-break-down question, a piece that names a requirement that does not exist is refused, no longer ignored
+- 2026-11-27 — a question's choices are one list, each choice with its value and its label; a question whose values are known gets them now, with today's phrase as a draft label (DQ-78, in part)
+- 2026-11-27 (second) — a choice's value is the piece of the answer it settles, an object of the answer's own keys, for every question
+- 2026-11-27 (third) — the eight questions whose choices wait for their cards keep task 18's checks until then; no stopgap list of values (DQ-78 closed)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12199,3 +12202,88 @@ protects a caller that writes the answer as JSON.
 - `notes/wizard-flow.md` § T3.5, Attach arm — done 2026-11-26.
 - `tasks/18-engine-answer-checks.md`, Must not and the Done check — done 2026-11-26.
 - `../appspec-wizard`: with task 18.
+
+## 2026-11-27 — A question's choices are one list, each with its value and its label (DQ-78, in part)
+
+Task 20 gave the first two questions' choices their card words in a second list
+(`choiceLabels`) beside the list of values (`choices`), in its own words so that "no
+existing test, replay or driver call changes". Every value was written twice. In most other
+questions the one list holds draft phrases that are not the values the answer carries, so
+task 18 could check only that the answer's part is there (DQ-78).
+
+Ruled by the user, in two parts.
+
+1. One list. A choice is one object holding its value, its label and a second line when it
+   has one. Code is not given a shape in order to leave existing tests unchanged; the tests
+   that read the old form are changed.
+2. Of DQ-78's options, the first, question by question: a question whose values are already
+   known lists them now, each with today's phrase as a draft label, and its check reads
+   that list. Only the labels change when the card's words are written. Not taken: a
+   separate table of allowed values inside each check, a stopgap.
+
+The twelve questions task 22's first draft left without values, sorted:
+
+- One choice, one value: T19, once its list goes by the kind of thing it is about.
+- One choice sets two parts of the answer: T6 (an existing data type is `choice` and
+  `dataTypeId`), T9 (a reference is `fieldType` and `refTarget`), T12 (a building block is
+  `realization` and `componentType`), T11 (`species` and `open`).
+- Answered over several steps, or by the answer's shape: T3, T10, T13, T15, T16, T9-enum.
+- A list that stands for nothing: T8's "yes" and "no"; the answer is a name.
+
+Open, and still DQ-78: whether a choice's value may be more than one part of the answer,
+which the four two-part questions need; and what the several-step questions check until
+their cards are drawn.
+
+### To apply
+
+- `tasks/22-engine-one-list-of-choices.md`, T19 added to the table — done 2026-11-27.
+- `notes/decisions-queue.md` DQ-78, narrowed to what is open — done 2026-11-27.
+- `../appspec-wizard`: with task 22.
+
+## 2026-11-27 (second) — A choice's value is the piece of the answer it settles
+
+The first entry of the day left open whether a choice's value may be more than one part of
+the answer. Four questions need it: at the field question, "reference to Grocery item"
+settles both the field's kind and the data type it points at. A plain value also left
+unsaid which part of the answer it belongs to; nothing in `builder/ui-spec.md` or the
+drafts of tasks 14 and 15 says how the browser would know.
+
+Ruled by the user: the wider form, for every question. A choice's value is an object of
+the answer's own keys, `{ fit: "core" }` or `{ fieldType: "reference", refTarget: "dt1" }`.
+A caller builds an answer from the picked choice's value plus what the person typed, the
+same way on every card, and a question's check is that the answer holds one of the offered
+values. Not taken: the wider form for the four only, which would leave two forms.
+
+With it T6, T9 and T12 take their values in task 22, beside T19. T11 does not: its list
+covers one of its two cases (what selecting an item does) and not the other (which read an
+input drives), so it stays with the questions that wait.
+
+Still open, DQ-78: what T3, T8, T9-enum, T10, T11, T13, T15 and T16 check until their
+cards are drawn.
+
+### To apply
+
+- `tasks/22-engine-one-list-of-choices.md`, the form, the table and the check — done 2026-11-27.
+- `notes/decisions-queue.md` DQ-78 — done 2026-11-27.
+- `../appspec-wizard`: with task 22.
+
+## 2026-11-27 (third) — The eight questions whose choices wait for their cards keep their checks as they are (DQ-78 closed)
+
+After the day's first two entries, eight questions still list phrases with no value: T3,
+T8, T9-enum, T10, T11, T13, T15 and T16. Each is answered over several steps or by the
+shape of its answer, or its list stands for nothing, so its choices cannot be written
+until its card is designed.
+
+Ruled by the user: they stay as task 18 left them, the answer's parts checked for being
+there and no more, until each card is drawn. Not taken: a list of allowed values written
+into each check now, which would be thrown away when the card's choices replace it.
+
+This closes DQ-78. Each of the eight takes its values, and the check that reads them, when
+its card's words are written.
+
+### To apply
+
+- `notes/decisions-queue.md`, DQ-78 promoted and moved to
+  `archive/decisions-queue-resolved.md` — done 2026-11-27.
+- `tasks/README.md`, the line under Needs your eye, and task 18's Status — done 2026-11-27.
+- `notes/roadmap.md`, the entry beside the one on skips — done 2026-11-27.
