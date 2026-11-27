@@ -1,6 +1,6 @@
 # Task 22 — A question's choices are one list, each with its value and its label
 
-Status: draft
+Status: ready 2026-11-27
 Serves: roadmap C4, big-picture part 4.3 "The engine"
 
 ## Work
@@ -28,24 +28,25 @@ that is intended.
    last row names (`notes/decisions.md`, 2026-11-27).
 3. The values, from this table. A label is today's string, unchanged, unless given here.
 
-   | Question | Each choice's `value`, then its label |
-   | --- | --- |
-   | T0 | `{ fit: … }` for each of the four values, labels as `choiceLabels` has them today |
-   | T1 | `{ archetype: … }` for each of the three, labels and second lines as `choiceLabels` has them today |
-   | T3.5 | `{ mode: "keep-as-one" }`, `{ mode: "break-down" }` |
-   | T7 | `{ several: true }` "yes"; `{ several: false }` "no" |
-   | T14 | `{ collaborate: true }`, the phrase starting "yes"; `{ collaborate: false }`, the phrase starting "no" |
-   | T9-media | `{ storage: "upload" }` "upload into the app"; `{ storage: "external-link" }` "link externally (URL)" |
-   | T20 | `{ decision: "keep-default" }` "keep the one-view default"; `{ decision: "split" }` "split into views" |
-   | T17 | `{ kind: … }` for `manual`, `seeded`, `generated`, `community`, in the order of today's four phrases |
-   | T19 | by the kind of thing the question is about. A requirement: `{ subject: "requirement", action: … }` for `build` "build it", `remove` "remove it", `already-covered` "it's already covered (requirements only)". A component: `{ subject: "component", action: … }` for `place` "place it", `remove` "remove it". A view: `{ subject: "view", action: … }` for `link` "link it (views only — re-opens the navigation question)", `remove` "remove it" |
-   | T6 | "nothing else", when offered, `{ choice: "nothing-else" }`; each data type's name `{ choice: "existing", dataTypeId: <its id> }`; "new" `{ choice: "new" }`; "already out on the network" `{ choice: "already-on-network" }`; "skip for now" `{ choice: "skip" }` |
-   | T9 | "text", "number", "yes-no", "date", "enum" `{ fieldType: <the same word> }`; "file / media" `{ fieldType: "file-media" }`; "a list of …" `{ fieldType: "object-list" }`; "a reference to an external catalog" `{ fieldType: "external-id" }`; each "reference to <type>" `{ fieldType: "reference", refTarget: <its id> }`; each "a list of references to <type>" `{ fieldType: "list-of-reference", refTarget: <its id> }` |
-   | T12 | each of the ten building blocks `{ realization: "componentType", componentType: <its name> }`; the Inlay phrase `{ realization: "inlay" }`; the composed-content phrase `{ realization: "contentNodes" }`; the not-covered phrase `{ realization: "open" }` |
-   | T3, T8, T9-enum, T10, T11, T13, T15, T16 | label only, no value |
+   | Question                                 | Each choice's `value`, then its label                                                                                                                                                                                                                                                                                                                                                                                                               |
+   | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | T0                                       | `{ fit: … }` for each of the four values, labels as `choiceLabels` has them today                                                                                                                                                                                                                                                                                                                                                                   |
+   | T1                                       | `{ archetype: … }` for each of the three, labels and second lines as `choiceLabels` has them today                                                                                                                                                                                                                                                                                                                                                  |
+   | T3.5                                     | `{ mode: "keep-as-one" }`, `{ mode: "break-down" }`                                                                                                                                                                                                                                                                                                                                                                                                 |
+   | T7                                       | `{ several: true }` "yes"; `{ several: false }` "no"                                                                                                                                                                                                                                                                                                                                                                                                |
+   | T14                                      | `{ collaborate: true }`, the phrase starting "yes"; `{ collaborate: false }`, the phrase starting "no"                                                                                                                                                                                                                                                                                                                                              |
+   | T9-media                                 | `{ storage: "upload" }` "upload into the app"; `{ storage: "external-link" }` "link externally (URL)"                                                                                                                                                                                                                                                                                                                                               |
+   | T20                                      | `{ decision: "keep-default" }` "keep the one-view default"; `{ decision: "split" }` "split into views"                                                                                                                                                                                                                                                                                                                                              |
+   | T17                                      | `{ kind: … }` for `manual`, `seeded`, `generated`, `community`, in the order of today's four phrases                                                                                                                                                                                                                                                                                                                                                |
+   | T19                                      | by the kind of thing the question is about. A requirement: `{ subject: "requirement", action: … }` for `build` "build it", `remove` "remove it", `already-covered` "it's already covered (requirements only)". A component: `{ subject: "component", action: … }` for `place` "place it", `remove` "remove it". A view: `{ subject: "view", action: … }` for `link` "link it (views only — re-opens the navigation question)", `remove` "remove it" |
+   | T6                                       | "nothing else", when offered, `{ choice: "nothing-else" }`; each data type's name `{ choice: "existing", dataTypeId: <its id> }`; "new" `{ choice: "new" }`; "already out on the network" `{ choice: "already-on-network" }`; "skip for now" `{ choice: "skip" }`                                                                                                                                                                                   |
+   | T9                                       | "text", "number", "yes-no", "date", "enum" `{ fieldType: <the same word> }`; "file / media" `{ fieldType: "file-media" }`; "a list of …" `{ fieldType: "object-list" }`; "a reference to an external catalog" `{ fieldType: "external-id" }`; each "reference to <type>" `{ fieldType: "reference", refTarget: <its id> }`; each "a list of references to <type>" `{ fieldType: "list-of-reference", refTarget: <its id> }`                         |
+   | T12                                      | each of the ten building blocks `{ realization: "componentType", componentType: <its name> }`; the Inlay phrase `{ realization: "inlay" }`; the composed-content phrase `{ realization: "contentNodes" }`; the not-covered phrase `{ realization: "open" }`                                                                                                                                                                                         |
+   | T3, T8, T9-enum, T10, T11, T13, T15, T16 | label only, no value                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
    T19's list becomes a computed one: it looks its target up among the document's
    requirements, components and views, and offers that kind's choices only.
+
 4. The check. Where every choice of a question has a value, the question's check refuses an
    answer that holds none of the offered values, with a `where: "answer"` record whose
    sentence is yours to write, in the style of task 18's (ruled 2026-11-27). An answer
@@ -95,9 +96,9 @@ check:
 - each of those twelve accepts an answer holding each offered value, and refuses, with a
   `where: "answer"` record, an answer holding none: among them `{ storage: "zzz" }` at
   T9-media, `{ subject: "component", action: "zap" }` at T19, `{ subject: "view", action:
-  "remove" }` at T19 asked about a component, `{ fieldType: "reference", refTarget: <an id
-  that names no data type> }` at T9, and `{ realization: "componentType", componentType:
-  "zap" }` at T12;
+"remove" }` at T19 asked about a component, `{ fieldType: "reference", refTarget: <an id
+that names no data type> }` at T9, and `{ realization: "componentType", componentType:
+"zap" }` at T12;
 - T0 accepts `{}`, and T9 accepts `{ done: true }`;
 - T0, T1 and T2 present the title their card has today, each of T2's three;
 - a refused answer and a refused event each return `problems` and their transcript entry
