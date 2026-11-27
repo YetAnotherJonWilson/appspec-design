@@ -1069,6 +1069,11 @@ It runs after a view's requirements are defined and before T12 realizes each com
   T11's own trigger computes species-A (list) targets only, and its mutation writes on its target,
   so the queued item must carry the component the edge lands on. Either way, queues T12 to
   realize each component.
+- **Name already in use** (`builder/ui-spec.md` § 3 item 8; sentence ruled 2026-11-26): a
+  component's name is compared, under the schema's name rule (`schema/v0.md` § Validity, "The
+  name rule"), with the names of the app's other components. A name already in use is refused,
+  and the sentence shows under the box: "Another component is already called “<name>”. Choose a
+  different name."
 - **Fan-out (DQ-64, 2026-08-20):** a requirement may appear in **more than one** group when
   the groups carry distinct type subsets — one intent, several per-type components (#8's
   r3: five add-forms, one per dated type). A fanned-out requirement's subsets must
@@ -1543,6 +1548,11 @@ picture's component a *size* input.
   component's `bindings.readIds` **when that component is already formed** (derived from
   `bindings.requirementIds`, never answered). Pre-formation, T15's copy rule lands the
   component side as before.
+- **Name already in use** (`builder/ui-spec.md` § 3 item 8; sentence ruled 2026-11-26): a
+  read's name, when it carries one, is compared, under the schema's name rule (`schema/v0.md`
+  § Validity, "The name rule"), with the names of the app's other reads. A name already in use
+  is refused, and the sentence shows under the box: "Another read is already called “<name>”.
+  Choose a different name."
 - **Mutation:** `new` arm — creates the `reads[]` node and writes both edges. `existing` arm —
   writes both edges only. `fill` arm (revisit, below) — the four set-when-absent changes,
   nothing else.

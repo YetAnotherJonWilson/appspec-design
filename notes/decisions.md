@@ -310,6 +310,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-26 (fourth) — the first card is answered only by picking one of its choices; no typed answer; a fourth choice, "It keeps no data"
 - 2026-11-26 (fifth) — the third question's words when the person starts a new line of thought: "Another thing"
 - 2026-11-26 (sixth) — the third question's words when the wizard asks again: "Anything else", and the way out "That's everything"
+- 2026-11-26 (seventh) — what the check of the whole document found on its first run: two old saved documents archived, three tests corrected, sentences for a component's and a read's name in use, a lexicon adopted twice refused
+- 2026-11-26 (eighth) — a generated app is ready-to-run files, plain JavaScript, HTML and CSS, with no install and no build; the ZIP holds the same files that are deployed
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11920,3 +11922,64 @@ Ruled by the user: accepted as proposed.
 
 - `notes/wizard-flow.md` T2 — done 2026-11-26.
 - The engine's template takes these words in task 20, whose text now names this situation.
+
+## 2026-11-26 (seventh) — What the check of the whole document found on its first run
+
+Task 17 gives the engine a check of the whole document after every answer. On its first run
+it refused five things that existed before it, and the worker left two questions.
+
+Ruled by the user, each as proposed:
+
+1. Two saved documents of earlier runs in `../appspec-wizard` `sessions/` hold shapes since
+   retired: `22-if-you-like.appspec.json` (2026-08-28, before the reads were rewritten) and
+   `24-demand-sites.refactor.appspec.json` (replaced the next day by the `typed-inputs` copy,
+   which passes). Both move to `sessions/archive/` unedited. App 22 has no current document
+   until it is run again.
+2. Three existing tests set up documents the rules refuse (a checklist setting naming a field
+   its data type lacks; a list tied to a data type no requirement names; an answer to the
+   origin question left from before 2026-09-01). Each has its setup corrected. Task 17 is
+   widened to make these corrections itself.
+3. The flow had no sentence for a name in use between two components or two reads. The
+   worker's wording is accepted: "Another component is already called “<name>”. Choose a
+   different name." and "Another read is already called “<name>”. Choose a different name."
+4. The check of the whole document refuses a document that adopts one published lexicon
+   twice.
+5. A field named `id`, `importedFrom` or `userEdited` is not refused by the check of the whole
+   document; that stays with each question's own check (task 18). Why: the wizard itself
+   writes `importedFrom` and `userEdited` into documents, so the document does not show who
+   named the field; rules 104 and 105 already check the wizard's own.
+
+### To apply
+
+- `notes/wizard-flow.md` T15 and T16, the two sentences — done 2026-11-26.
+- `tasks/17-engine-validator.md`, Work items 3 and 4 with the Scope, Must not and Done check
+  to match — done 2026-11-26. The corrections themselves are that task's work.
+- `tasks/18-engine-answer-checks.md`, the three names at the field question — done 2026-11-26.
+
+## 2026-11-26 (eighth) — A generated app is files a browser runs as they are
+
+`builder/generator-spec.md` item 1, its first point. The old generator
+(`../atproto-app-builder/src/generator/`) writes a TypeScript project: about 20 files plus one
+per view and component, built with Vite, four atproto libraries fetched from npm. It runs only
+after `npm install` and a build, which the old builder left to the person, since it handed
+over a ZIP and deployed nothing. The new wizard also puts a running copy at
+`/apps/{handle}/{app}` and loads the same files inside a person's page, so something has to
+produce files a browser can run.
+
+Three shapes were offered: (1) a source project as now, installed and built before each
+deploy, in practice on a server; (2) ready-to-run files, plain JavaScript, HTML and CSS, the
+libraries already packed into one file the wizard ships; (3) one fixed program, the same for
+every app, that reads the AppSpec when it starts.
+
+Ruled by the user: the second. Each view and component is still written out as code of its
+own; nothing is installed or built after the generator writes; the ZIP holds the same files
+that are deployed.
+
+Why (the proposal's reasons, accepted): the ZIP and the deployed copy are one build with no
+build step on a server; each app's own code stays readable in the download. The third leaves
+a download nobody could change, and the first decides scope item 3, where the generator runs,
+as "a server" before it is discussed.
+
+### To apply
+
+- `builder/generator-spec.md` § 1 point 1 — done 2026-11-26.

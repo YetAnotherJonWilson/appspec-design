@@ -17,6 +17,10 @@ template writes. Read § 3 item 8 in full.
    trimming; a choice is one of the choices offered; an id names an item that exists, where
    the template does not already check; a missing key fails. The engine runs a template's
    checks before the template writes, and refuses with `where: "answer"` records.
+   The field question (T9) also refuses a field name that agrees, under the name rule, with
+   `id`, `importedFrom` or `userEdited`, with the sentence of the flow's T9 `**Names the wizard
+   keeps**` bullet, word for word; the check of the whole document does not hold this (ruled
+   2026-11-26).
 
 2. A test per template that a correctly entered answer forms the expected document
    (`builder/ui-spec.md` § 5 item 10 point 3).
@@ -41,6 +45,8 @@ none edited. New tests, named for this task, check:
 - for each of the 26 templates, an answer with a required key missing is refused with a
   `where: "answer"` record, and the document and the session are unchanged after
   `DriverSession.answer` returns;
+- a field named `ID`, `imported from` or `userEdited` at T9 is refused with a
+  `where: "answer"` record;
 - for each of the 26 templates, one correctly entered answer forms the expected document.
 
 ## Scope

@@ -712,3 +712,8 @@ asking lose their _(draft)_ marks; T2 gains words for a person starting a new li
 ("Another thing") and, in place of the unsettled line, for a re-offer ("Anything else", the
 exit's label "That's everything"), each with a question per kind of app. Record:
 `notes/decisions.md`, 2026-11-26 (third to sixth).
+
+**Update 2026-11-26 (a name in use, for components and reads):** incorporated. T15 and T16
+each gain a **Name already in use** bullet with its sentence, "Another component is already
+called “<name>”. Choose a different name." and the same for a read. Record:
+`notes/decisions.md`, 2026-11-26 (seventh).
