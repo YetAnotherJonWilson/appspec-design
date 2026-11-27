@@ -318,6 +318,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-26 (twelfth) — a question's exit ("That's everything") is a label in its own slot, not a choice; the card carries the label only
 - 2026-11-26 (thirteenth) — adding another thing is not offered while the wizard's own "Anything else" card is waiting: the browser UI withholds the control, the engine does not refuse; it is the way back in after "That's everything", no longer a way to interrupt (DQ-76)
 - 2026-11-26 (fourteenth) — with no kind of app set, the third question takes the wording for `mixed`; the engine does not refuse the request (DQ-77)
+- 2026-11-26 (fifteenth) — the two questions with no required part, the first card and the external-catalog question, go on accepting an empty answer; how a skip reaches the engine is still to rule
+- 2026-11-26 (sixteenth) — at the keep-as-one-or-break-down question, a piece that names a requirement that does not exist is refused, no longer ignored
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12155,3 +12157,45 @@ as task 20 built it. The engine does not refuse the request, and no new words ar
 
 - `notes/wizard-flow.md` § T2, Prompt — done 2026-11-26.
 - `../appspec-wizard`: no change; `src/templates/t2-intent.ts` already does this.
+
+## 2026-11-26 (fifteenth) — The two questions with no required part go on accepting an empty answer
+
+Raised by task 18, before any work started. The task has each question refuse an answer
+that arrives with a required part missing, and said so of all 26 questions. Two have no
+required part: the first card (T0), whose `fit` is optional, and the external-catalog
+question (T9-external-id), whose `authorities` list is optional and whose flow entry says it
+"may be left empty". Two existing tests answer the first card with `{}`.
+
+Ruled by the user: both stay as they are. An empty answer `{}` is accepted at each; a value
+that is present is checked like any other. Task 18's check of a missing part covers the
+other 24 questions.
+
+Not ruled here: how Skip for now reaches the engine. `builder/ui-spec.md` § 1 item 5 puts
+the button on nearly every card, and the engine takes a skip at one question only (T6), as
+a value of its own. Whether these two questions keep accepting an empty answer is settled
+with that ruling.
+
+### To apply
+
+- `tasks/18-engine-answer-checks.md`, Work step 1 and the Done check — done 2026-11-26.
+- `notes/roadmap.md`, the entry on skips, the question added — done 2026-11-26.
+
+## 2026-11-26 (sixteenth) — A break-down piece that names a requirement that does not exist is refused
+
+Raised by task 18 as a wall. At the keep-as-one-or-break-down question (T3.5) a piece may
+name an existing requirement by its id (DQ-59, 2026-08-16). The template looked the id up
+and, finding none, went on without a word; one test, written with DQ-59 and listed only in
+its To apply, held that. `builder/ui-spec.md` § 3 item 8 (2026-11-08) has each question
+check that an id names an item that exists where the template does not already check, and
+this template does not. The task forbade both dropping the check and editing the test.
+
+Ruled by the user: refuse. An answer whose piece names no existing requirement is refused
+with a record about the answer, and nothing is written. Task 18 changes that one test to
+expect the refusal. No person meets this in the browser, where the id comes from a list; it
+protects a caller that writes the answer as JSON.
+
+### To apply
+
+- `notes/wizard-flow.md` § T3.5, Attach arm — done 2026-11-26.
+- `tasks/18-engine-answer-checks.md`, Must not and the Done check — done 2026-11-26.
+- `../appspec-wizard`: with task 18.

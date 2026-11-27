@@ -367,7 +367,9 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   requirement — "this part of my answer is that requirement, already on the books". The answer
   joins that requirement's `answerIds` (append-only; set semantics per DQ-55); no node is
   created and no chain is queued for it — the requirement's structure stands, only provenance
-  accretes. Rides break-down only; the wholly-covered-answer case stays open (OQ-flow-4).
+  accretes. Rides break-down only; the wholly-covered-answer case stays open (OQ-flow-4). A
+  piece that names a requirement that does not exist is refused, and nothing is written
+  (ruled 2026-11-26).
 - **Revisable:** a requirement can be split into more later — the same template re-entered on an
   existing answer (an evolution event, OQ-flow-4).
 - **Mutation:** creates one or more Requirement nodes, each linked to the Answer; each takes its

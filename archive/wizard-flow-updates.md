@@ -730,3 +730,7 @@ Record: `notes/decisions.md`, 2026-11-26 (thirteenth).
 **Update 2026-11-26 (no kind of app set):** incorporated. T2's Prompt says the question takes
 the wording for `mixed` when no kind is set. Record: `notes/decisions.md`, 2026-11-26
 (fourteenth).
+
+**Update 2026-11-26 (a piece naming no requirement):** incorporated. T3.5's Attach arm says a
+piece that names a requirement that does not exist is refused. Record: `notes/decisions.md`,
+2026-11-26 (sixteenth).

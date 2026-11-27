@@ -136,7 +136,7 @@ guided/incremental rebuild process; C4 is about getting a working implementation
 (the browser UI) is being specified with the user in `builder/ui-spec.md` (begun 2026-09-12);
 tasks are drafted from its settled sections only.
 
-**Tasks:** `archive/tasks/08-validity-and-name-rule-in-the-documents.md` (done), `tasks/09-engine-refusal-records-and-name-rule.md` (draft), `tasks/17-engine-validator.md` (draft), `tasks/18-engine-answer-checks.md` (draft), `tasks/10-holes-in-the-schema.md` (draft), `tasks/11-engine-holes-as-records.md` (draft), `tasks/12-engine-gives-a-new-answer-its-id.md` (draft), `tasks/13-ui-setup.md` (draft), `tasks/14-browser-session-over-the-engine.md` (draft), `tasks/15-first-path-three-questions-to-an-answer-card.md` (draft), `tasks/19-first-three-questions-words-in-the-flow.md` (draft), `tasks/20-engine-first-three-questions-words.md` (draft)
+**Tasks:** `archive/tasks/08-validity-and-name-rule-in-the-documents.md` (done), `tasks/09-engine-refusal-records-and-name-rule.md` (draft), `tasks/17-engine-validator.md` (draft), `tasks/18-engine-answer-checks.md` (draft), `tasks/10-holes-in-the-schema.md` (draft), `tasks/11-engine-holes-as-records.md` (draft), `tasks/12-engine-gives-a-new-answer-its-id.md` (draft), `tasks/13-ui-setup.md` (draft), `tasks/14-browser-session-over-the-engine.md` (draft), `tasks/15-first-path-three-questions-to-an-answer-card.md` (draft), `tasks/19-first-three-questions-words-in-the-flow.md` (draft), `tasks/20-engine-first-three-questions-words.md` (draft), `tasks/22-engine-one-list-of-choices.md` (draft), `tasks/23-engine-refusals-say-where.md` (draft)
 
 **What the flow, the schema and the engine must gain from § 3's rulings** (opened 2026-11-07;
 worked in the order § 5 item 10 rules: items 8 and 2 before the first path, each other item
@@ -197,6 +197,10 @@ ahead of the build step that first uses it, the documents before the engine each
   T11's input-to-read question. No task yet; the engine has `skip for now` on T6 alone, and
   what it records for a skip on any other card is not specified. Owed: scenario "Who
   answers" of `mockups/ui-09-question-cards.html` draws the shared Skip button.
+  Needs a ruling before the browser's Skip for now button is built: how a skip reaches the
+  engine on the other cards, as a value of its own the way T6 takes it or some other way,
+  and what the engine records for it. With it: whether T0 and T9-external-id, which have no
+  required key, go on accepting an empty answer (`notes/decisions.md` 2026-11-26, fifteenth).
 - § 3 item 8, the DQ-73 amendment (2026-11-24): `schema/v0.md` § Validity was read against
   `## Shape` again and every condition found is listed, under a new heading where it fits none
   of the six, each placed as wrong or only missing (DQ-72) (done 2026-11-25; the engine's
