@@ -57,7 +57,7 @@ example for the merge sliver of OQ-flow-4.
 | 19 | Event watch with notifications | `apps/19-event-watch-notify.md` | `out-of-scope` (DQ-44) |
 | 20 | Tabbed home hub (composite / slot contract) | `apps/20-tabbed-home-hub.md` | `complete` |
 | 21 | Feed viewer built as two components, then merged (OQ-flow-4 merge sliver) | `apps/21-feed-viewer-component-merge.md` | `complete` |
-| 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `complete` (emitted 2026-08-28 on the post-DQ-67 engine; coverage entered) |
+| 22 | "If you like…" social recommendation catalog (first **driven** app — C4 step 4 done-gate) | `apps/22-if-you-like.md` | `complete` (emitted 2026-08-28; that document archived 2026-11-26, needs another run) |
 | 24 | "Demand" board — the first idea-list app (roadmap B); two driven sessions, the second expected to wall on a value-list edit | `apps/24-demand-sites.md` (idea: `ideas/24-demand-sites.md`) | `in-progress` (round 4 emitted 2026-09-04; session two next) |
 | 25 | Mental-health community — public, divisions by concern, resources + ideas + "this helped me", default division (roadmap B; from the split of one raw note with #26) | `apps/25-mental-health-community.md` (idea: `ideas/25-mental-health-community.md`) | `complete` (emitted whole 2026-09-04; landing merged; matrix row 2026-09-05) |
 
@@ -70,7 +70,7 @@ still useful.
 - Runnable now: #24's session two (the value-list edit, expected to wall).
 - Awaiting the user: #23 (`draft proposal`, awaiting reaction); #26 and #27 (`draft proposal`,
   awaiting the one-guess-at-a-time walkthrough; #26 sequenced behind #23 or in its place).
-- No Red is queued. Engine main `4c16b01` (233 unit tests, 57 browser tests); the flow is propagated through
+- No Red is queued. Engine main `abdd887` (516 unit tests, 57 browser tests); the flow is propagated through
   2026-09-24 (the gate's dangling-items clause is not yet in the engine), the schema through
   2026-09-11.
 

@@ -12,10 +12,9 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-26._
 
-**Next action:** task drafts to mark ready. Drafts waiting
-on nothing: 17 and 20, one at a time (they share a file); 17 first, since 18, 11, 12,
-14 and 15 follow. Beside these: the generator spec (`builder/generator-spec.md`, roadmap
-C12), item 1 next; one drawing Appendix B of `builder/ui-spec.md` owes, waiting on roadmap
+**Next action:** run task 20, marked ready, then mark task 18 ready; 17 is done and merged,
+and 11, 12, 14 and 15 follow 18. Beside these: the generator spec (`builder/generator-spec.md`, roadmap
+C12), item 2 next; one drawing Appendix B of `builder/ui-spec.md` owes, waiting on roadmap
 C9. The flow doc and schema lag § 3's rulings by design (roadmap C4).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. Before the repo

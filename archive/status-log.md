@@ -56,6 +56,28 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-26 (night) — task 17 done and merged; generator spec item 1 ruled
+
+Task 17 (the engine checks the whole document after every answer) ran, stopped on five things
+the new check refused, was widened by ruling and finished: review passed on the first attempt,
+merged into `../appspec-wizard` main as `abdd887`, 516 unit tests. The rulings
+(`notes/decisions.md` 2026-11-26, seventh): two old saved documents archived unedited (apps 22
+and 24's `refactor` copy; app 22 has no current document until run again), three tests'
+setups corrected, sentences for a component's and a read's name in use (flow T15, T16), a
+lexicon adopted twice refused by the whole-document check, the three reserved field names
+left to task 18, whose draft now names them.
+
+Generator spec item 1, ruled in three points (eighth to eleventh): a generated app is
+TypeScript, the ZIP holding the source as a normal project and the deployed copy being that
+source with its types stripped in the browser by Sucrase, the atproto libraries packed and
+named by an import map; two file lists, one for each output, the project gaining
+`appspec.json`; and what is carried from the old generator's code. The eighth entry's plain
+JavaScript was replaced the same day, after the user caught that its file list dropped what a
+developer needs from the ZIP; the replacement was tested on the old generator's real output
+first. Found beside it: the old generator's output fails TypeScript's type check.
+
+Next: run task 20 (ready); task 18 is a draft to read; generator spec item 2.
+
 ### 2026-11-26 (evening) — the three open questions ruled; a fourth choice on the first card
 
 Ruled, each in `notes/decisions.md` under 2026-11-26: an accented letter becomes its plain

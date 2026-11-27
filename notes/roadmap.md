@@ -699,7 +699,10 @@ this item's, not § 2's, 2026-10-31; the dialog around them stays § 2 item 3's;
 publisher is carried as code by § 2 item 4, 2026-11-01, so this item calls it rather than
 re-deciding it; the two libraries only that excluded code used, `jszip` and `@inlay/render`,
 are not in the builder's dependencies, § 2 item 7, 2026-11-02, and this item decides whether the
-source download or the generated app brings either back; the 22 generator and renderer tests
+source download or the generated app brings either back; ruled 2026-11-26
+(`builder/generator-spec.md` § 1 point 1), the builder gains Sucrase, which strips the types
+from an app's source at Generate, and its own build must make the packed atproto library
+files every deployed app loads; the 22 generator and renderer tests
 under the old `tests/generator/` and `tests/inlay/` with their two fixtures, § 2 item 10,
 2026-11-04, and the generator's scope builder in `src/shared/scopes.ts`, § 2 item 12, the same
 day, come here with that code). Found 2026-10-31: the old GitHub export is unreachable in the shipped

@@ -312,6 +312,9 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-26 (sixth) — the third question's words when the wizard asks again: "Anything else", and the way out "That's everything"
 - 2026-11-26 (seventh) — what the check of the whole document found on its first run: two old saved documents archived, three tests corrected, sentences for a component's and a read's name in use, a lexicon adopted twice refused
 - 2026-11-26 (eighth) — a generated app is ready-to-run files, plain JavaScript, HTML and CSS, with no install and no build; the ZIP holds the same files that are deployed
+- 2026-11-26 (ninth) — a generated app is written in TypeScript: the ZIP holds the source as a normal project, the deployed copy is the same source with its types stripped in the browser; replaces the eighth's plain JavaScript
+- 2026-11-26 (tenth) — a generated app's files: the source project keeps every kind of file the old generator writes and gains `appspec.json`; the deployed copy has only what a browser loads
+- 2026-11-26 (eleventh) — what is carried from the old generator's code: the files that read nothing of the design as code, the files that read data types in structure, the component and view files not at all
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -11983,3 +11986,100 @@ as "a server" before it is discussed.
 ### To apply
 
 - `builder/generator-spec.md` § 1 point 1 — done 2026-11-26.
+
+## 2026-11-26 (ninth) — A generated app is written in TypeScript; the deployed copy is that source with its types stripped
+
+`builder/generator-spec.md` § 1 point 1, ruled again the same day. The eighth entry had the
+generator write plain JavaScript and the ZIP hold "the same files that are deployed". That
+clause was the proposal's own and had not been tested against the person who uses the ZIP: a
+developer, who wants `package.json`, the build and test settings and typed source, as the old
+builder gave them. The user caught it when the file list that followed dropped those files.
+
+Ruled by the user: TypeScript. The ZIP holds the source as a normal project. The generator
+strips the types from the same source, in the browser, with Sucrase, to make the deployed
+copy; nothing is installed and no server builds, which is what the eighth entry was for and
+still holds. The source imports the atproto libraries by their normal names: a developer's
+copy gets them from npm, the deployed copy from packed files the wizard ships, named by an
+import map in `index.html`.
+
+Checked before the ruling, on the old generator's real output for a two-view sample app:
+
+- Sucrase stripped all 12 source files and ran inside headless Chrome; about 206 KB, 48 KB
+  compressed, loaded only at Generate. ts-blank-space also works, at about 3.6 MB.
+- The three libraries the app imports pack to about 1.2 MB, 258 KB compressed. With the
+  import map, the stripped app loaded in headless Chrome with no errors and its sign-in
+  start-up ran.
+- From the same source, `npm install`, the Vite build and the three generated tests passed.
+- Needed of the templates: imports of the app's own files end in `.js`; nothing only Vite
+  provides (`import.meta.env` in the old `environment.ts`); the packed library files list
+  their exported names (446, 209 and 91).
+- Not tested: a real sign-in; any browser but Chrome.
+
+Found beside it: the old generator's output fails TypeScript's type check, 7 errors in the
+sample, which Vite never runs. For scope item 11.
+
+Costs accepted: the ZIP's source and the deployed files are no longer the same bytes, one
+being made from the other; the source in the ZIP does not run until installed.
+
+### To apply
+
+- `builder/generator-spec.md` § 1 point 1, rewritten — done 2026-11-26.
+
+## 2026-11-26 (tenth) — A generated app's files: two lists, one for each output
+
+`builder/generator-spec.md` § 1 point 2. With TypeScript ruled (the ninth entry) the app
+exists in two forms, so the question of its files was put for each, against who uses it: a
+developer takes the ZIP; a browser, at the app's own address or inside a person's page, loads
+the deployed copy.
+
+Ruled by the user: accepted as proposed.
+
+- The source project keeps every kind of file the old generator writes: `package.json`,
+  `tsconfig.json`, `vite.config.ts`, `vitest.config.ts`, `index.html`, `styles.css`, the four
+  files of the app's frame, `src/config/environment.ts`, the files under `src/atproto/`, one
+  file for each view and component, `lexicons/`, `README.md`, `tests/store.test.ts` and
+  `.env.example`.
+- Three of those stand until a later scope item rules: the test file (item 11); `.env.example`
+  and the part of `vite.config.ts` that writes the sign-in permission file (item 4); the
+  contents of the files under `src/atproto/` (item 6).
+- The project gains `appspec.json`, the AppSpec the app was generated from. Nothing new is
+  shown by it: the design is already kept in its author's repo.
+- The deployed copy has `index.html`, `styles.css`, the `src/` files with types stripped, and
+  the packed library files, and nothing else. Its `index.html` differs from the project's in
+  two places (it loads `main.js`; it carries the import map), so the generator writes that
+  file once for each list.
+
+### To apply
+
+- `builder/generator-spec.md` § 1 point 2 — done 2026-11-26.
+
+## 2026-11-26 (eleventh) — What is carried from the old generator's code
+
+`builder/generator-spec.md` § 1 point 3, the last of that item. The old generator is about
+3,450 lines in 30 files and reads the old builder's saved state; the new one reads the
+AppSpec, shaped differently. So each file was sorted by what it reads.
+
+Ruled by the user: accepted as proposed.
+
+1. Files that read nothing of the design, or only the app's name or its permissions (about
+   1,150 lines: the build and test settings, `index.html`, the stylesheet, the screen helpers,
+   start-up, the router, sign-in): carried as code, with the changes the ninth entry asks of
+   the templates and their type errors fixed.
+2. Files that read the data types (about 660 lines: the store, the type declarations, reading
+   and writing records, the lexicons, the README): the structure carried, the input side
+   rewritten for the AppSpec's data types; the lexicon file rewritten to the schema's mapping.
+3. Files that read components, views and requirements (about 1,270 lines): not carried as
+   code. The old code builds only a menu and a checklist in full, and the AppSpec has list,
+   detail, form, table, groups, reads and navigation. Scope item 2 decides, with the old files
+   as reference.
+4. The Inlay code (about 1,200 lines): decided with scope item 2.
+5. The exporters (about 210 lines): the ZIP writer with scope item 4, the GitHub exporter
+   with item 9.
+
+The old tests go where the code they test goes. Two cautions given with the proposal: scope
+item 10 may replace the stylesheet and the screen helpers; and carried code is a starting
+point, so this ruling is cheap to revise.
+
+### To apply
+
+- `builder/generator-spec.md` § 1 point 3 — done 2026-11-26.

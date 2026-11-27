@@ -1082,7 +1082,10 @@ decide its parts.
    the engine or in its own repo, is § 5 item 1's. Two libraries, `jszip` and `@inlay/render`,
    are used only by the excluded exporters, renderer and smoke test, so nothing items 1 to 6
    carry needs them and the builder starts without them; whether the generator and its source
-   download bring either back is roadmap C12's, with the rest of that work. No test of its own;
+   download bring either back is roadmap C12's, with the rest of that work. The generator adds
+   one library, Sucrase, loaded only at Generate, and the builder's own build makes the packed
+   atproto library files every deployed app loads (`builder/generator-spec.md` § 1 point 1,
+   2026-11-26). No test of its own;
    nothing follows to item 10 beyond the smoke test. No data side.
 8. The stylesheet: `styles.css` and the dark theme. Ruled 2026-11-03: carry the idea, not the
    CSS, with two small pieces lifted as code. `styles.css` is a thirty-line index, a five-layer
