@@ -1,6 +1,6 @@
 # Task 24 — Clear the engine repo's security alerts: Vitest 4, and vite-node listed directly
 
-Status: ready 2026-11-27
+Status: done 2026-11-27
 Serves: upkeep of `../appspec-wizard`; no roadmap item
 
 ## Work
@@ -44,7 +44,7 @@ The reviewer's result line and the report's list of test edits: under 150 words.
 
 ## Cost
 
-Estimated: 25 minutes, 250k tokens. Actual: —
+Estimated: 25 minutes, 250k tokens. Actual: about 6 minutes, 133k tokens (7 agents: test-writer, worker x3, reviewer x3; the earlier attempts failed only on a missing commit).
 
 ## Done check
 
