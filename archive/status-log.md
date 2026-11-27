@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-27 (evening) — task 12 done and merged: the engine makes every new item's id
+
+Before the run the user ruled two process changes: a task draft gives the code its right
+shape and names the existing tests that change with it (applied to task 12), and the
+test-writer and worker commit on the task branch themselves, one-line messages, no
+attribution, with the session listing the branch's commits after the run, before any merge.
+The first allow rules did not cover the agents' chained `cd … && git commit` into the task
+folder, outside the project; the folders are now part of the project and the agents commit
+with two plain `git -C` commands, which worked. Ruled: example 21 keeps `c-feed-viewer`,
+handed in by its replay. Task 12 walled twice on lines its draft left out of Scope (the
+combine's two callers, a T15 route that read ids from the answer, two tests); the user
+widened it each time. It passed review first time; the session fixed two stale comments the
+review found; merged as `21c7f16`, 691 tests. Ruled no: `scripts/task-worktree.sh` stays
+as it is; a task that changes packages gets its own install by hand, as task 24 did.
+
 ### 2026-11-27 (afternoon) — task 24 done and merged: the engine's security alerts cleared
 
 `npm audit` in `../appspec-wizard` showed six alerts in its build and test tools, two

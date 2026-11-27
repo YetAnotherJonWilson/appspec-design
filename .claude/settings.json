@@ -18,6 +18,9 @@
       "Bash(git commit -m *)",
       "Bash(git -C * add *)",
       "Bash(git -C * commit -m *)"
+    ],
+    "additionalDirectories": [
+      "/Users/jonwilson/atprotospace/app-builder/worktrees"
     ]
   }
 }

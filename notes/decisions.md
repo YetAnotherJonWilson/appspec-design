@@ -11318,7 +11318,7 @@ again. Rejected: the browser session making ids; a per-session counter; UUIDs.
 - `notes/roadmap.md` § C4, the data-side list — done 2026-11-24.
 - `schema/v0.md` § Validity, *Ids*; `notes/wizard-flow.md` *Template structure*; `archive/wizard-flow-updates.md` — done 2026-11-24.
 - `tasks/12-engine-gives-a-new-answer-its-id.md`: redrafted for every kind, the refusal widened — done 2026-11-24 (still a draft).
-- Found while redrafting: the engine already makes the id of a combined group from its name. Ruled by the user the same day: numbered like the rest. Written into task 12, step 7.
+- Found while redrafting: the engine already makes the id of a combined group from its name. Ruled by the user the same day: numbered like the rest. Written into task 12, step 7. Example 21 keeps `c-feed-viewer`, handed in by its replay as every example's ids are (ruled 2026-11-27): the examples' ids are picked by hand, and 21 shares this one with example 5.
 
 ## 2026-11-24 (third) — the widgets list removed from the schema
 

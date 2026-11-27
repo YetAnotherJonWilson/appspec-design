@@ -58,8 +58,10 @@ main the moment the branch is merged, or on the next task that touches the same 
 Done check and compares the diff with Scope, and list it in your card.
 
 Run the suite once: the new tests must fail or be skipped before the
-work exists and the rest of the suite must still pass; note the counts. Commit on the branch:
-`git add -A && git commit -m "task NN: tests"`. This is the only commit you make.
+work exists and the rest of the suite must still pass; note the counts. Commit on the branch, message `"task NN: tests"`,
+as two commands of their own, each naming the worktree with `git -C`, nothing chained before
+or after: `git -C <worktree> add -A`, then `git -C <worktree> commit -m "task NN: tests"`. This
+is the only commit you make.
 
 **UI work** (Scope names files in the UI's folder of `../appspec-wizard`): Playwright tests
 in the worktree, on the task branch, one per condition in the Done check. Logic with no

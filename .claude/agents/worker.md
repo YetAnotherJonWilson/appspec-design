@@ -60,8 +60,10 @@ research.
    you know fails.
 4. **Check the diff.** `git diff --name-only main...task/NN` (or `git status` before the
    commit) must list only Scope files. Anything else, revert it.
-5. **Commit** on the branch: `git add -A && git commit -m "task NN: <title>"`, or on a
-   hand-back `"task NN: fixes"`. One commit per run.
+5. **Commit** on the branch, message `"task NN: <title>"`, or on a hand-back
+   `"task NN: fixes"`. One commit per run.
+   Run these as two commands of their own, each naming the worktree with `git -C`, nothing
+   chained before or after: `git -C <worktree> add -A`, then `git -C <worktree> commit -m "…"`.
 6. **Set the status.** Task file Status line and `tasks/README.md` row, in the main checkout:
    `review` or, if you have reservations, `review (with reservations)`.
 7. **Reservations.** Anything the user should see goes as one line per item in the
@@ -90,7 +92,7 @@ a Work step that cannot be done as written and cannot be resolved inside Scope; 
 task asks for whose only reason is to leave an existing test or caller unchanged
 (`notes/task-format.md` § "Existing tests follow the code"). Then:
 
-- stop where you are; commit what is done on the branch (`"task NN: partial, walled"`);
+- stop where you are; commit what is done on the branch, the same two commands, message `"task NN: partial, walled"`;
 - append a `## Wall` section to the task file, in the main checkout: what you were doing,
   what stopped you, in plain words, under 120 words, and the one question or edit that would
   clear it;

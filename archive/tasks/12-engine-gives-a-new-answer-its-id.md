@@ -1,6 +1,6 @@
 # Task 12 — The engine makes the id of every new item
 
-Status: ready
+Status: done 2026-11-27
 Serves: roadmap C4, big-picture part 4.3 "The engine"
 
 ## Work
@@ -21,7 +21,7 @@ the answer carries none, for every kind of item.
    answer without that id, and the engine makes it with the function. A quick search on
    2026-11-24 found these, which the worker confirms by reading each template: T2 `id`;
    T3.5 `id`; T6 `typeId` on the already-on-network choice; T8 `id`; T11 `detailViewId`;
-   T15 `componentId`; T16 `readId`; T18's four ids; T20 `viewId` and each split view's `id`;
+   T15 `componentId`; T16 `readId`; T18's five ids; T20 `viewId` and each split view's `id`;
    T10 `componentId`. An id that names an item which already exists is not one of these and
    stays required.
 3. Each of those templates still accepts the id when given, and uses it, as today.
@@ -46,9 +46,20 @@ the answer carries none, for every kind of item.
    refused as step 4 says; without one the function makes it. The replay script of example
    21 (`src/engine/replay-21.test.ts`) passes `id: "c-feed-viewer"` on its combine event, as
    the replays hand in every other id: the examples' ids are picked by hand, and example 21
-   shares this one with example 5, the other way of building the same feed viewer. The two
-   expectations in `src/engine/engine.test.ts` that
-   an id comes from the name change to the numbered id.
+   shares this one with example 5, the other way of building the same feed viewer. The
+   driver and the replay runner pass the event's `id` on to `combineComponents`. The test in
+   `src/engine/engine.test.ts` that rebuilds example 21's document ("reconstructs committed
+   fixture #21") passes `"c-feed-viewer"` on its combine call and expects that id, as the
+   replay does; the numbered case is this task's new tests. The test there that expects
+   an id made from the name on a collision ("suffixes the derived id deterministically on
+   collision") expects the numbered id instead, its name saying so.
+
+8. The route from T15 to T11 in `src/engine/engine.ts` (`"T15→T11"`) reads the linked
+   group's component ids from the answer, so an answer without them asks no T11. It reads
+   the ids the components ended up with, whichever way they came.
+
+9. The header comment of `src/engine/replay.ts`, which says no template makes ids, says what
+   is true after this task.
 
 ## Needs
 nobody
@@ -60,7 +71,7 @@ task 11, task 23
 The reviewer's result line: under 50 words.
 
 ## Cost
-Estimated: 60 minutes, 700k tokens.   Actual: —
+Estimated: 60 minutes, 700k tokens.   Actual: about 20 minutes, 356k tokens (first test-writer and worker 13 min, 272k; second test-writer 2 min, 45k; second worker 2 min, 39k; third worker 3 min, tokens not reported).
 
 ## Done check
 In `../appspec-wizard`, `npm run typecheck` passes and `npm test` passes, the 18 replay tests
@@ -83,6 +94,8 @@ other existing test edited but the lines Work steps 6 and 7 name. New tests, nam
 - combining two components with no id given makes a group whose id is `c` and a number, not
   made from the name; with `id: "c-feed-viewer"` the group has that id; with an id already
   in use it is refused;
+- a two-linked T15 answer without component ids is followed by T11 at the input
+  component, as the same answer with ids is;
 - two fresh sessions given the same answers, none carrying an id, hold equal documents.
 
 ## Scope
@@ -90,8 +103,11 @@ In `../appspec-wizard`: one new file under `src/engine/` for the function; the a
 and the lines that read a new item's id in the templates Work step 2 lists, under
 `src/templates/`; the lines of `Engine.answer` in `src/engine/engine.ts` that read the T2
 answer's id; `combineComponents` there, the combine event's type in `src/engine/replay.ts` and
-`src/driver/driver.ts`, the one event line in `src/engine/replay-21.test.ts` and the two
-expectations in `src/engine/engine.test.ts`; the `lacking` entries of
+`src/driver/driver.ts`, and the lines there that pass the event to `combineComponents`; the
+`"T15→T11"` route in `src/engine/engine.ts`; the header comment of `src/engine/replay.ts`;
+the one event line in `src/engine/replay-21.test.ts` and in
+`src/engine/engine.test.ts` the combine call and id expectations of the two tests Work step 7
+names; the `lacking` entries of
 `src/engine/18-engine-answer-checks.test.ts` that Work step 6 names; the answer checks for those templates; new test files beside
 them; `docs/driving.md`, the lines that say an answer must carry ids. Nothing else.
 
@@ -101,3 +117,5 @@ path. Do not edit a fixture. Do not edit a replay script or an existing test bey
 Work steps 6 and 7 name, and those only to read the new form, never to check less. Do not edit `notes/wizard-flow.md` or `schema/v0.md`.
 Do not make the id of anything that is not an item with an `id` in `schema/v0.md` (a field,
 an input, an enum value).
+
+
