@@ -1,9 +1,10 @@
 # Task 14 — The browser session: the UI's wrapper around the engine
 
-Status: draft
+Status: ready
 Serves: roadmap C4, big-picture part 4.4 "The wizard's user interface"; build step "the first path" (a path step), not the last task
 
 ## Work
+
 Background. The engine in `../appspec-wizard` cannot undo a write: an answer it refuses
 partway can leave the document changed. `builder/ui-spec.md` § 3 item 2 (ruled 2026-11-07)
 rules that the UI wraps the engine in a browser session of its own, which copies the engine's
@@ -32,20 +33,26 @@ that task 13 made.
 6. It never closes. After a refusal the same question is still asked and can be answered.
 
 ## Needs
+
 nobody
 
 ## After
+
 task 12, task 13
 
 ## Reading
+
 The reviewer's result line: under 50 words.
 
 ## Cost
-Estimated: 30 minutes, 300k tokens.   Actual: —
+
+Estimated: 30 minutes, 300k tokens. Actual: —
 
 ## Done check
+
 In `../appspec-wizard`, `npm run check` (made by task 13) exits 0. New unit tests, named for
 this task and run by `npm test`, check:
+
 - a new session's first question is the engine's first question on an empty document;
 - after the first three questions are answered, the snapshot's document equals the document
   a `DriverSession` holds after the same three answers;
@@ -59,9 +66,11 @@ this task and run by `npm test`, check:
 - no file of the session imports from `src/driver/`.
 
 ## Scope
+
 In `../appspec-wizard`: new files in the UI's folder, and their unit tests. Nothing else.
 
 ## Must not
+
 Do not build Back's stack of snapshots, Skip for now, pause, the five events raised outside
 a question, saving, loading, the list of holes, or the call that writes the finished
 AppSpec; each belongs to a later build step (§ 5 items 5 and 6). Do not keep a transcript.
