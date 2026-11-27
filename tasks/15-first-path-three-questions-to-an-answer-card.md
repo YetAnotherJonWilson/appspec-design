@@ -1,9 +1,10 @@
 # Task 15 — The first path: three questions answered, ending on an answer card
 
-Status: draft
+Status: ready 2026-11-27
 Serves: roadmap C4, big-picture part 4.4 "The wizard's user interface"; build step "the first path" (a path step), last task
 
 ## Work
+
 Background. This is the first time the engine and the UI work together in a browser
 (`builder/ui-spec.md` § 5 item 5 points 2 and 3). The page opens straight on the workspace,
 with no landing tour, sign-in or saving. The real engine asks its first three questions as
@@ -68,22 +69,28 @@ Take sizes, spacing and layout from the two mockups' CSS, each raw value replace
 token; write the markup fresh; copy neither mockup's script nor its knobs bar (§ 5 item 7).
 
 ## Needs
+
 nobody
 
 ## After
+
 task 14, task 20, task 22
 
 ## Reading
+
 The _To look at_ entry the reviewer writes, and any _visible choice_ lines: about 150 words.
 Then the user's own look at the running page.
 
 ## Cost
-Estimated: 120 minutes, 1.5M tokens.   Actual: —
+
+Estimated: 120 minutes, 1.5M tokens. Actual: —
 
 ## Done check
+
 In `../appspec-wizard`, `npm run check` exits 0, in Chromium, Firefox and WebKit. The browser
 tests for this task answer the three questions through the page from a fresh start, by keys
 alone, at 1440px and at 360px, and check:
+
 - the page opens with a dialog card showing the prompt of the engine's first question, and
   focus is inside the card;
 - each choice the engine's question gives is on the card as an option, found by role and
@@ -102,10 +109,12 @@ alone, at 1440px and at 360px, and check:
   added that a person can see.
 
 ## Scope
+
 In `../appspec-wizard`: files in the UI's folder; the page's HTML; new browser tests in the
 browser tests' folder. Nothing else.
 
 ## Must not
+
 Do not build Back, Skip for now, pause, the exit into the manual workflow, the step counter,
 the header, the Generate button, the device toggle, anything inside the diagram's region,
 the incomplete mark on an item, the failure strip, or the phone layout (§ 5 item 5 point 2;
