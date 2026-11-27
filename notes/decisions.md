@@ -325,6 +325,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-27 (third) — the eight questions whose choices wait for their cards keep task 18's checks until then; no stopgap list of values (DQ-78 closed)
 - 2026-11-27 (fourth) — the sentences of the engine's answer checks stand as written; those a person can reach, about names, were already ruled (DQ-79)
 - 2026-11-27 (fifth) — the engine's own refusal of a bad event (a data type, read or component that does not exist) is a refusal, not a bug; task 23
+- 2026-11-27 (sixth) — a record of an engine failure says `where: "engine"`, a third kind beside the document and the answer (DQ-80)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12337,3 +12338,21 @@ the lines task 23 named.
 - `tasks/23-engine-refusals-say-where.md`, Work step 3 and Scope; the Wall removed —
   done 2026-11-27.
 - `tasks/README.md`, the line under Needs your eye and task 23's row — done 2026-11-27.
+
+## 2026-11-27 (sixth) — A record of an engine failure says it is about the engine (DQ-80)
+
+Raised by task 14, the browser session. When the engine fails with an ordinary error, a bug
+that carries no records, the session turns the error's message into one record. Every record
+says `where`, about the document or about the answer, and neither fits: the answer is not at
+fault, and the document was put back as it was.
+
+Ruled by the user: a third kind, `where: "engine"`, the engine itself failed. A reader of the
+record can then tell a bug from a refusal. Not taken: `"answer"`, which blames the person's
+answer; `"document"`, equally untrue.
+
+### To apply
+
+- `builder/ui-spec.md` § 3 item 8, *Errors as records* — done 2026-11-27.
+- `../appspec-wizard`: `Problem.where` in `src/engine/problems.ts` gains `"engine"`, and the
+  browser session's record of a failure uses it — task 25, drafted 2026-11-27.
+- `tasks/README.md`, the line under Needs your eye — done 2026-11-27.

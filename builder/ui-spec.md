@@ -1635,6 +1635,8 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    UI places each by its path: on a box of the open form, under that box (§ 1 *Look*, the forms
    list); otherwise the failure strip (§ 1 item 13); the advanced panel lists them all above
    the text (§ 1 item 8). The templates' existing messages gain a path as they are touched.
+   When the engine itself fails, a bug and not a refusal, the browser session gives one record
+   about the engine, with an empty path and the error's message (ruled 2026-11-27, DQ-80).
    Rejected: a bare sentence, which cannot place an error. _The name rule._ Two names are the
    same when they agree after folding: trim, lowercase, drop every character that is not a
    letter or digit. "Grocery Item", "grocery-item" and "groceryItem" are one name, because the

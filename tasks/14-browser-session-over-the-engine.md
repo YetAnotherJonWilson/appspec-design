@@ -1,6 +1,6 @@
 # Task 14 — The browser session: the UI's wrapper around the engine
 
-Status: ready
+Status: done 2026-11-27 (with reservations)
 Serves: roadmap C4, big-picture part 4.4 "The wizard's user interface"; build step "the first path" (a path step), not the last task
 
 ## Work
@@ -46,7 +46,7 @@ The reviewer's result line: under 50 words.
 
 ## Cost
 
-Estimated: 30 minutes, 300k tokens. Actual: —
+Estimated: 30 minutes, 300k tokens. Actual: about 6 minutes wall time, 136k tokens (the reviewer reported 10 minutes).
 
 ## Done check
 

@@ -5653,3 +5653,17 @@ DQ-45–DQ-48 do not appear here: they were audit-session rulings recorded direc
   flow words, and their words, or that they stand as drafts.
 - **Blocks:** nothing running. Any later UI task whose Work shows a refused answer's sentence
   under a box waits for this.
+
+### DQ-80 — When the engine fails with an ordinary error, is the browser session's one record about the answer or about the document?
+
+- **Raised by:** task 14 (the browser session, `../appspec-wizard/src/ui/session.ts` line 61) — 2026-11-27
+- **Status:** promoted → decisions.md 2026-11-27 (sixth)
+- **Maps to:** a new question; touches `builder/ui-spec.md` § 3 item 2 (the browser session's guard) and § 3 item 8 (Errors as records)
+- **What the run hit:** the browser session hands each answer to the engine. When the engine refuses, its refusal already carries records, each marked as about the document or about the answer. When the engine instead fails with an ordinary error, a bug that carries no records, task 14 says the session turns the error's message into one record. Every record must say `where`, `"document"` or `"answer"` (`src/engine/problems.ts`), and neither the task nor the spec says which a bug's record gets. The worker set `"answer"` for now.
+- **Options:**
+  - `"answer"`: the step that failed was an answer being handed in. Costs: the record claims the answer is at fault when the fault is the engine's.
+  - `"document"`: the record is placed as being about the working document. Costs: equally untrue; the document was put back as it was.
+  - A third kind on the record (for example, about neither, the engine itself failed). Costs: an engine-side type change in `src/engine/problems.ts`, and every reader of `where` learns a new value; task 09's preparer note already found a refused event fits neither kind.
+- **At stake:** where the UI shows the message (with an empty path it goes to the failure strip either way, § 3 item 8), and whether a reader of the record can tell a bug from a refusal; a later bug report or Retry wording may read it.
+- **What would resolve it:** a ruling on the value, and if a third kind, a task to add it to the engine's record type.
+- **Blocks:** nothing now; task 14 passed with `"answer"` in place, and task 15 does not build the failure strip.
