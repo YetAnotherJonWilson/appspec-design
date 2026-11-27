@@ -51,7 +51,7 @@ build step starts.
 | 22  | A question's choices are one list, each with its value and its label                    | done                        | 18             | `../appspec-wizard`: `src/templates/`, `src/engine/engine.ts`, one line of `src/engine/replay.ts`, `src/driver/driver.ts`, `src/driver/cli.ts`, the existing tests that read the old form, new tests, `docs/driving.md` |
 | 23  | A question's refusal says which part of the answer is wrong, and a bug is not reported as a refusal | done   | 22             | `../appspec-wizard`: `src/templates/*.ts`, the catch in `Engine.answer`, `src/engine/problems.ts`, `src/driver/driver.ts`, the existing tests that expect a bug as a refusal, new tests, `docs/driving.md` |
 | 24  | Clear the engine repo's security alerts: Vitest 4, and vite-node listed directly         | done             | none           | `../appspec-wizard`: `package.json`, `package-lock.json`, `vitest.config.ts`, test files only to fit Vitest 4's changed calls, version lines of `README.md` and `docs/driving.md`                                                                                              |
-| 25  | A record of an engine failure says it is about the engine                                | draft            | 14             | `../appspec-wizard`: `Problem.where` in `src/engine/problems.ts`, `problemsOf` in `src/ui/session.ts`, task 14's throw test, one line of `docs/driving.md`, new tests |
+| 25  | A record of an engine failure says it is about the engine                                | done             | 14             | `../appspec-wizard`: `Problem.where` in `src/engine/problems.ts`, `problemsOf` in `src/ui/session.ts`, task 14's throw test, one line of `docs/driving.md`, new tests |
 
 ## Preparer notes
 

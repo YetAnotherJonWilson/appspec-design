@@ -1,6 +1,6 @@
 # Task 25 — A record of an engine failure says it is about the engine
 
-Status: draft
+Status: done 2026-11-27
 Serves: roadmap C4, big-picture part 4.4 "The wizard's user interface"; build step "the first path" (a path step), not the last task
 
 ## Work
@@ -32,7 +32,7 @@ The reviewer's result line: under 50 words.
 
 ## Cost
 
-Estimated: 15 minutes, 150k tokens. Actual: —
+Estimated: 15 minutes, 150k tokens. Actual: about 3 minutes wall time, 70k tokens (the reviewer reported 6 minutes).
 
 ## Done check
 
