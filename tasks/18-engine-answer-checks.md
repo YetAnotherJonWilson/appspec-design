@@ -1,9 +1,10 @@
 # Task 18 — Each question checks its answer before writing
 
-Status: draft
+Status: ready 2026-11-26
 Serves: roadmap C4, big-picture parts 4.3 "The engine" and 4.11 "Validation and completeness"
 
 ## Work
+
 Background. The engine in `../appspec-wizard` takes an answer as an untyped value and hands it
 to the question's template unexamined. `builder/ui-spec.md` § 3 item 8 (ruled 2026-11-08) has
 each template check its answer first; § 5 item 10 rules it is built before the browser UI's
@@ -19,29 +20,35 @@ template writes. Read § 3 item 8 in full.
    checks before the template writes, and refuses with `where: "answer"` records.
    The field question (T9) also refuses a field name that agrees, under the name rule, with
    `id`, `importedFrom` or `userEdited`, with the sentence of the flow's T9 `**Names the wizard
-   keeps**` bullet, word for word; the check of the whole document does not hold this (ruled
+keeps**` bullet, word for word; the check of the whole document does not hold this (ruled
    2026-11-26).
 
 2. A test per template that a correctly entered answer forms the expected document
    (`builder/ui-spec.md` § 5 item 10 point 3).
 
 ## Needs
+
 nobody
 
 ## After
+
 task 17
 
 ## Reading
+
 The reviewer's result line and the reservations, if any: under 100 words. The code is
 reference.
 
 ## Cost
-Estimated: 90 minutes, 0.9M tokens.   Actual: —
+
+Estimated: 90 minutes, 0.9M tokens. Actual: —
 
 ## Done check
+
 In `../appspec-wizard`, `npm run typecheck` passes and `npm test` passes, the 18 replay tests
 (`src/engine/replay-NN.test.ts`) and every test that exists when the task starts among them,
 none edited. New tests, named for this task, check:
+
 - for each of the 26 templates, an answer with a required key missing is refused with a
   `where: "answer"` record, and the document and the session are unchanged after
   `DriverSession.answer` returns;
@@ -50,11 +57,13 @@ none edited. New tests, named for this task, check:
 - for each of the 26 templates, one correctly entered answer forms the expected document.
 
 ## Scope
+
 In `../appspec-wizard`: `src/templates/*.ts`; `src/engine/engine.ts`; new files under
 `src/engine/`; new test files beside them; `docs/driving.md`, where it describes a refusal.
 Nothing else.
 
 ## Must not
+
 Do not loosen or skip a check, and do not edit a fixture, a replay script or an existing
 test, to make the suite pass. A replay whose answer a check refuses is a finding: stop and
 report it as a wall. Do not change a template's prompt, its choices or its answer type's
