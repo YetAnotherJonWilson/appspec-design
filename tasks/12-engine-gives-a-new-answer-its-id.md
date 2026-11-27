@@ -30,8 +30,8 @@ the answer carries none, for every kind of item.
    refusals, its sentence naming the id.
 5. `Engine.answer` tags the questions that follow a T2 answer with the id the answer ended up
    with, whichever way it came.
-6. Task 18's answer checks for these templates accept a missing id for a new item and still
-   refuse one that is present and not a non-empty string.
+6. The answer checks for these templates, task 18's as task 22 left them, accept a missing
+   id for a new item and still refuse one that is present and not a non-empty string.
 
 7. The group made when two components are combined (`combineComponents` in
    `src/engine/engine.ts`) gets its id the same way. Today the engine makes it from the
@@ -46,7 +46,7 @@ the answer carries none, for every kind of item.
 nobody
 
 ## After
-task 11
+task 11, task 23
 
 ## Reading
 The reviewer's result line: under 50 words.
@@ -82,7 +82,7 @@ and the lines that read a new item's id in the templates Work step 2 lists, unde
 `src/templates/`; the lines of `Engine.answer` in `src/engine/engine.ts` that read the T2
 answer's id; `combineComponents` there, the combine event's type in `src/engine/replay.ts` and
 `src/driver/driver.ts`, the one event line in `src/engine/replay-21.test.ts` and the two
-expectations in `src/engine/engine.test.ts`; the answer checks task 18 added for those templates; new test files beside
+expectations in `src/engine/engine.test.ts`; the answer checks for those templates; new test files beside
 them; `docs/driving.md`, the lines that say an answer must carry ids. Nothing else.
 
 ## Must not

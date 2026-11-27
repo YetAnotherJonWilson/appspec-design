@@ -31,7 +31,10 @@ Next, and the left box with its answer cards.
    15). While a card is open it holds focus and nothing else on the page can be operated
    (§ 1 item 5, § 4 item 4 point 2).
 3. The words. Every word of a question on a card comes from the question the session gives:
-   its prompt, its hint when it has one, and its choices. None is typed into the UI's code.
+   its title, its prompt, its hint when it has one, and each choice's label and second line
+   (the one list of choices task 22 gave the engine). None is typed into the UI's code. An
+   answer is the picked choice's `value` with what the person typed added to it; the UI's
+   code names no part of an answer that a choice settles.
 4. The three questions, in their finished words (`builder/ui-spec.md` § 5 item 5 point 2),
    which the engine holds once task 20 is done.
    First, how central repo data is to the app: the choices as option rows (scenario F, and
@@ -68,7 +71,7 @@ token; write the markup fresh; copy neither mockup's script nor its knobs bar (�
 nobody
 
 ## After
-task 14, task 20
+task 14, task 20, task 22
 
 ## Reading
 The _To look at_ entry the reviewer writes, and any _visible choice_ lines: about 150 words.
