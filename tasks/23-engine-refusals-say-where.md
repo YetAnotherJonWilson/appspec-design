@@ -1,6 +1,6 @@
 # Task 23 — A question's refusal says which part of the answer is wrong, and a bug is not reported as a refusal
 
-Status: ready 2026-11-27
+Status: done 2026-11-27
 Serves: roadmap C4, big-picture parts 4.3 "The engine" and 4.11 "Validation and completeness"
 
 ## Work
@@ -23,6 +23,10 @@ problem with their answer.
 3. The driver. `DriverSession.answer` and `DriverSession.event` return a refusal for a
    `Refusal` only. Any other error is thrown to the caller, and the session's document and
    bookkeeping are as they were before the call.
+   The engine's own refusals of an event follow the same rule (ruled 2026-11-27): the five
+   plain errors in `revisitFields`, `revisitRead` and `combineComponents` throw a `Refusal`,
+   one record with `where: "answer"`, the same sentence word for word, and the path of the
+   event's key the sentence is about (`["dataTypeId"]`, for one), empty where no one key is.
 4. `problemsOf` is removed if nothing uses it. The comment on `joinSentences` stops saying
    its result is what `error` holds beside `problems`; task 22 removed `error`.
 5. `docs/driving.md`, where it describes a refusal, says the two cases apart.
@@ -42,7 +46,7 @@ The reviewer's result line, and the list of places whose path stayed empty, one 
 
 ## Cost
 
-Estimated: 60 minutes, 0.8M tokens. Actual: —
+Estimated: 60 minutes, 0.8M tokens. Actual: about 32 minutes wall time, 0.26M tokens (test-writer and worker run 1 about 7 minutes, 183k tokens, the worker reporting about 35 minutes of work; worker run 2 about 25 minutes, 74k tokens).
 
 ## Done check
 
@@ -65,7 +69,8 @@ The worker writes the list the Reading field names into the task's hand-over: ea
 ## Scope
 
 In `../appspec-wizard`: `src/templates/*.ts`; the catch in `Engine.answer`,
-`src/engine/engine.ts`; `src/engine/problems.ts`; `src/driver/driver.ts`; the existing tests
+`src/engine/engine.ts`, and in that file the five errors of `revisitFields`, `revisitRead` and
+`combineComponents` and the import and re-export of `problemsOf`; `src/engine/problems.ts`; `src/driver/driver.ts`; the existing tests
 the Done check names; new test files; `docs/driving.md`.
 Nothing else.
 

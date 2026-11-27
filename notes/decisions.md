@@ -12312,3 +12312,27 @@ marking them drafts until a browser task shows one.
   `archive/decisions-queue-resolved.md` — done 2026-11-27.
 - `tasks/README.md`, the line under Needs your eye, and task 18's Status — done 2026-11-27.
 - `tasks/22-engine-one-list-of-choices.md`, Work step 4 — done 2026-11-27.
+
+## 2026-11-27 (fifth) — The engine's own refusal of a bad event is a refusal, not a bug
+
+Raised by task 23, which makes the engine raise anything thrown that is not a refusal as the
+error it is, so that a bug no longer reaches a person as a problem with their answer. Three
+events turn a request down with a plain error of the engine's own: revisiting a data type or
+a read that does not exist, and combining a component with itself, one that does not exist,
+or one not placed on a view. Under the new rule these came out as bugs, and four tests that
+expect a refusal failed.
+
+Ruled by the user: they throw a refusal, the same sentence word for word, one record with
+`where: "answer"`, which is what a refused event carries today, and the path of the event's
+key the sentence is about. A request naming something that does not exist is the caller's
+mistake, not a bug. Not taken: keeping the conversion for events only, which would again
+report a real fault in an event as a refusal.
+
+Also accepted: removing `problemsOf` edits its import and re-export in `engine.ts`, outside
+the lines task 23 named.
+
+### To apply
+
+- `tasks/23-engine-refusals-say-where.md`, Work step 3 and Scope; the Wall removed —
+  done 2026-11-27.
+- `tasks/README.md`, the line under Needs your eye and task 23's row — done 2026-11-27.
