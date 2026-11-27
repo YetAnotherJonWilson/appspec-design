@@ -1,6 +1,6 @@
 # Task 11 — The engine reports each unfinished item as a record
 
-Status: ready 2026-11-26
+Status: done 2026-11-27
 Serves: roadmap C4, big-picture parts 4.3 "The engine" and 4.11 "Validation and completeness"
 
 ## Work
@@ -58,7 +58,7 @@ The reviewer's result line: under 50 words.
 
 ## Cost
 
-Estimated: 30 minutes, 300k tokens. Actual: —
+Estimated: 30 minutes, 300k tokens. Actual: about 11 minutes, 254k tokens (test-writer stopped on a task defect 1 min, 47k; test-writer 3 min, 69k; worker 1 2.5 min, 59k; review 1 1 min, 30k; worker 2 1 min, 23k; review 2 under 1 min, 13k; worker 3 under 1 min, 13k).
 
 ## Done check
 
@@ -84,14 +84,14 @@ named for this task, check:
   whose path reaches that component's `acceptedAsTerminal`, and the same component with
   `acceptedAsTerminal: true` gives none;
 - a `do-data` requirement and a `read` requirement, each with neither `dataTypeIds` nor
-  `readIds`, give one hole apiece whose path reaches that requirement's `dataTypeIds`; the
+  `readIds`, give one hole apiece whose path reaches that requirement; the
   same requirement with either list, or with `realization: "implicit"`, gives none, and so
   does a bare `show` or `do-ui` requirement;
 - a data type whose `fields` is an empty list gives one hole whose path reaches that data
   type's `fields`, for a `source` of `new` and of `existing-lexicon` alike, and a type with
   one field gives none;
 - a data type whose `origin.onConflict` is `"ask-user"` gives one hole whose path reaches
-  that `onConflict` while no data type has a `record-snapshot` field whose `snapshotOf` names
+  that data type's `origin` while no data type has a `record-snapshot` field whose `snapshotOf` names
   it, and none once one does; `"keep-user-edit"` and `"prefer-source"` give none;
 - a `"checklist"` component with no `componentConfig` gives one hole whose path reaches that
   component's `componentConfig`, and one with a `componentConfig` gives none;

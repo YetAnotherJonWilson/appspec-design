@@ -12,13 +12,13 @@ public repo until it is deliberately promoted.
 
 _Updated 2026-11-27._
 
-**Next action:** read the table in Work step 3 of `tasks/22-engine-one-list-of-choices.md`,
-mark task 22 ready and run it. Then, in order: 23, 11, 12, 14, 15, all drafts; 17, 18 and 20
-are done and merged. Beside these: the generator spec (`builder/generator-spec.md`, roadmap
-C12), item 2 next; one drawing Appendix B of `builder/ui-spec.md` owes, waiting on roadmap
-C9; how Skip for now reaches the engine, to rule before the browser's Skip button is built
-(`notes/roadmap.md`, the entry on skips). The flow doc and schema lag § 3's rulings by
-design (roadmap C4).
+**Next action:** read task 12 (`tasks/12-engine-gives-a-new-answer-its-id.md`, the engine
+makes every new item's id), mark it ready and run it. Then, in order: 14 and 15, both drafts;
+11, 22 and 23 are done and merged (engine main `a48237f`). Beside these: the generator spec
+(`builder/generator-spec.md`, roadmap C12), item 2 next; one drawing Appendix B of
+`builder/ui-spec.md` owes, waiting on roadmap C9; how Skip for now reaches the engine, to rule
+before the browser's Skip button is built (`notes/roadmap.md`, the entry on skips). The flow
+doc and schema lag § 3's rulings by design (roadmap C4).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. Before the repo
 goes public, about 2026-11-28: a secret scan of its history. Work goes on main;

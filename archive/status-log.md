@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-27 (morning) — tasks 22, 23 and 11 done and merged; one ruling
+
+Task 22 (a question's choices are one list) ran after the user read its table: done, merged
+as `e118c2f`. Its one reservation, a stale comment in `problems.ts`, went into task 23's Work.
+Task 23 (a refusal says which part of the answer is wrong; a bug is not a refusal) walled on
+the engine's own event errors, which the new rule turned into bugs; the user ruled they throw
+a refusal (`notes/decisions.md` 2026-11-27, fifth), and accepted the `problemsOf` import edit.
+Done, merged as `540afd2`; six messages keep an empty pointer, each with its reason. Task 11
+(each unfinished item a record) was checked against "Existing tests follow the code" and
+gained a step naming the tests that write out a document; its first run stopped on two Done
+check paths that disagreed with the schema, fixed to the schema's. Done after three reviews
+(the first found an out-of-scope helper and a weakened order check), merged as `a48237f`,
+652 tests. Every run stopped at the commit, as expected; the session committed each after the
+user's OK.
+
 ### 2026-11-27 — task 18 done and merged; one list of choices ruled; tasks 22 and 23 drafted
 
 Task 18 (each question checks its answer before writing) ran. Its first run stopped at the

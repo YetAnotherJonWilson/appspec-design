@@ -324,6 +324,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-27 (second) — a choice's value is the piece of the answer it settles, an object of the answer's own keys, for every question
 - 2026-11-27 (third) — the eight questions whose choices wait for their cards keep task 18's checks until then; no stopgap list of values (DQ-78 closed)
 - 2026-11-27 (fourth) — the sentences of the engine's answer checks stand as written; those a person can reach, about names, were already ruled (DQ-79)
+- 2026-11-27 (fifth) — the engine's own refusal of a bad event (a data type, read or component that does not exist) is a refusal, not a bug; task 23
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
