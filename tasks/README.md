@@ -15,6 +15,7 @@ in the next action; a session may end with lines open.
 
 
 
+
 ## To look at
 
 One entry per finished build step of the browser UI, written by the reviewer when the step's
@@ -46,7 +47,7 @@ build step starts.
 | 19  | Write the finished words of the first three questions into the flow                      | done                       | none           | `notes/wizard-flow.md` § Template structure and T0, T1, T2; one entry in `archive/wizard-flow-updates.md`                                                                                                                                                                       |
 | 20  | The engine gives the first three questions in their finished words                       | done                       | 19             | `../appspec-wizard`: `src/templates/support.ts`, the T0, T1 and T2 templates, the presented question in `src/engine/engine.ts`, `src/driver/cli.ts`, new tests, `docs/driving.md`                                                                                               |
 | 21  | The engine's examples and tests use the ruled checklist setting                          | done             | none           | `../appspec-wizard`: two fixtures, the named lines of `src/engine/replay-02.test.ts`, `src/engine/replay-20.test.ts` and `src/engine/engine.test.ts`, `ComponentConfig` in `src/types/appspec.ts`                                                                               |
-| 22  | A question's choices are one list, each with its value and its label                    | draft            | 18             | `../appspec-wizard`: `src/templates/`, `src/engine/engine.ts`, one line of `src/engine/replay.ts`, `src/driver/driver.ts`, `src/driver/cli.ts`, the existing tests that read the old form, new tests, `docs/driving.md` |
+| 22  | A question's choices are one list, each with its value and its label                    | done                        | 18             | `../appspec-wizard`: `src/templates/`, `src/engine/engine.ts`, one line of `src/engine/replay.ts`, `src/driver/driver.ts`, `src/driver/cli.ts`, the existing tests that read the old form, new tests, `docs/driving.md` |
 | 23  | A question's refusal says which part of the answer is wrong, and a bug is not reported as a refusal | draft  | 22             | `../appspec-wizard`: `src/templates/*.ts`, the catch in `Engine.answer`, `src/engine/problems.ts`, `src/driver/driver.ts`, the existing tests that expect a bug as a refusal, new tests, `docs/driving.md` |
 
 ## Preparer notes

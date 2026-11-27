@@ -1,6 +1,6 @@
 # Task 22 — A question's choices are one list, each with its value and its label
 
-Status: ready 2026-11-27
+Status: done 2026-11-27
 Serves: roadmap C4, big-picture part 4.3 "The engine"
 
 ## Work
@@ -76,7 +76,7 @@ The reviewer's result line, and the table in Work step 3 (about 300 words).
 
 ## Cost
 
-Estimated: 60 minutes, 0.8M tokens. Actual: —
+Estimated: 60 minutes, 0.8M tokens. Actual: about 57 minutes, about 0.5M tokens (test-writer 5 min, 152k; worker attempt 1 45 min, 184k; review 1 1 min, 68k; worker attempt 2 4 min, 15k; review 2 about 2 min, about 70k).
 
 ## Done check
 
