@@ -231,11 +231,14 @@ active one; on the right by default, on the left when there is no room. It holds
 answered or dismissed; nothing else on the screen is clickable while it is open. Its bottom
 row holds Back, Skip for now and Next: Back returns to the previous card with
 its answer shown, so a wrong recent answer is corrected in place (item 15); Skip for now defers
-the question. Two cards have no Skip for now (ruled 2026-11-25): the one that asks which set
+the question. A skip reaches the engine as one step of its own, the same from every card, never
+as one of a question's choices: the engine writes nothing to the document and marks the
+question asked, so it does not come back by itself (ruled 2026-11-28). Two cards have no Skip for now (ruled 2026-11-25): the one that asks which set
 of people a list draws from or who answers it, when it follows the answer that the list shows
 more than the person's own records, and the one that asks which list a control drives, when
 it follows the answer that the two are separate pieces. Each finishes an answer just given
-and its skip would leave no trace in the document; Back reopens that answer. Below them, two ways out as links: pause, which closes the card, makes items
+and its skip would leave no trace in the document; Back reopens that answer. The engine
+refuses a skip sent for either (ruled 2026-11-28). Below them, two ways out as links: pause, which closes the card, makes items
 clickable, and sets the header to "workflow: paused" with a Resume button that restores the
 dialog exactly where it was; and exit into the manual workflow. Rejected: a popover over the
 column, a strip below it, replacing the column body.
@@ -733,11 +736,11 @@ search. Once one is attached, the card is asked again: "Does “<requirement>”
 saved information?", explained: "Some requirements use more than one kind, such as a list that
 shows items and the shops they come from. Most use one." "Nothing else", drawn dashed, leads,
 naming what is attached; then the same choices, a type already attached greyed and marked
-"already attached", not choosable. Skip for now is the bottom row's button. What each choice
+"already attached", not choosable. Skip for now is the bottom row's button, the shared skip
+of item 5, after which the requirement goes on to grouping into components. What each choice
 settles: a type in the app `{ choice: "existing", dataTypeId }`, Something new
 `{ choice: "new" }`, a published kind `{ choice: "already-on-network", name, nsid }` sent from
-the search card's Adopt, Nothing else `{ choice: "nothing-else" }`, Skip for now
-`{ choice: "skip" }`.
+the search card's Adopt, Nothing else `{ choice: "nothing-else" }`.
 
 **16. The two workflows — ruled (three until 2026-09-23).** The dialog workflow is the default: the wizard asks, the
 person answers, the map fills. The manual workflow is opened by choice and builds too: clicking

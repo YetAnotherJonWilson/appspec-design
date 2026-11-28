@@ -335,6 +335,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-27 (thirteenth) — wording a requirement kept as one, four points ruled, the card not yet ruled as drawn: "What does the app show? Keep just those words." with two explanations, saved information or nothing saved; the action card reworded to "Trim this down…"; a piece from the pieces card meets neither card
 - 2026-11-27 (fourteenth) — what the app shows, ruled as drawn: scenario J, one small card, the answer quoted over the pre-filled box, its two explanations
 - 2026-11-28 — attaching saved information, ruled as drawn: scenario K, "What saved information does … involve?", asked again with Nothing else first and an attached type greyed; Skip for now sends T6's own skip value
+- 2026-11-28 (second) — one skip for every card: the engine takes it as a step of its own, writes nothing, marks the question asked and queues what the template names; T6's skip choice retired; T0 and T9-external-id keep accepting an empty answer
+- 2026-11-28 (third) — the engine refuses a skip on the three questions whose cards offer none, when they follow the earlier answer; T16 from the revisit-read event keeps its skip
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12613,3 +12615,61 @@ Data side: no new data. The engine's choices drop a type already attached to the
   `notes/roadmap.md` § C4, the card list — done 2026-11-28.
 - `../appspec-wizard`: T6's prompt, and its choices leaving out a type already attached: an
   engine task of the second path step.
+
+## 2026-11-28 (second) — One skip for every card
+
+`builder/ui-spec.md` § 1 item 5 puts Skip for now on nearly every card, and the engine took a
+skip at one question only, T6, as one of its choices: it wrote nothing, kept the requirement
+out of T6's trigger, marked the question asked, and queued T15. What a skip sends on any other
+card was not specified (2026-11-25, ninth; 2026-11-26, fifteenth).
+
+Ruled by the user: one skip, the same from every card. The UI sends the engine a skip instead
+of an answer; the engine writes nothing to the document, marks the question asked in the
+session ledger as it does for an answer, and queues what the question's template names to
+follow a skip, nothing unless it names something. T6's `skip` choice is retired, and T6 names
+T15 to follow a skip. Back already treats a skip as a step like an answer (`builder/ui-spec.md` § 3 item 2).
+
+With it: T0 and T9-external-id go on accepting an empty answer `{}`. An empty answer there says
+there is nothing to add, which is an answer; a skip leaves the question for later.
+
+Not taken: a skip choice of its own on each question, as T6 had, about 25 questions each
+gaining a choice, its check and its tests, and the one button sending something different
+from each card.
+
+Whether the engine refuses a skip on the three questions whose cards show no Skip
+(2026-11-25, ninth): the third entry.
+
+Data side: no new data. The session ledger is the one the engine has; T6's
+`session.skippedData` is no longer needed once the ledger holds the skip.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 items 5 and 15; `notes/wizard-flow.md`, Template structure and T6;
+  `notes/roadmap.md` § C4 — done 2026-11-28. The first entry of today said Skip for now sends
+  T6's own value on the attach card; this entry replaces that.
+- `../appspec-wizard`: the engine's skip step, each template's follow-on after a skip, T6's
+  choice and its tests: an engine task.
+
+## 2026-11-28 (third) — The engine refuses a skip where the card offers none
+
+Three cards show no Skip (2026-11-25, ninth): T13 and T16 when they follow the whose-records
+answer, and T11's input-to-read question when it follows T15's "two linked components". Each
+finishes an answer held only in the session; a skip would leave a plain read of the person's
+own records, or a control wired to nothing, both legal, so the incomplete list would never
+show it. With one skip for every card (second entry), hiding the button guards only the
+browser; the command-line driver, the replays and any other client could still send one.
+
+Ruled by the user: the engine refuses a skip on those three questions when they follow the
+earlier answer, writing nothing, with its usual refusal and a sentence. T16 reached from the
+revisit-read event keeps its skip, as ruled. No person can reach the sentence, so its words are
+not ruled.
+
+Not taken: leaving the guard to the browser alone.
+
+No new data.
+
+### To apply
+
+- `notes/wizard-flow.md`, Template structure; `builder/ui-spec.md` § 1 item 5;
+  `notes/roadmap.md` § C4 — done 2026-11-28.
+- `../appspec-wizard`: with the second entry's engine task.

@@ -194,13 +194,13 @@ ahead of the build step that first uses it, the documents before the engine each
   that asks for these picks is not drawn in `builder/ui-spec.md`; and which value means
   removed on a checklist whose field has no `tombstoneValue` (#20) is not ruled.
 - No skip on three questions (ruled 2026-11-25): T13, T16 after the whose-records answer, and
-  T11's input-to-read question. No task yet; the engine has `skip for now` on T6 alone, and
-  what it records for a skip on any other card is not specified. Owed: scenario "Who
-  answers" of `mockups/ui-09-question-cards.html` draws the shared Skip button.
-  Needs a ruling before the browser's Skip for now button is built: how a skip reaches the
-  engine on the other cards, as a value of its own the way T6 takes it or some other way,
-  and what the engine records for it. With it: whether T0 and T9-external-id, which have no
-  required key, go on accepting an empty answer (`notes/decisions.md` 2026-11-26, fifteenth).
+  T11's input-to-read question. No task yet. Owed: scenario "Who answers" of
+  `mockups/ui-09-question-cards.html` draws the shared Skip button.
+- One skip for every card (ruled 2026-11-28): the engine takes a skip as a step of its own,
+  writes nothing, marks the question asked, and queues what the template names after a skip;
+  T6's `skip` choice is retired, T6 naming T15. T0 and T9-external-id go on accepting an empty
+  answer. The engine refuses a skip on the three questions above when they follow the earlier
+  answer (2026-11-28, third). No task yet: an engine task.
 - Eight questions list phrases with no value (ruled 2026-11-27, DQ-78): T3, T8, T9-enum, T10,
   T11, T13, T15 and T16. Their answers are checked for their parts being there and no more.
   Owed with each one's card: its choices, each with the piece of the answer it settles, and
@@ -254,8 +254,8 @@ with what each lacks (drawn: a scenario of `ui-09`; choices: owed under DQ-78):
    (accepted as drawn with C to F); its question reworded 2026-11-27, thirteenth.
 4. What the app shows (T5) — done 2026-11-27, scenario J; neither card is asked of a piece.
 5. Attach a data type, and "another thing?" when asked again (T6) — done 2026-11-28, scenario K.
-   Owed to the engine: a type already attached is not offered again. Next: how Skip for now
-   reaches the engine on the other cards; here it sends T6's own `skip` value.
+   Owed to the engine: a type already attached is not offered again. Skip for now is the
+   shared skip (2026-11-28, second). Next: several or one (T7).
 6. Adopt a type already on the network (T6) — drawn, scenario C.
 7. Several or one (T7) — not drawn.
 8. Has a name, and its name (T8) — not drawn; choices owed.

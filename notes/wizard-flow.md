@@ -160,6 +160,16 @@ template and none by the UI (`builder/ui-spec.md` § 1 item 15, § 3 item 2):
 - the **label of an exit**, when the question offers one apart from its choices (T2's
   re-offer). An exit is not a choice: it stores nothing in the document.
 
+**Skip for now (2026-11-28).** A skip is not an answer and no question lists it among its
+choices. The UI sends the engine one skip, the same from every card; the engine writes nothing
+to the document, marks the question asked in the session ledger as it does for an answer, and
+queues what the question's template names to follow a skip, nothing unless it names
+something. T6 names T15. A question that accepts an empty answer (T0, T9-external-id) goes on
+accepting it; that is an answer, and a skip is a different step. The engine refuses a skip on
+the three questions whose cards offer none (T13 and T16 after the whose-records answer, T11's
+input-to-read question after T15's two linked components), writing nothing; T16 reached from
+the revisit-read event takes a skip.
+
 ## Templates
 
 Numbered for reference, not for order. Order is determined by the worklist's
@@ -433,7 +443,7 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   2026-11-28)
 - **Response mode:** `closed-choice`.
 - **Options:** *(existing data types in this spec — enumerated)* / `new` / **`already out on the
-  network`** (DQ-48, 2026-07-03) / `skip for now`. A re-offer leads with **`nothing else`**
+  network`** (DQ-48, 2026-07-03). A re-offer leads with **`nothing else`**
   (the decline) ahead of the same menu.
 - **Mutation:** if existing-in-spec, writes the requirement's **own edge** —
   `requirements[].dataTypeIds` (finding 9, 2026-07-22: the attachment's document home from the
@@ -446,7 +456,7 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   accretes at T12 (DQ-19), `cardinality` is likewise **not asked** — T12 snapshots it from the
   consulted lexicon's record-key scheme (finding 15, 2026-07-27) — and where the records come
   from is the read's own declaration at the loop's end (the whose-records follow-up below); no
-  type-level question follows. A `skip for now` writes nothing (session ledger).
+  type-level question follows. A skip writes nothing and queues T15 (Skip for now, above).
 - **Proposed name** (`builder/ui-spec.md` § 3 item 8, 2026-11-08): when the adopted lexicon's
   last name segment is the same as an existing data type's name (the name rule,
   `schema/v0.md` § Validity), the card's pre-filled name is the second-to-last segment and the
