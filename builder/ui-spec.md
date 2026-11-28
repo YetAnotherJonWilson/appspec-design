@@ -2051,6 +2051,14 @@ unless marked.
       tasks are drafted, which the user sees when marking them ready. After stage one's path
       steps, steps whose scopes do not overlap may run side by side, as
       `notes/task-format.md` allows.
+      The second path step (ruled 2026-11-27) reaches through the first data type: the
+      first answer sorted, kept as one requirement, worded, and given a new data type, its
+      several-or-one, name and first field, ending when the type shows in the diagram.
+      It takes every branch on the way (ruled 2026-11-27): breaking an answer into pieces;
+      neither and both; a type already on the network or already in the app; the four field
+      kinds with questions of their own; where a new type's records come from, with the
+      review of changed records; and the whose-records question asked of every read, with
+      every question behind its answers and the merge question.
 7. How the mockups relate to the code. _Ruled_ in three points.
    1. What a worker takes from a mockup: the look, from its CSS. The worker opens the
       drawing Appendix B names as current for the screen, writes the markup fresh, built

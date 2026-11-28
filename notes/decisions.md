@@ -326,6 +326,9 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-27 (fourth) — the sentences of the engine's answer checks stand as written; those a person can reach, about names, were already ruled (DQ-79)
 - 2026-11-27 (fifth) — the engine's own refusal of a bad event (a data type, read or component that does not exist) is a refusal, not a bug; task 23
 - 2026-11-27 (sixth) — a record of an engine failure says `where: "engine"`, a third kind beside the document and the answer (DQ-80)
+- 2026-11-27 (seventh) — the second path step reaches through the first data type: the first answer sorted, kept as one, worded as a requirement and given a new data type, ending when that type shows in the diagram; its branches not yet ruled
+- 2026-11-27 (eighth) — the second path step takes every branch on the way to the first data type: breaking an answer into pieces, neither and both, a type on the network or already in the app, the four field kinds with questions of their own, and where a type's records come from with its review setup
+- 2026-11-27 (ninth) — the second path step also takes the whose-records question asked of every read and every question behind its answers: a listed set of people, the network, worked out, and the merge question
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12356,3 +12359,71 @@ answer; `"document"`, equally untrue.
 - `../appspec-wizard`: `Problem.where` in `src/engine/problems.ts` gains `"engine"`, and the
   browser session's record of a failure uses it — task 25, drafted 2026-11-27.
 - `tasks/README.md`, the line under Needs your eye — done 2026-11-27.
+
+## 2026-11-27 (seventh) — How far the second path step reaches
+
+The first path ends on the first answer's card. Proposed: the second path takes that answer
+to a requirement, ending when the requirement shows in the middle box, and stops before the
+first data question, the data type being a step of its own.
+
+Ruled by the user: longer, through the first data type. The person sorts the first answer
+(stored data or not, done by them or by the app), keeps it as one requirement, words it, and
+gives it a new data type: whether they keep several, its name and its first field. The path
+ends when the data type shows in the diagram, the first step to draw in it. Not taken: stopping
+at the requirement; the sorting questions alone.
+
+Not ruled here: which branches the path takes and which it leaves for later steps, among them
+breaking an answer into pieces, the two ways out of the sorting questions, a type already on
+the network or already in the app, the field kinds that open questions of their own, and the
+questions a new type may raise after its fields. They are the step's scope list, next.
+
+No data side: the order the UI is built in.
+
+### To apply
+
+- `builder/ui-spec.md` § 5 item 6 point 3 — done 2026-11-27.
+
+## 2026-11-27 (eighth) — The second path step takes every branch on the way
+
+The seventh entry left open which branches the second path step takes. Ruled by the user: all
+of them.
+
+- Breaking an answer into pieces, a piece naming a requirement already made among them.
+- The two ways out of the sorting questions: neither, the answer kept as a note; both, the
+  answer made two requirements, a read and something the person does.
+- A data type already out on the network, adopted by its published name, and a data type
+  already in the app, offered when the attach question asks again.
+- The four field kinds that ask questions of their own: a list of choices, a file, a list of
+  items, a reference to an outside catalog.
+- What a new type asks after its fields: where its records come from, and the review of
+  changed records when that answer asks for one.
+
+Not on the list put to the user, so not ruled: the question asked of every read when its
+attaching ends, whose records it shows, and the questions behind its answers. Ruled the same
+day (ninth entry).
+
+No data side: the order the UI is built in.
+
+### To apply
+
+- `builder/ui-spec.md` § 5 item 6 point 3 — done 2026-11-27.
+
+## 2026-11-27 (ninth) — The second path step takes the whose-records question and all behind it
+
+The eighth entry left out the question asked of every read when its attaching ends: whose
+records it shows, just the person's own, a set of people they can list, everyone on the
+network, or worked out from other data. Proposed: the question and its first answer only, the
+other three left for a later step, since they hold the flow's longest questions. Ruled by the
+user: all of it. The second path step takes the question, every answer, and every question
+behind them: the listed set of people, the read of the network or worked out from other data,
+and the merge question, how two records are told to be the same thing, that a read beyond the
+person's own records can raise. Not taken: the first answer only; none of it.
+
+The step is now several tasks, each card needing its finished words, its choices and its
+drawing before it is built.
+
+No data side: the order the UI is built in.
+
+### To apply
+
+- `builder/ui-spec.md` § 5 item 6 point 3 — done 2026-11-27.
