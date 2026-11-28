@@ -204,7 +204,8 @@ ahead of the build step that first uses it, the documents before the engine each
 - Eight questions list phrases with no value (ruled 2026-11-27, DQ-78): T3, T8, T9-enum, T10,
   T11, T13, T15 and T16. Their answers are checked for their parts being there and no more.
   Owed with each one's card: its choices, each with the piece of the answer it settles, and
-  the check that reads them. No task yet.
+  the check that reads them. No task yet. T3's card and choices ruled as drawn (2026-11-27,
+  tenth); owed: its words into `notes/wizard-flow.md`, then the engine's T3.
 - § 3 item 8, the DQ-73 amendment (2026-11-24): `schema/v0.md` § Validity was read against
   `## Shape` again and every condition found is listed, under a new heading where it fits none
   of the six, each placed as wrong or only missing (DQ-72) (done 2026-11-25; the engine's

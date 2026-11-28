@@ -74,6 +74,7 @@
   .dlg .step { font-size: var(--font-size-xs); color: var(--color-text-3); margin-bottom: 0.25rem; display: flex; justify-content: space-between; }
   .dlg .step b { color: var(--color-text-2); font-weight: 500; }
   .dlg .q { font-weight: 600; margin-bottom: var(--space-2); }
+  .dlg .why:empty { display: none; }
   .dlg .why { color: var(--color-text-3); font-size: 0.72rem; margin-bottom: 0.7rem; line-height: 1.5; }
   .dlg .opts { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.6rem; }
   .dlg .opt { border: var(--line-thin) solid var(--color-border); border-radius: 5px; padding: 0.35rem 0.55rem; cursor: pointer; display: flex; justify-content: space-between; gap: 0.5rem; }
@@ -166,10 +167,11 @@
       <option value="E">E · add a field — the field-type menu and its second card</option>
       <option value="F">F · after sign-in, before the gallery — the two opening questions</option>
       <option value="G">G · sign in, or continue without — and its three failure states</option>
+      <option value="H">H · sort an answer — saved information or not, then who does it</option>
     </select></label></span>
   <span><button class="kb" id="prev">◀ back</button> <b id="pos"></b> <button class="kb" id="next">next ▶</button></span>
   <span><label><input type="checkbox" id="narrow"> force the form card to 340px (compare)</label></span>
-  <span class="note">All scenarios use the grocery example app from mockup 04. The workspace is simplified; only the region the card points at is lit. C to F draw the four controls item 15 listed as ruled in words but undrawn. G is item 2's sign-in card: mockup 08's scene 9, shown here in a frame so the two pages cannot drift; its steps 2 to 4 are the three failure states, not a sequence, step 5 is the same card reached by "Sign in to skip this", with no answer given, and steps 6 and 7 are the two questions before any item after "Continue without signing in" (mockup 08, scenes 10 and 11).</span>
+  <span class="note">All scenarios use the grocery example app from mockup 04. The workspace is simplified; only the region the card points at is lit. C to F draw the four controls item 15 listed as ruled in words but undrawn. G is item 2's sign-in card: mockup 08's scene 9, shown here in a frame so the two pages cannot drift; its steps 2 to 4 are the three failure states, not a sequence, step 5 is the same card reached by "Sign in to skip this", with no answer given, and steps 6 and 7 are the two questions before any item after "Continue without signing in" (mockup 08, scenes 10 and 11). H sorts a new answer in two cards: step 1 as it opens, nothing chosen; steps 2 and 3 Yes, then the person does it; step 4 the second card after No, its second lines changed; steps 5 and 6 the two ways out, each ending the question on the first card.</span>
 </div>
 
 <div class="hdr">
@@ -188,6 +190,7 @@
         <div class="card">I want to keep a grocery list I can add things to and tick off<div class="t">answer · 2 requirements</div></div>
         <div class="card">Show the person their own name and avatar<div class="t">answer · 1 requirement</div></div>
         <div class="card sel" id="a4">See what people around town are adding to their lists<div class="t">answer · 1 requirement</div></div>
+        <div class="card" id="a5" style="display:none">Tick things off as I go round the shop<div class="t">answer · not yet sorted</div></div>
       </div>
     </div>
     <div class="divider"></div>
@@ -365,12 +368,26 @@ const F = [
            <div class="hd">Kind</div>` + opt('Mainly something people do', 'add, tick off, post, book', 'on') + opt('Mainly something people learn or look up', 'read, browse, find') + opt('Both matter') },
 ];
 
+/* ---------- scenario H: sort an answer — saved information or not, then who does it; the ways out on the first card ---------- */
+const hq = `<div class="quote">your answer: <i>“Tick things off as I go round the shop”</i></div>`;
+const hQ1 = 'Does this involve information the app saves, such as things added, looked up, changed or removed?';
+const hQ2 = 'Is this something the person does, or something the app shows them?';
+const h1 = (on) => hq + `<div class="opts">` + opt('Yes, it involves saved information', 'Like items on a list, posts, or bookings.', on === 'yes' ? 'on' : '') + opt('No, nothing is saved', 'Like a timer, a page of instructions, or a button that changes the screen.', on === 'no' ? 'on' : '') + `</div><div class="hd">Or</div><div class="opts">` + opt('Both: it shows saved information, and the person uses it on the screen', 'Like picking a saved recipe to start a timer. It becomes two requirements.', 'esc' + (on === 'both' ? ' on' : '')) + opt('None of these: keep it as a note', 'For wishes about how the app looks or feels. It stays in Answers, and the wizard moves on.', 'esc' + (on === 'none' ? ' on' : '')) + `</div>`;
+const H = [
+  { at: 'a5', region: 'answers', stepText: '1 of 2', q: hQ1, why: '', okDisabled: true, body: h1() },
+  { at: 'a5', region: 'answers', stepText: '1 of 2', q: hQ1, why: '', body: h1('yes') },
+  { at: 'a5', region: 'answers', stepText: '2 of 2', q: hQ2, why: '', body: hq + opt('The person does it', 'Like adding an item or booking a time.', 'on') + opt('The app shows it', 'Like a list of items or a profile.') },
+  { at: 'a5', region: 'answers', stepText: '2 of 2', q: hQ2, why: '', body: hq + opt('The person does it', 'Like starting a timer or switching a setting.', 'on') + opt('The app shows it', 'Like a heading or instructions.') },
+  { at: 'a5', region: 'answers', stepText: '1 of 2', q: hQ1, why: '', body: h1('both') },
+  { at: 'a5', region: 'answers', stepText: '1 of 2', q: hQ1, why: '', body: h1('none') },
+];
+
 /* ---------- scenario G: the sign-in card — drawn in mockup 08 as scene 9 and framed here; each step is a hash into that page ---------- */
 const G = [1, 2, 3, 4].map(n => ({ hash: 'signin-embed' + (n > 1 ? '-' + n : '') })).concat([{ hash: 'signin-embed-skip' }, { hash: 'framing-embed' }, { hash: 'namekind-embed' }]);
 
-const SC = { A, B, C, D, E, F, G };
+const SC = { A, B, C, D, E, F, G, H };
 let scn = 'A', i = 0;
-const TITLE = { A: 'Declaring the read', B: 'Realizing “Nearby”', C: 'Attaching a data type to “Show my name and avatar”', D: 'Defining “Add an item to my list”', E: 'Adding a field to Grocery item', F: 'Signed in as jon.bsky.social', G: 'Your first app' };
+const TITLE = { A: 'Declaring the read', B: 'Realizing “Nearby”', C: 'Attaching a data type to “Show my name and avatar”', D: 'Defining “Add an item to my list”', E: 'Adding a field to Grocery item', F: 'Signed in as jon.bsky.social', G: 'Your first app', H: 'About this answer' };
 function show() {
   const steps = SC[scn], s = steps[i];
   const num = s.num || i + 1, of = s.of || Math.max(...steps.map((x, k) => x.num || k + 1));
@@ -383,6 +400,7 @@ function show() {
   document.querySelectorAll('.region').forEach(r => r.classList.toggle('active', r.dataset.region === s.region));
   document.getElementById('rd').style.display = scn === 'A' && i >= 1 ? '' : 'none';
   document.getElementById('pf').style.display = scn === 'C' && i < 1 ? 'none' : '';
+  document.getElementById('a5').style.display = scn === 'H' ? '' : 'none';
   document.querySelectorAll('.tile.sel, .card.sel').forEach(e => e.classList.remove('sel'));
   if (s.at) document.getElementById(s.at).classList.add('sel');
   document.getElementById('stepLine').innerHTML = `<span>${TITLE[scn]}</span><b>${s.stepText || `${s.n} · ${num} of ${of}`}</b>`;
@@ -390,7 +408,8 @@ function show() {
   document.getElementById('dlgBody').innerHTML = s.body;
   dlg.classList.toggle('wide', !!s.wide && !document.getElementById('narrow').checked);
   dlg.classList.toggle('centered', !!s.centered);
-  document.getElementById('ok').textContent = s.okText || (i === steps.length - 1 ? 'Done' : 'Next');
+  document.getElementById('ok').textContent = s.okText || (scn === 'H' || i < steps.length - 1 ? 'Next' : 'Done');
+  document.getElementById('ok').disabled = !!s.okDisabled;
   document.getElementById('skip').textContent = s.skipText || 'Skip for now';
   document.getElementById('back').disabled = i === 0;
   if (s.centered) { dlg.style.left = ''; dlg.style.top = ''; } else place(document.getElementById(s.at));
@@ -408,10 +427,10 @@ document.getElementById('scn').onchange = e => { scn = e.target.value; i = 0; sh
 document.getElementById('next').onclick = document.getElementById('ok').onclick = () => { i = Math.min(i + 1, SC[scn].length - 1); show(); };
 document.getElementById('prev').onclick = document.getElementById('back').onclick = () => { i = Math.max(i - 1, 0); show(); };
 document.getElementById('narrow').onchange = show;
-dlg.addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o) return; o.parentElement.querySelectorAll('.opt').forEach(x => x.classList.remove('on')); o.classList.add('on'); });
+dlg.addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o) return; document.getElementById('dlgBody').querySelectorAll('.opt').forEach(x => x.classList.remove('on')); o.classList.add('on'); document.getElementById('ok').disabled = false; });
 window.addEventListener('resize', show);
 /* #A3 opens scenario A at step 3 (for screenshots) */
-const h = /^#([A-G])(\d)$/.exec(location.hash); if (h) { scn = h[1]; i = +h[2] - 1; document.getElementById('scn').value = scn; }
+const h = /^#([A-H])(\d)$/.exec(location.hash); if (h) { scn = h[1]; i = +h[2] - 1; document.getElementById('scn').value = scn; }
 show();
 </script>
 </body>

@@ -329,6 +329,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-27 (seventh) — the second path step reaches through the first data type: the first answer sorted, kept as one, worded as a requirement and given a new data type, ending when that type shows in the diagram; its branches not yet ruled
 - 2026-11-27 (eighth) — the second path step takes every branch on the way to the first data type: breaking an answer into pieces, neither and both, a type on the network or already in the app, the four field kinds with questions of their own, and where a type's records come from with its review setup
 - 2026-11-27 (ninth) — the second path step also takes the whose-records question asked of every read and every question behind its answers: a listed set of people, the network, worked out, and the merge question
+- 2026-11-27 (tenth) — sorting an answer, ruled as drawn: two cards, saved information or not, then the person or the app; Both and None of these on the first card, dashed; each choice's value the piece of the answer it settles
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12427,3 +12428,34 @@ No data side: the order the UI is built in.
 ### To apply
 
 - `builder/ui-spec.md` § 5 item 6 point 3 — done 2026-11-27.
+
+## 2026-11-27 (tenth) — Sorting an answer: two cards, ruled as drawn
+
+The first card of the second path step. The flow's question (T3) asked whether the answer
+involves data "stored in the user's PDS that can be created, read, updated, or deleted", then
+whether the person or the app does it, with two stated ways out; its words were placeholders
+and its choices phrases with no value (DQ-78).
+
+Ruled by the user as drawn in scenario H of `mockups/ui-09-question-cards.html`: two small
+cards beside the answer, the person's sentence quoted on each. The words are in
+`builder/ui-spec.md` § 1 item 15. The first card asks about information the app saves, in place
+of "data" and the person's repo; the two ways out sit under "Or" on the first card, Both
+there because it settles both questions, and are drawn dashed, as every way out in the mockup
+is. Each choice's value is the piece of the answer it settles: Yes `{ substrate: "data" }`,
+No `{ substrate: "non-data" }`, the person `{ actor: "user" }`, the app `{ actor: "app" }`,
+Both `{ fanOut: ["read", "do-ui"] }`, None of these `{ answerZero: true }`. The engine takes
+the whole answer once.
+
+The card shows Skip for now, as every card in the mockup does; how a skip reaches the engine
+stays unruled (2026-11-26, fifteenth), and comes back at the attach-data card, where skip is
+one of the question's own choices.
+
+No new data: the answer's shape is the engine's as it stands.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 15 and Appendix B; `mockups/ui-09-question-cards.html`, the
+  draft marks removed; `notes/roadmap.md` § C4, the DQ-78 entry — done 2026-11-27.
+- `notes/wizard-flow.md` T3, the words and choices: a prose task of the second path step.
+- `../appspec-wizard`, the T3 template's words, choices and the check that reads them: an
+  engine task after it.
