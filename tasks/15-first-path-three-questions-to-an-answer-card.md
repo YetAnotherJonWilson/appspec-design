@@ -1,6 +1,6 @@
 # Task 15 — The first path: three questions answered, ending on an answer card
 
-Status: ready 2026-11-27
+Status: done 2026-11-27 (with reservations)
 Serves: roadmap C4, big-picture part 4.4 "The wizard's user interface"; build step "the first path" (a path step), last task
 
 ## Work
@@ -83,7 +83,7 @@ Then the user's own look at the running page.
 
 ## Cost
 
-Estimated: 120 minutes, 1.5M tokens. Actual: —
+Estimated: 120 minutes, 1.5M tokens. Actual: about 19 minutes wall time, 289k tokens (the worker reported 55 minutes).
 
 ## Done check
 

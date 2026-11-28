@@ -17,6 +17,7 @@ in the next action; a session may end with lines open.
 
 
 
+
 ## To look at
 
 One entry per finished build step of the browser UI, written by the reviewer when the step's
@@ -24,6 +25,7 @@ last task is `done` (rule: `notes/task-format.md` § "UI work"): the build step,
 path step, what is new, how to reach it, what to try, and the mockup to compare against.
 Delete an entry once you have looked. While a path step's entry stands, no task of the next
 build step starts.
+
 
 | #   | Title                                                                                    | Status           | After          | Scope                                                                                                                                                                                                                                                                           |
 | --- | ---------------------------------------------------------------------------------------- | ---------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -41,7 +43,7 @@ build step starts.
 | 12  | The engine makes the id of every new item                                                | done             | 11, 23         | `../appspec-wizard`: one new file under `src/engine/`, the id lines of ten templates under `src/templates/`, the T2 lines of `Engine.answer` in `src/engine/engine.ts`, task 18's answer checks for those templates, new tests, `docs/driving.md`                               |
 | 13  | Set up the browser UI: an empty page in the theme, the run command and the check command | done                       | none           | `../appspec-wizard`: a new UI folder under `src/`, a new HTML page, new Vite and Playwright config, a new browser-tests folder, the import-check script, `package.json`, `package-lock.json`, `tsconfig.json`, `.gitignore`, `README.md`                                        |
 | 14  | The browser session: the UI's wrapper around the engine                                  | done                       | 12, 13         | `../appspec-wizard`: new files in the UI's folder and their unit tests                                                                                                                                                                                                          |
-| 15  | The first path: three questions answered, ending on an answer card                       | draft            | 14, 20, 22     | `../appspec-wizard`: files in the UI's folder, the page's HTML, new browser tests                                                                                                                                                                                               |
+| 15  | The first path: three questions answered, ending on an answer card                       | done                       | 14, 20, 22     | `../appspec-wizard`: files in the UI's folder, the page's HTML, new browser tests                                                                                                                                                                                               |
 | 16  | Remove the unused widgets list from the engine                                           | done             | none           | `../appspec-wizard`: `src/types/appspec.ts`, two places in `src/engine/engine.ts`, one line of `src/engine/replay.ts`                                                                                                                                                           |
 | 17  | The engine checks the whole document after every answer                                  | done                       | 09, 21         | `../appspec-wizard`: `src/engine/engine.ts`, one new validator file under `src/engine/`, new tests, `docs/driving.md`                                                                                                                                                           |
 | 18  | Each question checks its answer before writing                                           | done                       | 17             | `../appspec-wizard`: `src/templates/*.ts`, `src/engine/engine.ts`, new files under `src/engine/`, new tests, one test in `src/engine/engine.test.ts`, `docs/driving.md`                                                                                                                                                  |
