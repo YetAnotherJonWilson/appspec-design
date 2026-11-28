@@ -249,8 +249,8 @@ are drafted, the words into the flow, the engine, the UI. In the order a person 
 with what each lacks (drawn: a scenario of `ui-09`; choices: owed under DQ-78):
 
 1. Sort the answer (T3) — done 2026-11-27, scenario H.
-2. Keep as one or break into pieces (T3.5) — not drawn. Next.
-3. What the person does, the action and its object (T4) — drawn, scenario D.
+2. Keep as one or break into pieces (T3.5) — done 2026-11-27, scenario I.
+3. What the person does, the action and its object (T4) — drawn, scenario D. Next.
 4. What the app shows (T5) — not drawn; scenario D's control.
 5. Attach a data type, and "another thing?" when asked again (T6) — not drawn; how Skip for
    now reaches the engine comes up here, skip being one of this question's own choices.

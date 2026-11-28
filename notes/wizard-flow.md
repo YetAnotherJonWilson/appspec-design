@@ -356,14 +356,19 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 - **Trigger:** an Answer has a requirement-bearing classification from T3 and no requirement
   node(s) yet.
 - **Prompt:** "Want to keep this as one thing your app does, or break it into the specific
-  pieces? You can always split it later." *(phrasing TBD — OQ-flow-3)*
-- **Response mode:** `closed-choice` (keep-as-one / break-down), then a `free-text` /
-  `select-from-prior-text` slot per resulting requirement for its plan `description`.
-- **Keep-as-one (identity default):** creates **one** requirement, its `description` **pre-filled
-  verbatim from the answer** and editable. The wizard derives no structure from the text — it
-  echoes it as a default the user confirms/edits (consistent with blind-to-free-text, 2026-05-18).
+  pieces?" *(phrasing TBD — OQ-flow-3)*
+- **Response mode:** `closed-choice` (keep-as-one / break-down), then, for break-down, a
+  `free-text` / `select-from-prior-text` slot per piece for its `description`, with its kind.
+- **Keep-as-one (identity default):** creates **one** requirement, its `description` **the
+  answer verbatim**. The wizard derives no structure from the text (blind-to-free-text,
+  2026-05-18). No step here edits it; T4 or T5, next, words it (ruled 2026-11-27, eleventh).
 - **Break-down:** the user names several specific, purpose-level requirements from the answer
-  (each a `description`). This **is** `card:answer-fanout` made first-class and user-controlled.
+  (each a `description` and a type). This **is** `card:answer-fanout` made first-class and
+  user-controlled. Each piece's type is picked from two: after a single classification, the
+  person does it or the app shows it, read with T3's substrate; after the fan-out, `read` or
+  `do-ui`, the first piece starting on `read` and every later one on `do-ui`. A break-down with
+  fewer than two pieces, attach pieces counted, or with no new piece is refused, and nothing is
+  written (ruled 2026-11-27, twelfth).
 - **Attach arm (DQ-59, 2026-08-16):** a break-down piece may instead name an **existing**
   requirement — "this part of my answer is that requirement, already on the books". The answer
   joins that requirement's `answerIds` (append-only; set semantics per DQ-55); no node is

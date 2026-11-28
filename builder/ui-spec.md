@@ -613,7 +613,7 @@ sub-templates, the card needs these controls:
   One card for the whole loop, listing what has been added so far above the
   entry row, with "no more" as the escape (`mockups/ui-09-question-cards.html`, scenario A, the
   inputs step). Rejected: one card per entry with the running list left to the column.
-- a pre-filled text to confirm or edit: the keep-as-one description, the conflict inbox's two
+- a pre-filled text to confirm or edit: the conflict inbox's two
   descriptions, the default menu, the one-view default.
 - a search over the network's published data types, for adopting one that already exists (the
   "already out on the network" choice when a data type is attached). Carried from the old
@@ -685,6 +685,29 @@ switching a setting." and "Like a heading or instructions." What each choice set
 whether the answer involves saved information, the person or the app who does it, Both a read
 then something the person does on the screen, None of these the answer kept as a note; the
 engine takes the whole answer once, after the second card or after a way out.
+
+Keeping an answer as one or breaking it into pieces, ruled as drawn 2026-11-27 (scenario I of
+`mockups/ui-09-question-cards.html`): a small card beside the sorted answer, titled "From this
+answer", the person's sentence quoted. It asks "Is this one requirement, or several?" with
+"One requirement" ("It goes to Requirements as you wrote it. The next question words it.") and
+"Several requirements" ("You name each piece, and each goes to Requirements on its own.").
+After Both on the sorting card, the first choice reads "Keep it as the two" ("One shows the
+saved information, one is what the person does with it on the screen. The next questions word
+each."). One goes straight to the next card; no step edits the kept sentence. Several opens a
+second card, "Name each piece of your answer.", explained: "Cut the sentence down to one piece
+and add it, then the next. If a piece is already in Requirements, pick it below instead, and
+your answer will be linked to it. Two pieces at least, one of them new." Under "Pieces so far"
+each piece shows its words and kind, marked new or already in Requirements. Under "Add a
+piece", the box pre-filled with the sentence, a dropdown "the person does it" or "the app shows
+it" set to the answer's sort, and Add; after Both, the dropdown reads "it shows saved
+information" or "the person uses it on the screen", the first piece starting on the first and
+every later piece on the second. Under "Or it is already in Requirements", a list of the
+requirements made, and Add; then "No more pieces", drawn dashed, which ends the card once there
+are two pieces, one of them new. What each choice settles: One the answer kept whole, one
+requirement or the two after Both, its text the answer's; Several each new piece with its words
+and kind, and each picked requirement linked to the answer. The engine takes the whole answer
+once, after One or after No more pieces, and refuses a broken-down answer with fewer than two
+pieces or no new one, writing nothing.
 
 **16. The two workflows — ruled (three until 2026-09-23).** The dialog workflow is the default: the wizard asks, the
 person answers, the map fills. The manual workflow is opened by choice and builds too: clicking
@@ -3880,7 +3903,7 @@ _not discussed_ unless marked.
 | 12 Narrow screens | `ui-10-narrow.html`; `ui-24-builder-responsive.html` for the same accordion below 1024px; `ui-26-phone-slot-controls.html` for a slot's buttons; `ui-29-move-tile-taps-keys.html` for moving a component by taps and by keyboard (ruled as drawn) | `ui-10` phone 2: the three-panel accordion, the stacked diagram with its arrows, the card at the top of its panel; `ui-24` below 1024px: the same accordion, the phone card carrying the desktop card's buttons; `ui-26` phone B: a slot's × and small "+ row" shown when the slot is tapped.; `ui-29` frame A: a tapped component with its Place or Move button, the picked-up component, the line pinned above Generate, the strips where it can land; frame B: the same by keyboard, the focus outline and the solid strip the arrow keys move (§ 4 item 4 point 1); `#rest`, `#selected` and `#picked` open each moment | `ui-10` phones 1, 3 and 4, the rejected options; `ui-26` phone A; the old builder's accordion |
 | 13 Errors and edge states | `ui-11-notices.html`; `ui-27-generate-dialog.html` for the generate dialog (ruled as drawn) | `ui-11`: scenarios A and B (the engine and a search failing in the card, the chosen steps marked) and C (the network gone, an unexpected failure); scenario D is the rejected header-mark-alone form. `ui-27`: scene 4, `#s4-error` and `#s4-slow`, a step failed, by an error and by passing its time limit; scene 6, `#s6`, the dialog opened again after Close; scene 7, `#s7`, the deploy failed with the app already placed; scene 8, `#s8`, the run stopped by the person; the refused permission is item 11's row. Not drawn: an app that cannot be opened, its tile on the shelf and the page at its address; the reason a file will not open, which is item 9's row | |
 | 14 How the map answers the dialog | `ui-04-layout-d.html` | the arrows inside the diagram and the trace lines outside it | |
-| 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile), H (sorting an answer, its two cards and two ways out); the option rows of `ui-04`. Not drawn: the Inlay components as the ruled list, the compatible ones first and the rest behind the "show incompatible" toggle (§ 2 item 4), scenario B showing five as tiles under the built-in kinds; the sentence under a name already in use (§ 2 item 5) | |
+| 15 How each kind of question is presented | `ui-09-question-cards.html` | scenarios A (a network read, step by step), B (choose a realization), C (the lexicon search), D (the pre-filled sentence box), E (the field-type menu), F (the framing and name questions on the return from sign-in and from the New tile), H (sorting an answer, its two cards and two ways out), I (keep as one or break into pieces, the pieces card); the option rows of `ui-04`. Not drawn: the Inlay components as the ruled list, the compatible ones first and the rest behind the "show incompatible" toggle (§ 2 item 4), scenario B showing five as tiles under the built-in kinds; the sentence under a name already in use (§ 2 item 5) | |
 | 16 The two workflows | `ui-04-layout-d.html` | the header's workflow name and its button; the manual workflow's inline form | `ui-01`'s paused and manual modes |
 | 17 Changing an earlier answer | `ui-04-layout-d.html` | the Workflow knob set to paused: clicking an item shows its lines, and the × shows on hover (item 18); the inline form is drawn under the manual setting. The data type's form: `ui-30-data-type-form.html` (ruled as drawn), `#new` and `#adopted` for the two kinds of type, then `-ref`, `-list`, `-catalog`, `-dup`, `-warn`, `-delete` or `-closed` for the moment, `-shared` for the Working together row, `-nohover` for a field's × always shown. Not drawn: the form on a phone | `ui-01`'s paused mode; `ui-19-pane-errors.html` scene 5's sketch of the form, but for the line under the private switch |
 | 18 Deleting an item | `ui-04-layout-d.html` (ruled as drawn) | in paused or manual: the × on hover on every card, tile and tab but the first answer; the inline confirm naming what is left; the mark and hover text on a dangling item and on an answer left with no requirement; a reset button in the knobs. The gate's side: `ui-02-incomplete.html` (item 6), ruled as drawn. The Delete button in the data type's form: `ui-30-data-type-form.html`, `#new-delete` (ruled as drawn). Not drawn: the × always shown on a screen without hover (§ 7 item 19) | |
@@ -3978,7 +4001,7 @@ and its redirect (§ 7 item 4 point 1).
 | `ui-06-landing.html` | the opening question ringed by example apps; step 2; the gallery | replaced throughout: screen 1 by `ui-08`, then `ui-12`, `ui-14` and `ui-17`; screen 3 and the Paths section by `ui-13` form A (item 3) |
 | `ui-07-landing-intro.html` | a self-playing intro, version A | replaced by `ui-08` (version B) |
 | `ui-08-landing-tour.html` | the tour, the opening question, the sign-in card and its states, the two questions after Continue, the saved app | scenes 1 to 8 replaced as the landing by `ui-12` and the starting point for the builder's own first-time tour, § 7 item 18, drawn in `ui-23` in their lit-region form; scenes 9 to 12 current (§ 1 items 2 and 9; the not-signed-in header), of the sign-in card its words only, the look being `ui-17`'s and the line under the heading matching it; the returning visitor's card and scene 12 ruled as drawn, that card without a ←; the builder drawn behind them is not built from, `ui-04` being its drawing |
-| `ui-09-question-cards.html` | scenarios A to H: the card runs, the four controls, the return from sign-in, the sign-in card framed, sorting an answer | current (items 5, 15); G points at `ui-08`; the three contrast tokens at § 4 item 4 point 3's values |
+| `ui-09-question-cards.html` | scenarios A to I: the card runs, the four controls, the return from sign-in, the sign-in card framed, sorting an answer, keeping it as one or breaking it into pieces | current (items 5, 15); G points at `ui-08`; the three contrast tokens at § 4 item 4 point 3's values |
 | `ui-10-narrow.html` | four phones, one per option for how the diagram behaves on a phone; the device-toggle side question as a knob | phone 2 current (item 12); phones 1, 3 and 4 rejected; the three contrast tokens at § 4 item 4 point 3's values |
 | `ui-11-notices.html` | the two new notice elements of item 21 in the situations of item 13 (the saved mark's popover closes on an outside click): the card in place with the engine failing (A) and a search failing (B), the banner for the network gone and an unexpected failure (C), and the header mark alone as the alternative for the network case (D); the saved mark of item 10 drawn as far as these scenes need | current (items 10, 13, 21; the header's saved mark), ruled; A step 3, B step 2, D and the right-edge knob rejected, D step 2's popover standing for item 10; the three contrast tokens at § 4 item 4 point 3's values |
 | `ui-12-landing-page-first.html` | the landing as a tour of an example person's public page, outcome first: an opening with the page muted and the arrow pulsing, the page, her repo, the dashboard, her adding a record, a collected app, how one app was made, then the opening card: two doors, page or app, with the text question and the sign-in cards behind them; the stranger's view of a public page with its footer door; the page in look A throughout; the tour moved by arrows | replaced by `ui-14` and in turn by `ui-17`, kept as the record of the tour's rulings; its scenes, words and cards are `ui-17`'s |

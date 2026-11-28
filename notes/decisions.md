@@ -330,6 +330,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-27 (eighth) — the second path step takes every branch on the way to the first data type: breaking an answer into pieces, neither and both, a type on the network or already in the app, the four field kinds with questions of their own, and where a type's records come from with its review setup
 - 2026-11-27 (ninth) — the second path step also takes the whose-records question asked of every read and every question behind its answers: a listed set of people, the network, worked out, and the merge question
 - 2026-11-27 (tenth) — sorting an answer, ruled as drawn: two cards, saved information or not, then the person or the app; Both and None of these on the first card, dashed; each choice's value the piece of the answer it settles
+- 2026-11-27 (eleventh) — keep as one or break into pieces, three points ruled: no step to edit the kept sentence; each new piece takes a kind from a dropdown; no promise of splitting later
+- 2026-11-27 (twelfth) — keep as one or break into pieces, ruled as drawn: one card, One or Several (Keep it as the two after Both), then for Several a pieces card, cut from the sentence or picked from Requirements, two at least, one new
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12459,3 +12461,65 @@ No new data: the answer's shape is the engine's as it stands.
 - `notes/wizard-flow.md` T3, the words and choices: a prose task of the second path step.
 - `../appspec-wizard`, the T3 template's words, choices and the check that reads them: an
   engine task after it.
+
+## 2026-11-27 (eleventh) — Keep as one or break into pieces: three points
+
+The second card of the second path step (T3.5), drafted as scenario I of
+`mockups/ui-09-question-cards.html`: "Is this one requirement, or several?", then for Several a
+pieces card, each piece cut from the sentence or picked from the requirements already made.
+The card's words and drawing are not yet ruled. Ruled by the user, three points:
+
+- No step to edit the kept sentence. Keeping the answer as one makes one requirement whose
+  text is the answer as written; the next card (T4's verb and object, or T5's plan) words it,
+  so a confirm-or-edit step here would show the same sentence twice in a row.
+- Each new piece takes its kind from a dropdown beside the entry, "the person does it" or "the
+  app shows it", set to the answer's sort. Not taken: every piece taking the answer's sort,
+  a piece of another kind written as its own answer.
+- The card does not say "You can always split it later": nothing lets a person split a
+  requirement later.
+
+Data side: none new. The engine already fills a kept requirement's text from the answer and
+takes a kind per piece.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 15, the keep-as-one description off the pre-filled list;
+  `notes/wizard-flow.md` T3.5, the prompt, response mode and keep-as-one lines — done
+  2026-11-27.
+- `../appspec-wizard`, the T3.5 template's prompt, without "You can always split it later": an
+  engine task of the second path step.
+
+## 2026-11-27 (twelfth) — Keep as one or break into pieces: ruled as drawn
+
+The card of the eleventh entry, its three points applied. Ruled by the user as drawn in
+scenario I of `mockups/ui-09-question-cards.html`, steps 1 to 6, the wording and the two gaps
+below included; the words are in `builder/ui-spec.md` § 1 item 15. One card asks "Is this one requirement, or several?"; after Both on the sorting
+card its first choice reads "Keep it as the two". Several opens a pieces card: each piece cut
+from the pre-filled sentence with its kind, or picked from the requirements already made, which
+links the answer to it; "No more pieces" ends it once there are two pieces, one of them new,
+an answer wholly covered by one requirement already made staying unruled (OQ-flow-4). The
+pieces card says "If a piece is already in Requirements, pick it below instead, and your answer
+will be linked to it."; the drawing's first wording, "A piece already in Requirements is picked
+instead; your answer is linked to it.", read unclearly. After Both, the kind's rows are the
+Both choice's own words, "it shows saved information" (`read`) and "the person uses it on the
+screen" (`do-ui`), the first piece starting on the first and every later one on the second, so
+two pieces left as they start match what Both promised (step 6).
+
+Each choice's value is the piece of the answer it settles: One `{ mode: "keep-as-one",
+requirements: [{}] }`, two entries after Both; Several `{ mode: "break-down", requirements:
+[{ description, type }…], attachRequirementIds: […] }`, the kind's two rows read with the
+answer's sort as `do-data` and `read` after Yes, `do-ui` and `show` after No. The engine takes
+the whole answer once.
+
+No new data: the answer's shape is the engine's as it stands. The engine refuses a broken-down
+answer with fewer than two pieces, attach pieces counted, or with no new piece, and writes
+nothing, so a replay or a hand-written answer cannot record what the card never allows.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 15 and Appendix B; `mockups/ui-09-question-cards.html`, the
+  draft marks removed; `notes/roadmap.md` § C4, the card list — done 2026-11-27.
+- `notes/wizard-flow.md` T3.5, the kinds after Both and the refusal — done 2026-11-27; the
+  words and choices: a prose task of the second path step.
+- `../appspec-wizard`, the T3.5 template's words and choices, and the refusal of fewer than
+  two pieces or no new one: an engine task after it.

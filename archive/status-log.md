@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-27 (late night) — the keep-as-one-or-break-down card ruled
+
+The second card of the second path step, keeping an answer as one requirement or breaking it
+into pieces, was drawn as scenario I of `ui-09` and ruled as drawn (decisions 2026-11-27,
+eleventh and twelfth). Ruled on the way: no step to edit the kept sentence, so § 1 item 15's
+pre-filled list lost it; each new piece takes its kind from a dropdown, worded from the Both
+choice after Both; no promise of splitting later; the already-made pick reworded; the engine
+to refuse a breakdown of fewer than two pieces or no new one. `notes/wizard-flow.md` T3.5
+carries the rulings so far; its words and the engine's are owed to the step's tasks.
+Appendix B: `ui-01` checked; `ui-08` checked.
+
 ### 2026-11-27 (night) — the second path step's reach ruled; the sort-an-answer cards drawn
 
 The user ruled how far the second path step reaches: through the first data type, taking every

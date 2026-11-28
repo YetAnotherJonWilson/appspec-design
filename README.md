@@ -10,20 +10,21 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-27 (night)._
+_Updated 2026-11-27 (late night)._
 
 **Next action:** settle the second path step's cards one at a time, words, choices and a
-drawing in `mockups/ui-09-question-cards.html`, starting with "keep as one or break into
-pieces" (T3.5). The list, its order and the three engine gaps to rule after it:
-`notes/roadmap.md` § C4, *The second path step's cards*. The reach was ruled 2026-11-27:
-through the first data type, every branch on the way (`builder/ui-spec.md` § 5 item 6
-point 3). Beside this: the view's layout tree (roadmap C9, C10), before the path reaches the
-views question; the generator spec (roadmap C12), item 2 next. The flow doc and schema lag
+drawing in `mockups/ui-09-question-cards.html`. Done: sorting an answer (scenario H) and
+keeping it as one or breaking it into pieces (scenario I). Next: what the person does, the
+action and its object (T4), drawn as scenario D, its words and choices to rule. The list, its
+order and the three engine gaps to rule after it: `notes/roadmap.md` § C4, *The second path
+step's cards*. Beside this: the view's layout tree (roadmap C9, C10), before the path reaches
+the views question; the generator spec (roadmap C12), item 2 next. The flow doc and schema lag
 § 3's rulings by design (roadmap C4).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. Before the repo
 goes public, about 2026-11-28: a secret scan of its history. The user approves each commit
-message, then commits; task agents commit on their branch. Uncommitted: this wrap-up.
+message, then commits; task agents commit on their branch. Uncommitted: the keep-as-one card's
+ruling (decisions 2026-11-27, eleventh and twelfth) and this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

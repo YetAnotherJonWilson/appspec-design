@@ -168,10 +168,11 @@
       <option value="F">F · after sign-in, before the gallery — the two opening questions</option>
       <option value="G">G · sign in, or continue without — and its three failure states</option>
       <option value="H">H · sort an answer — saved information or not, then who does it</option>
+      <option value="I">I · keep as one or break into pieces</option>
     </select></label></span>
   <span><button class="kb" id="prev">◀ back</button> <b id="pos"></b> <button class="kb" id="next">next ▶</button></span>
   <span><label><input type="checkbox" id="narrow"> force the form card to 340px (compare)</label></span>
-  <span class="note">All scenarios use the grocery example app from mockup 04. The workspace is simplified; only the region the card points at is lit. C to F draw the four controls item 15 listed as ruled in words but undrawn. G is item 2's sign-in card: mockup 08's scene 9, shown here in a frame so the two pages cannot drift; its steps 2 to 4 are the three failure states, not a sequence, step 5 is the same card reached by "Sign in to skip this", with no answer given, and steps 6 and 7 are the two questions before any item after "Continue without signing in" (mockup 08, scenes 10 and 11). H sorts a new answer in two cards: step 1 as it opens, nothing chosen; steps 2 and 3 Yes, then the person does it; step 4 the second card after No, its second lines changed; steps 5 and 6 the two ways out, each ending the question on the first card.</span>
+  <span class="note">All scenarios use the grocery example app from mockup 04. The workspace is simplified; only the region the card points at is lit. C to F draw the four controls item 15 listed as ruled in words but undrawn. G is item 2's sign-in card: mockup 08's scene 9, shown here in a frame so the two pages cannot drift; its steps 2 to 4 are the three failure states, not a sequence, step 5 is the same card reached by "Sign in to skip this", with no answer given, and steps 6 and 7 are the two questions before any item after "Continue without signing in" (mockup 08, scenes 10 and 11). H sorts a new answer in two cards: step 1 as it opens, nothing chosen; steps 2 and 3 Yes, then the person does it; step 4 the second card after No, its second lines changed; steps 5 and 6 the two ways out, each ending the question on the first card. I follows H for a new answer: step 1 as it opens; step 2 Several chosen; step 3 the pieces card, empty; step 4 two pieces named, one new and one already in Requirements; step 5 the first card after Both; step 6 the pieces card after Both, one piece named, the next starting on “the person uses it on the screen”.</span>
 </div>
 
 <div class="hdr">
@@ -190,6 +191,7 @@
         <div class="card">I want to keep a grocery list I can add things to and tick off<div class="t">answer · 2 requirements</div></div>
         <div class="card">Show the person their own name and avatar<div class="t">answer · 1 requirement</div></div>
         <div class="card sel" id="a4">See what people around town are adding to their lists<div class="t">answer · 1 requirement</div></div>
+        <div class="card" id="a6" style="display:none">Add things to my list, and clear the ticked ones at the end<div class="t">answer · sorted, not yet a requirement</div></div>
         <div class="card" id="a5" style="display:none">Tick things off as I go round the shop<div class="t">answer · not yet sorted</div></div>
       </div>
     </div>
@@ -382,12 +384,32 @@ const H = [
   { at: 'a5', region: 'answers', stepText: '1 of 2', q: hQ1, why: '', body: h1('none') },
 ];
 
+/* ---------- scenario I: keep as one or break into pieces; the pieces card with its kind and the already-made pick ---------- */
+const iq = `<div class="quote">your answer: <i>“Add things to my list, and clear the ticked ones at the end”</i></div>`;
+const iQ1 = 'Is this one requirement, or several?';
+const i1 = (on, both) => iq + opt(both ? 'Keep it as the two' : 'One requirement', both ? 'One shows the saved information, one is what the person does with it on the screen. The next questions word each.' : 'It goes to Requirements as you wrote it. The next question words it.', on === 'one' ? 'on' : '') + opt('Several requirements', 'You name each piece, and each goes to Requirements on its own.', on === 'several' ? 'on' : '');
+const iKind = `<select><option>the person does it</option><option>the app shows it</option></select>`;
+const iKindBoth = `<select><option>the person uses it on the screen</option><option>it shows saved information</option></select>`;
+const iEntry = (kind = iKind) => `<div class="hd">Add a piece</div><textarea class="focus">Add things to my list, and clear the ticked ones at the end</textarea><div class="inline">${kind}<button class="btn">Add</button></div>
+  <div class="hd">Or it is already in Requirements</div><div class="inline"><select><option>pick a requirement…</option><option>Add an item to my list</option><option>See my list and tick items off</option><option>Show my name and avatar</option><option>See what others nearby are adding</option></select><button class="btn">Add</button></div><div style="height:0.4rem"></div>`;
+const iAdded = `<div class="hd">Pieces so far</div><div class="added"><span>clear the ticked items <small>· the person does it</small></span><small>new</small></div><div class="added"><span>Add an item to my list</span><small>already in Requirements</small></div>`;
+const iQ2 = 'Name each piece of your answer.';
+const iWhy2 = 'Cut the sentence down to one piece and add it, then the next. If a piece is already in Requirements, pick it below instead, and your answer will be linked to it. Two pieces at least, one of them new.';
+const I = [
+  { at: 'a6', region: 'answers', stepText: 'Requirements', q: iQ1, why: '', okDisabled: true, body: i1() },
+  { at: 'a6', region: 'answers', stepText: 'Requirements', q: iQ1, why: '', body: i1('several') },
+  { at: 'a6', region: 'answers', stepText: 'Pieces', q: iQ2, why: iWhy2, okDisabled: true, body: iq + iEntry() + opt('No more pieces', 'two pieces at least, one of them new', 'esc') },
+  { at: 'a6', region: 'answers', stepText: 'Pieces', q: iQ2, why: iWhy2, body: iq + iAdded + iEntry() + opt('No more pieces', '', 'esc') },
+  { at: 'a6', region: 'answers', stepText: 'Requirements', q: iQ1, why: '', body: i1('one', true) },
+  { at: 'a6', region: 'answers', stepText: 'Pieces', q: iQ2, why: iWhy2, body: iq + `<div class="hd">Pieces so far</div><div class="added"><span>see my list <small>· it shows saved information</small></span><small>new</small></div>` + iEntry(iKindBoth) + opt('No more pieces', 'two pieces at least, one of them new', 'esc') },
+];
+
 /* ---------- scenario G: the sign-in card — drawn in mockup 08 as scene 9 and framed here; each step is a hash into that page ---------- */
 const G = [1, 2, 3, 4].map(n => ({ hash: 'signin-embed' + (n > 1 ? '-' + n : '') })).concat([{ hash: 'signin-embed-skip' }, { hash: 'framing-embed' }, { hash: 'namekind-embed' }]);
 
-const SC = { A, B, C, D, E, F, G, H };
+const SC = { A, B, C, D, E, F, G, H, I };
 let scn = 'A', i = 0;
-const TITLE = { A: 'Declaring the read', B: 'Realizing “Nearby”', C: 'Attaching a data type to “Show my name and avatar”', D: 'Defining “Add an item to my list”', E: 'Adding a field to Grocery item', F: 'Signed in as jon.bsky.social', G: 'Your first app', H: 'About this answer' };
+const TITLE = { A: 'Declaring the read', B: 'Realizing “Nearby”', C: 'Attaching a data type to “Show my name and avatar”', D: 'Defining “Add an item to my list”', E: 'Adding a field to Grocery item', F: 'Signed in as jon.bsky.social', G: 'Your first app', H: 'About this answer', I: 'From this answer' };
 function show() {
   const steps = SC[scn], s = steps[i];
   const num = s.num || i + 1, of = s.of || Math.max(...steps.map((x, k) => x.num || k + 1));
@@ -401,6 +423,7 @@ function show() {
   document.getElementById('rd').style.display = scn === 'A' && i >= 1 ? '' : 'none';
   document.getElementById('pf').style.display = scn === 'C' && i < 1 ? 'none' : '';
   document.getElementById('a5').style.display = scn === 'H' ? '' : 'none';
+  document.getElementById('a6').style.display = scn === 'I' ? '' : 'none';
   document.querySelectorAll('.tile.sel, .card.sel').forEach(e => e.classList.remove('sel'));
   if (s.at) document.getElementById(s.at).classList.add('sel');
   document.getElementById('stepLine').innerHTML = `<span>${TITLE[scn]}</span><b>${s.stepText || `${s.n} · ${num} of ${of}`}</b>`;
@@ -408,7 +431,7 @@ function show() {
   document.getElementById('dlgBody').innerHTML = s.body;
   dlg.classList.toggle('wide', !!s.wide && !document.getElementById('narrow').checked);
   dlg.classList.toggle('centered', !!s.centered);
-  document.getElementById('ok').textContent = s.okText || (scn === 'H' || i < steps.length - 1 ? 'Next' : 'Done');
+  document.getElementById('ok').textContent = s.okText || (scn === 'H' || scn === 'I' || i < steps.length - 1 ? 'Next' : 'Done');
   document.getElementById('ok').disabled = !!s.okDisabled;
   document.getElementById('skip').textContent = s.skipText || 'Skip for now';
   document.getElementById('back').disabled = i === 0;
@@ -430,7 +453,7 @@ document.getElementById('narrow').onchange = show;
 dlg.addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o) return; document.getElementById('dlgBody').querySelectorAll('.opt').forEach(x => x.classList.remove('on')); o.classList.add('on'); document.getElementById('ok').disabled = false; });
 window.addEventListener('resize', show);
 /* #A3 opens scenario A at step 3 (for screenshots) */
-const h = /^#([A-H])(\d)$/.exec(location.hash); if (h) { scn = h[1]; i = +h[2] - 1; document.getElementById('scn').value = scn; }
+const h = /^#([A-I])(\d)$/.exec(location.hash); if (h) { scn = h[1]; i = +h[2] - 1; document.getElementById('scn').value = scn; }
 show();
 </script>
 </body>
