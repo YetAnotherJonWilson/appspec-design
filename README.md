@@ -10,21 +10,19 @@ public repo until it is deliberately promoted.
 
 ## Current status
 
-_Updated 2026-11-27._
+_Updated 2026-11-27 (late)._
 
-**Next action:** read task 14 (`tasks/14-browser-session-over-the-engine.md`, the browser's
-wrapper around the engine), mark it ready and run it; then 15, a draft. Engine main: `21c7f16`,
-after task 12. Beside these: the generator spec
-(`builder/generator-spec.md`, roadmap C12), item 2 next; one drawing Appendix B of
-`builder/ui-spec.md` owes, waiting on roadmap C9; how Skip for now reaches the engine, to rule
-before the browser's Skip button is built (`notes/roadmap.md`, the entry on skips). The flow doc and schema lag § 3's
-rulings by design (roadmap C4).
+**Next action:** the first path is built and merged (engine main `caa0667`). Next, the second
+path step (`builder/ui-spec.md` § 5 item 6, stage one): the user rules how far it reaches,
+then the task-preparer drafts it. Beside this: the view's layout tree (roadmap C9, C10),
+before the path reaches the views question; the generator spec (roadmap C12), item 2 next;
+how Skip for now reaches the engine (`notes/roadmap.md`, the entry on skips). The flow doc
+and schema lag § 3's rulings by design (roadmap C4).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. Before the repo
-goes public, about 2026-11-28: a secret scan of its history. Work goes on main; the user
-approves each commit message, then commits. Task agents commit on their branch; the session
-lists the commits after the run, before any merge. Uncommitted: the commit-permission fix
-and task 12's close-out.
+goes public, about 2026-11-28: a secret scan of its history. The user approves each commit
+message, then commits; task agents commit on their branch. Uncommitted: this wrap-up
+(finished tasks archived).
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

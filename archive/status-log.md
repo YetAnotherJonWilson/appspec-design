@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-27 (late) — the first path built: tasks 14, 25 and 15 done and merged
+
+Task 14, the browser's session around the engine, passed review first time and was merged
+(`0cb8e61`). Its one reservation became DQ-80: the record of an engine crash, as opposed to a
+refusal, says neither the answer nor the document. Ruled by the user: a third kind,
+`where: "engine"`; task 25 drafted, run and merged (`40ec1eb`). Task 15, the first path, three
+questions on dialog cards ending on an answer card, passed first time and was merged
+(`caa0667`), 702 unit and 108 browser tests. The user looked at the running page one item at a
+time and accepted its four visible choices: the title line alone, no label on the sentence box,
+the answer card without its second line, the third card over the list at 360px; and the
+worker's two departures (the box's name set on it directly, a third of a second's lock after the
+last answer). Actual costs: 14 about 6 minutes and 136k tokens, 25 about 3 minutes and 70k, 15
+about 19 minutes and 289k, each well under estimate. Ruled: the view layout tree (C9, C10) need
+not precede the next path step, only the views question.
+
 ### 2026-11-27 (evening) — task 12 done and merged: the engine makes every new item's id
 
 Before the run the user ruled two process changes: a task draft gives the code its right
