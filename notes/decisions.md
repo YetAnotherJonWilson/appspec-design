@@ -332,6 +332,8 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-27 (tenth) — sorting an answer, ruled as drawn: two cards, saved information or not, then the person or the app; Both and None of these on the first card, dashed; each choice's value the piece of the answer it settles
 - 2026-11-27 (eleventh) — keep as one or break into pieces, three points ruled: no step to edit the kept sentence; each new piece takes a kind from a dropdown; no promise of splitting later
 - 2026-11-27 (twelfth) — keep as one or break into pieces, ruled as drawn: one card, One or Several (Keep it as the two after Both), then for Several a pieces card, cut from the sentence or picked from Requirements, two at least, one new
+- 2026-11-27 (thirteenth) — wording a requirement kept as one, four points ruled, the card not yet ruled as drawn: "What does the app show? Keep just those words." with two explanations, saved information or nothing saved; the action card reworded to "Trim this down…"; a piece from the pieces card meets neither card
+- 2026-11-27 (fourteenth) — what the app shows, ruled as drawn: scenario J, one small card, the answer quoted over the pre-filled box, its two explanations
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12523,3 +12525,56 @@ nothing, so a replay or a hand-written answer cannot record what the card never 
   words and choices: a prose task of the second path step.
 - `../appspec-wizard`, the T3.5 template's words and choices, and the refusal of fewer than
   two pieces or no new one: an engine task after it.
+
+## 2026-11-27 (thirteenth) — Wording a requirement kept as one: four points
+
+The card after keeping an answer as one, in its two forms. Something the person does was drawn
+as scenario D of `mockups/ui-09-question-cards.html` and accepted as drawn 2026-09-20; something
+the app shows (T5) was drawn as scenario J, the same pre-filled box. Scenario J, its four
+points applied, is not yet ruled as drawn. Ruled by the user, four points, the words in
+`builder/ui-spec.md` § 1 item 15:
+
+1. Scenario J asks "What does the app show? Keep just those words." Not taken: "Cut this down
+   to what the app shows.", "In a few words, what does the app show?", "Trim your answer to
+   what the app shows.", "Which of your words say what the app shows?".
+2. Scenario J's explanation follows the answer's sort. For saved information it ends "The next
+   question picks the saved information it shows."; for nothing saved it says the card names
+   what the app shows and what it is for, not the words on the screen, which are written when
+   it is placed on a screen. The flow asks here for the purpose only; the content is composed
+   on the component (T12).
+3. Scenario D's question is reworded from "Cut this down…" to "Trim this down to the action and
+   what it acts on."; its explanation and drawing stand.
+4. A piece named on the pieces card (T3.5's break-down) meets neither card: the person has
+   already cut the sentence down to it, so the card would ask the same cut twice. It goes
+   straight to what the card would have queued, attaching a data type (T6) if it involves
+   saved information, else grouping into components (T15).
+
+Data side: no new data. A piece's words are already its requirement's description; the change
+is to which questions follow it.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 15 and Appendix B; `mockups/ui-09-question-cards.html`,
+  scenario J added and D's question reworded; `notes/wizard-flow.md` T3.5's Queues line, T4 and
+  T5's Trigger and Prompt lines, and the diagram; `notes/roadmap.md` § C4, the card list —
+  done 2026-11-27.
+- Scenario J ruled as drawn: the fourteenth entry.
+- `../appspec-wizard`: T4 and T5 asked only for a requirement kept as one, T3.5's break-down
+  queuing T6 or T15 for each new piece, and the two prompts: an engine task of the second path
+  step.
+
+## 2026-11-27 (fourteenth) — What the app shows: ruled as drawn
+
+The card of the thirteenth entry, its four points applied. Ruled by the user as drawn in
+scenario J of `mockups/ui-09-question-cards.html`, steps 1 to 4: a small card beside the new
+requirement, titled "Wording a requirement", the answer quoted above a box pre-filled with it,
+the question "What does the app show? Keep just those words.", and the explanation for saved
+information (steps 1 and 2) or for nothing saved (steps 3 and 4). The words are in
+`builder/ui-spec.md` § 1 item 15.
+
+No new data: the requirement's description is the engine's as it stands.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 15; `notes/roadmap.md` § C4, the card list — done 2026-11-27.
+- `../appspec-wizard`: as the thirteenth entry.

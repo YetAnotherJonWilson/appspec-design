@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-28 (after midnight) — the two wording cards ruled
+
+The roadmap's card list called the action card (scenario D of `ui-09`) next, though it was
+accepted as drawn 2026-09-20; marked done. Its twin for what the app shows was drawn as
+scenario J and ruled as drawn (decisions 2026-11-27, thirteenth and fourteenth): "What does
+the app show? Keep just those words.", with one explanation for saved information and one for
+nothing saved; the action card reworded to "Trim this down to the action and what it acts
+on."; a piece from the pieces card meets neither card and goes straight to attaching a data
+type or grouping into components. `notes/wizard-flow.md` T3.5, T4, T5 and the diagram carry
+it; the engine's side is owed to the step's tasks. On the way, the mockup's card sat off its
+arrow for a low requirement; placing the card on its item is left to the build task, not a
+ruling. Appendix B: `ui-09` row and table 3 updated; `ui-01` checked; `ui-08` checked.
+
 ### 2026-11-27 (late night) — the keep-as-one-or-break-down card ruled
 
 The second card of the second path step, keeping an answer as one requirement or breaking it

@@ -250,10 +250,11 @@ with what each lacks (drawn: a scenario of `ui-09`; choices: owed under DQ-78):
 
 1. Sort the answer (T3) — done 2026-11-27, scenario H.
 2. Keep as one or break into pieces (T3.5) — done 2026-11-27, scenario I.
-3. What the person does, the action and its object (T4) — drawn, scenario D. Next.
-4. What the app shows (T5) — not drawn; scenario D's control.
+3. What the person does, the action and its object (T4) — done 2026-09-20, scenario D
+   (accepted as drawn with C to F); its question reworded 2026-11-27, thirteenth.
+4. What the app shows (T5) — done 2026-11-27, scenario J; neither card is asked of a piece.
 5. Attach a data type, and "another thing?" when asked again (T6) — not drawn; how Skip for
-   now reaches the engine comes up here, skip being one of this question's own choices.
+   now reaches the engine comes up here, skip being one of this question's own choices. Next.
 6. Adopt a type already on the network (T6) — drawn, scenario C.
 7. Several or one (T7) — not drawn.
 8. Has a name, and its name (T8) — not drawn; choices owed.

@@ -382,16 +382,18 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   own type, defaulting to T3's classification cells in order — one cell for a single
   classification, `read` then `do-ui` for a fan-out (finding 16, 2026-07-28). Attach pieces
   mutate only the named requirement's `answerIds`.
-- **Queues:** per created requirement — T4 (if `do-ui`/`do-data`) or T5 (if `show`/`read`);
-  nothing for attach pieces.
+- **Queues:** keep-as-one — per created requirement, T4 (if `do-ui`/`do-data`) or T5 (if
+  `show`/`read`). Break-down — a new piece is already worded and skips T4 and T5, going straight
+  to what they would queue: T6 (if `do-data`/`read`) or T15 (if `do-ui`/`show`) (ruled
+  2026-11-27, thirteenth). Nothing for attach pieces.
 
 ### T4 — Define a user-action requirement (verb/object) and attach data if data-bound  *(generalized 2026-05-31; covers `do-ui` and `do-data`)*
 
-- **Trigger:** a `do-ui` or `do-data` Requirement created by T3.5 needs its specifics confirmed
-  (and data attached if `do-data`).
-- **Prompt:** "What's the verb — what action is the user performing? And what's the
-  object — what thing is the action on?" *(phrasing TBD)* — pre-filled from the answer if T3.5
-  was keep-as-one.
+- **Trigger:** a `do-ui` or `do-data` Requirement created by T3.5's keep-as-one needs its
+  specifics confirmed (and data attached if `do-data`). A break-down piece is not asked (ruled
+  2026-11-27, thirteenth).
+- **Prompt:** "Trim this down to the action and what it acts on." — pre-filled from the answer
+  (ruled 2026-11-27, thirteenth; the card, `builder/ui-spec.md` § 1 item 15).
 - **Response mode:** `select-from-prior-text` preferred (highlight words from the
   Answer); `free-text` fallback if the words aren't already there.
 - **Mutation:** sets the requirement's `description` (verb/object), linked to the Answer.
@@ -401,9 +403,11 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 
 ### T5 — Define a passive/display requirement (its plan) and attach data if data-bound  *(generalized 2026-05-31; covers `show` and `read`)*
 
-- **Trigger:** a `show` or `read` Requirement created by T3.5 needs its plan `description` set.
-- **Prompt:** "What's the thing the reader needs to see / know here?" *(phrasing TBD)* — pre-filled
-  from the answer if T3.5 was keep-as-one. *(This elicits the **plan**, not the rendered text or
+- **Trigger:** a `show` or `read` Requirement created by T3.5's keep-as-one needs its plan
+  `description` set. A break-down piece is not asked (ruled 2026-11-27, thirteenth).
+- **Prompt:** "What does the app show? Keep just those words." — pre-filled from the answer
+  (ruled 2026-11-27, thirteenth; the card and its two explanations, `builder/ui-spec.md` § 1
+  item 15). *(This elicits the **plan**, not the rendered text or
   data binding — actual content is composed on the component; data binding is the next step for
   `read`.)*
 - **Response mode:** `free-text` / `select-from-prior-text`.
@@ -1614,8 +1618,10 @@ flowchart TD
   T2m --> T3
   T3 -->|"show / do-ui / do-data / read"| G["T3.5: set granularity — keep-as-one / break down (fan-out for read+do-ui)"]
   T3 -->|nothing| Z((answer-zero: recorded node))
-  G -->|do-ui or do-data| T4[T4: define user-action requirement]
-  G -->|show or read| T5["T5: define passive/display requirement"]
+  G -->|"keep-as-one: do-ui or do-data"| T4[T4: define user-action requirement]
+  G -->|"keep-as-one: show or read"| T5["T5: define passive/display requirement"]
+  G -->|"break-down piece: do-data or read"| T6
+  G -->|"break-down piece: do-ui or show"| T15
   T4 -->|do-data| T6[T6: attach a data type]
   T4 -->|do-ui| T15
   T5 -->|read| T6
