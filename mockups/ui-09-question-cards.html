@@ -170,10 +170,11 @@
       <option value="H">H · sort an answer — saved information or not, then who does it</option>
       <option value="I">I · keep as one or break into pieces</option>
       <option value="J">J · what the app shows — the pre-filled sentence box</option>
+      <option value="K">K · the saved information a requirement involves, and asked again</option>
     </select></label></span>
   <span><button class="kb" id="prev">◀ back</button> <b id="pos"></b> <button class="kb" id="next">next ▶</button></span>
   <span><label><input type="checkbox" id="narrow"> force the form card to 340px (compare)</label></span>
-  <span class="note">All scenarios use the grocery example app from mockup 04. The workspace is simplified; only the region the card points at is lit. C to F draw the four controls item 15 listed as ruled in words but undrawn. G is item 2's sign-in card: mockup 08's scene 9, shown here in a frame so the two pages cannot drift; its steps 2 to 4 are the three failure states, not a sequence, step 5 is the same card reached by "Sign in to skip this", with no answer given, and steps 6 and 7 are the two questions before any item after "Continue without signing in" (mockup 08, scenes 10 and 11). H sorts a new answer in two cards: step 1 as it opens, nothing chosen; steps 2 and 3 Yes, then the person does it; step 4 the second card after No, its second lines changed; steps 5 and 6 the two ways out, each ending the question on the first card. I follows H for a new answer: step 1 as it opens; step 2 Several chosen; step 3 the pieces card, empty; step 4 two pieces named, one new and one already in Requirements; step 5 the first card after Both; step 6 the pieces card after Both, one piece named, the next starting on “the person uses it on the screen”. J is D's box for something the app shows: steps 1 and 2 a requirement that shows saved information, before and after; steps 3 and 4 one that shows nothing saved, before and after.</span>
+  <span class="note">All scenarios use the grocery example app from mockup 04. The workspace is simplified; only the region the card points at is lit. C to F draw the four controls item 15 listed as ruled in words but undrawn. G is item 2's sign-in card: mockup 08's scene 9, shown here in a frame so the two pages cannot drift; its steps 2 to 4 are the three failure states, not a sequence, step 5 is the same card reached by "Sign in to skip this", with no answer given, and steps 6 and 7 are the two questions before any item after "Continue without signing in" (mockup 08, scenes 10 and 11). H sorts a new answer in two cards: step 1 as it opens, nothing chosen; steps 2 and 3 Yes, then the person does it; step 4 the second card after No, its second lines changed; steps 5 and 6 the two ways out, each ending the question on the first card. I follows H for a new answer: step 1 as it opens; step 2 Several chosen; step 3 the pieces card, empty; step 4 two pieces named, one new and one already in Requirements; step 5 the first card after Both; step 6 the pieces card after Both, one piece named, the next starting on “the person uses it on the screen”. J is D's box for something the app shows: steps 1 and 2 a requirement that shows saved information, before and after; steps 3 and 4 one that shows nothing saved, before and after. K attaches saved information to a requirement: step 1 as it opens, nothing chosen; step 2 Grocery item chosen; step 3 the same card asked again once Grocery item is attached, “Nothing else” first and the attached type greyed.</span>
 </div>
 
 <div class="hdr">
@@ -316,9 +317,9 @@ const RES = [
 const res = (r, on) => `<div class="res ${on ? 'on' : ''}"><div class="nsid">${r[0]}<span class="cat">${r[1]}</span></div><div class="d">${r[2]}</div><div class="st">${r[3]}</div></div>`;
 const searchTab = (tab) => `<div class="tabs"><button class="tab ${tab === 's' ? 'on' : ''}">Search</button><button class="tab ${tab === 'p' ? 'on' : ''}">Browse popular</button></div>`;
 const C = [
-  { at: 'r3', region: 'requirements', n: 'Which thing', q: 'What thing in the app does “Show my name and avatar” involve?',
-    why: 'An existing one, something new, or something someone has already published on the network. Adopting a published type means your app reads and writes the same records as theirs.',
-    body: `<div class="hd">Already in this app</div>` + opt('Grocery item', 'record · 3 fields') + `<div class="hd">Or</div>` + opt('Something new', 'you describe it, field by field') + opt('Something already out on the network', 'find a published type and adopt it', 'on') },
+  { at: 'r3', region: 'requirements', n: 'Which thing', q: 'What saved information does “Show my name and avatar” involve?',
+    why: 'Pick the kind of saved records this uses. An app can make a new kind, or use one someone has already published, so it reads and writes the same records as their app.',
+    body: `<div class="hd">Already in this app</div>` + opt('Grocery item', 'record · 3 fields') + `<div class="hd">Or</div>` + opt('Something new', 'you describe it, field by field') + opt('Something already out on the network', 'find a published kind and use it', 'on') },
   { at: 'pf', region: 'data', wide: true, n: 'Find it', q: 'Find the published type.',
     why: 'Search by name or by its address on the network, or browse what people are using most. Pick a result to see its fields before adopting it.',
     body: searchTab('s') + `<input type="text" class="filter" value="profile"><div class="scroll">` + RES.map((r, i) => res(r, i === 0)).join('') + `</div>
@@ -421,12 +422,23 @@ const J = [
   { at: 'r6', region: 'requirements', stepText: 'What the app shows', q: jQ, why: jWhyB, body: jq(jB) + `<textarea class="focus">how ticking off works, for someone new</textarea>` },
 ];
 
+/* ---------- scenario K: the saved information a requirement involves; asked again after each one is attached ---------- */
+const kR = 'what’s still left to buy';
+const kWhy = 'Pick the kind of saved records this uses. An app can make a new kind, or use one someone has already published, so it reads and writes the same records as their app.';
+const kWhy2 = 'Some requirements use more than one kind, such as a list that shows items and the shops they come from. Most use one.';
+const kMenu = (on, attached) => `<div class="hd">Already in this app</div>` + (attached ? `<div class="opt" style="opacity:0.45;cursor:default"><span>Grocery item</span><small>already attached</small></div>` : opt('Grocery item', 'record · 3 fields', on === 'gi' ? 'on' : '')) + opt('Profile', 'app.bsky.actor.profile · published') + `<div class="hd">Or</div>` + opt('Something new', 'you describe it, field by field') + opt('Something already out on the network', 'find a published kind and use it');
+const K = [
+  { at: 'r5', region: 'requirements', stepText: 'Saved information', q: `What saved information does “${kR}” involve?`, why: kWhy, okDisabled: true, body: kMenu() },
+  { at: 'r5', region: 'requirements', stepText: 'Saved information', q: `What saved information does “${kR}” involve?`, why: kWhy, body: kMenu('gi') },
+  { at: 'r5', region: 'requirements', stepText: 'Saved information', q: `Does “${kR}” involve any other saved information?`, why: kWhy2, body: opt('Nothing else', 'just Grocery item', 'esc on') + kMenu('', true) },
+];
+
 /* ---------- scenario G: the sign-in card — drawn in mockup 08 as scene 9 and framed here; each step is a hash into that page ---------- */
 const G = [1, 2, 3, 4].map(n => ({ hash: 'signin-embed' + (n > 1 ? '-' + n : '') })).concat([{ hash: 'signin-embed-skip' }, { hash: 'framing-embed' }, { hash: 'namekind-embed' }]);
 
-const SC = { A, B, C, D, E, F, G, H, I, J };
+const SC = { A, B, C, D, E, F, G, H, I, J, K };
 let scn = 'A', i = 0;
-const TITLE = { A: 'Declaring the read', B: 'Realizing “Nearby”', C: 'Attaching a data type to “Show my name and avatar”', D: 'Defining “Add an item to my list”', E: 'Adding a field to Grocery item', F: 'Signed in as jon.bsky.social', G: 'Your first app', H: 'About this answer', I: 'From this answer', J: 'Wording a requirement' };
+const TITLE = { A: 'Declaring the read', B: 'Realizing “Nearby”', C: 'Attaching a data type to “Show my name and avatar”', D: 'Defining “Add an item to my list”', E: 'Adding a field to Grocery item', F: 'Signed in as jon.bsky.social', G: 'Your first app', H: 'About this answer', I: 'From this answer', J: 'Wording a requirement', K: 'Attaching saved information' };
 function show() {
   const steps = SC[scn], s = steps[i];
   const num = s.num || i + 1, of = s.of || Math.max(...steps.map((x, k) => x.num || k + 1));
@@ -441,7 +453,8 @@ function show() {
   document.getElementById('pf').style.display = scn === 'C' && i < 1 ? 'none' : '';
   document.getElementById('a5').style.display = scn === 'H' ? '' : 'none';
   document.getElementById('a6').style.display = scn === 'I' ? '' : 'none';
-  document.getElementById('r5').style.display = document.getElementById('r6').style.display = scn === 'J' ? '' : 'none';
+  document.getElementById('r5').style.display = scn === 'J' || scn === 'K' ? '' : 'none'; document.getElementById('r6').style.display = scn === 'J' ? '' : 'none';
+  document.querySelector('#r5 .t').textContent = scn === 'K' ? 'read · from answer 5 · “what’s still left to buy”' : 'read · from answer 5, not yet worded';
   document.querySelectorAll('.tile.sel, .card.sel').forEach(e => e.classList.remove('sel'));
   if (s.at) document.getElementById(s.at).classList.add('sel');
   document.getElementById('stepLine').innerHTML = `<span>${TITLE[scn]}</span><b>${s.stepText || `${s.n} · ${num} of ${of}`}</b>`;
@@ -449,7 +462,7 @@ function show() {
   document.getElementById('dlgBody').innerHTML = s.body;
   dlg.classList.toggle('wide', !!s.wide && !document.getElementById('narrow').checked);
   dlg.classList.toggle('centered', !!s.centered);
-  document.getElementById('ok').textContent = s.okText || (scn === 'H' || scn === 'I' || scn === 'J' || i < steps.length - 1 ? 'Next' : 'Done');
+  document.getElementById('ok').textContent = s.okText || (scn === 'H' || scn === 'I' || scn === 'J' || scn === 'K' || i < steps.length - 1 ? 'Next' : 'Done');
   document.getElementById('ok').disabled = !!s.okDisabled;
   document.getElementById('skip').textContent = s.skipText || 'Skip for now';
   document.getElementById('back').disabled = i === 0;
@@ -471,7 +484,7 @@ document.getElementById('narrow').onchange = show;
 dlg.addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o) return; document.getElementById('dlgBody').querySelectorAll('.opt').forEach(x => x.classList.remove('on')); o.classList.add('on'); document.getElementById('ok').disabled = false; });
 window.addEventListener('resize', show);
 /* #A3 opens scenario A at step 3 (for screenshots) */
-const h = /^#([A-J])(\d)$/.exec(location.hash); if (h) { scn = h[1]; i = +h[2] - 1; document.getElementById('scn').value = scn; }
+const h = /^#([A-K])(\d)$/.exec(location.hash); if (h) { scn = h[1]; i = +h[2] - 1; document.getElementById('scn').value = scn; }
 show();
 </script>
 </body>

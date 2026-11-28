@@ -428,8 +428,9 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   a repeat `new` runs the full modeling sub-flow again for a fresh type (DQ-65, the DQ-64
   addendum); the decline ends the loop (ledger-only, like DQ-61's exit). Every data-bound
   requirement pays the one extra beat — the accepted cost.
-- **Prompt:** "What thing in the app does this involve? An existing one, or
-  something new?" On a re-offer: "Does this involve another thing?" *(phrasing TBD)*
+- **Prompt:** "What saved information does “<requirement>” involve?" On a re-offer: "Does
+  “<requirement>” involve any other saved information?" (`builder/ui-spec.md` § 1 item 15,
+  2026-11-28)
 - **Response mode:** `closed-choice`.
 - **Options:** *(existing data types in this spec — enumerated)* / `new` / **`already out on the
   network`** (DQ-48, 2026-07-03) / `skip for now`. A re-offer leads with **`nothing else`**

@@ -253,8 +253,9 @@ with what each lacks (drawn: a scenario of `ui-09`; choices: owed under DQ-78):
 3. What the person does, the action and its object (T4) — done 2026-09-20, scenario D
    (accepted as drawn with C to F); its question reworded 2026-11-27, thirteenth.
 4. What the app shows (T5) — done 2026-11-27, scenario J; neither card is asked of a piece.
-5. Attach a data type, and "another thing?" when asked again (T6) — not drawn; how Skip for
-   now reaches the engine comes up here, skip being one of this question's own choices. Next.
+5. Attach a data type, and "another thing?" when asked again (T6) — done 2026-11-28, scenario K.
+   Owed to the engine: a type already attached is not offered again. Next: how Skip for now
+   reaches the engine on the other cards; here it sends T6's own `skip` value.
 6. Adopt a type already on the network (T6) — drawn, scenario C.
 7. Several or one (T7) — not drawn.
 8. Has a name, and its name (T8) — not drawn; choices owed.

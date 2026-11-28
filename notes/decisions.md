@@ -334,6 +334,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-27 (twelfth) — keep as one or break into pieces, ruled as drawn: one card, One or Several (Keep it as the two after Both), then for Several a pieces card, cut from the sentence or picked from Requirements, two at least, one new
 - 2026-11-27 (thirteenth) — wording a requirement kept as one, four points ruled, the card not yet ruled as drawn: "What does the app show? Keep just those words." with two explanations, saved information or nothing saved; the action card reworded to "Trim this down…"; a piece from the pieces card meets neither card
 - 2026-11-27 (fourteenth) — what the app shows, ruled as drawn: scenario J, one small card, the answer quoted over the pre-filled box, its two explanations
+- 2026-11-28 — attaching saved information, ruled as drawn: scenario K, "What saved information does … involve?", asked again with Nothing else first and an attached type greyed; Skip for now sends T6's own skip value
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12578,3 +12579,37 @@ No new data: the requirement's description is the engine's as it stands.
 
 - `builder/ui-spec.md` § 1 item 15; `notes/roadmap.md` § C4, the card list — done 2026-11-27.
 - `../appspec-wizard`: as the thirteenth entry.
+
+## 2026-11-28 — Attaching saved information: ruled as drawn
+
+Ruled by the user as drawn in scenario K of `mockups/ui-09-question-cards.html`, steps 1 to 3,
+the words in `builder/ui-spec.md` § 1 item 15. A small card beside the requirement asks "What
+saved information does “<requirement>” involve?", with the app's data types under "Already in
+this app" and, under "Or", Something new and Something already out on the network. Once a type
+is attached it is asked again, "Does “<requirement>” involve any other saved information?",
+with Nothing else first, drawn dashed, and the same choices. The wording follows the sorting
+card's "saved information" (2026-11-27, tenth). Scenario C step 1, the same card with the old
+words "What thing in the app does … involve?", is changed to match.
+
+Three points within it:
+
+1. A type already attached stays on the list asked again, greyed and marked "already
+   attached", not choosable. The engine offers it today as a live choice.
+2. Nothing else leads the card asked again, as the engine already orders it.
+3. Skip for now is the bottom row's button, and on this card it sends the engine's existing
+   `{ choice: "skip" }`. How a skip reaches the engine on the other cards is not ruled here.
+
+Each choice's value is the piece of the answer it settles, all as the engine has them: a type in
+the app `{ choice: "existing", dataTypeId }`, Something new `{ choice: "new" }`, a published kind
+`{ choice: "already-on-network", name, nsid }` from scenario C's Adopt, Nothing else
+`{ choice: "nothing-else" }`, Skip for now `{ choice: "skip" }`.
+
+Data side: no new data. The engine's choices drop a type already attached to the requirement.
+
+### To apply
+
+- `builder/ui-spec.md` § 1 item 15 and Appendix B; `mockups/ui-09-question-cards.html`,
+  scenario K added and C step 1 reworded; `notes/wizard-flow.md` T6's Prompt line;
+  `notes/roadmap.md` § C4, the card list — done 2026-11-28.
+- `../appspec-wizard`: T6's prompt, and its choices leaving out a type already attached: an
+  engine task of the second path step.
