@@ -242,6 +242,39 @@ ahead of the build step that first uses it, the documents before the engine each
   by, filtered by or started from a field that is gone; a field renamed in the data type's
   form is renamed in every read that names it. `notes/wizard-flow.md`: the same entry at T19.
 
+**The second path step's cards** (reach ruled 2026-11-27, `builder/ui-spec.md` § 5 item 6
+point 3). Each card is settled in turn, its words, its choices and its drawing in
+`mockups/ui-09-question-cards.html`; then the three engine gaps below are ruled; then the tasks
+are drafted, the words into the flow, the engine, the UI. In the order a person meets them,
+with what each lacks (drawn: a scenario of `ui-09`; choices: owed under DQ-78):
+
+1. Sort the answer (T3) — done 2026-11-27, scenario H.
+2. Keep as one or break into pieces (T3.5) — not drawn. Next.
+3. What the person does, the action and its object (T4) — drawn, scenario D.
+4. What the app shows (T5) — not drawn; scenario D's control.
+5. Attach a data type, and "another thing?" when asked again (T6) — not drawn; how Skip for
+   now reaches the engine comes up here, skip being one of this question's own choices.
+6. Adopt a type already on the network (T6) — drawn, scenario C.
+7. Several or one (T7) — not drawn.
+8. Has a name, and its name (T8) — not drawn; choices owed.
+9. Add a field, its name, kind, which type and whether required (T9) — drawn, scenario E.
+10. A list of choices, its values and its removed value (T9-enum) — not drawn; choices owed.
+11. A file, uploaded or a link (T9-media) — not drawn.
+12. A list of items (T9-object) — not drawn.
+13. An outside catalog (T9-external-id) — not drawn.
+14. Where the type's records come from (T17) — not drawn.
+15. The review of changed records (T18) — not drawn.
+16. Whose records a read shows (T6's follow-up) — drawn, scenario A step 1.
+17. A listed set of people (T13) — not drawn; choices owed.
+18. A read of the network, or worked out (T16) — the network read drawn, scenario A; worked
+    out not drawn; choices owed.
+19. How two records are told to be the same thing (T14) — not drawn.
+
+The engine gaps the path meets: a new type made by a person not signed in, named
+`place.starting.<random>.unpublished.<name>` (§ 6 item 15, below), held by none of the flow,
+schema and engine; the refusal of a field named `id`, `importedFrom` or `userEdited`, ruled
+with no task; and when T17 is asked of an adopted type (the DQ-73 entry below).
+
 Use `schema/v0.md` + `notes/wizard-flow.md` **as-is** to build a working implementation of the
 redesigned App Wizard, then run **new** example apps through the real implementation and feed
 what breaks or chafes back into the schema and templates. This would change the design method

@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-27 (night) — the second path step's reach ruled; the sort-an-answer cards drawn
+
+The user ruled how far the second path step reaches: through the first data type, taking every
+branch on the way, the whose-records question and all behind it included (decisions
+2026-11-27, seventh to ninth). The cards it crosses were listed with what each lacks, now in
+roadmap C4. The first, sorting an answer, was drawn as scenario H of `ui-09` and ruled as
+drawn (tenth); a bug in the mockup, two choices staying picked at once, was fixed across all
+scenarios. How Skip for now reaches the engine was left unruled at the user's word; it returns
+at the attach-data card. Commits `7644609`, `44612ad`.
+
 ### 2026-11-27 (late) — the first path built: tasks 14, 25 and 15 done and merged
 
 Task 14, the browser's session around the engine, passed review first time and was merged
