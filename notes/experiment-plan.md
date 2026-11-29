@@ -6,7 +6,8 @@ design calls the spec leaves open.
 
 ## Goal
 
-A wizard hosted on Cloudflare, the same platform as today's app builder. A person signs in
+A wizard ready to host on Cloudflare, the same platform as today's app builder; the user and I
+host it together once it is ready. A person signs in
 with their atproto account, describes an app start to finish, and it saves to their own
 storage. They end on the finished card and can download the AppSpec.
 
@@ -25,7 +26,7 @@ has a front door.
 |---|---|---|
 | 1 | The question path, start to finish | answer every question, watch the map fill in, reach the finished card (locally, no sign-in) |
 | 2 | The builder's other parts | Back, skip, pause, change and delete, the incomplete list, edit as text, export and open a file, phone layout, notices |
-| 3 | Sign-in and saving, the landing, the first deploy | the real site on Cloudflare, with sign-in and saving to a test account |
+| 3 | Sign-in, saving and the landing | the whole site running locally, with sign-in and saving to a test account; then we host it together |
 | 4 | Generate (stretch) | download app files, then publish a running app |
 | 5 | The personal page (stretch) | your apps on your page, the public page |
 
@@ -43,5 +44,4 @@ has a front door.
   The two biggest:
   - the view's layout tree and device sizes (roadmap C9 and C10), which stage 1 needs
   - the rest of the generator spec (items 2 to 12), which stretch goal 1 needs
-- No real deploy or publish happens until stage 3's check-in, when you give me a Cloudflare
-  account to use or run that step yourself.
+- No real deploy or publish happens without the user; hosting is done together.
