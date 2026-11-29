@@ -579,3 +579,17 @@ edited; touch dragging is untested.
   heading: the page door's words, "Sign in to build your page." / "Your page lives in your own
   repo, so it starts with a sign-in.", since it lands on the dashboard as that door does, and
   its bottom row ← (back to where it came from) and Sign in.
+
+## 32. The first page's card and the order card (ruled by the user), 2026-11-29
+
+- Found by the user: the pages card hid that one page is a starting point in its small line,
+  and said "split". Ruled: the card leads with it. "Your app starts with one page. Every part
+  goes on it for now; you can add more pages later, on the map." then "What should this first
+  page be called?" Replaces entry 12's words.
+- Found by the user: the parts were put on the page in the order they were made, with no
+  chance to order them and no hint they could be moved. Ruled: once every part is made and
+  placed, before the menu question and the finished card, a card asks the order of each page
+  with two or more parts: "Here's the order the parts sit in on Home. Move any up or down.",
+  the move-up-and-down list the menu card uses, and "You can also drag them around on the map
+  later." Asked again for a page that gains a part after its order was asked (my call, as
+  the menu question is asked again when pages are added). Skip keeps the order as it is.
