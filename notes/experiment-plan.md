@@ -53,9 +53,13 @@ has a front door.
 
 ## Where things stand and how to resume (updated 2026-11-29)
 
-Stages 1 and 2 are done and the user has tried stage 2; the fixes from that look are in
-(`notes/experiment-log.md` entries 27 to 30). Next: stage 3 (sign-in, saving and the
-landing), starting with a stage-3 inventory and brief, when the user says go.
+Stages 1 and 2 are done and looked at. Stage 3 is built and merged with the fake account
+(`notes/stage3-inventory.md`, `stage3-brief.md`; experiment-log entries 31 to 35): sign-in,
+saving to the repo and in the browser, the saved mark, the addresses, the landing's cards and
+the dashboard as the shelf alone; plus the user's order card (entries 32 and 34). Next: the
+user signs in for real with a test account at `http://127.0.0.1:8080` (`npm run dev`), then
+we host it together (`npm run deploy` under Node 22, with the user; never alone). After that,
+stage 4.
 
 The working method (stages 1 and 2):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;

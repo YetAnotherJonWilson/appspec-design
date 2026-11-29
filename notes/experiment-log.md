@@ -668,3 +668,13 @@ edited; touch dragging is untested.
   is built" and "Continue in builder". The shelf sits right under the header, mockup 13's
   "Not on your dashboard" as its heading. One full-width column below 1024px. Escape on the
   delete confirm is Keep; Enter deletes once the name matches.
+
+## Stage 3 status, 2026-11-29
+
+Built and merged: the sign-in client and the worker, saving and its mark, the addresses, the
+landing's cards, the sign-in card, the shelf, and the order card. Six whole-site walks with
+the fake account in three browsers. Checks: 1211 unit tests, 978 browser tests, the build.
+Not yet tried: a real sign-in and a real save (with the user), and hosting. Rough edges: the
+held first answer shows in Answers only after the name card; the broad-scope fallback is
+untested against a real server; the dashboard's axe scan in Firefox crashes right after a
+sign-in's load unless the page is reloaded first (entry 14's test-tool crash, not proved).
