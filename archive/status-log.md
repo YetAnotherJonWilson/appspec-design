@@ -56,6 +56,15 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-29 — deploy experiment, stage 3
+
+Worked only in the experiment's two clones; nothing changed here. Stage 3 (sign-in, saving to
+the repo, the landing's cards, the dashboard's shelf) was built and tried by the user with a
+real account. The user named the wizard's domain, starting.place, and its record types,
+`place.starting.appDesign` and `place.starting.pageLayout`; ruled the first page's card words
+and an order card; and found two bugs in a deleted data type's returning question, fixed. All
+of it is in `../appspec-design-deploy/notes/experiment-log.md`, entries 31 to 37.
+
 ### 2026-11-29 — deploy experiment, stage 2
 
 Worked only in the experiment's two clones (`../appspec-wizard-deploy`,
