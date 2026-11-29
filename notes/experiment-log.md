@@ -173,3 +173,22 @@ engine.
   them from network reads.
 - Not yet: a contract served by a published service, a scope on an outside service's read,
   several changes in one revisit.
+
+## 12. Pages, menu, layout and the finished card, 2026-11-28
+
+- T20, "Pages": "Your app has one page holding everything. What is it called?", pre-filled
+  "Home"; later components join it silently; a menu sits silently at the top of each page.
+- T10: the proposed menu as a list to rename and reorder; "No menu"; once a menu exists,
+  "Leave the menu as it was" and "Remove the menu". Silent, declining, while there are fewer
+  than two pages to link.
+- The views lane: "App Preview", page tabs, a device toggle (tablet by default), one
+  full-width row per component. The selected device is accent-colored; the mockup's gray
+  failed the contrast check.
+- The layout tree (entry 1) is in the types and validator. Proposed schema wording, not yet in
+  `schema/v0.md`: `layout` optional, three trees of rows and columns, with three rules: all
+  three trees present; each holds exactly the view's components once; a column holds one
+  component or more rows, not both, and its width is above 0.
+- Gate items: "Nothing in the app is built for this requirement yet.", "This component is
+  not on any page yet.", "Nothing leads to this page yet."
+- Firefox: an accessibility query on the lane after the finished card closes crashed the next
+  scan. The test works around it, but whether a real screen reader could hit it is unknown.
