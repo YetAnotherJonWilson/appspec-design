@@ -316,3 +316,20 @@ skipped; go back to change that answer." (T13, T16) and "…the answer that keep
 separate…" (T11); "This app was saved by a newer version of the builder, which this one
 cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`. T6 has no
 "skip" choice any more; the one skip step replaces it.
+
+## 18. Stage-1 leftovers (task D), 2026-11-28
+
+- A data type's card on the map is one box holding its name, line, fields, reads and
+  warnings; ui-04 draws the fields under the card, not inside it. Arrows meet the box's side.
+- A wide card that fits beside its region on neither side narrows to the roomier side, down
+  to 340px; it covers the item only when even that does not fit (phone width). A card beside
+  the views still covers the Components column, which § 1 item 5 allows for a neighbor.
+- T15's card for a requirement arriving after a component exists, shown in two cases only
+  (my reading of DQ-53 and DQ-62): the other half of an input-and-read pair is already a
+  component, or a change to saved records arrives after a list of that type was made. Title
+  "Forming components", counter "Where it goes", "Where does “<requirement>” belong?";
+  "A component of its own"; under "Or keep it separate and connect it", "Its own component,
+  set by “<control>”" or "Its own component, changing another"; under "Or make it part of a
+  component you have", "Part of “<component>”" / "you choose its look again".
+- T11: under "Or open a page you already have", each page that already shows one item of the
+  list's type in full, except a page the list is on. Picking one links to it, no name card.

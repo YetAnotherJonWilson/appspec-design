@@ -67,7 +67,7 @@ The working method that worked in stage 1:
 - After parallel pieces, one integration agent merges and reconciles overlaps, and adds
   whole-app browser walks.
 - Every design call and every word chosen for an undrawn card goes in `notes/experiment-log.md`
-  (next entry: 18). Commit both repos freely; no remotes exist.
+  (next entry: 19). Commit both repos freely; no remotes exist.
 - Checks: `npm run typecheck`, `npx vitest run`, `npx playwright test` (three browsers,
   about 3 minutes), `npm run check:imports`. Saved states for tests: `npm run states` from
   `e2e/states/*.answers.json`; `openAt(page, name)` in tests.
