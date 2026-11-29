@@ -527,6 +527,13 @@ cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`
   type's name. T12 offers its full menu; a checklist can bind "add an item" and "check an
   item". Whether a checklist draws an add row is left to the generator.
 
+## 30. Text one size larger (ruled by the user), 2026-11-29
+
+- Every text size is 1.2 times its earlier size, rounded to a whole pixel (body 17px, small
+  text 15px, the smallest 11–13px), through one token, `--text-scale`, in
+  `wizard:src/ui/styles/theme.css`. Spacing and box sizes unchanged. Tried on a branch at 1.15,
+  then 1.2; the user chose 1.2.
+
 ## Stage 2 status, 2026-11-29
 
 Every stage-2 piece is built: Back, Skip and pause; the header, menu and notices; changing
