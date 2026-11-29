@@ -714,3 +714,7 @@ sign-in's load unless the page is reloaded first (entry 14's test-tool crash, no
   the selected requirement's warning box showed cut off below it.
 - The fix (my call): the question comes back for every requirement left with no data by a
   deletion, whatever its component binds; and the warning box shows whole.
+- As built: T6 no longer leaves out a requirement already in a component; any requirement
+  with no data is asked, in its first answer's chain, and the ledger keeps it from repeating.
+  No replay changed. The left column's lists fill their region and scroll; "go to it" scrolls
+  the item's box into view. Left: a box under the last answer can still need a scroll.
