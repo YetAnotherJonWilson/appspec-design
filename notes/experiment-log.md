@@ -640,3 +640,31 @@ edited; touch dragging is untested.
 - Thirteen replays gain a skip at the order card; no fixture document changed. The menu
   question now comes after the order cards. The flow doc's T20 and its seventh ordering rule
   say this.
+
+## 35. The header, saving and the shelf: words and calls, 2026-11-29
+
+- The mark's popover lines (mine): Saved, "Every change is saved to your repo a moment after
+  you make it."; Saving, "Your latest change is on its way to your repo."; Saved in this
+  browser, "Your app is kept in this browser's storage. Sign in to save it in your own repo.";
+  Unable (not the network), "Your last change is not saved yet. Keep working; the mark stays
+  until a save goes through."; Changed elsewhere, "Reload to work on the repo's copy, or
+  Overwrite to save this session's copy over it."; a Reload that finds nothing, "This app is
+  no longer in your repo." The network case uses mockup 11's words.
+- Save to PDS's note for a person not signed in: "Needs a sign-in to save to your repo." The
+  handle's menu is labeled "Account", Sign out its one entry. Below 1024px the way back is the
+  arrow alone, still named "Dashboard"; the handle is cut at 9rem.
+- The popover sits outside the header, so it can be reached while a card is open; "Changed
+  elsewhere" opens it with the focus in it. An app opened behind a card starts saving only
+  when the builder comes forward. The browser copy is also written as the page closes.
+- At every signed-in page load an app still in the browser is moved to the repo, so a move
+  that failed at sign-in is tried again; the browser copy stays until it succeeds.
+- Which sign-in client started a sign-in is kept under `appspec-wizard:sign-in-client` until
+  sign-out (the fix in entry 33).
+- The shelf: the thumbnail is a plain miniature, three columns of small name boxes (data
+  types, components, pages, four each at most), not the map drawn small. "Last saved just
+  now / N minutes ago / N hours ago / yesterday / on November 3" (with the year when not this
+  one). An unfinished app: "not finished · N thing(s) left", the incomplete list's count, or
+  "not finished · the wizard has questions left"; mockup 13's "it can go on your page once it
+  is built" and "Continue in builder". The shelf sits right under the header, mockup 13's
+  "Not on your dashboard" as its heading. One full-width column below 1024px. Escape on the
+  delete confirm is Keep; Enter deletes once the name matches.
