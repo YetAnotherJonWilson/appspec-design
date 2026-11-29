@@ -222,3 +222,26 @@ engine.
   the wizard: reproduced on a bare page.
 - The views lane lists pages in the order they were made, so a detail page made early can
   come before Home.
+
+## 15. Inlay components on T12, 2026-11-28
+
+- The composite's definition travels in the T12 answer as a list of slots, each taking one
+  component, an ordered list of components, or a value. The engine keeps it in its session,
+  not in the document, and checks slot names against it.
+- How a published Inlay record declares its slots is my reading, not a ruling: each prop the
+  template binds, other than the view prop, is a slot. Real Inlay declares props in a lexicon
+  at the component's name, which is not fetched yet.
+- Cards: "An Inlay component" on the realization card; "Which Inlay component should show
+  “X”?" with "Made to show <nsid>" first and "Others" behind "Show incompatible"; the slots
+  card in scenario B's words; the confirm says when a pick does not claim to show the type.
+- None of today's 20 published components has a slot, so the slots card is tested by unit
+  tests only.
+
+## Stage 1 status, 2026-11-28
+
+Every question has a card, and two whole apps (a grocery list, a recipe box that adopts a
+published type and reads from the network) walk from the first question to the finished card
+by keys alone in three browsers. Checks: 867 unit tests, 273 browser tests.
+
+Seen in screenshots, for later: a data type's field and read lines sit outside its box on the
+map; an open card can cover the components column.
