@@ -1119,7 +1119,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
 - **Trigger:** a view's requirements exist with no components formed yet (or a `do-ui` input requirement
   and a `read` requirement coexist and have not been grouped).
 - **Default:** **one component per requirement.** Most requirements map to their own component; T15 is
-  silent and just creates them.
+  silent and just creates them, except in the cases below that ask.
 - **The interesting case — a `do-ui` input that feeds a `read`:** T15 surfaces the **one-vs-two**
   choice, with a default set by the **consumer-cardinality criterion**:
   - **One integrated component (the default when** the input's value has a **single consumer** and the
@@ -1155,6 +1155,24 @@ It runs after a view's requirements are defined and before T12 realizes each com
   name rule"), with the names of the app's other components. A name already in use is refused,
   and the sentence shows under the box: "Another component is already called “<name>”. Choose a
   different name."
+- **Requirements on the same data type (ruled by the user, 2026-11-29):** when components are
+  formed and two or more of the requirements being formed use the same data type, one question
+  asks whether they share one component or get one each. It is asked once, at the first of
+  them in the order the answers were entered, and names them all: "Should “add an item” and
+  “check an item” share one component?" (three or more: "“a”, “b” and “c”"); title "Forming
+  components", counter "One or two" ("One or three", …); "Both use Item, so they can be one
+  piece or two." The choices: **"One each"** (the default, listed first) / "each gets its own
+  piece; they can sit on the same page", and "One component for both" ("for all three") /
+  "they show as one piece, and you choose its look once". One component: one group binding all
+  of them (the copy rule unions their type and read edges), named from a read's words when one
+  of them is a read, otherwise from the shared data type's name; the others' T15s go stale, and
+  T12 asks once, its full menu open (a checklist among them when the type has a text field and
+  a yes-or-no or choice field). One each: the first is formed alone, as in the common case; a
+  data type a component already binds is not asked about again, so the rest are formed
+  silently. Recognized from the document's shape: the requirements not yet in a component that
+  use one of this requirement's data types no component binds yet. Left out, keeping their own
+  cards: the halves of an input-and-read pair, and a change to saved records with a read of its
+  type from an earlier answer (the late-arrival card's lifecycle join asks about it).
 - **Fan-out (DQ-64, 2026-08-20):** a requirement may appear in **more than one** group when
   the groups carry distinct type subsets — one intent, several per-type components (#8's
   r3: five add-forms, one per dated type). A fanned-out requirement's subsets must
