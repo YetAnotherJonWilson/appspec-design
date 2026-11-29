@@ -192,3 +192,20 @@ engine.
   not on any page yet.", "Nothing leads to this page yet."
 - Firefox: an accessibility query on the lane after the finished card closes crashed the next
   scan. The test works around it, but whether a real screen reader could hit it is unknown.
+
+## 13. Adopting a published type (T6's network choice), 2026-11-28
+
+- Back in T6 as "Something already out on the network", "find a published kind and use it".
+- Two wide cards beside Data: the search (ui-09 C's words: "Find the published type.",
+  Search / Browse popular / "Or type its address directly"), then a preview with the type's
+  numbers, a table of its fields, and its name in this app pre-filled, "Adopt this type".
+- Counters "Find it · 2 of 3" and "Adopt it · 3 of 3" after a first card counted "Saved
+  information"; the mix may want a look.
+- The proposed name is the address's last segment as is ("recipe", "listItem"), not
+  capitalized; the mockup shows "Profile".
+- Failures show in the card with a sentence and Retry: "Couldn't reach the lexicon index",
+  "Couldn't reach the statistics service", "Couldn't get this type's fields".
+- Field kinds in the preview in plain words; a field with no matching kind shows as "not
+  usable here (<lexicon type>)".
+- Lexicon Garden's suggestions carry no description or numbers unless LexiStats lists the
+  type too, so most search rows show only an address.
