@@ -417,3 +417,24 @@ cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`
   own order, which can differ.
 - One Firefox scan (list → manual → list → Continue in dialog) crashes the page every time,
   even alone; skipped in Firefox only. Not the usual pattern; worth a look in integration.
+
+## 23. Adding by hand and layout editing (task F), 2026-11-28
+
+- The add forms for a data type and a component carry a "For" dropdown naming a requirement;
+  a component takes that requirement's data with it. Without it, nothing built by hand could
+  be complete, since no hand-drawn data link is accepted. "no requirement yet" when none.
+- Adding a data type does not ask several-or-one (T7); it's set on the type's form.
+- The add forms always show in manual. Enter on a tile picks it up (ui-29); Space selects it.
+- Moves: a component moved out of a full-width row takes the row with it; out of a row with
+  columns, its slot stays empty. A component added to a page lands where dropped at the shown
+  size, and in a new bottom row at sizes outside the lock band. The slot × takes the slot's
+  components off the page at every size.
+- The engine now tidies layouts after a question writes the document; combining two
+  components puts the group in the earlier one's place.
+- Out-of-loop controls (gap 13): "Tell the wizard something new", "Ask the wizard again" with
+  "About" (more fields for a type / what a read shows), "Combine with…", "Combine two
+  components", "Combine". Also "Add data type", "Add component", "For", "Drop it on a marked
+  place.", the lock band's edge names and "Locked: …" (`wizard:src/ui/layout/words.ts`,
+  `wizard:src/ui/adding-words.ts`).
+- Not built: editing column widths (nothing draws a control). Taps and mouse drag work but
+  only keys are tested.
