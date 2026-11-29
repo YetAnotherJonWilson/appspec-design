@@ -512,12 +512,27 @@ cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`
   side effect of finishing one answer's questions before another's. Fixed to ask in the order
   entered.
 
+## 29. The shared-component card, 2026-11-29
+
+- Built per entry 28. Asked at the first of two or more requirements, not yet in a component,
+  that use a data type no component binds yet. Not asked for an input-and-read pair, nor for
+  a change to saved records after a read of its type exists (the late-arrival card asks
+  that).
+- Words (mine): title "Forming components", counter "One or two"; "Should “add an item” and
+  “check an item” share one component?"; "Both use Item, so they can be one piece or two.";
+  "One each" (first, the default) / "each gets its own piece; they can sit on the same page";
+  "One component for both" / "they show as one piece, and you choose its look once". Three or
+  more: "“a”, “b” and “c”", "All three use Item", "for all three".
+- A shared component is named from a read's words if one is a read, otherwise the data
+  type's name. T12 offers its full menu; a checklist can bind "add an item" and "check an
+  item". Whether a checklist draws an add row is left to the generator.
+
 ## Stage 2 status, 2026-11-29
 
 Every stage-2 piece is built: Back, Skip and pause; the header, menu and notices; changing
 and deleting; adding by hand and layout editing; the incomplete list and the Before
 generating card; Edit as text; export and open a file; the phone layout. Five whole-app walks
-cross the pieces in three browsers. Checks: 1121 unit tests, 642 browser tests.
+cross the pieces in three browsers. Checks: 1131 unit tests, 660 browser tests.
 
 Rough edges left: a component whose data type was deleted can't be re-pointed by hand, only
 deleted; a data type added by hand isn't asked several-or-one (set on its form); after a
