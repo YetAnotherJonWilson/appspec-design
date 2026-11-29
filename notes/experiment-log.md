@@ -457,3 +457,21 @@ cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`
   Reproduced on a bare page; the skip stays with that evidence.
 - Owed to `schema/v0.md` § Validity: lists are lists; the newer-appspec record; the gone-field
   line widened to every slot that names a field.
+
+## 25. The phone layout (task P), 2026-11-28
+
+- Below 1024px the workspace is an accordion of three panels, Answers, Requirements and App
+  diagram, one open at a time as in the old builder, each head showing its count. A card opens
+  its panel and sits at its top, full width, with no pointer; the two opening questions and
+  the finished card sit above the accordion. While a card is open the other heads are out of
+  reach, so answers and requirements can't be looked at then.
+- The diagram stacks: data containers side by side, tiles three to a row, previews at the
+  panel's width (not scaled pictures), trace lines hidden; the view toggle starts at mobile.
+- ui-26 phone B: tapping a slot shows its × and "+ row". The item × stays always shown on a
+  touch screen (task E's choice); ui-26 rules only the slot's buttons.
+- Undrawn looks: the header stays on top with ☰ fixed top-right and the workflow pill
+  wrapping; Generate is a full-width bar along the bottom; banners put their button under the
+  sentence; hover text shows in a strip above Generate; the data type form opens under its
+  type with the page scrolling (no inner scroll box); the incomplete list and text panel are
+  unchanged (they already fit); a tapped slot gets an accent border.
+- Not built: § 7 item 19's folding of the text column into a rail above 1024px.
