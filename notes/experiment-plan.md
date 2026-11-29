@@ -50,3 +50,37 @@ has a front door.
   client file. See `../atproto-app-builder/src/config/environment.ts`, its
   `.specs/done/scoped-atproto-permissions.md` and `.specs/active/atcute-oauth-spike.md`, and
   ui-spec § 3 item 9. If sign-in still fails after those, ask the user.
+
+## Where things stand and how to resume (updated 2026-11-28)
+
+Stage 1 is done and awaiting the user's look (`notes/experiment-log.md`, "Stage 1 status").
+Next: stage 2, after the user says go.
+
+The working method that worked in stage 1:
+- `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;
+  `notes/stage1-brief.md` is the brief every parallel agent read first. Write a stage-2
+  inventory and brief the same way before fanning out.
+- One general-purpose agent per piece, each in its own worktree under
+  `../worktrees/deploy-<id>` on branch `stage<N>/<id>` (make it with `git worktree add`, then
+  symlink `node_modules` from `../appspec-wizard-deploy`). Agents commit on their branch; I
+  merge into main of `../appspec-wizard-deploy`, then remove the worktree.
+- After parallel pieces, one integration agent merges and reconciles overlaps, and adds
+  whole-app browser walks.
+- Every design call and every word chosen for an undrawn card goes in `notes/experiment-log.md`
+  (next entry: 16). Commit both repos freely; no remotes exist.
+- Checks: `npm run typecheck`, `npx vitest run`, `npx playwright test` (three browsers,
+  about 3 minutes), `npm run check:imports`. Saved states for tests: `npm run states` from
+  `e2e/states/*.answers.json`; `openAt(page, name)` in tests.
+- Firefox page crashes in tests after an axe scan are the test tools, not the wizard (entry
+  14). Wait inside the page with `waitForFunction` after steps that fetch.
+- To look at the UI myself: headless Chromium screenshots of saved states (hand the state to
+  the page as `window.__wizardStartFrom` before load).
+
+Stage 2's list (ui-spec § 5 item 6 point 1): Back, Skip for now and pause; changing and
+deleting; the manual workflow (incl. layout editing, entry 1's tree); the incomplete list;
+"Edit as text"; export and open a file; the phone layout; errors and notices (incl. the
+failure strip for refused answers). Engine catch-up ahead of it per § 5 item 10: the document
+door, deletion and the forgetting rule (§ 3 item 3); the saved record's shape and version
+(§ 3 item 5) before export. Carry-over fixes from stage 1: data type lines spill outside
+their box on the map; an open card can cover the components column; Back across questions;
+T15's join and wire choices; an existing page as a detail page.
