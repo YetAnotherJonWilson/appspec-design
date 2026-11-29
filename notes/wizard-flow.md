@@ -83,7 +83,10 @@ sixth — across chains), whatever else is pending:
   the chain source — DQ-50's own definition), so the no-longer-deferred T15 cannot
   dispatch ahead of the new intent's first follow-up. The DQ-61 chain-drain re-offer
   (2026-08-17) is a pending T2 for this invariant's purposes — wizard-led intake holds
-  grouping back through the same rule, no new machinery.
+  grouping back through the same rule, no new machinery. Closing intake (the "that's everything" exit, or a
+  skipped T2) leaves no chain on the floor, so the grouping questions held back here, and
+  what each brings, are asked oldest answer first: questions about things come in the order
+  the things were entered (ruled by the user, `notes/experiment-log.md` entry 28).
 - **T10 waits while any T20 is pending** (DQ-66, decisions.md 2026-08-27 — placement before
   navigation): the wizard never proposes a menu before the pages it would link exist. The
   placement pass mints top-level pages one answer at a time, so mid-pass the "two or more
