@@ -85,3 +85,8 @@ The working method (stages 1 and 2):
   `.claude/settings.local.json` match; tell every agent the same.
 - Run browser tests with `--workers=2` or `3` and a `UI_TEST_PORT` of its own per worktree
   when several agents test at once; the machine loads up and Firefox pages crash.
+- Test rules for agents (the user, 2026-11-29): while working, typecheck, unit tests and the
+  agent's own browser tests in Chromium; before handing back, the whole browser suite once in
+  Chromium only. The three-browser suite runs once per batch of merges, on main, by me or the
+  integration agent. No loops that wait on other agents' test runs; each has its own port.
+  Tell every agent this in its brief.

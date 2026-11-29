@@ -60,9 +60,11 @@ saying so in your report.
   suite green; don't touch the engine unless your task says so.
 - Tests: unit tests for logic (vitest); browser tests start from a saved state or the root,
   with the fake repo, operate by keys alone, scan with axe at each state, and run at both
-  widths. Chromium while you work, all three browsers once at the end, with
-  `UI_TEST_PORT` set to your task's port and `--workers=3`.
-- Done when `npm run typecheck`, `npx vitest run`, `npx playwright test` and
+  widths. While you work, run only your own browser tests, in Chromium. Before reporting,
+  run the whole suite once in Chromium only (`--project=chromium --workers=3`, with
+  `UI_TEST_PORT` set to your task's port). Never Firefox or WebKit; never a loop that waits
+  on other test runs.
+- Done when `npm run typecheck`, `npx vitest run`, the Chromium browser suite and
   `npm run check:imports` all pass.
 
 ## Report (under 40 lines)
