@@ -355,3 +355,22 @@ cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`
   (gap 12). Generate stays fixed in the bottom-right corner as ui-04 draws it.
 - A question that ran silent and is refused has no card, so its refusal shows as the error
   banner.
+
+## 20. Changing and deleting (task E), 2026-11-28
+
+- Selecting works whenever no card is open (paused or manual): a click or Enter selects an
+  answer, requirement, data type, tile or page tab, lights what it came from and what came
+  from it, and draws trace lines; Esc clears.
+- A selected answer or requirement shows "Change"; a component "Rename" and "Change its look"
+  (T12's realization card again); a page "Rename". Form labels "Answer", "Requirement",
+  "Kind", "Name"; buttons "Save", "Cancel"; an empty box turns Save off with no sentence.
+- The kind dropdown uses the pieces card's three ruled phrases, plus mine for the write kind:
+  "the person does it, and it is saved".
+- The data type form follows ui-30 without the Private switch. Save asks the engine first:
+  "Save anyway" / "Go back" when a list is sorted by a removed field.
+- The × on every item but the first answer, one × at the shown page tab's corner; its confirm
+  sits under the item, Keep focused.
+- After a change in the paused dialog, the kept card is dropped: Resume shows whatever the
+  engine asks next.
+- Left for later: the ×, hover text and form at phone width; a × on the rows inside the page
+  preview; a link field reopens as "Text", as T9 stores it.
