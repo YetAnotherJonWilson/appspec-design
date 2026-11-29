@@ -118,3 +118,58 @@ A test hands the page a saved engine snapshot before it loads, and the page resu
 opening a saved file will use (stage 2), so the only test-specific piece is the handing-over
 in the test helper. States are made by `npm run states` from answer lists, through the real
 engine.
+
+## 9. Data type cards (T7, T8, T9 and follow-ups, T14, T17, T18), 2026-11-28
+
+- Titles: "A new data type" (T7, T8), "Adding a field to <type>" (T9 and follow-ups),
+  "Working together on records", "Where records come from", "Reviewing changed records".
+- T7: "Is this a thing the app keeps several of, or just one?" — "Several" / "Just one".
+  T8: "What is one of these called?", line "Name", the name-in-use sentence under it.
+- T9 counters name the step, not "1 of 4", since the number of cards depends on the kind.
+  "No more fields" shows once the type has a field.
+- T9-enum: "What values can “<field>” take?"; the removal-value card only when the type is
+  worked on together, with a dashed "None of them".
+- T9-media: "Uploaded into the app" / "A link to it"; file kinds and size limit not asked.
+- T9-object: one card, a row per sub-field (name, kind, required). A sub-field cannot yet be
+  one of a fixed set of values.
+- T14: "Yes, they work on the same ones" / "No, each person's stay separate".
+- T17: "The person adds them" / "Copied in from an outside source" / "Made by a generator" /
+  "Picked from other people's", then up to five follow-up cards.
+- T18: the flow's two descriptions pre-filled, then five names pre-filled.
+- The map: "App user's repo (PDS)" always drawn and holding every type the app writes; a type
+  only read sits in "Network (<authority>)". Type card lines "record · N fields" (counting
+  the wizard's own id), "<nsid> · read only" or "· published"; warning lines "working together:
+  not chosen yet", "where records come from: not chosen yet".
+
+## 10. Component cards (T15, T12, T11) and the map's components and arrows, 2026-11-28
+
+- T15 silent: one component per requirement, named with the requirement's words, first letter
+  capitalized, " 2" added on a clash. Its one card, "Forming components": "Is “X” part of “Y”,
+  or a piece of its own?" — "One component" / "Two linked components".
+- T12: scenario B's tiles, then "Written content" (only with no saved data) and a dashed
+  "Something not covered yet". Every pick ends on a fit check, "That fits" / "Change it".
+  Checklist, merged list, written content and open component each get their own card.
+- T11, "Connecting components": "When someone selects an item in “X”, what happens?" —
+  "Open a page for the item" (named "<Type> details") / "Nothing"; and "When someone sets
+  “X”, which component does it change?"
+- Tile pictures for the kinds ui-04 did not draw: checklist, detail, table, menu, text,
+  forward/back, direct, written content, open (dashed box), no look yet (dashed frame).
+- Arrows: a write is labeled "write", matching the requirement lines (ui-04 says "create");
+  a read "list" or "get".
+- Not yet: the lexicon field pick (the run cannot reach the fetched lexicon), T15's join and
+  wire choices, a component's own inputs, picking an existing page as the detail page.
+
+## 11. Read cards (T13, T16), 2026-11-28
+
+- Counters name the step (Who answers, What it returns, Inputs, Sort, Counts, Scope, Follow,
+  Name, Worked out from …). The last card's button is "Done".
+- Scope generalizes scenario A: "Keep only records that match one of this person's own
+  collections?" with generated rows.
+- Sort lists date fields first, so the default is newest first.
+- On the map a read is a line on its type's card, "read by “<requirement>” · from everyone on
+  the network" (or an outside service, a set of people, worked out). A type only read sits in
+  "Gathered from the network" or a box named for the outside service.
+- The engine keeps which reads are worked out from other data in its session, needed to tell
+  them from network reads.
+- Not yet: a contract served by a published service, a scope on an outside service's read,
+  several changes in one revisit.
