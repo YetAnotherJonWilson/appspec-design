@@ -394,3 +394,26 @@ cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`
 - Owed to the engine: a document whose lists are not lists passes the check and crashes the
   opening (caught as "damaged" for now); `appspec: "1"` gets the check's sentence, not a
   "newer version" one.
+
+## 22. The incomplete list, T19's card and Edit as text (task G), 2026-11-28
+
+- The list follows ui-02; "Continue in dialog workflow" arms the generation gate. "go to it"
+  and T19's "Fix it by hand" select the item (a data type opens its form). Marks cover every
+  case in the list; a read or method is marked on its type's card, a page on its tab.
+- Generate shows "N things still incomplete" beside it ("1 thing still incomplete"), with
+  ui-02's title on the dimmed button. A group "The app" holds records about the whole app.
+- T19: one card per gate item, beside it, title "Before generating", counter "N left", the
+  list's sentence plus "What should happen?". Rows, Remove always last: "Build it", "It’s
+  already covered", "Place it on a page", "Link it from the menu", "Remove the page", "Fix it
+  by hand", "Decide now", "Leave it as a note", "Stop using that field", "Remove what is
+  gone", "Remove it", each with a second line (`wizard:src/templates/incomplete-words.ts`).
+- Edit as text: "Your app’s AppSpec document. Change it here and apply it as a whole.";
+  beside Apply, "Apply replaces your app with this text. Change it only if you are sure what
+  each change will do."; not JSON: "This text isn’t JSON, so it can’t be applied; look for a
+  missing comma, quote or bracket."; refused: "The wizard couldn’t apply this text" /
+  "Nothing has changed in your app. Correct the text and apply it again.", each reason with
+  its path.
+- ui-02's hint says the dialog "picks up at the first of these"; it picks up in the engine's
+  own order, which can differ.
+- One Firefox scan (list → manual → list → Continue in dialog) crashes the page every time,
+  even alone; skipped in Firefox only. Not the usual pattern; worth a look in integration.
