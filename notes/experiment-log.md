@@ -489,12 +489,24 @@ cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`
 - An id that left the document in this session is never made again (`retiredIds` in the
   session, saved only when not empty). An id the person types can still reuse a deleted one.
 
+## 27. Two fixes after the user's first look, 2026-11-29
+
+- Found by the user: skipping the first "one thing" card left an empty screen with no way
+  back. Now, whenever the dialog has no question left and the app isn't finished, the builder
+  pauses (Resume in the header) and opens the incomplete list. The empty app's record keeps
+  its ruled sentence (schema/v0.md: "The app has no answers yet."); its fix line is mine:
+  "Tell the wizard one thing a person should be able to do in it.", and its "go to it →"
+  brings back the "one thing" card. "Continue in dialog workflow" does the same when the
+  Generate check has nothing to ask. Resume opens the card, or the list again.
+- Found by the user: "about a item". Every card that puts "a" before a name now picks "a" or
+  "an" by the name's first sound (`wizard:src/engine/names.ts`, `article`).
+
 ## Stage 2 status, 2026-11-29
 
 Every stage-2 piece is built: Back, Skip and pause; the header, menu and notices; changing
 and deleting; adding by hand and layout editing; the incomplete list and the Before
 generating card; Edit as text; export and open a file; the phone layout. Five whole-app walks
-cross the pieces in three browsers. Checks: 1106 unit tests, 624 browser tests.
+cross the pieces in three browsers. Checks: 1121 unit tests, 642 browser tests.
 
 Rough edges left: a component whose data type was deleted can't be re-pointed by hand, only
 deleted; a data type added by hand isn't asked several-or-one (set on its form); after a
