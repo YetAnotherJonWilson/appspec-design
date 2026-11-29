@@ -245,3 +245,42 @@ by keys alone in three browsers. Checks: 867 unit tests, 273 browser tests.
 
 Seen in screenshots, for later: a data type's field and read lines sit outside its box on the
 map; an open card can cover the components column.
+
+## 16. Stage 2's open calls, 2026-11-28
+
+Taken from `notes/stage2-inventory.md` part 4 (c), gap numbers in brackets.
+
+- Opening a file [1]. Export stays the document alone (§ 1 item 9). When a file is opened,
+  the engine reads what the document already settles as answered: a type with no origin was
+  added by hand, a requirement with no data took "Nothing else", a read with no set reads only
+  the person's own records, a page with no menu declined one. Only real holes come back as
+  questions, so a finished file opens finished. Passed over: putting the session record in the
+  export (breaks the ruling), or asking everything again (a finished file would open full of
+  questions).
+- Layout trees [2]. Entry 1's rule stays: each size's tree holds every component of the view
+  once. With the lock off, a person moves and resizes within one size; adding or removing a
+  component always changes all three sizes. Passed over: letting a size leave a component
+  out (a hidden-at-this-size rule nobody has ruled).
+- Adding by hand [3]. Requirement: a sentence and the kind dropdown from the pieces card
+  (scenario I); the engine records a hand-made answer holding the same sentence, so the
+  answer link stays. Component: a name, then T12's realization card. Data type: T8's name card,
+  then T9's field cards. Page: a name only.
+- Editing a component or page [4]: rename in place, the same inline form as a requirement's
+  text; a component's look by opening T12's realization card again.
+- Fix lines [5]: one per incomplete record, in the voice of ui-02's five; T19's card words are
+  the worker's, logged.
+- Skip on T1 [6]: not refused by the engine. The ruling names three questions; T1's card
+  simply shows no Skip.
+- Back [7] steps over a question that ran silent; it was never on screen.
+- Header [8]: "Untitled app" until T1's name; the ☰ menu holds Export, Open a file, Edit as
+  text and the workflow switch. Before stage 4, Generate opens the incomplete list when
+  anything is incomplete, and otherwise downloads the AppSpec with the line "Making app files
+  comes in a later version."
+- Edit as text [9]: a panel over the map with the document's JSON and an Apply button; Apply
+  goes through the engine's door. Text that is not JSON shows one sentence under the box and
+  Apply stays off.
+- Version [10]: a field of the saved record, `version: 1`. The document's `appspec` stays the
+  schema's own number.
+- Private switch [11]: left off the data type's form until the schema has a field for it.
+- Gaps 12 to 16 (file name, replace sentence, out-of-loop controls, Retry on a refused answer,
+  phone width of the form, modal and panel, T15 and T11 words): the worker chooses, logged.
