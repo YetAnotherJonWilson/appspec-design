@@ -546,3 +546,34 @@ deleted; a data type added by hand isn't asked several-or-one (set on its form);
 requirement is deleted, its answer's questions come back only after the page-naming
 question; § 7 item 19's text-column rail above 1024px isn't built; column widths can't be
 edited; touch dragging is untested.
+
+## 31. Stage 3's open calls, 2026-11-29
+
+- The working app's record type: `com.thelexfiles.appwizard.app`, beside the old builder's
+  `com.thelexfiles.appwizard.project` under the same name holder, so the old builder's records
+  stay apart (§ 3 item 5: the new builder reads none of them). The arrangement record
+  (stage 5) will be `com.thelexfiles.appwizard.page`; the narrow sign-in scope names both now
+  (§ 3 item 5: "the sign-in scope names both"), so stage 5 asks no new permission. The record
+  key is the server's (`createRecord`), as the old builder had it. Passed over: a name under
+  `starting.place`, which the user does not hold.
+- The lexicon file for the record goes in the wizard repo, `lexicons/`, the record holding
+  `version`, `document` and `bookkeeping` as unknown objects, plus `createdAt` and
+  `updatedAt` for the shelf's "Last saved". Publishing it is done with the user at hosting.
+- The OAuth library: the carried `@atproto/oauth-client-browser` and `@atproto/api`, as § 2
+  item 1 rules ("carry the code"). Passed over: the atcute spike's smaller library, unbuilt.
+- Dev server pinned at `127.0.0.1:8080` so the loopback sign-in returns to the same origin;
+  the browser tests keep their own port on `localhost`, since they never sign in for real.
+- Sign-in and the repo sit behind two small interfaces, `Auth` and `Repo` (in
+  `wizard:src/net/`), each with a real version and an in-memory fake. The browser tests
+  install the fake before load. Passed over: intercepting the PDS's HTTP in tests, which
+  would mean faking the OAuth dance too.
+- The save waits 1.5 seconds after the last change, the old builder's figure.
+- No tour yet (stage six): the landing is the opening card over a plain muted backdrop, the
+  header showing the tool's name, "AppSpec wizard" (mockup 08's header), and Sign in.
+- The dashboard is the shelf alone: § 7 item 1 point 5 opens a dashboard with nothing able to
+  run already arranging, and nothing runs before stage 4. No panes, no library entry, no
+  Arrange button. The page door lands there too.
+- The sign-in card reached from the fine print or the header, where neither door gave a
+  heading: the page door's words, "Sign in to build your page." / "Your page lives in your own
+  repo, so it starts with a sign-in.", since it lands on the dashboard as that door does, and
+  its bottom row ← (back to where it came from) and Sign in.
