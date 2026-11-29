@@ -501,6 +501,17 @@ cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`
 - Found by the user: "about a item". Every card that puts "a" before a name now picks "a" or
   "an" by the name's first sound (`wizard:src/engine/names.ts`, `article`).
 
+## 28. One component or one each (ruled by the user), 2026-11-29
+
+- Found by the user: "add an item" and "check an item" on the same data type each got their
+  own component with no question, which was confusing. Ruled by the user: when components are
+  formed and two or more of the requirements being formed use the same data type, the wizard
+  asks once whether they share one component or get one each. One each stays the default.
+  The input-drives-a-list question and the late-arrival question keep their own cards.
+- Also found: component questions came in reverse of the order the answers were entered, a
+  side effect of finishing one answer's questions before another's. Fixed to ask in the order
+  entered.
+
 ## Stage 2 status, 2026-11-29
 
 Every stage-2 piece is built: Back, Skip and pause; the header, menu and notices; changing
