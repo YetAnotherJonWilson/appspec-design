@@ -549,13 +549,13 @@ edited; touch dragging is untested.
 
 ## 31. Stage 3's open calls, 2026-11-29
 
-- The working app's record type: `com.thelexfiles.appwizard.app`, beside the old builder's
-  `com.thelexfiles.appwizard.project` under the same name holder, so the old builder's records
-  stay apart (§ 3 item 5: the new builder reads none of them). The arrangement record
-  (stage 5) will be `com.thelexfiles.appwizard.page`; the narrow sign-in scope names both now
-  (§ 3 item 5: "the sign-in scope names both"), so stage 5 asks no new permission. The record
-  key is the server's (`createRecord`), as the old builder had it. Passed over: a name under
-  `starting.place`, which the user does not hold.
+- The working app's record type: `place.starting.app`, under the wizard's own domain,
+  `starting.place` (named by the user, 2026-11-29), so the old builder's records
+  (`com.thelexfiles.appwizard.project`) stay apart (§ 3 item 5: the new builder reads none of
+  them). The arrangement record (stage 5) will be `place.starting.page`; the narrow sign-in
+  scope names both now (§ 3 item 5: "the sign-in scope names both"), so stage 5 asks no new
+  permission. The record key is the server's (`createRecord`), as the old builder had it.
+  Passed over: a `place.starting.wizard.` prefix, longer for nothing.
 - The lexicon file for the record goes in the wizard repo, `lexicons/`, the record holding
   `version`, `document` and `bookkeeping` as unknown objects, plus `createdAt` and
   `updatedAt` for the shelf's "Last saved". Publishing it is done with the user at hosting.
