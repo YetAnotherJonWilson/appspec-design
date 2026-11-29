@@ -13,16 +13,17 @@ public repo until it is deliberately promoted.
 _Updated 2026-11-28._
 
 **Next action:** settle the second path step's cards one at a time, words, choices and a
-drawing in `mockups/ui-09-question-cards.html`. Next: attaching a data type (T6), not yet
-drawn, where how Skip for now reaches the engine comes up. The list, what is done, and the
-three engine gaps to rule after it: `notes/roadmap.md` § C4, *The second path step's cards*. Beside this: the view's layout tree (roadmap C9, C10), before the path reaches
-the views question; the generator spec (roadmap C12), item 2 next. The flow doc and schema lag
+drawing in `mockups/ui-09-question-cards.html`. Next: several or one (T7), not yet drawn. The
+list, what is done, and the three engine gaps to rule after it: `notes/roadmap.md` § C4, *The
+second path step's cards*. Open with the user: draft the shared-skip engine task now (it needs
+no later card), or keep it with the step's other engine tasks (roadmap C4, *One skip for every
+card*). Beside this: the view's layout tree (roadmap C9, C10), before the path reaches the
+views question; the generator spec (roadmap C12), item 2 next. The flow doc and schema lag
 § 3's rulings by design (roadmap C4).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. Before the repo
 goes public, due now (2026-11-28): a secret scan of its history. The user approves each commit
-message, then commits; task agents commit on their branch. Uncommitted: the two wording cards'
-rulings (decisions 2026-11-27, thirteenth and fourteenth) and this wrap-up.
+message, then commits; task agents commit on their branch. Uncommitted: this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

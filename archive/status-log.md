@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-28 — the attach card ruled; one skip for every card
+
+The attach-a-data-type card (T6) was drawn as scenario K of `ui-09` and ruled as drawn
+(decisions 2026-11-28): "What saved information does … involve?", asked again with Nothing else
+first and a type already attached greyed; scenario C step 1 reworded to match. Then how Skip
+for now reaches the engine (second entry): one skip, the same from every card, a step of its
+own that writes nothing, marks the question asked and queues what the template names; T6's
+skip choice retired; T0 and T9-external-id keep accepting an empty answer. Third entry: the
+engine refuses a skip on the three questions whose cards offer none. `notes/wizard-flow.md`
+carries all three; the engine's side is owed to the step's tasks. Appendix B: `ui-09` rows
+updated.
+
 ### 2026-11-28 (after midnight) — the two wording cards ruled
 
 The roadmap's card list called the action card (scenario D of `ui-09`) next, though it was
