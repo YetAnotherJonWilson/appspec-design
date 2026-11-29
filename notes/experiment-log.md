@@ -209,3 +209,16 @@ engine.
   usable here (<lexicon type>)".
 - Lexicon Garden's suggestions carry no description or numbers unless LexiStats lists the
   type too, so most search rows show only an address.
+
+## 14. Integration: the detail page and the field pick, 2026-11-28
+
+- A detail page made by "Open a page for the item" gets a detail component for the item's
+  type, named as the page, made and placed without asking. Nothing ruled what the page holds;
+  the flow and decisions.md (2026-05-27) call it the type's detail view.
+- An adopted type's published definition is kept in the engine's session when it is adopted,
+  so T12 can ask which of its fields a component uses: a card "Its fields", one field at a
+  time, then "No more fields". The words are mine.
+- Firefox page crashes seen in tests are the test tools (Playwright's Firefox with axe), not
+  the wizard: reproduced on a bare page.
+- The views lane lists pages in the order they were made, so a detail page made early can
+  come before Home.
