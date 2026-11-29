@@ -53,8 +53,9 @@ has a front door.
 
 ## Where things stand and how to resume (updated 2026-11-29)
 
-Stages 1 and 2 are done; stage 2 awaits the user's look (`notes/experiment-log.md`, "Stage 2
-status"). Next: stage 3 (sign-in, saving and the landing), after the user says go.
+Stages 1 and 2 are done and the user has tried stage 2; the fixes from that look are in
+(`notes/experiment-log.md` entries 27 to 30). Next: stage 3 (sign-in, saving and the
+landing), starting with a stage-3 inventory and brief, when the user says go.
 
 The working method (stages 1 and 2):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;
