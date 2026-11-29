@@ -90,3 +90,31 @@ Back, "Change something" and Generate join it in the stages that build what they
   becomes text; links to other records, lists of plain strings, unions, nested objects and
   bytes are left unmapped and listed. Primitive Inlay components are left out of the list, as
   the old picker did.
+
+## 7. Words and looks chosen in the T0–T6 cards, 2026-11-28
+
+- T4's card: title "Wording a requirement", counter "Verb and object".
+- The whose-records card: counter "Whose records", prompt "Whose records does “<requirement>”
+  show?"; its choices are ui-09 scenario A step 1's.
+- T6 leaves "Something already out on the network" out until its search card is built. With
+  no data types yet, "Something new" stands alone with no "Or" header.
+- A data type's second line on T6: "record · N fields", or "<nsid> · published".
+- Requirement lines: write, read, show, and "use" for something done on the screen; "from
+  answers 1 and 3" when several answers lead to one requirement. Answer lines: ui-04's two,
+  plus "answer · kept as a note".
+- The pieces card: the box refills with the sentence after each Add; an added piece cannot be
+  removed yet; after Both, the kind list puts "it shows saved information" first, following the
+  ruling's words where the mockup draws the reverse.
+- A way out on its own is a dashed row you pick, then Next, as in a list.
+- Back shows from a run's second card; a refused answer leaves the card as it was, with no
+  message, until the failure strip (stage 2).
+- Replay 09's answer that only linked to an existing requirement is now refused, as the
+  break-down rule says; its script keeps that answer as a note instead.
+
+## 8. Tests start from a saved state handed to the page, 2026-11-28
+
+A test hands the page a saved engine snapshot before it loads, and the page resumes from it.
+§ 5 item 8 asks for saved states and § 5 item 9 forbids a test mode. The resume is the one
+opening a saved file will use (stage 2), so the only test-specific piece is the handing-over
+in the test helper. States are made by `npm run states` from answer lists, through the real
+engine.
