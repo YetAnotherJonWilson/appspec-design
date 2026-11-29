@@ -1,0 +1,47 @@
+# Experiment: finish the wizard to deployable
+
+Started 2026-11-28. Two clones with no remotes: `../appspec-wizard-deploy` (the code) and
+`../appspec-design-deploy` (this repo, the plans). I run both, make commits, and make the
+design calls the spec leaves open.
+
+## Goal
+
+A wizard hosted on Cloudflare, the same platform as today's app builder. A person signs in
+with their atproto account, describes an app start to finish, and it saves to their own
+storage. They end on the finished card and can download the AppSpec.
+
+Stretch goals, in order:
+1. Generate: the finished AppSpec becomes app files to download, then a deployed app at
+   `/apps/{handle}/{app}` on the wizard's own address, as § 7 item 5 already rules. That
+   address settles hosting: the generated apps go on Cloudflare too, not Vercel.
+2. The personal page (§ 7 and its mockups).
+
+## Order
+
+This follows ui-spec § 5 item 6's six stages. I've moved the landing up so a deployed site
+has a front door.
+
+| # | Milestone | What you can try at the check-in |
+|---|---|---|
+| 1 | The question path, start to finish | answer every question, watch the map fill in, reach the finished card (locally, no sign-in) |
+| 2 | The builder's other parts | Back, skip, pause, change and delete, the incomplete list, edit as text, export and open a file, phone layout, notices |
+| 3 | Sign-in and saving, the landing, the first deploy | the real site on Cloudflare, with sign-in and saving to a test account |
+| 4 | Generate (stretch) | download app files, then publish a running app |
+| 5 | The personal page (stretch) | your apps on your page, the public page |
+
+## How the work runs
+
+- Work comes in small tasks taken from the settled spec sections and their mockups. A worker
+  agent builds each task. A separate reviewer agent runs the checks and reads the diff
+  against the spec. I merge. I'm using a lighter version of the full pipeline, with tests in
+  Chromium on every task and all three browsers at each milestone. The full pipeline's
+  overhead per task would eat the budget.
+- The engine stays tested by its replay suite. Old builder code (sign-in, record saving, the
+  Cloudflare worker, the lexicon publisher, the generator) is carried over where § 2 says to.
+- Design calls the spec leaves open go in `notes/experiment-log.md`. Each entry gives the
+  call, why I made it, and the options I passed over, so you can review them all afterward.
+  The two biggest:
+  - the view's layout tree and device sizes (roadmap C9 and C10), which stage 1 needs
+  - the rest of the generator spec (items 2 to 12), which stretch goal 1 needs
+- No real deploy or publish happens until stage 3's check-in, when you give me a Cloudflare
+  account to use or run that step yourself.
