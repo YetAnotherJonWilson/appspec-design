@@ -704,3 +704,13 @@ sign-in's load unless the page is reloaded first (entry 14's test-tool crash, no
   a test key path that relied on Shift+Tab wrapping past the page's start, which Firefox
   doesn't do. The walk now tabs toward its target in whichever direction it lies. Seen once
   under load and not fixed: WebKit at 360px, walk (b) waiting on the phone panel's heads.
+
+## 37. The data question for a shared component (found by the user), 2026-11-29
+
+- Found by the user: an app whose two requirements share one component (entry 28). After the
+  data type was deleted, the first requirement was asked again and given a new type, which
+  re-pointed the shared component; the second was then never asked, since its component now
+  bound a type again. Its record says "the dialog will ask", "go to it" only selected it, and
+  the selected requirement's warning box showed cut off below it.
+- The fix (my call): the question comes back for every requirement left with no data by a
+  deletion, whatever its component binds; and the warning box shows whole.
