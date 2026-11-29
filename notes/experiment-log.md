@@ -78,3 +78,15 @@ to). The engine gains a way to report the gate's items without arming the gate.
 
 In stage 1 the card shows its heading and sentence as ui-28 scene 1 draws them, with Close.
 Back, "Change something" and Generate join it in the stages that build what they do.
+
+## 6. Lookups carried, with three findings, 2026-11-28
+
+- Lexicon Garden's old suggestion address is gone (410). The carried code uses its current
+  one, `/xrpc/garden.lexicon.suggest`. Lexicon Garden now allows cross-origin calls, so the
+  proxy § 2 item 4 rests on may not be needed; it is carried as ruled.
+- LexiStats' newest data is from 2026-03-29, so "browse popular" ranks on stale numbers.
+- Mapping a published lexicon's fields to the wizard's field kinds (for T12's field pick):
+  a date-and-time becomes date; a string with suggested values becomes text; a record link
+  becomes text; links to other records, lists of plain strings, unions, nested objects and
+  bytes are left unmapped and listed. Primitive Inlay components are left out of the list, as
+  the old picker did.
