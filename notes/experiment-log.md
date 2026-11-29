@@ -333,3 +333,25 @@ cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`
   component you have", "Part of “<component>”" / "you choose its look again".
 - T11: under "Or open a page you already have", each page that already shows one item of the
   list's type in full, except a page the list is on. Picking one links to it, no name card.
+
+## 19. Back, Skip, pause, the header and notices (task C), 2026-11-28
+
+- Back reloads the engine as it was before the last step and shows that card with its answer.
+  Any edit or deletion empties the Back list.
+- The card's bottom row: Back, Skip for now, Next; Pause and Exit to manual as links under it.
+  A refused step keeps the card and its answer, adds the failure strip, and Next becomes
+  Retry, which sends what the card holds now (gap 14).
+- The finished card: Back, Change something (to manual), Generate, Close (pauses).
+- Pausing hides the card without clearing it; Resume brings back the same card, half-typed
+  text included. The header can't be reached while a card is open.
+- Header: the app name ("Untitled app" until T1), "workflow: dialog / paused / manual" with
+  Resume or the switch beside it, a ☰ menu named "Menu"; "Switch to manual workflow"; the
+  tooltip "Let the wizard pick up from the app as it stands".
+- Banners under the header. Error: "Reloading starts over with an empty app; saving comes in
+  a later version." (in place of ui-11's "saved a moment ago", since nothing saves yet).
+  Offline: "Searches for published data types and components wait until the connection is
+  back."
+- Export file name: the app's name in lower case joined by hyphens, plus `.appspec.json`
+  (gap 12). Generate stays fixed in the bottom-right corner as ui-04 draws it.
+- A question that ran silent and is refused has no card, so its refusal shows as the error
+  banner.
