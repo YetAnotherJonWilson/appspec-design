@@ -284,3 +284,35 @@ Taken from `notes/stage2-inventory.md` part 4 (c), gap numbers in brackets.
 - Private switch [11]: left off the data type's form until the schema has a field for it.
 - Gaps 12 to 16 (file name, replace sentence, out-of-loop controls, Retry on a refused answer,
   phone width of the form, modal and panel, T15 and T11 words): the worker chooses, logged.
+
+## 17. The engine's door, deletion and the incomplete list (task A), 2026-11-28
+
+- Deleting a data type or a read also takes its id off the requirements attached to it, so
+  § 3 item 3's example can happen: a requirement left with no data is asked for its data again.
+  Components keep their reference to it, which then shows as dangling.
+- Deleting a component takes it off every page's list; in a page with a layout its column
+  stays as an empty slot.
+- What an edit forgets: rewording a requirement forgets nothing; changing its kind asks its
+  wording and data again (T4, T5, T6). A data type keeps where its records come from (T17)
+  unless the origin changed. Renaming a component or page forgets nothing. Changing what a
+  component shows asks the detail-page question again (T11). A requirement written by hand
+  counts as worded, a type with no origin as added by hand.
+- Opening a document alone treats T3, T4, T5, T10, T11 and T17 as answered. T6 still asks for
+  a requirement with no data: that is a real hole. This narrows entry 16's "Nothing else"
+  example; a finished document still opens finished, since a finished one has no such hole.
+- A navigation component left with no pages is removed whole, whatever its kind; the flow
+  names only a menu.
+- New fix lines and sentences in ui-02's voice (`wizard:src/engine/incomplete.ts`, `WORDS`),
+  and T19's new choices: "fix it by hand", "decide now", "leave it as a note", "remove it".
+- A field that is gone is accepted in a working document's sort, filter or starting value
+  (validator rules 61, 63, 66), so "Save anyway" (decisions 2026-11-23) can keep one; the
+  finished AppSpec still refuses it.
+- Owed to the design notes: the door, resync and forgetting table in wizard-flow's "Two
+  layers"; T19's new entries; the opening rule; schema § Validity's gone-field line.
+
+Skip and the saved record (task B) took their words from entry 16 plus these, mine: the
+refusals "This question finishes the answer about whose records are shown, so it cannot be
+skipped; go back to change that answer." (T13, T16) and "…the answer that keeps the two pieces
+separate…" (T11); "This app was saved by a newer version of the builder, which this one
+cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`. T6 has no
+"skip" choice any more; the one skip step replaces it.
