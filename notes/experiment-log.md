@@ -438,3 +438,22 @@ cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`
   `wizard:src/ui/adding-words.ts`).
 - Not built: editing column widths (nothing draws a control). Taps and mouse drag work but
   only keys are tested.
+
+## 24. Cleanup (task K), 2026-11-28
+
+- The engine's check refuses a document whose lists are not lists, top-level and nested:
+  "The document: its components must be a list.", "<item>: its <key> must be a list."
+- A document with a newer `appspec` number: "This app was made by a newer version of the
+  builder, which this one cannot open." ("made", since an export is not a saved record).
+- A gone field is now accepted everywhere a field is named in a working document (an input's
+  type, a read's people from a field, a follow and its reverse link, its repeat check, a
+  checklist's two fields), extending entry 17 and ui-spec § 3 item 3's three named cases.
+  Each gets a sentence and fix line in the incomplete list ("It takes its choices from “%”,
+  a field that is gone." / "Choose another field to take its choices from.", and so on in
+  `wizard:src/engine/incomplete.ts`). The Generate list offers "Stop using that field" only
+  for the repeat check; the others offer only "Fix it by hand".
+- The Firefox crash in the incomplete-list test is Playwright's Firefox: reading a dialog's
+  `ariaLabelledByElements` after Playwright has worked out its name kills the page process.
+  Reproduced on a bare page; the skip stays with that evidence.
+- Owed to `schema/v0.md` § Validity: lists are lists; the newer-appspec record; the gone-field
+  line widened to every slot that names a field.
