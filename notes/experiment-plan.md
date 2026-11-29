@@ -53,15 +53,22 @@ has a front door.
 
 ## Where things stand and how to resume (updated 2026-11-29)
 
-Stages 1 and 2 are done and looked at. Stage 3 is built and merged with the fake account
-(`notes/stage3-inventory.md`, `stage3-brief.md`; experiment-log entries 31 to 35): sign-in,
-saving to the repo and in the browser, the saved mark, the addresses, the landing's cards and
-the dashboard as the shelf alone; plus the user's order card (entries 32 and 34). Next: the
-user signs in for real with a test account at `http://127.0.0.1:8080` (`npm run dev`), then
-we host it together (`npm run deploy` under Node 22, with the user; never alone). After that,
-stage 4.
+Stages 1 to 3 are built. The user has tried stage 3 locally with a real account: signing in,
+saving, returning and reopening work (`notes/stage3-inventory.md`, `stage3-brief.md`;
+experiment-log entries 31 to 37, with the "Stage 3 status" note). Since that look: the order
+card (entries 32, 34) and two fixes for a deleted data type's question (36, 37), merged; the
+last fix is not yet checked in three browsers.
 
-The working method (stages 1 and 2):
+Next, in order:
+1. The user re-checks deleting a data type in an app whose two requirements share one
+   component (entry 37): "check an item" should be asked again and "go to it" open its card.
+2. Run the three-browser suite on main (`npx playwright test --workers=4`, about 12 minutes).
+3. Host it together with the user: `npm run deploy` under Node 22.12 or later, never alone;
+   then a real sign-in on the hosted address. Publishing `lexicons/place/starting/appDesign.json`
+   is part of that.
+4. Stage 4, starting with a stage-4 inventory and brief.
+
+The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;
   `notes/stage1-brief.md` is the brief every parallel agent read first; stage 2 has its own
   pair (`stage2-inventory.md`, `stage2-brief.md`). Write a stage-3 pair the same way, then
