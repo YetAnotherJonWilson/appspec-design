@@ -27,3 +27,54 @@ one tree plus per-mode differences (smaller, but harder to read and generate fro
 Default breakpoints, for the preview toggle and the generated apps alike so the preview is
 honest: mobile below 640px, tablet 640 to 1023px, desktop 1024px and up. 1024 matches the
 wizard's own line (§ 7 item 19). 640 keeps every personal-page pane (220 to 460px) in mobile.
+
+## 2. A question's run of cards is described by the engine, 2026-11-28
+
+The call: every template gives its question a `run`, a small step function the UI calls with
+the answers given so far on this question's cards. It returns either the next card (its words,
+its controls from a fixed set of kinds, what each choice settles) or the finished answer to send
+to the engine. The UI draws whatever card comes back and keeps a stack for Back within the run.
+A run may finish with no card at all, which is how a question stays silent.
+
+Why: § 1 item 15 makes a question a run of small cards with the engine taking the whole answer
+once, and § 3 item 2 keeps every word in the engine. Today's `AskedQuestion` has one prompt
+and one choice list, so the UI would otherwise have to know each template's steps and repeat
+the engine's conditions. A step function keeps the steps, words and conditions beside the
+template, where unit tests and the headless driver reach them too.
+
+Passed over: the UI knowing each template's run (words and engine conditions in the UI); a
+fixed declarative list of steps with conditions as data (cannot express second lines that
+follow an earlier card without a small language of its own).
+
+## 3. Cards with no drawing get their words and look from the ruled patterns, 2026-11-28
+
+The call: the cards § 1 item 15 and ui-09 never drew (T7, T8, the four T9 follow-ups, T13,
+T14, T15, T16's undrawn parts, T17, T18, T11, T12's undrawn parts, T20, T10) are built
+without a new mockup first, from the nearest ruled card: the same small card, the same kinds of
+control, plain words in the voice of scenarios D to K. Each card's words are listed in this
+log when its task lands, for review.
+
+Passed over: drawing a mockup scenario per card and ruling it first (§ 5 item 7 point 3), the
+normal practice, too slow for this experiment.
+
+## 4. Two questions stay silent in the common case, 2026-11-28
+
+The call, through entry 2's runs:
+- T15 (grouping requirements into components) asks nothing when the requirement is not a
+  person's input feeding a read, the common case the flow already names (wizard-flow T15). Its
+  run answers one component per requirement, named from the requirement's words.
+- T20 (pages) asks once, at the first component, with "one page holding everything" pre-filled
+  and its name editable. Later components join that page silently. Splitting pages is the
+  manual workflow's (stage 2).
+
+Passed over: changing the engine's triggers, which would change every replay; asking every
+time, as the engine does today, which the flow says a person should not meet.
+
+## 5. When the finished card shows, 2026-11-28
+
+The call: when no question is left, the document has no holes, and the generation gate would
+find nothing (a requirement with no component, a component on no page, a page nothing links
+to). The engine gains a way to report the gate's items without arming the gate.
+
+In stage 1 the card shows its heading and sentence as ui-28 scene 1 draws them, with Close.
+Back, "Change something" and Generate join it in the stages that build what they do.
