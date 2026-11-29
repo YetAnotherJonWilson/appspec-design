@@ -694,3 +694,9 @@ sign-in's load unless the page is reloaded first (entry 14's test-tool crash, no
   (its realization and settings). The dialog then asks it before the Before generating card.
 - And: in the dialog workflow, a record's "go to it" whose fix is a question the wizard will
   ask opens that question's card; otherwise it selects the item as before.
+- As built: each requirement's returning question carries its first answer's chain, so its
+  follow-ups (a new type's questions, the component's look) finish before the next
+  requirement is asked. The component's look is cleared as T15's join does, so its look
+  question comes back; inputs naming the gone type drop. "go to it" opens the card in the
+  dialog workflow, running or paused; in the manual workflow it selects. Also fixed: a hand
+  edit while a question was showing queued that same question a second time.
