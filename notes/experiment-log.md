@@ -628,3 +628,15 @@ edited; touch dragging is untested.
 - Fixed, against "recur unchanged" (§ 2 item 1): a sign-in started by the broad-scope client is
   finished by that same client; the carried code finished it with the narrow one, which would
   fail. (Being built in N5.)
+
+## 34. The order card as built, 2026-11-29
+
+- Built per entry 32. Words (mine): title "Pages", counter "Order", the list "The parts, in
+  order", the buttons "Move “<part>” up" / "down", and Next.
+- My calls: opening a document, or a hand edit on the map to a page's parts or layout,
+  settles that page's order question (the person ordered it there); a detail page with two or
+  more parts is asked too; on a page with a layout, the list shows the tablet tree's order and
+  the answer refills every size's slots in the new order, rows, columns and widths kept.
+- Thirteen replays gain a skip at the order card; no fixture document changed. The menu
+  question now comes after the order cards. The flow doc's T20 and its seventh ordering rule
+  say this.

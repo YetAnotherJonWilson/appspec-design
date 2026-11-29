@@ -58,8 +58,8 @@ invocation carries a provenance tag naming the answer it descends from (transiti
 T9 queued by a T8 queued by a T4 belongs to that T4's answer). The engine finishes one
 answer's chain — classify, break down, define, attach, model data — before dispatching
 another answer's pending items, so the user's train of thought is followed, not
-interleaved. Six ordering invariants bind dispatch *within* a chain (at intake, and — the
-sixth — across chains), whatever else is pending:
+interleaved. Seven ordering invariants bind dispatch *within* a chain (at intake, and — the
+sixth and seventh — across chains), whatever else is pending:
 
 - **T0 before T1** — both trigger on the empty document; T0 fires first.
 - **T7 then T8, sequential** — the draft type's cardinality precedes node creation.
@@ -94,7 +94,11 @@ sixth — across chains), whatever else is pending:
   chainless while a T11-queued T10 carries its intent's chain tag, so without this rule the
   in-chain preference hands navigation the floor ahead of six earlier-queued placements
   (#22's wall). The first invariant that reaches *across* the chain preference rather than
-  ordering within a chain. Deadlock-free: T20 is never deferred.
+  ordering within a chain. Deadlock-free: only T10 waits on a T20.
+- **T20's order question waits while anything but T10 and other order questions is pending**
+  (ruled by the user, `notes/experiment-log.md` entry 32): a page's order is asked once every
+  part is made and placed, so it is asked over the whole page, and T10 then waits on it under
+  the invariant above. Order questions are asked in the pages' order.
 
 Otherwise, within a chain, invocations dispatch **in the order they were queued** — first
 queued, first asked; the invariants above are overrides of that order, not instances of it
@@ -973,6 +977,15 @@ drill-down detail views, as a side effect).
   names of the app's other views. A name already in use is refused, and the sentence shows
   under the box: "Another view is already called “<name>”. Choose a different name." *(draft
   sentence)*
+- **The order question** (ruled by the user, `notes/experiment-log.md` entry 32): for each page
+  with two or more top-level components, once every part is made and placed (invariant 7), the
+  card "Here's the order the parts sit in on <page>. Move any up or down." with a move-up-and-
+  down list and the line "You can also drag them around on the map later." Its answer writes
+  the page's `componentIds` in the new order (and refills a `layout`'s slots in that order,
+  rows, columns and widths kept); keep and skip leave the page as it was. Asked again, over the
+  whole list, for a page that gains a part after its order was asked; a part leaving asks
+  nothing. Opening a document, or a hand edit on the map to a page's parts or layout, settles
+  that page's order question. A detail page with two or more parts is asked too.
 - **Response mode:** `closed-choice` (keep the one-view default / split) → `free-text` (view name) +
   `select-from-prior` (placement).
 - **Mutation:** creates/updates `views[]` (`id`, `name`, ordered `componentIds`).
