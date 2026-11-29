@@ -56,6 +56,13 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-29 — deploy experiment, stage 2
+
+Worked only in the experiment's two clones (`../appspec-wizard-deploy`,
+`../appspec-design-deploy`); nothing changed here. Stage 2 of finishing the wizard to
+deployable was built and tried by the user; its calls and the user's rulings made there are in
+`../appspec-design-deploy/notes/experiment-log.md`, entries 16 to 30.
+
 ### 2026-11-28 — the attach card ruled; one skip for every card
 
 The attach-a-data-type card (T6) was drawn as scenario K of `ui-09` and ruled as drawn
