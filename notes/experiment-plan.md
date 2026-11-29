@@ -45,3 +45,8 @@ has a front door.
   - the view's layout tree and device sizes (roadmap C9 and C10), which stage 1 needs
   - the rest of the generator spec (items 2 to 12), which stretch goal 1 needs
 - No real deploy or publish happens without the user; hosting is done together.
+- Sign-in on the user's machine works differently from a hosted site. Locally the old builder
+  serves at `http://127.0.0.1:8080` with a loopback client id; hosted, it uses a published
+  client file. See `../atproto-app-builder/src/config/environment.ts`, its
+  `.specs/done/scoped-atproto-permissions.md` and `.specs/active/atcute-oauth-spike.md`, and
+  ui-spec § 3 item 9. If sign-in still fails after those, ask the user.
