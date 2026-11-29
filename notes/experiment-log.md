@@ -678,3 +678,19 @@ Not yet tried: a real sign-in and a real save (with the user), and hosting. Roug
 held first answer shows in Answers only after the name card; the broad-scope fallback is
 untested against a real server; the dashboard's axe scan in Firefox crashes right after a
 sign-in's load unless the page is reloaded first (entry 14's test-tool crash, not proved).
+
+## 36. A deleted data type's question comes back (found by the user), 2026-11-29
+
+- Found by the user: after deleting the one data type, the dialog went straight to the
+  Before generating card, listing the requirement and component left without it, and "go to
+  it" only selected them for editing by hand; no question came back.
+- The cause: § 3 item 3 rules that deleting a requirement's only data type brings back "what
+  data does this involve" on the requirement, and the engine does forget that question, but
+  T6 never asks it of a requirement already formed into a component. Built that way so a
+  formed component's shape wasn't reopened; it was never meant to block the ruled return.
+- The fix (my call): T6 asks again of a formed requirement whose component is left binding no
+  data type still in the app; its answer re-points the component's binding from the gone type
+  to the one chosen, and the component's questions that depended on the old type come back
+  (its realization and settings). The dialog then asks it before the Before generating card.
+- And: in the dialog workflow, a record's "go to it" whose fix is a question the wizard will
+  ask opens that question's card; otherwise it selects the item as before.
