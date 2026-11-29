@@ -475,3 +475,29 @@ cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`
   type with the page scrolling (no inner scroll box); the incomplete list and text panel are
   unchanged (they already fit); a tapped slot gets an accent border.
 - Not built: § 7 item 19's folding of the text column into a rail above 1024px.
+
+## 26. Integration and two engine fixes, 2026-11-29
+
+- T19's "remove it" goes through the engine's normal deletion, so the item's questions are
+  forgotten. A gone field in a merged list's `renderBy` is accepted in a working document:
+  "It merges its data types by “%”, a field that is gone." / "Choose another field to merge
+  them by." Between 1024px and 1279px the App Preview takes its own row below data and
+  components.
+- The data question no longer loops when two requirements lose their data at once: a waiting
+  T7 or T8 holds every T6, so the type being drafted is finished first and the second
+  requirement can then pick it.
+- An id that left the document in this session is never made again (`retiredIds` in the
+  session, saved only when not empty). An id the person types can still reuse a deleted one.
+
+## Stage 2 status, 2026-11-29
+
+Every stage-2 piece is built: Back, Skip and pause; the header, menu and notices; changing
+and deleting; adding by hand and layout editing; the incomplete list and the Before
+generating card; Edit as text; export and open a file; the phone layout. Five whole-app walks
+cross the pieces in three browsers. Checks: 1106 unit tests, 624 browser tests.
+
+Rough edges left: a component whose data type was deleted can't be re-pointed by hand, only
+deleted; a data type added by hand isn't asked several-or-one (set on its form); after a
+requirement is deleted, its answer's questions come back only after the page-naming
+question; § 7 item 19's text-column rail above 1024px isn't built; column widths can't be
+edited; touch dragging is untested.
