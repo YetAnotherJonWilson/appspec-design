@@ -374,3 +374,23 @@ cannot open."; and the malformed-file sentences in `wizard:src/engine/record.ts`
   engine asks next.
 - Left for later: the ×, hover text and form at phone width; a × on the rows inside the page
   preview; a link field reopens as "Text", as T9 stores it.
+
+## 21. Export and Open a file (task H), 2026-11-28
+
+- Export downloads the working document alone, any time, no dialog; `untitled-app.appspec.json`
+  while the app has no name.
+- Open a file with an app in progress (one with a name, an answer or a requirement) first
+  asks under the header: "Open a file in place of this app?" / "The file's app replaces the
+  one open now, which is not kept anywhere else. Export it first to keep a copy." with
+  "Export first", "Choose a file", "Cancel".
+- A file holding a saved record (with `version` or `bookkeeping`) opens as one; anything else
+  opens as a document alone. A refused file: "This file couldn't be opened" / "Your app is
+  just as it was.", up to three reasons, "Choose another file", "Close". Reasons the engine
+  never sees: "This file is not an AppSpec: its text is not JSON.", "This file holds JSON,
+  but not an AppSpec.", "This file's AppSpec is damaged, so the builder cannot read it.",
+  "The browser could not read this file."
+- Exporting partway loses the question in progress, since the export holds no bookkeeping:
+  the file reopens on the first real hole (entry 17), not where the person stopped.
+- Owed to the engine: a document whose lists are not lists passes the check and crashes the
+  opening (caught as "damaged" for now); `appspec: "1"` gets the check's sentence, not a
+  "newer version" one.
