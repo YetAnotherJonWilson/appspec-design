@@ -700,3 +700,7 @@ sign-in's load unless the page is reloaded first (entry 14's test-tool crash, no
   question comes back; inputs naming the gone type drop. "go to it" opens the card in the
   dialog workflow, running or paused; in the manual workflow it selects. Also fixed: a hand
   edit while a question was showing queued that same question a second time.
+- Three-browser run after the fix: 988 passed; walk z-stage2 (b) failed in Firefox every time,
+  a test key path that relied on Shift+Tab wrapping past the page's start, which Firefox
+  doesn't do. The walk now tabs toward its target in whichever direction it lies. Seen once
+  under load and not fixed: WebKit at 360px, walk (b) waiting on the phone panel's heads.
