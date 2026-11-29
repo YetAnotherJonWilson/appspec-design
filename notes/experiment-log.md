@@ -593,3 +593,38 @@ edited; touch dragging is untested.
   the move-up-and-down list the menu card uses, and "You can also drag them around on the map
   later." Asked again for a page that gains a part after its order was asked (my call, as
   the menu question is asked again when pages are added). Skip keeps the order as it is.
+
+## 33. Stage 3's first three pieces: words and calls, 2026-11-29
+
+- Saving's sentences (mine, no ruling gives them): no network, "Can't reach the server." (the
+  banner's words); changed elsewhere, "Another session changed this app after this one last
+  saved it."; refused with no message, "The server refused to save this app."; too large,
+  "This app is N KB; one record holds at most 500 KB."; browser storage full or blocked,
+  "This browser would not keep the app."; an unreadable record, the opening check's first
+  sentence, or "This saved app cannot be opened."
+- The mark reads "Saving…" from the first change, not only during the write, so leaving in
+  the 1.5-second wait still asks. While "Changed elsewhere", changes wait for the person's
+  choice. A put keeps `createdAt` from what this session has seen, never reading first.
+- The browser's app sits under one localStorage key, `appspec-wizard:app`.
+- The sign-in client's name shown on the PDS's approval screen: "AppSpec wizard".
+- The sign-in carries the return path in its state; on return the address bar is set to it
+  before routing. A handle that won't resolve is the library's "Failed to resolve identity".
+- The browser tests run without the worker in the dev server (one Firefox walk crashed every
+  time with it in, cause unknown); the worker is checked by its own tests and by hand.
+- `wrangler` needs Node 22.12 or later; hosting runs under Node 22.
+- The not-found page: "There is no page at this address." and "Go to the front page". An
+  unreadable record's page: "This app can’t be opened.", its reasons, "Download as-is" (file
+  `<key>.json`) and "Go to the dashboard".
+- The sign-in button while under way: "Signing in" with a spinner. The ← labels: "Back to the
+  doors", "Back to the question", and plain "Back" on the header's card. "Make an account
+  first" goes to bsky.app, as the old builder did. The header's Sign in hides while a sign-in
+  card is up. The placeholder stops rotating once something is typed.
+- The held first answer goes in as the answer to "what would you like to build", so that card
+  is never shown again and Back finds it filled. It shows in Answers after the name card, not
+  at open: the engine asks the framing and name cards first. A small gap from § 1 item 2's
+  "shows in Answers when the builder opens".
+- A file opened at the opening card, then signed in: treated as the returning visitor, moved
+  to the repo and the dashboard opened.
+- Fixed, against "recur unchanged" (§ 2 item 1): a sign-in started by the broad-scope client is
+  finished by that same client; the carried code finished it with the narrow one, which would
+  fail. (Being built in N5.)
