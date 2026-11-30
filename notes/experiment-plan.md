@@ -67,7 +67,7 @@ Hosted at https://starting.place with the user (entry 39); `place.starting.appDe
 
 Next, in order:
 1. Hosted sign-in works (the user, 2026-11-30, after the first try's `invalid_client_metadata`
-   cleared, likely the old DNS). Saving an app there not yet confirmed.
+   cleared, likely the old DNS). Saving an app there works too.
 2. Stage 4: `notes/stage4-inventory.md`, `stage4-brief.md`, calls in experiment-log entry 40.
    Wave 1 done (entries 41 to 44): G4 merged into main; G1, G3, G5 held on their branches.
    Wave 2 running: G2 (the deployed copy) in `../worktrees/deploy-g2` from `stage4/g1`, port

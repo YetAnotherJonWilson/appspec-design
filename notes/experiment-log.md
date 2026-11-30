@@ -932,4 +932,4 @@ On `stage4/g1` (d86540f).
   union (the first is used).
 - 2026-11-30, later: the user signed in on the hosted address. The first try's
   `invalid_client_metadata` cleared without a change to the file, so the old DNS was the
-  likely cause.
+  likely cause. Saving an app there works too.
