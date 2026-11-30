@@ -966,3 +966,8 @@ Merged into main as `6e54ef3`.
   changed and Update's warning; signed out, the landing to the download under the
   placeholder name.
 - Not yet run against live services: publish, deploy and a deployed app's sign-in.
+- Three-browser run on main after the merge: 1040 of 1050 passed. The ten were the tests,
+  not the wizard: Playwright's Firefox not wrapping Tab (entry 36), entry 14's Firefox crash
+  while polling a page still adding steps after an axe scan (the walk without axe runs to the
+  end, Sucrase, JSZip and the download included), and a WebKit test pressing Tab where Safari
+  needs Option-Tab for a radio. Fixed in the four test files; all pass in three browsers.

@@ -68,13 +68,10 @@ Hosted at https://starting.place with the user (entry 39); `place.starting.appDe
 Next, in order:
 1. Hosted sign-in works (the user, 2026-11-30, after the first try's `invalid_client_metadata`
    cleared, likely the old DNS). Saving an app there works too.
-2. Stage 4: `notes/stage4-inventory.md`, `stage4-brief.md`, calls in experiment-log entry 40.
-   Wave 1 done (entries 41 to 44): G4 merged into main; G1, G3, G5 held on their branches.
-   Wave 2 running: G2 (the deployed copy) in `../worktrees/deploy-g2` from `stage4/g1`, port
-   5245; the integration of G1, G3, G5 in `../worktrees/deploy-int4`, port 5246. Then merge
-   G2 and wire `deployedCopy` into the build step. A real deploy waits on the user: ask them,
-   when stage 4 is ready to host, to create the R2 bucket and set the three worker secrets
-   listed in entry 41 (the commands are there).
+2. Stage 4 is built and merged (entries 40 to 46), tested in three browsers. Next: host it
+   with the user. Ask them to create the R2 bucket and set the three worker secrets (entry
+   41 has the commands), then `npm run deploy` and a real Generate: publish, deploy, and
+   signing in to the deployed app. Everyone signs in once more for the two new permissions.
 
 The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;
