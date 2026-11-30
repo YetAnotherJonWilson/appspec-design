@@ -873,3 +873,29 @@ Held on `stage4/g5` (1f4b6d9) for the integration, which replaces its stand-ins
   publish there is no publish step; lexicons published before a failed build are remembered
   only while the page is open.
 - Not done: scene 3's private-type line (the document has no private field yet).
+
+## 43. Stage 4's comparison, record and placeholder (G3) as built, 2026-11-30
+
+Held on `stage4/g3` (3c8877c) for the integration, beside G5, which overlaps it in the
+record, the session and the places that open apps.
+
+- The saved record is version 2 with `generated`; emit takes the description; the
+  placeholder segment is `app.unpublishedSegment`, drawn once the app has a name, kept
+  across Back, never for a signed-in person. To add to `schema/v0.md` at the end.
+- Two additions to the brief: `breakingChanges` takes the last build's naming as a fourth
+  argument, and the record's `generated` keeps the naming it was built with, so a type
+  renamed by a handle change or by signing in after a placeholder is caught.
+- Fields are compared only on types the app makes itself; an adopted type follows its own
+  lexicon. Lists of smaller records are compared inside (`notes.line`).
+- Words chosen: the warning sentences follow ui-02's pattern with "T records" for the
+  mockup's "Items" ("…will not load in the updated app", "…will no longer show…", "The
+  choice V was taken out of…", for a renamed type "T records are now stored under a new name.
+  Records already written under the old name are left behind and will not show in the
+  updated app."); the signed-out notice, in the existing banner, "You’re not signed in, so T
+  will not be published, and the name its records are saved under is a placeholder." with
+  "Signing in gives your new data types a published name under your own handle; records an
+  earlier download wrote under the placeholder name are then left behind." and "Got it".
+- Open: renaming a data type changes its record type name, so the comparison warns of
+  records left behind. True as the names are made today, and worth the user's look: a
+  rename after a first Generate strands every record. A changed reference target is not
+  counted. The banner can only be reached by keys after pausing the dialog (as before).
