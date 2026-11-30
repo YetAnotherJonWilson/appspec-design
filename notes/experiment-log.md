@@ -718,3 +718,22 @@ sign-in's load unless the page is reloaded first (entry 14's test-tool crash, no
   with no data is asked, in its first answer's chain, and the ledger keeps it from repeating.
   No replay changed. The left column's lists fill their region and scroll; "go to it" scrolls
   the item's box into view. Left: a box under the last answer can still need a scroll.
+
+## 38. A question asked again when the person asks for it (found by the user), 2026-11-29
+
+- Found by the user: in "new list", the component's look and its place on a page were
+  unanswered, but both questions were in the asked ledger (skipped, or answered and then
+  lost some other way: not found; Back alone loses nothing, tried 1 to 4 times). With nothing
+  left to ask, "go to it" only selected the item, "Continue in dialog workflow" opened the list
+  again, and Resume did the same; the list's "the dialog will ask" was untrue.
+- Ruled by the user (an extension of § 1 item 5's "does not come back by itself"): the person
+  asking for it is not "by itself". "go to it", "Continue in dialog workflow" and Resume ask
+  again a question already asked that the document still calls for and that fixes the item:
+  the item's own, the first record's, the first record's.
+- As built: `Engine.reask` takes the question out of the ledger only when its trigger still
+  hits, and asks it now; `askedQuestionFor` in the door picks it, the gate's question for
+  the gate's cases, the item's own otherwise. The dialog running out by itself still opens
+  the list and asks nothing again.
+- My call: T19's "Fix it by hand" does not ask again; the person chose to fix it by hand. It
+  still goes to a question pending, as entry 36 built.
+- Open: how the two answers were lost, if not by skips. The user will try to repeat it.
