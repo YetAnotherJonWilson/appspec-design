@@ -1076,3 +1076,18 @@ Entry 40 point 6 gave a deployed app `repo:` for every type, so List 3 asked to 
 person's Bluesky profile while only showing it. Now `repo:` covers only the types a `form` or
 `checklist` binds (the two kinds that write), and `blob:*/*` only when one of those holds a
 file. An app that only shows records asks `atproto` alone. Reading needs no permission.
+
+## 53. An unchanged app showed as changed since it was built (found by the user), 2026-11-30
+
+List 3, unchanged, opened with "List 3 has changed since it was built." The comparison was
+text: the page's emit against the last build saved in the record. A PDS stores a record as
+DAG-CBOR, which sorts every object's keys, so the copy read back had its keys in another
+order (checked on the user's own record: equal field by field, different as text). The
+local tests never sent a record through a real PDS. Now both sides are written with sorted
+keys (`sameText` in `src/ui/generated.ts`), as is the lexicon comparison that decides
+whether a lexicon is already published; array order still counts. Worth a later look: other
+places that compare JSON text of something read back from the repo (none found in the
+saving path; `document-edits.ts` already sorts).
+
+Checked live by the user: Firefox's password menu is gone (entry 50); List 3 updated, its
+sign-in asked no write permission, and it showed the avatar and name (entries 51, 52).
