@@ -73,9 +73,10 @@ Next, in order:
    the domain has since been deleted at DigitalOcean. If it still fails after about 1:30 a.m.,
    look into the file itself. Stage 4 does not wait on this.
 2. Stage 4: `notes/stage4-inventory.md`, `stage4-brief.md`, calls in experiment-log entry 40.
-   Wave 1 running (2026-11-30): G1 generator, G3 comparison and record, G4 worker routes, G5
-   dialog, in `../worktrees/deploy-g1`, `-g3`, `-g4`, `-g5` (ports 5241 to 5244). Wave 2: G2
-   the deployed copy, then an integration agent. A real deploy waits on the user: ask them,
+   Wave 1 done (entries 41 to 44): G4 merged into main; G1, G3, G5 held on their branches.
+   Wave 2 running: G2 (the deployed copy) in `../worktrees/deploy-g2` from `stage4/g1`, port
+   5245; the integration of G1, G3, G5 in `../worktrees/deploy-int4`, port 5246. Then merge
+   G2 and wire `deployedCopy` into the build step. A real deploy waits on the user: ask them,
    when stage 4 is ready to host, to create the R2 bucket and set the three worker secrets
    listed in entry 41 (the commands are there).
 
