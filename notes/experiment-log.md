@@ -971,3 +971,17 @@ Merged into main as `6e54ef3`.
   while polling a page still adding steps after an axe scan (the walk without axe runs to the
   end, Sucrase, JSZip and the download included), and a WebKit test pressing Tab where Safari
   needs Option-Tab for a radio. Fixed in the four test files; all pass in three browsers.
+
+## 47. Stage 4 hosted, 2026-11-30
+
+- The user turned on R2, made the `appspec-apps` bucket and set the three secrets (entry 41).
+  Wrangler's bucket command offered to add the binding itself and wrote a second one under
+  another name; reverted.
+- The first deploy broke sign-in: `run_worker_first` listed only `/apps/*`, `/api/*` and
+  `/.well-known/*`, so `/client-metadata.json` came back as the page, and the www redirect
+  and the lexicon-garden proxy were skipped too. Local tests run Vite's server, which
+  doesn't follow this setting, so none caught it. Now `true`: the worker sees every request
+  and hands the rest to the page's files. Redeployed within minutes; checked live: both
+  metadata files with their scopes, www redirects, `/build` loads.
+- `/gen-libs/@atproto/*.js` answers with a redirect to the `%40` spelling, then the file;
+  browsers follow it for module imports. Worth watching at the first deployed app.
