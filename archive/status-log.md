@@ -56,6 +56,15 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-30 — deploy experiment, hosting
+
+Worked only in the experiment's two clones; nothing changed here. A question already asked now
+comes back when the person asks for it ("go to it", "Continue in dialog workflow", Resume),
+the user's extension of `builder/ui-spec.md` § 1 item 5 for the experiment, not yet ruled here.
+The site is hosted at https://starting.place (moved to Cloudflare from DigitalOcean's DNS), with
+the builder's lexicon published in a new `@starting.place` account; the first hosted sign-in
+failed at Bluesky, most likely the old DNS. Experiment-log entries 38 and 39.
+
 ### 2026-11-29 — deploy experiment, stage 3
 
 Worked only in the experiment's two clones; nothing changed here. Stage 3 (sign-in, saving to
