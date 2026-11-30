@@ -1091,3 +1091,4 @@ saving path; `document-edits.ts` already sorts).
 
 Checked live by the user: Firefox's password menu is gone (entry 50); List 3 updated, its
 sign-in asked no write permission, and it showed the avatar and name (entries 51, 52).
+After the deploy, the user confirmed List 3 opens without the changed message.
