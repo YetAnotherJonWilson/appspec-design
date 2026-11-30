@@ -947,3 +947,22 @@ On `stage4/g2` (60c8c0c), from `stage4/g1`; merged after the integration.
 - Left: no library versions recorded, so a wizard rebuild with newer libraries changes them
   under every deployed app at once. The app finds its folder from its address, so a bare
   `/apps/h/slug` must be redirected to the slash, which the worker (entry 41) does.
+
+## 46. Stage 4's integration, 2026-11-30
+
+Merged into main as `6e54ef3`.
+
+- One name source: the generator's signed-in prefix comes from the module the publish route
+  checks with; a test passes every fixture's names through the route's check.
+- The last build is kept in the session alone (G3's), the dialog reading and writing it there.
+- Fixed between the pieces: the deploy's scope now comes from the generator (it had left out
+  `blob:*/*`); the worker's full-URL address is shown as host and path; slugs drop accents
+  and stop at 63 characters, which the worker requires; the handle in a deployed address is
+  lowercased, as the worker does.
+- The build makes `{ source, deployed }`: the deploy sends the stripped copy (entry 45), the
+  download the source project.
+- Two whole-app walks: signed in, a grocery list to Generate with deploy and download, every
+  step done, the address shown, the deployed files the stripped copy, then a field's kind
+  changed and Update's warning; signed out, the landing to the download under the
+  placeholder name.
+- Not yet run against live services: publish, deploy and a deployed app's sign-in.
