@@ -930,3 +930,6 @@ On `stage4/g1` (d86540f).
   pass and it loads in Chromium with no errors. Never signed in for real.
 - Not done: search narrowing a list, typed and view inputs, several types bound without a
   union (the first is used).
+- 2026-11-30, later: the user signed in on the hosted address. The first try's
+  `invalid_client_metadata` cleared without a change to the file, so the old DNS was the
+  likely cause.
