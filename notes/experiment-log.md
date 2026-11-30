@@ -742,7 +742,8 @@ sign-in's load unless the page is reloaded first (entry 14's test-tool crash, no
 
 - The site is served at the root of `starting.place` (the user's domain, moved from
   DigitalOcean's DNS to Cloudflare; registered at Gandi), not a subdomain: the spec routes
-  the landing at `/`, the builder at `/build` and personal pages at `/@handle`. No `www`.
+  the landing at `/`, the builder at `/build` and personal pages at `/@handle`. `www` redirects
+  to the bare address, keeping the path, so sign-in has one address.
 - The builder's own lexicons live in a new account, `@starting.place`
   (`did:plc:fofe6qxqwtvkcxiq5nladeck`), chosen by the user over the old builder's
   `protopunx.bsky.social` and the user's own accounts; `_atproto` and `_lexicon` TXT records on
