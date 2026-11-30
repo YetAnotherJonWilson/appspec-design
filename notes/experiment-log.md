@@ -1171,3 +1171,12 @@ secrets (the worker's live in Cloudflare, the app password in the home folder). 
 `package.json` named `starting-place`; the user's handle in two code examples replaced with
 a made-up one. The design repos stay private; the README says the notes the code cites
 aren't public yet. Next, with the user: deploy from GitHub to Cloudflare automatically.
+
+## 58. Deploying from GitHub, 2026-11-30
+
+The worker is connected to the GitHub repo through Cloudflare's Workers Builds (the user gave
+the Cloudflare GitHub app access to `starting-place`). Each push to `main` runs
+`npm run typecheck && npm test && npm run build`, then `npx wrangler deploy`; other branches
+don't build. Node pinned by `.node-version` (22.15.0). The first build (3fc0b99) succeeded and
+deployed; the site checked live. The browser tests don't run there: run them here before a
+push. `npm run deploy` from this machine still works but is no longer the way.
