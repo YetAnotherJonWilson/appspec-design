@@ -56,6 +56,15 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-30 — deploy experiment, stage 4
+
+Worked only in the experiment's two clones; nothing changed here. The hosted sign-in and
+saving now work. Stage 4 (Generate) was built and merged: the generator, the browser-ready
+copy of each app, the breaking-records comparison, the worker's publish and deploy routes,
+and the generate dialog, tested in three browsers. It leaves out the dashboard, permission
+and listing steps until stage 5. My calls for the generator spec's open items 2 to 12, and
+what each piece built, are `../appspec-design-deploy/notes/experiment-log.md` entries 40 to 46.
+
 ### 2026-11-30 — deploy experiment, hosting
 
 Worked only in the experiment's two clones; nothing changed here. A question already asked now
