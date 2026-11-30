@@ -844,3 +844,32 @@ into the generator spec.
   broad-scope sign-in is unchecked.
 - Before a real deploy the user creates the `appspec-apps` bucket and sets three secrets:
   `STARTING_PLACE_APP_PASSWORD`, `CF_DNS_API_TOKEN` (DNS edit on the zone), `CF_ZONE_ID`.
+
+## 42. Stage 4's generate dialog (G5) as built, 2026-11-30
+
+Held on `stage4/g5` (1f4b6d9) for the integration, which replaces its stand-ins
+(`src/generator/stand-ins.ts`) with G1's, G3's and G4's code and reconciles its
+`src/net/generate.ts` with G4's.
+
+- Time limits as entry 40, plus 60 seconds for making the download.
+- Words chosen (none drawn): "Updating X", "X is updated", "X is updated, but not deployed",
+  "Updating X failed", "You stopped updating X"; steps "Build the app", "Download the
+  source"; "Couldn't build X", "Building X took too long", "Couldn't make the download",
+  "Making the download took too long", the reason "not finished within the time limit";
+  "The app is built. It is not at its address[, and the source has not downloaded]. Retry
+  picks up at the deploy." and "The app is built. The source has not downloaded. Retry picks
+  up from here."; scenes 4 and 8's "what stands" counted ("The first N lexicons are
+  published…"); signed out with one type, "Not published: your new data type, since you are
+  not signed in. Its name is a placeholder:"; the warning's ways out "Go back and undo this
+  change, or" / "update anyway and fix those records by hand."; step states for screen
+  readers "not started", "running", "done", "failed", "stopped".
+- The finished card once built: "X is built." with the address row and no main button
+  (stage 4 has no dashboard to open, and Update as its main button is rejected in the spec);
+  changed since, "X has changed since it was built." with Update and "Update builds the app
+  again." or, with an address, "The version at its address is the one you built before.
+  Update builds the app again and replaces it."
+- Calls: the button reads Update whenever the record has a build, signed-out builds
+  included; a signed-out build that fails shows in the page's banner; with nothing new to
+  publish there is no publish step; lexicons published before a failed build are remembered
+  only while the page is open.
+- Not done: scene 3's private-type line (the document has no private field yet).
