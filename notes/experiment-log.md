@@ -1145,3 +1145,6 @@ shared by the worker and the wizard.
 - The _lexicon TXT record's content is now quoted, as Cloudflare asks (seen by the user as a
   warning; the record worked). The publish step itself worked live: Grocery Test's two types
   went up and their name record was made.
+
+Checked live by the user after the deploy: Grocery Test updated to its subdomain, its
+sign-in asked for its own two types, and adding a list worked. Stage 4 is done.

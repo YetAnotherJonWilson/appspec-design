@@ -57,27 +57,28 @@ Rulings the user made during the experiment that change a ratified spec, not jus
 - Entry 49: an Inlay component's fields come from its template (DQ-19, DQ-56, ui-spec § 1 item 15).
 - Entry 54: each deployed app on its own subdomain, `{slug}--{handle's first label}.starting.place` (ui-spec § 7 item 5's `/apps/{handle}/{app}` address; generator-spec item 5). A separate apps domain before a public launch.
 
-## Where things stand and how to resume (updated 2026-11-29)
+## Where things stand and how to resume (updated 2026-11-30)
 
-Stages 1 to 3 are built. The user has tried stage 3 locally with a real account: signing in,
-saving, returning and reopening work (`notes/stage3-inventory.md`, `stage3-brief.md`;
-experiment-log entries 31 to 37, with the "Stage 3 status" note). Since that look: the order
-card (entries 32, 34) and two fixes for a deleted data type's question (36, 37), merged.
+Stages 1 to 4 are built and hosted at https://starting.place (entries 39 to 55). The user
+checked stage 4 live on 2026-11-30: publishing a new data type's lexicons, building,
+deploying, signing in to a deployed app and saving a record there all work. Deployed apps
+each live on their own subdomain, `{slug}--{handle's first label}.starting.place` (entries
+54, 55); the bucket, the three worker secrets and the wildcard DNS record are in place.
 
-Since then (entry 38): a question already asked comes back when the person asks for it; the
-user re-checked entries 37 and 38 and found them fixed. Three browsers on main: 995 of 996
-passed; the one, Firefox's sign-out test, crashed the page under the test tools (entries 14
-and 33's known Firefox crash) and passed 9 of 10 alone.
-
-Hosted at https://starting.place with the user (entry 39); `place.starting.appDesign` published.
+Found and fixed live along the way: sign-in broken by the first deploy (47), the handle box's
+memory and suggestions (48) and Firefox's password menu over them (50), Inlay fields from the
+template (49), Inlay components and the person's own record in generated apps (51), write
+permission only for what an app saves (52), an unchanged app showing as changed (53), shared
+sign-ins between apps and the wizard (54).
 
 Next, in order:
-1. Hosted sign-in works (the user, 2026-11-30, after the first try's `invalid_client_metadata`
-   cleared, likely the old DNS). Saving an app there works too.
-2. Stage 4 is built and merged (entries 40 to 46), tested in three browsers. Next: host it
-   with the user. Ask them to create the R2 bucket and set the three worker secrets (entry
-   41 has the commands), then `npm run deploy` and a real Generate: publish, deploy, and
-   signing in to the deployed app. Everyone signs in once more for the two new permissions.
+1. Stage 5, the personal page (§ 7 and its mockups): write a stage-5 inventory and brief as
+   for stages 1 to 3, then fan out. It publishes `place.starting.pageLayout` and adds the
+   dashboard steps stage 4 left out (entry 40 point 1).
+2. Known gaps worth a task before or with stage 5: a renamed app keeps its old address and
+   blocks that name (55); two deploys at once unguarded (41, 55); list and table show a file
+   field as its kind (51); Inlay components that contain other Inlay components stay
+   placeholders (51).
 
 The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;
