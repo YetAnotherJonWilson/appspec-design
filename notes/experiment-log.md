@@ -737,3 +737,17 @@ sign-in's load unless the page is reloaded first (entry 14's test-tool crash, no
 - My call: T19's "Fix it by hand" does not ask again; the person chose to fix it by hand. It
   still goes to a question pending, as entry 36 built.
 - Open: how the two answers were lost, if not by skips. The user will try to repeat it.
+
+## 39. Hosted at starting.place, with the user, 2026-11-30
+
+- The site is served at the root of `starting.place` (the user's domain, moved from
+  DigitalOcean's DNS to Cloudflare; registered at Gandi), not a subdomain: the spec routes
+  the landing at `/`, the builder at `/build` and personal pages at `/@handle`. No `www`.
+- The builder's own lexicons live in a new account, `@starting.place`
+  (`did:plc:fofe6qxqwtvkcxiq5nladeck`), chosen by the user over the old builder's
+  `protopunx.bsky.social` and the user's own accounts; `_atproto` and `_lexicon` TXT records on
+  `starting.place` point to it. `place.starting.appDesign` is published there by
+  `scripts/publish-lexicons.mjs`, which reads the app password from
+  `~/.starting-place-app-password`. `place.starting.pageLayout` goes the same way at stage 5.
+- Deploying: `npm run deploy` under Node 22.15 (`~/.nvm/versions/node/v22.15.0/bin` first on
+  PATH); Wrangler is signed in to the user's Cloudflare account, with DNS read-only.

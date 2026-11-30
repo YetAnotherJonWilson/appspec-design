@@ -63,10 +63,10 @@ user re-checked entries 37 and 38 and found them fixed. Three browsers on main: 
 passed; the one, Firefox's sign-out test, crashed the page under the test tools (entries 14
 and 33's known Firefox crash) and passed 9 of 10 alone.
 
+Hosted at https://starting.place with the user (entry 39); `place.starting.appDesign` published.
+
 Next, in order:
-1. Host it together with the user: `npm run deploy` under Node 22.12 or later, never alone;
-   then a real sign-in on the hosted address. Publishing `lexicons/place/starting/appDesign.json`
-   is part of that. Node 22.15 is installed under nvm; the shell's default is 20.19.
+1. The user signs in on the hosted address and saves an app.
 2. Stage 4, starting with a stage-4 inventory and brief.
 
 The working method (stages 1 to 3):
