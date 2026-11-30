@@ -985,3 +985,21 @@ Merged into main as `6e54ef3`.
   metadata files with their scopes, www redirects, `/build` loads.
 - `/gen-libs/@atproto/*.js` answers with a redirect to the `%40` spelling, then the file;
   browsers follow it for module imports. Worth watching at the first deployed app.
+
+## 48. The handle box remembers and suggests (asked for by the user), 2026-11-30
+
+The user found the sign-in box never remembered their handle, and asked for the suggestions
+other atproto sign-ins show (Semble's was the example). The spec draws neither.
+
+- The handles this browser signed in with are kept (up to five, latest first); the latest
+  fills an empty box. A DID, kept when no handle was found, is not.
+- Typing shows a list under the box: kept handles that start with what is typed, then up to
+  six matches from Bluesky's public handle search (`app.bsky.actor.searchActorsTypeahead`),
+  each with its picture, display name and @handle. Picking one fills the box; Sign in still
+  starts the sign-in. Arrows move, Enter picks, Escape closes; the box is an ARIA combobox.
+- What is typed goes to Bluesky's public service as it is typed; the wizard already asks it
+  for the signed-in handle. Offline, only the kept handles show.
+- Passed over: signing in on pick (a pick should be checkable first); the browser's own
+  username memory (it never offered it here, and its list would sit over this one).
+- Tests: the handle box is now found as a combobox in four test files; the fake repo answers
+  the search with no one unless a test says otherwise.
