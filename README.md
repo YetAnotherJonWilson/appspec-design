@@ -20,12 +20,12 @@ no later card), or keep it with the step's other engine tasks (roadmap C4, *One 
 card*). Beside this: the view's layout tree (roadmap C9, C10), before the path reaches the
 views question; the generator spec (roadmap C12), item 2 next. The flow doc and schema lag
 § 3's rulings by design (roadmap C4).
-Deploy experiment: stage 4 built; a real deploy next, with the user;
-`../appspec-design-deploy/notes/experiment-plan.md`.
+Deploy experiment: stage 4 live; next steps to discuss;
+`../appspec-design-deploy/notes/experiment-plan.md` (and its spec changes to bring back).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. Before the repo
 goes public: a secret scan of its history (due). The user approves each commit
-message, then commits; task agents commit on their branch. Uncommitted: this wrap-up.
+message, then commits. Uncommitted: this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

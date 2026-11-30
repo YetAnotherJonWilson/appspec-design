@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-30 — deploy experiment, stage 4 live
+
+Worked only in the experiment's two clones; nothing changed here. Stage 4 is hosted and
+checked live with the user: publishing a new data type, building, deploying, signing in to a
+deployed app and saving there all work. Fixed along the way: the sign-in box remembers and
+suggests handles; generated apps build Inlay components and read the person's own record;
+a deployed app asks to write only what it saves; an unchanged app no longer shows as changed.
+Two rulings change this repo's spec and wait to be brought back: an Inlay component's fields
+come from its template (DQ-19, DQ-56), and each deployed app gets its own subdomain, since apps
+on the wizard's own address shared sign-ins (§ 7 item 5). Detail: experiment-log entries 47
+to 55.
+
 ### 2026-11-30 — deploy experiment, stage 4
 
 Worked only in the experiment's two clones; nothing changed here. The hosted sign-in and
