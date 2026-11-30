@@ -933,3 +933,17 @@ On `stage4/g1` (d86540f).
 - 2026-11-30, later: the user signed in on the hosted address. The first try's
   `invalid_client_metadata` cleared without a change to the file, so the old DNS was the
   likely cause. Saving an app there works too.
+
+## 45. Stage 4's deployed copy (G2) as built, 2026-11-30
+
+On `stage4/g2` (60c8c0c), from `stage4/g1`; merged after the integration.
+
+- `deployedCopy` returns `index.html` (loading `./src/main.js` with the import map),
+  `styles.css` and every source file as `.js`, stripped by Sucrase, fetched only at Generate.
+- The packed libraries, `@atproto/api` (1.6 MB) and `@atproto/oauth-client-browser`
+  (0.5 MB), are made by `npm run pack-libs` (part of `npm run build`) into `/gen-libs/` on
+  the wizard's origin; every deployed app's import map points at those shared files, so
+  the copy holds none. Not committed; `npm run dev` needs `npm run pack-libs` once first.
+- Left: no library versions recorded, so a wizard rebuild with newer libraries changes them
+  under every deployed app at once. The app finds its folder from its address, so a bare
+  `/apps/h/slug` must be redirected to the slash, which the worker (entry 41) does.
