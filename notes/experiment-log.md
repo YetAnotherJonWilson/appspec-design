@@ -752,3 +752,71 @@ sign-in's load unless the page is reloaded first (entry 14's test-tool crash, no
   `~/.starting-place-app-password`. `place.starting.pageLayout` goes the same way at stage 5.
 - Deploying: `npm run deploy` under Node 22.15 (`~/.nvm/versions/node/v22.15.0/bin` first on
   PATH); Wrangler is signed in to the user's Cloudflare account, with DNS read-only.
+
+## 40. Stage 4's open calls, 2026-11-30
+
+Taken from `notes/stage4-inventory.md`. Items are `builder/generator-spec.md`'s scope list,
+which leaves 2 to 12 open; each call here is mine, for this experiment, and none is written
+into the generator spec.
+
+1. Scope. Stage 4 runs publish, build, deploy and download. Placing the app on the dashboard,
+   the permission step, the dashboard apps' key and per-app permission files, and the listing
+   wait for stage 5's panes and arrangement record. Until then the dialog shows only the steps
+   that run, and the build's words drop the dashboard: "The app will be built." and "Build the
+   app"; the finished result shows the address alone. The button still reads Update from the
+   end of the build step. Passed over: drawing the dashboard steps as disabled, which promises
+   what isn't there.
+2. Item 2, the parts. One file per view and per component. `list`, `table`, `card` and
+   `checklist` show the bound type's records; `form` adds one (and edits one when its view is
+   opened with a record); `detail` shows the record its view is opened with; `menu`,
+   `forward-back` and `direct` move between views; `text` is its words; `group` shows its
+   children in order; `open` is a placeholder naming the component and its description. An
+   Inlay component is compiled with the old builder's Inlay compiler if it fits the piece,
+   otherwise a placeholder. Reads of the person's own records go to their repo; reads from the
+   network show a placeholder ("Not built in this version"), there being no app view yet.
+   Each view lays out by its layout tree, the three sizes switched by width (entry 1).
+3. Item 3. The generator runs in the browser, as the old one did and as § 1 point 1's Sucrase
+   stripping already assumes. Passed over: a build service.
+4. Item 4. The ZIP holds § 1 point 2's source project and runs on any static host after
+   `npm install && npm run build`; its sign-in derives its client from the page's origin as
+   the wizard's does, the loopback client in development. Written with JSZip, as the old
+   exporter.
+5. Item 5. Deployed files go in a Cloudflare R2 bucket (`appspec-apps`, bound to the worker
+   as `APPS`; the free tier's 10 GB is ample) under `apps/{handle}/{slug}/`, the slug the
+   app's name in lowercase with hyphens. The app's id is its working record's key; a small
+   `app.json` beside the files holds the id, the author's DID and the sign-in scope. An Update
+   writes the new files and then deletes the ones no longer listed. A slug already held by
+   another of the author's apps is refused: "Another of your apps already uses this name."
+   The 12-month rule (§ 6 item 19) is not built; nothing records an opening yet. Passed over:
+   Workers' static assets per app, which need a redeploy of the wizard; Pages projects per app.
+6. Item 6. A deployed app signs in as a public browser client of its own: the worker serves
+   its client metadata at `/apps/{handle}/{slug}/client-metadata.json` from `app.json`, its
+   redirect the app's own address. Its scope is `atproto` plus `repo:` for each of its types.
+   A private type is generated for everyone with its private features unavailable, using the
+   ruled line "This copy of the app was made without private storage."; Spaces are not tried
+   in this stage.
+7. Item 7, what breaks records already written. Types are paired by id, fields by name. It
+   breaks: a type removed, or its record type name changed (a handle change, or signing in
+   after a placeholder); a field removed; a field's kind changed; a field made required; a
+   choice removed from a field's list. It doesn't: a type or optional field added, a field
+   made optional, a choice added, any change to components, views or reads.
+8. Item 8. Progress is per step, as § 3 item 7 rules, with no streamed lines. Time limits:
+   30 seconds for each lexicon, 60 for the build, 120 for the deploy.
+9. Item 9. No GitHub export in this version.
+10. Item 10. No design framework choice; the old generator's stylesheet is carried.
+11. Item 11. Every replay fixture generates without error; for a set of them the output
+    passes `tsc --noEmit`; one browser test serves a deployed copy locally and finds its
+    sign-in screen. Signing in and writing a record is the user's check-in.
+12. Item 12. Two waves: the generator, the comparison and record fields, the worker routes and
+    the dialog in parallel against fixed interfaces; then the deployed copy and an integration
+    agent that wires them and walks Generate end to end against local storage.
+- Publishing (§ 3 item 6, carried from the old route). The worker writes each lexicon into
+  `@starting.place`'s repo as a `com.atproto.lexicon.schema` record keyed by its name, with
+  the account's app password as a secret, then makes the `_lexicon` TXT record for the name's
+  authority through Cloudflare's DNS API with a token of its own. Both are skipped if already
+  there, so a repeat is safe. The service-auth methods are `place.starting.publishLexicons`
+  and `place.starting.deployApp`, addressed to `did:web:starting.place#wizard`; the wizard's
+  sign-in asks for both, so people signed in before this asks once more.
+- Needed from the user before a real deploy: the R2 bucket, the worker secrets (the app
+  password, a DNS token for the `starting.place` zone) and the `did:web` document the
+  service-auth audience needs.
