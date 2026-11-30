@@ -59,14 +59,16 @@ experiment-log entries 31 to 37, with the "Stage 3 status" note). Since that loo
 card (entries 32, 34) and two fixes for a deleted data type's question (36, 37), merged; the
 last fix is not yet checked in three browsers.
 
+Since then (entry 38): a question already asked comes back when the person asks for it; the
+user re-checked entries 37 and 38 and found them fixed. Three browsers on main: 995 of 996
+passed; the one, Firefox's sign-out test, crashed the page under the test tools (entries 14
+and 33's known Firefox crash) and passed 9 of 10 alone.
+
 Next, in order:
-1. The user re-checks deleting a data type in an app whose two requirements share one
-   component (entry 37): "check an item" should be asked again and "go to it" open its card.
-2. Run the three-browser suite on main (`npx playwright test --workers=4`, about 12 minutes).
-3. Host it together with the user: `npm run deploy` under Node 22.12 or later, never alone;
+1. Host it together with the user: `npm run deploy` under Node 22.12 or later, never alone;
    then a real sign-in on the hosted address. Publishing `lexicons/place/starting/appDesign.json`
-   is part of that.
-4. Stage 4, starting with a stage-4 inventory and brief.
+   is part of that. Node 22.15 is installed under nvm; the shell's default is 20.19.
+2. Stage 4, starting with a stage-4 inventory and brief.
 
 The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;
