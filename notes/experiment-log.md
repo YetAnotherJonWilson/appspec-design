@@ -820,3 +820,27 @@ into the generator spec.
 - Needed from the user before a real deploy: the R2 bucket, the worker secrets (the app
   password, a DNS token for the `starting.place` zone). The worker serves the `did:web`
   document the audience names.
+
+## 41. Stage 4's worker routes (G4) as built, 2026-11-30
+
+- The caller check takes ES256K and ES256 keys (`@noble/curves`, since Workers lack
+  secp256k1); the handle must resolve back by DNS-over-HTTPS or `/.well-known/atproto-did`.
+- Publish signs in to `@starting.place` with the app password and skips a record or TXT
+  record already there; a DNS failure fails the step, Retry being safe.
+- Deploy refuses unsafe paths, a missing `index.html`, and a client-sent `app.json` or
+  `client-metadata.json`. A deployed app's `client_name` is its slug, `app.json` holding no
+  name. `/apps/*`, `/api/*` and `/.well-known/*` run the worker before the page's files.
+- Words chosen for refusals: "Can't reach your PDS." · "Your PDS wouldn't vouch for you to
+  the wizard. Sign out, sign in again, then retry." · "The wizard couldn't confirm who you
+  are. Sign out, sign in again, then retry." · "Your handle doesn't point back to your
+  account, so the wizard can't confirm it." · "This record type's name isn't under your
+  handle, so it can't be published." · "The wizard's server couldn't read this request." ·
+  "The wizard's server couldn't save the record type. Retry in a moment." · "The record type
+  is saved, but its name couldn't be made findable yet. Retry in a moment." · "An app made by
+  another account under your handle already uses this name." · "The wizard's server couldn't
+  store the app's files. Retry in a moment." · "The wizard's server refused this (error N)."
+- Left: an app renamed to a new slug leaves its old copy up; two deploys at once aren't
+  guarded; tokens live the PDS's default 60 seconds; whether a PDS issues tokens to the
+  broad-scope sign-in is unchecked.
+- Before a real deploy the user creates the `appspec-apps` bucket and sets three secrets:
+  `STARTING_PLACE_APP_PASSWORD`, `CF_DNS_API_TOKEN` (DNS edit on the zone), `CF_ZONE_ID`.
