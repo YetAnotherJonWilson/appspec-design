@@ -66,7 +66,12 @@ and 33's known Firefox crash) and passed 9 of 10 alone.
 Hosted at https://starting.place with the user (entry 39); `place.starting.appDesign` published.
 
 Next, in order:
-1. The user signs in on the hosted address and saves an app.
+1. The user signs in on the hosted address and saves an app. The first try (2026-11-30, about
+   12:45 a.m.) failed at Bluesky with `invalid_client_metadata`, though the hosted
+   `client-metadata.json` has the same shape as the old builder's working one. Likely cause:
+   servers still sent to the domain's old DigitalOcean DNS (an address that does not answer);
+   the domain has since been deleted at DigitalOcean. If it still fails after about 1:30 a.m.,
+   look into the file itself. Stage 4 does not wait on this.
 2. Stage 4, starting with a stage-4 inventory and brief.
 
 The working method (stages 1 to 3):
