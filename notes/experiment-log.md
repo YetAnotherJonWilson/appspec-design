@@ -1148,3 +1148,14 @@ shared by the worker and the wizard.
 
 Checked live by the user after the deploy: Grocery Test updated to its subdomain, its
 sign-in asked for its own two types, and adding a list worked. Stage 4 is done.
+
+## 56. Design previews online for the user's conference proposal, 2026-11-30
+
+The user's Atmosphere 2027 session proposal links to the working wizard and to the two tours
+as previews of where it's headed. Hosted at https://starting.place/preview/: an index page,
+`landing-tour` (mockup 17, the ruled landing) and `builder-tour` (mockup 23), made by
+`scripts/make-previews.py` from appspec-design's mockups with the mockup heading, intro and
+design notes removed and a plain "Design preview" header added, saying they are clickable
+drawings and that Maya, Tomas and their apps are made up. The mockups' own scene and state
+buttons are kept. Mockup 08 (the older workspace tour) passed over: ui-spec § 1 item 1 names
+mockup 17 the landing. Rerun the script after a mockup changes.
