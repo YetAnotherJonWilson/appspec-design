@@ -1037,3 +1037,35 @@ box (unless it just picked a suggestion) and the button start the sign-in, as th
 submit did. The box lost its `name`. Browser chrome can't be seen by the tests, so the user
 checks it in Firefox. Passed over: `autocomplete="new-password"` and renaming the box, both
 guesses Firefox may still see through.
+
+## 51. Generated apps build Inlay components and read the person's own record (G6), 2026-11-30
+
+The user's deployed List 3 showed "Not built in this version" for an Inlay `AviHandle` over
+their profile: G1 had made every Inlay component a placeholder (against entry 40 point 2),
+and any read beyond `self` too. Built on `stage4/g6` (750aa2b), merged as `5752b75`.
+
+- Inlay: the old builder's compiler carried. A template made only of its primitives
+  (org.atsui Stack, Row, Title, Heading, Text, Caption, Fill, Avatar, Cover, Link; at.inlay
+  Maybe, Binding) compiles and is filled from the bound record at run time; anything else
+  (another Inlay component inside, as danabra's `Profile`; Tabs; Loading) leaves the whole
+  component a placeholder. A composite with slotted components stays a placeholder.
+- The generator fetches each Inlay record the AppSpec names at Generate (DID lookup, then
+  `getRecord` on the author's server), keeping "the generator gets the AppSpec and nothing
+  else"; the session holds only slots and fields, not the template. A failed fetch leaves a
+  placeholder. Passed over: carrying the template in the session or the document.
+- Carried compiler changes: an image bound only to a DID is left empty (the Bluesky avatar
+  lookup dropped); a link gets an address only for a web address (AviHandle links an
+  `at://`); Maybe's hidden branch uses `hidden`; nested Maybes settle innermost first.
+  Styles carried, caption #767676 for contrast, Avatar sizes 32px and 80px.
+- Which record an Inlay component shows: as detail does, the record its view is opened
+  with or the person's one record of a singleton type; "Nothing here yet." otherwise.
+- The own-record rule (`ownRecordRead`): a read `from: "network"`, not derived, returning
+  one record of a singleton type, with no inputs, scope, follow or row facet, is fetched
+  from the person's own repo (`getRecord`, key `self`) through the signed-in agent; no new
+  permission. Every singleton type now loads by `getRecord` instead of `listRecords`.
+  Other people's records stay placeholders.
+- Pictures: blob fields load by `com.atproto.sync.getBlob` from the person's server, in
+  Inlay Avatar and Cover and in detail and card, alt text the field's label.
+- Left: a deployed app asks `repo:` write permission for adopted types it only reads (entry
+  40 point 6), so List 3 asks to write the profile; list and table show a file field as its
+  kind, not an image.
