@@ -1027,3 +1027,13 @@ and bring the change back to the main repo.
   "Existing-lexicon field projection") gain the exception above; ui-spec § 1 item 15's Inlay
   run loses the field card when the definition names the fields; `schema/v0.md`'s session
   note on Inlay definitions gains `recordFields`.
+
+## 50. Firefox's password menu over the handle suggestions (found by the user), 2026-11-30
+
+Firefox laid its "Manage Passwords" menu over the first suggestion. It takes a lone text box
+in a form with a submit button for a sign-in form's username, and ignores
+`autocomplete="off"` there. The sign-in card's box and button now sit in a div; Enter in the
+box (unless it just picked a suggestion) and the button start the sign-in, as the form's
+submit did. The box lost its `name`. Browser chrome can't be seen by the tests, so the user
+checks it in Firefox. Passed over: `autocomplete="new-password"` and renaming the box, both
+guesses Firefox may still see through.
