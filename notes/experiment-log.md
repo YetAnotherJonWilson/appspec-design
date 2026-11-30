@@ -1092,3 +1092,20 @@ saving path; `document-edits.ts` already sorts).
 Checked live by the user: Firefox's password menu is gone (entry 50); List 3 updated, its
 sign-in asked no write permission, and it showed the avatar and name (entries 51, 52).
 After the deploy, the user confirmed List 3 opens without the changed message.
+
+## 54. Each deployed app on its own subdomain (ruled by the user), 2026-11-30
+
+Found live: the user's Grocery Test couldn't save ("Missing required scope
+repo:…temp.list?action=create"). Every deployed app ran on the wizard's own origin, and the
+atproto browser OAuth library keeps one session per account per origin under a fixed name, so
+Grocery Test reused List 3's sign-in (no write permission). Worse, any app's code could read
+the wizard's and every other app's tokens. My call in entry 40 point 5, following § 7 item 5's
+address, missed this.
+
+The user ruled: each app on its own subdomain, `{slug}--{first label of the handle}.starting.place`
+(e.g. `grocery-test--anotherjonwilson.starting.place`), the worker keeping who owns each
+address; a clash with another account adds four characters from that account's DID; an
+address never changes once taken. Old `/apps/{handle}/{slug}/` addresses stop serving code.
+Recommended over a second domain for apps: the hole is shared sign-ins, which any separate
+origin closes; a second domain adds cookie and look-alike protection, worth it before a
+public launch. Built on `stage4/g7` (entry to follow).

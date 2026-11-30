@@ -55,6 +55,7 @@ has a front door.
 
 Rulings the user made during the experiment that change a ratified spec, not just fill a gap:
 - Entry 49: an Inlay component's fields come from its template (DQ-19, DQ-56, ui-spec § 1 item 15).
+- Entry 54: each deployed app on its own subdomain, `{slug}--{handle's first label}.starting.place` (ui-spec § 7 item 5's `/apps/{handle}/{app}` address; generator-spec item 5). A separate apps domain before a public launch.
 
 ## Where things stand and how to resume (updated 2026-11-29)
 
