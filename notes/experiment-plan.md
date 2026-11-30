@@ -51,6 +51,11 @@ has a front door.
   `.specs/done/scoped-atproto-permissions.md` and `.specs/active/atcute-oauth-spike.md`, and
   ui-spec § 3 item 9. If sign-in still fails after those, ask the user.
 
+## Spec changes to bring back to the main repo
+
+Rulings the user made during the experiment that change a ratified spec, not just fill a gap:
+- Entry 49: an Inlay component's fields come from its template (DQ-19, DQ-56, ui-spec § 1 item 15).
+
 ## Where things stand and how to resume (updated 2026-11-29)
 
 Stages 1 to 3 are built. The user has tried stage 3 locally with a real account: signing in,

@@ -1003,3 +1003,27 @@ other atproto sign-ins show (Semble's was the example). The spec draws neither.
   username memory (it never offered it here, and its list would sit over this one).
 - Tests: the handle box is now found as a combobox in four test files; the fake repo answers
   the search with no one unless a test says otherwise.
+
+## 49. An Inlay component's fields come from its template (ruled by the user), 2026-11-30
+
+The user, picking an Inlay component for a profile, was asked which of the profile's fields
+it uses, and expected the wizard to know. The spec asks: DQ-19 (2026-06-04) has the person
+pick the fields of a published type a component uses, and DQ-56 (2026-08-14) carries that
+pick on every realization that binds data, Inlay included. The user ruled to change it here
+and bring the change back to the main repo.
+
+- An Inlay template reads the record it shows through binding paths (`["record", "avatar"]`,
+  or through the view prop). The definition handed in at T12 now carries `recordFields`, those
+  names in first-read order. When the component binds one published type and some of the
+  names are its fields, those are the pick, no card; the confirm says "It shows these fields
+  of T, as its definition says: a, b and c." Names that aren't the type's fields are dropped.
+- Asked as before when the template reads no field itself (danabra.mov's `Profile` hands the
+  record on to `ProfileHeader` and others), when none of the names are the type's, or when the
+  component binds more than one published type. Passed over: following the handed-on
+  components to their own fields, which needs every definition fetched.
+- Real examples: `AviHandle` reads avatar and displayName; `ProfileHeader` banner, avatar,
+  displayName and description.
+- Spec change to bring back to appspec-design: DQ-19 and DQ-56 (wizard-flow T12's
+  "Existing-lexicon field projection") gain the exception above; ui-spec § 1 item 15's Inlay
+  run loses the field card when the definition names the fields; `schema/v0.md`'s session
+  note on Inlay definitions gains `recordFields`.
