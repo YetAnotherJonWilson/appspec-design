@@ -1,6 +1,7 @@
 # Experiment: finish the wizard to deployable
 
-Started 2026-11-28. Two clones with no remotes: `../appspec-wizard-deploy` (the code) and
+Started 2026-11-28. Two clones (the code one public since 2026-11-30 at
+https://github.com/YetAnotherJonWilson/starting-place, entry 57; push `main` there): `../appspec-wizard-deploy` (the code) and
 `../appspec-design-deploy` (this repo, the plans). I run both, make commits, and make the
 design calls the spec leaves open.
 
@@ -92,7 +93,7 @@ The working method (stages 1 to 3):
 - After parallel pieces, one integration agent merges and reconciles overlaps, and adds
   whole-app browser walks.
 - Every design call and every word chosen for an undrawn card goes in `notes/experiment-log.md`
-  (next entry: 31). Commit both repos freely; no remotes exist.
+  (next entry: 31). Commit both repos freely; the code repo's `main` pushes to GitHub (entry 57).
 - Checks: `npm run typecheck`, `npx vitest run`, `npx playwright test` (three browsers,
   about 6 minutes), `npm run check:imports`. Saved states for tests: `npm run states` from
   `e2e/states/*.answers.json`; `openAt(page, name)` in tests.

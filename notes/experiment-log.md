@@ -1159,3 +1159,15 @@ design notes removed and a plain "Design preview" header added, saying they are 
 drawings and that Maya, Tomas and their apps are made up. The mockups' own scene and state
 buttons are kept. Mockup 08 (the older workspace tour) passed over: ui-spec § 1 item 1 names
 mockup 17 the landing. Rerun the script after a mockup changes.
+
+## 57. The code open-sourced, 2026-11-30
+
+At the user's word: `../appspec-wizard-deploy` is public at
+https://github.com/YetAnotherJonWilson/starting-place under the MIT license ("Copyright (c)
+2026 Jon Wilson"), as one fresh commit (`e0e6e8a`) authored with GitHub's private address.
+The 239 earlier commits stay local on `history-before-public`; the hashes this log cites are
+there. The repo's git email is now the private address. A scan of the history found no
+secrets (the worker's live in Cloudflare, the app password in the home folder). New README;
+`package.json` named `starting-place`; the user's handle in two code examples replaced with
+a made-up one. The design repos stay private; the README says the notes the code cites
+aren't public yet. Next, with the user: deploy from GitHub to Cloudflare automatically.
