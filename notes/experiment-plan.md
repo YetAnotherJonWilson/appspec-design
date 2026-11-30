@@ -56,8 +56,7 @@ has a front door.
 Stages 1 to 3 are built. The user has tried stage 3 locally with a real account: signing in,
 saving, returning and reopening work (`notes/stage3-inventory.md`, `stage3-brief.md`;
 experiment-log entries 31 to 37, with the "Stage 3 status" note). Since that look: the order
-card (entries 32, 34) and two fixes for a deleted data type's question (36, 37), merged; the
-last fix is not yet checked in three browsers.
+card (entries 32, 34) and two fixes for a deleted data type's question (36, 37), merged.
 
 Since then (entry 38): a question already asked comes back when the person asks for it; the
 user re-checked entries 37 and 38 and found them fixed. Three browsers on main: 995 of 996
