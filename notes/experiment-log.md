@@ -1109,3 +1109,39 @@ address never changes once taken. Old `/apps/{handle}/{slug}/` addresses stop se
 Recommended over a second domain for apps: the hole is shared sign-ins, which any separate
 origin closes; a second domain adds cookie and look-alike protection, worth it before a
 public launch. Built on `stage4/g7` (entry to follow).
+
+## 55. Subdomains as built (G7), 2026-11-30
+
+On `stage4/g7` (ffc93cc), merged as `8acffe3`. One address module (`src/net/app-address.ts`)
+shared by the worker and the wizard.
+
+- Label: `{slug}--{handle's first label}`, lowercase. Over 63 characters, the slug is cut
+  first (never under 6), then the handle part; a cut's trailing hyphen dropped. A slug under 3
+  characters gets `-app` (`go-app--alice`), so `--` never lands in places 3–4 (reserved for
+  internationalized names). Passed over: refusing short names, which are real app names.
+- Clash: SHA-256 of the author's DID in base32, 4 characters, then 8, 12, 16 while each is
+  held by another account; all held, refused: "Apps by other accounts already hold every
+  address this name could have. Rename the app, then retry."
+- An app keeps its first label for good, tied to its app id, through renames and handle
+  changes. Left: a renamed app still holds its old label, so a new app of the same author
+  with the old name is refused.
+- R2: `sites/{label}.json` (owner, slug, app id, scope), `files/{label}/…`,
+  `owners/{did}/{appId}.json`, `paths/{handle}/{slug}.json` for redirects. The claim is
+  written before the files, so Retry goes to the same place. `app.json` is gone.
+- The worker routes by host: an app host (one level under `starting.place` or `localhost`)
+  serves only its files and its client metadata; POST refused; nothing of the wizard. Old
+  `/apps/{handle}/{slug}/…` addresses redirect (301) when known, else 404; app code is never
+  served from the wizard's origin. `/gen-libs/*` sends `Access-Control-Allow-Origin: *`.
+- The generated app reads its base from `document.baseURI`; the deployed `index.html`
+  carries `<base href="/">`, so the downloaded project still works in a subfolder. The
+  import map points at the wizard's origin, absolute.
+- An old-style address saved in a record counts as none: the finished card shows no address
+  row until the next Update. The dialog predicts the address without a suffix; the worker's
+  answer replaces it.
+- `wrangler.jsonc`: route `*.starting.place/*` beside the two custom domains.
+- Browser tests run the real worker code inside Playwright routes over an in-memory bucket.
+  Left: an app on `*.localhost` can't really sign in (atproto's loopback client needs a bare
+  loopback host); two deploys at once still unguarded.
+- The _lexicon TXT record's content is now quoted, as Cloudflare asks (seen by the user as a
+  warning; the record worked). The publish step itself worked live: Grocery Test's two types
+  went up and their name record was made.
