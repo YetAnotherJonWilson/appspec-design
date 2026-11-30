@@ -899,3 +899,34 @@ record, the session and the places that open apps.
   records left behind. True as the names are made today, and worth the user's look: a
   rename after a first Generate strands every record. A changed reference target is not
   counted. The banner can only be reached by keys after pausing the dialog (as before).
+
+## 44. Stage 4's generator (G1) as built, 2026-11-30
+
+On `stage4/g1` (d86540f).
+
+- Real code: content, list, form, checklist, detail, menu, forward-back, direct, group.
+  Placeholders, "Not built in this version" with the component's short name: every `open`,
+  the Inlay composite (its slotted components still shown), any component reading from the
+  network, a set of repos or a derived read, and a reconcile form. Most of fixture 02 (a
+  shared list) is placeholders; reading only the person's own repo would show it as if it
+  weren't shared.
+- Lexicons: objects become named definitions (`#<field>`, `#<field>Item`); a singleton's key
+  is `literal:self`, a collection's `tid`; `com.atproto.repo.strongRef` ships beside them.
+- Names: a type's segment keeps inner capitals as word breaks; a leading digit gets an "n";
+  code names use the part before " — ", 40 characters at most, numbered on a clash; field
+  labels split camelCase ("Created at").
+- Sign-in: the app reads its own address; on 127.0.0.1 or localhost the loopback client,
+  elsewhere client id `<folder>/client-metadata.json` and the return to that folder, in the
+  query. The old broad-scope fallback is dropped (one metadata route, entry 40 point 6).
+  Scope `atproto`, `repo:` per type, `blob:*/*` when a type holds a file.
+- Views live in the address fragment (`#/<view>/<record>`), so the browser's back works; no
+  back control on screen. A list on a view opened with a record shows the records pointing
+  at it; a form fills that reference.
+- Words chosen: Save, Delete, Add, Remove, Choose…, Saved., "Could not save: …", "Could not
+  delete: …", "<Label> is required.", "Nothing here yet.", Yes/No, Back/Next for
+  forward-back. Look: page width 960px; muted text #767676 and accent #0070d9 for contrast.
+- Checks: all 18 fixtures generate signed in and out and pass `tsc --noEmit` (`erasableSyntaxOnly`
+  on); every lexicon loads; Sucrase strips every file; fixture 01 builds with Vite, its tests
+  pass and it loads in Chromium with no errors. Never signed in for real.
+- Not done: search narrowing a list, typed and view inputs, several types bound without a
+  union (the first is used).
