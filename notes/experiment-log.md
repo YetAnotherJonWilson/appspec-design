@@ -1069,3 +1069,10 @@ and any read beyond `self` too. Built on `stage4/g6` (750aa2b), merged as `5752b
 - Left: a deployed app asks `repo:` write permission for adopted types it only reads (entry
   40 point 6), so List 3 asks to write the profile; list and table show a file field as its
   kind, not an image.
+
+## 52. A deployed app asks to write only what it saves (ruled by the user), 2026-11-30
+
+Entry 40 point 6 gave a deployed app `repo:` for every type, so List 3 asked to write the
+person's Bluesky profile while only showing it. Now `repo:` covers only the types a `form` or
+`checklist` binds (the two kinds that write), and `blob:*/*` only when one of those holds a
+file. An app that only shows records asks `atproto` alone. Reading needs no permission.
