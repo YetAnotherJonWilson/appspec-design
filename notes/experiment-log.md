@@ -818,5 +818,5 @@ into the generator spec.
   and `place.starting.deployApp`, addressed to `did:web:starting.place#wizard`; the wizard's
   sign-in asks for both, so people signed in before this asks once more.
 - Needed from the user before a real deploy: the R2 bucket, the worker secrets (the app
-  password, a DNS token for the `starting.place` zone) and the `did:web` document the
-  service-auth audience needs.
+  password, a DNS token for the `starting.place` zone). The worker serves the `did:web`
+  document the audience names.
