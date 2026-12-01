@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-11-30 — deploy experiment: previews, open source, conference proposal
+
+Nothing changed here. For the user's Atmosphere 2027 proposal: the landing tour (mockup 17)
+and the builder tour (mockup 23) went online as design previews at
+https://starting.place/preview/, made from this repo's mockups with the notes removed. The
+wizard's code is public at https://github.com/YetAnotherJonWilson/starting-place (MIT, one
+fresh commit), and a push to its `main` now deploys through Cloudflare's builds. Stage 5's
+inventory and brief are written and held, with eight calls to make before workers start.
+Detail: experiment-log entries 56 to 58.
+
 ### 2026-11-30 — deploy experiment, stage 4 live
 
 Worked only in the experiment's two clones; nothing changed here. Stage 4 is hosted and
