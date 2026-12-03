@@ -4,7 +4,7 @@ Written 2026-11-28 for planning stage 2 of `builder/ui-spec.md` § 5 item 6 poin
 2109-2136): Back, Skip for now and pause; changing and deleting; the manual workflow; the
 incomplete list; "Edit as text"; export and open a file; the phone layout; errors and notices.
 Ahead of them, the engine catch-up § 5 item 10 point 1 names (lines 2194-2227), and the
-carry-over fixes from stage 1 (`notes/experiment-log.md`, "Stage 1 status" and entry 10). Not
+carry-over fixes from stage 1 (`notes/build-log.md`, "Stage 1 status" and entry 10). Not
 in stage 2: sign-in, saving to a repo and the header's saved mark (stage 3), the generate
 dialog (stage 4), the personal page, tours and the landing.
 
@@ -18,7 +18,7 @@ listed again in part 4. None is decided here.
 The engine (`wizard:src/engine/engine.ts`) offers `nextQuestion`, `answer`, four out-of-loop
 events (`newLineOfThought`, `revisitFields`, `revisitRead`, `combineComponents`, lines
 384-505), `requestGeneration` (507), `save`/`load` of the snapshot (573-625), `holes` (630,
-fifteen records) and `gateItems` (749, the gate's three cases, experiment-log entry 5). It has
+fifteen records) and `gateItems` (749, the gate's three cases, build-log entry 5). It has
 no skip step, no door for a changed document, no deletion and no preview; its sweep (`sync`,
 513-570) is private. The browser session (`wizard:src/ui/session.ts`, 75 lines) has the guard
 that restores the engine on a refusal, and nothing else: no Back stack. The page
@@ -128,7 +128,7 @@ validator checks it (`wizard:src/engine/validate.ts:1152-1200`); no code writes 
   card but T1 and the three; the two links; the header with the app name, the workflow name,
   Resume and the ☰ button; Back on the finished card.
 - **Gap.** Back over a question that ran silent (T15 and T20 in the common case,
-  experiment-log entry 4): whether Back steps over it to the last card shown.
+  build-log entry 4): whether Back steps over it to the last card shown.
 - **Gap.** The header as built in this stage: "Untitled app" before T1 and the ☰ menu open with
   its entries are not drawn (Appendix B line 3924).
 
@@ -180,7 +180,7 @@ validator checks it (`wizard:src/engine/validate.ts:1152-1200`); no code writes 
   afterwards; the device toggle and the lock band. § 1 item 12 (488-507) and § 4 item 4 point
   1 (1897-1922): moving a component by taps ("Place", "Move", "picked up", "Put it back", the
   24px strips) and by keys ("lands here", the spoken sentence). § 6 item 14 (2331) and item
-  16 (2348). Roadmap C9 (lines 512-548) and C10 (550-575); experiment-log entry 1 (the tree,
+  16 (2348). Roadmap C9 (lines 512-548) and C10 (550-575); build-log entry 1 (the tree,
   the breakpoints) and entry 12 (the schema wording not yet in `schema/v0.md`).
 - **Drawn.** `ui-04` manual knob (tiles draggable, slots, "+ col", "+ row", ghost, slot ×,
   the "+" tab "Add a view", line 389; script 629-828); `ui-29-move-tile-taps-keys.html`
@@ -280,7 +280,7 @@ validator checks it (`wizard:src/engine/validate.ts:1152-1200`); no code writes 
   strip under the body gives the reason as returned, Next becomes Retry, the map stands); a
   failure the page did not expect (the banner in the error color with Reload); the network gone
   (the banner "Can't reach the server" with Try now; with no saving yet it touches only the
-  lookups, which already fail in their cards, experiment-log entry 13); a file that will not
+  lookups, which already fail in their cards, build-log entry 13); a file that will not
   open (U7). Leaving the page: a person not signed in is never asked (lines 525-530), so
   nothing to build before stage 3. § 6 item 17 (2352): the worker writes each notice's
   sentences, listed at the merge.
@@ -364,5 +364,5 @@ export and open the file again, all in three browsers and at phone width.
 15. Undrawn at phone width: the data type's form, the modal, the text panel (U8).
 16. The words of T15's join and wire cards and T11's existing-page choice (section 3).
 
-Items 12, 14's sentence and 16 are the kind § 6 item 17 and experiment-log entry 3 let me
+Items 12, 14's sentence and 16 are the kind § 6 item 17 and build-log entry 3 let me
 choose and log; items 1 to 5 change what the builder does and are worth the user's eye first.

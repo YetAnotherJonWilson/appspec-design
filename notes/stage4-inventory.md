@@ -1,8 +1,8 @@
 # Stage 4 inventory: Generate
 
-Written 2026-11-30 for stage 4 of `notes/experiment-plan.md`: everything behind the Generate
+Written 2026-11-30 for stage 4 of `notes/build-plan.md`: everything behind the Generate
 button (§ 5 item 6 point 1's stage four), up to "download app files, then publish a running
-app". Calls I made for this stage are `notes/experiment-log.md` entry 40; read it with this.
+app". Calls I made for this stage are `notes/build-log.md` entry 40; read it with this.
 
 Code paths are in `../appspec-wizard-deploy` (written `wizard:`), old builder paths in
 `../atproto-app-builder` (written `old:`), design paths in this repo. As of wizard `5fc98b8`,

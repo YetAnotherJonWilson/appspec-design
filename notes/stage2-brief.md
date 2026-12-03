@@ -9,7 +9,7 @@ plain messages and no Co-Authored-By trailer. Read the other repos, never write 
 - `notes/stage2-inventory.md` (this repo): every stage-2 piece (E1 to E3, U1 to
   U9, the carry-over fixes): what the spec rules, its drawings, the code today and the gaps.
   Your task's sections are your ground truth. `notes/stage1-inventory.md` covers the cards.
-- `notes/experiment-log.md` (this repo): design calls already made. Entry 16 settles stage 2's
+- `notes/build-log.md` (this repo): design calls already made. Entry 16 settles stage 2's
   open calls; follow it. Also entry 1 (layout tree), 2 (card runs), 3 (undrawn cards), 8
   (saved states), 14 (Firefox test crashes).
 - `builder/ui-spec.md`: the sections your task's inventory rows cite, and § 1 "Going back and

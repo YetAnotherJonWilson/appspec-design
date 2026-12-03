@@ -17,7 +17,7 @@ dashboard steps.
   what the spec rules, the drawings, what exists and the gaps. Your task's sections are your
   ground truth. Its § 1 says what moving each deployed app to its own subdomain (entries 54
   and 55) changes in § 7; read it whatever your piece.
-- `notes/experiment-log.md`: entry 57 settles stage 5's open calls (O1 to O8 in the
+- `notes/build-log.md`: entry 57 settles stage 5's open calls (O1 to O8 in the
   inventory); follow it. Also entries 1 (the layout tree), 14 (Firefox test crashes), 31
   (the record types and the sign-in scope), 40 and 42 (stage 4's cut of the generate
   dialog), 51 and 52 (what generated apps read and ask for), 54 and 55 (subdomains).

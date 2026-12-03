@@ -1,7 +1,9 @@
-# Experiment log: design calls made without the user
+# Build log: design calls made while building the website
 
-Each entry gives the call, why I made it, and what I passed over. All of them are open to
-review. Newest last.
+Each entry gives the call, why it was made, and what was passed over. Entries 1 to 58 are
+calls I made on my own during the deploy experiment (2026-11-28 to 2026-12-03), all open to
+the user's review. From 2026-12-03 the user rules on design calls, as in the rest of this
+repo. Newest last.
 
 ## 1. The view layout tree (roadmap C9 and C10), 2026-11-28
 
@@ -1180,3 +1182,18 @@ the Cloudflare GitHub app access to `starting-place`). Each push to `main` runs
 don't build. Node pinned by `.node-version` (22.15.0). The first build (3fc0b99) succeeded and
 deployed; the site checked live. The browser tests don't run there: run them here before a
 push. `npm run deploy` from this machine still works but is no longer the way.
+
+## 59. A component in a view drawn as its old look (triage B1, found by the user), 2026-12-03
+
+The views drew each component with the first four sketches only (form, list, menu, plain), so
+a list changed to a table still looked like a list there, and detail, card and the rest showed
+an empty box. The Components column had since grown a sketch for every kind. Call: one picture
+for both, the Components column's (`componentPicture` in `src/ui/map/components.ts`), used by
+the views and the layout editor. New browser test in `e2e/e-change.spec.ts`. Code commit
+885e5e8.
+
+## 60. The lexicon publishing script no longer names the password file (triage F9), 2026-12-03
+
+At the user's word: `scripts/publish-lexicons.mjs` reads the app password from the file a
+setting names when it runs, instead of a fixed path in the public code. How to run it is
+kept privately with the rest of the hosting setup.

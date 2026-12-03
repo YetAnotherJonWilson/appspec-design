@@ -1,18 +1,18 @@
 # Stage 5 inventory: the personal page
 
-Written 2026-11-30 for stage 5 of `notes/experiment-plan.md`: `builder/ui-spec.md` § 7, the
+Written 2026-11-30 for stage 5 of `notes/build-plan.md`: `builder/ui-spec.md` § 7, the
 personal page. That is the dashboard (the signed-in person's own side, where their apps run
 as them), the public page (the same person's page at `starting.place/@handle`, where anyone
 sees their apps read-only), the switch between the two, arrange mode (where apps are placed
 on either side), the page's background, and the record that stores each side's arrangement,
 `place.starting.pageLayout`. It also adds the generate dialog's dashboard steps that stage 4
-left out (experiment-log entry 40 point 1).
+left out (build-log entry 40 point 1).
 
 Code paths are in `../appspec-wizard-deploy` (written `wizard:`), design paths in this repo.
 As of wizard `bab620f`, design `5a51013`. A **Gap** is a place no ruling or drawing gives
 words or a look; the worker chooses and lists the choice. An **Open call** is a question the
 spec leaves open, or that entry 54 reopened; each is listed in § 3 and is decided (by the
-user or by me, in experiment-log entry 57) before workers start. This file decides none.
+user or by me, in build-log entry 57) before workers start. This file decides none.
 
 ## 0. What the code has today
 

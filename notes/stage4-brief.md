@@ -10,7 +10,7 @@ Read the other repos, never write to them.
 - `notes/stage4-inventory.md` (this repo): every stage-4 piece, G1 to G5, with
   what the spec rules, the drawings, the old builder's code and the gaps. Your task's sections
   are your ground truth.
-- `notes/experiment-log.md`: entry 40 settles stage 4's open calls; follow it. Also entries
+- `notes/build-log.md`: entry 40 settles stage 4's open calls; follow it. Also entries
   1 (layout tree), 14 (Firefox test crashes), 16 and 31.
 - `builder/ui-spec.md` and `builder/generator-spec.md`: the lines your inventory sections
   cite, and the mockups they name. Take the look from the mockup's CSS with each raw value as

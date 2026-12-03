@@ -1,9 +1,9 @@
-# Experiment: finish the wizard to deployable
+# Build plan: the website, from the wizard to deployable
 
-Started 2026-11-28. The code lives in `../appspec-wizard-deploy`, a clone of the wizard, public since 2026-11-30
-at https://github.com/YetAnotherJonWilson/starting-place (entry 57; push `main` there). The
-plans live here, in `notes/`; until 2026-12-03 they lived in a second clone,
-`../appspec-design-deploy`, now merged in and deleted. I make the design calls the spec leaves open.
+Started 2026-11-28 as an experiment in autonomous work, which ended 2026-12-03. The code lives
+in `../appspec-wizard-deploy`, public at https://github.com/YetAnotherJonWilson/starting-place
+(entry 57; push `main` there). The plans live here, in `notes/`. Since 2026-12-03 the code
+follows this repo's rules: the user approves each commit and rules on design calls.
 
 ## Goal
 
@@ -40,7 +40,7 @@ has a front door.
   overhead per task would eat the budget.
 - The engine stays tested by its replay suite. Old builder code (sign-in, record saving, the
   Cloudflare worker, the lexicon publisher, the generator) is carried over where § 2 says to.
-- Design calls the spec leaves open go in `notes/experiment-log.md`. Each entry gives the
+- Design calls the spec leaves open go in `notes/build-log.md`. Each entry gives the
   call, why I made it, and the options I passed over, so you can review them all afterward.
   The two biggest:
   - the view's layout tree and device sizes (roadmap C9 and C10), which stage 1 needs
@@ -84,11 +84,14 @@ The working method (stages 1 to 3):
 - One general-purpose agent per piece, each in its own worktree under
   `../worktrees/deploy-<id>` on branch `stage<N>/<id>` (make it with `git worktree add`, then
   symlink `node_modules` from `../appspec-wizard-deploy`). Agents commit on their branch; I
-  merge into main of `../appspec-wizard-deploy`, then remove the worktree.
+  list the commits, and merge into main of `../appspec-wizard-deploy` once the user approves,
+  then remove the worktree.
 - After parallel pieces, one integration agent merges and reconciles overlaps, and adds
   whole-app browser walks.
-- Every design call and every word chosen for an undrawn card goes in `notes/experiment-log.md`
-  (next entry: 31). Commit the code repo freely (in this repo the user approves each commit); its `main` pushes to GitHub, and a push deploys (entries 57, 58): ask the user before pushing, and run the browser tests first.
+- Every design call and every word chosen for an undrawn card goes in `notes/build-log.md`;
+  the user rules on the calls. The user approves every commit, in both repos. The code repo's
+  `main` pushes to GitHub, and a push deploys (entries 57, 58): ask the user before pushing,
+  and run the browser tests first.
 - Checks: `npm run typecheck`, `npx vitest run`, `npx playwright test` (three browsers,
   about 6 minutes), `npm run check:imports`. Saved states for tests: `npm run states` from
   `e2e/states/*.answers.json`; `openAt(page, name)` in tests.

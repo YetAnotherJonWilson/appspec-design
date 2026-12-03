@@ -86,7 +86,7 @@ sixth and seventh — across chains), whatever else is pending:
   grouping back through the same rule, no new machinery. Closing intake (the "that's everything" exit, or a
   skipped T2) leaves no chain on the floor, so the grouping questions held back here, and
   what each brings, are asked oldest answer first: questions about things come in the order
-  the things were entered (ruled by the user, `notes/experiment-log.md` entry 28).
+  the things were entered (ruled by the user, `notes/build-log.md` entry 28).
 - **T10 waits while any T20 is pending** (DQ-66, decisions.md 2026-08-27 — placement before
   navigation): the wizard never proposes a menu before the pages it would link exist. The
   placement pass mints top-level pages one answer at a time, so mid-pass the "two or more
@@ -96,7 +96,7 @@ sixth and seventh — across chains), whatever else is pending:
   (#22's wall). The first invariant that reaches *across* the chain preference rather than
   ordering within a chain. Deadlock-free: only T10 waits on a T20.
 - **T20's order question waits while anything but T10 and other order questions is pending**
-  (ruled by the user, `notes/experiment-log.md` entry 32): a page's order is asked once every
+  (ruled by the user, `notes/build-log.md` entry 32): a page's order is asked once every
   part is made and placed, so it is asked over the whole page, and T10 then waits on it under
   the invariant above. Order questions are asked in the pages' order.
 
@@ -166,7 +166,7 @@ declined.
 | view | anything but its name | T19 |
 | method, the app's name or kind | anything | nothing |
 
-**Opening a document alone** (`notes/experiment-log.md` entries 16 and 17). A file holding a
+**Opening a document alone** (`notes/build-log.md` entries 16 and 17). A file holding a
 saved record opens with its own ledger. A file holding only a document, an export, is
 checked as a hand-in is, and the questions whose answer leaves no further trace are taken as
 answered by the document as it stands: T3 (an answer with no requirement was left as a
@@ -977,7 +977,7 @@ drill-down detail views, as a side effect).
   names of the app's other views. A name already in use is refused, and the sentence shows
   under the box: "Another view is already called “<name>”. Choose a different name." *(draft
   sentence)*
-- **The order question** (ruled by the user, `notes/experiment-log.md` entry 32): for each page
+- **The order question** (ruled by the user, `notes/build-log.md` entry 32): for each page
   with two or more top-level components, once every part is made and placed (invariant 7), the
   card "Here's the order the parts sit in on <page>. Move any up or down." with a move-up-and-
   down list and the line "You can also drag them around on the map later." Its answer writes

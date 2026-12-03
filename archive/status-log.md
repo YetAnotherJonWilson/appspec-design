@@ -64,7 +64,7 @@ https://starting.place/preview/, made from this repo's mockups with the notes re
 wizard's code is public at https://github.com/YetAnotherJonWilson/starting-place (MIT, one
 fresh commit), and a push to its `main` now deploys through Cloudflare's builds. Stage 5's
 inventory and brief are written and held, with eight calls to make before workers start.
-Detail: experiment-log entries 56 to 58.
+Detail: build-log entries 56 to 58.
 
 ### 2026-11-30 — deploy experiment, stage 4 live
 
@@ -75,7 +75,7 @@ suggests handles; generated apps build Inlay components and read the person's ow
 a deployed app asks to write only what it saves; an unchanged app no longer shows as changed.
 Two rulings change this repo's spec and wait to be brought back: an Inlay component's fields
 come from its template (DQ-19, DQ-56), and each deployed app gets its own subdomain, since apps
-on the wizard's own address shared sign-ins (§ 7 item 5). Detail: experiment-log entries 47
+on the wizard's own address shared sign-ins (§ 7 item 5). Detail: build-log entries 47
 to 55.
 
 ### 2026-11-30 — deploy experiment, stage 4
@@ -85,7 +85,7 @@ saving now work. Stage 4 (Generate) was built and merged: the generator, the bro
 copy of each app, the breaking-records comparison, the worker's publish and deploy routes,
 and the generate dialog, tested in three browsers. It leaves out the dashboard, permission
 and listing steps until stage 5. My calls for the generator spec's open items 2 to 12, and
-what each piece built, are `notes/experiment-log.md` entries 40 to 46.
+what each piece built, are `notes/build-log.md` entries 40 to 46.
 
 ### 2026-11-30 — deploy experiment, hosting
 
@@ -103,14 +103,14 @@ the repo, the landing's cards, the dashboard's shelf) was built and tried by the
 real account. The user named the wizard's domain, starting.place, and its record types,
 `place.starting.appDesign` and `place.starting.pageLayout`; ruled the first page's card words
 and an order card; and found two bugs in a deleted data type's returning question, fixed. All
-of it is in `notes/experiment-log.md`, entries 31 to 37.
+of it is in `notes/build-log.md`, entries 31 to 37.
 
 ### 2026-11-29 — deploy experiment, stage 2
 
 Worked only in the experiment's two clones (`../appspec-wizard-deploy`,
 `../appspec-design-deploy`); nothing changed here. Stage 2 of finishing the wizard to
 deployable was built and tried by the user; its calls and the user's rulings made there are in
-`notes/experiment-log.md`, entries 16 to 30.
+`notes/build-log.md`, entries 16 to 30.
 
 ### 2026-11-28 — the attach card ruled; one skip for every card
 

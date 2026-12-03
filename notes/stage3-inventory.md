@@ -1,6 +1,6 @@
 # Stage 3 inventory: sign-in, saving and the landing
 
-Written 2026-11-29 for stage 3 of `notes/experiment-plan.md`: § 5 item 6 point 1's stage three
+Written 2026-11-29 for stage 3 of `notes/build-plan.md`: § 5 item 6 point 1's stage three
 (sign-in and saving to a person's repo), with the landing's opening card moved up so a hosted
 site has a front door, and the least of the dashboard that sign-in needs to land on. Not in
 stage 3: the tour and its example page (stage six), the generate dialog's publish and deploy
@@ -10,7 +10,7 @@ stage 3: the tour and its example page (stage six), the generate dialog's publis
 Code paths are in `../appspec-wizard-deploy` (written `wizard:`), old builder paths in
 `../atproto-app-builder` (written `old:`), design paths in this repo. As of wizard `5e515ab`,
 design `a0275bd`. A **Gap** is a place no ruling or drawing gives words or a look; the worker
-chooses and lists the choice. Calls I made for this stage are `notes/experiment-log.md` entry 31.
+chooses and lists the choice. Calls I made for this stage are `notes/build-log.md` entry 31.
 
 ## 0. What the code has today
 

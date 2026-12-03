@@ -10,7 +10,7 @@ Read the other repos, never write to them.
 - `notes/stage3-inventory.md` (this repo): every stage-3 piece, N1 to N6, with
   what the spec rules, the drawings, the old builder's code and the gaps. Your task's sections
   are your ground truth.
-- `notes/experiment-log.md`: entry 31 settles stage 3's open calls; follow it. Also entries
+- `notes/build-log.md`: entry 31 settles stage 3's open calls; follow it. Also entries
   14 (Firefox test crashes) and 16 (the saved record).
 - `builder/ui-spec.md`: the lines your inventory sections cite, and the mockups they name.
   Take the look from the mockup's CSS with each raw value as a theme token

@@ -19,8 +19,8 @@ no later card), or keep it with the step's other engine tasks (roadmap C4, *One 
 card*). Beside this: the view's layout tree (roadmap C9, C10), before the path reaches the
 views question; the generator spec (roadmap C12), item 2 next. The flow doc and schema lag
 § 3's rulings by design (roadmap C4).
-Deploy experiment: stage 4 live, code public; stage 5 planned, held;
-`notes/experiment-plan.md`.
+The website (starting.place): stages 1 to 4 live, code public; plan in `notes/build-plan.md`,
+design calls in `notes/build-log.md`, what is next in `notes/triage.md`.
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
 message, then commits. Uncommitted: this wrap-up.

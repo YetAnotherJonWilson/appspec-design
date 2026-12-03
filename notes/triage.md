@@ -11,9 +11,8 @@ is done and recorded where it belongs.
 
 | # | Description | Priority | Status |
 |---|---|---|---|
-| B1 | After changing a component's look (say list to table), the components table draws it right, but once dragged into a view it is drawn as its old look. | now | open |
 | B2 | In a built app, list and table show a file field's kind as a word ("image") instead of showing the picture. Detail and card show it correctly. | next | open |
-| B3 | The Deploy button stays clickable while a deploy runs, so a double click can start two deploys of the same app, which can leave it half old and half new until the next deploy. Fix: lock the button while it runs. | next | open; ships with F9 |
+| B3 | The Deploy button stays clickable while a deploy runs, so a double click can start two deploys of the same app, which can leave it half old and half new until the next deploy. Fix: lock the button while it runs. | next | open |
 | B4 | A list or table can be given a data type a person keeps only one of. Proposed: don't offer list or table for those. | later | open |
 | B5 | A renamed app keeps its old address and blocks that name. | later | open |
 | B6 | Nothing on the server stops two deploys of the same app at once (two tabs). B3 covers the double click. | back burner | open |
@@ -30,7 +29,6 @@ is done and recorded where it belongs.
 | F6 | Show records from anyone on the network. Needs an index service (an outside one, or one we run); choose it first. | later | open |
 | F7 | Stage 5, the personal page (roadmap C11; `notes/stage5-brief.md`): its eight open questions get answers first. | later | open |
 | F8 | Confirm why Inlay components still work while inlay.at is down (likely: the components are records on their authors' accounts, not on the site). | later | open |
-| F9 | The lexicon publishing script takes its password file's location from a setting when run, instead of naming the file in the code. | next | open; ships with B3 |
 
 Decided, not to build: a component made from the person's own description stays a
 placeholder; building it needs AI, so it serves developers who will finish the app

@@ -8,7 +8,7 @@ plain messages and no Co-Authored-By trailer. Read the other repos, never write 
 
 - `notes/stage1-inventory.md` (this repo): every question template T0 to T20, its answer
   shape, its drawing, the control kinds and the gaps. Your task's rows are your ground truth.
-- `notes/experiment-log.md` (this repo): design calls already made. Entry 2 (card runs),
+- `notes/build-log.md` (this repo): design calls already made. Entry 2 (card runs),
   entry 3 (undrawn cards), entry 4 (silent questions), entry 5 (finished card), entry 1
   (layout tree), entry 8 (saved states).
 - `builder/ui-spec.md` § 1 (screens; item 4 workspace and map, item 14 how the map changes,
