@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-03 (later) — daisyUI look live; HappyView chosen to try
+
+Built apps now take daisyUI's look (build-log 61), with a darker placeholder border and an
+outlined Sign Out the user approved from screenshots; committed and pushed by the user, the
+trial branch and folders deleted. A theme picker is triage F10. The user confirmed the
+component-picture fix in the browser. "Bluesky appview" is the right heading for profile
+reads and stays. Reading records from anyone needs an appview; HappyView (happyview.dev) was
+read about, and a local trial is next, before F1 (`notes/happyview.md`). The topics pane now
+keeps its list across `/clear`.
+
 ### 2026-12-03 — the experiment ends; one design repo, public; triage list
 
 The design clone was merged in with its history and deleted; this repo went public after a

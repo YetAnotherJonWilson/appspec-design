@@ -77,10 +77,11 @@ built-in components come first; stage 5, the personal page, waits (its inventory
 written; its eight open questions are not yet answered).
 
 In flight (2026-12-03):
-- F2, the look: done (log entry 61). The theme picker
-  is triage F10.
-- F1, more built-in components: next for me, a list of what built apps show today, what is
-  missing (an image component first) and a proposed set for the user to choose from.
+- F6, records from anyone on the network: next for me, a local trial of HappyView as the
+  appview (`notes/happyview.md`, findings and plan), at the user's word before F1.
+- F1, more built-in components: after the HappyView trial, a list of what built apps show
+  today, what is missing (an image component first) and a proposed set for the user to
+  choose from.
 - F5, a created date on every new data type: waiting on the user's yes or no.
 
 The working method (stages 1 to 3):

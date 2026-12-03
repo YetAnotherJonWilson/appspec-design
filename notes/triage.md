@@ -25,7 +25,7 @@ is done and recorded where it belongs.
 | F3 | Show records from a known set of people (a list of accounts, or accounts named in a record): the app reads each person's storage directly, no outside service needed. Today it shows a placeholder. | next | open |
 | F4 | Combining components: a form that edits a combination of records, a list mixing several record types, an Inlay component that holds other Inlay components. Related: roadmap C5 (pluggable components). | next | open |
 | F5 | Every new data type gets a created date and time, filled in when a record is saved, not asked about. | next | proposed, awaiting the user's yes |
-| F6 | Show records from anyone on the network. Needs an index service (an outside one, or one we run); choose it first. | later | open |
+| F6 | Show records from anyone on the network. Needs an appview (an outside one, or one we run). Candidate: HappyView, open source; findings and trial plan in `notes/happyview.md`. | now | trial next, before F1 |
 | F7 | Stage 5, the personal page (roadmap C11; `notes/stage5-brief.md`): its eight open questions get answers first. | later | open |
 | F8 | Confirm why Inlay components still work while inlay.at is down (likely: the components are records on their authors' accounts, not on the site). | later | open |
 | F10 | A theme picker for built apps, offering only daisyUI themes that pass a contrast check (cupcake's links and checkboxes are too pale). | next | open |
