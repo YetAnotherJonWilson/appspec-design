@@ -748,8 +748,8 @@ sign-in's load unless the page is reloaded first (entry 14's test-tool crash, no
   (`did:plc:fofe6qxqwtvkcxiq5nladeck`), chosen by the user over the old builder's
   `protopunx.bsky.social` and the user's own accounts; `_atproto` and `_lexicon` TXT records on
   `starting.place` point to it. `place.starting.appDesign` is published there by
-  `scripts/publish-lexicons.mjs`, which reads the app password from
-  `~/.starting-place-app-password`. `place.starting.pageLayout` goes the same way at stage 5.
+  `scripts/publish-lexicons.mjs`, which reads the account's app password from a file outside
+  the repo. `place.starting.pageLayout` goes the same way at stage 5.
 - Deploying: `npm run deploy` under Node 22.15 (`~/.nvm/versions/node/v22.15.0/bin` first on
   PATH); Wrangler is signed in to the user's Cloudflare account, with DNS read-only.
 
@@ -842,8 +842,8 @@ into the generator spec.
 - Left: an app renamed to a new slug leaves its old copy up; two deploys at once aren't
   guarded; tokens live the PDS's default 60 seconds; whether a PDS issues tokens to the
   broad-scope sign-in is unchecked.
-- Before a real deploy the user creates the `appspec-apps` bucket and sets three secrets:
-  `STARTING_PLACE_APP_PASSWORD`, `CF_DNS_API_TOKEN` (DNS edit on the zone), `CF_ZONE_ID`.
+- Before a real deploy the user creates the storage bucket and sets the worker's secrets
+  (the one-time setup is kept privately, outside the repos).
 
 ## 42. Stage 4's generate dialog (G5) as built, 2026-11-30
 
