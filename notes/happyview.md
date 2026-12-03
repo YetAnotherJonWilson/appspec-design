@@ -33,24 +33,45 @@ From its website (https://happyview.dev/ and its docs), read on 2026-12-03, not 
   hosted service HappyProto (https://happyproto.at, projects at `your-app.hpy.at`, three
   sizes from 512 MB memory and 5 GB storage, invite-only beta, no prices published).
 
-## Not known yet
+## Trial results (2026-12-03)
 
-- Whether one HappyView server can serve many apps, or each app needs its own (decides cost).
-- Whether a query can sort (newest first, by a field): not mentioned in the pages read.
-- How its own sign-in would sit beside the built apps' sign-in; built apps would use it for
-  reads only.
+A local trial ran HappyView 3.0.0-beta.40 (the macOS program, SQLite) with one record type,
+`groceryItem` from the user's Grocery Test app, and one query, "the newest of these, from
+anyone". A built app's list, changed by hand to read through HappyView instead of showing the
+placeholder, showed both records from the network. Memory use was 69 to 175 MB, disk 6 MB;
+gathering the existing records took 1 second (only two existed). The stable 2.x release has no
+macOS program, and version 3 runs scripts only through plugins (the Lua interpreter and a
+records library), fetched from HappyProto's plugin registry each time the server starts.
 
-## The plan: a small trial
+- Many apps on one server: yes. Each app gets its own client key, limited to its own address;
+  reads without sign-in are allowed and rate-limited per visitor. All apps share the server's
+  one project, redeployed whole on every change (at most 10,000 files). Up to 99 record types
+  the server takes in only those types; from 100 on it takes in every new record on the
+  network.
+- Sorting: yes, by any field, newest or oldest first. Without an explicit sort it orders by
+  the record's `createdAt` field, else by when HappyView first saw the record. Built apps save
+  no `createdAt` today, so "newest" came out wrong in the trial (triage F5).
+- Sign-in: none needed for reads; the built apps' own sign-in is unchanged. HappyView's
+  sign-in matters only for writes through it, which built apps would not use.
 
-At the user's word (2026-12-03), before F1 (built-in components):
+What the builder would set up for each app: a copy of each record type's lexicon, with
+backfill on; one query lexicon and a short Lua script per "from anyone" list; both added to
+the server's shared project; one client key set to the app's address; and in the generated
+app, the server's address and a fetch that turns the query's answer into the app's usual
+records.
 
-1. Run HappyView locally (the single program or Docker, SQLite).
-2. Give it one record type from a test app and one query ("the newest of these, from
-   anyone"), with a script.
-3. Have a built app's list read everyone's records through it, in place of the placeholder.
-4. Answer the open questions above: many apps on one server, sorting, sign-in.
-5. Report back: what the builder would need to write for each app, and whether to host it
-   ourselves or use HappyProto.
+Trial files: `../worktrees/happyview-trial/` (program, source, plugins, scripts, generated
+app, screenshot). The generator change is uncommitted on branch `happyview-trial` in
+`../worktrees/happyview-trial-wizard/`; three generator tests there fail as expected, since
+they check for the placeholder.
 
-The trial lives outside the website's code (a worktree or a scratch folder) until the user
-says how to bring it in.
+## Hosting (the user's rulings, 2026-12-03)
+
+- Try a free or cheap hosted service first (HappyProto); self-host only if that service is
+  unavailable, too expensive or does not suit the builder's use.
+- If self-hosted, the server's owner account is starting.place's.
+
+## Still open
+
+- HappyProto's invite, prices and limits (invite-only beta, no prices published).
+- Whether HappyProto's sizes hold many apps' record types in one project.
