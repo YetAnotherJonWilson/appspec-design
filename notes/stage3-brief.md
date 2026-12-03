@@ -7,7 +7,7 @@ Read the other repos, never write to them.
 
 ## Read first
 
-- `notes/stage3-inventory.md` (appspec-design-deploy): every stage-3 piece, N1 to N6, with
+- `notes/stage3-inventory.md` (this repo): every stage-3 piece, N1 to N6, with
   what the spec rules, the drawings, the old builder's code and the gaps. Your task's sections
   are your ground truth.
 - `notes/experiment-log.md`: entry 31 settles stage 3's open calls; follow it. Also entries

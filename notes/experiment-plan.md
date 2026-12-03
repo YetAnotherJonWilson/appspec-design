@@ -1,9 +1,9 @@
 # Experiment: finish the wizard to deployable
 
-Started 2026-11-28. Two clones (the code one public since 2026-11-30 at
-https://github.com/YetAnotherJonWilson/starting-place, entry 57; push `main` there): `../appspec-wizard-deploy` (the code) and
-`../appspec-design-deploy` (this repo, the plans). I run both, make commits, and make the
-design calls the spec leaves open.
+Started 2026-11-28. The code lives in `../appspec-wizard-deploy`, a clone of the wizard, public since 2026-11-30
+at https://github.com/YetAnotherJonWilson/starting-place (entry 57; push `main` there). The
+plans live here, in `notes/`; until 2026-12-03 they lived in a second clone,
+`../appspec-design-deploy`, now merged in and deleted. I make the design calls the spec leaves open.
 
 ## Goal
 
@@ -93,7 +93,7 @@ The working method (stages 1 to 3):
 - After parallel pieces, one integration agent merges and reconciles overlaps, and adds
   whole-app browser walks.
 - Every design call and every word chosen for an undrawn card goes in `notes/experiment-log.md`
-  (next entry: 31). Commit both repos freely; the code repo's `main` pushes to GitHub, and a push deploys (entries 57, 58): ask the user before pushing, and run the browser tests first.
+  (next entry: 31). Commit the code repo freely (in this repo the user approves each commit); its `main` pushes to GitHub, and a push deploys (entries 57, 58): ask the user before pushing, and run the browser tests first.
 - Checks: `npm run typecheck`, `npx vitest run`, `npx playwright test` (three browsers,
   about 6 minutes), `npm run check:imports`. Saved states for tests: `npm run states` from
   `e2e/states/*.answers.json`; `openAt(page, name)` in tests.

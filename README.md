@@ -21,7 +21,7 @@ card*). Beside this: the view's layout tree (roadmap C9, C10), before the path r
 views question; the generator spec (roadmap C12), item 2 next. The flow doc and schema lag
 § 3's rulings by design (roadmap C4).
 Deploy experiment: stage 4 live, code public; stage 5 planned, held;
-`../appspec-design-deploy/notes/experiment-plan.md` (and its spec changes to bring back).
+`notes/experiment-plan.md`.
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. Before the repo
 goes public: a secret scan of its history (due). The user approves each commit

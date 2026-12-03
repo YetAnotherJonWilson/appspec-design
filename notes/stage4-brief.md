@@ -7,7 +7,7 @@ Read the other repos, never write to them.
 
 ## Read first
 
-- `notes/stage4-inventory.md` (appspec-design-deploy): every stage-4 piece, G1 to G5, with
+- `notes/stage4-inventory.md` (this repo): every stage-4 piece, G1 to G5, with
   what the spec rules, the drawings, the old builder's code and the gaps. Your task's sections
   are your ground truth.
 - `notes/experiment-log.md`: entry 40 settles stage 4's open calls; follow it. Also entries

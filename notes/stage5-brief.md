@@ -13,7 +13,7 @@ dashboard steps.
 
 ## Read first
 
-- `notes/stage5-inventory.md` (appspec-design-deploy): every stage-5 piece, P1 to P9, with
+- `notes/stage5-inventory.md` (this repo): every stage-5 piece, P1 to P9, with
   what the spec rules, the drawings, what exists and the gaps. Your task's sections are your
   ground truth. Its § 1 says what moving each deployed app to its own subdomain (entries 54
   and 55) changes in § 7; read it whatever your piece.
