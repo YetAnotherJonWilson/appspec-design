@@ -1197,3 +1197,15 @@ the views and the layout editor. New browser test in `e2e/e-change.spec.ts`. Cod
 At the user's word: `scripts/publish-lexicons.mjs` reads the app password from the file a
 setting names when it runs, instead of a fixed path in the public code. How to run it is
 kept privately with the rest of the hosting setup.
+
+## 61. Built apps take daisyUI's look (triage F2), 2026-12-03
+
+The user looked at the before and after screenshots and approved. Built apps now use
+daisyUI's ready-made stylesheet with no Tailwind build: each app carries its own trimmed
+`daisyui.css` (25 KB compressed, all 35 themes), its theme named on the page. Buttons, inputs,
+lists, tables, cards, the menu and messages take daisyUI's classes; `styles.css` keeps layout
+and takes its colors from the theme. The default theme is light. Two changes the user
+approved from screenshots: placeholders get a darker dashed border than daisyUI's, and Sign
+Out is an outlined small button. Some themes (cupcake) have pale links and checkboxes, so a
+theme picker is its own triage row (F10), offering only themes that pass a contrast check.
+Trial commit dd39e7d, copied onto main.

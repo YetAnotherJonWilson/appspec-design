@@ -95,9 +95,13 @@ together.
 
 ## C. App Wizard product directions
 
-### C1. CSS design frameworks for generated apps — `active` (see `notes/triage.md` F2)
+### C1. CSS design frameworks for generated apps — `active` (see `notes/triage.md` F10)
 
 **Blocked on:** nothing.
+
+Part (a) is done: built apps use daisyUI's ready-made stylesheet, no Tailwind build (build
+log entry 61). Part (b), a theme picker offering only themes that pass a contrast check, is
+triage F10.
 
 Two-part question: **(a)** can the framework's primitive components adopt an existing CSS
 design framework (Bootstrap; Material Design; whatever is currently strong) rather than

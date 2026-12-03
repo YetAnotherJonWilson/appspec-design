@@ -77,14 +77,8 @@ built-in components come first; stage 5, the personal page, waits (its inventory
 written; its eight open questions are not yet answered).
 
 In flight (2026-12-03):
-- F2, the look: a daisyUI trial on branch `trial/f2-daisyui` (one commit, dd39e7d) in the
-  worktree `../worktrees/deploy-f2-daisyui`, not merged. It works without Tailwind's build;
-  each built app carries its own trimmed `daisyui.css` (25 KB compressed, all 35 themes).
-  Before and after screenshots, the trial app and its scripts are in
-  `../worktrees/deploy-f2-daisyui-shots/`. Waiting on the user's look. If yes: merge, fix the
-  faint placeholder border and the plain Sign Out button, run the full browser suite, log the
-  choices (default theme light; a theme picker becomes its own triage row, offering only
-  themes that pass a contrast check, since cupcake's links and checkboxes are pale).
+- F2, the look: done (log entry 61). The theme picker
+  is triage F10.
 - F1, more built-in components: next for me, a list of what built apps show today, what is
   missing (an image component first) and a proposed set for the user to choose from.
 - F5, a created date on every new data type: waiting on the user's yes or no.
