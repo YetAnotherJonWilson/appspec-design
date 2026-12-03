@@ -13,7 +13,8 @@ not existing artifacts.
 months later still makes sense. When an item becomes active work, it graduates — spin it into
 its own note, co-spec, or open question, and update its status here with a pointer. Statuses:
 `idea` (captured, not examined) · `exploring` (being thought through) · `active` (has its own
-artifact; this entry is just a pointer) · `done` / `dropped`.
+artifact; this entry is just a pointer) · `done` / `dropped`. This file is unordered: what to
+do next, in order, is `notes/triage.md` alone; an item that becomes a triage row points there.
 
 **Blocked on (added 2026-08-26).** Every item carries a **Blocked on:** line naming what must
 happen before it can start — a queued decision (`DQ-N`), another item, or an input only the
@@ -94,9 +95,9 @@ together.
 
 ## C. App Wizard product directions
 
-### C1. CSS design frameworks for generated apps — `idea`
+### C1. CSS design frameworks for generated apps — `active` (see `notes/triage.md` F2)
 
-**Blocked on:** nothing — but no consumer until the generator exists (C12); low value to start now.
+**Blocked on:** nothing.
 
 Two-part question: **(a)** can the framework's primitive components adopt an existing CSS
 design framework (Bootstrap; Material Design; whatever is currently strong) rather than
@@ -573,7 +574,7 @@ wizard's own line is 1024px (§ 7 item 19, 2026-10-30) and is not the apps'; wit
 side by side every pane is phone-width at any window width, about 380, 220 and 280px at 1024 and
 460, 265 and 335 at 1280, which is the basis for the default breakpoints left open here.
 
-### C11. The personal page: the home of a signed-in person, where their apps run — `idea` (captured 2026-09-23; reshaped 2026-09-27; folds in the combine-apps direction captured 2026-09-17 out of the landing-page ruling)
+### C11. The personal page: the home of a signed-in person, where their apps run — `active` (planned as the deploy experiment's stage 5; see `notes/triage.md` F7) (captured 2026-09-23; reshaped 2026-09-27; folds in the combine-apps direction captured 2026-09-17 out of the landing-page ruling)
 
 **Blocked on:** C4 step 5 (the browser UI), which the page ships with, in the same version as the
 builder (the user, 2026-09-28); C9 for the layout of the

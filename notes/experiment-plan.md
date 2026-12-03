@@ -72,14 +72,9 @@ template (49), Inlay components and the person's own record in generated apps (5
 permission only for what an app saves (52), an unchanged app showing as changed (53), shared
 sign-ins between apps and the wizard (54).
 
-Next, in order:
-1. Stage 5, the personal page (§ 7 and its mockups): write a stage-5 inventory and brief as
-   for stages 1 to 3, then fan out. It publishes `place.starting.pageLayout` and adds the
-   dashboard steps stage 4 left out (entry 40 point 1).
-2. Known gaps worth a task before or with stage 5: a renamed app keeps its old address and
-   blocks that name (55); two deploys at once unguarded (41, 55); list and table show a file
-   field as its kind (51); Inlay components that contain other Inlay components stay
-   placeholders (51).
+Next: the order is set by `notes/triage.md` (since 2026-12-03). Built apps' look and more
+built-in components come first; stage 5, the personal page, waits (its inventory and brief are
+written; its eight open questions are not yet answered).
 
 The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;
