@@ -1,12 +1,11 @@
 # appspec-design
 
-Private working repo for the **declarative app framework** ("AppSpec") design — the
+Working repo for the **declarative app framework** ("AppSpec") design — the
 redesign of the AT Protocol App Wizard's central model into a visible column/trace map
 with a serialized JSON form.
 
-**Private and local-only.** This repo is deliberately separate from the public
-`atproto-app-builder` repo so this work stays unpublished. Nothing here belongs in the
-public repo until it is deliberately promoted.
+**Public since 2026-12-03** at https://github.com/YetAnotherJonWilson/appspec-design. The
+website code it designs is https://github.com/YetAnotherJonWilson/starting-place.
 
 ## Current status
 
@@ -23,8 +22,7 @@ views question; the generator spec (roadmap C12), item 2 next. The flow doc and 
 Deploy experiment: stage 4 live, code public; stage 5 planned, held;
 `notes/experiment-plan.md`.
 
-*Needs your eye* and *To look at* are empty; nothing is `walled` or queued. Before the repo
-goes public: a secret scan of its history (due). The user approves each commit
+*Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
 message, then commits. Uncommitted: this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
@@ -58,14 +56,13 @@ and the user-only questions (`red-preparer`). Trials are evidence; the user stil
 
 An in-repo branch would drift against `main`, split artifacts between the repo and the
 strategy docs, and risk leaking into the public repo. A standalone repo keeps every
-artifact type — notes, schema drafts, mockups, example components — in one tree, keeps it
-private, and leaves open the option of a private remote (`gh repo create --private`).
+artifact type — notes, schema drafts, mockups, example components — in one tree.
 
 ## Context
 
 - Design notes / strategy: `~/.claude/plans/wizard-strategy/` (canonical; its README indexes the files) — `declarative-framework.md` for the UI and format direction, `app-wizard-positioning.md` for positioning, free/paid, deploy, identity, and the library
 - Public product repo: `../atproto-app-builder`
-- New-wizard product repo (private/local-only, working title): `../appspec-wizard` — the C4 code; this repo stays the design source until parity
+- Website code: `../appspec-wizard-deploy`, public as `starting-place`; the earlier `../appspec-wizard` (private) is kept for rollback
 
 ## Structure
 
