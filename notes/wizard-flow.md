@@ -58,8 +58,8 @@ invocation carries a provenance tag naming the answer it descends from (transiti
 T9 queued by a T8 queued by a T4 belongs to that T4's answer). The engine finishes one
 answer's chain — classify, break down, define, attach, model data — before dispatching
 another answer's pending items, so the user's train of thought is followed, not
-interleaved. Six ordering invariants bind dispatch *within* a chain (at intake, and — the
-sixth — across chains), whatever else is pending:
+interleaved. Seven ordering invariants bind dispatch *within* a chain (at intake, and — the
+sixth and seventh — across chains), whatever else is pending:
 
 - **T0 before T1** — both trigger on the empty document; T0 fires first.
 - **T7 then T8, sequential** — the draft type's cardinality precedes node creation.
@@ -83,7 +83,10 @@ sixth — across chains), whatever else is pending:
   the chain source — DQ-50's own definition), so the no-longer-deferred T15 cannot
   dispatch ahead of the new intent's first follow-up. The DQ-61 chain-drain re-offer
   (2026-08-17) is a pending T2 for this invariant's purposes — wizard-led intake holds
-  grouping back through the same rule, no new machinery.
+  grouping back through the same rule, no new machinery. Closing intake (the "that's everything" exit, or a
+  skipped T2) leaves no chain on the floor, so the grouping questions held back here, and
+  what each brings, are asked oldest answer first: questions about things come in the order
+  the things were entered (ruled by the user, `notes/experiment-log.md` entry 28).
 - **T10 waits while any T20 is pending** (DQ-66, decisions.md 2026-08-27 — placement before
   navigation): the wizard never proposes a menu before the pages it would link exist. The
   placement pass mints top-level pages one answer at a time, so mid-pass the "two or more
@@ -91,7 +94,11 @@ sixth — across chains), whatever else is pending:
   chainless while a T11-queued T10 carries its intent's chain tag, so without this rule the
   in-chain preference hands navigation the floor ahead of six earlier-queued placements
   (#22's wall). The first invariant that reaches *across* the chain preference rather than
-  ordering within a chain. Deadlock-free: T20 is never deferred.
+  ordering within a chain. Deadlock-free: only T10 waits on a T20.
+- **T20's order question waits while anything but T10 and other order questions is pending**
+  (ruled by the user, `notes/experiment-log.md` entry 32): a page's order is asked once every
+  part is made and placed, so it is asked over the whole page, and T10 then waits on it under
+  the invariant above. Order questions are asked in the pages' order.
 
 Otherwise, within a chain, invocations dispatch **in the order they were queued** — first
 queued, first asked; the invariants above are overrides of that order, not instances of it
@@ -110,13 +117,64 @@ origin default (T17), an answer classified to no requirement (T3) — live in a
 session-owned **asked/answered ledger**, keyed by template invocation, that keeps
 their triggers from re-firing. The engine owns the ledger's lifecycle and **persists
 it alongside the working document**; it is never a slot in the document, working or
-emitted. A document loaded without its session re-asks those questions — a graceful
-degradation, not data loss. T10 is keyed differently (DQ-66, 2026-08-27): the session
+emitted. A document opened without its session is read for what it settles (*Opening a
+document alone*, below). T10 is keyed differently (DQ-66, 2026-08-27): the session
 remembers the **top-level view set** T10 last fired over rather than a once-ever invocation,
 so a declined navigation offer holds only until that set grows — same home, different key.
 (The accepted-as-terminal open realization is the
 deliberate contrast: there the completion judgment depends on the state, so it is a
 **document** mark — `acceptedAsTerminal`, finding 11, 2026-07-25.)
+
+**The door** (`builder/ui-spec.md` § 3 item 3, 2026-11-07). Every change made outside a card
+(an inline form, the diagram, the data type's form, Edit as text's Apply) comes in as the
+whole document as it now stands. The engine checks it against the working-document rules
+(`schema/v0.md` § Validity) and, if any fails, refuses it whole and changes nothing.
+Otherwise it pairs the items with its own document by id, kind by kind: a changed item is an
+edit and forgets the questions in the table below; a missing item is a deletion; a new item
+is left for the sweep, a requirement written by hand counting as worded (T4, T5) and a data
+type with no origin as added by hand (T17). A field the data type's form renamed is carried
+into every slot that names it. An edit never counts as an answer.
+
+**Deletion.** Only the item goes, with two cascade rules: an answer leaves every requirement
+it pointed at, and a requirement goes with its last answer. Whatever pointed at the item
+keeps its reference, for the incomplete list and T19 to report, except where the item was
+placed or attached: a deleted component leaves every view's list (a layout keeps its column
+as an empty slot), and a deleted data type or read leaves the requirements it was attached
+to, so a requirement left with no data is asked for it again (T6). The questions asked about
+each item that pointed at the deleted one are forgotten. The first answer is changed, never
+deleted, except through Edit as text; with no answer left, T2 comes back.
+
+**The resync.** After a hand-in or a deletion the engine swaps the document in, drops the
+session state that names a gone item (its ledger keys and marks, the data-modeling draft, a
+field mid-routing), drops each pending question whose item is gone or whose trigger no
+longer fires, and runs the sweep. The rest of the ledger stays, so a declined default stays
+declined.
+
+**What an edit forgets.** The questions asked about the edited item only, by what changed:
+
+| Item | What changed | Forgotten |
+|---|---|---|
+| answer | its text | T3, T3.5, the classified-to-nothing mark |
+| requirement | its kind | T4, T5, T6 |
+| requirement | its data or reads | T6, T13, T16 |
+| requirement | its `realization` | T19 |
+| requirement | its wording or its answers | nothing |
+| data type | anything | every question about it and its fields (T9 and its sub-templates, T14, T18, T19) but T17 |
+| data type | its `origin` | T17 as well |
+| read | anything | T16, T19 |
+| component | anything but its name | T11, T12, T20, T19 |
+| view | anything but its name | T19 |
+| method, the app's name or kind | anything | nothing |
+
+**Opening a document alone** (`notes/experiment-log.md` entries 16 and 17). A file holding a
+saved record opens with its own ledger. A file holding only a document, an export, is
+checked as a hand-in is, and the questions whose answer leaves no further trace are taken as
+answered by the document as it stands: T3 (an answer with no requirement was left as a
+note), T4 and T5 (a requirement is worded as it stands), T10 (navigation covers the pages
+there now), T11 (a list with no detail page declined one), T17 (a data type with no origin
+was added by hand). Every other question fills a hole the document shows and is asked: T6
+still asks for the data of a requirement that has none. A finished document opens with no
+questions.
 
 ## Template structure
 
@@ -919,6 +977,15 @@ drill-down detail views, as a side effect).
   names of the app's other views. A name already in use is refused, and the sentence shows
   under the box: "Another view is already called “<name>”. Choose a different name." *(draft
   sentence)*
+- **The order question** (ruled by the user, `notes/experiment-log.md` entry 32): for each page
+  with two or more top-level components, once every part is made and placed (invariant 7), the
+  card "Here's the order the parts sit in on <page>. Move any up or down." with a move-up-and-
+  down list and the line "You can also drag them around on the map later." Its answer writes
+  the page's `componentIds` in the new order (and refills a `layout`'s slots in that order,
+  rows, columns and widths kept); keep and skip leave the page as it was. Asked again, over the
+  whole list, for a page that gains a part after its order was asked; a part leaving asks
+  nothing. Opening a document, or a hand edit on the map to a page's parts or layout, settles
+  that page's order question. A detail page with two or more parts is asked too.
 - **Response mode:** `closed-choice` (keep the one-view default / split) → `free-text` (view name) +
   `select-from-prior` (placement).
 - **Mutation:** creates/updates `views[]` (`id`, `name`, ordered `componentIds`).
@@ -1065,7 +1132,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
 - **Trigger:** a view's requirements exist with no components formed yet (or a `do-ui` input requirement
   and a `read` requirement coexist and have not been grouped).
 - **Default:** **one component per requirement.** Most requirements map to their own component; T15 is
-  silent and just creates them.
+  silent and just creates them, except in the cases below that ask.
 - **The interesting case — a `do-ui` input that feeds a `read`:** T15 surfaces the **one-vs-two**
   choice, with a default set by the **consumer-cardinality criterion**:
   - **One integrated component (the default when** the input's value has a **single consumer** and the
@@ -1101,6 +1168,24 @@ It runs after a view's requirements are defined and before T12 realizes each com
   name rule"), with the names of the app's other components. A name already in use is refused,
   and the sentence shows under the box: "Another component is already called “<name>”. Choose a
   different name."
+- **Requirements on the same data type (ruled by the user, 2026-11-29):** when components are
+  formed and two or more of the requirements being formed use the same data type, one question
+  asks whether they share one component or get one each. It is asked once, at the first of
+  them in the order the answers were entered, and names them all: "Should “add an item” and
+  “check an item” share one component?" (three or more: "“a”, “b” and “c”"); title "Forming
+  components", counter "One or two" ("One or three", …); "Both use Item, so they can be one
+  piece or two." The choices: **"One each"** (the default, listed first) / "each gets its own
+  piece; they can sit on the same page", and "One component for both" ("for all three") /
+  "they show as one piece, and you choose its look once". One component: one group binding all
+  of them (the copy rule unions their type and read edges), named from a read's words when one
+  of them is a read, otherwise from the shared data type's name; the others' T15s go stale, and
+  T12 asks once, its full menu open (a checklist among them when the type has a text field and
+  a yes-or-no or choice field). One each: the first is formed alone, as in the common case; a
+  data type a component already binds is not asked about again, so the rest are formed
+  silently. Recognized from the document's shape: the requirements not yet in a component that
+  use one of this requirement's data types no component binds yet. Left out, keeping their own
+  cards: the halves of an input-and-read pair, and a change to saved records with a read of its
+  type from an earlier answer (the late-arrival card's lifecycle join asks about it).
 - **Fan-out (DQ-64, 2026-08-20):** a requirement may appear in **more than one** group when
   the groups carry distinct type subsets — one intent, several per-type components (#8's
   r3: five add-forms, one per dated type). A fanned-out requirement's subsets must
@@ -1312,7 +1397,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
   DQ-32); the **`parameterizes`** edge (T11) is only the live half, from a control the reader operates.
   #8's `Settings` is the slate's first `singleton`.
 
-### T19 — Generation gate: resolve unbound requirements + unplaced components + unreachable views + what a deletion left dangling  *(grounded — decisions.md 2026-07-03 / DQ-47; extended same day / DQ-48; extended 2026-08-27 / DQ-66; the four dangling cases — Browser UI item 18, 2026-09-24)*
+### T19 — Generation gate: resolve unbound requirements + unplaced components + unreachable views + what a deletion left dangling + answers not yet requirements + fields that are gone  *(grounded — decisions.md 2026-07-03 / DQ-47; extended same day / DQ-48; extended 2026-08-27 / DQ-66; the four dangling cases — Browser UI item 18, 2026-09-24; the answer and gone-field entries — Browser UI § 3 item 3, 2026-11-22 and 2026-11-23)*
 
 The completeness check that runs when the user asks to **generate the app** (or marks the spec done).
 Authoring order is free — requirements routinely precede their components — so an unbound requirement
@@ -1326,7 +1411,8 @@ generated picker could never show one).
   composite's or group's `bindings.slots`** (the DQ-48 clause, below; slot placement per DQ-49,
   extended to `group` by DQ-57 — sitting in a slot counts as placed), **or** ≥1 view is
   **unreachable** (the DQ-66 clause, below), **or** ≥1 item is left **dangling** by a deletion
-  (the item-18 clause, below).
+  (the item-18 clause, below), **or** ≥1 answer is neither made a requirement nor left as a note,
+  **or** ≥1 slot names a field that is gone (the two later entries, below).
 - **Prompt (per unbound requirement):** "Nothing in the app is built yet to *<description>*. What
   should happen?" *(phrasing TBD)*
 - **Response mode:** `closed-choice` —
@@ -1353,25 +1439,31 @@ generated picker could never show one).
   current menu plus this page) / **remove it**. This is the backstop for a declined re-ask.
 - **Dangling items (Browser UI item 18, 2026-09-24 — the fourth clause):** deleting an item in the
   UI removes only that item (a requirement also goes with its last answer); whatever pointed at it
-  stays, marked incomplete, and this gate reports it. Four cases, each with a choice of the same
-  shape as the three above, remove always last:
+  stays, marked incomplete, and this gate reports it. Four cases, remove always last:
   - **a data type nothing uses** — named in no requirement's `dataTypeIds`, no component's
-    `bindings.dataTypeIds`, and no read: **bind it** (re-opens T6 over a requirement that takes
-    data) / **remove it**;
-  - **a component whose data type or requirement is gone** — a `bindings.dataTypeIds` or
-    `bindings.requirementIds` entry names no existing node: **rebind it** (re-opens T6 or T15 for
-    the missing edge; a component left with no requirement at all is offered T15 over an unbound
-    requirement) / **remove it**;
+    `bindings.dataTypeIds`, and no read: **fix it by hand** / **remove it**;
+  - **a component whose data type, read or requirement is gone** — a `bindings.dataTypeIds`,
+    `bindings.readIds` or `bindings.requirementIds` entry names no existing node: **fix it by
+    hand** / **remove it** (the component, whatever else it lost);
   - **a composite or group whose child is gone** — a `bindings.slots` fill names no existing
-    component: **refill the slot** (re-opens the composite's slot step) / **remove it** (the fill,
-    not the composite; an empty required slot stays reported);
+    component: **fix it by hand** / **remove what is gone** (the fill, not the composite);
   - **a menu item pointing at a gone view** — an `items[].viewId`, `pageOrder[]` or
-    `landingViewId` names no existing view: **repoint it** (re-opens T10 over the current menu)
-    / **remove it** (the item; a menu emptied this way is removed whole, and the app is then
-    `view:multi` with no nav, legal per DQ-34).
+    `landingViewId` names no existing view: **fix it by hand** / **remove what is gone** (the
+    item; a navigation component left with no pages is removed whole, whatever its kind, and
+    the app is then `view:multi` with no nav, legal per DQ-34).
   A view whose slot's component is gone is not a gate case: the empty slot is legal working state
-  and shows its dashed note (Browser UI item 4). The choices at each case are the engine's to
-  refine (Browser UI § 3 item 3); the cases themselves are fixed here.
+  and shows its dashed note (Browser UI item 4).
+- **Answers not yet requirements (the fifth entry):** an answer neither made a requirement nor
+  left as a note: **decide now** (re-opens T3 over it) / **leave it as a note** (the
+  classified-to-nothing mark) / **remove it** (not offered for the first answer).
+- **Fields that are gone (the sixth entry):** a list, component or page whose slot names a
+  field its data type no longer has (a sort, a filter, a starting value, an input's choices, a
+  read's people, a follow or its reverse link, a repeat check, a checklist's two fields): **fix
+  it by hand** / **stop using that field**, offered only when every gone field on the item is a
+  sort, a filter, a starting value or a repeat check, and which drops those settings.
+- **Fix it by hand** writes nothing: the builder opens the item in the manual workflow (a data
+  type opens its form). Every choice of the later entries re-opens the entry, so an item still
+  incomplete afterward is reported again.
 - **Status:** authored-ahead 2026-07-03; the `realization:"implicit"` slot is **un-exercised** by any
   example (small coverage debt until a forcing example legitimately claims it).
 
