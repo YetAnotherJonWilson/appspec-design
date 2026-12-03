@@ -9,18 +9,17 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-01._
+_Updated 2026-12-03._
 
-**Next action:** settle the second path step's cards one at a time, words, choices and a
-drawing in `mockups/ui-09-question-cards.html`. Next: several or one (T7), not yet drawn. The
-list, what is done, and the three engine gaps to rule after it: `notes/roadmap.md` § C4, *The
-second path step's cards*. Open with the user: draft the shared-skip engine task now (it needs
-no later card), or keep it with the step's other engine tasks (roadmap C4, *One skip for every
-card*). Beside this: the view's layout tree (roadmap C9, C10), before the path reaches the
-views question; the generator spec (roadmap C12), item 2 next. The flow doc and schema lag
-§ 3's rulings by design (roadmap C4).
-The website (starting.place): stages 1 to 4 live, code public; plan in `notes/build-plan.md`,
-design calls in `notes/build-log.md`, what is next in `notes/triage.md`.
+**Next action:** the website's triage list, `notes/triage.md`, items marked *now*. The user
+looks at the daisyUI trial's screenshots (F2) and says yes or no to F5; meanwhile Claude
+drafts F1's list of built-in components. Status and paths: `notes/build-plan.md`, *In flight*.
+The website (starting.place): stages 1 to 4 live, code public; design calls in
+`notes/build-log.md`.
+Beside this, the design thread: settle the second path step's cards one at a time in
+`mockups/ui-09-question-cards.html`, next several or one (T7), not yet drawn (roadmap § C4,
+*The second path step's cards*); the view's layout tree (roadmap C9, C10); the generator spec
+(roadmap C12), item 2 next. The flow doc and schema lag § 3's rulings by design (roadmap C4).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
 message, then commits. Uncommitted: this wrap-up.

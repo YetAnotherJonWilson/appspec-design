@@ -58,13 +58,13 @@ Rulings the user made during the experiment that change a ratified spec, not jus
 - Entry 49: an Inlay component's fields come from its template (DQ-19, DQ-56, ui-spec § 1 item 15).
 - Entry 54: each deployed app on its own subdomain, `{slug}--{handle's first label}.starting.place` (ui-spec § 7 item 5's `/apps/{handle}/{app}` address; generator-spec item 5). A separate apps domain before a public launch.
 
-## Where things stand and how to resume (updated 2026-11-30)
+## Where things stand and how to resume (updated 2026-12-03)
 
 Stages 1 to 4 are built and hosted at https://starting.place (entries 39 to 55). The user
 checked stage 4 live on 2026-11-30: publishing a new data type's lexicons, building,
 deploying, signing in to a deployed app and saving a record there all work. Deployed apps
 each live on their own subdomain, `{slug}--{handle's first label}.starting.place` (entries
-54, 55); the bucket, the three worker secrets and the wildcard DNS record are in place.
+54, 55); the hosting setup is in place.
 
 Found and fixed live along the way: sign-in broken by the first deploy (47), the handle box's
 memory and suggestions (48) and Firefox's password menu over them (50), Inlay fields from the
@@ -75,6 +75,19 @@ sign-ins between apps and the wizard (54).
 Next: the order is set by `notes/triage.md` (since 2026-12-03). Built apps' look and more
 built-in components come first; stage 5, the personal page, waits (its inventory and brief are
 written; its eight open questions are not yet answered).
+
+In flight (2026-12-03):
+- F2, the look: a daisyUI trial on branch `trial/f2-daisyui` (one commit, dd39e7d) in the
+  worktree `../worktrees/deploy-f2-daisyui`, not merged. It works without Tailwind's build;
+  each built app carries its own trimmed `daisyui.css` (25 KB compressed, all 35 themes).
+  Before and after screenshots, the trial app and its scripts are in
+  `../worktrees/deploy-f2-daisyui-shots/`. Waiting on the user's look. If yes: merge, fix the
+  faint placeholder border and the plain Sign Out button, run the full browser suite, log the
+  choices (default theme light; a theme picker becomes its own triage row, offering only
+  themes that pass a contrast check, since cupcake's links and checkboxes are pale).
+- F1, more built-in components: next for me, a list of what built apps show today, what is
+  missing (an image component first) and a proposed set for the user to choose from.
+- F5, a created date on every new data type: waiting on the user's yes or no.
 
 The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;

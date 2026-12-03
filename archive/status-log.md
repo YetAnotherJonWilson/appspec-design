@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-03 — the experiment ends; one design repo, public; triage list
+
+The design clone was merged in with its history and deleted; this repo went public after a
+gitleaks scan of both repos found nothing; hosting setup details moved to a private file and
+out of the READMEs and the log. The experiment ended: its files are now `notes/build-plan.md`
+and `notes/build-log.md`, and the website code follows this repo's rules (the user approves
+commits and rules on design calls). New `notes/triage.md` is the one ordered list of what to
+do next; the roadmap points to it. Fixed and live: views drew a component as its old look
+(build-log 59); the publish script takes its login file from a setting (60). A daisyUI trial
+for built apps' look waits on the user's review. A topics pane for following parallel threads
+was built as a Claude Code add-on for this session.
+
 ### 2026-11-30 — deploy experiment: previews, open source, conference proposal
 
 Nothing changed here. For the user's Atmosphere 2027 proposal: the landing tour (mockup 17)
