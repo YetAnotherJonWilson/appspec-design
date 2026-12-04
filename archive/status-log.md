@@ -56,6 +56,14 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-04 — F1's first components chosen; pinned-reply pane
+
+Claude listed what built apps draw today and why placeholders appear (other people's
+records, F3 and F6; combinations, F4; components described in the person's own words), then
+proposed six new kinds. The user chose image (with gallery, fixing B2), search box, filter
+and calendar, in that order; media player and timer wait (build-log 63). Outside the repo:
+the topics pane mod gained Topics / Pinned / Pick a reply buttons and a `/pin` command.
+
 ### 2026-12-04 — Created date on every new data type (F5), live
 
 The user ruled F5's six calls (build-log 62): every type the wizard makes starts with a locked

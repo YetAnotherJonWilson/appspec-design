@@ -11,9 +11,10 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 _Updated 2026-12-04._
 
-**Next action:** the website's triage list, `notes/triage.md`: F1, Claude drafts the list of
-built-in components (what built apps show today, what is missing, a proposed set). F6 waits on HappyProto's reply to the user (`notes/happyview.md`). Status and
-paths: `notes/build-plan.md`, *In flight*.
+**Next action:** the website's triage list, `notes/triage.md`: F1, the first new built-in
+components are chosen (build-log 63); next, Claude proposes how the image component works, in
+the wizard and in built apps. F6 waits on HappyProto's reply to the user
+(`notes/happyview.md`). Status and paths: `notes/build-plan.md`, *In flight*.
 The website (starting.place): stages 1 to 4 live, code public; design calls in
 `notes/build-log.md`.
 Beside this, the design thread: settle the second path step's cards one at a time in

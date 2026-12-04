@@ -1222,3 +1222,16 @@ field kind the wizard adds itself, like `id`. In built apps the add and edit for
 out: it is set when a record is first saved and kept on later edits, and a record's page
 shows it like any other field. Backed by the 2026-09-04 ordering ruling (DQ-69 item 6) and
 the HappyView trial, where "newest first" came out wrong without it.
+
+## 63. The first new built-in components (triage F1), 2026-12-04
+
+Ruled by the user. Of six proposed kinds, four come first, in this order: image (one
+record's picture large, and a gallery of every record's picture; triage B2, list and table
+showing a file field as its kind, is fixed in the same piece), search box (type words, a
+list below shows the person's own records that match), filter (pick one value of a choice
+field, the list shows only those records), calendar (records with a date on a month grid).
+Each needs its own option in the wizard, with a short description and a sketch. Waiting:
+media player (only apps with audio or video; video links mean embedding other sites) and
+timer (stores nothing; seldom needed). The proposal grouped today's placeholders by cause:
+other people's records (F3, F6), combinations (F4), and components described in the
+person's own words, the ones new kinds reduce.

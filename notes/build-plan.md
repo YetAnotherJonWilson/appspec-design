@@ -80,8 +80,9 @@ In flight (2026-12-04):
 - F6, records from anyone on the network: the local HappyView trial worked
   (`notes/happyview.md`); next, the user asks HappyProto, HappyView's hosted service, for an
   invite and prices. Trial folders stay in `../worktrees/happyview-trial*` until it replies.
-- F1, more built-in components: next, a list of what built apps show today, what is
-  missing (an image component first) and a proposed set for the user to choose from.
+- F1, more built-in components: the set is ruled (entry 63): image, search box, filter,
+  calendar, in that order. Next, how the image component works, in the wizard and in built
+  apps.
 
 The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;
