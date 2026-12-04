@@ -1209,3 +1209,16 @@ approved from screenshots: placeholders get a darker dashed border than daisyUI'
 Out is an outlined small button. Some themes (cupcake) have pale links and checkboxes, so a
 theme picker is its own triage row (F10), offering only themes that pass a contrast check.
 Trial commit dd39e7d, copied onto main.
+
+## 62. A created date on every new data type (triage F5), 2026-12-04
+
+Ruled by the user. Every data type made in the wizard gets a `createdAt` field the moment
+it is named; a type adopted from the network does not. Types already saved in older apps are
+left alone, since adding a required field to a published type would break its existing
+records. In the wizard the field shows in the type's field list from the start as "Created
+at", noted as filled in automatically, with no edit or delete, and it counts in the type's
+field total. People cannot name a field of their own `createdAt`. In the AppSpec it is a new
+field kind the wizard adds itself, like `id`. In built apps the add and edit forms leave it
+out: it is set when a record is first saved and kept on later edits, and a record's page
+shows it like any other field. Backed by the 2026-09-04 ordering ruling (DQ-69 item 6) and
+the HappyView trial, where "newest first" came out wrong without it.

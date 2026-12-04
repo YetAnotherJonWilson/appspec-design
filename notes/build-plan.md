@@ -77,9 +77,8 @@ built-in components come first; stage 5, the personal page, waits (its inventory
 written; its eight open questions are not yet answered).
 
 In flight (2026-12-03):
-- F5, a created date on every new data type: next, at the user's yes. Backed by the
-  2026-09-04 ordering ruling (`notes/decisions.md`, DQ-69 item 6) and the HappyView trial,
-  where "newest first" came out wrong without it.
+- F5, a created date on every new data type: built 2026-12-04 to the user's six rulings
+  (build-log entry 62); unit and three-browser tests pass; committed, not yet deployed.
 - F6, records from anyone on the network: the local HappyView trial worked
   (`notes/happyview.md`); next, the user asks HappyProto, HappyView's hosted service, for an
   invite and prices. Trial folders stay in `../worktrees/happyview-trial*` until it replies.

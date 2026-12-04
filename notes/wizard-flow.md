@@ -566,7 +566,11 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 - **Response mode:** `closed-choice` (yes/no) → `select-from-prior-text` or
   `free-text` for the name itself.
 - **Mutation:** sets the type's name. Creates the DataType node and writes the routing
-  requirement's `dataTypeIds` edge (finding 9, 2026-07-22).
+  requirement's `dataTypeIds` edge (finding 9, 2026-07-22). The new type starts with one
+  field the wizard keeps, `createdAt` (kind `created`): the time a record is first saved,
+  filled in by the app (triage F5, ruled 2026-12-04). It shows in the type's field list from
+  the start and counts in its field total, but cannot be changed or removed. T18's type gets
+  it too; an adopted type does not.
 - **Name already in use** (`builder/ui-spec.md` § 3 item 8, 2026-11-08): the name is compared,
   under the schema's name rule (`schema/v0.md` § Validity, "The name rule"), with the names of
   the app's data types, new and adopted together. A name already in use is refused, and the
@@ -576,7 +580,8 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
 
 ### T9 — Add a field  *(extrapolated for the slot; field-type list and the reference framing are grounded — verbatim in decisions.md; enum branch grounded — decisions.md 2026-05-30 / DQ-10; `list-of-reference` and the self-reference entries — DQ-71, 2026-09-03)*
 
-- **Trigger:** a DataType node exists but has no fields, or the user opts to add
+- **Trigger:** a DataType node exists but has no fields of the person's own (the fields
+  the wizard keeps do not count), or the user opts to add
   another, or the user **revisits an existing type's fields** (the DQ-52 evolution
   event, 2026-08-02 — a user event, like "new line of thought").
 - **Prompt:** "What's something you'd record about a *<type name>*?" → field name →
@@ -610,8 +615,9 @@ depth-first-per-answer dispatch rule (*Two layers* above; DQ-50, decisions.md 20
   sentence shows under the box: "This data type already has a field called “<name>”." Enum
   values keep exact match: two values are the same only when spelled the same. *(draft
   sentence)*
-- **Names the wizard keeps** (ruled 2026-11-25): a field name that agrees, under the same name
-  rule, with `id`, `importedFrom` or `userEdited` is refused, and the sentence shows under the
+- **Names the wizard keeps** (ruled 2026-11-25 and 2026-12-04): a field name
+  that agrees, under the same name rule, with `createdAt`, `id`, `importedFrom` or
+  `userEdited` is refused, and the sentence shows under the
   box: "The app builder uses the name “<name>” for a field of its own. Choose another."
   *(draft sentence)*
 - **Queues:** T9 again (offer another field), T9-enum / T9-media / T9-object / T9-external-id
