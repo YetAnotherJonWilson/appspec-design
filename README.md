@@ -11,10 +11,10 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 _Updated 2026-12-03._
 
-**Next action:** the website's triage list, `notes/triage.md`, items marked *now*: a local
-trial of HappyView as the appview built apps read everyone's records through (F6; findings
-and plan in `notes/happyview.md`), then Claude drafts F1's list of built-in components. F5
-waits on the user's yes or no. Status and paths: `notes/build-plan.md`, *In flight*.
+**Next action:** the website's triage list, `notes/triage.md`: F5, a created date on every
+new data type, once the user says yes; then F1, Claude drafts the list of built-in
+components. F6 waits on HappyProto's reply to the user (`notes/happyview.md`). Status and
+paths: `notes/build-plan.md`, *In flight*.
 The website (starting.place): stages 1 to 4 live, code public; design calls in
 `notes/build-log.md`.
 Beside this, the design thread: settle the second path step's cards one at a time in

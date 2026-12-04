@@ -77,12 +77,14 @@ built-in components come first; stage 5, the personal page, waits (its inventory
 written; its eight open questions are not yet answered).
 
 In flight (2026-12-03):
-- F6, records from anyone on the network: next for me, a local trial of HappyView as the
-  appview (`notes/happyview.md`, findings and plan), at the user's word before F1.
-- F1, more built-in components: after the HappyView trial, a list of what built apps show
-  today, what is missing (an image component first) and a proposed set for the user to
-  choose from.
-- F5, a created date on every new data type: waiting on the user's yes or no.
+- F5, a created date on every new data type: next, at the user's yes. Backed by the
+  2026-09-04 ordering ruling (`notes/decisions.md`, DQ-69 item 6) and the HappyView trial,
+  where "newest first" came out wrong without it.
+- F6, records from anyone on the network: the local HappyView trial worked
+  (`notes/happyview.md`); next, the user asks HappyProto, HappyView's hosted service, for an
+  invite and prices. Trial folders stay in `../worktrees/happyview-trial*` until it replies.
+- F1, more built-in components: after F5, a list of what built apps show today, what is
+  missing (an image component first) and a proposed set for the user to choose from.
 
 The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;

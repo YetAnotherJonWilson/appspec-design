@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-03 (latest) — HappyView trial done; hosted first
+
+A helper agent ran HappyView locally: a built app's list showed records from anyone through
+it; one server can serve many apps, queries sort by any field, reads need no sign-in. The
+user ruled: try a free or cheap hosted service (HappyProto) first, self-host only if it
+fails us, and starting.place's account owns a self-hosted server. Results in
+`notes/happyview.md`, committed. Built apps save no created date, so "newest first" came out
+wrong, which backs F5 (the 2026-09-04 ordering ruling already called for it). The topics pane
+now loads from `~/.claude/mods/topics` in every session.
+
 ### 2026-12-03 (later) — daisyUI look live; HappyView chosen to try
 
 Built apps now take daisyUI's look (build-log 61), with a darker placeholder border and an
