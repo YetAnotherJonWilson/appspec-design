@@ -56,7 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
-### 2026-12-03 (latest) — HappyView trial done; hosted first
+### 2026-12-04 — Created date on every new data type (F5), live
+
+The user ruled F5's six calls (build-log 62): every type the wizard makes starts with a locked
+`createdAt` field, counted and shown in its field list; older saved types are left alone;
+built apps set it at the first save, keep it on edits, leave it out of forms and show it on a
+record. Schema rule 113 and the flow's T8 and T9 updated. All unit and three-browser tests
+passed; committed (f488e13, b2f0d0d) and pushed live by the user. New triage row F11: the
+"which field lists the people" question offers fields of any kind.
+
+### 2026-12-03 — HappyView trial done; hosted first
 
 A helper agent ran HappyView locally: a built app's list showed records from anyone through
 it; one server can serve many apps, queries sort by any field, reads need no sign-in. The

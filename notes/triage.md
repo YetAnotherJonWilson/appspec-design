@@ -24,7 +24,7 @@ is done and recorded where it belongs.
 | F1 | More built-in components, so built apps show fewer placeholders. Starting with an image component; the full list to be proposed. | now | open |
 | F3 | Show records from a known set of people (a list of accounts, or accounts named in a record): the app reads each person's storage directly, no outside service needed. Today it shows a placeholder. | next | open |
 | F4 | Combining components: a form that edits a combination of records, a list mixing several record types, an Inlay component that holds other Inlay components. Related: roadmap C5 (pluggable components). | next | open |
-| F5 | Every new data type gets a created date and time, filled in when a record is saved, not asked about. It shows in the type's field list from the start, locked, like the old builder's "System" field (the user, 2026-12-04). | now | done 2026-12-04 (build-log entry 62); not yet deployed |
+| F5 | Every new data type gets a created date and time, filled in when a record is saved, not asked about. It shows in the type's field list from the start, locked, like the old builder's "System" field (the user, 2026-12-04). | now | done and deployed 2026-12-04 (build-log entry 62) |
 | F6 | Show records from anyone on the network. Needs an appview (an outside one, or one we run). Candidate: HappyView, open source; findings and trial results in `notes/happyview.md`. | now | trial done; next: try HappyProto |
 | F7 | Stage 5, the personal page (roadmap C11; `notes/stage5-brief.md`): its eight open questions get answers first. | later | open |
 | F8 | Confirm why Inlay components still work while inlay.at is down (likely: the components are records on their authors' accounts, not on the site). | later | open |

@@ -76,13 +76,11 @@ Next: the order is set by `notes/triage.md` (since 2026-12-03). Built apps' look
 built-in components come first; stage 5, the personal page, waits (its inventory and brief are
 written; its eight open questions are not yet answered).
 
-In flight (2026-12-03):
-- F5, a created date on every new data type: built 2026-12-04 to the user's six rulings
-  (build-log entry 62); unit and three-browser tests pass; committed, not yet deployed.
+In flight (2026-12-04):
 - F6, records from anyone on the network: the local HappyView trial worked
   (`notes/happyview.md`); next, the user asks HappyProto, HappyView's hosted service, for an
   invite and prices. Trial folders stay in `../worktrees/happyview-trial*` until it replies.
-- F1, more built-in components: after F5, a list of what built apps show today, what is
+- F1, more built-in components: next, a list of what built apps show today, what is
   missing (an image component first) and a proposed set for the user to choose from.
 
 The working method (stages 1 to 3):
