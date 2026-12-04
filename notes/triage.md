@@ -11,7 +11,6 @@ is done and recorded where it belongs.
 
 | # | Description | Priority | Status |
 |---|---|---|---|
-| B2 | In a built app, list and table show a file field's kind as a word ("image") instead of showing the picture. Detail and card show it correctly. | next | open |
 | B3 | The Deploy button stays clickable while a deploy runs, so a double click can start two deploys of the same app, which can leave it half old and half new until the next deploy. Fix: lock the button while it runs. | next | open |
 | B4 | A list or table can be given a data type a person keeps only one of. Proposed: don't offer list or table for those. | later | open |
 | B5 | A renamed app keeps its old address and blocks that name. | later | open |
@@ -21,7 +20,7 @@ is done and recorded where it belongs.
 
 | # | Description | Priority | Status |
 |---|---|---|---|
-| F1 | More built-in components, so built apps show fewer placeholders. Ruled (build-log entry 63): image (with gallery, fixing B2), search box, filter, calendar, in that order; media player and timer wait. | now | open |
+| F1 | More built-in components, so built apps show fewer placeholders. Ruled (build-log entry 63): image (with gallery, fixing B2), search box, filter, calendar, in that order; media player and timer wait. Image and gallery built (entry 64); search box next. | now | open |
 | F3 | Show records from a known set of people (a list of accounts, or accounts named in a record): the app reads each person's storage directly, no outside service needed. Today it shows a placeholder. | next | open |
 | F4 | Combining components: a form that edits a combination of records, a list mixing several record types, an Inlay component that holds other Inlay components. Related: roadmap C5 (pluggable components). | next | open |
 | F5 | Every new data type gets a created date and time, filled in when a record is saved, not asked about. It shows in the type's field list from the start, locked, like the old builder's "System" field (the user, 2026-12-04). | now | done and deployed 2026-12-04 (build-log entry 62) |

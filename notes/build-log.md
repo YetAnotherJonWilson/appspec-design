@@ -1235,3 +1235,32 @@ media player (only apps with audio or video; video links mean embedding other si
 timer (stores nothing; seldom needed). The proposal grouped today's placeholders by cause:
 other people's records (F3, F6), combinations (F4), and components described in the
 person's own words, the ones new kinds reduce.
+
+## 64. How the image and gallery components work (triage F1, B2), 2026-12-04
+
+Ruled by the user, as proposed. Two new built-in kinds, each its own tile in the wizard:
+"Image", one record's picture, large; "Gallery", every record's picture, in a grid. Both
+tiles are grayed out with "needs a picture field" when the bound data type has no file field
+that can hold an image, as checklist is. Choosing either brings a short card: which field is
+the picture (asked only when there is more than one), and an optional caption, a text field
+shown under the picture that is also its description for screen readers; without one, the
+field's name is the description, as today. In built apps, Image shows the record its view is
+opened with, as detail does; Gallery shows the person's own records as a grid of square
+thumbnails, leaving out records with no picture. In the same piece, list and table show a
+small thumbnail instead of the word "image" (B2). Tile sketches: a framed picture for Image,
+a 3×2 grid of squares for Gallery.
+
+As built, the calls the ruling left open:
+- The two tiles sit after Card, before Menu. A field "can hold a picture" when it is a file
+  field with no list of allowed kinds, or one that allows an image kind or any kind.
+- The card's prompt is "Which picture does … show?" when it asks for the field, "Does … show
+  a caption?" otherwise; the caption choice lists "No caption" first. The setting is stored as
+  `imageField` and `captionField` (schema rules 114 to 116). A missing setting is not a hole:
+  the built app takes the type's first field that can hold a picture. Renaming either field
+  carries over; deleting one is reported as a gone field.
+- In the gallery the caption shows under each square too, and a square opens the record's
+  page when the gallery opens one, as a list row's name does.
+- In a list, the record's first picture sits at the start of the row, 48 pixels square, and
+  the line under the name no longer names the picture's kind; a table's picture column shows
+  the same small picture.
+- Tile sketches: a framed picture with a sun over a hill; six small squares.
