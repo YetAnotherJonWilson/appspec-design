@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-04 — Image and gallery components (F1, B2), live
+
+The user ruled how image and gallery work (build-log 64): two tiles, grayed out without a
+picture field, a short card for the picture and an optional caption; list and table show a
+small picture (B2, removed from triage). Schema rules 114 to 116, the flow's T12 and the screen
+spec updated. A profile test found adopted types' fields were picked only after the kind, so
+Image, Gallery and Checklist showed grayed out; fixed (entry 65), and the user saw their avatar
+in a built app. Claude first misreported the browser tests as passing (piped through `tail`);
+the real failures were stale tile counts, fixed. Committed and pushed: 5e86719, c2ce53d,
+322f6de, e598ad1.
+
 ### 2026-12-04 — F1's first components chosen; pinned-reply pane
 
 Claude listed what built apps draw today and why placeholders appear (other people's

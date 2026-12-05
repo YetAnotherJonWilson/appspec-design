@@ -81,8 +81,8 @@ In flight (2026-12-04):
   (`notes/happyview.md`); next, the user asks HappyProto, HappyView's hosted service, for an
   invite and prices. Trial folders stay in `../worktrees/happyview-trial*` until it replies.
 - F1, more built-in components: the set is ruled (entry 63): image, search box, filter,
-  calendar, in that order. Next, how the image component works, in the wizard and in built
-  apps.
+  calendar, in that order. Image and gallery are live (entries 64, 65). Next, how the search
+  box works, in the wizard and in built apps.
 
 The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;
