@@ -1264,3 +1264,12 @@ As built, the calls the ruling left open:
   the line under the name no longer names the picture's kind; a table's picture column shows
   the same small picture.
 - Tile sketches: a framed picture with a sun over a hill; six small squares.
+
+## 65. Image and checklist over an adopted type (found by the user's profile test), 2026-12-04
+
+The wizard asks which of an adopted type's published fields to use only after the kind is
+picked, so for a type adopted just now (the Bluesky profile) Image and Gallery were grayed
+out as having no picture field, and Checklist as having no text and yes-or-no fields. Fixed,
+as the user asked, for all three: the kind tiles and the setting card count the published
+fields not picked yet, and a field the setting names joins the picked fields, so the setting
+never names a field the type lacks.
