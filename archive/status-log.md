@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-05 — Search box component (F1), pushed
+
+The user ruled the search box as proposed (build-log 66): a "Search box" tile for a piece that
+shows no data, linked through the existing linking question to a list, table, gallery or
+checklist; in built apps it keeps the records whose text fields contain every word typed, and
+says "No matches." A background agent built it; 1412 unit tests and the components browser test
+passed. Schema, the flow's T12 and the screen spec's tile count updated. Local testing could not
+publish or sign in to a built app, so the wizard was committed and pushed (68ad65e) for the
+user to test live with a recipe-box AppSpec on their Desktop. Also fixed the user's status line,
+which overcounted context since Opus 5.5 reports a 1M window.
+
 ### 2026-12-04 — Image and gallery components (F1, B2), live
 
 The user ruled how image and gallery work (build-log 64): two tiles, grayed out without a

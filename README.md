@@ -9,11 +9,11 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-04._
+_Updated 2026-12-05._
 
-**Next action:** the website's triage list, `notes/triage.md`: F1, image and gallery are live
-(build-log 64, 65); next, Claude proposes how the search box works, in the wizard and in built
-apps. F6 waits on HappyProto's reply to the user
+**Next action:** the website's triage list, `notes/triage.md`: F1, the search box is built and
+pushed (build-log 66); the user tests it live with `~/Desktop/recipe-box.appspec.json`, then
+Claude proposes how the filter works. F6 waits on HappyProto's reply to the user
 (`notes/happyview.md`). Status and paths: `notes/build-plan.md`, *In flight*.
 The website (starting.place): stages 1 to 4 live, code public; design calls in
 `notes/build-log.md`.
@@ -23,7 +23,8 @@ Beside this, the design thread: settle the second path step's cards one at a tim
 (roadmap C12), item 2 next. The flow doc and schema lag § 3's rulings by design (roadmap C4).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: this wrap-up.
+message, then commits. Uncommitted: the search box notes (build-log 66, schema, flow, screen
+spec, build plan, triage) and this wrap-up, waiting on the user's live test.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

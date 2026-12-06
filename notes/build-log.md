@@ -1274,3 +1274,31 @@ as the user asked, for all three: the kind tiles and the setting card count the 
 fields not picked yet, and a field the setting names joins the picked fields, so the setting
 never names a field the type lacks. The user checked it live: an Image of their Bluesky avatar,
 captioned with the display name, shows in a built app.
+
+## 66. How the search box works (triage F1), 2026-12-05
+
+Ruled by the user, as proposed. A new built-in kind, "Search box" ("type words to narrow a
+list"), for a piece that shows no data: a control. It has no setting card; the wizard's
+existing question then asks which list, table, gallery or checklist it narrows. In built apps
+it is a text box; the component it narrows keeps only the records whose text fields together
+contain every word typed, case ignored, from the person's own records already loaded, so
+nothing new is fetched. With records but no match it says "No matches."; an empty box shows
+everything. Tile sketch: a rounded box with a magnifying glass. The two choices put to the
+user, which fields it searches and whether it holds its own list, were settled as leaned:
+every text field, and a separate component linked to a list.
+
+As built, the calls the ruling left open:
+- The tile sits after Checklist, before Forward / back. It is grayed out with "for a piece
+  that shows no data" when the piece is bound to a data type. That limit is the wizard's only:
+  the schema adds `search` to the kinds and no rule of its own.
+- The linking question offers only list, table, gallery and checklist components for a search
+  box; when there are none yet it offers every component, and the search box then builds as a
+  placeholder, as it does when linked to anything else or to nothing. Components are not
+  limited to the same page, as pages are made later in the wizard.
+- In built apps the box and the component it narrows share the typed words; the words clear
+  when the page opens and when it is left. The box is labeled "Search <name>" for screen
+  readers. A gallery whose matching records have no picture also says "No matches."
+- Examples 06 and 09 now realize their search controls as search boxes. 09 builds a working
+  one; 06's list reads other people's records, so it stays a placeholder until F6.
+- Checks: typecheck clean; 1412 unit tests passed, 0 failed; the components browser test 18
+  passed, 0 failed in three browsers.
