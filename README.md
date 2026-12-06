@@ -9,22 +9,21 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-05._
+_Updated 2026-12-06._
 
-**Next action:** the website's triage list, `notes/triage.md`: F1, the search box is built and
-pushed (build-log 66); the user tests it live with `~/Desktop/recipe-box.appspec.json`, then
-Claude proposes how the filter works. F6 waits on HappyProto's reply to the user
+**Next action:** the website's triage list, `notes/triage.md`: F1, the search box is live and
+tested (build-log 66); the filter is proposed, waiting on the user's choice: through the list's
+read setting (DQ-69, DQ-70) or the search box's way. F6 waits on HappyProto's reply to the user
 (`notes/happyview.md`). Status and paths: `notes/build-plan.md`, *In flight*.
 The website (starting.place): stages 1 to 4 live, code public; design calls in
 `notes/build-log.md`.
-Beside this, the design thread: settle the second path step's cards one at a time in
-`mockups/ui-09-question-cards.html`, next several or one (T7), not yet drawn (roadmap § C4,
-*The second path step's cards*); the view's layout tree (roadmap C9, C10); the generator spec
-(roadmap C12), item 2 next. The flow doc and schema lag § 3's rulings by design (roadmap C4).
+The older design threads (the second path step's cards in `mockups/ui-09-question-cards.html`,
+roadmap C4, C9, C10, C12, the generator spec) are paused until version 1, then archived; much
+of what they left open was decided in `notes/build-log.md` (the generator spec's items 2 to 12
+are entry 40).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: the search box notes (build-log 66, schema, flow, screen
-spec, build plan, triage) and this wrap-up, waiting on the user's live test.
+message, then commits. Uncommitted: none.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
