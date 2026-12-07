@@ -20,7 +20,7 @@ is done and recorded where it belongs.
 
 | # | Description | Priority | Status |
 |---|---|---|---|
-| F1 | More built-in components, so built apps show fewer placeholders. Ruled (build-log entry 63): image (with gallery, fixing B2), search box, filter, calendar, in that order; media player and timer wait. Image and gallery built (entry 64); search box built (entry 66); filter next. | 1 | open |
+| F1 | More built-in components, so built apps show fewer placeholders. Ruled (build-log entry 63): image (with gallery, fixing B2), search box, filter, calendar, in that order; media player and timer wait. Image and gallery built (entry 64); search box built (entry 66); filter built (entry 67); calendar next. | 1 | open |
 | F3 | Show records from a known set of people (a list of accounts, or accounts named in a record): the app reads each person's storage directly, no outside service needed. Today it shows a placeholder. | 2 | open |
 | F4 | Combining components: a form that edits a combination of records, a list mixing several record types, an Inlay component that holds other Inlay components. Related: roadmap C5 (pluggable components). | 2 | open |
 | F5 | Every new data type gets a created date and time, filled in when a record is saved, not asked about. It shows in the type's field list from the start, locked, like the old builder's "System" field (the user, 2026-12-04). | 1 | done and deployed 2026-12-04 (build-log entry 62) |

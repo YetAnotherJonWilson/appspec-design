@@ -1249,7 +1249,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
   a label/heading over a data component is its own small `show` content component, its requirement
   fanning from the same answer — do not mix realizations):
   - a framework **`componentType`** (closed-top set `list`/`detail`/`form`/`table`/`card`/`image`/
-    `gallery`/`menu`/`text`/`checklist`/`search`/`forward-back`/`direct` — the last two added by DQ-45,
+    `gallery`/`menu`/`text`/`checklist`/`search`/`filter`/`forward-back`/`direct` — the last two added by DQ-45,
     2026-07-03, the chrome nav siblings of `menu`, must-match `navControlType`) — render **derived**
     from the type + the bound data type's fields; some primitives need a small field→role config
     (`componentConfig`). An **`image`** or **`gallery`** (ruled 2026-12-04, build-log entry 64) is
@@ -1259,6 +1259,12 @@ It runs after a view's requirements are defined and before T12 realizes each com
     A **`search`** box (ruled 2026-12-05, build-log entry 66) is offered only for a piece bound to
     no data type; it has no card, and T11 then asks which list, table, gallery or checklist it
     narrows (its `parameterizes`).
+    A **`filter`** (ruled 2026-12-06, build-log entry 67) is offered only for a piece bound to no
+    data type, when some data type has an `enum` field; its card asks which (only when there are
+    several) and declares the filter's own typed input, one value of that field (DQ-69 + DQ-70).
+    T11 then offers the lists, tables, galleries and checklists showing that field's type; one
+    with no input of that type gets one, named as the filter's, and the edge fills it
+    (`{ target, input }`).
     A **`checklist`** asks for it in the same answer (ruled 2026-11-25): which `text` field is
     each row's label (`labelField`), and which field the checkbox reads and writes
     (`checkedField`), a `yes-no` field or an `enum` field; for an `enum` field, which of its

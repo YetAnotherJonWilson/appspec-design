@@ -1302,3 +1302,34 @@ As built, the calls the ruling left open:
   one; 06's list reads other people's records, so it stays a placeholder until F6.
 - Checks: typecheck clean; 1412 unit tests passed, 0 failed; the components browser test 18
   passed, 0 failed in three browsers.
+
+## 67. How the filter works (triage F1), 2026-12-06
+
+Ruled by the user, as proposed, choosing the route DQ-69 + DQ-70 already rule over the search
+box's: a filter by a field value is a typed input that the control fills, not rows hidden on
+screen. A new built-in kind, "Filter" ("pick a value to narrow a list"), for a piece that shows
+no data. One card asks which choice field it filters by; the wizard's existing linking question
+then asks which list, table, gallery or checklist it narrows, and the wizard adds the matching
+setting to that component itself, with no question about it. In built apps it is a row of
+buttons, "All" and then each value, "All" picked when the page opens; a narrowed component with
+records but no match says "No matches.". Tile sketch: a row of three pills, the first filled.
+
+As built, the calls the ruling left open:
+- The setting goes on the narrowed component's own `inputs`, not on a new `reads[]` entry: a
+  list of the person's own records has no read entry, and a component may declare typed inputs
+  that its `parameterizes` edge fills (DQ-69 + DQ-70). Its name is the filter's own, numbered
+  on a clash; a component that already has an input of the same type is linked to that one.
+- The tile sits after Search box, before Forward / back. It is grayed out with "for a piece
+  that shows no data" when the piece is bound to a data type, and with "needs a choice field"
+  when no data type of the app has one: the list it will narrow may not be made yet. The card
+  lists every choice field as "Type · field", with its values under it, and is skipped when
+  there is only one. The filter's own input is one value of that field.
+- The linking question offers the lists, tables, galleries and checklists that show the
+  field's type; when there are none it falls back as the search box's does, and the filter
+  then builds as a placeholder, as it does when linked to anything else or to nothing.
+- In built apps a record matches when its field holds the value picked exactly. The value
+  clears when the page is left. The buttons are a labeled group ("Filter <name> by <field>"),
+  each with `aria-pressed`. A list can have both a search box and a filter; a record then has
+  to match both.
+- Checks: typecheck clean; 1424 unit tests passed, 0 failed; the components browser test 18
+  passed, 0 failed in three browsers.

@@ -11,9 +11,9 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 _Updated 2026-12-06._
 
-**Next action:** the website's triage list, `notes/triage.md`: F1, the search box is live and
-tested (build-log 66); the filter is proposed, waiting on the user's choice: through the list's
-read setting (DQ-69, DQ-70) or the search box's way. F6 waits on HappyProto's reply to the user
+**Next action:** the website's triage list, `notes/triage.md`: F1, the search box is live (build-log
+66); the filter is built, not yet pushed (build-log 67); next, Claude proposes how the calendar
+works. F6 waits on HappyProto's reply to the user
 (`notes/happyview.md`). Status and paths: `notes/build-plan.md`, *In flight*.
 The website (starting.place): stages 1 to 4 live, code public; design calls in
 `notes/build-log.md`.

@@ -82,7 +82,8 @@ In flight (2026-12-04):
   invite and prices. Trial folders stay in `../worktrees/happyview-trial*` until it replies.
 - F1, more built-in components: the set is ruled (entry 63): image, search box, filter,
   calendar, in that order. Image and gallery are live (entries 64, 65); the search box is
-  built (entry 66). Next, how the filter works, in the wizard and in built apps.
+  live (entry 66); the filter is built (entry 67). Next, how the calendar works, in the wizard
+  and in built apps.
 
 The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;
