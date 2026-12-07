@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-06 — Filter component (F1), live; triage numbered
+
+The user ruled the filter through DQ-69 + DQ-70's typed input rather than the search box's way
+(build-log 67): a "Filter" tile, a card for the choice field, and the linking question adds the
+matching input to the list it narrows; built apps show "All" and a button per value. 1424 unit
+tests and the full browser suite passed; pushed (6d848ce), and the user tested it live with
+`~/Desktop/recipe-box-filter.appspec.json`. Triage priorities became 1, 2, 3; added F12 (handle
+suggestions in built apps, 3), F13 (one card for a split answer's two halves, 3) and F14 (help
+on every card, 2). README's stale design-thread line replaced: the older threads are paused
+until version 1 (generator-spec items 2 to 12 were decided in build-log 40).
+
 ### 2026-12-05 — Search box component (F1), pushed
 
 The user ruled the search box as proposed (build-log 66): a "Search box" tile for a piece that

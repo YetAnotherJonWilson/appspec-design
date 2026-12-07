@@ -20,7 +20,7 @@ is done and recorded where it belongs.
 
 | # | Description | Priority | Status |
 |---|---|---|---|
-| F1 | More built-in components, so built apps show fewer placeholders. Ruled (build-log entry 63): image (with gallery, fixing B2), search box, filter, calendar, in that order; media player and timer wait. Image and gallery built (entry 64); search box built (entry 66); filter built (entry 67); calendar next. | 1 | open |
+| F1 | More built-in components, so built apps show fewer placeholders. Ruled (build-log entry 63): image (with gallery, fixing B2), search box, filter, calendar, in that order; media player and timer wait. Image and gallery built (entry 64); search box built (entry 66); filter live (entry 67); calendar next. | 1 | open |
 | F3 | Show records from a known set of people (a list of accounts, or accounts named in a record): the app reads each person's storage directly, no outside service needed. Today it shows a placeholder. | 2 | open |
 | F4 | Combining components: a form that edits a combination of records, a list mixing several record types, an Inlay component that holds other Inlay components. Related: roadmap C5 (pluggable components). | 2 | open |
 | F5 | Every new data type gets a created date and time, filled in when a record is saved, not asked about. It shows in the type's field list from the start, locked, like the old builder's "System" field (the user, 2026-12-04). | 1 | done and deployed 2026-12-04 (build-log entry 62) |
@@ -30,6 +30,8 @@ is done and recorded where it belongs.
 | F10 | A theme picker for built apps, offering only daisyUI themes that pass a contrast check (cupcake's links and checkboxes are too pale). | 2 | open |
 | F11 | The question "Which field of the <record> lists the people?" (asked when a list's records come from people the app keeps a list of) offers every field of the record, any kind, so dates and plain text are offered. Decide what kind of field can hold a list of people, then offer only those. Related: F3. | 3 | open |
 | F12 | Built apps' sign-in box suggests handles as you type, like the wizard's (build-log entry 48): handles this browser signed in with, then matches from Bluesky's public handle search. Each app keeps its own list, since each lives on its own address. | 3 | open |
+| F13 | When one answer splits into two pieces (something the app shows, something the person does), the wizard asks on two cards for each piece's words, each showing the whole answer to trim, without saying what the other piece is; confusing (the user, testing the filter, 2026-12-06). Proposed: one card showing the answer once, with two short empty boxes, "What does the app show?" and "What does the person do?", each with an example, and a line saying the words name the two pieces on the map. No guessing at the words: that would need AI. | 3 | open |
+| F14 | More help on every question card: a question-mark button that opens help for the card being answered, with ways to get more, such as examples or a longer explanation (for instance, "every requirement becomes a component shown on a page of your app: what is that component for?"). | 2 | open |
 
 Decided, not to build: a component made from the person's own description stays a
 placeholder; building it needs AI, so it serves developers who will finish the app

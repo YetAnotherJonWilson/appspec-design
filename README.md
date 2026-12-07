@@ -11,9 +11,9 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 _Updated 2026-12-06._
 
-**Next action:** the website's triage list, `notes/triage.md`: F1, the search box is live (build-log
-66); the filter is built, not yet pushed (build-log 67); next, Claude proposes how the calendar
-works. F6 waits on HappyProto's reply to the user
+**Next action:** the website's triage list, `notes/triage.md`: F1, the search box and the
+filter are live (build-log 66, 67); next, Claude proposes how the calendar works, the last of
+the four. F6 waits on HappyProto's reply to the user
 (`notes/happyview.md`). Status and paths: `notes/build-plan.md`, *In flight*.
 The website (starting.place): stages 1 to 4 live, code public; design calls in
 `notes/build-log.md`.
@@ -23,7 +23,7 @@ of what they left open was decided in `notes/build-log.md` (the generator spec's
 are entry 40).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: none.
+message, then commits. Uncommitted: the filter marked live, triage F13 and F14, this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
