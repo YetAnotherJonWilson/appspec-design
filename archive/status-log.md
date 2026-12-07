@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-07 — Calendar ruled (F1); staging planned (F15)
+
+The user took all three leans on the calendar (build-log 68): one data type, a month grid with
+a narrow-screen list of days, narrowable by the search box and filter; it waits for staging.
+Local testing can't sign in to a built app, so the user chose a staging copy first (build-log
+69, triage F15): staging.starting.place behind Cloudflare Access, its test apps open at
+`<label>--stg.starting.place` (the free certificate covers one level only), its own worker and
+bucket from a `staging` branch, sharing the live publishing account, signed in with the user's
+own account. A separate staging name prefix and a test account were weighed and dropped.
+`recipes--staging` was dropped because live labels already use `--`.
+
 ### 2026-12-06 — Filter component (F1), live; triage numbered
 
 The user ruled the filter through DQ-69 + DQ-70's typed input rather than the search box's way

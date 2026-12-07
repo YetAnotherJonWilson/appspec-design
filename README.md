@@ -9,12 +9,13 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-06._
+_Updated 2026-12-07._
 
-**Next action:** the website's triage list, `notes/triage.md`: F1, the search box and the
-filter are live (build-log 66, 67); next, Claude proposes how the calendar works, the last of
-the four. F6 waits on HappyProto's reply to the user
-(`notes/happyview.md`). Status and paths: `notes/build-plan.md`, *In flight*.
+**Next action:** the website's triage list, `notes/triage.md`: F15, a staging copy of the
+website, planned in build-log 69; next, the setup session with the user (their part is listed
+at the end of entry 69), then the code change and the `staging` branch. After it, the
+calendar (F1, ruled in build-log 68) is built and tested on staging. F6 waits on HappyProto's
+reply to the user (`notes/happyview.md`). Status and paths: `notes/build-plan.md`, *In flight*.
 The website (starting.place): stages 1 to 4 live, code public; design calls in
 `notes/build-log.md`.
 The older design threads (the second path step's cards in `mockups/ui-09-question-cards.html`,
@@ -23,7 +24,8 @@ of what they left open was decided in `notes/build-log.md` (the generator spec's
 are entry 40).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: the filter marked live, triage F13 and F14, this wrap-up.
+message, then commits. Uncommitted: the calendar ruling and the staging plan (build-log 68,
+69, triage, build plan), this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

@@ -1333,3 +1333,74 @@ As built, the calls the ruling left open:
   to match both.
 - Checks: typecheck clean; 1424 unit tests passed, 0 failed; the components browser test 18
   passed, 0 failed in three browsers.
+
+## 68. How the calendar works (triage F1), 2026-12-07
+
+Ruled by the user, as proposed, all three leans taken; to be built once staging is up
+(entry 69). A new built-in kind, "Calendar" ("records on a month grid"), for a piece bound to
+a data type with a date field; grayed out with "needs a date field" otherwise (every new type
+has its created date, entry 62, so only an adopted type can lack one). One card asks "Which
+date puts each … on the calendar?", listing the type's date fields, the created date
+included, skipped when there is only one; when the type has a text field, it can also ask which
+one labels each entry, the record's name otherwise, as a list row's. In built apps it opens on
+the current month with Previous, Next and Today; each day lists its records' labels, the first
+few then "+ N more"; dates fall on days by the viewer's local time; an entry opens the record's
+page when the calendar opens one, as a gallery square does; a month with no records says
+"Nothing this month."; on a narrow screen the grid becomes a list of the days with records.
+Tile sketch: a small month grid with two days marked. The three choices: one data type only
+(several types, DQ-31's union render, stay a placeholder); the search box and the filter can
+narrow a calendar; month only, no week or agenda view.
+
+## 69. A staging copy of the website (ruled by the user), 2026-12-07
+
+Why: a built app run on this machine can't sign in (atproto's loopback client needs a bare
+loopback host, entry 55), so it can't publish its types or save records; the search box and
+the filter were pushed to the live site untested for that reason. Every item left on the
+triage list needs the same live test.
+
+Ruled:
+- A second copy of the worker, `appspec-wizard-staging`, at `staging.starting.place`,
+  deployed by Workers Builds from a `staging` branch; `main` still deploys the live site.
+  Each change goes to `staging` first, the user tests it there, then it goes to `main`.
+- Only the user can open the staging wizard: Cloudflare Access (free up to 50 people) asks
+  for a code sent to their email. Left open, because others' servers or the apps fetch them:
+  `/client-metadata.json` and `/client-metadata-compat.json` (Bluesky's sign-in reads them),
+  `/.well-known/did.json`, and `/gen-libs/*` (the test apps load their libraries from there).
+- Test apps stay open, on one-level addresses under `starting.place`, so the free
+  certificate covers them; not under `staging.starting.place`, whose subdomains need a paid
+  add-on. Staging serves them with its own code from its own bucket, so changes to how the
+  site serves apps (B3, B5, B6) are tested before they go live.
+- Staging shares the live publishing account (`@starting.place`) and its DNS token: a type's
+  name comes from the signed-in handle (`place.starting.<handle reversed>.temp.<name>`), every
+  published type is already marked temporary, and a type made on staging stays reusable by
+  live apps. Passed over: a separate staging prefix and account; it blocks reuse and adds
+  setup. Left: a staging bug in the publishing code could write into the live account.
+- The user signs in to staging with their own account. Passed over: a test account.
+- Passed over: the staging wizard deploying to the live site. Only the built app's own code
+  would be tested, test apps would take live names, and a staging bug could write into the
+  live bucket.
+
+Proposed; the first two accepted by the user as written, the rest the setup plan:
+- The address: the live label plus `--stg`, as in
+  `recipes--anotherjonwilson--stg.starting.place`. `recipes--staging` was dropped: live labels
+  are already `{slug}--{handle's first label}`, so it is the address of an app named "recipes"
+  by a handle starting "staging". The live site counts any label ending in `--stg` as taken, so
+  its clash rule (entry 54) adds four characters for a handle starting "stg"; staging's label
+  builder leaves five characters of the 63 for the tail.
+- Getting those addresses to staging: a worker route `*--stg.starting.place/*` on the staging
+  worker beside the live `*.starting.place/*`, if Cloudflare sends a request to the more
+  specific of two wildcard routes; otherwise the live worker hands those hosts to staging
+  through a service binding. Checked during setup. `staging.starting.place` is a custom domain
+  of the staging worker, which Cloudflare puts ahead of the live wildcard route.
+- Code: one setting, `STAGE`, read by `src/net/app-address.ts`; on staging, `appHost` puts
+  apps under `starting.place` with the `--stg` tail, and `appLabelOfHost` takes only `--stg`
+  labels; on live it refuses them. `wrangler.jsonc` gains an `env.staging` with its own name,
+  custom domain, route and bucket. The client metadata and the did:web document are already
+  built from the request's host, so they need no change.
+- By the user, in one session: make the bucket `appspec-apps-staging`; give the staging worker
+  the three settings the live one has (the publishing account's app password, the DNS token,
+  the zone id); connect the staging worker to the repo in Workers Builds (branch `staging`,
+  deploy `npx wrangler deploy --env staging`); set up the Access application with their email
+  and the open paths above.
+- Cost: nothing new expected. Access is free; the second worker and bucket fit the current
+  plan; no new domain or certificate.
