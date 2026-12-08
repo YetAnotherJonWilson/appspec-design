@@ -1392,15 +1392,21 @@ Proposed; the first two accepted by the user as written, the rest the setup plan
   specific of two wildcard routes; otherwise the live worker hands those hosts to staging
   through a service binding. Checked during setup. `staging.starting.place` is a custom domain
   of the staging worker, which Cloudflare puts ahead of the live wildcard route.
-- Code: one setting, `STAGE`, read by `src/net/app-address.ts`; on staging, `appHost` puts
-  apps under `starting.place` with the `--stg` tail, and `appLabelOfHost` takes only `--stg`
-  labels; on live it refuses them. `wrangler.jsonc` gains an `env.staging` with its own name,
-  custom domain, route and bucket. The client metadata and the did:web document are already
-  built from the request's host, so they need no change.
+- Code (written 2026-12-07): one switch, `CLOUDFLARE_ENV=staging` at build. It picks
+  `wrangler.jsonc`'s `env.staging` (its own name, custom domain, route, bucket, and a `STAGE`
+  setting the worker reads), and `vite.config.ts` hands the same stage to the page. In
+  `src/net/app-address.ts`, on staging `appLabel` adds the `--stg` tail, `appHost` puts apps
+  from `staging.starting.place` under `starting.place`, and `appLabelOfHost` takes only `--stg`
+  labels; on live it refuses them, and the deploy skips a `--stg` label as taken. The client
+  metadata and the did:web document are already built from the request's host, so they need
+  no change.
 - By the user, in one session: make the bucket `appspec-apps-staging`; give the staging worker
   the three settings the live one has (the publishing account's app password, the DNS token,
-  the zone id); connect the staging worker to the repo in Workers Builds (branch `staging`,
-  deploy `npx wrangler deploy --env staging`); set up the Access application with their email
-  and the open paths above.
+  the zone id); connect the staging worker to the repo in Workers Builds (branch `staging`;
+  build `npm run typecheck && npm test && CLOUDFLARE_ENV=staging npm run build`; deploy
+  `npx wrangler deploy`: the Cloudflare build plugin chooses the section at build, and deploy
+  ignores `--env`, so a build without `CLOUDFLARE_ENV=staging` would ship the live
+  configuration); set up the Access application with their email and the open
+  paths above.
 - Cost: nothing new expected. Access is free; the second worker and bucket fit the current
   plan; no new domain or certificate.
