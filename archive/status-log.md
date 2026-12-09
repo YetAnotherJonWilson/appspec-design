@@ -56,6 +56,15 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-09 — Calendar built, on staging (F1)
+
+The calendar component built per build-log 68, its open calls recorded there: tile and card in
+the wizard, month grid in built apps, narrowed by search box and filter, rules 117–119 in the
+schema (41eb36a website, ba8ed17 notes). Drawn in a browser with a stand-in sign-in at wide and
+narrow widths. First change through the staging branch: Workers Builds built only staging; the
+live site was untouched. Found: VS Code's Commit button commits to the branch shown at the
+bottom left, and uncommitted changes follow a branch switch; wrangler 4.168 refuses Node 20.
+
 ### 2026-12-09 — Staging copy set up and tested (F15)
 
 Code: one build switch, `CLOUDFLARE_ENV=staging`, gives the staging worker its section of the

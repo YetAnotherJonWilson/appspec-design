@@ -11,11 +11,12 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 _Updated 2026-12-09._
 
-**Next action:** the website's triage list, `notes/triage.md`: build the calendar (F1, ruled in
-build-log 68) and test it on staging first. Staging (F15) is set up and tested:
-staging.starting.place behind an email code, deployed from the `staging` branch; each change
-goes there before `main` (build-log 69). F6 waits on HappyProto's
-reply to the user (`notes/happyview.md`). Status and paths: `notes/build-plan.md`, *In flight*.
+**Next action:** the user tests the calendar (triage F1, build-log 68) on
+staging.starting.place: borders and buttons, Previous / Next / Today, "+ N more", the phone
+list. If it passes, merge `staging` into `main` and push. Then the next triage item
+(`notes/triage.md`). F6 waits on HappyProto's reply to the user (`notes/happyview.md`). Status
+and paths: `notes/build-plan.md`, *In flight*. Wrangler needs Node 22.12 or later; this
+machine's default is 20, so run it with Node 24.
 The website (starting.place): stages 1 to 4 live, code public; design calls in
 `notes/build-log.md`.
 The older design threads (the second path step's cards in `mockups/ui-09-question-cards.html`,
@@ -24,7 +25,7 @@ of what they left open was decided in `notes/build-log.md` (the generator spec's
 are entry 40).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: triage marking staging done, this wrap-up.
+message, then commits. Uncommitted: this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
