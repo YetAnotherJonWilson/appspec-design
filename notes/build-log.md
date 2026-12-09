@@ -1409,3 +1409,13 @@ Proposed; the first two accepted by the user as written, the rest the setup plan
   paths above.
 - Cost: nothing new expected. Access is free; the second worker and bucket fit the current
   plan; no new domain or certificate.
+- Set up with the user, 2026-12-08 and 09. Where it differed from the plan:
+  - The @starting.place app password on file no longer signed in (the user reset the
+    account's password). Two new app passwords, "live site" and "staging", one per worker; the
+    laptop's saved copy is the live one. Staging has its own DNS token too, "starting.place
+    staging DNS", so either can be revoked alone.
+  - A secret can't be set by a `!` command here: wrangler's prompt gets no input and stores an
+    empty value. The user set them in their own Terminal; the zone id was piped in.
+  - The lock's rule is Include, Emails, the user's address. An "Authentication Method" rule let
+    no one in: the email code reports no method, and no code is sent to an address the rule
+    refuses. The bypass is a second Access application, "Everyone", on the four open paths.
