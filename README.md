@@ -9,12 +9,12 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-07._
+_Updated 2026-12-09._
 
-**Next action:** the website's triage list, `notes/triage.md`: F15, a staging copy of the
-website, planned in build-log 69; next, the setup session with the user (their part is listed
-at the end of entry 69), then the code change and the `staging` branch. After it, the
-calendar (F1, ruled in build-log 68) is built and tested on staging. F6 waits on HappyProto's
+**Next action:** the website's triage list, `notes/triage.md`: build the calendar (F1, ruled in
+build-log 68) and test it on staging first. Staging (F15) is set up and tested:
+staging.starting.place behind an email code, deployed from the `staging` branch; each change
+goes there before `main` (build-log 69). F6 waits on HappyProto's
 reply to the user (`notes/happyview.md`). Status and paths: `notes/build-plan.md`, *In flight*.
 The website (starting.place): stages 1 to 4 live, code public; design calls in
 `notes/build-log.md`.
@@ -24,8 +24,7 @@ of what they left open was decided in `notes/build-log.md` (the generator spec's
 are entry 40).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: the calendar ruling and the staging plan (build-log 68,
-69, triage, build plan), this wrap-up.
+message, then commits. Uncommitted: triage marking staging done, this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

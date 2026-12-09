@@ -76,16 +76,16 @@ Next: the order is set by `notes/triage.md` (since 2026-12-03). Built apps' look
 built-in components come first; stage 5, the personal page, waits (its inventory and brief are
 written; its eight open questions are not yet answered).
 
-In flight (2026-12-04):
+In flight (2026-12-09):
 - F6, records from anyone on the network: the local HappyView trial worked
   (`notes/happyview.md`); next, the user asks HappyProto, HappyView's hosted service, for an
   invite and prices. Trial folders stay in `../worktrees/happyview-trial*` until it replies.
 - F1, more built-in components: the set is ruled (entry 63): image, search box, filter,
   calendar, in that order. Image and gallery are live (entries 64, 65); the search box is
-  live (entry 66); the filter is live (entry 67); the calendar is ruled (entry 68), built after staging; its build updates the schema,
+  live (entry 66); the filter is live (entry 67); the calendar is ruled (entry 68), next, built and tested on staging; its build updates the schema,
   the flow's T12 and the screen spec's tile count, as the search box and filter did.
-- F15, staging: planned in entry 69; next, the setup session with the user, then the code
-  change and the `staging` branch.
+- F15, staging: set up and tested (entry 69). Changes go to the `staging` branch first, are
+  tested at staging.starting.place, then go to `main`.
 
 The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;

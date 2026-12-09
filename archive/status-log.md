@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-09 — Staging copy set up and tested (F15)
+
+Code: one build switch, `CLOUDFLARE_ENV=staging`, gives the staging worker its section of the
+Cloudflare config and tells the page and worker they are on staging; staging apps get
+`--stg` labels, which the live site refuses (e30c666). Setup with the user: bucket, worker
+built from the `staging` branch, three secrets, Cloudflare Access with a bypass for the four
+open paths. Found on the way (build-log 69): the deploy ignores `--env`; a custom domain lost
+to the live wildcard route, so both staging addresses are routes; the old @starting.place app
+password was dead after the user's password reset, so live and staging each got a new one;
+`!` commands can't answer prompts (an empty secret was stored once, then replaced); the lock's
+rule must be Emails. The grocery list example generated, published, deployed and saved a
+record on staging. 21 stale local branches deleted from the website repo.
+
 ### 2026-12-07 — Calendar ruled (F1); staging planned (F15)
 
 The user took all three leans on the calendar (build-log 68): one data type, a month grid with
