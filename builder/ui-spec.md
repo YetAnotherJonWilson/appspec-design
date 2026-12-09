@@ -660,7 +660,7 @@ workspace, the answer already in Answers and not repeated on the card.
 The two menus that grow: the field-type menu is ten fixed rows, the eight
 kinds plus "a reference to another data type" and "a list of references to another data type";
 picking either asks a second card for which type, listing the app's types with the one being
-edited shown as "another one of these". The realization menu shows the fourteen built-in kinds as
+edited shown as "another one of these". The realization menu shows the fifteen built-in kinds as
 tiles with a filter above them (scenario B); the Inlay components below are reached through the
 search-with-preview control, the same control as the lexicon search, since their number is
 network-sized. For Inlay the control is one list filtered as the person types, with the

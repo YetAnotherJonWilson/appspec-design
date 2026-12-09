@@ -1351,6 +1351,29 @@ Tile sketch: a small month grid with two days marked. The three choices: one dat
 (several types, DQ-31's union render, stay a placeholder); the search box and the filter can
 narrow a calendar; month only, no week or agenda view.
 
+As built, 2026-12-09, the calls the ruling left open:
+- The tile sits after Filter, before Forward / back. It is grayed out with "needs a date field"
+  for any piece whose types have no date field, a piece with no data included.
+- The card asks which text field labels each entry only when the type has two or more; with
+  one, it is the record's name anyway. The date choice lists the created date last ("the date
+  it was created"), as a date the person added is the likelier pick. The date field is always
+  saved, filled in when there is only one.
+- "One data type only": the built app shows a placeholder for a calendar merging several types.
+  A calendar bound to two types without merging them shows the first, as every other kind does.
+- The wizard asks "what does selecting an item open?" only of lists, so, as with the gallery, a
+  calendar's entries open a page only when the calendar is linked to one.
+- In built apps: weeks start on Sunday; month and day names are in US English, like the app's
+  other dates; "+ N more" is a button that shows the rest of that day; entries within a day
+  are in time order; today's box is outlined and marked for screen readers; each day carries
+  its full date for screen readers, which is what the narrow list shows as its headings. With no
+  records that month, "Nothing this month." shows above the empty grid, so Previous and Next
+  still work; narrowed by a search box or filter, a month with records but no match says
+  "No matches.". Each visit opens on the current month.
+- Checks: typecheck clean; 1443 unit tests passed, 0 failed; the components browser test 18
+  passed, 0 failed in three browsers. A built calendar, signed in with a stand-in and fed
+  records, was drawn at wide and narrow widths: entries on their days, "+ 2 more" showing the
+  rest, Next reaching "Nothing this month.", Today coming back.
+
 ## 69. A staging copy of the website (ruled by the user), 2026-12-07
 
 Why: a built app run on this machine can't sign in (atproto's loopback client needs a bare
