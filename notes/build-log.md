@@ -1387,13 +1387,12 @@ Proposed; the first two accepted by the user as written, the rest the setup plan
   by a handle starting "staging". The live site counts any label ending in `--stg` as taken, so
   its clash rule (entry 54) adds four characters for a handle starting "stg"; staging's label
   builder leaves five characters of the 63 for the tail.
-- Getting those addresses to staging: a worker route `*--stg.starting.place/*` on the staging
-  worker beside the live `*.starting.place/*`, if Cloudflare sends a request to the more
-  specific of two wildcard routes; otherwise the live worker hands those hosts to staging
-  through a service binding. Checked during setup. `staging.starting.place` is a custom domain
-  of the staging worker, which Cloudflare puts ahead of the live wildcard route.
+- Getting those addresses to staging (checked in setup, 2026-12-08): two routes on the staging
+  worker, `staging.starting.place/*` and `*--stg.starting.place/*`, beside the live
+  `*.starting.place/*`; Cloudflare sends a request to the more specific route. A custom domain
+  for `staging.starting.place` did not work: the live wildcard route kept answering it.
 - Code (written 2026-12-07): one switch, `CLOUDFLARE_ENV=staging` at build. It picks
-  `wrangler.jsonc`'s `env.staging` (its own name, custom domain, route, bucket, and a `STAGE`
+  `wrangler.jsonc`'s `env.staging` (its own name, two routes, bucket, and a `STAGE`
   setting the worker reads), and `vite.config.ts` hands the same stage to the page. In
   `src/net/app-address.ts`, on staging `appLabel` adds the `--stg` tail, `appHost` puts apps
   from `staging.starting.place` under `starting.place`, and `appLabelOfHost` takes only `--stg`
