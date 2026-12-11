@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-11 — B7 fixed on staging; four triage items added
+
+Wrote steps to reproduce B7 (a new Planner app, 47 card answers) and confirmed it through the
+wizard's own cards. Added B8 (a reused type's choice field comes back as text), B9 (the
+share-one-component card offers only all or none), F16 (working back from a component to a
+new requirement or type), and a "Wizard cards: wording and help" section holding F13, F14 and
+new F17 (the saved-information card misleads for filters and search boxes). The user ruled to
+drop both rules that left a search box's plain link unfinished (decisions 2026-12-11); the
+fix is on `staging`, pushed, awaiting the user's test.
+
 ### 2026-12-10 — Calendar tested and live (F1 done)
 
 A starter test file, "Plans" (a Plan type with a date, a form, a filter and a calendar opening
