@@ -738,3 +738,8 @@ piece that names a requirement that does not exist is refused. Record: `notes/de
 **Update 2026-11-27 (one list of choices):** incorporated. "A question's words" in § Template
 structure says a choice's label is held in one list with its value, the piece of the answer
 it settles. Record: `notes/decisions.md`, 2026-11-27 (first to third).
+
+**Update 2026-12-11 (a bare edge to a component is complete):** incorporated. T11's mutation:
+an answer that names no input leaves the bare edge, complete whatever inputs the target
+declares, and a search box is never asked which input it fills. The bullet "Asked again when
+the target gains an input" is gone. Record: `notes/decisions.md`, 2026-12-11.

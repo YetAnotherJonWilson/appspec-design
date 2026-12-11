@@ -337,6 +337,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-28 — attaching saved information, ruled as drawn: scenario K, "What saved information does … involve?", asked again with Nothing else first and an attached type greyed; Skip for now sends T6's own skip value
 - 2026-11-28 (second) — one skip for every card: the engine takes it as a step of its own, writes nothing, marks the question asked and queues what the template names; T6's skip choice retired; T0 and T9-external-id keep accepting an empty answer
 - 2026-11-28 (third) — the engine refuses a skip on the three questions whose cards offer none, when they follow the earlier answer; T16 from the revisit-read event keeps its skip
+- 2026-12-11 — a bare `parameterizes` edge to a component is complete whatever inputs the component declares; the edge question is not asked again when the target gains an input (triage B7)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12673,3 +12674,46 @@ No new data.
 - `notes/wizard-flow.md`, Template structure; `builder/ui-spec.md` § 1 item 5;
   `notes/roadmap.md` § C4 — done 2026-11-28.
 - `../appspec-wizard`: with the second entry's engine task.
+
+## 2026-12-11 — A bare edge to a component is complete whatever inputs the component declares
+
+Found on staging (triage B7): a search box and a filter linked to the same calendar left the
+search box unfinished, "This component passes the selected item to another component, and it
+does not say yet which of that component's inputs the item fills", and the app would not build.
+Linking the filter gives the calendar an input, `kind`, which the filter fills. A search box's
+edge is bare: it narrows what the calendar shows on screen and fills no input. Two rules then
+made it unfinishable:
+
+1. From the typed-inputs landing, accepted with its other readings (2026-09-05): "the
+   `parameterizes` edge must name its input exactly when the target declares one and stays a
+   bare id where it declares none." It was schema hole 8, and the engine also refused a bare
+   answer, and the T11 card asked a search box which input it fills, when the target already
+   declared one.
+2. From DQ-72's "what follows" (2026-11-24): when a target gains an input after a bare edge
+   points at it, the edge's question is asked again and must name the input. It was never
+   built ("no task drafted yet").
+
+Both were written for a bare edge as a stand-in for an input not yet named. The same 2026-09-05
+entry gives the bare edge a complete meaning of its own, a narrowing on screen, which a new
+input on the target does not change. And an input that a filter's link adds is filled in the
+same step, so no other edge has anything to answer. The one way left to an input with nothing
+filling it is going back to the whose-records question after linking, or editing by hand; the
+fault there is the unfilled input, not an edge that happens to point at its component.
+
+Ruled by the user: both rules are dropped. A bare `parameterizes` edge to a component is
+complete whatever inputs the component declares. The object form still names an input the
+target declares and is refused where it declares none. A search box is never asked which
+input it fills. Hole 8 goes; holes 9 to 15 become 8 to 14.
+
+Not taken: an exception for search boxes alone, keeping both rules for every other edge; making
+a search box's words an input of their own (left for a search the server runs, F6); a check
+that each input has something filling it (not proposed until the wizard is shown to make one).
+
+### To apply
+
+- `schema/v0.md` § Shape (the `parameterizes` comment) and § Validity (the working check's
+  list, the bare-edge paragraph, the holes) — done 2026-12-11.
+- `notes/wizard-flow.md` T11; `builder/ui-spec.md` § 3 item 8; `notes/roadmap.md` § C4;
+  `archive/wizard-flow-updates.md` — done 2026-12-11.
+- `../appspec-wizard-deploy`, on `staging`: the hole, the engine's refusal, the T11 card's
+  input step for a search box, and their tests — done 2026-12-11, to be tested on staging.

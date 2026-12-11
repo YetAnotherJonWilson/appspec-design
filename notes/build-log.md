@@ -1443,3 +1443,23 @@ Proposed; the first two accepted by the user as written, the rest the setup plan
   - The lock's rule is Include, Emails, the user's address. An "Authentication Method" rule let
     no one in: the email code reports no method, and no code is sent to an address the rule
     refuses. The bypass is a second Access application, "Everyone", on the four open paths.
+
+## 70. A search box and a filter on one list (triage B7), 2026-12-11
+
+Ruled by the user (`notes/decisions.md`, 2026-12-11): a search box's plain link to a list,
+table, gallery, checklist or calendar is complete whatever inputs that component has, so a
+filter linked to the same component no longer leaves the search box unfinished. The rule that
+asked a plain link again when its component gained an input, never built, is dropped too.
+
+As built, on `staging`:
+- The engine no longer reports the plain link as unfinished; the unfinished items 9 to 15 are
+  now 8 to 14. The linking answer accepts a plain link to a component that has inputs, and the
+  linking card no longer asks a search box which input it fills (with the filter linked
+  first, it had offered only the filter's "kind").
+- The built app was already right: a component narrowed by both keeps only records matching
+  both.
+- Checks: typecheck clean; 1445 unit tests passed, 0 failed. A new test walks the planner
+  through the wizard's cards with the search box linked first and with the filter first: no
+  unfinished items, the search box's link plain, the filter's naming `kind`, and the built
+  calendar narrowed by both. It fails without the fix. Browser tests not run: none covers the
+  removed item or card.

@@ -1102,11 +1102,11 @@ Draws the **`parameterizes`** edge — a component's output supplies a parameter
     document. `skip for now` is not offered; going back reopens T15's answer.
   - **Mutation — the live source of a typed input (DQ-69 + DQ-70, 2026-09-04):** the answer
     `{ species:"input-to-read", readComponentId, input? }` sets the input component's
-    **`parameterizes`**. Where the target component declares typed inputs (its own, or those of the
-    reads it binds), the answer **must name the input it fills** and the edge is `{ target, input }`;
-    where the target declares none, `input` is left out and the edge is the bare component id — the
-    control's value narrows what the component shows over records it has already fetched (a search box
-    over a list: #6, #9, #21). That narrowing is the component's own rendering (DQ-33; DQ-24), not a
+    **`parameterizes`**. An answer that names an input the target component declares (its own, or one
+    of the reads it binds) makes the edge `{ target, input }`; an answer that names none leaves the bare
+    component id — the control's value narrows what the component shows over records it has already
+    fetched (a search box over a list: #6, #9, #21), and the edge is complete whatever inputs the target
+    declares (2026-12-11). A search box is never asked which input it fills. That narrowing is the component's own rendering (DQ-33; DQ-24), not a
     change to the read, so the spec says no more about it. A value that must change what the read
     *fetches* is a typed input; a free-text value cannot be one under DQ-69 point 8, so a server-side
     search term has no expression yet (a known door, unforced). The consumer stays on screen; nothing
@@ -1117,12 +1117,6 @@ Draws the **`parameterizes`** edge — a component's output supplies a parameter
     generator reads the saved record's field, which is the input's *starting* source, not the
     form). A source that declares its own typed inputs must hold one of the same type as the input
     it fills (#25's picker: one value of `Resource.division`, filling the feed's `division`).
-- **Asked again when the target gains an input (2026-11-24).** A bare edge may come to point at a
-  component that declares an input: the read's question was revisited and added one (T16), or the
-  component's own inputs were declared after the edge was drawn (T12). The answer that adds the
-  input is accepted. Species B's question is then asked again for that edge's source, and its
-  answer must name the input the edge fills. Until it is answered the bare edge is a hole of the
-  finished AppSpec (`schema/v0.md` § Validity).
 - **Both species:** the target id resolves by namespace (a view vs. a component), and that determines
   whether the edge navigates — not stored separately. The edge is **not a requirement, not chrome**.
   Species B replaces the former "app-level wiring, no schema edge" disposition (DQ-20b), now superseded

@@ -1757,10 +1757,9 @@ item by item 2026-11-05 (items 2, 3, 5, 7 and 8, and the excluded line); amendme
    Amended 2026-11-24 (DQ-72). _Missing and wrong._ The validator refuses what is wrong and
    lets through what is only missing; whatever it lets through is a hole (item 2), so emit's
    bar still catches it. A person is never refused because a question still to come has not
-   yet filled a required slot. Four holes join the four the engine reports: a component with
-   no realization, an `enum` field with no values, an `object-list` field with no fields, and
-   a bare `parameterizes` edge whose target component declares an input. For the last the
-   engine asks the edge's question again when the target gains the input. The validator
+   yet filled a required slot. Three holes join the four the engine reports: a component with
+   no realization, an `enum` field with no values, and an `object-list` field with no fields.
+   The validator
    refuses a component with more than one realization. Data side, listed at roadmap C4.
    Amended 2026-11-24 (DQ-73). _Every condition._ The validator holds every condition
    `schema/v0.md` states on the document. The six kinds the first part names are headings in
