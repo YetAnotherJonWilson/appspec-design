@@ -82,8 +82,7 @@ In flight (2026-12-09):
   invite and prices. Trial folders stay in `../worktrees/happyview-trial*` until it replies.
 - F1, more built-in components: the set is ruled (entry 63): image, search box, filter,
   calendar, in that order. Image and gallery are live (entries 64, 65); the search box is
-  live (entry 66); the filter is live (entry 67); the calendar is built (entry 68), waiting for the
-  test on staging.
+  live (entry 66); the filter is live (entry 67); the calendar is live (entry 68).
 - F15, staging: set up and tested (entry 69). Changes go to the `staging` branch first, are
   tested at staging.starting.place, then go to `main`.
 

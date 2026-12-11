@@ -56,6 +56,14 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-10 — Calendar tested and live (F1 done)
+
+A starter test file, "Plans" (a Plan type with a date, a form, a filter and a calendar opening
+each plan's page), on the user's Desktop, checked against the website's validator and its
+file-opening readiness check. Opening it with a search box too found B7: a search box and a
+filter can't narrow the same component. The user tested the calendar on staging; it passed;
+staging fast-forwarded into main and pushed (41eb36a live). F1's ruled set is all live.
+
 ### 2026-12-09 — Calendar built, on staging (F1)
 
 The calendar component built per build-log 68, its open calls recorded there: tile and card in

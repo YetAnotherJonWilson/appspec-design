@@ -9,14 +9,13 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-09._
+_Updated 2026-12-10._
 
-**Next action:** the user tests the calendar (triage F1, build-log 68) on
-staging.starting.place: borders and buttons, Previous / Next / Today, "+ N more", the phone
-list. If it passes, merge `staging` into `main` and push. Then the next triage item
-(`notes/triage.md`). F6 waits on HappyProto's reply to the user (`notes/happyview.md`). Status
-and paths: `notes/build-plan.md`, *In flight*. Wrangler needs Node 22.12 or later; this
-machine's default is 20, so run it with Node 24.
+**Next action:** the calendar is live (triage F1 done, build-log 68). Next, the user picks the
+next triage item (`notes/triage.md`); B7, found while testing the calendar, is new. F6 waits
+on HappyProto's reply to the user (`notes/happyview.md`). Status and paths:
+`notes/build-plan.md`, *In flight*. Wrangler needs Node 22.12 or later; this machine's
+default is 20, so run it with Node 24.
 The website (starting.place): stages 1 to 4 live, code public; design calls in
 `notes/build-log.md`.
 The older design threads (the second path step's cards in `mockups/ui-09-question-cards.html`,

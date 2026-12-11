@@ -1373,6 +1373,7 @@ As built, 2026-12-09, the calls the ruling left open:
   passed, 0 failed in three browsers. A built calendar, signed in with a stand-in and fed
   records, was drawn at wide and narrow widths: entries on their days, "+ 2 more" showing the
   rest, Next reaching "Nothing this month.", Today coming back.
+- Tested by the user on staging, 2026-12-10, and pushed live the same day.
 
 ## 69. A staging copy of the website (ruled by the user), 2026-12-07
 
