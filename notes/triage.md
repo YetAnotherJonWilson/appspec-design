@@ -12,6 +12,7 @@ is done and recorded where it belongs.
 | # | Description | Priority | Status |
 |---|---|---|---|
 | B3 | The Deploy button stays clickable while a deploy runs, so a double click can start two deploys of the same app, which can leave it half old and half new until the next deploy. Fix: lock the button while it runs. | 2 | open |
+| B7 | A search box and a filter can't narrow the same component, though build-log entry 67 says a list can have both. The filter adds a setting to the component it narrows; after that, a search box linked to the same component counts as unfinished ("…does not say yet which of that component's inputs the item fills"), and the app won't build. Found 2026-12-10 opening a calendar test file on staging; not yet tried through the wizard's own cards. Affects lists, tables, galleries, checklists and calendars. | 2 (proposed) | open |
 | B4 | A list or table can be given a data type a person keeps only one of. Proposed: don't offer list or table for those. | 3 | open |
 | B5 | A renamed app keeps its old address and blocks that name. | 3 | open |
 | B6 | Nothing on the server stops two deploys of the same app at once (two tabs). B3 covers the double click. | back burner | open |
