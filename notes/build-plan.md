@@ -85,8 +85,6 @@ In flight (2026-12-11):
   live (entry 66); the filter is live (entry 67); the calendar is live (entry 68).
 - F15, staging: set up and tested (entry 69). Changes go to the `staging` branch first, are
   tested at staging.starting.place, then go to `main`.
-- B7, a search box and a filter on one list: fixed on `staging` (entry 70), pushed; the user
-  tests it there, then merges to `main`.
 
 The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;

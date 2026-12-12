@@ -1463,3 +1463,7 @@ As built, on `staging`:
   unfinished items, the search box's link plain, the filter's naming `kind`, and the built
   calendar narrowed by both. It fails without the fix. Browser tests not run: none covers the
   removed item or card.
+- Tested by the user on staging, 2026-12-11: a Plans calendar with the filter added after the
+  search box, and another with the search box added after the filter. Neither blocked
+  generating, and in both deployed apps search and filter worked together. `main`
+  fast-forwarded to `staging` and pushed (e6ee147 live).

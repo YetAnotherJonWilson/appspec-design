@@ -11,9 +11,9 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 _Updated 2026-12-11._
 
-**Next action:** the user tests the B7 fix (a search box and a filter on one list; build-log
-70) at staging.starting.place, both orders, then merges `staging` to `main`. After that, the
-user picks the next triage item (`notes/triage.md`; new this session: B8, B9, F16, F17).
+**Next action:** B7 (a search box and a filter on one list) is tested and live (build-log 70).
+The user picks the next triage item (`notes/triage.md`; new this session: B8, B9, B10, F16,
+F17).
 F6 waits on HappyProto's reply to the user (`notes/happyview.md`). Status and paths:
 `notes/build-plan.md`, *In flight*. Wrangler needs Node 22.12 or later; this machine's
 default is 20, so run it with Node 24.

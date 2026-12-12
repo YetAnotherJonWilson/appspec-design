@@ -56,6 +56,15 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-11 (later) — B7 tested and live; B10 added
+
+A search-only copy of the Plans test file (`plans-search-only.appspec.json`, on the user's
+Desktop) let the user add the filter after the search box; `plans.appspec.json` covered the
+other order. Both generated, and search and filter worked together in both deployed apps.
+`main` fast-forwarded to `staging` and pushed (e6ee147 live); B7 removed from triage. A
+deploy refused "Plans" because a deleted app still held its address: added B10 (deleting an
+app leaves its site running and its address held).
+
 ### 2026-12-11 — B7 fixed on staging; four triage items added
 
 Wrote steps to reproduce B7 (a new Planner app, 47 card answers) and confirmed it through the
