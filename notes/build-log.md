@@ -1467,3 +1467,33 @@ As built, on `staging`:
   search box, and another with the search box added after the filter. Neither blocked
   generating, and in both deployed apps search and filter worked together. `main`
   fast-forwarded to `staging` and pushed (e6ee147 live).
+
+## 71. Deleting an app frees its address (triage B10), 2026-12-12
+
+Ruled by the user, 2026-12-12. Deleting an app from the dashboard already said "it will stop
+working here" (`builder/ui-spec.md` § 7 item 13 point 5), but the server had no way to take a
+deployed app down: its files kept serving and its address kept its name, so a new app of the
+same name was refused ("Another of your apps already uses this name").
+
+1. Delete takes the deployed copy down first, then deletes the design. If the take-down fails,
+   nothing is deleted and the confirm says why; pressing Delete again retries. Rejected:
+   deleting the design anyway, as a failed permission revoke does, since with the design gone
+   nothing could free the address later.
+2. The take-down uses the token the person's PDS already gives for deploying. Rejected: a token
+   of its own, which would make everyone signed in approve the wizard again.
+3. A deploy that finds the name held by another of the person's apps asks their PDS whether
+   that app's design still exists. If the PDS answers that it doesn't, the old app is taken
+   down and the address given to the new one; any other answer, or none, refuses as before.
+   This frees names held by apps deleted before this fix, such as "Plans" on staging.
+
+As built, on `staging`:
+- `POST /api/undeploy` takes `{ appId }` with the deploy token and deletes the app's files, its
+  claim, its owner lookup and its old-style address; it answers `{ removed }`, false for an
+  app never deployed or another account's app.
+- The confirm's failure line is "Nothing was deleted." followed by the reason; the server's
+  storage failure reads "The wizard's server couldn't take the app's address down. Retry in a
+  moment." Both chosen here, open to review.
+- Found while testing: deleting files while paging through their list skipped some; the
+  take-down now lists them all first.
+- Not changed: B5, a renamed app keeping its old name. Collected apps, which the ruling of
+  2026-11-18 keeps running after their author deletes them, aren't built yet.
