@@ -1497,3 +1497,6 @@ As built, on `staging`:
   take-down now lists them all first.
 - Not changed: B5, a renamed app keeping its old name. Collected apps, which the ruling of
   2026-11-18 keeps running after their author deletes them, aren't built yet.
+- Tested by the user on staging, 2026-12-13: a new "Plans" deployed past the old deleted one,
+  was deleted, and its name was free for another "Plans". `main` fast-forwarded to `staging` and
+  pushed (e6a7a59 live).
