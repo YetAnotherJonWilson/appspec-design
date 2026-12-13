@@ -56,6 +56,14 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-13 — B10 tested and live
+
+Ruled by the user (build-log 71): deleting an app takes its deployed copy down before erasing
+its design, nothing deleted if that fails; the take-down reuses the deploy token; a deploy
+frees a name held by one of the person's apps whose design is gone. Built on `staging`
+(e6a7a59), tested by the user on staging with "Plans", then pushed live. Saved a memory: keep
+"today" and "proposed" apart in every proposal.
+
 ### 2026-12-11 (later) — B7 tested and live; B10 added
 
 A search-only copy of the Plans test file (`plans-search-only.appspec.json`, on the user's

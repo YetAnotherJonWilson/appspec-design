@@ -9,11 +9,11 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-11._
+_Updated 2026-12-13._
 
-**Next action:** B7 (a search box and a filter on one list) is tested and live (build-log 70).
-The user picks the next triage item (`notes/triage.md`; new this session: B8, B9, B10, F16,
-F17).
+**Next action:** B10 (deleting an app now frees its address) is tested and live (build-log 71).
+The user picks the next triage item (`notes/triage.md`; proposed priorities awaiting the user:
+B8, B9, F16, F17).
 F6 waits on HappyProto's reply to the user (`notes/happyview.md`). Status and paths:
 `notes/build-plan.md`, *In flight*. Wrangler needs Node 22.12 or later; this machine's
 default is 20, so run it with Node 24.
