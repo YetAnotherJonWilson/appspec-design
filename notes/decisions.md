@@ -9,6 +9,11 @@ it was answering, then tag it either *applies as written*, the entry named this 
 *would need extending*, it did not. An extension is a fresh question for the user, offered with a
 lean at most; it is never applied on the writer's own, and no option is rejected on it.
 
+**What a ruling binds (ruled 2026-12-14).** A ruling settles, for agents working on their own,
+which decisions they may and may not make. For the user it is a record of what was considered,
+researched, found possible or not, or chosen as the current direction: guidance, never a limit.
+The user may change any ruling at any time, with no justification needed.
+
 ## Index
 
 - 2026-05-16 — Artifact store: separate private repo
@@ -338,6 +343,7 @@ lean at most; it is never applied on the writer's own, and no option is rejected
 - 2026-11-28 (second) — one skip for every card: the engine takes it as a step of its own, writes nothing, marks the question asked and queues what the template names; T6's skip choice retired; T0 and T9-external-id keep accepting an empty answer
 - 2026-11-28 (third) — the engine refuses a skip on the three questions whose cards offer none, when they follow the earlier answer; T16 from the revisit-read event keeps its skip
 - 2026-12-11 — a bare `parameterizes` edge to a component is complete whatever inputs the component declares; the edge question is not asked again when the target gains an input (triage B7)
+- 2026-12-14 — rulings bind agents and only guide the user, who may change any of them at any time without justification
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12717,3 +12723,13 @@ that each input has something filling it (not proposed until the wizard is shown
   `archive/wizard-flow-updates.md` — done 2026-12-11.
 - `../appspec-wizard-deploy`, on `staging`: the hole, the engine's refusal, the T11 card's
   input step for a search box, and their tests — done 2026-12-11, to be tested on staging.
+
+## 2026-12-14 — Rulings bind agents and only guide the user
+
+Adding triage F18 (explore theming, including an optional AppSpec field for an app's look), the
+session wrote that earlier rulings "leave room for it", as if changing course needed their
+permission. The user ruled that it never does. Rulings do two jobs: for agents working on their
+own, they settle which decisions an agent may and may not make; for the user, they record what
+was considered and researched, what was found possible or not, and what was chosen as the current
+direction. Their reasons are useful when the user revisits a question, but they never limit what
+can be built once the user decides to change them. Recorded at the head of this log.
