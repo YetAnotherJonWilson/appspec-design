@@ -76,10 +76,11 @@ Next: the order is set by `notes/triage.md` (since 2026-12-03). Built apps' look
 built-in components come first; stage 5, the personal page, waits (its inventory and brief are
 written; its eight open questions are not yet answered).
 
-In flight (2026-12-13):
+In flight (2026-12-15):
 - F6, records from anyone on the network: the local HappyView trial worked
-  (`notes/happyview.md`); next, the user asks HappyProto, HappyView's hosted service, for an
-  invite and prices. Trial folders stay in `../worktrees/happyview-trial*` until it replies.
+  (`notes/happyview.md`). HappyProto, its hosted service, hasn't answered; the user, 2026-12-15:
+  assume no invite, so we host HappyView ourselves. Trial folders stay in
+  `../worktrees/happyview-trial*`.
 - F1, more built-in components: the set is ruled (entry 63): image, search box, filter,
   calendar, in that order. Image and gallery are live (entries 64, 65); the search box is
   live (entry 66); the filter is live (entry 67); the calendar is live (entry 68).

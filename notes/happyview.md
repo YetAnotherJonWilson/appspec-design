@@ -70,6 +70,7 @@ they check for the placeholder.
 - Try a free or cheap hosted service first (HappyProto); self-host only if that service is
   unavailable, too expensive or does not suit the builder's use.
 - If self-hosted, the server's owner account is starting.place's.
+- 2026-12-15: HappyProto hasn't answered; assume no invite and self-host.
 
 ## Still open
 

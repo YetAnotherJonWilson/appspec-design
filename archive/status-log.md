@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-15 — B3 and B6 tested and live; HappyView to be self-hosted
+
+B3 as written (a double click starting two deploys) wasn't possible: the dialog swaps Deploy for
+Stop at once. The real gaps were Stop or a time-out followed by Continue or Retry while the
+server still copied files, two tabs (B6), and a deploy failing partway. Ruled (build-log 72):
+each deploy writes into a folder of its own and switches to it in one step. Built on `staging`
+(eeb7c2d), tested by the user, pushed live. A Title shown at the bottom of a deployed app was
+the desktop layout's own order, not a bug. The user: assume no HappyProto invite, so F6 self-hosts
+HappyView. Proposed next: B8, F17, F3.
+
 ### 2026-12-13 — B10 tested and live
 
 Ruled by the user (build-log 71): deleting an app takes its deployed copy down before erasing

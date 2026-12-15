@@ -1500,3 +1500,35 @@ As built, on `staging`:
 - Tested by the user on staging, 2026-12-13: a new "Plans" deployed past the old deleted one,
   was deleted, and its name was free for another "Plans". `main` fast-forwarded to `staging` and
   pushed (e6a7a59 live).
+
+## 72. Each deploy into a folder of its own (triage B3, B6), 2026-12-15
+
+Ruled by the user, 2026-12-15. Triage B3 said a double click on Deploy could start two
+deploys. It can't: the dialog swaps the button for Stop the moment it is clicked. Two deploys
+of one app can still overlap: Stop, or the wizard giving up at its time limit, only stops the
+wizard waiting, and the server keeps copying files, so Continue or Retry starts a second copy
+over the first; two tabs do the same (B6). And with no overlap at all, a deploy that failed
+partway left the app half old, half new, since files were copied one by one over the live
+ones.
+
+Ruled: each deploy copies its files into a new folder, then switches the app over to it in one
+step and deletes the folder it replaced. A visitor always gets one whole version. Passed over:
+a lock on the Deploy button, which the dialog already has in effect and which covers neither
+two tabs nor a failure partway. Not changed: a quick second click can land on Stop (the user,
+2026-12-15: leave for now).
+
+As built, on `staging`:
+- The folder's name goes in the app's claim (`sites/{label}.json`, field `version`), which the
+  server already reads for every page of the app, so serving costs no extra lookup.
+- A deploy keeps the claim as it is until its files are all written, then writes it once with
+  the new folder. When two deploys overlap, whichever switches last is served; each deletes
+  only the folder it replaced, never a newer one another deploy may still be writing.
+- A folder left behind by a deploy that failed or stopped before switching is deleted by the
+  next deploy once it is an hour old.
+- Apps deployed before this keep their files where they were and are served from there until
+  their next deploy, which moves them into a folder and deletes the old files.
+- Left: two first-ever deploys of one app overlapping, where the second fails after the first
+  finished, leave the address serving nothing until the next deploy.
+- Tested by the user on staging, 2026-12-15: an app deployed before the fix redeployed into a
+  folder, and Stop then Continue during a deploy left the app whole. `main` fast-forwarded to
+  `staging` and pushed (eeb7c2d live).

@@ -9,12 +9,14 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-13._
+_Updated 2026-12-15._
 
-**Next action:** B10 (deleting an app now frees its address) is tested and live (build-log 71).
-The user picks the next triage item (`notes/triage.md`; proposed priorities awaiting the user:
-B8, B9, F16, F17).
-F6 waits on HappyProto's reply to the user (`notes/happyview.md`). Status and paths:
+**Next action:** B3 and B6 (overlapping deploys) are fixed, tested and live (build-log 72).
+Next proposed from `notes/triage.md`: B8 (a reused data type's choice fields read back as
+text), then F17, then F3. Proposed priorities still
+awaiting the user: B8, B9, F16, F17, F18.
+F6 (records from anyone on the network): we host HappyView ourselves, as HappyProto has not
+answered (`notes/happyview.md`). Status and paths:
 `notes/build-plan.md`, *In flight*. Wrangler needs Node 22.12 or later; this machine's
 default is 20, so run it with Node 24.
 The website (starting.place): stages 1 to 4 live, code public; design calls in
