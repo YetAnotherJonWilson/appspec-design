@@ -1243,7 +1243,7 @@ It runs after a view's requirements are defined and before T12 realizes each com
   a label/heading over a data component is its own small `show` content component, its requirement
   fanning from the same answer — do not mix realizations):
   - a framework **`componentType`** (closed-top set `list`/`detail`/`form`/`table`/`card`/`image`/
-    `gallery`/`menu`/`text`/`checklist`/`search`/`filter`/`calendar`/`forward-back`/`direct` — the last two added by DQ-45,
+    `gallery`/`menu`/`checklist`/`search`/`filter`/`calendar`/`forward-back`/`direct` — the last two added by DQ-45,
     2026-07-03, the chrome nav siblings of `menu`, must-match `navControlType`) — render **derived**
     from the type + the bound data type's fields; some primitives need a small field→role config
     (`componentConfig`). An **`image`** or **`gallery`** (ruled 2026-12-04, build-log entry 64) is
@@ -1276,7 +1276,9 @@ It runs after a view's requirements are defined and before T12 realizes each com
     referenced definition declares a **slot contract**, the component is a **composite** and T12 continues
     into the slot-filling sub-flow (DQ-49, below);
   - **`contentNodes`** (for a `show` component) — the ordered content blocks (heading / paragraph /
-    infoBox / `external-media` / …), composed here, not on the requirement (DQ-5 / A′). The
+    infoBox / `external-media` / …), composed here, not on the requirement (DQ-5 / A′). Offered as
+    the **Text** tile among the built-in kinds, grayed out for a piece bound to a data type (ruled
+    2026-12-15, build-log entry 73). The
     **`external-media`** block (DQ-17, 2026-06-01) embeds a **static / fixed-literal** third-party
     video/audio: it carries a literal `src` URL + `mediaKind` (`video`/`audio`); the player's
     playback controls are the open-bottom embed's, not framework surface (a static external embed is

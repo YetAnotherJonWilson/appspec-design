@@ -1532,3 +1532,31 @@ As built, on `staging`:
 - Tested by the user on staging, 2026-12-15: an app deployed before the fix redeployed into a
   folder, and Stop then Continue during a deploy left the app whole. `main` fast-forwarded to
   `staging` and pushed (eeb7c2d live).
+
+## 73. One Text tile for written content (triage B11), 2026-12-15
+
+Ruled by the user, 2026-12-15. The card "How should … be shown?" offered two ways to put words
+on a page: the "Text" tile under Built in, and a "Written content" row under the Inlay
+components heading, though it is no Inlay component. The Written content row asked for the
+blocks (headings, paragraphs, pictures, media) in order. The Text tile asked nothing and saved
+only the kind "text", which the generator built as an empty block. It was also offered for a
+piece that shows saved data, where written content is not (DQ-46).
+
+Ruled: one choice, the Text tile, which asks for the blocks as Written content did. The
+Written content row is gone. A Text piece is saved as its list of blocks, with no kind named,
+so "text" is no longer one of the built-in kinds in the schema.
+
+As built, on `staging`:
+- The Text tile's second line is "headings, paragraphs, pictures and media". For a piece bound
+  to a data type it is grayed out with "for a piece that shows no data", as Search box and
+  Filter are. Its confirm reads "“X” will be text: 3 blocks." All three wordings chosen here,
+  open to review.
+- The map reads a piece of blocks out as "text", where it said "written content".
+- Saved designs move to record version 3. A piece saved with the kind "text" held no words, so
+  the upgrade takes the kind off: the incomplete list then says how it shows is not chosen,
+  and its fix asks again. A file exported before the change opens the same way. Chosen here,
+  open to review; the other way, an empty list of blocks, would keep building an empty piece.
+- Not changed: `mockups/ui-09-question-cards.html` still draws a Text tile reading "a written
+  block"; the ui-09 thread is paused.
+- Tested by the user on staging, 2026-12-15. `main` fast-forwarded to `staging` and pushed
+  (1c9dded live).

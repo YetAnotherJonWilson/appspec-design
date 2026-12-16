@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-15 (later) — B11 tested and live; F19 added
+
+The card "How should … be shown?" had a Text tile that saved an empty block and a "Written
+content" row under the Inlay heading that asked for the blocks. Ruled (build-log 73): one Text
+tile that asks for the blocks; "text" leaves the schema's built-in kinds; saved designs move
+to record version 3, an old Text piece left with its look unchosen. Schema and flow updated.
+Built on `staging`, tested by the user, `main` fast-forwarded and pushed (1c9dded live). Added
+F19, content from saved data in any Text block. The user corrected my wording: a ruling is a
+record of reasons for him, not a gate, and DQ-46 never named content from saved data.
+
 ### 2026-12-15 — B3 and B6 tested and live; HappyView to be self-hosted
 
 B3 as written (a double click starting two deploys) wasn't possible: the dialog swaps Deploy for

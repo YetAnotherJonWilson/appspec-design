@@ -11,10 +11,9 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 _Updated 2026-12-15._
 
-**Next action:** B3 and B6 (overlapping deploys) are fixed, tested and live (build-log 72).
-Next proposed from `notes/triage.md`: B8 (a reused data type's choice fields read back as
-text), then F17, then F3. Proposed priorities still
-awaiting the user: B8, B9, F16, F17, F18.
+**Next action:** B11 is live (build-log 73). Next proposed from `notes/triage.md`: B8 (a reused data type's choice fields
+read back as text), then F17, then F3. Proposed priorities still
+awaiting the user: B8, B9, F16, F17, F18, F19.
 F6 (records from anyone on the network): we host HappyView ourselves, as HappyProto has not
 answered (`notes/happyview.md`). Status and paths:
 `notes/build-plan.md`, *In flight*. Wrangler needs Node 22.12 or later; this machine's
@@ -27,7 +26,7 @@ of what they left open was decided in `notes/build-log.md` (the generator spec's
 are entry 40).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: this wrap-up.
+message, then commits. Uncommitted: B11's doc edits, F19, this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
