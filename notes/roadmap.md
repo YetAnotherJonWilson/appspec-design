@@ -95,21 +95,22 @@ together.
 
 ## C. App Wizard product directions
 
-### C1. CSS design frameworks for generated apps — `active` (see `notes/triage.md` F10)
+### C1. CSS design frameworks for generated apps — `active` (see `notes/triage.md` F20)
 
 **Blocked on:** nothing.
 
-Part (a) is done: built apps use daisyUI's ready-made stylesheet, no Tailwind build (build
-log entry 61). Part (b), a theme picker offering only themes that pass a contrast check, is
-triage F10.
+Part (a): today built apps use daisyUI's ready-made stylesheet, no Tailwind build (build log
+entry 61). Ruled 2026-12-17 to replace it (triage F20): Basecoat, shadcn's look in plain HTML and
+CSS (D1), with a design-token file as the master copy of an app's look (D7). Part (b), a theme
+picker offering only themes that pass a contrast check, is part of triage F20.
 
 Two-part question: **(a)** can the framework's primitive components adopt an existing CSS
 design framework (Bootstrap; Material Design; whatever is currently strong) rather than
 bespoke styling — and **(b)** if so, can the choice of design framework be a **user-facing
 selection, possibly at generation time**, so a builder picks the look of their generated app
-from supported options? Touches the design-is-extruded principle: the AppSpec stays
-design-free; a design-framework choice would live at the generation layer, not in the
-document — worth checking that boundary holds when this is explored.
+from supported options? The design framework is Basecoat for every app (D1), chosen at
+generation; the AppSpec names an app's theme in an optional field (ruled 2026-12-17, triage
+F20).
 
 ### C2. Architecture: separation of parts (microservices?) — `idea`
 
@@ -352,10 +353,9 @@ The ruling makes the Inlay arrangement the rule for every component, from any so
   tree-shaken package import or modules emitted per app is a generator packaging choice,
   deferred with the rest of the generator (out of C4's first version).
 
-**Sub-part — pluggable component sources:** beyond Inlay, let a builder add other component
-sources to search and adopt from. Tension to resolve when explored: DQ-35 ruled there is **no
-third register** — new sources either resolve into the open register's AT-URI reference as-is,
-or this feature reopens that ruling.
+**Sub-part — pluggable component sources:** replaced by F20. People's components are our own
+record type, `place.starting.component`, found through our own library; Inlay components are
+not searched or offered (ruled 2026-12-17, decisions.md).
 
 Boundaries and neighbors: **C1** is adjacent, not overlapping — C1 is the look layer, this is
 the interface layer; both must hold the design-is-extruded line (a contract ranges over declared

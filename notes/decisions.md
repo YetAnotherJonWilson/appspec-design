@@ -344,6 +344,11 @@ The user may change any ruling at any time, with no justification needed.
 - 2026-11-28 (third) — the engine refuses a skip on the three questions whose cards offer none, when they follow the earlier answer; T16 from the revisit-read event keeps its skip
 - 2026-12-11 — a bare `parameterizes` edge to a component is complete whatever inputs the component declares; the edge question is not asked again when the target gains an input (triage B7)
 - 2026-12-14 — rulings bind agents and only guide the user, who may change any of them at any time without justification
+- 2026-12-17 — components: our own record type, `place.starting.component`, and our own library; we don't host Inlay or use its code, the wizard stops offering Inlay components, and an Inlay component holding other Inlay components is not drawn (triage F20, D3 and D6)
+- 2026-12-17 (second) — components: built apps switch from daisyUI to Basecoat and design tokens (D1); people's components are data, never code (D2); the builder lives in the wizard, its preview in a frame (D4); the library's index is planned on the HappyView service set up for F6 (D5); apps already built with an Inlay component keep working where practicable; F20 is priority 1; D7 left open for discussion
+- 2026-12-17 (third) — a built app's look comes from design tokens: a DTCG JSON file is the master copy, the generator writes the app's CSS variables from it at Generate, and only the token names the building blocks read are taken (triage F20, D7)
+- 2026-12-17 (fourth) — triage F10 (a theme picker with a contrast check) and F18 (explore theming) fold into F20; their rows go, and their open parts become F20's (triage F20)
+- 2026-12-17 (fifth) — the AppSpec names an app's theme in an optional field; where a theme comes from and where it is saved are answered by trials, as part of F20's work (triage F20)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12733,3 +12738,168 @@ own, they settle which decisions an agent may and may not make; for the user, th
 was considered and researched, what was found possible or not, and what was chosen as the current
 direction. Their reasons are useful when the user revisits a question, but they never limit what
 can be built once the user decides to change them. Recorded at the head of this log.
+
+## 2026-12-17 — Components: our own record type and library, with no Inlay (triage F20, D3 and D6)
+
+The plan for finding, building and combining components (`notes/component-builder.md`) had
+counted on Inlay in four places: existing Inlay components shown as one source in the library,
+Inlay's renderer code read where useful, our record type left open against Inlay's (D3), and an
+Inlay component holding other Inlay components (D6). The user ruled Inlay out of all four, for
+three reasons: inlay.at is down and does not look like it is coming back; we are not planning to
+use its code; and only a few components were ever built with it (about 40, from 15 accounts).
+
+Ruled by the user:
+- We don't host a copy of Inlay or use its code. The features we planned to take from Inlay are
+  our own.
+- The wizard stops offering Inlay components: today's list from its two known authors goes, and
+  the library and its search cover our own components only.
+- D3: people's components use our own record type, `place.starting.component`.
+- D6: combining covers our own components only; an Inlay component holding other Inlay
+  components is not drawn.
+
+Not taken: keeping existing Inlay components as one source in the library; reading Inlay's
+renderer code; using Inlay's record type, `at.inlay.component`.
+
+Not settled by this ruling: what happens to apps already built with an Inlay component.
+
+### To apply
+
+- `notes/component-builder.md` (the proposal, the decision list, the rulings it touches),
+  `notes/triage.md` F20, `notes/roadmap.md` § C5 — done 2026-12-17.
+- `../appspec-wizard-deploy`: the wizard stops listing Inlay components — not done.
+
+## 2026-12-17 (second) — Components: D1, D2, D4 and D5 ruled; F20 is priority 1 (triage F20)
+
+After the first 2026-12-17 ruling took Inlay out of the plan, the user ruled the rest of
+`notes/component-builder.md`'s decisions but one:
+
+- D1: built apps switch from daisyUI to Basecoat plus design tokens. The trial passed locally and
+  on staging, sign-in with a real account included (2026-12-16).
+- D2: people's components are saved only as data, never as code, so sharing one never runs a
+  stranger's code in a signed-in app.
+- D4: the builder lives in the wizard, with its preview running the built-app code inside a frame.
+- D5: the library's index is planned on the HappyView service being set up for F6
+  (`notes/happyview.md`).
+- Apps already built with an Inlay component keep working, if practicable. It is: a deployed app
+  holds the component's template and never fetches it again (build-log entry 74). Removing the
+  wizard's list of Inlay components leaves the code that fetches and builds a chosen one at
+  Generate, so an Update still builds it while its author's server returns the record; if that
+  fetch fails, the component shows as a placeholder.
+- F20 is priority 1, the current top priority.
+
+Left open: D7, design tokens as the source of a built app's look (with F10 and F18), for
+discussion; ruled the same day (third entry).
+
+These replace: daisyUI for built apps (approved 2026-12-03, build-log entry 61), by D1; DQ-49's
+"authoring belongs to Inlay tools" (2026-07-04), by D4.
+
+### To apply
+
+- `notes/component-builder.md`, `notes/triage.md` F20, `README.md`, `notes/build-plan.md` —
+  done 2026-12-17.
+- `../appspec-wizard-deploy`: D1, D2, D4 and D5 are building work, not started.
+
+## 2026-12-17 (third) — A built app's look comes from design tokens (triage F20, D7)
+
+Today every built app uses daisyUI's light theme, with no choice. D1 (second 2026-12-17 entry)
+already makes every look value of a built app a CSS variable that Basecoat's pieces read: colors,
+corner radius, spacing, text sizes and fonts. D7 asked which copy of those values is the master.
+
+Ruled by the user, as recommended:
+- A built app's theme is design tokens in a DTCG JSON file, the shared format for design values
+  (stable since October 2025), and that file is the master copy.
+- The generator writes the app's CSS variables from it at Generate. The app gets plain CSS, so
+  nothing is installed or built after Generate (2026-11-26).
+- Only the token names the building blocks read are taken: shadcn's color roles for light and
+  dark, the corner radius, spacing, text sizes and fonts.
+
+Why:
+- A theme stays data, as people's components do (D2). A theme someone shares or saves in their
+  account holds only typed values for known names. As raw CSS, a stranger's theme could hide parts
+  of a page, draw fake buttons over real ones, or load outside images that track whoever views the
+  app.
+- The wizard can read the values: F10's contrast check can test each text color against its
+  background before Generate, and a picker can show swatches.
+- It is a standard: the token generator agentic-todos used writes it, and design tools export it,
+  so a person can bring a theme made elsewhere.
+
+The cost: DTCG files are not a flat list. Values are structured, a token can point to another,
+and light and dark come through a separate resolver file. The wizard reads all of that; the app
+never does.
+
+The wizard's own screens keep their tokens in a CSS file, `theme.css` (2026-09-13). That was for
+a look only we supply; for built apps, where themes may come from other people, the reasons above
+point to JSON.
+
+Left open:
+- whether F10 (a theme picker with a contrast check) and F18 (explore theming) fold into F20 or
+  stay separate items; ruled the same day (fourth entry)
+- where a theme comes from: made in the wizard from a brand color, pasted from a generator, or
+  picked from ready-made themes; given to trials the same day (fifth entry)
+- where a theme is saved, for example as a record in the person's account; given to trials the
+  same day (fifth entry)
+- whether the AppSpec names an app's theme (F18): "if themes are added later, they enter the
+  graph through their own slot" (2026-05-31), and `notes/big-picture.md` and roadmap C1 say "the
+  AppSpec carries no look"; ruled the same day (fifth entry)
+
+### To apply
+
+- `notes/component-builder.md`, `notes/triage.md` F10, F18 and F20, `notes/roadmap.md` § C1,
+  `README.md`, `notes/build-plan.md` — done 2026-12-17.
+- `../appspec-wizard-deploy`: reading a token file and writing the CSS at Generate is building
+  work, not started.
+
+## 2026-12-17 (fourth) — F10 and F18 fold into F20 (triage F20)
+
+With D7 ruled, two triage items rested on it: F10, a theme picker for built apps offering only
+themes that pass a contrast check, and F18, explore theming. D7 answered F18's first part, how a
+theme is described. Two things were left: F10's picker, and F18's question whether the AppSpec
+names an app's theme.
+
+Ruled by the user: both fold into F20. Their rows leave the triage list, and their open parts
+become F20's, at its priority:
+- the theme picker with its contrast check, read from each theme's color tokens
+- whether the AppSpec names an app's theme, as an optional field or a linked theme file, with
+  F18's background: "if themes are added later, they enter the graph through their own slot"
+  (2026-05-31), whether the AppSpec ever describes theming left open (2026-05-25), and the
+  stricter line in `notes/big-picture.md` and roadmap C1, "the AppSpec carries no look"
+
+Not taken: folding F10 in and keeping F18 as its own item, as recommended. The reasons given:
+F18's question is about the AppSpec and blocks none of F20's building, and a row of its own
+keeps it visible until answered, where a folded question could leave with F20's row once the
+building is done.
+
+### To apply
+
+- `notes/triage.md` (F10 and F18 rows removed, F20), `notes/component-builder.md`,
+  `notes/roadmap.md` § C1, `README.md` — done 2026-12-17.
+
+## 2026-12-17 (fifth) — The AppSpec names an app's theme; trials answer where a theme comes from (triage F20)
+
+Folding F10 and F18 into F20 left two questions about themes: where a theme comes from (made in
+the wizard from a brand color, pasted from a generator, or picked from ready-made themes) and
+where it is saved; and whether the AppSpec names an app's theme, so an app's look can travel with
+its spec.
+
+Ruled by the user:
+- Where a theme comes from and where it is saved are answered by trials of the possible answers,
+  as part of F20's work.
+- The AppSpec names an app's theme, in an optional field.
+
+What this changes: 2026-05-31 took design out of the model, saying "if themes are added later,
+they enter the graph through their own slot"; the optional field is that slot. 2026-05-25 left
+open whether the schema ever models theming; this answers it. `notes/big-picture.md` § 4.6 and
+roadmap C1 said the AppSpec carries no look; both now name the field. Untouched: the narrower
+lines in `schema/v0.md` that keep rendered output out of component contracts (DQ-49) and layout
+out of a component's content nodes (DQ-46).
+
+Left open: what the field holds, the token values themselves or a pointer to a theme saved
+elsewhere. It depends on where a theme is saved, which the trials answer.
+
+### To apply
+
+- `notes/component-builder.md`, `notes/triage.md` F20, `notes/roadmap.md` § C1,
+  `notes/big-picture.md` § 4.6 and § 4.7, `README.md` — done 2026-12-17.
+- `schema/v0.md` and `../appspec-wizard-deploy`: the optional theme field — not done; its shape
+  waits on what the field holds.
+- The trials, part of F20's work — not started.

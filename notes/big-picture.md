@@ -203,9 +203,9 @@ renders the components on the views, and follows the declared navigation.
   store, auth, session, views, components, tests, lexicon JSON, README) from templates that are
   string-emitting TypeScript modules. Only three component kinds render for real; the rest are
   placeholders. It compiles attached Inlay components into HTML plus a hydration function.
-- **Decided:** out of the C4 build's first version by charter. The design-is-extruded rule:
-  the AppSpec carries no look; a design-framework choice (C1) lives at generation, not in the
-  document. For private data (C6) the generator would emit a space-type lexicon and use the
+- **Decided:** out of the C4 build's first version by charter. The AppSpec names an app's theme
+  in an optional field (triage F20, 2026-12-17); the design framework, Basecoat for every app
+  (C1), lives at generation, not in the document. For private data (C6) the generator would emit a space-type lexicon and use the
   Spaces API calls.
 - **Built:** nothing against the new document.
 - **Open:** the whole mapping from the new constructs to code: reads (gathering across repos,
@@ -217,20 +217,21 @@ renders the components on the views, and follows the declared navigation.
 
 The parts of a screen. Vocabulary is closed at the top and open at the bottom: the framework
 defines a fixed set of component types (list, detail, form, table, card, menu, text, checklist,
-navigation kinds, group, open), and the community supplies the rest as published Inlay
-components referenced by AT-URI, with composites filling declared slots. Static text is content
+navigation kinds, group, open), and people supply the rest as their own components, saved as
+data in their own accounts (`place.starting.component`), with composites filling declared
+slots. Static text is content
 nodes. A component's rendering is derived from its realization, never stored.
 
 - **Precedent:** the current builder's eight component types, its content-node editor with live
   Inlay preview, its Inlay picker, and its discovery layer over a hardcoded two-author list.
 - **Decided:** exactly two registers (DQ-7, DQ-35); slot-contract checking against a
-  component's self-declared shape (DQ-49); no third register.
+  component's self-declared shape (DQ-49); no third register. For triage F20 (2026-12-17): the
+  primitives use Basecoat and design tokens; people's components are data in our own record
+  type, with no Inlay; the builder lives in the wizard; the library's index on HappyView.
 - **Built:** the realization template (T12); composite-definition fetching is stubbed.
 - **Open:** a uniform component interface description so any source's component can be checked
-  for pattern fit and data fit at adoption and fed mechanically at generation (C5); what the
-  framework primitives look like and whether they adopt an existing CSS framework (C1); a
-  missing-primitives ledger from real apps (B); a component library that scales past a
-  hardcoded author list.
+  for pattern fit and data fit at adoption and fed mechanically at generation (C5); a
+  missing-primitives ledger from real apps (B).
 
 ### 4.8 Data types and lexicons
 
@@ -397,7 +398,7 @@ unstarted parts of the product and none has an item.
 - 4.4: all of the UI.
 - 4.5: what the saved record is; its lexicon; two-session conflicts.
 - 4.6: the entire mapping from the new constructs to code; shared library versus per-app code.
-- 4.7: the component contract; the primitives' look; the library at scale.
+- 4.7: the component contract; the missing-primitives ledger.
 - 4.8: the coverage audit; identity annotations; lexicon overwrite; adopted-lexicon drift.
 - 4.9: search as a service; discovery past an allow-list; the library; read-side runtime;
   Spaces.

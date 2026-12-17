@@ -5,7 +5,8 @@
 People who build an app with the wizard need more components than our built-ins. They need a way to
 find components other people made, to build new ones, and to combine existing ones. We had counted
 on Inlay for this. While answering triage F8 (build-log entry 74) we found that inlay.at is offline.
-This note gathers what we learned on 2026-12-16 and what is proposed. Nothing in it is ruled yet.
+This note gathers what we learned on 2026-12-16 and what was proposed. All seven decisions were
+ruled on 2026-12-17 (decisions.md).
 
 A correction to what was said in the session that found F8: inlay.at did have a code editor and a
 page for browsing components (see "Inlay" below). It had no visual editor.
@@ -85,6 +86,7 @@ the Tailwind classes and shadcn's look (which is only class names) work without 
 
   Running it needs a pre-release Next.js, Postgres, Redis and a service that reads the network's
   live stream of records.
+
 - **The other host,** inlay-proto.up.railway.app, runs older code. Its home page asks for a
   component that no longer exists, and it can't draw newer building blocks such as Cluster.
 - **Who publishes:** 15 accounts publish `at.inlay.component` records, according to a relay
@@ -115,50 +117,62 @@ program:
 
 They confirm the shape proposed below.
 
-## Proposed (not ruled)
+## The plan (ruled 2026-12-17)
 
 1. **Two layers.**
    - **Building blocks:** code we write, in plain TypeScript.
      - The look is shadcn's, through Basecoat.
-     - Colors and sizes are design tokens, made with the same generator and turned into CSS
-       variables.
+     - Colors and sizes are design tokens. A DTCG JSON file is the master copy of an app's
+       theme, and the generator writes the app's CSS variables from it at Generate, taking only
+       the token names the building blocks read (D7).
      - Behavior comes from native HTML elements where they are enough (button, checkbox, dialog,
        popover), Basecoat's scripts for harder pieces, and Zag.js for anything Basecoat lacks.
 
      Today's built-ins are rebuilt from these pieces, and people build with them.
+
    - **People's components:** data anyone writes. Each is a tree of our building blocks, with
      values tied to record fields and named slots for other components, saved as a record in the
      author's own account. A component is never code: a stranger's code running in your signed-in
      app could act as you, but data drawn by our building blocks can't.
+
 2. **No React.** Built apps stay plain TypeScript, and the 2026-11-26 ruling holds.
    - The building blocks' CSS is compiled once per wizard release, as the trimmed daisyUI is
      today. A theme only swaps token values.
    - People's components pick from fixed options (variant, size, spacing), never raw class names,
      so no app needs its own CSS build.
-3. **Inlay:** we don't host it or depend on it. We borrow its design, read its renderer code where
-   useful, and keep showing existing Inlay components as one source in the library.
-4. **Our own record type** for people's components, modeled on `at.inlay.component`. It adds
-   declared slots, lists, forms and actions, and version pinning. A hypothetical name, not chosen:
-   `place.starting.component`.
-5. **Library and search:** an index of component records from across the network, both ours and
-   Inlay's, with a preview of each drawn with our building blocks. It would be built on the
+3. **No Inlay** (ruled 2026-12-17): Inlay's site is offline, and hosting a version ourselves is
+   ruled out, so we'll discontinue use of its code and components, and replace those with this
+   new plan.
+4. **Our own record type** for people's components, `place.starting.component` (ruled
+   2026-12-17), modeled on `at.inlay.component`. It adds declared slots, lists, forms and
+   actions, and version pinning.
+5. **Library and search:** an index of `place.starting.component` records from across the
+   network, with a preview of each drawn with our building blocks. It would be built on the
    service being set up for F6 (self-hosted HappyView, `notes/happyview.md`), if that service can
    index these records.
-6. **Combining:** a component holds other components in named slots. This includes an Inlay
-   component that holds other Inlay components, which built apps show as a placeholder today; the
-   proposal so far draws only our own components inside others (D6).
+6. **Combining:** a component holds other components in named slots, our own components only
+   (D6, ruled 2026-12-17).
 7. **The builder lives in the wizard.** Its preview runs the built-app code inside a frame, so the
    wizard's own screens don't change how they are built.
+8. **Theming:** a theme picker for built apps, offering only themes that pass a contrast check,
+   read from each theme's color tokens. daisyUI's cupcake theme showed the need: its links and
+   checkboxes were too pale. The AppSpec names an app's theme in an optional field (ruled
+   2026-12-17).
+   - **Trials** answer where a theme comes from and where it is saved, as part of this work
+     (ruled 2026-12-17). Possible answers to try: a theme made in the wizard from a brand color,
+     pasted from a generator, or picked from ready-made themes; saved in the AppSpec's field
+     itself, or as a record in the person's account that the field points to.
 
-### The decisions, in order (each ruled on its own)
+### The decisions
 
-- D1: Basecoat and tokens as the building blocks, in place of daisyUI.
-- D2: people's components are saved as data, never as code.
-- D3: our own record type, or Inlay's.
-- D4: the builder in the wizard, with its preview in a frame.
-- D5: the library's index on F6's service.
-- D6: an Inlay component that holds other Inlay components: draw it, or leave it a placeholder.
-- D7: design tokens as the source of a built app's look. F10 and F18 fold in.
+- D1 (ruled 2026-12-17): Basecoat and tokens as the building blocks, in place of daisyUI.
+- D2 (ruled 2026-12-17): people's components are saved as data, never as code.
+- D3 (ruled 2026-12-17): our own record type, `place.starting.component`.
+- D4 (ruled 2026-12-17): the builder in the wizard, with its preview in a frame.
+- D5 (ruled 2026-12-17): the library's index planned on F6's service.
+- D6 (ruled 2026-12-17): an Inlay component that holds other Inlay components is not drawn.
+- D7 (ruled 2026-12-17): design tokens as the source of a built app's look, kept as a DTCG JSON
+  file.
 
 ### Rulings this touches
 
@@ -166,16 +180,17 @@ They confirm the shape proposed below.
 - **Two registers, with a path for a popular community component to become a built-in**
   (DQ-7, 2026-05-27): kept.
 - **DQ-35** (2026-06-21): the community register is "author an Inlay component, reference it by
-  `inlayComponentRef`". *Would need extending* to cover our own record type.
-- **DQ-49** (2026-07-04): building components "belongs to Inlay tools". Those tools are gone, and
-  a builder in the wizard changes this.
-- **daisyUI for built apps** (approved 2026-12-03, build-log entry 61): replaced if D1 goes
-  ahead.
+  `inlayComponentRef`". Replaced for people's components by `place.starting.component`
+  (2026-12-17).
+- **DQ-49** (2026-07-04): building components "belongs to Inlay tools". Replaced by D4
+  (2026-12-17).
+- **daisyUI for built apps** (approved 2026-12-03, build-log entry 61): replaced by D1
+  (2026-12-17).
 - **The component contract in roadmap C5** (2026-09-17): a component "receives records; it never
   fetches them". This fits the proposal: the program drawing the tree fetches, and the tree only
   binds.
-- **Design kept out of the AppSpec** (2026-05-31): untouched unless D7 adds a theme field, as F18
-  proposes.
+- **Design kept out of the AppSpec** (2026-05-31): "if themes are added later, they enter the
+  graph through their own slot." The optional theme field is that slot (2026-12-17).
 
 ## The trial (2026-12-16)
 
@@ -231,11 +246,11 @@ never merged:
 
 ### Size (compressed, with uncompressed in brackets)
 
-| File | daisyUI today | Basecoat trial |
-| --- | --- | --- |
-| Stylesheet | `daisyui.css` 25.3 KB (376 KB) | `kit.css` 33.8 KB (322 KB) |
-| Basecoat's scripts | none | `basecoat.js` 3.8 KB (11 KB) |
-| The app's own code | 18.9 KB | 19.1 KB |
+| File               | daisyUI today                  | Basecoat trial               |
+| ------------------ | ------------------------------ | ---------------------------- |
+| Stylesheet         | `daisyui.css` 25.3 KB (376 KB) | `kit.css` 33.8 KB (322 KB)   |
+| Basecoat's scripts | none                           | `basecoat.js` 3.8 KB (11 KB) |
+| The app's own code | 18.9 KB                        | 19.1 KB                      |
 
 That is 12 KB more per app. `kit.css` holds all 56 Basecoat pieces; importing only the pieces
 used would shrink it. Load time, served locally, was about the same (149 ms and 142 ms).
@@ -258,4 +273,9 @@ the trial keeps daisyUI until it is deployed again.
 
 ## Open questions
 
-1. What priority should F20 have?
+1. What does the AppSpec's theme field hold: the token values themselves, or a pointer to a theme
+   saved elsewhere? It depends on where a theme is saved, which the trials answer.
+
+Apps already built with an Inlay component keep working (ruled 2026-12-17): a deployed app holds
+the component's template, and an Update still fetches and builds it at Generate while its
+author's server returns the record.
