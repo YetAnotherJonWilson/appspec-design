@@ -76,7 +76,7 @@ Next: the order is set by `notes/triage.md` (since 2026-12-03). Built apps' look
 built-in components come first; stage 5, the personal page, waits (its inventory and brief are
 written; its eight open questions are not yet answered).
 
-In flight (2026-12-15):
+In flight (2026-12-16):
 - F6, records from anyone on the network: the local HappyView trial worked
   (`notes/happyview.md`). HappyProto, its hosted service, hasn't answered; the user, 2026-12-15:
   assume no invite, so we host HappyView ourselves. Trial folders stay in
@@ -84,6 +84,10 @@ In flight (2026-12-15):
 - F1, more built-in components: the set is ruled (entry 63): image, search box, filter,
   calendar, in that order. Image and gallery are live (entries 64, 65); the search box is
   live (entry 66); the filter is live (entry 67); the calendar is live (entry 68).
+- F20, a place to find, build and combine components: the Basecoat trial passed locally
+  (`notes/component-builder.md`). Trial folders: `../worktrees/basecoat-trial` (branch
+  `basecoat-trial`, uncommitted, never merged) and `../worktrees/basecoat-baseline` (detached
+  at `staging`, for comparison).
 - F15, staging: set up and tested (entry 69). Changes go to the `staging` branch first, are
   tested at staging.starting.place, then go to `main`.
 

@@ -1,0 +1,261 @@
+# A place to find, build and combine components (triage F20)
+
+## Why this note exists
+
+People who build an app with the wizard need more components than our built-ins. They need a way to
+find components other people made, to build new ones, and to combine existing ones. We had counted
+on Inlay for this. While answering triage F8 (build-log entry 74) we found that inlay.at is offline.
+This note gathers what we learned on 2026-12-16 and what is proposed. Nothing in it is ruled yet.
+
+A correction to what was said in the session that found F8: inlay.at did have a code editor and a
+page for browsing components (see "Inlay" below). It had no visual editor.
+
+## What we have today
+
+Today:
+
+- A built app is plain TypeScript with no framework. Its components build the page by hand
+  (`appspec-wizard-deploy/src/generator/templates/components.ts`). It is styled with a trimmed copy
+  of daisyUI 5 that includes all of daisyUI's themes, with no Tailwind build and the theme fixed to
+  "light" (`templates/daisyui.css`, `templates/page.ts`).
+- The generator writes every file. For the live copy, an in-browser tool called Sucrase strips the
+  types. Nothing is installed or built after Generate (decisions.md, 2026-11-26, eighth and ninth
+  entries).
+- Components come from two places (DQ-7, DQ-35):
+  - our built-in kinds (list, detail, form, table and the rest)
+  - Inlay components, referenced by their address (an AT-URI)
+- The wizard finds Inlay components from two authors it knows by name. The generator fetches each
+  chosen one at Generate and builds its template into the app. A template that uses anything beyond
+  Inlay's basic building blocks stays a placeholder (build-log entry 51).
+- DQ-49 (2026-07-04) kept the building of components out of the wizard: "authoring belongs to
+  Inlay tools".
+
+## What we learned (2026-12-16)
+
+### The approach in agentic-todos
+
+The user's course project `~/learnspace/agentic-todos` makes components through a chain of layers:
+
+1. A token generator (https://stevekinney.com/experiments/design-tokens) makes a whole theme, light
+   and dark, from one brand color.
+2. It writes the theme as design tokens in the DTCG format, a shared JSON format for design values
+   (`design/tokens/`). DTCG reached its first stable version in October 2025
+   (https://w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/).
+3. The same values go into `app/app.css` as CSS variables. A test checks that the two match.
+4. Tailwind turns those variables into class names, such as `bg-primary`.
+5. shadcn components, made of those classes, sit on Base UI, which gives them keyboard and focus
+   behavior.
+6. The app's own components are put together from those pieces.
+
+Only Base UI, the shadcn component files and the app's components are React. The tokens, the CSS,
+the Tailwind classes and shadcn's look (which is only class names) work without any framework.
+
+### Keeping built apps plain TypeScript
+
+- Base UI is React-only, and its maintainers have said they will stay that way
+  (https://github.com/mui/base-ui/issues/2200).
+- Basecoat (https://github.com/hunvreus/basecoat, MIT) is shadcn's design system built in plain
+  HTML, Tailwind and a little JavaScript, with no React.
+  - It has 56 styled pieces. 21 of them have scripts: combobox, select, dropdown menu, tabs,
+    toast, popover, date picker and others.
+  - Browser tests check its pieces in Chromium, Firefox and WebKit.
+  - It works with shadcn themes, so the token generator's output fits as it is. It has a Nova
+    style pack, the style agentic-todos uses.
+  - Its newest release is 1.4.6 (2026-12-14). It is mostly one person's work (322 of about 350
+    commits).
+- Zag.js has an official plain-JavaScript package, `@zag-js/vanilla` (1.49.3, 2026-12-15). It is
+  the same accessible-behavior engine Ark UI uses for React, Vue, Svelte and Solid, and it could
+  cover anything Basecoat lacks.
+- Outside React, the closest equivalents of Base UI with shadcn are Vue (Reka UI and shadcn-vue)
+  and Svelte (Bits UI and shadcn-svelte). Both need a compile step of their own.
+
+### Inlay
+
+- **The code** (https://tangled.org/danabra.mov/inlay) is MIT-licensed according to its README. It
+  is not tied to React. Its renderer depends only on atproto packages, and the host supplies four
+  lookup functions.
+- **Activity:** its author, danabra.mov, made all 57 commits, the last on 2026-04-08. On 2026-04-05
+  they called Inlay "more a toy prototype than something one could use seriously"
+  (https://bsky.app/profile/danabra.mov/post/3mirk7e2jn223).
+- **inlay.at** answers "Application not found". The site's code is the repo's `app/` folder. It
+  had:
+  - a code editor for writing components as JSX or JSON, with live preview, a list of building
+    blocks, and publishing to your own account
+  - a page for browsing components by the record type they show
+
+  Running it needs a pre-release Next.js, Postgres, Redis and a service that reads the network's
+  live stream of records.
+- **The other host,** inlay-proto.up.railway.app, runs older code. Its home page asks for a
+  component that no longer exists, and it can't draw newer building blocks such as Cluster.
+- **Who publishes:** 15 accounts publish `at.inlay.component` records, according to a relay
+  (https://relay1.us-east.bsky.network/xrpc/com.atproto.sync.listReposByCollection?collection=at.inlay.component&limit=1000).
+  Two of them hold only the building-block declarations. We saw about 40 other components. There is
+  no public search.
+- **What the format can't do:** a component has no state, no events and no writes. It can't loop
+  over a list on its own, and it has no computed values. Conditions exist only through `Maybe`.
+  It suits display cards, not forms. Actions are only an early sketch
+  (https://tangled.org/danabra.mov/inlay/raw/main/docs/rfcs/stage-0/028-actions.md).
+- **Combining:** a component always takes its author's latest record, with no version pinning
+  (https://bsky.app/profile/danabra.mov/post/3mfoojaq37c2u). Its imports name whole accounts, not
+  single components.
+- **What it got right:** a component is data, drawn only by the host's own building blocks, so
+  sharing one never means running a stranger's code
+  (https://tangled.org/danabra.mov/inlay/raw/main/docs/rfcs/stage-5/003-no-third-party-client-code.md).
+  `view.accepts` says which record type a component shows.
+
+### Others who save user-built screens as data
+
+Several projects store a screen as a tree of building blocks in JSON, drawn by a separate
+program:
+
+- json-render (https://github.com/vercel-labs/json-render, Apache-2.0, with ready-made shadcn sets)
+- A2UI from Google, version 1.0 on 2026-11-11, not tied to any framework
+  (https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/)
+- Puck (MIT, React)
+
+They confirm the shape proposed below.
+
+## Proposed (not ruled)
+
+1. **Two layers.**
+   - **Building blocks:** code we write, in plain TypeScript.
+     - The look is shadcn's, through Basecoat.
+     - Colors and sizes are design tokens, made with the same generator and turned into CSS
+       variables.
+     - Behavior comes from native HTML elements where they are enough (button, checkbox, dialog,
+       popover), Basecoat's scripts for harder pieces, and Zag.js for anything Basecoat lacks.
+
+     Today's built-ins are rebuilt from these pieces, and people build with them.
+   - **People's components:** data anyone writes. Each is a tree of our building blocks, with
+     values tied to record fields and named slots for other components, saved as a record in the
+     author's own account. A component is never code: a stranger's code running in your signed-in
+     app could act as you, but data drawn by our building blocks can't.
+2. **No React.** Built apps stay plain TypeScript, and the 2026-11-26 ruling holds.
+   - The building blocks' CSS is compiled once per wizard release, as the trimmed daisyUI is
+     today. A theme only swaps token values.
+   - People's components pick from fixed options (variant, size, spacing), never raw class names,
+     so no app needs its own CSS build.
+3. **Inlay:** we don't host it or depend on it. We borrow its design, read its renderer code where
+   useful, and keep showing existing Inlay components as one source in the library.
+4. **Our own record type** for people's components, modeled on `at.inlay.component`. It adds
+   declared slots, lists, forms and actions, and version pinning. A hypothetical name, not chosen:
+   `place.starting.component`.
+5. **Library and search:** an index of component records from across the network, both ours and
+   Inlay's, with a preview of each drawn with our building blocks. It would be built on the
+   service being set up for F6 (self-hosted HappyView, `notes/happyview.md`), if that service can
+   index these records.
+6. **Combining:** a component holds other components in named slots. This includes an Inlay
+   component that holds other Inlay components, which built apps show as a placeholder today; the
+   proposal so far draws only our own components inside others (D6).
+7. **The builder lives in the wizard.** Its preview runs the built-app code inside a frame, so the
+   wizard's own screens don't change how they are built.
+
+### The decisions, in order (each ruled on its own)
+
+- D1: Basecoat and tokens as the building blocks, in place of daisyUI.
+- D2: people's components are saved as data, never as code.
+- D3: our own record type, or Inlay's.
+- D4: the builder in the wizard, with its preview in a frame.
+- D5: the library's index on F6's service.
+- D6: an Inlay component that holds other Inlay components: draw it, or leave it a placeholder.
+- D7: design tokens as the source of a built app's look. F10 and F18 fold in.
+
+### Rulings this touches
+
+- **Nothing installed or built after Generate** (2026-11-26): kept.
+- **Two registers, with a path for a popular community component to become a built-in**
+  (DQ-7, 2026-05-27): kept.
+- **DQ-35** (2026-06-21): the community register is "author an Inlay component, reference it by
+  `inlayComponentRef`". *Would need extending* to cover our own record type.
+- **DQ-49** (2026-07-04): building components "belongs to Inlay tools". Those tools are gone, and
+  a builder in the wizard changes this.
+- **daisyUI for built apps** (approved 2026-12-03, build-log entry 61): replaced if D1 goes
+  ahead.
+- **The component contract in roadmap C5** (2026-09-17): a component "receives records; it never
+  fetches them". This fits the proposal: the program drawing the tree fetches, and the tree only
+  binds.
+- **Design kept out of the AppSpec** (2026-05-31): untouched unless D7 adds a theme field, as F18
+  proposes.
+
+## The trial (2026-12-16)
+
+The trial checked whether Basecoat and tokens can replace daisyUI in a built app, with nothing
+installed or built after Generate. It ran on a throwaway copy of the website code that is
+never merged:
+
+- the branch `basecoat-trial`, in `../worktrees/basecoat-trial`, with its changes uncommitted
+- an untouched baseline, detached at `staging`, in `../worktrees/basecoat-baseline`
+
+### What changed in the trial copy
+
+- `design/kit.css` combines Tailwind 4, Basecoat's Nova style, and the light and dark theme from
+  agentic-todos. `npm run kit-css` compiles it once, during the wizard's own build, into
+  `src/generator/templates/kit.css`, which replaces `daisyui.css`.
+- Each built app gets `kit.css`, `basecoat.js` (Basecoat's core and dropdown-menu scripts) and
+  its `styles.css`. The colors in `styles.css` now use the token names.
+- Every built-in switched to Basecoat's markup. The menu became a dropdown menu, run by
+  Basecoat's script.
+
+### Where it differed from the plan
+
+- The whole app switched, not just two pieces. Basecoat and daisyUI use the same class names
+  (`btn`, `card`, `input`, `table`), so they can't share one page.
+- Basecoat's scripts ship as a file in each app, not through the import map. They are plain
+  scripts, not modules.
+- The Inlay card needed no new renderer. Today's compiler already draws it with our own styles,
+  so the trial only pointed its colors at the tokens. A program that draws people's components
+  when the page runs is still to be written (D2 to D4).
+
+### Results
+
+- **Unit tests:** all 1,457 pass. One test changed, the one that lists a deployed copy's files.
+- **Deployed-copy browser test** (`e2e/g2-deployed-copy.spec.ts`): 18 of 18 pass, in Chromium,
+  Firefox and WebKit at 360px and 1440px. This includes the accessibility scan and the
+  AviHandle card.
+- **A signed-in app with a menu, checklist, form, cards and the AviHandle card**, checked in
+  Chromium with a stand-in sign-in (`e2e/zz-basecoat-trial.spec.ts`, trial copy only):
+  - Both pages pass the accessibility scan in light mode, contrast included, with no console
+    errors. The daisyUI baseline also passes.
+  - Keyboard: Enter opens the menu, the arrow keys move its highlight, and Escape closes it and
+    returns focus to its button. Space on a checkbox saves the record.
+  - Dark mode is one class on the page, and the token theme stays readable. daisyUI's dark theme
+    left the inactive menu link and Sign Out nearly invisible, but live apps don't use dark
+    mode today.
+- **Problems found and fixed in the trial:**
+  - The menu's links could be reached by Tab while the menu was closed. They now take
+    `tabindex="-1"`, as in Basecoat's own template.
+  - Basecoat paints the page body white, which left a white band down the middle.
+  - Basecoat's spacing between list rows clashed with our row dividers.
+- **Screenshots** of both versions, light and dark, at both widths, are in
+  `../worktrees/basecoat-trial/trial-screenshots/` (the daisyUI ones start with `daisyui-`).
+
+### Size (compressed, with uncompressed in brackets)
+
+| File | daisyUI today | Basecoat trial |
+| --- | --- | --- |
+| Stylesheet | `daisyui.css` 25.3 KB (376 KB) | `kit.css` 33.8 KB (322 KB) |
+| Basecoat's scripts | none | `basecoat.js` 3.8 KB (11 KB) |
+| The app's own code | 18.9 KB | 19.1 KB |
+
+That is 12 KB more per app. `kit.css` holds all 56 Basecoat pieces; importing only the pieces
+used would shrink it. Load time, served locally, was about the same (149 ms and 142 ms).
+
+### Found along the way
+
+The browser tests run built apps with no stylesheet at all. Under the test runner, the
+generator's `.css?raw` import comes back as an empty object, so the deployed copy in every
+`e2e/` test serves an empty `daisyui.css`. Their accessibility scans have never checked
+daisyUI's look. This is now triage B12. The trial's own check reads the stylesheet from disk.
+
+### Not done
+
+Sign-in on a real account is untested: the trial hasn't been deployed to staging, which waits for
+the user's go-ahead. The way proposed is a deploy by hand from the trial copy, with no commit or
+push: `CLOUDFLARE_ENV=staging npm run build`, then `npx wrangler deploy`, under Node 24. A build
+without `CLOUDFLARE_ENV=staging` would ship the live configuration (build-log entry 69). Staging
+goes back to normal at the next push to the `staging` branch. The user then makes and deploys an
+app on staging and signs in to it.
+
+## Open questions
+
+1. What priority should F20 have?

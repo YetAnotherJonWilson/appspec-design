@@ -288,7 +288,7 @@ implementation generating real evidence. Natural sequencing question to settle w
 picked up: does B (app-list field-testing) run before this, through the simulated flow — or
 through this implementation once it exists?
 
-### C5. A component interface description ("component contract") + pluggable component sources — `idea`
+### C5. A component interface description ("component contract") + pluggable component sources — `idea` (see `notes/triage.md` F20 and `notes/component-builder.md`)
 
 **Blocked on:** nothing for further research; any construct change needs a forcing example (a Red), which needs a co-spec agreed with the user.
 

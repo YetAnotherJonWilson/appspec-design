@@ -56,6 +56,21 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-16 — F8 answered; F20 opened, with a Basecoat trial; B12 found
+
+F8: Inlay components still work while inlay.at is down because the wizard lists them from
+their authors' own servers and builds them in at Generate (build-log 74). With inlay.at gone
+there is no place to find, build or combine components, so F20 opens that
+(`notes/component-builder.md`). Researched the user's agentic-todos approach (token generator,
+design tokens, app.css, Tailwind, shadcn on Base UI) and Inlay. Base UI is React-only; the user
+asked that built apps stay plain TypeScript, so the proposal uses Basecoat, shadcn's look
+without React, with the same tokens, and borrows Inlay's design without hosting it. A throwaway
+trial (`../worktrees/basecoat-trial`, never merged) switched built apps from daisyUI to
+Basecoat: all tests and accessibility scans pass, 12 KB more per app; the staging check waits
+for the user. Found B12: the browser tests run built apps with an empty stylesheet. F4 keeps its
+first two parts; its third moved to F20. My button "Add them to F20" was ambiguous, and I first
+moved all three; the user corrected it.
+
 ### 2026-12-15 (later) — B11 tested and live; F19 added
 
 The card "How should … be shown?" had a Text tile that saved an empty block and a "Written

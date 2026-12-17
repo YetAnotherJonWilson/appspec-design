@@ -9,24 +9,25 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-15._
+_Updated 2026-12-16._
 
-**Next action:** B11 is live (build-log 73). Next proposed from `notes/triage.md`: B8 (a reused data type's choice fields
-read back as text), then F17, then F3. Proposed priorities still
-awaiting the user: B8, B9, F16, F17, F18, F19.
-F6 (records from anyone on the network): we host HappyView ourselves, as HappyProto has not
-answered (`notes/happyview.md`). Status and paths:
-`notes/build-plan.md`, *In flight*. Wrangler needs Node 22.12 or later; this machine's
-default is 20, so run it with Node 24.
+**Next action:** F20, finding, building and combining components
+(`notes/component-builder.md`). The Basecoat trial passed locally; next, with the user's
+go-ahead, deploy it to staging for the user's sign-in test (the note's *Not done*), then rule
+D1 to D7 one at a time. After that, next proposed from `notes/triage.md`: B8, F17, F3.
+Proposed priorities awaiting the user: F20, B12, B8, B9, F16, F17, F18, F19.
+F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
+Status and paths: `notes/build-plan.md`, *In flight*. Run Wrangler with Node 24 (it needs
+22.12 or later; this machine's default is 20).
 The website (starting.place): stages 1 to 4 live, code public; design calls in
 `notes/build-log.md`.
-The older design threads (the second path step's cards in `mockups/ui-09-question-cards.html`,
-roadmap C4, C9, C10, C12, the generator spec) are paused until version 1, then archived; much
-of what they left open was decided in `notes/build-log.md` (the generator spec's items 2 to 12
-are entry 40).
+Paused until version 1, then archived: the older design threads
+(`mockups/ui-09-question-cards.html`, roadmap C4, C9, C10, C12, the generator spec);
+`notes/build-log.md` decided much of what they left open.
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: B11's doc edits, F19, this wrap-up.
+message, then commits. Uncommitted: F8, F20 and B12 (build-log, the
+note, triage, roadmap, build plan), this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

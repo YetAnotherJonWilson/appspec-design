@@ -1560,3 +1560,16 @@ As built, on `staging`:
   block"; the ui-09 thread is paused.
 - Tested by the user on staging, 2026-12-15. `main` fast-forwarded to `staging` and pushed
   (1c9dded live).
+
+## 74. Why Inlay components work while inlay.at is down (triage F8), 2026-12-16
+
+A finding, not a call. inlay.at answers "not found", yet the wizard still lists Inlay
+components and built apps still show them. Neither ever contacts inlay.at:
+- The wizard lists components straight from each known author's own server (danabra.mov on
+  eurosky.social, dansshadow.bsky.social on a Bluesky host), found through the PLC directory.
+- At Generate, the generator fetches each chosen component record the same way and builds its
+  template into the app. A built app makes no request for the component at run time.
+
+Checked 2026-12-16: inlay.at answered 404; the authors' servers returned 16 and 4 component
+records. So Inlay components depend on those authors' servers and the PLC directory, not on
+inlay.at. A built app depends on neither once it is generated.
