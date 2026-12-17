@@ -84,10 +84,12 @@ In flight (2026-12-16):
 - F1, more built-in components: the set is ruled (entry 63): image, search box, filter,
   calendar, in that order. Image and gallery are live (entries 64, 65); the search box is
   live (entry 66); the filter is live (entry 67); the calendar is live (entry 68).
-- F20, a place to find, build and combine components: the Basecoat trial passed locally
-  (`notes/component-builder.md`). Trial folders: `../worktrees/basecoat-trial` (branch
-  `basecoat-trial`, uncommitted, never merged) and `../worktrees/basecoat-baseline` (detached
-  at `staging`, for comparison).
+- F20, a place to find, build and combine components: the Basecoat trial passed locally and
+  on staging, where the user signed in to an app with a real account (2026-12-16). Staging runs
+  the trial, deployed by hand from the trial folder with no commit or push, until the next push
+  to the `staging` branch (`notes/component-builder.md`). Trial folders:
+  `../worktrees/basecoat-trial` (branch `basecoat-trial`, uncommitted, never merged) and
+  `../worktrees/basecoat-baseline` (detached at `staging`, for comparison).
 - F15, staging: set up and tested (entry 69). Changes go to the `staging` branch first, are
   tested at staging.starting.place, then go to `main`.
 

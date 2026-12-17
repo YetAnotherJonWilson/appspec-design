@@ -56,6 +56,14 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-16 (later) — Basecoat trial on staging; sign-in works
+
+Deployed the Basecoat trial to staging by hand from the trial folder, with no commit or push,
+after re-running its type check and unit tests (1,457 pass). The live site was untouched. The
+user made and deployed an app on staging and signed in to it with a real account: sign-in
+worked, which finishes the trial. Staging runs the trial until the next push to its branch.
+Next: the seven decisions one at a time; the first is not yet put.
+
 ### 2026-12-16 — F8 answered; F20 opened, with a Basecoat trial; B12 found
 
 F8: Inlay components still work while inlay.at is down because the wizard lists them from

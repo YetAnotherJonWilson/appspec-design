@@ -12,13 +12,12 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 _Updated 2026-12-16._
 
 **Next action:** F20, finding, building and combining components
-(`notes/component-builder.md`). The Basecoat trial passed locally; next, with the user's
-go-ahead, deploy it to staging for the user's sign-in test (the note's *Not done*), then rule
-D1 to D7 one at a time. After that, next proposed from `notes/triage.md`: B8, F17, F3.
+(`notes/component-builder.md`): rule D1 to D7 one at a time. D1, Basecoat and design tokens in
+place of daisyUI, is not yet put. The trial passed, on staging too; staging runs it until the
+next push to its branch. After that, next proposed from `notes/triage.md`: B8, F17, F3.
 Proposed priorities awaiting the user: F20, B12, B8, B9, F16, F17, F18, F19.
 F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
-Status and paths: `notes/build-plan.md`, *In flight*. Run Wrangler with Node 24 (it needs
-22.12 or later; this machine's default is 20).
+Status and paths: `notes/build-plan.md`, *In flight*. Wrangler needs Node 22.12 or later.
 The website (starting.place): stages 1 to 4 live, code public; design calls in
 `notes/build-log.md`.
 Paused until version 1, then archived: the older design threads
@@ -26,8 +25,8 @@ Paused until version 1, then archived: the older design threads
 `notes/build-log.md` decided much of what they left open.
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: F8, F20 and B12 (build-log, the
-note, triage, roadmap, build plan), this wrap-up.
+message, then commits. Uncommitted: the trial's staging deploy and
+sign-in result (the note, triage, build plan), this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

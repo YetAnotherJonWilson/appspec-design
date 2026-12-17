@@ -247,14 +247,14 @@ generator's `.css?raw` import comes back as an empty object, so the deployed cop
 `e2e/` test serves an empty `daisyui.css`. Their accessibility scans have never checked
 daisyUI's look. This is now triage B12. The trial's own check reads the stylesheet from disk.
 
-### Not done
+### On staging
 
-Sign-in on a real account is untested: the trial hasn't been deployed to staging, which waits for
-the user's go-ahead. The way proposed is a deploy by hand from the trial copy, with no commit or
+The trial went to staging on 2026-12-16, deployed by hand from the trial copy with no commit or
 push: `CLOUDFLARE_ENV=staging npm run build`, then `npx wrangler deploy`, under Node 24. A build
-without `CLOUDFLARE_ENV=staging` would ship the live configuration (build-log entry 69). Staging
-goes back to normal at the next push to the `staging` branch. The user then makes and deploys an
-app on staging and signs in to it.
+without `CLOUDFLARE_ENV=staging` would ship the live configuration (build-log entry 69). The user
+made and deployed an app there and signed in to it with a real account: sign-in worked. Staging
+goes back to normal at the next push to the `staging` branch. An app deployed on staging before
+the trial keeps daisyUI until it is deployed again.
 
 ## Open questions
 
