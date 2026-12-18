@@ -1599,7 +1599,7 @@ As built, on `staging` (0b18940):
 ## 76. Built apps take Basecoat's look, from design tokens (triage F20, piece 1), 2026-12-18
 
 F20's piece 1: daisyUI is gone from built apps (`notes/component-builder.md`, "Building it").
-The user reviewed it on 2026-12-18. The code is on the local `staging` branch, not pushed.
+The user reviewed it on 2026-12-18. The code is on `staging`, not `main`.
 
 As built:
 - `npm run basecoat` (`scripts/build-basecoat.mjs`) compiles Basecoat's Vega style with Tailwind
@@ -1626,4 +1626,42 @@ Tested:
 - The full browser run, made before the two color changes, had 12 failures out of 1,086, all the
   quieter text's contrast. With slate-600 those 12 pass in all three browsers.
 - With slate-500 outlines too, the deployed-copy tests pass in Chromium.
-- Not done: a full browser run on the finished code, and a try on staging.
+- The full browser run on the finished code passed on GitHub (entry 77).
+- The user tried it on staging, 2026-12-18: it works, and the generated app looks good.
+
+## 77. The full browser tests run on GitHub, 2026-12-18
+
+Planned with the user, 2026-12-18: here the full set takes about 13 minutes and overheats the
+user's computer. GitHub runs it free, because the website repo is public.
+
+As built, in the website repo:
+- `.github/workflows/browser-tests.yml` runs all 1,086 tests on each push to `staging`, split across
+  12 machines: five for Firefox, four for WebKit, three for Chromium, matching the browser time each
+  took in the last full run here (30, 26 and 17 minutes). Two tests run at a time on each machine.
+  A newer push stops the run before it.
+- A failed test is tried up to twice more. What failed tests recorded is kept on the run's page for
+  7 days.
+- Video and trace are recorded only on a failed test's first retry, so never in runs here, which
+  don't retry (about 30% less processor time in a 64-test trial). A failure here still saves a
+  screenshot; `--trace=on` records the trace.
+
+Passed over: testing the built site instead of the dev server. It was little faster, and 21 of 64
+tests failed, since many load the source files directly.
+
+Tested here: the type check; the 12 parts add up to all 1,086 tests; a test made to fail recorded
+only on its retry; 48 tests pass in the three browsers with GitHub's settings.
+
+First run on GitHub, 2026-12-18 (3a0a73d, with piece 1): all 1,086 tests passed, in 7 minutes. Four
+passed only on a second try. Two of the three tests behind them also fail here with recording off
+and pass with it on, because recording slows a test enough to hide the problem:
+- Three were entry 14's crash in Playwright's Firefox, in two tests. Both now wait inside the page
+  for the card before checking it, as other tests do. One crashed every time here and now passes 16
+  of 16 in Firefox. The other never crashed here, so only GitHub's runs can show that it is fixed.
+- One, in WebKit, pressed Tab 40 times in the quarter second after Pause when the map cannot be used
+  yet, as designed. The test now waits for the map. It failed 19 of 30 times here and now passes 30
+  of 30.
+
+Second run, 2026-12-18 (ea46678, with those fixes): all 1,086 passed, in 6 minutes, and the three
+fixed tests passed first time. One other test passed only on a second try: entry 14's Firefox crash
+again, during the accessibility scan after signing out (`z-stage3-walks.spec.ts`, walk (e), 1440px).
+It passes 16 of 16 in Firefox here, so it is left as it is.
