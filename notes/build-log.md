@@ -1599,7 +1599,7 @@ As built, on `staging` (0b18940):
 ## 76. Built apps take Basecoat's look, from design tokens (triage F20, piece 1), 2026-12-18
 
 F20's piece 1: daisyUI is gone from built apps (`notes/component-builder.md`, "Building it").
-The user reviewed it on 2026-12-18. The code is on `staging`, not `main`.
+The user reviewed it on 2026-12-18. The code went to `main` the same day.
 
 As built:
 - `npm run basecoat` (`scripts/build-basecoat.mjs`) compiles Basecoat's Vega style with Tailwind

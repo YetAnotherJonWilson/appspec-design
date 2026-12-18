@@ -11,13 +11,12 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 _Updated 2026-12-18._
 
-**Next action:** move the website's `staging` to `main`, which puts F20's piece 1 on the live site. The
-user has tried it on staging, and the full browser tests, which now run on GitHub on each push to
-`staging`, pass (build-log entry 77).
-F20, finding, building and combining components (`notes/component-builder.md`, "Building it"), is
-priority 1. Piece 1, Basecoat and tokens in place of daisyUI, is built and reviewed (build-log entry
-76), on the website repo's `staging` branch. After it: piece 2, the
-`place.starting.component` record type.
+**Next action:** design the `place.starting.component` record type, how a component is written down and
+saved in a person's own account. It is piece 2 of F20 (finding, building and combining components,
+priority 1): design work in this repo, ruled item by item, with nothing blocking it. Start from its
+list in `notes/component-builder.md`, "Building it".
+Piece 1, Basecoat and tokens, is live (build-log entry 76). The full browser tests run on GitHub on
+each push to `staging`; nothing goes to `main` until they pass (entry 77).
 Proposed priorities awaiting the user: B8, B9, F16, F17, F19.
 F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
 Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
@@ -26,7 +25,7 @@ Paused until version 1, then archived: the older design threads
 `notes/build-log.md` decided much of what they left open.
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: the notes here.
+message, then commits. Uncommitted: this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

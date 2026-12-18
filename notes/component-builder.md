@@ -181,7 +181,8 @@ with a build-log entry, as F1's components were. The trial copy is a guide only:
 written afresh on `staging`. The wizard keeps offering Inlay components until piece 4 replaces
 them.
 
-1. **Basecoat and design tokens in place of daisyUI.** B12 is fixed first, so the browser
+1. **Basecoat and design tokens in place of daisyUI.** Done, and live since 2026-12-18 (build-log
+   entry 76). B12 is fixed first, so the browser
    tests' contrast checks see the real stylesheet. Then:
    - Basecoat's stylesheet is compiled once per wizard release, trimmed to the pieces we use.
    - Every built-in is rebuilt with Basecoat's markup.

@@ -92,9 +92,9 @@ In flight (2026-12-16):
   `../worktrees/basecoat-baseline` (detached at `staging`, for comparison). D1 to D7 ruled
   2026-12-17; the building order too, six pieces starting with Basecoat and tokens
   (`notes/component-builder.md`, "Building it"). B12, piece 1's first part, is done
-  on `staging` (build-log entry 75). The rest of piece 1 is built and reviewed by the user, and
-  pushed to `staging` (entry 76), where the full browser tests pass and the user has tried it; next it
-  goes to `main`.
+  (build-log entry 75). The rest of piece 1 is built and reviewed by the user, and
+  pushed to `staging` (entry 76), where the full browser tests passed and the user tried it, then to
+  `main`, 2026-12-18. Next: piece 2, the `place.starting.component` record type.
 - The full browser tests run on GitHub on each push to `staging` (build-log entry 77). Both runs so
   far, with piece 1, passed 2026-12-18.
   - Nothing moves from `staging` to `main` until that run passes.

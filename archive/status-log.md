@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-18 (later) — The full browser tests run on GitHub; F20's piece 1 on `main`
+
+A GitHub workflow now runs all 1,086 browser tests on each push to `staging`, split across 12
+machines, in about 7 minutes (build-log entry 77). Runs on the user's computer no longer record video
+or traces. Both runs so far passed. The first needed a second try for three unsteady tests, which were
+then fixed; in the second run one other Firefox test needed a second try, and was left as it is.
+
+The user tried piece 1 on staging, found the generated app good, and pushed `staging` to `main`
+(ea46678). No design rulings were made. Next: piece 2, the `place.starting.component` record type.
+
 ### 2026-12-18 — F20's piece 1 built; the full browser tests to move to GitHub
 
 Built apps now use Basecoat's Vega style and a theme written from a design-token file, in place of
