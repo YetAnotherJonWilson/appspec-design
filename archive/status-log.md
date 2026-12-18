@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-17 — F20's building order ruled; B12 fixed
+
+Proposed a building order for F20; the user wanted Inlay replaced before it is removed, so the
+ruled order is Basecoat and tokens, the record type, a starter set of our own components saved as
+records, the swap in the wizard, then themes, the builder and the library (decisions.md, sixth
+entry of 2026-12-17). Not taken: building it all on staging first, and built-ins as the
+replacements. B12 became priority 1, fixed first: the browser tests now load a built app's
+stylesheet as text, so their scans see the real look; all 1,086 browser and 1,457 unit tests pass
+(build-log 75). Committed and pushed by the user's go-ahead: the website on `staging` (0b18940),
+which ended the Basecoat trial there, and these notes (f4914d4).
+
 ### 2026-12-16 (later) — Basecoat trial on staging; sign-in works
 
 Deployed the Basecoat trial to staging by hand from the trial folder, with no commit or push,

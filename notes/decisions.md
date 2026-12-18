@@ -349,6 +349,7 @@ The user may change any ruling at any time, with no justification needed.
 - 2026-12-17 (third) — a built app's look comes from design tokens: a DTCG JSON file is the master copy, the generator writes the app's CSS variables from it at Generate, and only the token names the building blocks read are taken (triage F20, D7)
 - 2026-12-17 (fourth) — triage F10 (a theme picker with a contrast check) and F18 (explore theming) fold into F20; their rows go, and their open parts become F20's (triage F20)
 - 2026-12-17 (fifth) — the AppSpec names an app's theme in an optional field; where a theme comes from and where it is saved are answered by trials, as part of F20's work (triage F20)
+- 2026-12-17 (sixth) — F20's building order: Basecoat and tokens (B12 first), the record type, a starter set of our own components, the swap that replaces Inlay in the wizard, then themes, the builder and the library; Inlay is replaced before it is removed (triage F20)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 

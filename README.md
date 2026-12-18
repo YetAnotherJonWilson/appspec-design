@@ -12,25 +12,19 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 _Updated 2026-12-17._
 
 **Next action:** F20, finding, building and combining components
-(`notes/component-builder.md`), priority 1: D1 to D7 ruled 2026-12-17 (Basecoat and tokens,
-components as data, the builder in the wizard, the library on HappyView, no Inlay, a design-token
-file as the master copy of an app's look); theming folded in, with an optional theme field in
-the AppSpec and trials for where a theme comes from. Building order ruled: Basecoat and tokens (B12 first), the
-record type, a starter set of our own components, then the swap that replaces Inlay in the
-wizard, then themes, the builder and the library. Next: piece 1, Basecoat and tokens. Staging runs the
-trial until the next push to its branch. After that, next proposed from `notes/triage.md`: B8, F17, F3.
+(`notes/component-builder.md`, "Building it"), priority 1. Its decisions and building order are
+ruled: Basecoat and tokens, the record type, a starter set of our own components, the swap that
+replaces Inlay in the wizard, then themes, the builder and the library. Next: piece 1, Basecoat
+and tokens in place of daisyUI. Its first part, B12, is on `staging` (0b18940), not `main`.
 Proposed priorities awaiting the user: B8, B9, F16, F17, F19.
 F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
-Status and paths: `notes/build-plan.md`, *In flight*. Wrangler needs Node 22.12 or later.
-The website (starting.place): stages 1 to 4 live, code public; design calls in
-`notes/build-log.md`.
+Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
 Paused until version 1, then archived: the older design threads
 (`mockups/ui-09-question-cards.html`, roadmap C4, C9, C10, C12, the generator spec);
 `notes/build-log.md` decided much of what they left open.
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: the trial's staging deploy and
-sign-in result (the note, triage, build plan), this wrap-up.
+message, then commits. Uncommitted: B12's status lines (triage, build-log 75), this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

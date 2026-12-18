@@ -1589,7 +1589,7 @@ as the wizard's build does. The generator is unchanged, and the Basecoat stylesh
 the same way. The other way, writing the stylesheet into a code file the generator imports,
 would change the generator only for the tests' sake.
 
-As built, on `staging`, not committed:
+As built, on `staging` (0b18940):
 - `e2e/g2-deployed-copy.spec.ts` now checks that the deployed copy's `daisyui.css` is daisyUI's
   file. It failed before the fix ("[object Object]") and passes after.
 - With the real stylesheet, every accessibility scan passes: 1,086 browser tests pass in
