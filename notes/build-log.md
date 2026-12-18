@@ -1595,3 +1595,35 @@ As built, on `staging` (0b18940):
 - With the real stylesheet, every accessibility scan passes: 1,086 browser tests pass in
   Chromium, Firefox and WebKit, as do the 1,457 unit tests, the type check and the import check.
 - Nothing changes for built apps or the live site.
+
+## 76. Built apps take Basecoat's look, from design tokens (triage F20, piece 1), 2026-12-18
+
+F20's piece 1: daisyUI is gone from built apps (`notes/component-builder.md`, "Building it").
+The user reviewed it on 2026-12-18. The code is on the local `staging` branch, not pushed.
+
+As built:
+- `npm run basecoat` (`scripts/build-basecoat.mjs`) compiles Basecoat's Vega style with Tailwind
+  and keeps only the pieces the built-ins use, listed at the top of the script. The result,
+  `src/generator/templates/basecoat.css`, is committed, as daisyUI's file was. Run it when Basecoat
+  is updated or a built-in starts using another piece. It is 13 KB compressed; daisyUI's was 25.
+- `src/generator/tokens/default.tokens.json` is the default theme, a DTCG file. Generate writes
+  each app's `theme.css` from it (`src/generator/theme.ts`).
+- Every built-in uses Basecoat's markup. `styles.css` keeps the layout and the few things Basecoat
+  leaves out: the loading spinner, the menu row, link color, and the lines between list rows.
+- Inlay components' info box, banner and picture backgrounds take the theme's colors too.
+
+Choices made here:
+- The page menu stays a row of links for now. The trial made it a dropdown.
+- Built apps carry none of Basecoat's scripts; no built-in needs one yet.
+- The colors are in a file of their own, so `basecoat.css` is the same in every app.
+
+Found while testing, then ruled by the user (decisions.md, both 2026-12-18 entries): quieter text
+is slate-600, and control outlines are slate-500. A switch that is off is filled with the same
+slate-500; no built-in uses a switch yet, so look at it when one does.
+
+Tested:
+- The type check, the import check and all 1,461 unit tests pass on the finished code.
+- The full browser run, made before the two color changes, had 12 failures out of 1,086, all the
+  quieter text's contrast. With slate-600 those 12 pass in all three browsers.
+- With slate-500 outlines too, the deployed-copy tests pass in Chromium.
+- Not done: a full browser run on the finished code, and a try on staging.

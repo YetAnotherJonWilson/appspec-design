@@ -351,6 +351,8 @@ The user may change any ruling at any time, with no justification needed.
 - 2026-12-17 (fifth) — the AppSpec names an app's theme in an optional field; where a theme comes from and where it is saved are answered by trials, as part of F20's work (triage F20)
 - 2026-12-17 (sixth) — F20's building order: Basecoat and tokens (B12 first), the record type, a starter set of our own components, the swap that replaces Inlay in the wizard, then themes, the builder and the library; Inlay is replaced before it is removed (triage F20)
 - 2026-12-17 (seventh) — the default theme: Basecoat's Vega style with Slate grays turned toward navy (our own mix of Tailwind's blues, not a shadcn theme); built apps stay light for now, not following the device's dark mode (triage F20)
+- 2026-12-18 — the default theme's quieter text is slate-600, not slate-500, so it is readable on the pale blue surfaces (triage F20)
+- 2026-12-18 (second) — the default theme's outlines of text fields, dropdowns and checkboxes are slate-500; box borders and row lines stay blue-100 (triage F20)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12957,4 +12959,40 @@ dark mode.
 ### To apply
 
 - `notes/component-builder.md` (piece 1) — done 2026-12-17.
-- `../appspec-wizard-deploy`: the default token file in piece 1 — not started.
+- `../appspec-wizard-deploy`: the default token file in piece 1 — written 2026-12-17, uncommitted.
+
+## 2026-12-18 — Quieter text in the default theme is slate-600 (triage F20)
+
+The default theme's quieter text was slate-500. Once built apps used the theme, the browser
+tests' accessibility scan failed on the account ID in the pale blue "Logged in as" box: slate-500
+on blue-50 measures 4.37:1, and small text needs 4.5:1. On white it passed, at 4.77:1.
+
+Ruled by the user: quieter text is slate-600, which measures 6.94:1 on blue-50 and 7.56:1 on
+white, so a caption is readable on any of the theme's surfaces.
+
+Not taken: keeping slate-500 and making the "Logged in as" box white with a border, which fixes
+that one box only.
+
+### To apply
+
+- `notes/component-builder.md` (piece 1's color list) — done 2026-12-18.
+- `../appspec-wizard-deploy`: the default token file and its test — done 2026-12-18, uncommitted.
+
+## 2026-12-18 (second) — Control outlines in the default theme are slate-500 (triage F20)
+
+The default theme drew the outlines of text fields, dropdowns and unchecked checkboxes in
+blue-100, the same as box borders. That measures 1.22:1 on white and 1.12:1 on the pale blue form,
+where the accessibility guideline for a control's edge is 3:1, so an empty field or an unchecked
+box was hard to see. The browser tests don't check this.
+
+Ruled by the user, in a side chat, after seeing examples of each: those outlines are slate-500,
+which measures 4.77:1 on white and 4.37:1 on blue-50. Box borders and the lines between rows stay
+blue-100.
+
+Not taken: blue-100; slate-400 (2.63:1 on white, 2.41:1 on blue-50, both under 3:1); a custom
+shade between slate-400 and slate-500 (3.36:1 and 3.08:1).
+
+### To apply
+
+- `notes/component-builder.md` (piece 1's color list) — done 2026-12-18.
+- `../appspec-wizard-deploy`: the default token file and its test — done 2026-12-18, uncommitted.

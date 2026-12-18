@@ -56,6 +56,18 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-18 — F20's piece 1 built; the full browser tests to move to GitHub
+
+Built apps now use Basecoat's Vega style and a theme written from a design-token file, in place of
+daisyUI (build-log entry 76). The user reviewed it and kept the page menu as a row of links for now.
+Testing showed two weak spots in the default theme, and the user ruled on both: quieter text is
+slate-600, and control outlines are slate-500 (decisions.md, both 2026-12-18 entries).
+
+The full browser run overheated the user's computer. From now on only the affected tests run here,
+two at a time, and the full set is to run on GitHub at each push to `staging`, before anything moves
+to `main` (`notes/build-plan.md`, *In flight*). That setup is the next session's work. Piece 1 is
+not pushed and has had no full browser run on its finished code.
+
 ### 2026-12-17 (later) — F20's default theme ruled: Slate turned toward navy, light only
 
 Built a local preview of one sample app screen from Basecoat's real stylesheets

@@ -9,15 +9,15 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-17._
+_Updated 2026-12-18._
 
-**Next action:** F20, finding, building and combining components
-(`notes/component-builder.md`, "Building it"), priority 1. Its decisions and building order are
-ruled: Basecoat and tokens, the record type, a starter set of our own components, the swap that
-replaces Inlay in the wizard, then themes, the builder and the library. Next: piece 1, Basecoat
-and tokens in place of daisyUI, with nothing left to rule: the default theme (Slate turned toward
-navy, Vega style) and light-only apps are ruled. Its first part, B12, is on `staging` (0b18940),
-not `main`.
+**Next action:** set up GitHub to run the website's full browser tests on each push to `staging`
+(`notes/build-plan.md`, *In flight*), then push it together with F20's piece 1, for the user to try
+on staging.
+F20, finding, building and combining components (`notes/component-builder.md`, "Building it"), is
+priority 1. Piece 1, Basecoat and tokens in place of daisyUI, is built and reviewed (build-log entry
+76), on the website repo's local `staging` branch. After it: piece 2, the
+`place.starting.component` record type.
 Proposed priorities awaiting the user: B8, B9, F16, F17, F19.
 F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
 Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
@@ -26,7 +26,7 @@ Paused until version 1, then archived: the older design threads
 `notes/build-log.md` decided much of what they left open.
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: this wrap-up.
+message, then commits. Uncommitted: piece 1 in the website repo; here, its notes and this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

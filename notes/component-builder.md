@@ -185,6 +185,8 @@ them.
    tests' contrast checks see the real stylesheet. Then:
    - Basecoat's stylesheet is compiled once per wizard release, trimmed to the pieces we use.
    - Every built-in is rebuilt with Basecoat's markup.
+     The page menu is a row of links for now, as it was with daisyUI; a dropdown is the other
+     option. This is a starting point, not a ruling: change it whenever.
    - The wizard keeps one default token file, and Generate writes the app's colors and sizes from
      it.
    - Apps deployed before this keep daisyUI until they are deployed again.
@@ -193,8 +195,10 @@ them.
      - page, cards and menus: white; their text: slate-950
      - main buttons, badges, checkboxes and switches: blue-900, text on them blue-50
      - secondary buttons, tabs and pale surfaces: blue-50, text on them blue-900
-     - quieter text: slate-500
-     - borders and input outlines: blue-100; focus ring: blue-600
+     - quieter text: slate-600 (ruled 2026-12-18, for contrast on the pale surfaces)
+     - borders of boxes and lines between rows: blue-100; focus ring: blue-600
+     - outlines of text fields, dropdowns and checkboxes: slate-500 (ruled 2026-12-18, so an empty
+       control can be seen)
      - destructive: red-600
    - Built apps stay light, as they do today, and do not follow the device's dark mode (ruled
      2026-12-17, for now).

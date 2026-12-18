@@ -92,7 +92,21 @@ In flight (2026-12-16):
   `../worktrees/basecoat-baseline` (detached at `staging`, for comparison). D1 to D7 ruled
   2026-12-17; the building order too, six pieces starting with Basecoat and tokens
   (`notes/component-builder.md`, "Building it"). B12, piece 1's first part, is done
-  on `staging` (build-log entry 75).
+  on `staging` (build-log entry 75). The rest of piece 1 is built and reviewed by the user, on the
+  local `staging` branch and not pushed (entry 76); it waits for the GitHub tests below.
+- The full browser tests move to GitHub (planned with the user, 2026-12-18; not started). Here they
+  take about 13 minutes and overheat the user's computer. GitHub runs them free, because the website
+  repo is public: 20 jobs at once, each on 4 processors. To do:
+  - A GitHub Actions workflow that runs the full set on each push to `staging`, split across about 12
+    machines. The last full run was 73 minutes of browser time: Firefox 30, WebKit 26, Chromium 17.
+  - Push it together with piece 1, so piece 1 is the first thing it checks. GitHub's machines run
+    Linux, so some tests may need fixing there.
+  - Nothing moves from `staging` to `main` until that run passes.
+  - Turn off video and trace recording for runs here (about 30% less processor time in a 64-test
+    trial); on GitHub, record only when a failed test is retried.
+  - While working, run only the tests a change affects, with `--workers=2`.
+  - Passed over: testing the built site instead of the dev server. It was little faster, and 21 of
+    64 tests failed, since many load the source files directly.
 - F15, staging: set up and tested (entry 69). Changes go to the `staging` branch first, are
   tested at staging.starting.place, then go to `main`. Wrangler needs Node 22.12 or later.
 
