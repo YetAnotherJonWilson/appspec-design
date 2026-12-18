@@ -90,7 +90,8 @@ In flight (2026-12-16):
   to the `staging` branch (`notes/component-builder.md`). Trial folders:
   `../worktrees/basecoat-trial` (branch `basecoat-trial`, uncommitted, never merged) and
   `../worktrees/basecoat-baseline` (detached at `staging`, for comparison). D1 to D7 ruled
-  2026-12-17.
+  2026-12-17; the building order too, six pieces starting with Basecoat and tokens
+  (`notes/component-builder.md`, "Building it").
 - F15, staging: set up and tested (entry 69). Changes go to the `staging` branch first, are
   tested at staging.starting.place, then go to `main`.
 

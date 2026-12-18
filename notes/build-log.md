@@ -1573,3 +1573,25 @@ components and built apps still show them. Neither ever contacts inlay.at:
 Checked 2026-12-16: inlay.at answered 404; the authors' servers returned 16 and 4 component
 records. So Inlay components depend on those authors' servers and the PLC directory, not on
 inlay.at. A built app depends on neither once it is generated.
+
+## 75. The browser tests see a built app's real stylesheet (triage B12), 2026-12-17
+
+The first part of F20's piece 1, fixed before the switch to Basecoat so the tests check the new
+look as people will see it. The generator reads a built app's stylesheet with a `?raw` import,
+which the wizard's build and the unit tests load as the file's text. The browser tests' own
+process loads it through Playwright, which turns every stylesheet into an empty object. Each
+deployed copy in `e2e/` served an empty `daisyui.css`, so its accessibility scans, contrast
+included, never saw the app's look.
+
+Chosen here, open to review: the fix is in the tests, not the generator. `playwright.config.ts`
+adds a loader step (`e2e/support/raw-imports.ts`) that loads a `?raw` import as the file's text,
+as the wizard's build does. The generator is unchanged, and the Basecoat stylesheet will load
+the same way. The other way, writing the stylesheet into a code file the generator imports,
+would change the generator only for the tests' sake.
+
+As built, on `staging`, not committed:
+- `e2e/g2-deployed-copy.spec.ts` now checks that the deployed copy's `daisyui.css` is daisyUI's
+  file. It failed before the fix ("[object Object]") and passes after.
+- With the real stylesheet, every accessibility scan passes: 1,086 browser tests pass in
+  Chromium, Firefox and WebKit, as do the 1,457 unit tests, the type check and the import check.
+- Nothing changes for built apps or the live site.

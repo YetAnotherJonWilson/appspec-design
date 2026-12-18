@@ -174,6 +174,62 @@ They confirm the shape proposed below.
 - D7 (ruled 2026-12-17): design tokens as the source of a built app's look, kept as a DTCG JSON
   file.
 
+### Building it (order ruled 2026-12-17)
+
+Six pieces, in this order. Each is built on `staging`, tested there by the user, then goes live,
+with a build-log entry, as F1's components were. The trial copy is a guide only: each piece is
+written afresh on `staging`. The wizard keeps offering Inlay components until piece 4 replaces
+them.
+
+1. **Basecoat and design tokens in place of daisyUI.** B12 is fixed first, so the browser
+   tests' contrast checks see the real stylesheet. Then:
+   - Basecoat's stylesheet is compiled once per wizard release, trimmed to the pieces we use.
+   - Every built-in is rebuilt with Basecoat's markup.
+   - The wizard keeps one default token file, and Generate writes the app's colors and sizes from
+     it.
+   - Apps deployed before this keep daisyUI until they are deployed again.
+   - To decide: the default theme (the trial used agentic-todos' theme), and whether built apps
+     follow the device's dark mode or stay light, as they do today.
+2. **The `place.starting.component` record type.** This piece is design work in this repo,
+   ruled item by item, then published. It sets how a component is written down:
+   - its tree of building blocks
+   - values tied to record fields
+   - named slots for other components
+   - lists, forms and actions
+   - pinning a version
+   - which record type it shows
+
+   It also sets how an AppSpec piece points to one: a third choice beside a built-in kind and an
+   Inlay component.
+   - To decide: whether a built app gets a component built into it at Generate, as Inlay
+     components are today, or draws it from the record while it runs.
+3. **A starter set.** We write components with Basecoat's look, saved as
+   `place.starting.component` records in starting.place's own account, and built apps learn to
+   draw them.
+   - To decide: which of the 20 Inlay components the wizard lists today the set replaces, and
+     what else it holds.
+4. **The swap.** In one change, the wizard lists the starter set where it listed Inlay
+   components, and stops offering Inlay components. AppSpecs that already hold one still open,
+   check and Generate.
+   - To decide: what the card "How should … be shown?" shows when someone opens it again for a
+     piece that already holds an Inlay component.
+5. **Themes.** The trials come first, answering where a theme comes from and where it is saved.
+   Then the theme picker with its contrast check, and the AppSpec's optional theme field, in
+   `schema/v0.md` and the code.
+   - To decide: what the trials find.
+6. **The builder, then the library.**
+   - The builder begins with mockups and their rulings. Its preview runs the built-app code inside
+     a frame, saving writes the record to the person's own account, and slots are filled with
+     other components. The wizard then offers a person their own components beside the starter
+     set.
+   - The library waits for F6's self-hosted HappyView. It indexes `place.starting.component`
+     records from across the network and shows a preview of each, drawn with our building blocks.
+     The wizard searches it in place of the starter set's fixed list.
+
+Pieces 1 and 2 don't depend on each other. Piece 3 needs both; piece 4 needs piece 3. Themes need
+piece 1. The builder needs pieces 1 and 2; the library needs the builder and F6. Zag.js comes in
+only when a piece needs something Basecoat lacks.
+
 ### Rulings this touches
 
 - **Nothing installed or built after Generate** (2026-11-26): kept.

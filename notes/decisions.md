@@ -12766,7 +12766,8 @@ Not settled by this ruling: what happens to apps already built with an Inlay com
 
 - `notes/component-builder.md` (the proposal, the decision list, the rulings it touches),
   `notes/triage.md` F20, `notes/roadmap.md` § C5 — done 2026-12-17.
-- `../appspec-wizard-deploy`: the wizard stops listing Inlay components — not done.
+- `../appspec-wizard-deploy`: the wizard stops listing Inlay components — not done; it comes
+  with the starter set that replaces them (sixth entry).
 
 ## 2026-12-17 (second) — Components: D1, D2, D4 and D5 ruled; F20 is priority 1 (triage F20)
 
@@ -12903,3 +12904,30 @@ elsewhere. It depends on where a theme is saved, which the trials answer.
 - `schema/v0.md` and `../appspec-wizard-deploy`: the optional theme field — not done; its shape
   waits on what the field holds.
 - The trials, part of F20's work — not started.
+
+## 2026-12-17 (sixth) — The order of building F20, with Inlay replaced before it is removed (triage F20)
+
+The proposed order began by taking Inlay components out of the wizard. The user wanted something
+in their place before Inlay is removed.
+
+Ruled by the user: six pieces, each built on `staging`, tested and then made live on its own:
+1. Basecoat and design tokens in place of daisyUI, with B12 fixed first.
+2. The `place.starting.component` record type.
+3. A starter set: components we write with Basecoat's look, saved as records in starting.place's
+   own account, which built apps draw.
+4. The swap: the wizard lists the starter set where it listed Inlay components, and stops
+   offering Inlay components, in one change.
+5. Themes: the trials, the picker with its contrast check, the AppSpec's theme field.
+6. The builder, then the library.
+
+Not taken: building the whole plan on `staging` before any of it goes live. Every other fix also
+goes live through `staging`, so they would wait behind it, and the user would test one very large
+change at the end. Not taken either: writing the replacements as built-ins. They would replace the
+components but leave the path for other people's components empty until the builder exists;
+records written by us put the record type to use before anyone else writes one.
+
+### To apply
+
+- `notes/component-builder.md` ("Building it"), `notes/triage.md` F20 and B12 (now priority 1,
+  fixed first in piece 1), `notes/build-plan.md`, `README.md` — done 2026-12-17.
+- `../appspec-wizard-deploy`: the six pieces — not started.
