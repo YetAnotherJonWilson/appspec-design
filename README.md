@@ -15,7 +15,9 @@ _Updated 2026-12-17._
 (`notes/component-builder.md`, "Building it"), priority 1. Its decisions and building order are
 ruled: Basecoat and tokens, the record type, a starter set of our own components, the swap that
 replaces Inlay in the wizard, then themes, the builder and the library. Next: piece 1, Basecoat
-and tokens in place of daisyUI. Its first part, B12, is on `staging` (0b18940), not `main`.
+and tokens in place of daisyUI, with nothing left to rule: the default theme (Slate turned toward
+navy, Vega style) and light-only apps are ruled. Its first part, B12, is on `staging` (0b18940),
+not `main`.
 Proposed priorities awaiting the user: B8, B9, F16, F17, F19.
 F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
 Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
@@ -24,7 +26,7 @@ Paused until version 1, then archived: the older design threads
 `notes/build-log.md` decided much of what they left open.
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: B12's status lines (triage, build-log 75), this wrap-up.
+message, then commits. Uncommitted: this wrap-up.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

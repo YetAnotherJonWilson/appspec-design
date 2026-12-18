@@ -56,6 +56,15 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-17 (later) — F20's default theme ruled: Slate turned toward navy, light only
+
+Built a local preview of one sample app screen from Basecoat's real stylesheets
+(`../worktrees/theme-preview`, outside both repos): Slate with Vega, Stone with Nova, then three
+bluer takes on Slate with Vega. The user ruled Vega's shape with Slate grays, navy main buttons
+and a pale blue wash, and that built apps stay light for now (decisions.md, seventh entry of
+2026-12-17; colors in `notes/component-builder.md`, piece 1). The color values were checked
+against Tailwind's palette file. The user committed the ruling (775f596).
+
 ### 2026-12-17 — F20's building order ruled; B12 fixed
 
 Proposed a building order for F20; the user wanted Inlay replaced before it is removed, so the
