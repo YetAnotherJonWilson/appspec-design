@@ -12932,3 +12932,28 @@ records written by us put the record type to use before anyone else writes one.
 - `notes/component-builder.md` ("Building it"), `notes/triage.md` F20 and B12 (now priority 1,
   fixed first in piece 1), `notes/build-plan.md`, `README.md` — done 2026-12-17.
 - `../appspec-wizard-deploy`: the six pieces — not started.
+
+## 2026-12-17 (seventh) — The default theme: Slate turned toward navy, Vega style, light only (triage F20)
+
+Piece 1 of F20 left the default theme open; the Basecoat trial had borrowed agentic-todos'
+theme. The user asked for a light theme from Basecoat or shadcn. Basecoat ships one color set
+(shadcn's plain neutral) and eight style packs that change shape, not color; shadcn adds five gray
+bases and seven accent colors. A preview of one sample app screen
+(`../worktrees/theme-preview`) showed Slate with Vega against Stone with Nova, then three bluer
+takes on Slate with Vega.
+
+Ruled by the user: Vega's shape, Slate's grays, with navy main buttons and a pale blue wash on
+secondary buttons, tabs and borders. The colors are in `notes/component-builder.md`, piece 1.
+This version is ours, built from Tailwind's blue shades; it is not one of shadcn's ready-made
+themes.
+
+Not taken: Stone with Nova (warm grays, tighter shape); plain Slate (too little blue); Slate with
+shadcn's Blue accent, and the same one shade brighter (royal blue buttons on plain gray surfaces).
+
+Also ruled, for now: built apps stay light, as they do today, and do not follow the device's
+dark mode.
+
+### To apply
+
+- `notes/component-builder.md` (piece 1) — done 2026-12-17.
+- `../appspec-wizard-deploy`: the default token file in piece 1 — not started.

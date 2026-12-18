@@ -188,8 +188,16 @@ them.
    - The wizard keeps one default token file, and Generate writes the app's colors and sizes from
      it.
    - Apps deployed before this keep daisyUI until they are deployed again.
-   - To decide: the default theme (the trial used agentic-todos' theme), and whether built apps
-     follow the device's dark mode or stay light, as they do today.
+   - The default theme (ruled 2026-12-17) is Basecoat's Vega style with shadcn's Slate grays,
+     turned toward navy. Its light colors, by Tailwind palette name:
+     - page, cards and menus: white; their text: slate-950
+     - main buttons, badges, checkboxes and switches: blue-900, text on them blue-50
+     - secondary buttons, tabs and pale surfaces: blue-50, text on them blue-900
+     - quieter text: slate-500
+     - borders and input outlines: blue-100; focus ring: blue-600
+     - destructive: red-600
+   - Built apps stay light, as they do today, and do not follow the device's dark mode (ruled
+     2026-12-17, for now).
 2. **The `place.starting.component` record type.** This piece is design work in this repo,
    ruled item by item, then published. It sets how a component is written down:
    - its tree of building blocks
