@@ -353,6 +353,8 @@ The user may change any ruling at any time, with no justification needed.
 - 2026-12-17 (seventh) — the default theme: Basecoat's Vega style with Slate grays turned toward navy (our own mix of Tailwind's blues, not a shadcn theme); built apps stay light for now, not following the device's dark mode (triage F20)
 - 2026-12-18 — the default theme's quieter text is slate-600, not slate-500, so it is readable on the pale blue surfaces (triage F20)
 - 2026-12-18 (second) — the default theme's outlines of text fields, dropdowns and checkboxes are slate-500; box borders and row lines stay blue-100 (triage F20)
+- 2026-12-18 (third) — a built app gets a copy of each component, built into its code at Generate; it never reads the component's record while it runs (triage F20)
+- 2026-12-18 (fourth) — the 19 building blocks a person's component is made of, their options and how they nest; tabs, tables, pop-ups and menus left out for now (triage F20)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -12996,3 +12998,66 @@ shade between slate-400 and slate-500 (3.36:1 and 3.08:1).
 
 - `notes/component-builder.md` (piece 1's color list) — done 2026-12-18.
 - `../appspec-wizard-deploy`: the default token file and its test — done 2026-12-18, uncommitted.
+
+## 2026-12-18 (third) — A built app gets a copy of each component at Generate (triage F20)
+
+Piece 2 of F20, the `place.starting.component` record type, left open how a person's component
+reaches a built app: built into the app's code at Generate, or drawn from its record while the app
+runs.
+
+Ruled by the user: the app gets a copy. The wizard reads the component's record at Generate and
+builds it into the app's code, as it does with Inlay components today.
+
+Why:
+- Drawing from the record would mean every app ships with code that reads a component's record and
+  builds the component on the page. That code would also meet components using building blocks
+  added after the app was deployed.
+- The app keeps working if the component's author deletes it or their server goes down.
+- An author can't change a live app without its owner knowing.
+
+The cost: an author's changes, fixes included, reach an app only when its owner updates it from the
+wizard.
+
+Not taken: drawing the component from its record while the app runs.
+
+Not settled by this ruling: whether an update takes the component's newest version or keeps the one
+first chosen. That belongs to the record's version pinning.
+
+### To apply
+
+- `notes/component-builder.md` ("Building it", pieces 2 and 3) — done 2026-12-18.
+- `../appspec-wizard-deploy`: the generator builds these components into an app — not started; it
+  comes with piece 3.
+
+## 2026-12-18 (fourth) — The building blocks of a person's component (triage F20)
+
+The first item of piece 2's list (`notes/component-builder.md`, "Building it"): which building
+blocks a component can use, the options each has, and how they nest.
+
+Ruled by the user, as proposed: 19 blocks.
+- Layout: Stack, Row, Grid, Card, Divider.
+- Text: Heading, Text, Badge, Date, Link, Notice.
+- Media: Picture, Avatar, Player.
+- Controls: Button, Text field, Checkbox, Dropdown, File picker.
+
+Their options and the nesting rules are in `notes/component-builder.md`, "The building blocks".
+
+Why this set: it covers both test examples, a profile card and a checklist. It was also checked
+against the 16 Inlay components with a readable layout that the wizard's two known authors publish
+(fetched 2026-12-18). Beyond lists and hiding empty values, which are later items, the only Inlay
+blocks they use that this set lacks are Tabs and Loading, both only in the two full profile pages.
+
+Left out: tabs, tables, pop-ups and menus, which can be added later without affecting apps already
+built, since each app holds its own copy (third entry); loading messages, which the app shows,
+since it fetches the records (roadmap C5, 2026-09-17); the calendar, search box and filter, which
+stay whole built-in components.
+
+Not settled by this ruling: whether a built-in can sit inside a person's component (item 7), and
+any structural pieces that missing values, lists, and forms and actions need (items 4 to 6).
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "The building blocks") — done 2026-12-18.
+- The record type's published definition — not started; it follows the rest of the list.
+- `../appspec-wizard-deploy`: the generator builds these blocks — not started; it comes with
+  piece 3.

@@ -204,21 +204,34 @@ them.
    - Built apps stay light, as they do today, and do not follow the device's dark mode (ruled
      2026-12-17, for now).
 2. **The `place.starting.component` record type.** This piece is design work in this repo,
-   ruled item by item, then published. It sets how a component is written down:
-   - its tree of building blocks
-   - values tied to record fields
-   - named slots for other components
-   - lists, forms and actions
-   - pinning a version
-   - which record type it shows
+   ruled item by item, then published. What it has to settle, in order (list agreed 2026-12-18):
+   1. **Building blocks:** which ones a component can use, the options each has, and how they nest.
+      Ruled 2026-12-18; see "The building blocks" below.
+   2. **Record type:** which type or types of record a component can show, and what happens when a
+      person's own type has similar fields under different names.
+   3. **Values from records:** how a block takes its text, picture, date or link from a field.
+   4. **Missing values:** what shows when a field is empty, and whether a block can be hidden then.
+   5. **Lists:** how a component repeats a block for each record.
+   6. **Forms and actions:** how a component asks the app to save, change or delete something. A
+      component never does these itself (roadmap C5, 2026-09-17).
+   7. **Slots:** how a component marks a place for another component, and what can go there.
+   8. **Settings:** what a person can change when they add the component to their app, such as a
+      heading's words.
+   9. **Name and description:** what the library needs to list and search for components.
+   10. **Versions:** how an app stays on the version it chose, and what an update does.
+   11. **The AppSpec:** how it points to a component, a third choice beside a built-in kind and an
+       Inlay component, and how it stores the component's settings and slot contents.
 
-   It also sets how an AppSpec piece points to one: a third choice beside a built-in kind and an
-   Inlay component.
-   - To decide: whether a built app gets a component built into it at Generate, as Inlay
-     components are today, or draws it from the record while it runs.
+   Each answer is tested against two examples: a profile card, which only shows things, and a
+   checklist, which has a list, a form and actions.
+
+   Already ruled:
+   - A built app gets a copy of each component, built into its code at Generate (ruled
+     2026-12-18), as Inlay components are today. The app never reads the component's record while
+     it runs.
 3. **A starter set.** We write components with Basecoat's look, saved as
-   `place.starting.component` records in starting.place's own account, and built apps learn to
-   draw them.
+   `place.starting.component` records in starting.place's own account, and the generator
+   learns to build them into an app.
    - To decide: which of the 20 Inlay components the wizard lists today the set replaces, and
      what else it holds.
 4. **The swap.** In one change, the wizard lists the starter set where it listed Inlay
@@ -242,6 +255,46 @@ them.
 Pieces 1 and 2 don't depend on each other. Piece 3 needs both; piece 4 needs piece 3. Themes need
 piece 1. The builder needs pieces 1 and 2; the library needs the builder and F6. Zag.js comes in
 only when a piece needs something Basecoat lacks.
+
+### The building blocks (ruled 2026-12-18)
+
+The 19 blocks a person's component is made of. Every option is a fixed choice.
+
+| Group    | Block                          | Options                                              |
+| -------- | ------------------------------ | ---------------------------------------------------- |
+| Layout   | Stack (top to bottom)          | spacing, alignment                                   |
+|          | Row (side by side)             | spacing, alignment, wrap or not                      |
+|          | Grid                           | small, medium or large cells                         |
+|          | Card (a bordered box)          | spacing inside                                       |
+|          | Divider                        | none                                                 |
+| Text     | Heading                        | large, medium, small                                 |
+|          | Text                           | normal, quieter, bold                                |
+|          | Badge (a small label)          | filled, pale, outlined                               |
+|          | Date                           | date, date and time, "3 days ago"                    |
+|          | Link                           | none                                                 |
+|          | Notice (a highlighted message) | info, error                                          |
+| Media    | Picture                        | original shape, square, wide                         |
+|          | Avatar (a round picture)       | small, medium, large                                 |
+|          | Player                         | video, audio                                         |
+| Controls | Button                         | main, secondary, outlined, plain, delete             |
+|          | Text field                     | one line, several lines, number, date, web address   |
+|          | Checkbox                       | none                                                 |
+|          | Dropdown                       | none                                                 |
+|          | File picker                    | pictures, any file                                   |
+
+How they nest:
+- A component has one outermost block.
+- Stack, Row, Grid, Card and Link can hold other blocks. The rest can't.
+- A Link can't contain another Link or a control, because clicks and screen readers can't tell them
+  apart.
+- Every field needs a label, and every picture a description.
+
+Left out: tabs, tables, pop-ups and menus, which can be added later without affecting apps already
+built; loading messages, which the app shows, since it fetches the records; and the calendar,
+search box and filter, which stay whole built-in components. Whether a built-in can sit inside a
+person's component is a question for slots (item 7).
+
+Items 4 to 6 of piece 2 (missing values, lists, forms and actions) may add structural pieces.
 
 ### Rulings this touches
 

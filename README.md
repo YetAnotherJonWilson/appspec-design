@@ -11,12 +11,11 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 _Updated 2026-12-18._
 
-**Next action:** design the `place.starting.component` record type, how a component is written down and
-saved in a person's own account. It is piece 2 of F20 (finding, building and combining components,
-priority 1): design work in this repo, ruled item by item, with nothing blocking it. Start from its
-list in `notes/component-builder.md`, "Building it".
-Piece 1, Basecoat and tokens, is live (build-log entry 76). The full browser tests run on GitHub on
-each push to `staging`; nothing goes to `main` until they pass (entry 77).
+**Next action:** item 2 of the `place.starting.component` record's list: which record types a
+component can show, and what happens when a person's own type names similar fields differently. The
+record saves a component in a person's own account (F20's piece 2, priority 1). Nothing blocks it. The
+11-item list is in `notes/component-builder.md`, "Building it"; item 1 is ruled.
+Nothing goes to the website's `main` until the full browser tests pass on `staging` (build-log entry 77).
 Proposed priorities awaiting the user: B8, B9, F16, F17, F19.
 F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
 Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
@@ -25,7 +24,7 @@ Paused until version 1, then archived: the older design threads
 `notes/build-log.md` decided much of what they left open.
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: this wrap-up.
+message, then commits. Uncommitted: this session's notes.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

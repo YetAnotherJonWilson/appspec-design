@@ -56,6 +56,15 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-18 (third session) — The component record: the list agreed, the building blocks ruled
+
+Design of piece 2 of F20, the `place.starting.component` record type, began. The user ruled that a
+built app gets a copy of each component at Generate, agreed an 11-item list of what the record has to
+settle, and ruled the first item: 19 building blocks, their options and how they nest (decisions.md,
+2026-12-18 third and fourth entries; `notes/component-builder.md`). The AppSpec's schema and the
+wizard flow don't change until item 11, how the AppSpec points to a component. Next: item 2, which
+record types a component can show.
+
 ### 2026-12-18 (later) — The full browser tests run on GitHub; F20's piece 1 on `main`
 
 A GitHub workflow now runs all 1,086 browser tests on each push to `staging`, split across 12
