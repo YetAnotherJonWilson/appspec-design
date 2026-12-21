@@ -147,9 +147,9 @@ They confirm the shape proposed below.
    2026-12-17), modeled on `at.inlay.component`. It adds declared slots, lists, forms and
    actions, and version pinning.
 5. **Library and search:** an index of `place.starting.component` records from across the
-   network, with a preview of each drawn with our building blocks. It would be built on the
-   service being set up for F6 (self-hosted HappyView, `notes/happyview.md`), if that service can
-   index these records.
+   network, showing those their authors chose to list (ruled 2026-12-21), with a preview of each
+   drawn with our building blocks. It would be built on the service being set up for F6
+   (self-hosted HappyView, `notes/happyview.md`), if that service can index these records.
 6. **Combining:** a component holds other components, fixed in place or in named slots (ruled
    2026-12-21), our own components only (D6, ruled 2026-12-17).
 7. **The builder lives in the wizard.** Its preview runs the built-app code inside a frame, so the
@@ -223,19 +223,27 @@ them.
    7. **Slots:** how a component marks a place for another component, and what can go there.
       Ruled 2026-12-21; see "A component inside another" below.
    8. **Settings:** what a person can change when they add the component to their app, such as a
-      heading's words.
+      heading's words. Ruled 2026-12-21; see "What a person can change when adding a component" below.
    9. **Name and description:** what the library needs to list and search for components.
+      Ruled 2026-12-21; see "Name, description and listing" below.
    10. **Versions:** how an app stays on the version it chose, and what an update does.
+       Ruled 2026-12-21; see "Versions and updates" below.
    11. **The AppSpec:** how it points to a component, a third choice beside a built-in kind and an
        Inlay component, and how it stores the component's settings and slot contents.
+       Ruled 2026-12-21; see "How the AppSpec stores a component" below.
+
+   All 11 are ruled. Still to write: the record type's definition, then its publishing, and the
+   additions to the AppSpec in `schema/v0.md`.
+   - To work out in the definition: how to tell that an input or building block is the same one from one
+     version to the next, and how a built-in placed inside a component stores its settings.
 
    Each answer is tested against two examples: a profile card, which only shows things, and a
    checklist, which has a list, a form and actions.
 
    Already ruled:
    - A built app gets a copy of each component, built into its code at Generate (ruled
-     2026-12-18), as Inlay components are today. The app never reads the component's record while
-     it runs.
+     2026-12-18) from the copy the wizard saved when the component was added (ruled 2026-12-21).
+     The app never reads the component's record while it runs.
 3. **A starter set.** We write components with Basecoat's look, saved as
    `place.starting.component` records in starting.place's own account, and the generator
    learns to build them into an app.
@@ -258,11 +266,14 @@ them.
    - A person can also start from an existing component, their own or someone else's: open it, add,
      change or remove building blocks, and save the result to their own account as a new component.
      The original doesn't change (ruled 2026-12-21).
-     - To decide: whether the copy names the original and its author, as "Make my own copy" does for
-       whole apps (`builder/ui-spec.md` § 7 item 11). It comes with item 9 of piece 2's list.
+     - The copy names the original and its author, as "Make my own copy" does for whole apps
+       (`builder/ui-spec.md` § 7 item 11); see "Name, description and listing".
    - The library waits for F6's self-hosted HappyView. It indexes `place.starting.component`
-     records from across the network and shows a preview of each, drawn with our building blocks.
+     records from across the network and shows a preview of each one its author listed, drawn with
+     our building blocks.
      The wizard searches it in place of the starter set's fixed list.
+   - To decide: how someone adds a component that isn't listed, and the order the library lists
+     components in.
 
 Pieces 1 and 2 don't depend on each other. Piece 3 needs both; piece 4 needs piece 3. Themes need
 piece 1. The builder needs pieces 1 and 2; the library needs the builder and F6. Zag.js comes in
@@ -332,8 +343,6 @@ component.
 The examples: a profile card needs a picture, a name and an optional bio, and can show the person's
 posts as a second group; a checklist needs row text and a checkbox, filled by a yes-or-no field or a
 choice field with two values.
-
-Still open: how the AppSpec keeps the links (item 11).
 
 ### How groups of inputs are connected (ruled 2026-12-21)
 
@@ -483,10 +492,16 @@ There are two ways for a component to hold another.
   of a profile card's posts List.
   - The author matches each of its groups of inputs to one of their own, or adds it as a new group.
     Whoever adds the outer component sees one set of groups to match.
-  - To change the inner one, a person makes their own copy of the outer component and edits that.
+  - The outer component holds its own copy of the inner one; see "Versions and updates".
+  - Whoever adds the outer component can change the inner one's words, as in "What a person can change
+    when adding a component". To change anything else about it, a person makes their own copy of the
+    outer component and edits that.
+    The edited inner one is kept inside that copy, not saved as a separate component: one new component
+    is saved, and neither original changes.
 - **A Slot:** for when the author wants the person using the component to choose what goes there.
   - The author names it, says what it is for, and chooses whether it holds one component or several in
     order. It starts empty, or with a component the person can swap or remove.
+  - A starting component the person keeps counts as their own choice; see "Versions and updates".
   - The person matches the chosen component's groups to their types. A group whose type is the same as
     the record around the Slot gets that record. Any other uses the connections in "How groups of
     inputs are connected"; the wizard asks only when more than one fits.
@@ -503,6 +518,116 @@ For both:
 The examples: a profile card with a fixed Post card in each row and an empty Slot under the bio; a
 checklist with a fixed search box above its List.
 
+### What a person can change when adding a component (ruled 2026-12-21)
+
+The person can change any words the author typed, without making a copy:
+- the words of a Heading, Text, Badge or Notice, a Button or a Toggle
+- field labels and picture descriptions
+- the words for an empty List
+- typed link addresses
+
+How it works:
+- The wizard shows the author's words already filled in, so a person can skip this.
+- In a mix, only the typed part changes, such as the "By " in "By " followed by the name.
+- Clearing a Heading, Text, Badge or Notice hides it. The words of a Button or Toggle, field labels and
+  picture descriptions can't be left blank.
+- The author marks nothing as changeable.
+- This covers the words of a component fixed inside the one being added.
+- Looks, such as sizes, spacing and button styles, take a copy ("Building it", piece 6).
+
+The other choices made when adding a component are in the sections above: matching groups to types,
+picking the pages that open, leaving out actions, filling Slots, and stacked or a grid when it repeats.
+
+The examples: on a profile card, "About" becomes "Bio"; on a checklist, "To do" becomes "Groceries" and
+"Add item" becomes "Add food".
+
+### Name, description and listing (ruled 2026-12-21)
+
+Most of this follows the library of apps (`builder/ui-spec.md` § 7 items 11 and 17).
+
+- **Name:** required, in plain words. Two components can share one, since the author's handle shows
+  beside it.
+- **Description:** optional, written by the author. The wizard's own account of what the component shows
+  and can do appears separately, and the author can't edit it.
+- **Listing:** the author chooses whether the library lists the component. It starts off. Anyone can
+  still read an unlisted component's record, since everything saved in a person's account is public.
+- **Search:** covers the name, the description, the author, the names of the groups of inputs, and the
+  record types the component was made for. No categories yet.
+- **Preview:** drawn with stand-in content made from the names of the inputs, such as "Name" and a gray
+  picture. The author supplies nothing.
+- **Copies:** a copy records the original's author, address and version, and shows them, such as "Made
+  from Profile card by @ana". It doesn't follow later changes to the original. It starts with the
+  original's name and description, both editable, and starts unlisted.
+- **A component edited inside a copy** records and shows its own original in the same way.
+
+The examples: a search for "posts" finds a profile card with a "Posts" group; a checklist's preview shows
+a few rows reading "Item", each with a checkbox.
+
+### Versions and updates (ruled 2026-12-21)
+
+An account keeps only the latest version of a record, so staying on a version means keeping a copy of it.
+
+- **Staying on a version:** when a person adds a component, the wizard saves a copy of it with their
+  app's design. Generate uses that copy, so the component changes only when they say so. It keeps working
+  if the author deletes the original.
+- **A new version:** when the app is open in the wizard, the component is marked "New version". The
+  person sees the old and new side by side, plus anything new it can do, then takes it or leaves it.
+- **Taking it:** field matches, changed words, page choices and Slot contents carry over. The wizard asks
+  only about something new that it can't fill in. Choices for removed parts are dropped. The live app
+  changes at its next update. The old version isn't kept, so there is no going back to it.
+- **A component fixed inside another:** the outer component holds its own copy of the inner one. Its
+  author decides when to take a new version, and app owners get it as part of the outer component's next
+  version.
+- **A Slot's starting component:** once the outer component is added, it is a piece of the person's app
+  like any other, with its own saved copy and its own "New version" mark. A new version of the outer
+  component doesn't change it, even if its author now starts the Slot with something else.
+  - The person first gets the version the outer component's author chose, marked "New version" if there is
+    a newer one. The outer component holds a copy of it, so this works even if the original is deleted.
+- Each copy counts toward the 500 KB limit on an app's saved design (`builder/ui-spec.md` § 1 item 10).
+
+The examples: a profile card's author adds a "Website" input; the owner takes the new version, their
+"Bio" heading stays, and the wizard links the one field that fits. A checklist's author adds a delete
+button; the owner sees that before taking the new version, and can leave it out.
+
+### How the AppSpec stores a component (ruled 2026-12-21)
+
+A piece of an app can be a person's component, beside a built-in, an Inlay component or typed text. The
+AppSpec stores two things for it.
+
+- **The saved copy:** in a new list in the AppSpec, with the component's address and version. It goes
+  wherever the design goes, including a download or someone's own copy of the app.
+- **The person's choices,** on the piece itself:
+  - which record types fill each group, and which field fills each input
+  - the fields that connect groups
+  - changed words, with unchanged words left to the copy
+  - pages that open, actions left out, and stacked or a grid
+
+How it works:
+- **Slots:** as Inlay components' slots do today. Each component in a Slot is a piece of its own, and the
+  Slot lists which pieces it holds.
+- **Used twice in one app:** both pieces share one saved copy but have their own choices, so taking a new
+  version updates both. The wizard shows both before the person decides.
+- **Unfinished choices:** a required input with no field stops Generate, as unfinished pieces do today. An
+  optional one doesn't.
+- **Existing apps:** AppSpecs already saved stay valid.
+
+An example, a checklist's piece, with made-up names; the real ones come with `schema/v0.md`:
+
+```json
+{
+  "id": "c3",
+  "name": "Groceries",
+  "savedComponent": "sc1",
+  "choices": {
+    "groups": { "items": [{ "dataTypeId": "dt1", "fields": { "text": "title", "done": "bought" } }] },
+    "words": { "heading": "Groceries", "addButton": "Add food" },
+    "pages": { "row": "v2" }
+  }
+}
+```
+
+A profile card has two groups, "Person" and "Posts", and lists a piece for its Slot if one is filled.
+
 ### Rulings this touches
 
 - **Nothing installed or built after Generate** (2026-11-26): kept.
@@ -513,7 +638,9 @@ checklist with a fixed search box above its List.
   (2026-12-17).
 - **DQ-49** (2026-07-04): building components "belongs to Inlay tools". Replaced by D4
   (2026-12-17). Its rule that a slot's author can limit what goes in it isn't used for our own
-  components, whose author only describes it (2026-12-21).
+  components, whose author only describes it (2026-12-21). Its rule that a component's definition is never
+  stored in the AppSpec, only its address, stays for Inlay components; our own are stored as a copy
+  (2026-12-21).
 - **daisyUI for built apps** (approved 2026-12-03, build-log entry 61): replaced by D1
   (2026-12-17).
 - **The component contract in roadmap C5** (2026-09-17): a component "receives records; it never

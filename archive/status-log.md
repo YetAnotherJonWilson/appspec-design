@@ -56,6 +56,29 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-21 (second session) — The component record: items 8 to 11 ruled, the list finished
+
+The user ruled the last four of the 11 items for the `place.starting.component` record type, F20's piece
+2, and two points around them (decisions.md, 2026-12-21, eighth to thirteenth entries;
+`notes/component-builder.md`):
+- a component edited inside someone's copy of another stays inside that copy (from a side chat)
+- item 8: whoever adds a component can change any of its words without making a copy; looks take a copy
+- item 9: a name, an optional description, listing in the library only when the author chooses, and a copy
+  that names its original
+- item 10: an app keeps a saved copy of each component and takes a new version only when its owner says so
+- item 11: the AppSpec holds that copy, and the person's choices on each piece that uses it
+- a Slot's starting component is the person's own choice once added, starting at the version the outer
+  component's author chose
+
+`schema/v0.md` and the wizard flow are not changed yet: the schema's additions are written with the record
+type's definition, and the flow's come with piece 4. The definition has two details to work out: how to
+tell that an input or building block is the same one from one version to the next, and how a built-in
+placed inside a component stores its settings. Left for piece 6: how someone adds an unlisted component,
+and the library's order. The Basecoat trial's two worktrees are still there; the component note points to
+the trial's screenshots.
+
+No code changed. Next: write the definition.
+
 ### 2026-12-21 — The component record: item 7 ruled, and several record types in one component
 
 The user asked whether the limit of one record type per component had a good reason. It had none on

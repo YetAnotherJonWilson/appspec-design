@@ -94,8 +94,8 @@ In flight (2026-12-16):
   (`notes/component-builder.md`, "Building it"). B12, piece 1's first part, is done
   (build-log entry 75). The rest of piece 1 is built and reviewed by the user, and
   pushed to `staging` (entry 76), where the full browser tests passed and the user tried it, then to
-  `main`, 2026-12-18. Piece 2, the `place.starting.component` record type, is being designed: items
-  1 to 7 of its 11 are ruled, item 8 is next.
+  `main`, 2026-12-18. Piece 2, the `place.starting.component` record type, is being designed: all 11
+  items are ruled; writing the record type's definition is next.
 - The full browser tests run on GitHub on each push to `staging` (build-log entry 77). Both runs so
   far, with piece 1, passed 2026-12-18.
   - Nothing moves from `staging` to `main` until that run passes.

@@ -367,6 +367,12 @@ The user may change any ruling at any time, with no justification needed.
 - 2026-12-21 (fifth) — a component's author marks each group of inputs as one record or many; the app draws the component once for each record of its main group, the only group of one or the one the author marks (triage F20)
 - 2026-12-21 (sixth) — a component can hold another one, fixed in place by its author or in a Slot, the 22nd building block, filled by the person using it; both can hold a built-in; a component can't contain itself (triage F20)
 - 2026-12-21 (seventh) — Toggle is the 23rd building block, an on-or-off button that adds or deletes the person's own linked record without asking, only for types holding nothing but the link and the date; words can include a count of a group's records; every group but the main one is connected to another (triage F20)
+- 2026-12-21 (eighth) — when a person copies a component and edits another one fixed inside it, the edited one is kept inside their copy, not saved as a separate component (triage F20)
+- 2026-12-21 (ninth) — whoever adds a component to their app can change any words its author typed, without a copy, including those of a component fixed inside it; looks still take a copy (triage F20)
+- 2026-12-21 (tenth) — a component has a name and an optional description, and the library lists it only when its author chooses; a copy records and shows the original, its author and version, and starts unlisted (triage F20)
+- 2026-12-21 (eleventh) — an app stays on the version of a component its owner chose: the wizard saves a copy with the app's design, marks a new version, and the owner takes it or leaves it; this moves reading the component's record from Generate (2026-12-18, third) to when it is added or updated (triage F20)
+- 2026-12-21 (twelfth) — the AppSpec stores a saved copy of each person's component an app uses, shared by every use of it, and the person's choices on each piece; this finishes the 11-item list for the component record (triage F20)
+- 2026-12-21 (thirteenth) — a Slot's starting component, once added, is the person's own choice: it has its own saved copy and its own new versions, and the outer component's new versions don't change it; it starts at the version the outer component's author chose (triage F20)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -13582,3 +13588,245 @@ post card with a like button does.
 - The record type's published definition — not started; it follows the rest of the list.
 - `../appspec-wizard-deploy`: the generator builds Toggles and counts — not started; it comes with
   piece 3.
+
+## 2026-12-21 (eighth) — An edited inner component stays inside the person's copy (triage F20)
+
+Today's sixth entry says of a component fixed inside another: "To change the inner one, a person copies
+the outer component and edits that." It didn't say where the edited inner one is saved.
+
+The question, asked with an example: Ana's Profile card has Ben's Post card fixed inside it. A person
+copies the Profile card, opens the copy in the builder, and adds a Picture to the Post card part. Does
+the edited Post card become a separate component of theirs, or stay inside their copy?
+
+Ruled by the user, in a side chat: "keep it inside my copy of the Profile card". One new component is
+saved, not two, and Ana's and Ben's originals don't change.
+
+What follows from it, told to the user but not ruled on separately: the edited Post card can't be reused
+on its own. For that, a person makes their own copy of Ben's Post card, edits it, and puts it in their
+copy of the Profile card.
+
+### To apply
+
+- `notes/component-builder.md` ("A component inside another") — done 2026-12-21.
+- The record type's published definition: a component's record can hold an edited inner component — not
+  started; it follows the rest of the list.
+- The builder's mockups and code — not started; they come with piece 6.
+
+## 2026-12-21 (ninth) — What a person can change when adding a component (triage F20)
+
+The eighth item of piece 2's list (`notes/component-builder.md`, "Building it"): what a person can change
+when they add a component to their app, beyond the choices already ruled (matching groups to types,
+filling Slots, picking pages, leaving out actions, and stacked or a grid when it repeats).
+
+Ruled by the user, as proposed: they can change any words the author typed, without making a copy.
+- This covers headings, text, badges, notices, button and Toggle words, field labels, picture
+  descriptions, an empty List's words, and typed link addresses. In a mix such as "By " and a name, only
+  "By " changes.
+- The wizard shows the author's words already filled in, so a person can skip this.
+- Clearing a heading, text, badge or notice hides it. Button words, field labels and picture descriptions
+  can't be left blank. Nor can Toggle words, which the proposal left out and the user confirmed the
+  same day.
+- The author marks nothing as changeable.
+- Looks, such as sizes, spacing and button styles, still take a copy.
+- The words of a component fixed inside another can be changed too.
+
+This changes an earlier ruling: changing a component fixed inside another took a copy of the outer one
+(sixth entry today). Now that is only for changes other than words.
+
+Why:
+- Words are what most often need to fit the app, and the author can't guess which ones.
+- Changing the look is editing the design, which the copy is for (second entry today).
+- The person adding a component sees one component, so its fixed inner ones are treated the same.
+
+The two examples: on a profile card, "About" becomes "Bio". On a checklist, "To do" becomes "Groceries"
+and "Add item" becomes "Add food".
+
+Not taken: the author marking which words can change. It protects their wording, but one missed heading
+would force a person to make a copy.
+
+Not settled by this ruling: how the AppSpec stores the changed words (item 11), and what happens to them
+when the component is updated (item 10).
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "A component inside another", "What a person can change
+  when adding a component") — done 2026-12-21.
+- The record type's published definition — not started; it follows the rest of the list.
+- `../appspec-wizard-deploy`: the generator uses the changed words — not started; it comes with piece 3.
+  The wizard's card for changing them comes with piece 4.
+
+## 2026-12-21 (tenth) — A component's name, description, listing and credit (triage F20)
+
+The ninth item of piece 2's list (`notes/component-builder.md`, "Building it"): what the library needs to
+list and search for components. With it, the question left open by today's second entry, whether a copy
+names the original and its author.
+
+Ruled by the user, as proposed:
+- Name: required, in plain words. Two components can share one, since the author's handle shows beside
+  it.
+- Description: optional, written by the author. The wizard's own account of what the component shows and
+  can do appears separately, and the author can't edit it.
+- Listing: the author chooses whether the library lists the component, and this starts off. Anyone can
+  still read an unlisted component's record, since everything saved in a person's account is public.
+- Search: covers the name, the description, the author, the names of the groups of inputs, and the record
+  types the component was made for. No categories yet.
+- Preview: drawn with stand-in content made from the names of the inputs, such as "Name" and a gray
+  picture. The author supplies nothing.
+- Copies: a copy records the original's author, address and version, and shows them, such as "Made from
+  Profile card by @ana". It doesn't follow later changes to the original. It starts with the original's
+  name and description, both editable, and starts unlisted.
+- A component edited inside a copy (eighth entry today) keeps the same credit, so Ben is still named for
+  his Post card.
+
+Why:
+- The library of apps was ruled much the same way: listing starts off, the author's description is kept
+  apart from the wizard's account, search with no categories, and a copy that names its original and
+  follows nobody (2026-10-13 and 2026-10-16; `builder/ui-spec.md` § 7 items 11 and 17). Those rulings
+  named apps; this one carries them over to components.
+- Listing everything would show half-finished components and near-identical copies.
+
+The two examples: a search for "posts" finds a profile card with a "Posts" group. A checklist's preview
+shows a few rows reading "Item", each with a checkbox.
+
+Not taken: listing every saved component by default, which would fill the library faster.
+
+Not settled by this ruling: what happens to a fixed inner component when its original gets a new version
+(item 10), and the order the library lists components in (piece 6).
+
+### To apply
+
+- `notes/component-builder.md` (the plan's "Library and search", piece 2's list, piece 6, "Name,
+  description and listing") — done 2026-12-21.
+- The record type's published definition — not started; it follows the rest of the list.
+- The builder's and library's mockups and code — not started; they come with piece 6.
+
+## 2026-12-21 (eleventh) — Versions and updates of a component (triage F20)
+
+The tenth item of piece 2's list (`notes/component-builder.md`, "Building it"): how an app stays on the
+version of a component it chose, and what an update does.
+
+An account keeps only the latest version of a record. Once an author saves a change, the old version is
+gone, so staying on a version means keeping a copy of it.
+
+Ruled by the user, as proposed:
+- When a person adds a component, the wizard saves a copy of it with their app's design. Generate uses
+  that copy, so the component changes only when they say so. It keeps working if the author deletes the
+  original.
+- When the app is open in the wizard, a component with a newer version is marked "New version". The person
+  sees the old and new side by side, plus anything new it can do, then takes it or leaves it.
+- When they take it, their field matches, changed words, page choices and Slot contents carry over. The
+  wizard asks only about something new that it can't fill in. Choices for removed parts are dropped. The
+  live app changes at its next update.
+- Once they take the new version, the old one isn't kept.
+- A component fixed inside another: the outer component holds its own copy of the inner one. Its author
+  decides when to take a new version, and app owners get it as part of the outer component's next version.
+
+This changes an earlier ruling: the wizard was to read the component's record at Generate (2026-12-18,
+third entry). It now reads it when the component is added or a new version is taken. That a built app
+holds its own copy, and never reads the record while it runs, is unchanged.
+
+Why:
+- Always taking the newest would let a small update to an app also bring in a stranger's redesign or a new
+  delete button.
+- An app collected on a personal page follows its author by default (2026-09-23). A component does the
+  opposite, because the owner has fitted it to their own app.
+
+The costs: an author's fixes wait for the owner to accept them, and each copy counts toward the 500 KB
+limit on an app's saved design (`builder/ui-spec.md` § 1 item 10).
+
+The two examples: a profile card's author adds a "Website" input. The owner takes the new version, their
+"Bio" heading stays, and the wizard links the one field that fits. A checklist's author adds a delete
+button. The owner sees that before taking the new version, and can leave it out.
+
+Not taken: using the newest version at every Generate, as with Inlay components today.
+
+Not settled by this ruling: how the AppSpec stores the copy and the person's choices (item 11).
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list and "Already ruled", "A component inside another",
+  "Versions and updates") — done 2026-12-21.
+- `notes/big-picture.md` — done 2026-12-21.
+- The record type's published definition: a way to tell which inputs and building blocks are the same from
+  one version to the next, so a person's choices can carry over — not started; it follows the rest of the
+  list.
+- `../appspec-wizard-deploy`: Generate builds from the saved copy — not started; it comes with piece 3.
+  Saving the copy and offering a new version come with piece 4.
+
+## 2026-12-21 (twelfth) — How the AppSpec stores a person's component (triage F20)
+
+The eleventh and last item of piece 2's list (`notes/component-builder.md`, "Building it"): how the
+AppSpec points to a component, and how it stores the person's settings and what is in each Slot.
+
+Ruled by the user, as proposed. A piece of an app can be a person's component, beside a built-in, an
+Inlay component or typed text. The AppSpec stores two things for it.
+- The saved copy, in a new list in the AppSpec, with the component's address and version. It goes wherever
+  the design goes, including a download or someone's own copy of the app.
+- The person's choices, on the piece itself: which record types fill each group and which field fills each
+  input; the fields that connect groups; changed words, with unchanged words left to the copy; pages that
+  open; actions left out; and stacked or a grid.
+
+With it:
+- Slots work as Inlay components' do today: each component in a Slot is a piece of its own, and the Slot
+  lists which pieces it holds.
+- When one component is used twice in an app, both pieces share one saved copy but have their own choices.
+  Taking a new version updates both, and the wizard shows both before the person decides.
+- A required input with no field stops Generate, as unfinished pieces do today. An optional one doesn't.
+- AppSpecs already saved stay valid, since everything here is an addition.
+
+The names of the new parts are not ruled: those in the proposal's example were made up.
+
+How it sits with an earlier ruling: 2026-07-04 (DQ-49) said of an Inlay component's definition that only
+"the pointer + the fills persist" (`schema/v0.md`, `bindings.slots`). That stays true for Inlay
+components. Our own need the copy, because an account keeps only a record's latest version (eleventh entry
+today).
+
+Why:
+- The copy in the AppSpec keeps a design complete by itself.
+- A sample checklist component written out as JSON came to about 1 KB, so the 500 KB limit on an app's
+  saved design is unlikely to matter.
+
+The two examples: a checklist's piece holds one group matched to a grocery type, and its changed heading
+and button words. A profile card's holds two groups, and lists a piece for its Slot if one is filled.
+
+Not taken: a separate copy for each use, which would let two uses stay on different versions, but could
+make one component look different on two pages of the same app.
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "What a component can show", "How the AppSpec stores a
+  component", "Rulings this touches") — done 2026-12-21.
+- `schema/v0.md` (the new list, a piece's new parts and their validity rules) — not started; it is written
+  with the record type's definition.
+- `notes/wizard-flow.md` (adding a person's component) — not started; it comes with piece 4, when the
+  wizard first offers them.
+- `../appspec-wizard-deploy`: the types and the validator — not started; they come with piece 3.
+
+## 2026-12-21 (thirteenth) — A Slot's starting component is the person's own choice (triage F20)
+
+A check of today's rulings found a gap. An author can start a Slot with a component already in it (sixth
+entry), but nothing said how new versions of that component reach a person's app.
+
+The question, asked with an example: Ana's Profile card has a Slot that starts with Ben's Links component.
+A person adds Ana's card and keeps Links. Later, Ben improves Links.
+
+Ruled by the user: "Your own choice". Links becomes a piece of the person's app, as if they had put it
+there. It has its own saved copy, and is marked "New version" when Ben changes it. If Ana later starts her
+Slot with something else, the person's app keeps Links.
+
+Why: a Slot is there for the person to choose what goes in it, and Slot contents already carry over when
+the outer component is updated (eleventh entry). An author who wants to keep control of that part can fix
+the component in place instead.
+
+Not taken: the starting component following the outer one until it is swapped, as a fixed inner component
+does.
+
+Then, on which version of Links the person gets when they add Ana's card, ruled by the user: "The
+author's version", the one Ana chose. If Ben has a newer one, Links is marked "New version" right away.
+Ana's card holds a copy of the version she chose, so this works even if Ben has deleted his. Not taken:
+Ben's newest, which Ana may never have seen in her card.
+
+### To apply
+
+- `notes/component-builder.md` ("A component inside another", "Versions and updates") — done 2026-12-21.
+- The record type's published definition and `schema/v0.md` — not started; the next step.
