@@ -355,6 +355,11 @@ The user may change any ruling at any time, with no justification needed.
 - 2026-12-18 (second) — the default theme's outlines of text fields, dropdowns and checkboxes are slate-500; box borders and row lines stay blue-100 (triage F20)
 - 2026-12-18 (third) — a built app gets a copy of each component, built into its code at Generate; it never reads the component's record while it runs (triage F20)
 - 2026-12-18 (fourth) — the 19 building blocks a person's component is made of, their options and how they nest; tabs, tables, pop-ups and menus left out for now (triage F20)
+- 2026-12-20 — a person's component lists the inputs it needs, each with a name and a kind, never field names; adding it links each input to a field of one record type, filled in by the wizard where only one field fits; it may list the types it was made for (triage F20)
+- 2026-12-20 (second) — each value a building block shows comes from words typed into the component or from one of its inputs, and words can mix the two; number joins the kinds of input; a text field can fill a web-address input (triage F20)
+- 2026-12-20 (third) — a building block with an empty value is hidden, except an Avatar, which shows a gray circle; any building block can have one condition, "show only when" an input has a value, is empty, is yes or is no (triage F20)
+- 2026-12-20 (fourth) — List is the 20th building block: it draws its contents once per record, or once per entry of a list inside a record; list joins the kinds of input; a component with no List of records is drawn whole once per record where the app shows several (triage F20)
+- 2026-12-20 (fifth) — a component asks the app to add, change or delete a record or open a page, and never does it itself; Form is the 21st building block; a component's delete always asks first, in the app's own words; file joins the kinds of input (triage F20)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -13061,3 +13066,223 @@ any structural pieces that missing values, lists, and forms and actions need (it
 - The record type's published definition — not started; it follows the rest of the list.
 - `../appspec-wizard-deploy`: the generator builds these blocks — not started; it comes with
   piece 3.
+
+## 2026-12-20 — What a person's component can show (triage F20)
+
+The second item of piece 2's list (`notes/component-builder.md`, "Building it"): which types of
+record a component can show, and what happens when a person's own type holds the same information
+under different field names.
+
+Ruled by the user, as proposed:
+- A component lists the inputs it needs, each with a plain name and a kind: text, picture, date,
+  web address, yes-or-no, or a choice (number was added the same day, second entry). An input can
+  be optional. Its building blocks read the inputs, never a field name.
+- When a person adds the component to their app, each input is linked to a field of their record
+  type. The wizard fills in a link when only one field fits and says so in a line; it asks only when
+  there is a real choice.
+- A component may list the record types it was made for. For those, the wizard links the fields
+  without asking, and the library can list such components first.
+- A component shows one record type at a time. A component that needs a second one, such as a
+  post's author, holds it in a slot (item 7).
+
+Why:
+- Any type with fitting fields can use a component, so a person whose type names a field `photo`
+  rather than `avatar` needs no copy of their own.
+- The built-ins already work this way: a checklist's setting says which field is each row's text
+  and which the checkbox (ruled 2026-11-25), as pictures' and calendars' settings do.
+- It keeps the 2026-11-30 ruling on Inlay components (build-log entry 49): the wizard works out
+  the fields where it can, rather than asking.
+
+The two examples: a profile card needs a picture, a name and an optional bio, linked without asking
+on Bluesky's profile type and confirmed on a club's own member type with `photo` and `fullName`. A
+checklist needs row text and a checkbox, filled by a yes-or-no field or a choice field with two
+values, as the built-in checklist's setting is today.
+
+Not taken: reading fields by their exact names, as Inlay does, which needs a copy of the component
+for every type that names them differently.
+
+Not settled by this ruling: whether an input takes one record or a list of them (item 5), and how
+the AppSpec keeps the links (item 11).
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "What a component can show") — done 2026-12-20.
+- The record type's published definition — not started; it follows the rest of the list.
+- The wizard's card that links inputs to fields — not started; it comes with piece 4.
+
+## 2026-12-20 (second) — How a building block gets its values (triage F20)
+
+The third item of piece 2's list (`notes/component-builder.md`, "Building it"): how a building
+block inside a person's component takes its text, picture, date or link from a record.
+
+Ruled by the user, as proposed. Each value comes from words typed into the component or from one of
+the component's inputs:
+- The words of a Heading, Text, Badge or Notice: typed words, a text, number or choice input, or a
+  mix of them, such as "By " followed by the name. A choice shows its value as stored.
+- A Date: a date input, filled by a date field or the record's created time.
+- A Link's address: a web-address input, or an address typed into the component. What the Link
+  holds is its own building blocks.
+- A Picture or Avatar: a picture input. Its description is words, as above.
+- A Player's address: a web-address input.
+- A yes-or-no input shows nothing by itself; it is for checkboxes (item 6) and for hiding a
+  building block (item 4).
+
+Two data points ruled with it:
+- Number is added to the kinds of input (first entry), so a component can show "4 servings".
+- The AppSpec has no web-address kind of field, so a text field can fill a web-address input. The
+  built app makes a link only when the value is a web address, as with Inlay components' links
+  today (build-log entry 51). No field kind is added.
+
+Not settled by this ruling: what shows when a value is empty (item 4), repeating a building block
+for each record (item 5), a link to another page of the app (item 6), and words the app's owner
+types when adding the component (item 8).
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "How a building block gets its values", and the
+  kinds of input in "What a component can show") — done 2026-12-20.
+- The record type's published definition — not started; it follows the rest of the list.
+- `../appspec-wizard-deploy`: the generator fills building blocks from inputs — not started; it
+  comes with piece 3.
+
+## 2026-12-20 (third) — What a component shows when a value is empty (triage F20)
+
+The fourth item of piece 2's list (`notes/component-builder.md`, "Building it"): what shows when a
+field is empty, and whether a building block can be hidden then.
+
+Ruled by the user, as proposed. With no setup by the component's author:
+- Empty means no value, blank text, or an input never linked to a field. Zero is not empty. An unset
+  yes-or-no counts as no.
+- Words with any empty input in them are hidden whole.
+- A Date, Picture or Player is hidden when empty.
+- An Avatar with no picture shows a plain gray circle.
+- A picture's description that uses an empty input becomes the picture input's name.
+- A Link with no usable address shows its contents, not as a link.
+- A Stack, Row, Grid or Card is hidden when everything inside it is. A Divider alone does not keep
+  it showing.
+
+The author's choice: any building block can have one condition, "show only when" an input has a value
+or is empty, or a yes-or-no input is yes or no. On a Stack, Row, Grid or Card it covers everything
+inside.
+
+Why:
+- The built-ins already leave empty fields out, and a picture with no caption already takes its
+  field's label as its description.
+- The gray circle keeps the rows of a list of people lined up.
+- The condition does the work of Inlay's Maybe block, fallback included, with no new building block:
+  the 19 stay as ruled 2026-12-18.
+
+The two examples: a profile card's bio line goes when there is no bio, its typed "About" heading
+goes by a condition, and a "No bio yet" line shows only when the bio is empty. A checklist's "Done"
+badge shows only when the checkbox input is yes.
+
+Not taken: conditions on a choice's value, such as "status is Open", since each person's type has
+its own choices and the component can't know them.
+
+Not settled by this ruling: what shows when there are no records (item 5), and how empty form
+controls behave (item 6).
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "When a value is empty") — done 2026-12-20.
+- The record type's published definition — not started; it follows the rest of the list.
+- `../appspec-wizard-deploy`: the generator hides empty building blocks and follows conditions — not
+  started; it comes with piece 3.
+
+## 2026-12-20 (fourth) — Lists: a 20th building block (triage F20)
+
+The fifth item of piece 2's list (`notes/component-builder.md`, "Building it"): how a component
+repeats something for each record.
+
+Ruled by the user: List becomes the 20th building block. It holds one row's building blocks and
+draws them once for each record.
+- Its options: layout (stacked, side by side, or a grid with small, medium or large cells), spacing,
+  lines between rows or none, and the words shown when it is empty.
+- It repeats over the records the app hands to the component, or over a list inside one record, such
+  as a recipe's ingredients.
+- A component can have one List of records. Building blocks inside it read the inputs from their own
+  row's record; those outside it are drawn once and can't read a record's inputs.
+- The app picks, orders and narrows the records; the component only draws them. With no records, the
+  List shows the author's words, or "Nothing here yet."; what is outside it still shows. When a search
+  or filter finds nothing, it says "No matches."
+- A list inside a record needs a new kind of input, list, which names what it needs from each entry,
+  such as an ingredient's name and amount. This List can sit inside a List of records. Empty, it is
+  hidden, unless the author typed words for that.
+- Where the app shows several records, a component with no List of records is drawn whole once for each.
+  The person adding it picks stacked or a grid.
+
+This changes two earlier rulings: the building blocks go from 19 to 20 (2026-12-18, fourth entry), and
+list joins the kinds of input (2026-12-20, first entry).
+
+Why:
+- The app already picks and orders the records, and the component only receives them (roadmap C5,
+  2026-09-17).
+- The AppSpec already stores a list inside a record (its `object-list` kind of field).
+- Someone building a checklist looks for "List". The first proposal, a repeat option on Stack, Row and
+  Grid, was dropped for that reason when the user asked whether we had a list.
+
+The two examples: a profile card has no List; a page of members draws one card for each member. A
+checklist is a Heading above a List, each row a Row holding the Checkbox and its Text.
+
+Not settled by this ruling: the box that adds a new item, and what a click on a row does (item 6).
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "The building blocks", "What a component can show",
+  "When a value is empty", "Lists") — done 2026-12-20.
+- `notes/big-picture.md` (the count of building blocks) — done 2026-12-20.
+- The record type's published definition — not started; it follows the rest of the list.
+- `../appspec-wizard-deploy`: the generator draws a List, and draws a component once per record — not
+  started; it comes with piece 3.
+
+## 2026-12-20 (fifth) — Forms and actions (triage F20)
+
+The sixth item of piece 2's list (`notes/component-builder.md`, "Building it"): how a component asks
+the app to save, change or delete something.
+
+Ruled by the user, as proposed. A component can ask the app for four things: add a record, change one,
+delete one, or open a page. The app does each; the component never does (roadmap C5, 2026-09-17).
+- Form becomes the 21st building block. It holds fields and a Save button, and its author chooses
+  whether it adds a new record or changes the one shown. The app saves and shows the message.
+- Each field fills an input. A Dropdown's choices come from the person's own type. When a type
+  requires something the form doesn't ask for, the wizard says so when the component is added.
+- Outside a Form, only a Checkbox or Dropdown can be used, and it saves as soon as it is changed. If
+  saving fails, it goes back and says why.
+- A Button saves its Form, deletes the record shown, or opens a page.
+- Deleting always asks first. The app shows its own question, naming the record.
+- A Link can also open a page of the app, so a whole row can be clickable. The person adding the
+  component picks the page, which opens with that record.
+- People can change or delete only their own records, so those controls are hidden on anyone else's.
+- When a component is added, the wizard lists what it can do, and the person can leave any of it out.
+  Where the app only shows information, forms, fields and delete buttons are left out.
+- In a Form, a List over a list inside the record gets buttons to add and remove entries.
+- A field in a Form always shows, even when empty, so it can be filled in.
+- File joins the kinds of input. The File picker fills it, and a Link can open it.
+
+This changes two earlier rulings: the building blocks go from 20 to 21 (2026-12-18, fourth entry, and
+2026-12-20, fourth entry), and file joins the kinds of input (2026-12-20, first entry).
+
+Why:
+- Deleting asks first because a component may come from a stranger, whose button could say "Next" and
+  delete. The app's question is the one thing its author can't word.
+- The wizard lists what a component can do, rather than checking it, because the AppSpec doesn't say
+  separately whether an app adds, changes or deletes a type.
+- Saving at once outside a Form is how the built-in checklist works today.
+
+The two examples: a profile card needs none of this. A checklist has a Form with one Text field to add
+items; each row of its List has a Checkbox that saves at once, a Link that opens the item, and a Delete
+button.
+
+Not taken: actions on a second type of record, such as liking a post. That is a component of its own in
+a slot (item 7).
+
+The built-in checklist's Delete button, which deletes without asking, is not changed by this ruling.
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "The building blocks", "What a component can show",
+  "How a building block gets its values", "Forms and actions") — done 2026-12-20.
+- `notes/big-picture.md` (the count of building blocks) — done 2026-12-20.
+- The record type's published definition — not started; it follows the rest of the list.
+- `../appspec-wizard-deploy`: the generator builds Forms and actions — not started; it comes with
+  piece 3. The wizard's list of what a component can do comes with piece 4.

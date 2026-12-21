@@ -208,12 +208,17 @@ them.
    1. **Building blocks:** which ones a component can use, the options each has, and how they nest.
       Ruled 2026-12-18; see "The building blocks" below.
    2. **Record type:** which type or types of record a component can show, and what happens when a
-      person's own type has similar fields under different names.
+      person's own type has similar fields under different names. Ruled 2026-12-20; see "What a
+      component can show" below.
    3. **Values from records:** how a block takes its text, picture, date or link from a field.
+      Ruled 2026-12-20; see "How a building block gets its values" below.
    4. **Missing values:** what shows when a field is empty, and whether a block can be hidden then.
-   5. **Lists:** how a component repeats a block for each record.
+      Ruled 2026-12-20; see "When a value is empty" below.
+   5. **Lists:** how a component repeats a block for each record. Ruled 2026-12-20; see "Lists"
+      below.
    6. **Forms and actions:** how a component asks the app to save, change or delete something. A
       component never does these itself (roadmap C5, 2026-09-17).
+      Ruled 2026-12-20; see "Forms and actions" below.
    7. **Slots:** how a component marks a place for another component, and what can go there.
    8. **Settings:** what a person can change when they add the component to their app, such as a
       heading's words.
@@ -256,9 +261,10 @@ Pieces 1 and 2 don't depend on each other. Piece 3 needs both; piece 4 needs pie
 piece 1. The builder needs pieces 1 and 2; the library needs the builder and F6. Zag.js comes in
 only when a piece needs something Basecoat lacks.
 
-### The building blocks (ruled 2026-12-18)
+### The building blocks (ruled 2026-12-18; List and Form added 2026-12-20)
 
-The 19 blocks a person's component is made of. Every option is a fixed choice.
+The 21 blocks a person's component is made of. Every option is a fixed choice, except the words a
+List shows when it is empty.
 
 | Group    | Block                          | Options                                              |
 | -------- | ------------------------------ | ---------------------------------------------------- |
@@ -266,6 +272,7 @@ The 19 blocks a person's component is made of. Every option is a fixed choice.
 |          | Row (side by side)             | spacing, alignment, wrap or not                      |
 |          | Grid                           | small, medium or large cells                         |
 |          | Card (a bordered box)          | spacing inside                                       |
+|          | List (one row, repeated)       | layout, spacing, lines between rows, words when empty |
 |          | Divider                        | none                                                 |
 | Text     | Heading                        | large, medium, small                                 |
 |          | Text                           | normal, quieter, bold                                |
@@ -276,7 +283,8 @@ The 19 blocks a person's component is made of. Every option is a fixed choice.
 | Media    | Picture                        | original shape, square, wide                         |
 |          | Avatar (a round picture)       | small, medium, large                                 |
 |          | Player                         | video, audio                                         |
-| Controls | Button                         | main, secondary, outlined, plain, delete             |
+| Controls | Form                           | adds a new record, or changes the one shown          |
+|          | Button                         | main, secondary, outlined, plain, delete             |
 |          | Text field                     | one line, several lines, number, date, web address   |
 |          | Checkbox                       | none                                                 |
 |          | Dropdown                       | none                                                 |
@@ -284,7 +292,8 @@ The 19 blocks a person's component is made of. Every option is a fixed choice.
 
 How they nest:
 - A component has one outermost block.
-- Stack, Row, Grid, Card and Link can hold other blocks. The rest can't.
+- Stack, Row, Grid, Card, List, Form and Link can hold other blocks. The rest can't.
+- Outside a Form, the only fields allowed are a Checkbox and a Dropdown.
 - A Link can't contain another Link or a control, because clicks and screen readers can't tell them
   apart.
 - Every field needs a label, and every picture a description.
@@ -294,7 +303,110 @@ built; loading messages, which the app shows, since it fetches the records; and 
 search box and filter, which stay whole built-in components. Whether a built-in can sit inside a
 person's component is a question for slots (item 7).
 
-Items 4 to 6 of piece 2 (missing values, lists, forms and actions) may add structural pieces.
+### What a component can show (ruled 2026-12-20)
+
+- A component lists the inputs it needs, each with a plain name and a kind: text, number, picture,
+  file, date, web address, yes-or-no, a choice, or a list. An input can be optional. Its building
+  blocks read the inputs, never a field name.
+- When a person adds it to their app, each input is linked to a field of their record type. The
+  wizard fills in a link when only one field fits and says so in a line; it asks only when there is
+  a real choice. The built-in checklist, picture and calendar settings already work this way.
+- A component may list the record types it was made for. For those the wizard links the fields
+  without asking, and the library can list such components first.
+- A component shows one record type at a time. A second one, such as a post's author, goes in a
+  slot (item 7).
+
+The examples: a profile card needs a picture, a name and an optional bio; a checklist needs row
+text and a checkbox, filled by a yes-or-no field or a choice field with two values.
+
+Still open: how the AppSpec keeps the links (item 11).
+
+### How a building block gets its values (ruled 2026-12-20)
+
+Each value a building block shows comes from words typed into the component or from one of the
+component's inputs.
+
+| Where                                   | What can fill it                                     |
+| --------------------------------------- | ---------------------------------------------------- |
+| Words of a Heading, Text, Badge, Notice | typed words, a text, number or choice input, or a mix |
+| Date                                    | a date input (a date field or the created time)      |
+| Link's address                          | a web-address or file input, a typed address, or a page of the app |
+| Picture or Avatar                       | a picture input                                      |
+| Description of a Picture or Avatar      | words, as in the first row                           |
+| Player's address                        | a web-address input                                  |
+
+- A mix is typed words and inputs in a row, such as "By " followed by the name.
+- A choice shows its value as stored.
+- A yes-or-no input shows nothing by itself; it is for checkboxes (item 6) and hiding a building
+  block (item 4).
+- The AppSpec has no web-address kind of field, so a text field can fill a web-address input. The
+  built app makes a link only when the value is a web address.
+
+### When a value is empty (ruled 2026-12-20)
+
+Empty means no value, blank text, or an input never linked to a field. Zero is not empty. An unset
+yes-or-no counts as no.
+
+| Building block                          | When its value is empty                              |
+| --------------------------------------- | ---------------------------------------------------- |
+| Heading, Text, Badge, Notice            | hidden, if any input in its words is empty           |
+| Date, Picture, Player                   | hidden                                               |
+| Avatar                                  | a plain gray circle                                  |
+| Description of a Picture or Avatar      | the picture input's name                             |
+| Link with no usable address             | its contents show, not as a link                     |
+| Stack, Row, Grid, Card                  | hidden when everything inside is; a Divider alone doesn't keep it showing |
+| List                                    | the words for an empty List; see "Lists"            |
+| A field in a Form                       | shown, so it can be filled in                        |
+
+Any building block can also have one condition set by the component's author, "show only when":
+- an input has a value, or is empty
+- a yes-or-no input is yes, or is no
+
+On a Stack, Row, Grid, Card or List, the condition covers everything inside. There are no conditions
+on a choice's value, since each person's type has its own choices.
+
+### Lists (ruled 2026-12-20)
+
+A List holds one row's building blocks and draws them once for each record, or for each entry of a
+list inside one record, such as a recipe's ingredients.
+
+- Its layout is stacked, side by side, or a grid with small, medium or large cells.
+- **A List of records:** a component can have one.
+  - Building blocks inside it read the inputs from their own row's record. Those outside it are drawn
+    once and can't read a record's inputs.
+  - The app picks, orders and narrows the records; the component only draws them.
+  - With no records, it shows the author's words, or "Nothing here yet."; what is outside it still
+    shows. When a search or filter finds nothing, it says "No matches."
+- **A list inside a record:** a list input names what it needs from each entry, such as an
+  ingredient's name and amount. Its List can sit inside a List of records. Empty, it is hidden,
+  unless the author typed words for that.
+- **A component with no List of records:** where the app shows several records, the whole component is
+  drawn once for each. The person adding it picks stacked or a grid.
+
+### Forms and actions (ruled 2026-12-20)
+
+A component can ask the app for four things: add a record, change one, delete one, or open a page. The
+app does each; the component never does.
+
+- **Form:** holds fields and a Save button. Its author chooses whether it adds a new record or changes
+  the one shown. The app saves and shows the message.
+- **Fields:** each fills an input. A Dropdown's choices come from the person's own type. When a type
+  requires something the form doesn't ask for, the wizard says so when the component is added. In a
+  Form, a field always shows, even when empty.
+- **Outside a Form:** a Checkbox or Dropdown saves as soon as it is changed. If saving fails, it goes
+  back and says why.
+- **Button:** saves its Form, deletes the record shown, or opens a page.
+- **Deleting always asks first,** in the app's own question, naming the record. A component may come
+  from a stranger, whose "Next" button could delete.
+- **Opening a page:** a Button or a Link can do it. The person adding the component picks the page,
+  which opens with that record.
+- **Whose records:** controls that change or delete are hidden on anyone else's record.
+- **When a component is added,** the wizard lists what it can do, and the person can leave any of it
+  out. Where the app only shows information, forms, fields and delete buttons are left out.
+- **A list inside a record:** in a Form, its List gets buttons to add and remove entries.
+
+A component acts on one type of record. A second type, such as a like on a post, is a component of its
+own in a slot (item 7).
 
 ### Rulings this touches
 

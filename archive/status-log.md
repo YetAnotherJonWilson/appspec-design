@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-20 — The component record: items 2 to 6 ruled
+
+Design of the `place.starting.component` record type (F20's piece 2) went on, and the user ruled five
+more of its 11 items (decisions.md, 2026-12-20, five entries; `notes/component-builder.md`):
+- a component lists the inputs it needs, linked to a person's own fields when it is added
+- where each building block gets its values
+- what shows when a value is empty, with one "show only when" condition on any building block
+- List, the 20th building block; a first proposal, a repeat option on Stack, Row and Grid, was dropped
+- Form, the 21st, with the app doing every save, change and delete, and always asking before a delete
+
+The AppSpec's schema and the wizard flow still don't change until item 11. No code changed. Next: item
+7, how a component marks a place for another component.
+
 ### 2026-12-18 (third session) — The component record: the list agreed, the building blocks ruled
 
 Design of piece 2 of F20, the `place.starting.component` record type, began. The user ruled that a

@@ -9,12 +9,12 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-18._
+_Updated 2026-12-20._
 
-**Next action:** item 2 of the `place.starting.component` record's list: which record types a
-component can show, and what happens when a person's own type names similar fields differently. The
-record saves a component in a person's own account (F20's piece 2, priority 1). Nothing blocks it. The
-11-item list is in `notes/component-builder.md`, "Building it"; item 1 is ruled.
+**Next action:** item 7 of the `place.starting.component` record's list, not yet put: how a
+component marks a place for another component, and what can go there. The record saves a component in a
+person's own account (F20's piece 2, priority 1). Nothing blocks it. The 11-item list is in
+`notes/component-builder.md`, "Building it"; items 1 to 6 are ruled.
 Nothing goes to the website's `main` until the full browser tests pass on `staging` (build-log entry 77).
 Proposed priorities awaiting the user: B8, B9, F16, F17, F19.
 F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
