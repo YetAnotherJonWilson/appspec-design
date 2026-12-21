@@ -56,6 +56,29 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-21 (third session) — The component record's definition written and accepted
+
+Wrote the definition of the `place.starting.component` record, three example components, and the matching
+additions to `schema/v0.md`: the saved copies of components, a person's choices, 14 rules and two more
+unfinished items that stop Generate. The user accepted the draft and ruled (decisions.md, 2026-12-21,
+fourteenth and fifteenth entries):
+- a button or link with no page picked stops Generate unless it is left out
+- an author can change the words of a component they hold, or leave out what it can do, and still be
+  offered its new versions
+- leaving out a link keeps what is inside it
+- the built-ins stay beside components made of blocks; the checklist, image and gallery are looked at again
+  after the starter set
+
+A new script, `scripts/check-component-definition.mjs`, tries the definition, the examples and broken
+copies of one; all pass. The new rules in `schema/v0.md` have no automated check yet.
+
+The definition was copied to the website repo's `lexicons/place/starting/component.json`, uncommitted, and
+a trial run of the publishing script listed it as the only thing to publish. Nothing is published: the
+user wants more time to read it.
+
+An idea for piece 6, not ruled: making a component starts with a few questions, then arranging blocks
+beside a live preview.
+
 ### 2026-12-21 (second session) — The component record: items 8 to 11 ruled, the list finished
 
 The user ruled the last four of the 11 items for the `place.starting.component` record type, F20's piece

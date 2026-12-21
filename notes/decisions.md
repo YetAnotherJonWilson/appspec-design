@@ -374,6 +374,7 @@ The user may change any ruling at any time, with no justification needed.
 - 2026-12-21 (twelfth) — the AppSpec stores a saved copy of each person's component an app uses, shared by every use of it, and the person's choices on each piece; this finishes the 11-item list for the component record (triage F20)
 - 2026-12-21 (thirteenth) — a Slot's starting component, once added, is the person's own choice: it has its own saved copy and its own new versions, and the outer component's new versions don't change it; it starts at the version the outer component's author chose (triage F20)
 - 2026-12-21 (fourteenth) — the component record's definition accepted; a button or link with no page picked stops Generate unless it is left out; an author can change the words of a component they hold, or leave out what it can do, and still be offered its new versions; leaving out a link keeps what is inside it (triage F20)
+- 2026-12-21 (fifteenth) — the built-ins stay beside components made of blocks; once the starter set exists, the checklist, image and gallery are looked at again (triage F20)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -13877,3 +13878,28 @@ Not settled by this ruling: whether to publish the definition.
   "Versions and updates", "How the AppSpec stores a component") — done 2026-12-21.
 - Publishing the definition — not started; it waits for the user's approval.
 - `../appspec-wizard-deploy`: Generate stops on an unpicked page — not started; it comes with piece 3.
+
+## 2026-12-21 (fifteenth) — The built-ins stay beside components made of blocks (triage F20)
+
+Reading the component record's definition, the user asked whether our built-ins could be replaced with its
+building blocks.
+
+What the code shows. The list, detail, card, form and table built-ins work with any type without being set
+up; the form, for example, makes a box for each of the type's fields. A component made of blocks shows only
+the inputs its author chose, so it can't do that. The checklist, image and gallery show particular fields a
+person picks, which blocks can do. The calendar, search box and filter were already ruled to stay whole
+built-ins, and the page menu can't sit inside a component.
+
+Ruled by the user, as proposed ("that sounds good"):
+- The built-ins stay, as the quick choice that works for any data. Components made of blocks are the more
+  tailored choice beside them.
+- Once the starter set exists (piece 3), look again at whether its checklist, picture and gallery are good
+  enough to retire those three built-ins. Apps already using them would still need the code that draws
+  them.
+
+A block that shows every field of a record would let blocks do more of this. It could be added after the
+definition is published, and isn't planned.
+
+### To apply
+
+- `notes/component-builder.md` ("Building it", piece 3) — done 2026-12-21.

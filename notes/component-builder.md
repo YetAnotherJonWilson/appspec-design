@@ -234,7 +234,11 @@ them.
 
    All 11 are ruled. The record type's definition is written and accepted (2026-12-21):
    `schema/place.starting.component.json`, explained in `schema/component.md`, with the additions to the
-   AppSpec in `schema/v0.md`. Still to do: publish it.
+   AppSpec in `schema/v0.md`. Still to do: the user reads it, then publishes it.
+   - If the reading changes it, run `node scripts/check-component-definition.mjs` again, and copy it again
+     to `../appspec-wizard-deploy/lexicons/place/starting/component.json`, uncommitted there for now.
+   - The user publishes it with that repo's `scripts/publish-lexicons.mjs`. A trial run on 2026-12-21
+     listed it as the only thing to publish.
 
    Each answer is tested against two examples: a profile card, which only shows things, and a
    checklist, which has a list, a form and actions.
@@ -248,6 +252,8 @@ them.
    learns to build them into an app.
    - To decide: which of the 20 Inlay components the wizard lists today the set replaces, and
      what else it holds.
+   - The built-ins stay (ruled 2026-12-21). Once the set exists, look again at whether its checklist,
+     picture and gallery are good enough to retire those three built-ins.
 4. **The swap.** In one change, the wizard lists the starter set where it listed Inlay
    components, and stops offering Inlay components. AppSpecs that already hold one still open,
    check and Generate.
@@ -272,6 +278,9 @@ them.
      records from across the network and shows a preview of each one its author listed, drawn with
      our building blocks.
      The wizard searches it in place of the starter set's fixed list.
+   - To decide: how the builder walks a person through making a component. An idea, not ruled: a few
+     questions first (what it shows, one record or many, how the records are connected), then arranging
+     blocks beside the live preview, with each block's settings on the block.
    - To decide: how someone adds a component that isn't listed, and the order the library lists
      components in.
 

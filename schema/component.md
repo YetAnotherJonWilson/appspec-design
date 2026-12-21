@@ -9,6 +9,8 @@ Written and accepted by the user 2026-12-21; not published yet. It writes down t
   the post card, reworded and without its like button, and an empty Slot, and a checklist with a search
   box.
 - **In an app's design:** `v0.md`, `savedComponents` and a component's `choices`.
+- **A check:** `node scripts/check-component-definition.mjs` tries the definition and the examples against
+  most of the rules below.
 
 Once it is published, options can be added but nothing can be removed, renamed or made required, and
 length limits can't be added or changed (https://atproto.com/specs/lexicon). So the definition requires
