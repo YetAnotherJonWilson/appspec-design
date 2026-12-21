@@ -1,0 +1,1651 @@
+{
+  "lexicon": 1,
+  "id": "place.starting.component",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "A component a person made in the starting.place wizard, for anyone to use in their own app. It is data only, drawn by the wizard's own building blocks; it never holds code.",
+      "record": {
+        "type": "object",
+        "required": [
+          "name",
+          "contents",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The component's name, in plain words."
+          },
+          "description": {
+            "type": "string",
+            "description": "What the component is for, in its author's words."
+          },
+          "listed": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the library lists this component. The record can be read either way."
+          },
+          "contents": {
+            "type": "ref",
+            "ref": "#contents",
+            "description": "What the component needs and what it draws."
+          },
+          "madeFrom": {
+            "type": "ref",
+            "ref": "#madeFrom",
+            "description": "The component this one began as a copy of."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "contents": {
+      "type": "object",
+      "description": "What a component needs and what it draws. Every group, input, block, piece of typed words and held copy has an id, unique within these contents. An id is letters, digits and hyphens. It stays the same when the thing is renamed, moved or changed, and is never given to something else, so choices made for one version still apply to the next.",
+      "required": [
+        "groups",
+        "blocks",
+        "outermost"
+      ],
+      "properties": {
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#group"
+          },
+          "description": "The records the component shows, one group of inputs for each."
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#stack",
+              "#row",
+              "#grid",
+              "#card",
+              "#list",
+              "#divider",
+              "#slot",
+              "#heading",
+              "#text",
+              "#badge",
+              "#date",
+              "#link",
+              "#notice",
+              "#picture",
+              "#avatar",
+              "#player",
+              "#form",
+              "#button",
+              "#toggle",
+              "#textField",
+              "#checkbox",
+              "#dropdown",
+              "#filePicker",
+              "#component",
+              "#builtIn"
+            ]
+          },
+          "description": "Every building block, in any order. A block that holds others names them by id."
+        },
+        "outermost": {
+          "type": "string",
+          "description": "The id of the block that holds all the others."
+        },
+        "copies": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#copy"
+          },
+          "description": "The components held inside this one, each saved here as a copy."
+        }
+      }
+    },
+    "madeFrom": {
+      "type": "object",
+      "description": "Credit to the component a copy was made from.",
+      "required": [
+        "original",
+        "name"
+      ],
+      "properties": {
+        "original": {
+          "type": "ref",
+          "ref": "com.atproto.repo.strongRef",
+          "description": "The original's address, which names its author, and the version copied."
+        },
+        "name": {
+          "type": "string",
+          "description": "The original's name when it was copied."
+        }
+      }
+    },
+    "copy": {
+      "type": "object",
+      "description": "A component held inside another.",
+      "required": [
+        "id",
+        "name",
+        "contents"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This copy's id."
+        },
+        "name": {
+          "type": "string",
+          "description": "The held component's name."
+        },
+        "source": {
+          "type": "ref",
+          "ref": "com.atproto.repo.strongRef",
+          "description": "The address and version this is an exact copy of. Left out once it has been edited here."
+        },
+        "madeFrom": {
+          "type": "ref",
+          "ref": "#madeFrom",
+          "description": "The component this one began as a copy of. Always present once it has been edited here."
+        },
+        "contents": {
+          "type": "ref",
+          "ref": "#contents",
+          "description": "The held component's contents."
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "description": "The inputs filled by one record, or by each of many records.",
+      "required": [
+        "id",
+        "name",
+        "many"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This group's id."
+        },
+        "name": {
+          "type": "string",
+          "description": "A plain name, such as Person or Posts."
+        },
+        "many": {
+          "type": "boolean",
+          "description": "Whether the group is many records, shown by a List, or one."
+        },
+        "main": {
+          "type": "boolean",
+          "default": false,
+          "description": "With several groups of one record, marks the one the app repeats the whole component for."
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#input"
+          },
+          "description": "What the component needs from each record."
+        },
+        "connection": {
+          "type": "ref",
+          "ref": "#connection",
+          "description": "How this group's records go with another group's. Every group has one except the main group, or the first when every group is many."
+        },
+        "madeFor": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#madeFor"
+          },
+          "description": "Record types the component was made for, whose fields are linked without asking."
+        }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "description": "How one group's records go with another's.",
+      "required": [
+        "group",
+        "how"
+      ],
+      "properties": {
+        "group": {
+          "type": "string",
+          "description": "The other group's id."
+        },
+        "how": {
+          "type": "string",
+          "knownValues": [
+            "linked",
+            "samePerson",
+            "notConnected"
+          ],
+          "description": "linked: records with a link between them. samePerson: records made by the same person. notConnected: all the app's records of that type."
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "description": "One thing the component needs from a record.",
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This input's id."
+        },
+        "name": {
+          "type": "string",
+          "description": "A plain name, such as Bio."
+        },
+        "kind": {
+          "type": "string",
+          "knownValues": [
+            "text",
+            "number",
+            "picture",
+            "file",
+            "date",
+            "webAddress",
+            "yesNo",
+            "choice",
+            "list"
+          ],
+          "description": "What the input holds."
+        },
+        "required": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether the app can't be generated until a field fills this input."
+        },
+        "entry": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#input"
+          },
+          "description": "For a list, what it needs from each entry. None of these is itself a list."
+        }
+      }
+    },
+    "madeFor": {
+      "type": "object",
+      "description": "A record type the component was made for, and which of its fields fill the inputs.",
+      "required": [
+        "recordType",
+        "fields"
+      ],
+      "properties": {
+        "recordType": {
+          "type": "string",
+          "format": "nsid",
+          "description": "The record type."
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#fieldLink"
+          },
+          "description": "The field that fills each input."
+        }
+      }
+    },
+    "fieldLink": {
+      "type": "object",
+      "description": "A field that fills an input.",
+      "required": [
+        "input",
+        "field"
+      ],
+      "properties": {
+        "input": {
+          "type": "string",
+          "description": "The input's id. For an input inside a list, field is the name inside the entry."
+        },
+        "field": {
+          "type": "string",
+          "description": "The field's name."
+        },
+        "checkedValue": {
+          "type": "string",
+          "description": "When a choice field fills a yes-or-no input, the value that means yes."
+        },
+        "uncheckedValue": {
+          "type": "string",
+          "description": "When a choice field fills a yes-or-no input, the value that means no."
+        }
+      }
+    },
+    "typed": {
+      "type": "object",
+      "description": "Words, or a link address, typed by the author. The person adding the component can change them.",
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The id of these words."
+        },
+        "text": {
+          "type": "string",
+          "description": "The words, or the address."
+        }
+      }
+    },
+    "fromInput": {
+      "type": "object",
+      "description": "The value of an input.",
+      "required": [
+        "input"
+      ],
+      "properties": {
+        "input": {
+          "type": "string",
+          "description": "The input's id."
+        }
+      }
+    },
+    "typeName": {
+      "type": "object",
+      "description": "The name of the record's type, such as Event.",
+      "required": [
+        "group"
+      ],
+      "properties": {
+        "group": {
+          "type": "string",
+          "description": "The id of the group the record belongs to."
+        }
+      }
+    },
+    "count": {
+      "type": "object",
+      "description": "How many records a group has.",
+      "required": [
+        "group"
+      ],
+      "properties": {
+        "group": {
+          "type": "string",
+          "description": "The id of a group of many."
+        }
+      }
+    },
+    "page": {
+      "type": "object",
+      "description": "A page of the app, picked by the person adding the component.",
+      "properties": {
+        "group": {
+          "type": "string",
+          "description": "The id of the group whose record the page opens with."
+        }
+      }
+    },
+    "inputIs": {
+      "type": "object",
+      "description": "A condition on an input.",
+      "required": [
+        "input",
+        "is"
+      ],
+      "properties": {
+        "input": {
+          "type": "string",
+          "description": "The input's id."
+        },
+        "is": {
+          "type": "string",
+          "knownValues": [
+            "filled",
+            "empty",
+            "yes",
+            "no"
+          ],
+          "description": "yes and no are for a yes-or-no input."
+        }
+      }
+    },
+    "groupHas": {
+      "type": "object",
+      "description": "A condition on a group of many.",
+      "required": [
+        "group",
+        "has"
+      ],
+      "properties": {
+        "group": {
+          "type": "string",
+          "description": "The group's id."
+        },
+        "has": {
+          "type": "string",
+          "knownValues": [
+            "records",
+            "none"
+          ],
+          "description": "Whether it has any records."
+        }
+      }
+    },
+    "stack": {
+      "type": "object",
+      "description": "Blocks from top to bottom.",
+      "required": [
+        "id",
+        "blocks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The ids of the blocks inside, in order."
+        },
+        "spacing": {
+          "type": "string",
+          "knownValues": [
+            "none",
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "medium",
+          "description": "Space between the blocks."
+        },
+        "align": {
+          "type": "string",
+          "knownValues": [
+            "left",
+            "center",
+            "right"
+          ],
+          "default": "left",
+          "description": "Where the blocks sit from side to side."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "description": "Blocks side by side.",
+      "required": [
+        "id",
+        "blocks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The ids of the blocks inside, in order."
+        },
+        "spacing": {
+          "type": "string",
+          "knownValues": [
+            "none",
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "medium",
+          "description": "Space between the blocks."
+        },
+        "align": {
+          "type": "string",
+          "knownValues": [
+            "left",
+            "center",
+            "right",
+            "apart"
+          ],
+          "default": "left",
+          "description": "Where the blocks sit along the row. apart pushes them to the two ends."
+        },
+        "wrap": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether blocks that don't fit move to a new line."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "description": "Blocks in a grid.",
+      "required": [
+        "id",
+        "blocks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The ids of the blocks inside, in order."
+        },
+        "cells": {
+          "type": "string",
+          "knownValues": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "medium",
+          "description": "The size of each cell."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "description": "A bordered box.",
+      "required": [
+        "id",
+        "blocks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The ids of the blocks inside, in order."
+        },
+        "spacing": {
+          "type": "string",
+          "knownValues": [
+            "none",
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "medium",
+          "description": "Space inside the border."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "list": {
+      "type": "object",
+      "description": "One row, drawn once for each record of a group of many, or for each entry of a list input. It names a group or an input, never both.",
+      "required": [
+        "id",
+        "blocks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "group": {
+          "type": "string",
+          "description": "The id of the group of many it repeats over."
+        },
+        "input": {
+          "type": "string",
+          "description": "The id of the list input it repeats over."
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The ids of the blocks in one row, in order."
+        },
+        "layout": {
+          "type": "string",
+          "knownValues": [
+            "stacked",
+            "sideBySide",
+            "grid"
+          ],
+          "default": "stacked",
+          "description": "How the rows are laid out."
+        },
+        "cells": {
+          "type": "string",
+          "knownValues": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "medium",
+          "description": "The size of each cell in a grid."
+        },
+        "spacing": {
+          "type": "string",
+          "knownValues": [
+            "none",
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "medium",
+          "description": "Space between the rows."
+        },
+        "lines": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether there are lines between the rows."
+        },
+        "emptyWords": {
+          "type": "ref",
+          "ref": "#typed",
+          "description": "What to show when there is nothing to repeat over."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "divider": {
+      "type": "object",
+      "description": "A line between blocks.",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "description": "A place for a component picked by the person adding this one.",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "name": {
+          "type": "string",
+          "description": "The Slot's name."
+        },
+        "purpose": {
+          "type": "string",
+          "description": "What it is for."
+        },
+        "several": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether it holds several components in order, or one."
+        },
+        "startsWith": {
+          "type": "string",
+          "description": "The id of the component or built-in block it starts with. That block sits in no other block."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "heading": {
+      "type": "object",
+      "description": "A heading.",
+      "required": [
+        "id",
+        "words"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
+          "description": "What it says."
+        },
+        "size": {
+          "type": "string",
+          "knownValues": [
+            "large",
+            "medium",
+            "small"
+          ],
+          "default": "medium",
+          "description": "Its size."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "description": "Plain text.",
+      "required": [
+        "id",
+        "words"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
+          "description": "What it says."
+        },
+        "look": {
+          "type": "string",
+          "knownValues": [
+            "normal",
+            "quieter",
+            "bold"
+          ],
+          "default": "normal",
+          "description": "How it looks."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "badge": {
+      "type": "object",
+      "description": "A small label.",
+      "required": [
+        "id",
+        "words"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
+          "description": "What it says."
+        },
+        "look": {
+          "type": "string",
+          "knownValues": [
+            "filled",
+            "pale",
+            "outlined"
+          ],
+          "default": "filled",
+          "description": "How it looks."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "date": {
+      "type": "object",
+      "description": "A date.",
+      "required": [
+        "id",
+        "input"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "input": {
+          "type": "string",
+          "description": "The id of a date input."
+        },
+        "format": {
+          "type": "string",
+          "knownValues": [
+            "date",
+            "dateAndTime",
+            "timeAgo"
+          ],
+          "default": "date",
+          "description": "timeAgo reads like 3 days ago."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "description": "Makes everything inside it a link.",
+      "required": [
+        "id",
+        "address",
+        "blocks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "address": {
+          "type": "union",
+          "refs": [
+            "#typed",
+            "#fromInput",
+            "#page"
+          ],
+          "description": "Where it goes: a typed address, a web-address or file input, or a page of the app."
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The ids of the blocks inside, in order."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "notice": {
+      "type": "object",
+      "description": "A highlighted message.",
+      "required": [
+        "id",
+        "words"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
+          "description": "What it says."
+        },
+        "look": {
+          "type": "string",
+          "knownValues": [
+            "info",
+            "error"
+          ],
+          "default": "info",
+          "description": "How it looks."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "picture": {
+      "type": "object",
+      "description": "A picture.",
+      "required": [
+        "id",
+        "input",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "input": {
+          "type": "string",
+          "description": "The id of a picture input."
+        },
+        "description": {
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
+          "description": "What the picture shows, for people who can't see it."
+        },
+        "shape": {
+          "type": "string",
+          "knownValues": [
+            "original",
+            "square",
+            "wide"
+          ],
+          "default": "original",
+          "description": "Its shape."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "avatar": {
+      "type": "object",
+      "description": "A round picture.",
+      "required": [
+        "id",
+        "input",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "input": {
+          "type": "string",
+          "description": "The id of a picture input."
+        },
+        "description": {
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
+          "description": "What the picture shows, for people who can't see it."
+        },
+        "size": {
+          "type": "string",
+          "knownValues": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "medium",
+          "description": "Its size."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "player": {
+      "type": "object",
+      "description": "Plays video or audio.",
+      "required": [
+        "id",
+        "input",
+        "plays"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "input": {
+          "type": "string",
+          "description": "The id of a web-address input."
+        },
+        "plays": {
+          "type": "string",
+          "knownValues": [
+            "video",
+            "audio"
+          ],
+          "description": "What it plays."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "description": "Fields and a Save button. The app does the saving.",
+      "required": [
+        "id",
+        "group",
+        "does",
+        "blocks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "group": {
+          "type": "string",
+          "description": "The id of the group whose record it saves."
+        },
+        "does": {
+          "type": "string",
+          "knownValues": [
+            "add",
+            "change"
+          ],
+          "description": "add: saves a new record. change: changes the one shown."
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The ids of the blocks inside, in order."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "button": {
+      "type": "object",
+      "description": "A button.",
+      "required": [
+        "id",
+        "words",
+        "does"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "words": {
+          "type": "ref",
+          "ref": "#typed",
+          "description": "What it says."
+        },
+        "does": {
+          "type": "string",
+          "knownValues": [
+            "save",
+            "delete",
+            "openPage"
+          ],
+          "description": "save: saves the Form around it. delete: deletes the record shown. openPage: opens a page of the app, picked by the person adding the component."
+        },
+        "group": {
+          "type": "string",
+          "description": "The id of the group whose record it deletes, or that the page opens with."
+        },
+        "look": {
+          "type": "string",
+          "knownValues": [
+            "main",
+            "secondary",
+            "outlined",
+            "plain",
+            "delete"
+          ],
+          "default": "main",
+          "description": "How it looks."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "toggle": {
+      "type": "object",
+      "description": "A button that is on or off. On adds the person's own record, such as a like, linked to the one shown; off deletes it.",
+      "required": [
+        "id",
+        "group",
+        "onWords",
+        "offWords"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "group": {
+          "type": "string",
+          "description": "The id of the group it adds a record to, which is linked to the record shown."
+        },
+        "onWords": {
+          "type": "ref",
+          "ref": "#typed",
+          "description": "What it says when on."
+        },
+        "offWords": {
+          "type": "ref",
+          "ref": "#typed",
+          "description": "What it says when off."
+        },
+        "look": {
+          "type": "string",
+          "knownValues": [
+            "main",
+            "secondary",
+            "outlined",
+            "plain"
+          ],
+          "default": "secondary",
+          "description": "How it looks."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "textField": {
+      "type": "object",
+      "description": "A box to type in, inside a Form.",
+      "required": [
+        "id",
+        "input",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "input": {
+          "type": "string",
+          "description": "The id of the input it fills."
+        },
+        "label": {
+          "type": "ref",
+          "ref": "#typed",
+          "description": "Its label."
+        },
+        "takes": {
+          "type": "string",
+          "knownValues": [
+            "oneLine",
+            "severalLines",
+            "number",
+            "date",
+            "webAddress"
+          ],
+          "default": "oneLine",
+          "description": "What can be typed."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "checkbox": {
+      "type": "object",
+      "description": "A checkbox. Outside a Form it saves as soon as it is changed.",
+      "required": [
+        "id",
+        "input",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "input": {
+          "type": "string",
+          "description": "The id of a yes-or-no input."
+        },
+        "label": {
+          "type": "ref",
+          "ref": "#typed",
+          "description": "Its label."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "dropdown": {
+      "type": "object",
+      "description": "A dropdown. Outside a Form it saves as soon as it is changed. Its choices come from the person's own record type.",
+      "required": [
+        "id",
+        "input",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "input": {
+          "type": "string",
+          "description": "The id of a choice input."
+        },
+        "label": {
+          "type": "ref",
+          "ref": "#typed",
+          "description": "Its label."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "filePicker": {
+      "type": "object",
+      "description": "A button that picks a file, inside a Form.",
+      "required": [
+        "id",
+        "input",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "input": {
+          "type": "string",
+          "description": "The id of a picture or file input."
+        },
+        "label": {
+          "type": "ref",
+          "ref": "#typed",
+          "description": "Its label."
+        },
+        "takes": {
+          "type": "string",
+          "knownValues": [
+            "pictures",
+            "anyFile"
+          ],
+          "default": "anyFile",
+          "description": "What can be picked."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "description": "Another component, held inside this one.",
+      "required": [
+        "id",
+        "copy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "copy": {
+          "type": "string",
+          "description": "The id of its copy, in copies."
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#match"
+          },
+          "description": "Which of this component's groups fills each of its groups."
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#match"
+          },
+          "description": "Which of this component's inputs fills each of its inputs."
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#slotFill"
+          },
+          "description": "The Slots of its own that this component's author filled. Any other is left to the person adding this component."
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "ref",
+            "ref": "#changedWords"
+          },
+          "description": "Words of the held component that this component's author changed. Its copy is not altered, so it still gets new versions."
+        },
+        "leftOut": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The ids of the held component's blocks that do something and that this component's author left out. An id inside a component it holds is written as a path, postCard/likeIt."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    },
+    "changedWords": {
+      "type": "object",
+      "description": "New words for typed words of a held component.",
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The id of the typed words in the held component, or a path to words in a component it holds, postCard/likeIt."
+        },
+        "text": {
+          "type": "string",
+          "description": "The new words, or address. Empty clears them."
+        }
+      }
+    },
+    "match": {
+      "type": "object",
+      "description": "Something in the held component, and what fills it.",
+      "required": [
+        "inner",
+        "outer"
+      ],
+      "properties": {
+        "inner": {
+          "type": "string",
+          "description": "The id in the held component."
+        },
+        "outer": {
+          "type": "string",
+          "description": "The id in this component."
+        }
+      }
+    },
+    "slotFill": {
+      "type": "object",
+      "description": "What an author put in a held component's Slot.",
+      "required": [
+        "slot",
+        "blocks"
+      ],
+      "properties": {
+        "slot": {
+          "type": "string",
+          "description": "The Slot's id in the held component."
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The ids of the component and built-in blocks put there, in order. They sit in no other block."
+        }
+      }
+    },
+    "builtIn": {
+      "type": "object",
+      "description": "One of the wizard's built-in components. Its settings name inputs; when the component is added to an app, each becomes the field that fills the input.",
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "This block's id."
+        },
+        "kind": {
+          "type": "string",
+          "knownValues": [
+            "list",
+            "detail",
+            "form",
+            "table",
+            "card",
+            "checklist",
+            "image",
+            "gallery",
+            "calendar",
+            "search",
+            "filter"
+          ],
+          "description": "Which built-in."
+        },
+        "group": {
+          "type": "string",
+          "description": "The id of the group it shows. Left out for a search box or filter."
+        },
+        "labelInput": {
+          "type": "string",
+          "description": "For a checklist or calendar: the text input shown for each record."
+        },
+        "checkedInput": {
+          "type": "string",
+          "description": "For a checklist: the yes-or-no input its checkbox sets."
+        },
+        "imageInput": {
+          "type": "string",
+          "description": "For an image or gallery: the picture input."
+        },
+        "captionInput": {
+          "type": "string",
+          "description": "For an image or gallery: the text input shown under the picture."
+        },
+        "dateInput": {
+          "type": "string",
+          "description": "For a calendar: the date input that puts each record on a day."
+        },
+        "narrows": {
+          "type": "string",
+          "description": "For a search box or filter: the id of the List it narrows."
+        },
+        "choiceInput": {
+          "type": "string",
+          "description": "For a filter: the choice input it narrows by."
+        },
+        "showWhen": {
+          "type": "union",
+          "refs": [
+            "#inputIs",
+            "#groupHas"
+          ],
+          "description": "Show this block, and everything inside it, only when this is true."
+        }
+      }
+    }
+  }
+}

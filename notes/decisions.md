@@ -373,6 +373,7 @@ The user may change any ruling at any time, with no justification needed.
 - 2026-12-21 (eleventh) — an app stays on the version of a component its owner chose: the wizard saves a copy with the app's design, marks a new version, and the owner takes it or leaves it; this moves reading the component's record from Generate (2026-12-18, third) to when it is added or updated (triage F20)
 - 2026-12-21 (twelfth) — the AppSpec stores a saved copy of each person's component an app uses, shared by every use of it, and the person's choices on each piece; this finishes the 11-item list for the component record (triage F20)
 - 2026-12-21 (thirteenth) — a Slot's starting component, once added, is the person's own choice: it has its own saved copy and its own new versions, and the outer component's new versions don't change it; it starts at the version the outer component's author chose (triage F20)
+- 2026-12-21 (fourteenth) — the component record's definition accepted; a button or link with no page picked stops Generate unless it is left out; an author can change the words of a component they hold, or leave out what it can do, and still be offered its new versions; leaving out a link keeps what is inside it (triage F20)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -13076,7 +13077,7 @@ any structural pieces that missing values, lists, and forms and actions need (it
 ### To apply
 
 - `notes/component-builder.md` (piece 2's list, "The building blocks") — done 2026-12-18.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: the generator builds these blocks — not started; it comes with
   piece 3.
 
@@ -13120,7 +13121,7 @@ the AppSpec keeps the links (item 11).
 ### To apply
 
 - `notes/component-builder.md` (piece 2's list, "What a component can show") — done 2026-12-20.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - The wizard's card that links inputs to fields — not started; it comes with piece 4.
 
 ## 2026-12-20 (second) — How a building block gets its values (triage F20)
@@ -13154,7 +13155,7 @@ types when adding the component (item 8).
 
 - `notes/component-builder.md` (piece 2's list, "How a building block gets its values", and the
   kinds of input in "What a component can show") — done 2026-12-20.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: the generator fills building blocks from inputs — not started; it
   comes with piece 3.
 
@@ -13198,7 +13199,7 @@ controls behave (item 6).
 ### To apply
 
 - `notes/component-builder.md` (piece 2's list, "When a value is empty") — done 2026-12-20.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: the generator hides empty building blocks and follows conditions — not
   started; it comes with piece 3.
 
@@ -13244,7 +13245,7 @@ Not settled by this ruling: the box that adds a new item, and what a click on a 
 - `notes/component-builder.md` (piece 2's list, "The building blocks", "What a component can show",
   "When a value is empty", "Lists") — done 2026-12-20.
 - `notes/big-picture.md` (the count of building blocks) — done 2026-12-20.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: the generator draws a List, and draws a component once per record — not
   started; it comes with piece 3.
 
@@ -13296,7 +13297,7 @@ The built-in checklist's Delete button, which deletes without asking, is not cha
 - `notes/component-builder.md` (piece 2's list, "The building blocks", "What a component can show",
   "How a building block gets its values", "Forms and actions") — done 2026-12-20.
 - `notes/big-picture.md` (the count of building blocks) — done 2026-12-20.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: the generator builds Forms and actions — not started; it comes with
   piece 3. The wizard's list of what a component can do comes with piece 4.
 
@@ -13339,7 +13340,7 @@ Not settled by this ruling:
 
 - `notes/component-builder.md` (piece 2's list, "What a component can show", "Lists", "Forms and
   actions") — done 2026-12-21.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: the generator draws a component with several types — not started; it
   comes with piece 3. The wizard's card that matches groups to types comes with piece 4.
 
@@ -13400,7 +13401,7 @@ Not settled by this ruling: whether a component held inside another one uses the
 
 - `notes/component-builder.md` (piece 2's list, "What a component can show", "How groups of inputs are
   connected") — done 2026-12-21.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: the generator finds and links connected records — not started; it comes
   with piece 3. The wizard's search for the link field comes with piece 4.
 
@@ -13440,7 +13441,7 @@ which types people have. "Show only when" can still vary the rows.
 
 - `notes/component-builder.md` (piece 2's list, "What a component can show", "How a building block gets
   its values", "When a value is empty", "Lists") — done 2026-12-21.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: the generator draws a List of several types — not started; it comes with
   piece 3. The wizard's card that matches a group to several types comes with piece 4.
 
@@ -13475,7 +13476,7 @@ This was the last of the three questions; item 7, a component inside another and
 
 - `notes/component-builder.md` (piece 2's list, "What a component can show", "How groups of inputs are
   connected", "Lists") — done 2026-12-21.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: the generator repeats a component for its main group — not started; it
   comes with piece 3.
 
@@ -13534,7 +13535,7 @@ AppSpec stores what is in a Slot (item 11).
 - `notes/component-builder.md` (piece 2's list, the plan's "Combining", "The building blocks", "When a
   value is empty", "A component inside another", "Rulings this touches") — done 2026-12-21.
 - `notes/big-picture.md` (the count of building blocks) — done 2026-12-21.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: the generator builds inner components and Slots — not started; it comes
   with piece 3. The wizard's card that fills a Slot comes with piece 4.
 
@@ -13585,7 +13586,7 @@ post card with a like button does.
   connected", "How a building block gets its values", "When a value is empty", "Forms and actions") —
   done 2026-12-21.
 - `notes/big-picture.md` (the count of building blocks) — done 2026-12-21.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: the generator builds Toggles and counts — not started; it comes with
   piece 3.
 
@@ -13608,8 +13609,8 @@ copy of the Profile card.
 ### To apply
 
 - `notes/component-builder.md` ("A component inside another") — done 2026-12-21.
-- The record type's published definition: a component's record can hold an edited inner component — not
-  started; it follows the rest of the list.
+- The record type's published definition: a component's record can hold an edited inner component —
+  written 2026-12-21, not published.
 - The builder's mockups and code — not started; they come with piece 6.
 
 ## 2026-12-21 (ninth) — What a person can change when adding a component (triage F20)
@@ -13651,7 +13652,7 @@ when the component is updated (item 10).
 
 - `notes/component-builder.md` (piece 2's list, "A component inside another", "What a person can change
   when adding a component") — done 2026-12-21.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: the generator uses the changed words — not started; it comes with piece 3.
   The wizard's card for changing them comes with piece 4.
 
@@ -13697,7 +13698,7 @@ Not settled by this ruling: what happens to a fixed inner component when its ori
 
 - `notes/component-builder.md` (the plan's "Library and search", piece 2's list, piece 6, "Name,
   description and listing") — done 2026-12-21.
-- The record type's published definition — not started; it follows the rest of the list.
+- The record type's published definition — written 2026-12-21, not published.
 - The builder's and library's mockups and code — not started; they come with piece 6.
 
 ## 2026-12-21 (eleventh) — Versions and updates of a component (triage F20)
@@ -13748,8 +13749,7 @@ Not settled by this ruling: how the AppSpec stores the copy and the person's cho
   "Versions and updates") — done 2026-12-21.
 - `notes/big-picture.md` — done 2026-12-21.
 - The record type's published definition: a way to tell which inputs and building blocks are the same from
-  one version to the next, so a person's choices can carry over — not started; it follows the rest of the
-  list.
+  one version to the next, so a person's choices can carry over — written 2026-12-21, not published.
 - `../appspec-wizard-deploy`: Generate builds from the saved copy — not started; it comes with piece 3.
   Saving the copy and offering a new version come with piece 4.
 
@@ -13796,8 +13796,7 @@ make one component look different on two pages of the same app.
 
 - `notes/component-builder.md` (piece 2's list, "What a component can show", "How the AppSpec stores a
   component", "Rulings this touches") — done 2026-12-21.
-- `schema/v0.md` (the new list, a piece's new parts and their validity rules) — not started; it is written
-  with the record type's definition.
+- `schema/v0.md` (the new list, a piece's new parts and their validity rules) — done 2026-12-21.
 - `notes/wizard-flow.md` (adding a person's component) — not started; it comes with piece 4, when the
   wizard first offers them.
 - `../appspec-wizard-deploy`: the types and the validator — not started; they come with piece 3.
@@ -13829,4 +13828,52 @@ Ben's newest, which Ana may never have seen in her card.
 ### To apply
 
 - `notes/component-builder.md` ("A component inside another", "Versions and updates") — done 2026-12-21.
-- The record type's published definition and `schema/v0.md` — not started; the next step.
+- The record type's published definition — written 2026-12-21, not published. `schema/v0.md` — done 2026-12-21.
+
+## 2026-12-21 (fourteenth) — The component record's definition accepted, with three rulings (triage F20)
+
+The definition of the `place.starting.component` record and the matching additions to the AppSpec were
+drafted (`schema/place.starting.component.json`, `schema/component.md`, `schema/v0.md`). The user reviewed
+the summary of the draft: how it worked out two details the earlier rulings left, the small choices it
+made, and two questions.
+
+The two details, accepted as drafted:
+- Telling what is the same from one version to the next: every input, building block and piece of typed
+  words has a permanent id. A person's choice carries over to a new version when its id is still there and
+  the choice still fits.
+- A built-in inside a component: its settings name the component's inputs instead of a person's fields.
+  When someone adds the component, each input's field takes its place.
+
+The small choices, accepted as drafted: they are listed in `schema/component.md`, "Smaller choices".
+
+A page nobody picked. A component can have a button or link that opens a page, and the person adding it
+picks the page. Ruled by the user, as proposed: if they haven't, Generate stops until they pick one or
+leave the button out. Why: otherwise an app could ship with a button that does nothing. This adds a second
+unfinished choice that stops Generate, beside a required input with no field (twelfth entry today).
+
+Changing a component held inside another. The question, asked with an example: Ana puts Ben's Post card
+inside her component. Can she change its words, or leave out its like button, and still be offered Ben's
+new versions? The draft said no: any change made it her own edited copy. Ruled by the user, as proposed:
+yes. Why: a person adding a component to an app can already do both and still get new versions. Any other
+change, such as adding a Picture, still makes it her own edited copy (eighth entry today).
+
+What follows from it, worked out while applying it and not ruled on separately:
+- Whoever adds Ana's component starts from her words and can change them again. An action she left out
+  isn't offered to them.
+- When Ben's Post card starts a Slot, Ana's changes come along as the person's starting choices.
+
+Leaving out a link. The first ruling raised a question: when each row of a List is wrapped in a Link that
+opens a page, and the person leaves the Link out, do the rows still show? Ruled by the user, as proposed:
+"Yes, still show it". What is inside a Link stays and is no longer a link. Why: otherwise leaving it out
+would empty the List. Leaving out a Form or another block still removes all of it.
+
+Not settled by this ruling: whether to publish the definition.
+
+### To apply
+
+- `schema/place.starting.component.json`, `schema/component.md`, `schema/component-examples/`,
+  `schema/v0.md` — done 2026-12-21.
+- `notes/component-builder.md` (piece 2's list, "Forms and actions", "A component inside another",
+  "Versions and updates", "How the AppSpec stores a component") — done 2026-12-21.
+- Publishing the definition — not started; it waits for the user's approval.
+- `../appspec-wizard-deploy`: Generate stops on an unpicked page — not started; it comes with piece 3.

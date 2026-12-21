@@ -1,0 +1,250 @@
+{
+  "$type": "place.starting.component",
+  "name": "Profile card",
+  "description": "A person and their posts.",
+  "listed": true,
+  "contents": {
+    "groups": [
+      {
+        "id": "person",
+        "name": "Person",
+        "many": false,
+        "inputs": [
+          { "id": "photo", "name": "Photo", "kind": "picture" },
+          { "id": "name", "name": "Name", "kind": "text", "required": true },
+          { "id": "bio", "name": "Bio", "kind": "text" }
+        ],
+        "madeFor": [
+          {
+            "recordType": "app.bsky.actor.profile",
+            "fields": [
+              { "input": "photo", "field": "avatar" },
+              { "input": "name", "field": "displayName" },
+              { "input": "bio", "field": "description" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "posts",
+        "name": "Posts",
+        "many": true,
+        "connection": { "group": "person", "how": "samePerson" },
+        "inputs": [
+          {
+            "id": "postBody",
+            "name": "Words",
+            "kind": "text",
+            "required": true
+          },
+          { "id": "postDate", "name": "Date", "kind": "date" }
+        ]
+      },
+      {
+        "id": "postLikes",
+        "name": "Likes",
+        "many": true,
+        "connection": { "group": "posts", "how": "linked" }
+      }
+    ],
+    "outermost": "box",
+    "blocks": [
+      {
+        "$type": "place.starting.component#card",
+        "id": "box",
+        "blocks": ["top", "about", "bioText", "extra", "postsList"]
+      },
+      {
+        "$type": "place.starting.component#row",
+        "id": "top",
+        "blocks": ["face", "who"]
+      },
+      {
+        "$type": "place.starting.component#avatar",
+        "id": "face",
+        "input": "photo",
+        "size": "large",
+        "description": [
+          {
+            "$type": "place.starting.component#typed",
+            "id": "photoOf",
+            "text": "Photo of "
+          },
+          {
+            "$type": "place.starting.component#fromInput",
+            "input": "name"
+          }
+        ]
+      },
+      {
+        "$type": "place.starting.component#heading",
+        "id": "who",
+        "words": [{"$type": "place.starting.component#fromInput", "input": "name"}]
+      },
+      {
+        "$type": "place.starting.component#heading",
+        "id": "about",
+        "size": "small",
+        "words": [
+          {
+            "$type": "place.starting.component#typed",
+            "id": "aboutWords",
+            "text": "About"
+          }
+        ],
+        "showWhen": {
+          "$type": "place.starting.component#inputIs",
+          "input": "bio",
+          "is": "filled"
+        }
+      },
+      {
+        "$type": "place.starting.component#text",
+        "id": "bioText",
+        "words": [{"$type": "place.starting.component#fromInput", "input": "bio"}]
+      },
+      {
+        "$type": "place.starting.component#slot",
+        "id": "extra",
+        "name": "Under the bio",
+        "purpose": "Anything else about this person, such as their links."
+      },
+      {
+        "$type": "place.starting.component#list",
+        "id": "postsList",
+        "group": "posts",
+        "blocks": ["postCard"],
+        "emptyWords": { "id": "noPosts", "text": "No posts yet." }
+      },
+      {
+        "$type": "place.starting.component#component",
+        "id": "postCard",
+        "copy": "benPostCard",
+        "groups": [
+          { "inner": "post", "outer": "posts" },
+          { "inner": "likes", "outer": "postLikes" }
+        ],
+        "inputs": [
+          { "inner": "body", "outer": "postBody" },
+          { "inner": "when", "outer": "postDate" }
+        ],
+        "words": [{ "id": "likesWord", "text": " hearts" }],
+        "leftOut": ["like"]
+      }
+    ],
+    "copies": [
+      {
+        "id": "benPostCard",
+        "name": "Post card",
+        "source": {
+          "uri": "at://did:plc:ben/place.starting.component/3lpostcard",
+          "cid": "bafyreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku"
+        },
+        "contents": {
+          "groups": [
+            {
+              "id": "post",
+              "name": "Post",
+              "many": false,
+              "inputs": [
+                {
+                  "id": "body",
+                  "name": "Words",
+                  "kind": "text",
+                  "required": true
+                },
+                {
+                  "id": "when",
+                  "name": "Date",
+                  "kind": "date"
+                }
+              ],
+              "madeFor": [
+                {
+                  "recordType": "app.bsky.feed.post",
+                  "fields": [
+                    {
+                      "input": "body",
+                      "field": "text"
+                    },
+                    {
+                      "input": "when",
+                      "field": "createdAt"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "likes",
+              "name": "Likes",
+              "many": true,
+              "connection": { "group": "post", "how": "linked" }
+            }
+          ],
+          "outermost": "box",
+          "blocks": [
+            {
+              "$type": "place.starting.component#card",
+              "id": "box",
+              "blocks": ["words", "foot"]
+            },
+            {
+              "$type": "place.starting.component#text",
+              "id": "words",
+              "words": [
+                {
+                  "$type": "place.starting.component#fromInput",
+                  "input": "body"
+                }
+              ]
+            },
+            {
+              "$type": "place.starting.component#row",
+              "id": "foot",
+              "align": "apart",
+              "blocks": ["date", "like", "likeCount"]
+            },
+            {
+              "$type": "place.starting.component#date",
+              "id": "date",
+              "input": "when",
+              "format": "timeAgo"
+            },
+            {
+              "$type": "place.starting.component#toggle",
+              "id": "like",
+              "group": "likes",
+              "onWords": { "id": "liked", "text": "Liked" },
+              "offWords": { "id": "likeIt", "text": "Like" },
+              "look": "plain"
+            },
+            {
+              "$type": "place.starting.component#badge",
+              "id": "likeCount",
+              "look": "pale",
+              "words": [
+                {
+                  "$type": "place.starting.component#count",
+                  "group": "likes"
+                },
+                {
+                  "$type": "place.starting.component#typed",
+                  "id": "likesWord",
+                  "text": " likes"
+                }
+              ],
+              "showWhen": {
+                "$type": "place.starting.component#groupHas",
+                "group": "likes",
+                "has": "records"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "createdAt": "2026-12-21T12:00:00.000Z",
+  "updatedAt": "2026-12-21T12:00:00.000Z"
+}

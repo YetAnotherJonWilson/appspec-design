@@ -11,10 +11,11 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 _Updated 2026-12-21._
 
-**Next action:** write the definition of the `place.starting.component` record type, which saves a
-component in a person's own account (F20's piece 2, priority 1), and the matching additions to
-`schema/v0.md`, for the user to review before anything is published. All 11 items of its list are ruled
-(`notes/component-builder.md`, "Building it"). Nothing blocks it.
+**Next action:** publish the `place.starting.component` record type, which saves a component in a
+person's own account (F20's piece 2, priority 1), once the user approves. Its definition is written and
+accepted (`schema/component.md`), as are the matching additions to `schema/v0.md`. Then comes piece 3,
+the starter set
+(`notes/component-builder.md`, "Building it").
 Nothing goes to the website's `main` until the full browser tests pass on `staging` (build-log entry 77).
 Proposed priorities awaiting the user: B8, B9, F16, F17, F19.
 F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).

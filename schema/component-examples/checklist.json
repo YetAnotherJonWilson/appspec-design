@@ -1,0 +1,108 @@
+{
+  "$type": "place.starting.component",
+  "name": "Checklist",
+  "contents": {
+    "groups": [
+      {
+        "id": "items",
+        "name": "Items",
+        "many": true,
+        "inputs": [
+          { "id": "item", "name": "Item", "kind": "text", "required": true },
+          {
+            "id": "done",
+            "name": "Done",
+            "kind": "yesNo",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "outermost": "all",
+    "blocks": [
+      {
+        "$type": "place.starting.component#stack",
+        "id": "all",
+        "blocks": ["title", "find", "rows", "addForm"]
+      },
+      {
+        "$type": "place.starting.component#heading",
+        "id": "title",
+        "words": [
+          {
+            "$type": "place.starting.component#typed",
+            "id": "titleWords",
+            "text": "To do"
+          }
+        ]
+      },
+      {
+        "$type": "place.starting.component#builtIn",
+        "id": "find",
+        "kind": "search",
+        "narrows": "rows"
+      },
+      {
+        "$type": "place.starting.component#list",
+        "id": "rows",
+        "group": "items",
+        "lines": true,
+        "spacing": "small",
+        "blocks": ["oneRow"],
+        "emptyWords": { "id": "nothing", "text": "Nothing to do." }
+      },
+      {
+        "$type": "place.starting.component#row",
+        "id": "oneRow",
+        "align": "apart",
+        "blocks": ["tick", "open", "remove"]
+      },
+      {
+        "$type": "place.starting.component#checkbox",
+        "id": "tick",
+        "input": "done",
+        "label": { "id": "tickLabel", "text": "Done" }
+      },
+      {
+        "$type": "place.starting.component#link",
+        "id": "open",
+        "address": { "$type": "place.starting.component#page", "group": "items" },
+        "blocks": ["itemText"]
+      },
+      {
+        "$type": "place.starting.component#text",
+        "id": "itemText",
+        "words": [{"$type": "place.starting.component#fromInput", "input": "item"}]
+      },
+      {
+        "$type": "place.starting.component#button",
+        "id": "remove",
+        "does": "delete",
+        "group": "items",
+        "look": "delete",
+        "words": { "id": "removeWords", "text": "Delete" }
+      },
+      {
+        "$type": "place.starting.component#form",
+        "id": "addForm",
+        "group": "items",
+        "does": "add",
+        "blocks": ["newItem", "save"]
+      },
+      {
+        "$type": "place.starting.component#textField",
+        "id": "newItem",
+        "input": "item",
+        "label": { "id": "newLabel", "text": "New item" }
+      },
+      {
+        "$type": "place.starting.component#button",
+        "id": "save",
+        "does": "save",
+        "words": { "id": "addWords", "text": "Add item" }
+      }
+    ]
+  },
+  "createdAt": "2026-12-21T12:00:00.000Z",
+  "updatedAt": "2026-12-21T12:00:00.000Z"
+}

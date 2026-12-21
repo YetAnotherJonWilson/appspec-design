@@ -232,10 +232,9 @@ them.
        Inlay component, and how it stores the component's settings and slot contents.
        Ruled 2026-12-21; see "How the AppSpec stores a component" below.
 
-   All 11 are ruled. Still to write: the record type's definition, then its publishing, and the
-   additions to the AppSpec in `schema/v0.md`.
-   - To work out in the definition: how to tell that an input or building block is the same one from one
-     version to the next, and how a built-in placed inside a component stores its settings.
+   All 11 are ruled. The record type's definition is written and accepted (2026-12-21):
+   `schema/place.starting.component.json`, explained in `schema/component.md`, with the additions to the
+   AppSpec in `schema/v0.md`. Still to do: publish it.
 
    Each answer is tested against two examples: a profile card, which only shows things, and a
    checklist, which has a list, a form and actions.
@@ -254,6 +253,7 @@ them.
    check and Generate.
    - To decide: what the card "How should … be shown?" shows when someone opens it again for a
      piece that already holds an Inlay component.
+   - To decide: which List a page's search box narrows, beside a component with several.
 5. **Themes.** The trials come first, answering where a theme comes from and where it is saved.
    Then the theme picker with its contrast check, and the AppSpec's optional theme field, in
    `schema/v0.md` and the code.
@@ -475,10 +475,11 @@ app does each; the component never does.
 - **Deleting always asks first,** except with a Toggle, in the app's own question, naming the record. A
   component may come from a stranger, whose "Next" button could delete.
 - **Opening a page:** a Button or a Link can do it. The person adding the component picks the page,
-  which opens with that record.
+  which opens with that record. Generate waits until they pick one or leave the button or link out.
 - **Whose records:** controls that change or delete are hidden on anyone else's record.
 - **When a component is added,** the wizard lists what it can do, and the person can leave any of it
   out. Where the app only shows information, forms, fields and delete buttons are left out.
+  - Leaving out a Link keeps what is inside it, which still shows but is no longer a link.
 - **A list inside a record:** in a Form, its List gets buttons to add and remove entries.
 
 A component can act on any type of record it shows, so a post card can hold its own like button. Each
@@ -496,6 +497,8 @@ There are two ways for a component to hold another.
   - Whoever adds the outer component can change the inner one's words, as in "What a person can change
     when adding a component". To change anything else about it, a person makes their own copy of the
     outer component and edits that.
+  - The author can change the inner one's words and leave out what it can do, and still be offered its
+    new versions. Any other change makes it the author's own edited copy, with no new versions.
     The edited inner one is kept inside that copy, not saved as a separate component: one new component
     is saved, and neither original changes.
 - **A Slot:** for when the author wants the person using the component to choose what goes there.
@@ -577,7 +580,7 @@ An account keeps only the latest version of a record, so staying on a version me
   changes at its next update. The old version isn't kept, so there is no going back to it.
 - **A component fixed inside another:** the outer component holds its own copy of the inner one. Its
   author decides when to take a new version, and app owners get it as part of the outer component's next
-  version.
+  version. The words the author changed and the actions they left out carry over.
 - **A Slot's starting component:** once the outer component is added, it is a piece of the person's app
   like any other, with its own saved copy and its own "New version" mark. A new version of the outer
   component doesn't change it, even if its author now starts the Slot with something else.
@@ -607,26 +610,13 @@ How it works:
   Slot lists which pieces it holds.
 - **Used twice in one app:** both pieces share one saved copy but have their own choices, so taking a new
   version updates both. The wizard shows both before the person decides.
-- **Unfinished choices:** a required input with no field stops Generate, as unfinished pieces do today. An
-  optional one doesn't.
+- **Unfinished choices:** a required input with no field stops Generate, as unfinished pieces do today. So
+  does a button or link that opens a page when no page is picked and it isn't left out. An optional input
+  with no field doesn't.
 - **Existing apps:** AppSpecs already saved stay valid.
 
-An example, a checklist's piece, with made-up names; the real ones come with `schema/v0.md`:
-
-```json
-{
-  "id": "c3",
-  "name": "Groceries",
-  "savedComponent": "sc1",
-  "choices": {
-    "groups": { "items": [{ "dataTypeId": "dt1", "fields": { "text": "title", "done": "bought" } }] },
-    "words": { "heading": "Groceries", "addButton": "Add food" },
-    "pages": { "row": "v2" }
-  }
-}
-```
-
-A profile card has two groups, "Person" and "Posts", and lists a piece for its Slot if one is filled.
+`schema/component.md` shows a checklist's piece written out. A profile card has two groups, "Person" and
+"Posts", and lists a piece for its Slot if one is filled.
 
 ### Rulings this touches
 
