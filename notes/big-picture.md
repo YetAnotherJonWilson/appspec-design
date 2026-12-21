@@ -228,8 +228,8 @@ nodes. A component's rendering is derived from its realization, never stored.
   component's self-declared shape (DQ-49); no third register. For triage F20 (2026-12-17): the
   primitives use Basecoat and design tokens; people's components are data in our own record
   type, with no Inlay; the builder lives in the wizard; the library's index on HappyView. A built app
-  gets a copy of each component at Generate, and a component is made of 21 fixed building blocks
-  (2026-12-18, List and Form added 2026-12-20).
+  gets a copy of each component at Generate, and a component is made of 23 fixed building blocks
+  (2026-12-18, List and Form added 2026-12-20, Slot and Toggle 2026-12-21).
 - **Built:** the realization template (T12); composite-definition fetching is stubbed.
 - **Open:** a uniform component interface description so any source's component can be checked
   for pattern fit and data fit at adoption and fed mechanically at generation (C5); a

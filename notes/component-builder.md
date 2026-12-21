@@ -150,8 +150,8 @@ They confirm the shape proposed below.
    network, with a preview of each drawn with our building blocks. It would be built on the
    service being set up for F6 (self-hosted HappyView, `notes/happyview.md`), if that service can
    index these records.
-6. **Combining:** a component holds other components in named slots, our own components only
-   (D6, ruled 2026-12-17).
+6. **Combining:** a component holds other components, fixed in place or in named slots (ruled
+   2026-12-21), our own components only (D6, ruled 2026-12-17).
 7. **The builder lives in the wizard.** Its preview runs the built-app code inside a frame, so the
    wizard's own screens don't change how they are built.
 8. **Theming:** a theme picker for built apps, offering only themes that pass a contrast check,
@@ -208,8 +208,9 @@ them.
    1. **Building blocks:** which ones a component can use, the options each has, and how they nest.
       Ruled 2026-12-18; see "The building blocks" below.
    2. **Record type:** which type or types of record a component can show, and what happens when a
-      person's own type has similar fields under different names. Ruled 2026-12-20; see "What a
-      component can show" below.
+      person's own type has similar fields under different names. Ruled 2026-12-20; several types
+      allowed 2026-12-21; see "What a component can show" and "How groups of inputs are connected"
+      below.
    3. **Values from records:** how a block takes its text, picture, date or link from a field.
       Ruled 2026-12-20; see "How a building block gets its values" below.
    4. **Missing values:** what shows when a field is empty, and whether a block can be hidden then.
@@ -220,6 +221,7 @@ them.
       component never does these itself (roadmap C5, 2026-09-17).
       Ruled 2026-12-20; see "Forms and actions" below.
    7. **Slots:** how a component marks a place for another component, and what can go there.
+      Ruled 2026-12-21; see "A component inside another" below.
    8. **Settings:** what a person can change when they add the component to their app, such as a
       heading's words.
    9. **Name and description:** what the library needs to list and search for components.
@@ -253,6 +255,11 @@ them.
      a frame, saving writes the record to the person's own account, and slots are filled with
      other components. The wizard then offers a person their own components beside the starter
      set.
+   - A person can also start from an existing component, their own or someone else's: open it, add,
+     change or remove building blocks, and save the result to their own account as a new component.
+     The original doesn't change (ruled 2026-12-21).
+     - To decide: whether the copy names the original and its author, as "Make my own copy" does for
+       whole apps (`builder/ui-spec.md` § 7 item 11). It comes with item 9 of piece 2's list.
    - The library waits for F6's self-hosted HappyView. It indexes `place.starting.component`
      records from across the network and shows a preview of each, drawn with our building blocks.
      The wizard searches it in place of the starter set's fixed list.
@@ -261,10 +268,10 @@ Pieces 1 and 2 don't depend on each other. Piece 3 needs both; piece 4 needs pie
 piece 1. The builder needs pieces 1 and 2; the library needs the builder and F6. Zag.js comes in
 only when a piece needs something Basecoat lacks.
 
-### The building blocks (ruled 2026-12-18; List and Form added 2026-12-20)
+### The building blocks (ruled 2026-12-18; List and Form added 2026-12-20, Slot and Toggle 2026-12-21)
 
-The 21 blocks a person's component is made of. Every option is a fixed choice, except the words a
-List shows when it is empty.
+The 23 blocks a person's component is made of. Every option is a fixed choice, except the words a
+List shows when it is empty, a Slot's name and what it is for, and a Toggle's words.
 
 | Group    | Block                          | Options                                              |
 | -------- | ------------------------------ | ---------------------------------------------------- |
@@ -274,6 +281,7 @@ List shows when it is empty.
 |          | Card (a bordered box)          | spacing inside                                       |
 |          | List (one row, repeated)       | layout, spacing, lines between rows, words when empty |
 |          | Divider                        | none                                                 |
+|          | Slot (a place for a component) | name, what it is for, one or several, a starting component |
 | Text     | Heading                        | large, medium, small                                 |
 |          | Text                           | normal, quieter, bold                                |
 |          | Badge (a small label)          | filled, pale, outlined                               |
@@ -285,6 +293,7 @@ List shows when it is empty.
 |          | Player                         | video, audio                                         |
 | Controls | Form                           | adds a new record, or changes the one shown          |
 |          | Button                         | main, secondary, outlined, plain, delete             |
+|          | Toggle (a button, on or off)   | words for on and for off, the same looks as a Button except delete |
 |          | Text field                     | one line, several lines, number, date, web address   |
 |          | Checkbox                       | none                                                 |
 |          | Dropdown                       | none                                                 |
@@ -293,6 +302,8 @@ List shows when it is empty.
 How they nest:
 - A component has one outermost block.
 - Stack, Row, Grid, Card, List, Form and Link can hold other blocks. The rest can't.
+- A whole component can go wherever a block can, except inside a Link or a Form. So can a Slot. See
+  "A component inside another".
 - Outside a Form, the only fields allowed are a Checkbox and a Dropdown.
 - A Link can't contain another Link or a control, because clicks and screen readers can't tell them
   apart.
@@ -300,42 +311,68 @@ How they nest:
 
 Left out: tabs, tables, pop-ups and menus, which can be added later without affecting apps already
 built; loading messages, which the app shows, since it fetches the records; and the calendar,
-search box and filter, which stay whole built-in components. Whether a built-in can sit inside a
-person's component is a question for slots (item 7).
+search box and filter, which stay whole built-in components and can sit inside a person's
+component.
 
-### What a component can show (ruled 2026-12-20)
+### What a component can show (ruled 2026-12-20; several types allowed 2026-12-21)
 
 - A component lists the inputs it needs, each with a plain name and a kind: text, number, picture,
   file, date, web address, yes-or-no, a choice, or a list. An input can be optional. Its building
   blocks read the inputs, never a field name.
-- When a person adds it to their app, each input is linked to a field of their record type. The
-  wizard fills in a link when only one field fits and says so in a line; it asks only when there is
-  a real choice. The built-in checklist, picture and calendar settings already work this way.
+- A component can show several types of record. Its inputs are grouped by record, each group with a
+  plain name, such as "Person" and "Posts".
+- The component's author marks each group as one record or many. A group of many is shown by a List.
+- When a person adds it to their app, each group is matched to one of their record types, or to several
+  (see "Lists"), and each of its inputs is linked to a field of each type. The wizard fills in a link
+  when only one field fits and says so in a line; it asks only when there is a real choice. The
+  built-in checklist, picture and calendar settings already work this way.
 - A component may list the record types it was made for. For those the wizard links the fields
   without asking, and the library can list such components first.
-- A component shows one record type at a time. A second one, such as a post's author, goes in a
-  slot (item 7).
 
-The examples: a profile card needs a picture, a name and an optional bio; a checklist needs row
-text and a checkbox, filled by a yes-or-no field or a choice field with two values.
+The examples: a profile card needs a picture, a name and an optional bio, and can show the person's
+posts as a second group; a checklist needs row text and a checkbox, filled by a yes-or-no field or a
+choice field with two values.
 
 Still open: how the AppSpec keeps the links (item 11).
 
-### How a building block gets its values (ruled 2026-12-20)
+### How groups of inputs are connected (ruled 2026-12-21)
+
+For each group except the main one (see "Lists"), the component's author picks another group and how the
+two are connected. When every group is of many, the first is the exception.
+
+| Connection              | Example                                                      | What the group shows                |
+| ----------------------- | ------------------------------------------------------------ | ----------------------------------- |
+| linked                  | a post and its comments; a recipe and its cookbook           | the records with a link between them |
+| made by the same person | a post and its author's profile; a profile and their posts   | that person's records               |
+| not connected           | a profile beside a list of news                              | the app's records of that type      |
+
+- **Which way a link goes:** the author doesn't say, since a comment may link to its post, or a post may
+  list its comments. The wizard finds the link field when the component is added, and asks only when
+  there is more than one. With none, it says the type doesn't fit the group.
+- **How many:** a group of many shows every match; a group of one shows the first.
+- **Lists inside Lists:** a List of one group can sit in the row of another's, and shows the records
+  connected to that row's record, such as each post's comments.
+- **Adding a linked record:** when a Form adds one, the app fills in the link. When the link is kept on
+  the other record, the app updates that record, which only works when it is the person's own.
+- A component shows only records the app can read. Those from anyone on the network wait for F6.
+
+### How a building block gets its values (ruled 2026-12-20; a type's name and counts added 2026-12-21)
 
 Each value a building block shows comes from words typed into the component or from one of the
-component's inputs.
+component's inputs. Words can also include the name of the record's type, such as "Event", or how many
+records a group of many has, such as "12 likes".
 
 | Where                                   | What can fill it                                     |
 | --------------------------------------- | ---------------------------------------------------- |
-| Words of a Heading, Text, Badge, Notice | typed words, a text, number or choice input, or a mix |
+| Words of a Heading, Text, Badge, Notice | typed words, a text, number or choice input, the type's name, a count, or a mix |
 | Date                                    | a date input (a date field or the created time)      |
 | Link's address                          | a web-address or file input, a typed address, or a page of the app |
 | Picture or Avatar                       | a picture input                                      |
 | Description of a Picture or Avatar      | words, as in the first row                           |
 | Player's address                        | a web-address input                                  |
 
-- A mix is typed words and inputs in a row, such as "By " followed by the name.
+- A count covers only records the app can read. Those from anyone on the network wait for F6.
+- A mix is any of these in a row, such as "By " followed by the name.
 - A choice shows its value as stored.
 - A yes-or-no input shows nothing by itself; it is for checkboxes (item 6) and hiding a building
   block (item 4).
@@ -356,34 +393,58 @@ yes-or-no counts as no.
 | Link with no usable address             | its contents show, not as a link                     |
 | Stack, Row, Grid, Card                  | hidden when everything inside is; a Divider alone doesn't keep it showing |
 | List                                    | the words for an empty List; see "Lists"            |
+| Slot                                    | nothing shows                                        |
 | A field in a Form                       | shown, so it can be filled in                        |
+| A Checkbox or Dropdown outside a Form   | hidden on rows whose type has nothing linked to it   |
 
 Any building block can also have one condition set by the component's author, "show only when":
 - an input has a value, or is empty
 - a yes-or-no input is yes, or is no
+- a group has any records, or has none (ruled 2026-12-21), so a count or a "Comments" heading can go at
+  zero
 
 On a Stack, Row, Grid, Card or List, the condition covers everything inside. There are no conditions
 on a choice's value, since each person's type has its own choices.
 
-### Lists (ruled 2026-12-20)
+### Lists (ruled 2026-12-20; one per group, mixed types, and one record or many, 2026-12-21)
 
 A List holds one row's building blocks and draws them once for each record, or for each entry of a
 list inside one record, such as a recipe's ingredients.
 
 - Its layout is stacked, side by side, or a grid with small, medium or large cells.
-- **A List of records:** a component can have one.
-  - Building blocks inside it read the inputs from their own row's record. Those outside it are drawn
-    once and can't read a record's inputs.
+- **A List of records:** each group of many has one.
+  - Building blocks inside it read that group's inputs from their own row's record. Those outside it
+    are drawn once and can't read that group's inputs.
   - The app picks, orders and narrows the records; the component only draws them.
   - With no records, it shows the author's words, or "Nothing here yet."; what is outside it still
     shows. When a search or filter finds nothing, it says "No matches."
+- **Several types in one List:** whoever adds the component can match one group to several of their
+  types, such as events, deadlines and to-dos. The component's author does nothing extra.
+  - Every row uses the same design. What a type has nothing for is hidden on its rows, so only to-dos
+    show a checkbox. An Avatar keeps its gray circle, as in "When a value is empty".
+  - The app sorts by an input that is linked for every type, such as the date.
+  - If the group is connected to another, each type needs its own link, which the wizard finds.
+  - A Form that adds a record adds one type, picked by whoever adds the component. Changing or deleting
+    acts on the row's own record. The page a row opens is picked for each type.
 - **A list inside a record:** a list input names what it needs from each entry, such as an
   ingredient's name and amount. Its List can sit inside a List of records. Empty, it is hidden,
   unless the author typed words for that.
-- **A component with no List of records:** where the app shows several records, the whole component is
-  drawn once for each. The person adding it picks stacked or a grid.
+- **Repeating the whole component:** the app does it, outside the component, which receives one record
+  for each group of one.
+  - Where the app shows several records, it draws the component once for each record of the main group.
+    The person adding it picks stacked or a grid.
+  - The main group is the only group of one, or, when there are several, the one the author marks.
+  - A main group matched to several types gives one for each record of any of them, sorted as in a mixed
+    List.
+  - A component with only groups of many is drawn once.
 
-### Forms and actions (ruled 2026-12-20)
+| Component    | Groups                       | On a page with several records                  |
+| ------------ | ---------------------------- | ----------------------------------------------- |
+| Profile card | one person, many posts       | one card per person, each with that person's posts |
+| Post card    | one post (main), one author  | one card per post, each with its author         |
+| Checklist    | many items                   | one checklist, its List showing every item      |
+
+### Forms and actions (ruled 2026-12-20; several types allowed 2026-12-21)
 
 A component can ask the app for four things: add a record, change one, delete one, or open a page. The
 app does each; the component never does.
@@ -396,8 +457,14 @@ app does each; the component never does.
 - **Outside a Form:** a Checkbox or Dropdown saves as soon as it is changed. If saving fails, it goes
   back and says why.
 - **Button:** saves its Form, deletes the record shown, or opens a page.
-- **Deleting always asks first,** in the app's own question, naming the record. A component may come
-  from a stranger, whose "Next" button could delete.
+- **Toggle:** a button that is on or off, for likes, bookmarks and "I'm going" (ruled 2026-12-21).
+  - Pressing it on adds the person's own record, linked to the one shown. Pressing it off deletes
+    theirs, and never touches anyone else's. It is on when they have one.
+  - It works only with types that hold nothing but the link and the date, so pressing it again restores
+    everything. For any other type, the wizard says it doesn't fit.
+  - It doesn't cover a Bluesky follow, which names a person's account rather than linking to a record.
+- **Deleting always asks first,** except with a Toggle, in the app's own question, naming the record. A
+  component may come from a stranger, whose "Next" button could delete.
 - **Opening a page:** a Button or a Link can do it. The person adding the component picks the page,
   which opens with that record.
 - **Whose records:** controls that change or delete are hidden on anyone else's record.
@@ -405,8 +472,36 @@ app does each; the component never does.
   out. Where the app only shows information, forms, fields and delete buttons are left out.
 - **A list inside a record:** in a Form, its List gets buttons to add and remove entries.
 
-A component acts on one type of record. A second type, such as a like on a post, is a component of its
-own in a slot (item 7).
+A component can act on any type of record it shows, so a post card can hold its own like button. Each
+Form saves one type of record.
+
+### A component inside another (ruled 2026-12-21)
+
+There are two ways for a component to hold another.
+
+- **Fixed in place:** the author puts a whole component inside theirs, such as a Post card in each row
+  of a profile card's posts List.
+  - The author matches each of its groups of inputs to one of their own, or adds it as a new group.
+    Whoever adds the outer component sees one set of groups to match.
+  - To change the inner one, a person makes their own copy of the outer component and edits that.
+- **A Slot:** for when the author wants the person using the component to choose what goes there.
+  - The author names it, says what it is for, and chooses whether it holds one component or several in
+    order. It starts empty, or with a component the person can swap or remove.
+  - The person matches the chosen component's groups to their types. A group whose type is the same as
+    the record around the Slot gets that record. Any other uses the connections in "How groups of
+    inputs are connected"; the wizard asks only when more than one fits.
+  - An empty Slot shows nothing and doesn't block Generate.
+
+For both:
+- They hold anyone's component or a built-in, but not the page menu or an Inlay component.
+- Inside a List, they are drawn once per row.
+- A fixed search box or filter narrows one of the outer component's Lists, chosen by its author.
+- The wizard's list of what a component can do includes what its inner components can do.
+- An inner component can have Slots. The outer author fills them or leaves them for the person.
+- A component can't contain itself, directly or through another.
+
+The examples: a profile card with a fixed Post card in each row and an empty Slot under the bio; a
+checklist with a fixed search box above its List.
 
 ### Rulings this touches
 
@@ -417,7 +512,8 @@ own in a slot (item 7).
   `inlayComponentRef`". Replaced for people's components by `place.starting.component`
   (2026-12-17).
 - **DQ-49** (2026-07-04): building components "belongs to Inlay tools". Replaced by D4
-  (2026-12-17).
+  (2026-12-17). Its rule that a slot's author can limit what goes in it isn't used for our own
+  components, whose author only describes it (2026-12-21).
 - **daisyUI for built apps** (approved 2026-12-03, build-log entry 61): replaced by D1
   (2026-12-17).
 - **The component contract in roadmap C5** (2026-09-17): a component "receives records; it never

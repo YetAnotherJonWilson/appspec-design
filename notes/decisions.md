@@ -360,6 +360,13 @@ The user may change any ruling at any time, with no justification needed.
 - 2026-12-20 (third) — a building block with an empty value is hidden, except an Avatar, which shows a gray circle; any building block can have one condition, "show only when" an input has a value, is empty, is yes or is no (triage F20)
 - 2026-12-20 (fourth) — List is the 20th building block: it draws its contents once per record, or once per entry of a list inside a record; list joins the kinds of input; a component with no List of records is drawn whole once per record where the app shows several (triage F20)
 - 2026-12-20 (fifth) — a component asks the app to add, change or delete a record or open a page, and never does it itself; Form is the 21st building block; a component's delete always asks first, in the app's own words; file joins the kinds of input (triage F20)
+- 2026-12-21 — a person's component can show and act on several types of record: its inputs are grouped by record, each group matched to one type and able to have its own List; this drops the one-type limit of 2026-12-20 (triage F20)
+- 2026-12-21 (second) — a person can make a new component by opening an existing one, changing its building blocks, and saving the result to their own account; planned with the builder, F20's piece 6 (triage F20)
+- 2026-12-21 (third) — a component's author says how each group of inputs is connected to another: linked, made by the same person, or not connected; the wizard finds the link field, whichever record holds it (triage F20)
+- 2026-12-21 (fourth) — one List can mix several types of record: whoever adds the component matches one group of inputs to several types; every row uses the same design; words can include the type's name (triage F20)
+- 2026-12-21 (fifth) — a component's author marks each group of inputs as one record or many; the app draws the component once for each record of its main group, the only group of one or the one the author marks (triage F20)
+- 2026-12-21 (sixth) — a component can hold another one, fixed in place by its author or in a Slot, the 22nd building block, filled by the person using it; both can hold a built-in; a component can't contain itself (triage F20)
+- 2026-12-21 (seventh) — Toggle is the 23rd building block, an on-or-off button that adds or deletes the person's own linked record without asking, only for types holding nothing but the link and the date; words can include a count of a group's records; every group but the main one is connected to another (triage F20)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -13286,3 +13293,292 @@ The built-in checklist's Delete button, which deletes without asking, is not cha
 - The record type's published definition — not started; it follows the rest of the list.
 - `../appspec-wizard-deploy`: the generator builds Forms and actions — not started; it comes with
   piece 3. The wizard's list of what a component can do comes with piece 4.
+
+## 2026-12-21 — A component can show several types of record (triage F20)
+
+While item 7 of piece 2's list was being discussed (`notes/component-builder.md`, "Building it"), the
+user asked whether the limit of one record type per component, ruled 2026-12-20 with item 2, had a good
+reason behind it. It had none on record: it was one line of a larger proposal, and neither the ruling
+nor the conversation explained it.
+
+Ruled by the user: a component can show several types of record.
+- Its inputs are grouped by record, each group with a plain name, such as "Person" and "Posts".
+- Whoever adds the component matches each group to one of their record types. Linking inputs to fields
+  then works within a group, as ruled 2026-12-20.
+- Each group can have its own List of records.
+- A component can act on any type it shows. Each Form saves one type.
+
+This changes three rulings of 2026-12-20: one record type at a time (first entry), one List of records
+in a component (fourth entry), and a second type's actions, such as liking a post, needing a component
+of its own in a slot (fifth entry).
+
+Why:
+- The AppSpec already allows it. A calendar can merge several types (2026-06-14, DQ-31), and one
+  gathered read can return several (2026-09-04, DQ-69).
+- A profile card can show the person's posts without a second component inside it.
+
+The cost: more to match when a component is added.
+
+The two examples: a profile card has a "Person" group and can have a "Posts" group with its own List. A
+checklist still needs one group.
+
+Not settled by this ruling:
+- how a component says which records of one group go with a record of another, such as only this
+  person's posts
+- one List that mixes several types
+- where the app shows several records, which group the whole component is repeated for
+- item 7: a component inside another, and slots
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "What a component can show", "Lists", "Forms and
+  actions") — done 2026-12-21.
+- The record type's published definition — not started; it follows the rest of the list.
+- `../appspec-wizard-deploy`: the generator draws a component with several types — not started; it
+  comes with piece 3. The wizard's card that matches groups to types comes with piece 4.
+
+## 2026-12-21 (second) — Making a new component from an existing one (triage F20)
+
+The user expected people to make a new component by opening an existing one, and the plan did not say
+so. A search of the repo found related ideas but no plan for this: the save-for-reuse library, not yet
+designed (`schema/v0.md`, "Terminology"; `notes/roadmap.md` § E), and "Make my own copy", for whole
+apps (`builder/ui-spec.md` § 7 item 11).
+
+Ruled by the user: it joins the builder, piece 6 of F20 (`notes/component-builder.md`, "Building it").
+A person opens an existing component, their own or someone else's, adds, changes or removes building
+blocks, and saves the result to their own account as a new component. The original doesn't change.
+
+Not settled by this ruling: whether the copy names the original and its author (item 9 of piece 2's
+list, name and description).
+
+### To apply
+
+- `notes/component-builder.md` (piece 6) — done 2026-12-21.
+- The builder's mockups and code — not started; they come with piece 6.
+
+## 2026-12-21 (third) — How a component's groups of inputs are connected (triage F20)
+
+The first question left open by today's first ruling: how a component says which records of one group go
+with a record of another, such as only this person's posts.
+
+Ruled by the user, as proposed. For each group after the first, the component's author picks another
+group and one of three connections:
+- linked, such as a post and its comments, or a recipe and its cookbook: the records with a link
+  between them
+- made by the same person, such as a post and its author's profile, or a profile and that person's
+  posts: that person's records
+- not connected, such as a profile beside a list of news: the app's records of that type
+
+With it:
+- The author doesn't say which record holds the link. The wizard finds the link field when the
+  component is added, and asks only when there is more than one. With none, it says the type doesn't fit
+  the group.
+- A group with a List shows every match; one without shows the first.
+- A List of one group can sit in the row of another's, and shows the records connected to that row's
+  record, such as each post's comments.
+- When a Form adds a linked record, the app fills in the link. When the link is kept on the other
+  record, the app updates that record, which only works when it is the person's own.
+- A component shows only records the app can read. Those from anyone on the network wait for triage F6.
+
+Why: the author knows what the connection means, but not the types of the person adding the component.
+The wizard can see those types, so it finds the field, as it does when it links inputs (2026-12-20,
+first entry).
+
+The two examples: a profile card's "Posts" group is made by the same person as its "Person" group. A
+checklist has one group, so it has nothing to set.
+
+Not settled by this ruling: whether a component held inside another one uses the same three connections
+(item 7).
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "What a component can show", "How groups of inputs are
+  connected") — done 2026-12-21.
+- The record type's published definition — not started; it follows the rest of the list.
+- `../appspec-wizard-deploy`: the generator finds and links connected records — not started; it comes
+  with piece 3. The wizard's search for the link field comes with piece 4.
+
+## 2026-12-21 (fourth) — One List can mix several types of record (triage F20)
+
+The second question left open by today's first ruling: whether one List can show several types together,
+such as a calendar's events, deadlines and to-dos in date order.
+
+Ruled by the user, as proposed: yes. Whoever adds the component can match one group of inputs to several
+of their types.
+- The wizard links the group's inputs for each type.
+- Every row uses the same design. What a type has nothing for is hidden on its rows, so only to-dos show
+  a checkbox. An Avatar keeps its gray circle, as ruled 2026-12-20 (third entry).
+- The app sorts by an input that is linked for every type, such as the date.
+- A building block's words can include the type's name, so a Badge can say "Event" or "To-do".
+- If the group is connected to another, each type needs its own link, which the wizard finds.
+- A Form that adds a record adds one type, picked by whoever adds the component. Changing or deleting
+  acts on the row's own record. The page a row opens is picked for each type.
+
+This changes two earlier rulings: a group is matched to one type or several (first entry today), and
+words can include the type's name (2026-12-20, second entry).
+
+Why:
+- The component's author has nothing extra to do: any component with a List can show mixed types.
+- The AppSpec already allows a mixed list for the built-ins (2026-06-14, DQ-31; 2026-09-04, DQ-69), with
+  the same condition, that every type has the field it is sorted by.
+
+The cost: more matching for the person adding the component, only when they choose to mix.
+
+The two examples: a checklist can mix groceries and chores; a profile card's "Posts" group can mix posts
+and photos.
+
+Not taken: a separate row design for each type, made by the component's author, who would have to guess
+which types people have. "Show only when" can still vary the rows.
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "What a component can show", "How a building block gets
+  its values", "When a value is empty", "Lists") — done 2026-12-21.
+- The record type's published definition — not started; it follows the rest of the list.
+- `../appspec-wizard-deploy`: the generator draws a List of several types — not started; it comes with
+  piece 3. The wizard's card that matches a group to several types comes with piece 4.
+
+## 2026-12-21 (fifth) — One record or many, and what a component repeats for (triage F20)
+
+The third question left open by today's first ruling: where the app shows several records, which group
+of inputs the whole component is repeated for. The first proposal, that the first group decides, was
+reworded after the user asked how a component could not know whether it is meant for one record or many.
+In React, its author decides that when creating it.
+
+Ruled by the user, as reworded:
+- A component's author marks each group of inputs as one record or many. A group of many is shown by a
+  List.
+- The app does the repeating, outside the component, which receives one record for each group of one.
+  Where the app shows several records, it draws the component once for each record of the main group.
+- The main group is the only group of one, or, when there are several, the one the author marks.
+- A main group matched to several types gives one for each record of any of them, sorted as in a mixed
+  List (fourth entry today).
+- A component with only groups of many is drawn once.
+
+This replaces a rule of 2026-12-20 (fourth entry), that a component with no List of records is repeated.
+It would have left out a profile card, which has a List of posts. The person adding the component still
+picks stacked or a grid.
+
+The examples: a profile card takes one person and many posts, so the app draws one card per person. A
+post card takes one post and one author, and its author marks the post as main. A checklist takes many
+items, so it is drawn once.
+
+This was the last of the three questions; item 7, a component inside another and slots, is next.
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "What a component can show", "How groups of inputs are
+  connected", "Lists") — done 2026-12-21.
+- The record type's published definition — not started; it follows the rest of the list.
+- `../appspec-wizard-deploy`: the generator repeats a component for its main group — not started; it
+  comes with piece 3.
+
+## 2026-12-21 (sixth) — A component inside another, and Slot, the 22nd building block (triage F20)
+
+The seventh item of piece 2's list (`notes/component-builder.md`, "Building it"): how a component marks
+a place for another component, and what can go there.
+
+Ruled by the user, as proposed. There are two ways.
+
+Fixed in place: the author puts a whole component inside theirs.
+- The author matches each of its groups of inputs to one of their own, or adds it as a new group.
+  Whoever adds the outer component sees one set of groups to match.
+- To change the inner one, a person copies the outer component and edits that (second entry today).
+
+A Slot, which becomes the 22nd building block: for when the author wants the person using the component
+to choose what goes there.
+- The author names it, says what it is for, and chooses whether it holds one component or several in
+  order. It starts empty, or with a component the person can swap or remove.
+- The person matches the chosen component's groups to their types. A group whose type is the same as the
+  record around the Slot gets that record. Any other uses the three connections (third entry today), and
+  the wizard asks only when more than one fits.
+- An empty Slot shows nothing and doesn't block Generate.
+
+For both:
+- They hold anyone's component or a built-in, but not the page menu. Inlay components stay out (D6,
+  2026-12-17).
+- They can go anywhere except inside a Link or a Form. Inside a List, they are drawn once per row.
+- A fixed search box or filter narrows one of the outer component's Lists, chosen by its author.
+- The wizard's list of what a component can do (2026-12-20, fifth entry) includes what its inner
+  components can do.
+- An inner component can have Slots. The outer author fills them or leaves them for the person.
+- A component can't contain itself, directly or through another.
+
+This changes an earlier ruling: the building blocks go from 21 to 22 (2026-12-20, fifth entry).
+
+Why:
+- The first proposal had only slots. The user expects most people to change a component by opening it and
+  editing its building blocks, which needs no slot, so a slot is only for a choice left to the person
+  using the component.
+- Since a component can show several types of record (first entry today), holding another component is
+  for reusing one, or for leaving that choice open.
+
+The two examples: a profile card with a fixed Post card in each row of its posts and an empty Slot under
+the bio; a checklist with a fixed search box above its List.
+
+Not taken: letting a Slot's author limit what goes in it, as ruled for Inlay components' slots
+(2026-07-04, DQ-49). The author only describes what it is for, because a limit would mostly block
+choices they hadn't thought of.
+
+Not settled by this ruling: what happens when an inner component is updated (item 10), and how the
+AppSpec stores what is in a Slot (item 11).
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, the plan's "Combining", "The building blocks", "When a
+  value is empty", "A component inside another", "Rulings this touches") — done 2026-12-21.
+- `notes/big-picture.md` (the count of building blocks) — done 2026-12-21.
+- The record type's published definition — not started; it follows the rest of the list.
+- `../appspec-wizard-deploy`: the generator builds inner components and Slots — not started; it comes
+  with piece 3. The wizard's card that fills a Slot comes with piece 4.
+
+## 2026-12-21 (seventh) — Toggle, counts, and where connections start (triage F20)
+
+A check of today's rulings found two gaps. A post card can hold its own like button (first entry), but
+nothing could tell a person's own like from anyone else's, so the button could not show "liked" or undo
+it, and no words could show a count. And every group after the first needed a connection (third entry),
+though the main group, which the others are arranged around, may not be the first (fifth entry).
+
+Ruled by the user, as proposed.
+
+Toggle becomes the 23rd building block: a button that is on or off.
+- Pressing it on adds the person's own record, such as a like, linked to the one shown. Pressing it off
+  deletes theirs, and never touches anyone else's. It is on when they have one.
+- Its author types the words for each state, such as "Like" and "Liked", and picks its look, as for a
+  Button.
+- It turns off without asking first.
+- It works only with types that hold nothing but the link and the date, so pressing it again restores
+  everything. For any other type, the wizard says it doesn't fit.
+- It covers likes, bookmarks and "I'm going". It doesn't cover a Bluesky follow, which names a person's
+  account rather than linking to a record.
+
+Counts:
+- Words can include how many records a group of many has, such as "12 likes", counting only those the app
+  can read. Likes from everyone wait for triage F6.
+- "Show only when" can check whether a group has any records, or has none.
+
+Connections: every group needs one except the main group. When every group is of many, the first is the
+exception.
+
+This changes five earlier rulings:
+- the building blocks go from 22 to 23 (sixth entry today)
+- deleting always asks first, except with a Toggle (2026-12-20, fifth entry)
+- words can include a count (2026-12-20, second entry)
+- "show only when" has a third kind of condition (2026-12-20, third entry)
+- which groups need a connection (third entry today)
+
+Why: a like button made of a Form, a delete button and conditions would take three pieces and a way to
+mark "only mine", and would ask a question every time someone unlikes a post.
+
+The examples: a profile card can show "24 posts" and a checklist "5 items". Neither needs a Toggle; a
+post card with a like button does.
+
+### To apply
+
+- `notes/component-builder.md` (piece 2's list, "The building blocks", "How groups of inputs are
+  connected", "How a building block gets its values", "When a value is empty", "Forms and actions") —
+  done 2026-12-21.
+- `notes/big-picture.md` (the count of building blocks) — done 2026-12-21.
+- The record type's published definition — not started; it follows the rest of the list.
+- `../appspec-wizard-deploy`: the generator builds Toggles and counts — not started; it comes with
+  piece 3.

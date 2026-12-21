@@ -56,6 +56,23 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-21 — The component record: item 7 ruled, and several record types in one component
+
+The user asked whether the limit of one record type per component had a good reason. It had none on
+record, so it was dropped, which reopened parts of items 2, 5 and 6. Seven rulings (decisions.md,
+2026-12-21; `notes/component-builder.md`):
+- a component can show and act on several types, its inputs grouped by record
+- a person can make a new component by copying and editing an existing one, planned with the builder
+  (piece 6)
+- groups are connected in one of three ways: linked, made by the same person, or not connected
+- one List can mix several types
+- a component's author marks each group as one record or many, and the app does any repeating
+- item 7: a component inside another is fixed in place, or goes in a Slot, the 22nd building block
+- Toggle, the 23rd, for likes and bookmarks; words can show counts
+
+Triage F4 now says which part of it this settles. The AppSpec's schema and the wizard flow still don't
+change until item 11. No code changed. Next: item 8, what a person can change when they add a component.
+
 ### 2026-12-20 — The component record: items 2 to 6 ruled
 
 Design of the `place.starting.component` record type (F20's piece 2) went on, and the user ruled five
