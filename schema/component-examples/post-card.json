@@ -57,14 +57,14 @@
         "$type": "place.starting.component#date",
         "id": "date",
         "input": "when",
-        "format": "timeAgo"
+        "format": "time-ago"
       },
       {
         "$type": "place.starting.component#toggle",
         "id": "like",
         "group": "likes",
-        "onWords": { "id": "liked", "text": "Liked" },
-        "offWords": { "id": "likeIt", "text": "Like" },
+        "onWords": [{ "$type": "place.starting.component#typed", "id": "liked", "text": "Liked" }],
+        "offWords": [{ "$type": "place.starting.component#typed", "id": "likeIt", "text": "Like" }],
         "look": "plain"
       },
       {

@@ -12,7 +12,7 @@
           {
             "id": "done",
             "name": "Done",
-            "kind": "yesNo",
+            "kind": "yes-no",
             "required": true
           }
         ]
@@ -49,30 +49,19 @@
         "lines": true,
         "spacing": "small",
         "blocks": ["oneRow"],
-        "emptyWords": { "id": "nothing", "text": "Nothing to do." }
+        "emptyWords": [{ "$type": "place.starting.component#typed", "id": "nothing", "text": "Nothing to do." }]
       },
       {
         "$type": "place.starting.component#row",
         "id": "oneRow",
         "align": "apart",
-        "blocks": ["tick", "open", "remove"]
+        "blocks": ["tick", "remove"]
       },
       {
         "$type": "place.starting.component#checkbox",
         "id": "tick",
         "input": "done",
-        "label": { "id": "tickLabel", "text": "Done" }
-      },
-      {
-        "$type": "place.starting.component#link",
-        "id": "open",
-        "address": { "$type": "place.starting.component#page", "group": "items" },
-        "blocks": ["itemText"]
-      },
-      {
-        "$type": "place.starting.component#text",
-        "id": "itemText",
-        "words": [{"$type": "place.starting.component#fromInput", "input": "item"}]
+        "label": [{ "$type": "place.starting.component#fromInput", "input": "item" }]
       },
       {
         "$type": "place.starting.component#button",
@@ -80,7 +69,7 @@
         "does": "delete",
         "group": "items",
         "look": "delete",
-        "words": { "id": "removeWords", "text": "Delete" }
+        "words": [{ "$type": "place.starting.component#typed", "id": "removeWords", "text": "Delete" }]
       },
       {
         "$type": "place.starting.component#form",
@@ -93,13 +82,13 @@
         "$type": "place.starting.component#textField",
         "id": "newItem",
         "input": "item",
-        "label": { "id": "newLabel", "text": "New item" }
+        "label": [{ "$type": "place.starting.component#typed", "id": "newLabel", "text": "New item" }]
       },
       {
         "$type": "place.starting.component#button",
         "id": "save",
         "does": "save",
-        "words": { "id": "addWords", "text": "Add item" }
+        "words": [{ "$type": "place.starting.component#typed", "id": "addWords", "text": "Add item" }]
       }
     ]
   },

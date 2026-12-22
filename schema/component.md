@@ -1,7 +1,8 @@
 # The component record, `place.starting.component`
 
-Written and accepted by the user 2026-12-21; not published yet. It writes down the rulings in
-`notes/component-builder.md` as a record definition.
+Written and accepted by the user 2026-12-21. It writes down the rulings in `notes/component-builder.md`
+as a record definition. It is published at the end of piece 3, just before the wizard offers the starter
+set (`notes/component-builder.md`, "Building it").
 
 - **The definition:** `place.starting.component.json`, in this folder. Each part's meaning is described
   there.
@@ -53,6 +54,7 @@ as a person's choices do.
 - Whoever adds the outer component starts from the author's changes. They can change the words again. What
   the author left out isn't offered to them.
 - When the held component starts a Slot, the author's changes become the piece's own `choices` in the app.
+- Filling one of its Slots, or a Slot of a component it holds, is saved on the block as well, as `slots`.
 - Any other change is an edit to the copy, which then gets no new versions.
 
 ## A built-in inside a component
@@ -74,45 +76,65 @@ Ids:
 2. Every id named exists, and is the kind of thing the slot asks for.
 
 Groups:
-3. With several groups of one record, exactly one is `main`. With only one, that is the main group and
-   needs no mark. A group of many is never `main`.
+3. A component may have no groups. With several groups of one record, exactly one is `main`. With only
+   one, that is the main group and needs no mark. A group of many is never `main`.
 4. Every group has a `connection` except the main group, or the first group when every group is many.
    Following connections from any group leads to that one.
 5. `entry` is on list inputs only, and holds no list input.
+6. `whenEmpty` is on text inputs only.
 
 Blocks:
-6. Every block but the outermost is held by exactly one other block, a Slot's `startsWith` or a
+7. Every block but the outermost is held by exactly one other block, a Slot's `startsWith` or a
    `slotFill`. No block holds itself, directly or through another.
-7. A List names a group of many or a list input, not both. Each group of many has at most one List.
-8. A block reads the inputs of a group of many only inside that group's List, or, for a field, inside a
+8. A List names a group of many or a list input, not both. Each group of many has at most one List.
+9. A block reads the inputs of a group of many only inside that group's List, or, for a field, inside a
    Form that saves that group. A list input's `entry` is read only inside that input's List.
-9. A Link holds no Link, control, Slot, component or built-in. A Form holds no Form, Slot, component or
-   built-in.
-10. A Text field and a File picker sit inside a Form. A Checkbox and a Dropdown can sit anywhere but a Link.
-11. A field in a Form fills an input of the Form's own group.
-12. A Button that saves sits inside a Form. A Button that deletes, and a Form that changes, names a group
-    whose record is shown there.
-13. A Toggle's group is linked to a group whose record is shown.
-14. Each block takes the kinds of input its description names. Words take text, number and choice inputs.
+10. Following a group's connections, other than one that is `not-connected`, the first group of many
+    reached is the group's row. Every block that names the group or reads its inputs sits inside that
+    row's List, as each post's likes sit inside the posts' List.
+11. A Link holds no Link, control, Slot, component or built-in. A Form holds no Form, Slot, component or
+    built-in.
+12. A Text field and a File picker sit inside a Form. A Checkbox and a Dropdown can sit anywhere but a Link.
+13. A field in a Form fills an input of the Form's own group.
+14. A Form holds one Button that saves, and a Button that saves sits inside a Form. A Form that adds
+    doesn't save the main group when that is a group of one.
+15. A Button that deletes, a Form that changes, and a Button or Link that opens a page with a record each
+    name a group whose record is shown there.
+16. A Toggle's group is linked to a group whose record is shown.
+17. Each block takes the kinds of input its description names. Words, labels included, take text, number
+    and choice inputs. A Text field's `takes`, when set, fits its input: one or several lines for text, and
+    the input's own kind otherwise. A File picker's is pictures for a picture input.
+18. A typed link address starts with `http://` or `https://`.
+19. The words of a Button or Toggle, a field's label and a picture's description are not blank: at least
+    one piece is an input, the type's name, a count, or typed words that aren't blank.
+20. A Slot starts with at most one block.
+21. A Picture and a Player name an input.
+22. A built-in has the settings its kind needs: a `group`, except a search box or filter; for a checklist,
+    `labelInput` and `checkedInput`; for an image or gallery, `imageInput`; for a calendar, `dateInput`;
+    for a search box, `narrows`; for a filter, `narrows` and `choiceInput`. Its inputs belong to its
+    group, or, for a filter, to the group of the List it narrows.
 
 Held components:
-15. A component fixed in place has every group matched, and every required input. An input is matched to
+23. A component fixed in place has every group matched, and every required input. An input is matched to
     one of the same kind.
-16. A held group of one is matched to a group of one, or to a group of many inside that group's List. A
+24. A held group of one is matched to a group of one, or to a group of many inside that group's List. A
     held group of many is matched to a group of many. Two held groups that are connected are matched to
     groups connected the same way.
-17. A copy has `source`, or has been edited here and has `madeFrom`.
-18. A component never holds itself, directly or through another.
-19. A component that starts a Slot may leave groups unmatched, for the person to match.
-20. Each id in `words` is typed words of the held component, or a path to some in a component it holds. The
-    words of a Button or Toggle, a field's label and a picture's description are not blank.
-21. Each id in `leftOut` is a Form, Button, Toggle, Checkbox, Dropdown, Link or built-in of the held
+25. A copy has `source`, or has been edited here and has `madeFrom`.
+26. A component never holds itself, directly or through another.
+27. A component that starts a Slot may leave groups unmatched, for the person to match.
+28. Each id in `words` is typed words of the held component, or a path to some in a component it holds.
+    The changed words still follow rule 19, and a changed link address is empty or starts with `http://`
+    or `https://`.
+29. Each id in `leftOut` is a Form, Button, Toggle, Checkbox, Dropdown, Link or built-in of the held
     component, or a path to one in a component it holds.
+30. Each Slot in `slots` is a Slot of the held component, or a path to one in a component it holds, that
+    its own author left empty. Each is filled once, with one block unless the Slot holds several.
 
 ## A piece of an app that uses one
 
-The checklist example, matched to a grocery type, with its heading and Add button reworded, its rows
-opening page `v2`, and its Delete button left out:
+The checklist example, matched to a grocery type, with its heading and Add button reworded and its
+Delete button left out:
 
 ```json
 {
@@ -123,7 +145,6 @@ opening page `v2`, and its Delete button left out:
   "choices": {
     "groups": { "items": [{ "dataTypeId": "dt1", "fields": { "item": "title", "done": "bought" } }] },
     "words": { "titleWords": "Groceries", "addWords": "Add food" },
-    "pages": { "open": "v2" },
     "leftOut": ["remove"]
   }
 }
@@ -135,7 +156,8 @@ Made while writing the definition, and accepted by the user 2026-12-21.
 
 - **Option values:** spacing is none, small, medium or large. A Stack aligns left, center or right. A Row
   adds "apart", which pushes its blocks to the two ends, as a checklist row needs for its Delete button.
-- **What an option is when the author picks nothing:** the `default` in the definition.
+- **What an option is when the author picks nothing:** the `default` in the definition. A Text field or
+  File picker with nothing picked matches its input.
 - **Built-ins offered:** list, detail, form, table, card, checklist, image, gallery, calendar, search and
   filter. The page menu is ruled out. The two other page-navigation pieces, `forward-back` and `direct`,
   are left out too, since they name pages of an app. So is `group`, since a Stack does the same.
@@ -153,3 +175,6 @@ one.
 
 - **A search box on the page, beside a component with several Lists:** which List it narrows. This can
   wait for piece 4.
+- **An empty value in a label, in a Button's or Toggle's words, or in a List's words for when it is
+  empty:** what shows, such as for "Delete " followed by an item with no words. A Heading is hidden then, which would hide the button. This can wait
+  for piece 3.

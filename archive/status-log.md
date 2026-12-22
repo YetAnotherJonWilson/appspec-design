@@ -56,6 +56,26 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-21 (fourth session) — The component record reviewed and changed before publishing
+
+A thorough review of the `place.starting.component` definition found it valid and true to the rulings, but
+with parts that can't be cleanly changed once others write records with it. The user ruled on everything
+(decisions.md, 2026-12-21, sixteenth to eighteenth entries):
+- labels, button words and a List's empty words take a mix of typed words and values; a Slot's starting
+  component is a list; a text box or file picker matches its input; a Picture or Player needs no input in
+  the definition; option names use hyphens
+- new rules in `schema/component.md`, among them: a typed link address starts with `http://` or
+  `https://`, a Form has one Save button, and what belongs to a row is used only inside its List
+- a Toggle's type may have optional fields; a Toggle or Form whose group has no type stops Generate; an
+  unlinked Form field is hidden; the handle can stand in for a missing name; a component may show no records
+- the definition is published at the end of piece 3, after the starter set, not before it
+- triage B13: the wizard skips link fields when it adopts a published type, such as Bluesky's like
+
+The check script was rewritten: it covers every rule in `schema/component.md` but part of rule 26, tries
+every setting, and refuses 31 broken copies; all 38 checks pass. The definition's copy in the website repo
+was updated, still uncommitted. Open for piece 3: what shows when a value in a label, a button's words or a
+List's empty words is empty.
+
 ### 2026-12-21 (third session) — The component record's definition written and accepted
 
 Wrote the definition of the `place.starting.component` record, three example components, and the matching

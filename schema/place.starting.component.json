@@ -64,7 +64,7 @@
             "type": "ref",
             "ref": "#group"
           },
-          "description": "The records the component shows, one group of inputs for each."
+          "description": "The records the component shows, one group of inputs for each. None for a component that shows no records."
         },
         "blocks": {
           "type": "array",
@@ -232,10 +232,10 @@
           "type": "string",
           "knownValues": [
             "linked",
-            "samePerson",
-            "notConnected"
+            "same-person",
+            "not-connected"
           ],
-          "description": "linked: records with a link between them. samePerson: records made by the same person. notConnected: all the app's records of that type."
+          "description": "linked: records with a link between them. same-person: records made by the same person. not-connected: all the app's records of that type."
         }
       }
     },
@@ -264,8 +264,8 @@
             "picture",
             "file",
             "date",
-            "webAddress",
-            "yesNo",
+            "web-address",
+            "yes-no",
             "choice",
             "list"
           ],
@@ -275,6 +275,13 @@
           "type": "boolean",
           "default": false,
           "description": "Whether the app can't be generated until a field fills this input."
+        },
+        "whenEmpty": {
+          "type": "string",
+          "knownValues": [
+            "handle"
+          ],
+          "description": "For a text input: what it holds when it is empty. handle: the handle of the person who made the record."
         },
         "entry": {
           "type": "array",
@@ -664,7 +671,7 @@
           "type": "string",
           "knownValues": [
             "stacked",
-            "sideBySide",
+            "side-by-side",
             "grid"
           ],
           "default": "stacked",
@@ -697,8 +704,16 @@
           "description": "Whether there are lines between the rows."
         },
         "emptyWords": {
-          "type": "ref",
-          "ref": "#typed",
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
           "description": "What to show when there is nothing to repeat over."
         },
         "showWhen": {
@@ -758,8 +773,11 @@
           "description": "Whether it holds several components in order, or one."
         },
         "startsWith": {
-          "type": "string",
-          "description": "The id of the component or built-in block it starts with. That block sits in no other block."
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The ids of the component and built-in blocks it starts with, in order. They sit in no other block."
         },
         "showWhen": {
           "type": "union",
@@ -926,11 +944,11 @@
           "type": "string",
           "knownValues": [
             "date",
-            "dateAndTime",
-            "timeAgo"
+            "date-and-time",
+            "time-ago"
           ],
           "default": "date",
-          "description": "timeAgo reads like 3 days ago."
+          "description": "time-ago reads like 3 days ago."
         },
         "showWhen": {
           "type": "union",
@@ -962,7 +980,7 @@
             "#fromInput",
             "#page"
           ],
-          "description": "Where it goes: a typed address, a web-address or file input, or a page of the app."
+          "description": "Where it goes: a typed address starting with http:// or https://, a web-address or file input, or a page of the app."
         },
         "blocks": {
           "type": "array",
@@ -1030,7 +1048,6 @@
       "description": "A picture.",
       "required": [
         "id",
-        "input",
         "description"
       ],
       "properties": {
@@ -1130,7 +1147,6 @@
       "description": "Plays video or audio.",
       "required": [
         "id",
-        "input",
         "plays"
       ],
       "properties": {
@@ -1217,8 +1233,16 @@
           "description": "This block's id."
         },
         "words": {
-          "type": "ref",
-          "ref": "#typed",
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
           "description": "What it says."
         },
         "does": {
@@ -1226,9 +1250,9 @@
           "knownValues": [
             "save",
             "delete",
-            "openPage"
+            "open-page"
           ],
-          "description": "save: saves the Form around it. delete: deletes the record shown. openPage: opens a page of the app, picked by the person adding the component."
+          "description": "save: saves the Form around it. delete: deletes the record shown. open-page: opens a page of the app, picked by the person adding the component."
         },
         "group": {
           "type": "string",
@@ -1275,13 +1299,29 @@
           "description": "The id of the group it adds a record to, which is linked to the record shown."
         },
         "onWords": {
-          "type": "ref",
-          "ref": "#typed",
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
           "description": "What it says when on."
         },
         "offWords": {
-          "type": "ref",
-          "ref": "#typed",
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
           "description": "What it says when off."
         },
         "look": {
@@ -1323,21 +1363,28 @@
           "description": "The id of the input it fills."
         },
         "label": {
-          "type": "ref",
-          "ref": "#typed",
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
           "description": "Its label."
         },
         "takes": {
           "type": "string",
           "knownValues": [
-            "oneLine",
-            "severalLines",
+            "one-line",
+            "several-lines",
             "number",
             "date",
-            "webAddress"
+            "web-address"
           ],
-          "default": "oneLine",
-          "description": "What can be typed."
+          "description": "What can be typed. Left out, it matches the input: a number box for a number, a date box for a date, a web-address box for a web address, and one line for text."
         },
         "showWhen": {
           "type": "union",
@@ -1367,8 +1414,16 @@
           "description": "The id of a yes-or-no input."
         },
         "label": {
-          "type": "ref",
-          "ref": "#typed",
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
           "description": "Its label."
         },
         "showWhen": {
@@ -1399,8 +1454,16 @@
           "description": "The id of a choice input."
         },
         "label": {
-          "type": "ref",
-          "ref": "#typed",
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
           "description": "Its label."
         },
         "showWhen": {
@@ -1431,18 +1494,25 @@
           "description": "The id of a picture or file input."
         },
         "label": {
-          "type": "ref",
-          "ref": "#typed",
+          "type": "array",
+          "items": {
+            "type": "union",
+            "refs": [
+              "#typed",
+              "#fromInput",
+              "#typeName",
+              "#count"
+            ]
+          },
           "description": "Its label."
         },
         "takes": {
           "type": "string",
           "knownValues": [
             "pictures",
-            "anyFile"
+            "any-file"
           ],
-          "default": "anyFile",
-          "description": "What can be picked."
+          "description": "What can be picked. Left out, it matches the input: pictures for a picture input, any file for a file input."
         },
         "showWhen": {
           "type": "union",
@@ -1507,7 +1577,7 @@
           "items": {
             "type": "string"
           },
-          "description": "The ids of the held component's blocks that do something and that this component's author left out. An id inside a component it holds is written as a path, postCard/likeIt."
+          "description": "The ids of the held component's blocks that do something and that this component's author left out. An id inside a component it holds is written as a path, postCard/like."
         },
         "showWhen": {
           "type": "union",
@@ -1565,7 +1635,7 @@
       "properties": {
         "slot": {
           "type": "string",
-          "description": "The Slot's id in the held component."
+          "description": "The Slot's id in the held component, or a path to a Slot in a component it holds."
         },
         "blocks": {
           "type": "array",

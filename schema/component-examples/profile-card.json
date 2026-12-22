@@ -29,7 +29,7 @@
         "id": "posts",
         "name": "Posts",
         "many": true,
-        "connection": { "group": "person", "how": "samePerson" },
+        "connection": { "group": "person", "how": "same-person" },
         "inputs": [
           {
             "id": "postBody",
@@ -114,7 +114,10 @@
         "id": "postsList",
         "group": "posts",
         "blocks": ["postCard"],
-        "emptyWords": { "id": "noPosts", "text": "No posts yet." }
+        "emptyWords": [
+          { "$type": "place.starting.component#fromInput", "input": "name" },
+          { "$type": "place.starting.component#typed", "id": "noPosts", "text": " hasn't posted yet." }
+        ]
       },
       {
         "$type": "place.starting.component#component",
@@ -209,14 +212,14 @@
               "$type": "place.starting.component#date",
               "id": "date",
               "input": "when",
-              "format": "timeAgo"
+              "format": "time-ago"
             },
             {
               "$type": "place.starting.component#toggle",
               "id": "like",
               "group": "likes",
-              "onWords": { "id": "liked", "text": "Liked" },
-              "offWords": { "id": "likeIt", "text": "Like" },
+              "onWords": [{ "$type": "place.starting.component#typed", "id": "liked", "text": "Liked" }],
+              "offWords": [{ "$type": "place.starting.component#typed", "id": "likeIt", "text": "Like" }],
               "look": "plain"
             },
             {

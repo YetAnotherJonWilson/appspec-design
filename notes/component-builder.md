@@ -234,9 +234,10 @@ them.
 
    All 11 are ruled. The record type's definition is written and accepted (2026-12-21):
    `schema/place.starting.component.json`, explained in `schema/component.md`, with the additions to the
-   AppSpec in `schema/v0.md`. Still to do: the user reads it, then publishes it.
-   - If the reading changes it, run `node scripts/check-component-definition.mjs` again, and copy it again
-     to `../appspec-wizard-deploy/lexicons/place/starting/component.json`, uncommitted there for now.
+   AppSpec in `schema/v0.md`. A review the same day changed it before publishing (`decisions.md`,
+   2026-12-21, sixteenth entry). It is published at the end of piece 3 (ruled 2026-12-21).
+   - After any change, run `node scripts/check-component-definition.mjs` again, and copy the definition
+     again to `../appspec-wizard-deploy/lexicons/place/starting/component.json`, uncommitted there for now.
    - The user publishes it with that repo's `scripts/publish-lexicons.mjs`. A trial run on 2026-12-21
      listed it as the only thing to publish.
 
@@ -250,8 +251,13 @@ them.
 3. **A starter set.** We write components with Basecoat's look, saved as
    `place.starting.component` records in starting.place's own account, and the generator
    learns to build them into an app.
+   - The set is written before the record type is published, since an account accepts records whose
+     definition isn't, so any problem the set finds is still free to fix. The user publishes the
+     definition (piece 2) just before the wizard offers the set to anyone (ruled 2026-12-21).
    - To decide: which of the 20 Inlay components the wizard lists today the set replaces, and
      what else it holds.
+   - To decide: what a label, a button's words or a List's words for when it is empty show when a
+     value in them is empty (`schema/component.md`, "Still to settle").
    - The built-ins stay (ruled 2026-12-21). Once the set exists, look again at whether its checklist,
      picture and gallery are good enough to retire those three built-ins.
 4. **The swap.** In one change, the wizard lists the starter set where it listed Inlay
@@ -328,6 +334,9 @@ How they nest:
 - A Link can't contain another Link or a control, because clicks and screen readers can't tell them
   apart.
 - Every field needs a label, and every picture a description.
+- A Text field or File picker matches its input, such as a date box for a date. For a text input, its
+  author picks one line or several; a File picker for a file input can be limited to pictures (ruled
+  2026-12-21).
 
 Left out: tabs, tables, pop-ups and menus, which can be added later without affecting apps already
 built; loading messages, which the app shows, since it fetches the records; and the calendar,
@@ -374,7 +383,7 @@ two are connected. When every group is of many, the first is the exception.
   the other record, the app updates that record, which only works when it is the person's own.
 - A component shows only records the app can read. Those from anyone on the network wait for F6.
 
-### How a building block gets its values (ruled 2026-12-20; a type's name and counts added 2026-12-21)
+### How a building block gets its values (ruled 2026-12-20; a type's name, counts, labels, button words and a List's empty words added 2026-12-21)
 
 Each value a building block shows comes from words typed into the component or from one of the
 component's inputs. Words can also include the name of the record's type, such as "Event", or how many
@@ -382,9 +391,9 @@ records a group of many has, such as "12 likes".
 
 | Where                                   | What can fill it                                     |
 | --------------------------------------- | ---------------------------------------------------- |
-| Words of a Heading, Text, Badge, Notice | typed words, a text, number or choice input, the type's name, a count, or a mix |
+| Words of a Heading, Text, Badge, Notice, Button or Toggle, a field's label, and a List's words when empty | typed words, a text, number or choice input, the type's name, a count, or a mix |
 | Date                                    | a date input (a date field or the created time)      |
-| Link's address                          | a web-address or file input, a typed address, or a page of the app |
+| Link's address                          | a web-address or file input, a typed address starting with `http://` or `https://`, or a page of the app |
 | Picture or Avatar                       | a picture input                                      |
 | Description of a Picture or Avatar      | words, as in the first row                           |
 | Player's address                        | a web-address input                                  |
@@ -397,7 +406,7 @@ records a group of many has, such as "12 likes".
 - The AppSpec has no web-address kind of field, so a text field can fill a web-address input. The
   built app makes a link only when the value is a web address.
 
-### When a value is empty (ruled 2026-12-20)
+### When a value is empty (ruled 2026-12-20; the handle and hidden Form fields added 2026-12-21)
 
 Empty means no value, blank text, or an input never linked to a field. Zero is not empty. An unset
 yes-or-no counts as no.
@@ -412,8 +421,12 @@ yes-or-no counts as no.
 | Stack, Row, Grid, Card                  | hidden when everything inside is; a Divider alone doesn't keep it showing |
 | List                                    | the words for an empty List; see "Lists"            |
 | Slot                                    | nothing shows                                        |
-| A field in a Form                       | shown, so it can be filled in                        |
+| A field in a Form                       | shown, so it can be filled in; hidden when nothing in the type the Form saves fills its input |
 | A Checkbox or Dropdown outside a Form   | hidden on rows whose type has nothing linked to it   |
+
+A text input's author can mark it to hold the handle of the person who made the record when it is empty,
+so a name never goes blank (ruled 2026-12-21). In a group made by the same person as another, the handle
+shows even when that person has no record of the group's type.
 
 Any building block can also have one condition set by the component's author, "show only when":
 - an input has a value, or is empty
@@ -432,10 +445,12 @@ list inside one record, such as a recipe's ingredients.
 - Its layout is stacked, side by side, or a grid with small, medium or large cells.
 - **A List of records:** each group of many has one.
   - Building blocks inside it read that group's inputs from their own row's record. Those outside it
-    are drawn once and can't read that group's inputs.
+    are drawn once and can't read that group's inputs, or show anything of a group connected to it, such
+    as each post's likes (ruled 2026-12-21).
   - The app picks, orders and narrows the records; the component only draws them.
   - With no records, it shows the author's words, or "Nothing here yet."; what is outside it still
-    shows. When a search or filter finds nothing, it says "No matches."
+    shows. The author's words can include values from outside the List, such as "Ben hasn't posted
+    yet." (ruled 2026-12-21). When a search or filter finds nothing, it says "No matches."
 - **Several types in one List:** whoever adds the component can match one group to several of their
   types, such as events, deadlines and to-dos. The component's author does nothing extra.
   - Every row uses the same design. What a type has nothing for is hidden on its rows, so only to-dos
@@ -454,7 +469,8 @@ list inside one record, such as a recipe's ingredients.
   - The main group is the only group of one, or, when there are several, the one the author marks.
   - A main group matched to several types gives one for each record of any of them, sorted as in a mixed
     List.
-  - A component with only groups of many is drawn once.
+  - A component with only groups of many is drawn once. So is a component with no groups, such as a
+    welcome banner (ruled 2026-12-21).
 
 | Component    | Groups                       | On a page with several records                  |
 | ------------ | ---------------------------- | ----------------------------------------------- |
@@ -467,24 +483,28 @@ list inside one record, such as a recipe's ingredients.
 A component can ask the app for four things: add a record, change one, delete one, or open a page. The
 app does each; the component never does.
 
-- **Form:** holds fields and a Save button. Its author chooses whether it adds a new record or changes
-  the one shown. The app saves and shows the message.
+- **Form:** holds fields and one Save button. Its author chooses whether it adds a new record or changes
+  the one shown. It doesn't add the record the whole component is drawn for, since with none yet it would
+  never appear (ruled 2026-12-21). The app saves and shows the message.
 - **Fields:** each fills an input. A Dropdown's choices come from the person's own type. When a type
   requires something the form doesn't ask for, the wizard says so when the component is added. In a
-  Form, a field always shows, even when empty.
+  Form, a field shows even when empty, but is hidden when nothing in the type the Form saves fills its
+  input, since what someone typed there would be lost (ruled 2026-12-21).
 - **Outside a Form:** a Checkbox or Dropdown saves as soon as it is changed. If saving fails, it goes
   back and says why.
 - **Button:** saves its Form, deletes the record shown, or opens a page.
 - **Toggle:** a button that is on or off, for likes, bookmarks and "I'm going" (ruled 2026-12-21).
   - Pressing it on adds the person's own record, linked to the one shown. Pressing it off deletes
     theirs, and never touches anyone else's. It is on when they have one.
-  - It works only with types that hold nothing but the link and the date, so pressing it again restores
-    everything. For any other type, the wizard says it doesn't fit.
+  - It works with types whose only required fields are the link and the date, such as Bluesky's like
+    once triage B13 is fixed (ruled 2026-12-21). Pressing it on fills only those two. For any other type,
+    the wizard says it doesn't fit.
   - It doesn't cover a Bluesky follow, which names a person's account rather than linking to a record.
 - **Deleting always asks first,** except with a Toggle, in the app's own question, naming the record. A
   component may come from a stranger, whose "Next" button could delete.
 - **Opening a page:** a Button or a Link can do it. The person adding the component picks the page,
-  which opens with that record. Generate waits until they pick one or leave the button or link out.
+  which opens with that record. A record of a group of many is opened only from inside that group's List
+  (ruled 2026-12-21). Generate waits until they pick one or leave the button or link out.
 - **Whose records:** controls that change or delete are hidden on anyone else's record.
 - **When a component is added,** the wizard lists what it can do, and the person can leave any of it
   out. Where the app only shows information, forms, fields and delete buttons are left out.
@@ -512,7 +532,8 @@ There are two ways for a component to hold another.
     is saved, and neither original changes.
 - **A Slot:** for when the author wants the person using the component to choose what goes there.
   - The author names it, says what it is for, and chooses whether it holds one component or several in
-    order. It starts empty, or with a component the person can swap or remove.
+    order. It starts empty, or with a component the person can swap or remove. The record keeps the
+    starting component in a list, which holds one for now (ruled 2026-12-21).
   - A starting component the person keeps counts as their own choice; see "Versions and updates".
   - The person matches the chosen component's groups to their types. A group whose type is the same as
     the record around the Slot gets that record. Any other uses the connections in "How groups of
@@ -524,7 +545,8 @@ For both:
 - Inside a List, they are drawn once per row.
 - A fixed search box or filter narrows one of the outer component's Lists, chosen by its author.
 - The wizard's list of what a component can do includes what its inner components can do.
-- An inner component can have Slots. The outer author fills them or leaves them for the person.
+- An inner component can have Slots. The outer author fills them, even one in a component the inner one
+  holds (ruled 2026-12-21), or leaves them for the person.
 - A component can't contain itself, directly or through another.
 
 The examples: a profile card with a fixed Post card in each row and an empty Slot under the bio; a
@@ -536,7 +558,7 @@ The person can change any words the author typed, without making a copy:
 - the words of a Heading, Text, Badge or Notice, a Button or a Toggle
 - field labels and picture descriptions
 - the words for an empty List
-- typed link addresses
+- typed link addresses, which still start with `http://` or `https://`
 
 How it works:
 - The wizard shows the author's words already filled in, so a person can skip this.
@@ -620,8 +642,9 @@ How it works:
 - **Used twice in one app:** both pieces share one saved copy but have their own choices, so taking a new
   version updates both. The wizard shows both before the person decides.
 - **Unfinished choices:** a required input with no field stops Generate, as unfinished pieces do today. So
-  does a button or link that opens a page when no page is picked and it isn't left out. An optional input
-  with no field doesn't.
+  does a button or link that opens a page when no page is picked and it isn't left out, and a Toggle or
+  Form whose group is matched to no type and isn't left out (ruled 2026-12-21). An optional input with no
+  field doesn't.
 - **Existing apps:** AppSpecs already saved stay valid.
 
 `schema/component.md` shows a checklist's piece written out. A profile card has two groups, "Person" and

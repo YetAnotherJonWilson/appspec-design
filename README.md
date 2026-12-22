@@ -11,13 +11,13 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 _Updated 2026-12-21._
 
-**Next action:** the user is reading the `place.starting.component` definition
-(`schema/place.starting.component.json`, explained in `schema/component.md`) before it is published; after
-that nothing in it can be renamed or removed. It saves a component in a person's own account (F20's piece
-2, priority 1). Then the user runs the website repo's `scripts/publish-lexicons.mjs`, and piece 3, the
-starter set, begins. Steps for both: `notes/component-builder.md`, "Building it".
+**Next action:** F20's piece 3 (priority 1), the starter set: first decide which of the 20 Inlay components
+it replaces and what else it holds. Its components are `place.starting.component` records
+(`schema/component.md`); the user publishes that definition with the website repo's
+`scripts/publish-lexicons.mjs` just before the wizard offers the set. Steps: `notes/component-builder.md`,
+"Building it".
 Nothing goes to the website's `main` until the full browser tests pass on `staging` (build-log entry 77).
-Proposed priorities awaiting the user: B8, B9, F16, F17, F19.
+Proposed priorities awaiting the user: B8, B9, B13, F16, F17, F19.
 F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
 Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
 Paused until version 1, then archived: the older design threads
@@ -25,7 +25,7 @@ Paused until version 1, then archived: the older design threads
 `notes/build-log.md` decided much of what they left open.
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: this session's notes, and the
+message, then commits. Uncommitted: this session's changes, and the
 definition's copy in the website repo.
 Example-run state: `examples/queue.md` *Next up*.
 

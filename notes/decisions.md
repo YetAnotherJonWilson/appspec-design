@@ -375,6 +375,9 @@ The user may change any ruling at any time, with no justification needed.
 - 2026-12-21 (thirteenth) — a Slot's starting component, once added, is the person's own choice: it has its own saved copy and its own new versions, and the outer component's new versions don't change it; it starts at the version the outer component's author chose (triage F20)
 - 2026-12-21 (fourteenth) — the component record's definition accepted; a button or link with no page picked stops Generate unless it is left out; an author can change the words of a component they hold, or leave out what it can do, and still be offered its new versions; leaving out a link keeps what is inside it (triage F20)
 - 2026-12-21 (fifteenth) — the built-ins stay beside components made of blocks; once the starter set exists, the checklist, image and gallery are looked at again (triage F20)
+- 2026-12-21 (sixteenth) — before it is published, the component record changes: labels and button words take a mix, a Slot's starting component is a list, a text box or file picker matches its input, a Picture or Player needs no input in the definition, options use hyphens; six rules added; a Toggle's type may have optional fields; the handle can stand in for a missing name; it is published after the starter set (triage F20)
+- 2026-12-21 (seventeenth) — a List's words for when it is empty take a mix, like a label (triage F20)
+- 2026-12-21 (eighteenth) — a button or link that opens a page with a record of a group of many sits inside that group's List; a text box's or file picker's chosen type fits its input (triage F20)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -13903,3 +13906,126 @@ definition is published, and isn't planned.
 ### To apply
 
 - `notes/component-builder.md` ("Building it", piece 3) — done 2026-12-21.
+
+## 2026-12-21 (sixteenth) — Changes to the component record before it is published, and the starter set first (triage F20)
+
+Before publishing the definition, the user asked for a thorough review. It was valid and carried out every
+ruling (checked against each ruling, atproto's own checker and five made-up components), but some parts
+can't be cleanly changed once other people write records with it. Ruled by the user, everything as
+proposed ("I agree with all of these changes"), with the user's own answers where the review gave none.
+
+Changes to the definition:
+- A field's label and the words of a Button or Toggle take the same mix as a Heading: typed words, a text,
+  number or choice input, the type's name or a count. Why: in a checklist made of blocks, every checkbox
+  had the same label, such as "Done". The built-in checklist labels each box with its item, so clicking
+  "Milk" ticks it and a screen reader says "Milk".
+- A Slot's starting component is a list, holding at most one for now. Why: a single value can't become a
+  list once the definition is published.
+- A Text field or File picker whose author picks no type matches the input it fills: a date box for a
+  date, a number box for a number, a web-address box for a web address and one line for text; pictures for
+  a picture input and any file for a file input. Before, they defaulted to one line and any file.
+- A Picture and a Player don't need an input in the definition, so a fixed picture or video can be added
+  later. Until one is, component.md still asks for an input.
+- The 11 option names written with capitals inside the word, such as `yesNo`, use hyphens, `yes-no`, as
+  the AppSpec and atproto's style guide do.
+- Not changed: the style guide also recommends length limits, and lists of objects rather than plain ids.
+  A length limit can never be raised once published, a record is capped at 1 MB anyway, and nothing
+  planned needs the lists changed.
+
+Rules added to `schema/component.md`:
+- A typed link address starts with `http://` or `https://`. Why: otherwise a stranger's link could run
+  code in a signed-in app. Today's Inlay links get an address only on the same condition.
+- What belongs to a row, such as each post's likes, is used only inside that row's List.
+- A Form has one Save button.
+- A Form that adds doesn't save the main group, when that is a group of one. Why: the app draws the
+  component once for each of its records, so with none yet, the Form would never appear.
+- The words of a Button or Toggle, a field's label and a picture's description aren't blank as the author
+  types them. Before, this was stated only for changed words.
+- A built-in inside a component has the settings it needs, such as a checklist's text and checkbox.
+
+Questions settled:
+- A Form field whose input no field of the saved type fills is hidden. Why: what someone typed there was
+  lost.
+- A Toggle or Form whose group is matched to no type stops Generate, unless it is left out. Why: otherwise
+  an app could ship with a Like button that does nothing. This extends the ruling on a page nobody picked
+  (fourteenth entry today).
+- Toggles: the user ruled that a Toggle's type may have other fields, as long as they are optional. The
+  Toggle fills only the link and the date. Why: Bluesky's like has an optional third field, `via`, which
+  kept the Toggle from using Bluesky's likes.
+- Link fields: when the wizard adopts a published type, such as Bluesky's like, it skips any field that
+  links to another record, so it can't connect a like to the post it's for. The user asked for a triage
+  item to fix the wizard's code: B13.
+- Who made a record: the user ruled that the handle of the person who made a record can stand in for a
+  missing display name. The Inlay profile pieces fall back to the account's id in the same place.
+- A component with no records, such as a welcome banner, is allowed. The definition allowed it; the check
+  script refused it.
+
+Small fixes:
+- The definition's example of a left-out action names the button, `postCard/like`, not its words.
+- The user ruled that an author can fill a Slot of a component inside the one they hold, as changed words
+  and left-out actions already reach that deep.
+- The user asked for the check script to be fixed where possible: it let a Text in a Form read a row's
+  values, its made-up record played an uploaded file, and 16 settings were never tried.
+
+Publishing. The plan was to publish the definition, then build the starter set. Ruled, as proposed: build
+the starter set first, and publish just before the wizard offers it to anyone. Why: an account accepts
+records whose definition isn't published, so the starter set can try the format while any problem it finds
+is still free to fix. The reason for the original order, that our own records use the type before anyone
+else's do (2026-12-17, sixth entry), holds either way.
+
+Worked out while applying it, not ruled on separately:
+- A component's author marks a text input with `whenEmpty: "handle"` to have it hold the handle when it is
+  empty. In a group made by the same person as another, the handle shows even when that person has no
+  record of the group's type.
+- A Slot an author fills deeper down is one its own author left empty.
+- The checklist example labels each checkbox with its item's words, so its row drops the Link that
+  repeated them, and component.md's sample piece no longer picks a page.
+
+### To apply
+
+- `schema/place.starting.component.json`, `schema/component-examples/`, `schema/component.md`,
+  `schema/v0.md` (rules 128 and 131, hole 17) and `scripts/check-component-definition.mjs` — done
+  2026-12-21.
+- `notes/component-builder.md` and `notes/triage.md` (B13, F20's row) — done 2026-12-21.
+- `../appspec-wizard-deploy/lexicons/place/starting/component.json`, copied again, uncommitted there — done
+  2026-12-21.
+- `../appspec-wizard-deploy`: the hidden Form field, hole 17 and the handle — not started; they come with
+  piece 3.
+- `notes/wizard-flow.md` — waits for piece 4, with the rest of adding a person's component (twelfth entry
+  today).
+
+## 2026-12-21 (seventeenth) — A List's words for when it is empty take a mix (triage F20)
+
+Applying the sixteenth entry left one place where an author types words that still took typed words only:
+what a List shows when it has nothing to repeat over. Proposed: the same mix as a label, so a profile card
+can say "Ben hasn't posted yet." Why now: a single piece of typed words can't become a list once the
+definition is published. Ruled by the user, as proposed ("Mix empty-List words").
+
+What an empty value in these words shows joins the open question on labels and button words
+(`schema/component.md`, "Still to settle"), which can wait for piece 3.
+
+### To apply
+
+- `schema/place.starting.component.json`, `schema/component-examples/` (the profile card now says "Ben
+  hasn't posted yet."), `schema/component.md` and `notes/component-builder.md` ("How a building block gets
+  its values", "Lists") — done 2026-12-21.
+- `../appspec-wizard-deploy/lexicons/place/starting/component.json`, copied again, uncommitted there — done
+  2026-12-21.
+
+## 2026-12-21 (eighteenth) — Two more rules for components, found while rewriting the check script (triage F20)
+
+Two gaps nothing refused:
+- A Button or Link that opens a page with one record of a group of many could sit outside that group's
+  List, such as "this post" outside the posts' List, where there is no single post to open. Proposed: it
+  sits inside the List, as a Button that deletes already does.
+- An author could pick a type for a Text field or File picker that doesn't fit what it fills, such as one
+  line for a date or any file for a picture, so the saved record would come out wrong. Proposed: the type
+  fits the input.
+
+Ruled by the user, both as proposed ("Add both rules"). A Text field for a text input still offers one line
+or several, and a File picker for a file input can still be limited to pictures.
+
+### To apply
+
+- `schema/component.md` (rules 15 and 17), `notes/component-builder.md` ("The building blocks", "Forms and
+  actions") and `scripts/check-component-definition.mjs` — done 2026-12-21.
