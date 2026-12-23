@@ -1665,3 +1665,24 @@ Second run, 2026-12-18 (ea46678, with those fixes): all 1,086 passed, in 6 minut
 fixed tests passed first time. One other test passed only on a second try: entry 14's Firefox crash
 again, during the accessibility scan after signing out (`z-stage3-walks.spec.ts`, walk (e), 1440px).
 It passes 16 of 16 in Firefox here, so it is left as it is.
+
+## 78. List and Table are not offered for a type a person keeps only one of (triage B4), 2026-12-22
+
+The card "How should … be shown?" offered List and Table for a piece whose data type a person
+keeps only one of, such as settings or a profile. Such a piece could never show more than one
+row.
+
+As built, in the working copy of `staging`, not yet committed:
+- On that card the List and Table tiles are grayed out with "for a type a person keeps several
+  of", as other tiles are when they don't fit (`src/templates/t12-realization.ts`). When the
+  piece shows several data types, the tiles are grayed out only if a person keeps one of each.
+- The exception: a piece that shows other people's records keeps both tiles, since a list of
+  everyone's profile has many rows.
+- Not changed: Gallery, Calendar and Checklist, which also show many records, are still offered
+  for such a type. Designs saved before the change keep any list or table they have.
+
+Leaving the other three kinds alone was ruled by the user, 2026-12-22. The wording and the
+exception were chosen here, open to review.
+
+Tested here: the type check; all 1,463 unit tests, two of them new; the 36 browser tests in
+`b4-components-forming-and-realizing.spec.ts` and `d-inlay-use-a-published-component.spec.ts`.
