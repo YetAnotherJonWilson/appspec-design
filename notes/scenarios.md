@@ -19,29 +19,19 @@ What the user ruled when he went over scenarios 1 to 3 (2026-12-24):
 - The list is not meant to be complete. Scenarios are added as they come up, by the user
   suggesting one or asking for ideas.
 
-To fix, from that review. Scenarios 4 to 6 are not yet gone over.
-
-1. "Visiting for the first time" is the landing tour and little else. It may stay first, as
-   "a first-time visitor arrives and sees the landing tour", but what a new visitor then does
-   (steps 10 to 12, the two doors and their cards) belongs in scenarios of its own, and
-   step 13, a stranger at someone's public page, is not part of the tour at all.
-2. "Choosing an app to work on", steps 4 to 6: the frame shows the mockup's notes and
-   controls above the builder (`ui-04`, `ui-09`). The dashboard's frame
-   (`dashboard/page/frame.js`) should show the builder alone. It cuts a mockup down to an
-   element it knows as the drawn screen, and these two have none: their notes sit in a
-   `.knobs` block, and the builder is the `.hdr` and `#main` after it.
-3. Each scenario's opening paragraph states its circumstance in the same form: the page
-   arrived at, and signed in, not signed in, or not signed in with an app left in the browser.
+Not yet gone over by the user: "Creating an app without signing in", "Building a page from
+existing apps", "Opening an AppSpec file", "Adding an app to a dashboard" and "Opening and
+searching the library".
 
 Scenarios not yet written. Add ideas here; each becomes a `## ` section when written.
 
-- A new visitor creates an app without signing in.
-- A new visitor builds a page from existing apps.
-- A stranger arrives at someone's public page.
+- A stranger arrives at someone's public page: no tour, and the line at the foot of the page is
+  their door in (`ui-17-tour-owner-header.html#visitor`, § 7 item 1).
 - A person sees their own dashboard for the first time.
 
-To add a scenario: a `## ` heading, one paragraph giving the circumstance, then a table with
-the five columns used below, one row per step.
+To add a scenario: a `## ` heading, one paragraph, then a table with the five columns used
+below, one row per step. The paragraph opens with the circumstance, always in the form "Arrives
+at (the page), (signed in, or not signed in, or not signed in with an app left in the browser)."
 
 A script reads the tables, so each column has one form:
 
@@ -54,8 +44,8 @@ A script reads the tables, so each column has one form:
 
 ## Visiting for the first time
 
-A person who is not signed in, with no app kept in the browser, arrives at the site's address.
-They are shown an example person's page, one scene at a time, and then a card with two doors.
+Arrives at the site's address, not signed in. A first-time visitor sees the landing tour: an
+example person's page, one scene at a time, and then a card with two doors.
 
 | Step | What happens | Drawing | Spec | Built |
 |---|---|---|---|---|
@@ -68,14 +58,43 @@ They are shown an example person's page, one scene at a time, and then a card wi
 | How it was made | The builder is shown: every app here was made by answering questions, with no code. | `ui-17-tour-owner-header.html#s7` | § 7 item 1 point 6 | planned |
 | Together | Everything lights up at once: her data, her page, her apps. | `ui-17-tour-owner-header.html#s8` | § 7 item 1 point 6 | planned |
 | Where to begin | The opening card asks "Where would you like to begin?" and offers two doors, "Build my page from existing apps" and "Create an app". Its fine print has a link for someone who already has a page and one for someone with a saved file. | `ui-17-tour-owner-header.html#s9` | § 1 item 1 | built |
-| The app door | "Create an app" opens a card asking "What would you like to build?" | `ui-17-tour-owner-header.html#qtext` | § 1 item 1 | built |
-| Sign in, or not | Next opens the sign-in card with "Continue without signing in" beside Sign in. Either way the builder opens. | `ui-17-tour-owner-header.html#qsignapp` | § 1 item 2 | built |
-| The page door | "Build my page from existing apps" opens a sign-in card with no way around it, since a page lives in the person's own repo. | `ui-17-tour-owner-header.html#qsignpage` | § 1 item 2 | built |
-| Arriving at someone else's page | A stranger who arrives at a person's public page gets no tour. The line at the foot of that page is their door in. | `ui-17-tour-owner-header.html#visitor` | § 7 item 1 | planned |
+
+## Creating an app without signing in
+
+Arrives at the site's address, not signed in. A new visitor picks "Create an app" and carries
+on without an account, the app kept in their browser.
+
+| Step | What happens | Drawing | Spec | Built |
+|---|---|---|---|---|
+| The two doors | At the end of the landing tour the opening card asks "Where would you like to begin?" The person picks "Create an app". | `ui-17-tour-owner-header.html#s9` | § 1 item 1 | built |
+| Saying what to build | A card asks "What would you like to build?" The person writes a sentence and presses Next. | `ui-17-tour-owner-header.html#qtext` | § 1 item 1 | built |
+| Passing up the sign-in | The sign-in card says the app can be saved in this browser instead. The person picks "Continue without signing in". | `ui-17-tour-owner-header.html#qsignapp` | § 1 item 2 | built |
+| The first question | The builder opens with their sentence already in Answers and the first question as a card in the middle. | `ui-08-landing-tour.html#framing` | § 1 item 2 | built |
+| Name and kind | The next card asks what the app is called and what kind of app it is. | `ui-08-landing-tour.html#namekind` | § 1 item 2 | built |
+| Answering the rest | The card moves beside the part of the map each question is about, and the map fills in as the person answers. The drawing shows a signed-in person; this one sees Sign in where the handle is, and no way back to a dashboard. | `ui-04-layout-d.html` | § 1 item 4 | built |
+| Nothing left to answer | A card says the app is ready to generate. The person presses Generate. | `ui-28-finished-card.html#s1` | § 1 item 7 | built |
+| Downloading the app | The generate dialog offers the download alone; putting the app online is grayed out, since it needs a sign-in. Generate downloads the app. | `ui-27-generate-dialog.html#s3-public` | § 1 item 11 | built |
+
+## Building a page from existing apps
+
+Arrives at the site's address, not signed in. A new visitor picks "Build my page from existing
+apps", signs in, and fills their page from the library.
+
+| Step | What happens | Drawing | Spec | Built |
+|---|---|---|---|---|
+| The two doors | At the end of the landing tour the opening card asks "Where would you like to begin?" The person picks "Build my page from existing apps". | `ui-17-tour-owner-header.html#s9` | § 1 item 1 | built |
+| Signing in | The sign-in card has no way around it, since a page lives in the person's own repo. They type their handle and press Sign in. | `ui-17-tour-owner-header.html#qsignpage` | § 1 item 2 | built |
+| Approving at their own server | The browser leaves for the person's server, which shows its own approval screen, and then comes back. | not drawn | § 1 item 2 | built |
+| The library, already open | Their dashboard opens empty and ready to arrange, with the library open over it. | `ui-15-library.html#b5` | § 7 item 1 point 2 | planned |
+| Collecting an app | The person picks an app and presses Collect. The first time, a notice says that nothing on their server is private yet, and they press Collect again. | `ui-15-library.html#b3` | § 7 item 8 | planned |
+| The app on the shelf | The app's tile arrives at the front of the shelf. | `ui-15-library.html#b4` | § 7 item 8 | planned |
+| Placing it | The person drags the tile up onto the page and presses Done. | `ui-13-dashboard-modes.html#a2` | § 7 item 6 | planned |
+| The dashboard at rest | The app runs on their dashboard. The drawing shows a person with three. | `ui-13-dashboard-modes.html#a1` | § 7 item 3 | planned |
 
 ## Signing in
 
-Signing in happens at the person's own server; the site asks only for a handle. The card comes
+Arrives at the site's address, not signed in; for the last two steps, not signed in with an app
+left in the browser. Signing in happens at the person's own server; the site asks only for a handle. The card comes
 up from the opening card's two doors, from the header's Sign in, and at once for a person who
 left an app in the browser. The `ui-08` drawings here give the card's words; its look is `ui-17`'s.
 
@@ -96,7 +115,8 @@ left an app in the browser. The `ui-08` drawings here give the card's words; its
 
 ## Choosing an app to work on
 
-A signed-in person who has made apps before arrives and picks one to carry on with.
+Arrives at the site's address, signed in. The person has made apps before and picks one to
+carry on with.
 
 | Step | What happens | Drawing | Spec | Built |
 |---|---|---|---|---|
@@ -111,7 +131,8 @@ A signed-in person who has made apps before arrives and picks one to carry on wi
 
 ## Opening an AppSpec file
 
-An AppSpec file is an app's design saved as a file, named after the app and ending
+Arrives at the site's address, not signed in; for the two steps that say so, signed in. An
+AppSpec file is an app's design saved as a file, named after the app and ending
 `.appspec.json`. Export makes one, and there are three ways to open one.
 
 | Step | What happens | Drawing | Spec | Built |
@@ -127,7 +148,8 @@ An AppSpec file is an app's design saved as a file, named after the app and endi
 
 ## Adding an app to a dashboard
 
-An app reaches the dashboard in two ways: Generate puts an app the person built there, and
+Arrives at the site's address, signed in, which opens their dashboard. An app reaches the
+dashboard in two ways: Generate puts an app the person built there, and
 arranging places any app from the shelf, their own or one collected from the library.
 
 | Step | What happens | Drawing | Spec | Built |
@@ -145,7 +167,8 @@ arranging places any app from the shelf, their own or one collected from the lib
 
 ## Opening and searching the library
 
-The library is the list of apps whose authors chose to list them. It is opened while arranging.
+Arrives at the site's address, signed in, which opens their dashboard. The library is the list
+of apps whose authors chose to list them, and it is opened while arranging.
 The first version has a search box and no filter: no categories, and one order, newest listed
 first (§ 7 item 17 points 2 and 3).
 

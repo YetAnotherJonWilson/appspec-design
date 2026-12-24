@@ -904,11 +904,10 @@ Built:
 2. **Mockups and scenarios** (2026-12-24). Every mockup with its standing, read from
    `builder/ui-spec.md` Appendix B, and each scenario of `notes/scenarios.md` stepped
    through back and forward, the mockup shown at each step's screen.
-   `scripts/check-scenarios.sh` holds the scenarios to the catalog. The six scenarios there
-   are a first draft, and each step's "built" mark was judged from the website's code. The
-   user went over the first three on 2026-12-24; what he ruled a scenario is, the fixes
-   still to make and the scenarios still to write head `notes/scenarios.md`. Those fixes
-   come before stage 3.
+   `scripts/check-scenarios.sh` holds the scenarios to the catalog. The eight scenarios
+   there are drafts, and each step's "built" mark was judged from the website's code. What the
+   user ruled a scenario is, the five he has not yet gone over and the ones still to write
+   head `notes/scenarios.md`. His review comes before stage 3.
 
 Planned, in this order, each shown to the user before the next starts:
 

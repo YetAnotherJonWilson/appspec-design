@@ -45,7 +45,8 @@ add a heading and a table with the same five columns; to change a step, change i
 Appendix B gives the tag for each screen, and on the page every tag in it is a link to try.
 
 A frame shows the mockup file itself, cut down to its drawn screen where the page can find
-one, so a mockup changed on disk is changed on the page at the next read.
+one, or without its bar of notes and controls where the rest of the page is the screen, so a
+mockup changed on disk is changed on the page at the next read.
 
 ## Tests
 

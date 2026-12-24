@@ -1,9 +1,14 @@
 // A mockup shown inside the dashboard. A mockup file is a whole page: notes, controls, and
 // somewhere among them the drawn screen. The frame loads the file as it is and, where it can
-// find the drawn screen, shows that part alone, scaled to fit. Nothing in the mockup changes.
+// find the drawn screen, shows that part alone, scaled to fit. A mockup whose whole page is
+// the screen, under a bar of notes and controls, is shown with that bar hidden. The mockup's
+// file does not change.
 
 /** Where a mockup keeps its drawn screen, most specific first. */
 const SCREEN = ['#scr', '#stage', '#screen', '.screen'];
+
+/** The bar of notes and controls above a mockup that is otherwise all screen. */
+const CONTROLS = '.knobs';
 
 const WIDE = 1360;
 const NARROW = 390;
@@ -11,6 +16,14 @@ const NARROW = 390;
 const PAGE_HEIGHT = { wide: 820, narrow: 760 };
 
 export const mockupAddress = (file, tag) => `/mockups/${file}${tag ? `#${tag}` : ''}`;
+
+/** Hides the mockup's bar of controls, and has the mockup lay itself out again without it. */
+function hideControls(doc) {
+  const shown = [...doc.querySelectorAll(CONTROLS)].filter((bar) => bar.style.display !== 'none');
+  if (shown.length === 0) return;
+  for (const bar of shown) bar.style.display = 'none';
+  doc.defaultView.dispatchEvent(new Event('resize'));
+}
 
 /**
  * The frame for `file` opened at `tag`. `narrow` asks for a phone's width; a drawing that
@@ -53,6 +66,7 @@ export function mockupFrame(file, tag, { narrow = false, small = false, onOneWid
 
     if (!screen) {
       // One whole page: show its top at the frame's own size, and let it scroll inside.
+      hideControls(doc);
       if (!wide && doc.documentElement.scrollWidth > NARROW + 10) return widen(), fit();
       const width = wide ? WIDE : NARROW;
       const scale = Math.min(1, available / width);

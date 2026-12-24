@@ -11,8 +11,8 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 _Updated 2026-12-24._
 
-**Next action:** the three fixes to the project dashboard's scenarios, listed at the top of `notes/scenarios.md`.
-Then the user goes over scenarios 4 to 6, and stage 3 follows (roadmap H, which names the full plan).
+**Next action:** the user goes over the five project dashboard scenarios not yet reviewed, named at the top of
+`notes/scenarios.md`. Then stage 3 follows (roadmap H, which names the full plan).
 When the user returns to the website: F20's piece 3 (priority 1), the starter set, first deciding what it
 holds. Steps: `notes/component-builder.md`, "Building it".
 Nothing goes to the website's `main` until the full browser tests pass on `staging` (build-log entry 77).
@@ -23,8 +23,8 @@ Paused until version 1, then archived: the older design threads (`mockups/ui-09-
 roadmap C4, C9, C10, C12, the generator spec).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: this session's notes (this file, `notes/roadmap.md`,
-`notes/scenarios.md`, `archive/status-log.md`), and the definition's copy in the website repo.
+message, then commits. Uncommitted: the scenario fixes (this file, `notes/roadmap.md`, `notes/triage.md`,
+`notes/scenarios.md`, `archive/status-log.md`, `dashboard/README.md`, `dashboard/page/frame.js`), and the definition's copy in the website repo.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

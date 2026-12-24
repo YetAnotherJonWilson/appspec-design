@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-24 (later) — The three scenario fixes made
+
+- "Visiting for the first time" ends at the opening card; what a visitor does next is two new scenarios,
+  "Creating an app without signing in" and "Building a page from existing apps"; the stranger at a public
+  page is on the list still to write
+- the dashboard's frame hides a mockup's bar of notes and controls, so `ui-04` and `ui-09` show the builder alone
+- every scenario opens with its circumstance in one form
+- 28 reader tests and `scripts/check-scenarios.sh` pass; checked in the page
+- found on the way and added to the triage list as B14: the ready-to-generate card promises a dashboard to a
+  person who is not signed in
+
 ### 2026-12-24 — The project dashboard: stages 1 and 2 built, scenarios 1 to 3 reviewed
 
 A break from the website's priorities. The user asked for one page showing where the work stands, how the
