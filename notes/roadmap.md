@@ -883,3 +883,32 @@ contract-only — the implementing service may compute anything (aggregation, ra
 chain-walking) so long as the response matches the declared shape — so this is the natural
 home for reads whose internal rule the schema chooses not to describe. Nothing here is
 designed; no method library exists.
+
+## H. A project dashboard — `active` (begun 2026-12-23; stage 1 of 5 built)
+
+**Blocked on:** nothing for stages 2 to 4. Stage 5 needs three things from the user: which
+Workers plan the Cloudflare account is on, a read-only Cloudflare token that he creates and
+stores himself, and his go-ahead before the website starts counting page loads.
+
+One page on the user's machine that shows where the work stands, how the website is built,
+how a scenario plays out from screen to screen, and the visitor and Cloudflare numbers. It is
+read from the notes, the mockups and the two repos each time it opens, so nothing on it is
+typed by hand twice. The code is in `dashboard/`; `dashboard/README.md` says how to run it.
+
+Built, 2026-12-23:
+
+1. **Where things stand.** The README's current status, the "In flight" list, the triage
+   list, this roadmap, the build log, and what is waiting to go live on the website.
+
+Planned, in this order, each shown to the user before the next starts:
+
+2. **Mockups and scenarios.** Every mockup, read from `builder/ui-spec.md` Appendix B
+   table 3, and a new `notes/scenarios.md` listing each scenario's screens in order, to step
+   through back and forward.
+3. **Pictures of the real site.** A script in the website repo would take them, so that a
+   scenario step can show the mockup beside what is built.
+4. **How the site is built.** A write-up with diagrams in the website repo
+   (`docs/architecture.md`), checked against the code and drawn on the dashboard.
+5. **Visitors, users and Cloudflare usage.** The website's worker would count page loads,
+   with nothing that identifies a person. The dashboard would show the counts, and a
+   scheduled check on GitHub would email the user when usage spikes.

@@ -1,0 +1,264 @@
+// Run with: node --test "dashboard/**/*.test.mjs"
+//
+// Each reader is tested twice: on a small sample that shows the shape it expects, and on
+// the real note, so that a note drifting out of shape fails here before it fails on the page.
+
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { describe, test } from 'node:test';
+
+import { designRepo } from '../repos.mjs';
+import { NOTES } from './all.mjs';
+import { parseBuildLog } from './build-log.mjs';
+import { parseInFlight } from './build-plan.mjs';
+import { ReadProblem, firstSentence, splitRow } from './markdown.mjs';
+import { parseStatus } from './readme-status.mjs';
+import { parseRoadmap } from './roadmap.mjs';
+import { parseTriage } from './triage.mjs';
+
+const realNote = (name) => readFile(resolve(designRepo, NOTES[name].file), 'utf8');
+
+describe('table rows and sentences', () => {
+  test('a row splits on its pipes, and an escaped pipe stays in its cell', () => {
+    assert.deepEqual(splitRow('| F1 | either `a\\|b` | 2 | open |'), ['F1', 'either `a|b`', '2', 'open']);
+  });
+
+  test('a full stop inside brackets or code does not end the first sentence', () => {
+    assert.equal(
+      firstSentence('Show the page (ruled 2026-12-01. See `notes/x.md`). Then the rest.'),
+      'Show the page (ruled 2026-12-01. See `notes/x.md`).',
+    );
+  });
+
+  test('a long first sentence is cut at a word', () => {
+    const cut = firstSentence(`${'word '.repeat(60)}end.`, 40);
+    assert.ok(cut.length <= 41 && cut.endsWith('…'));
+  });
+});
+
+describe('the triage list', () => {
+  const sample = [
+    '# Triage list',
+    '',
+    '## Bugs',
+    '',
+    '| #   | Description | Priority     | Status |',
+    '| --- | ----------- | ------------ | ------ |',
+    '| B8  | A choice field comes back as plain text. More follows. | 2 (proposed) | open   |',
+    '| B5  | A renamed app keeps its old address. | 3 | fixed, live 2026-12-18 |',
+    '| B6  | too | few |',
+    '',
+    'Decided, not to build: a made-up',
+    'example.',
+    '',
+    '## Features',
+    '',
+    '| # | Description | Priority | Status |',
+    '| --- | --- | --- | --- |',
+    '| F6 | Show records from anyone. | 1 | hosting it ourselves |',
+  ].join('\n');
+
+  test('reads each row with its priority, state and line', () => {
+    const { sections, warnings } = parseTriage(sample);
+    assert.deepEqual(sections.map((each) => [each.title, each.rows.length]), [['Bugs', 2], ['Features', 1]]);
+    const [b8, b5] = sections[0].rows;
+    assert.deepEqual(
+      { id: b8.id, kind: b8.kind, priority: b8.priority, proposed: b8.proposed, state: b8.state, line: b8.line },
+      { id: 'B8', kind: 'bug', priority: '2', proposed: true, state: 'open', line: 7 },
+    );
+    assert.equal(b8.title, 'A choice field comes back as plain text.');
+    assert.equal(b5.state, 'done');
+    assert.equal(sections[1].rows[0].state, 'note');
+    assert.deepEqual(sections[0].notes, ['Decided, not to build: a made-up example.']);
+    assert.deepEqual(warnings, ['line 9 has 3 cells, not 4; skipped']);
+  });
+
+  test('says so when a table has other columns', () => {
+    assert.throws(() => parseTriage('## Bugs\n\n| # | What | Priority | Status |\n'), ReadProblem);
+  });
+
+  test('says so when there is no table', () => {
+    assert.throws(() => parseTriage('# Triage list\n\nNothing here.\n'), ReadProblem);
+  });
+
+  test('the real note reads cleanly', async () => {
+    const { sections, warnings } = parseTriage(await realNote('triage'));
+    assert.deepEqual(warnings, []);
+    const rows = sections.flatMap((each) => each.rows);
+    assert.ok(rows.length > 0);
+    assert.equal(new Set(rows.map((row) => row.id)).size, rows.length, 'no id is used twice');
+  });
+});
+
+describe('the roadmap', () => {
+  const sample = [
+    '# Roadmap',
+    '',
+    '**Blocked on (added 2026-08-26).** Every item carries a line.',
+    '',
+    '## A. Process: a pipeline — `active` (built 2026-08-26)',
+    '',
+    '**Blocked on:** nothing. More may',
+    'follow here.',
+    '',
+    '## C. Product directions',
+    '',
+    '### C6. Private data — first slice: a preference — `idea` (captured 2026-08-23)',
+    '',
+    '**Blocked on:** a co-spec agreed with the user.',
+    '',
+    '### C7. No line under this one — `idea`',
+    '',
+    'Body text.',
+  ].join('\n');
+
+  test('reads each heading with its status and what blocks it', () => {
+    const { items, warnings } = parseRoadmap(sample);
+    assert.deepEqual(
+      items.map(({ id, parent, title, status, free }) => ({ id, parent, title, status, free })),
+      [
+        { id: 'A', parent: null, title: 'Process: a pipeline', status: 'active', free: true },
+        { id: 'C', parent: null, title: 'Product directions', status: null, free: false },
+        { id: 'C6', parent: 'C', title: 'Private data — first slice: a preference', status: 'idea', free: false },
+        { id: 'C7', parent: 'C', title: 'No line under this one', status: 'idea', free: false },
+      ],
+    );
+    assert.equal(items[0].note, '(built 2026-08-26)');
+    assert.equal(items[0].blockedOn, 'nothing. More may follow here.');
+    assert.equal(items[1].blockedOn, null);
+    assert.deepEqual(warnings, ['C7 (line 16) has a status but no "Blocked on:" line']);
+  });
+
+  test('the real note reads cleanly', async () => {
+    const { items, warnings } = parseRoadmap(await realNote('roadmap'));
+    assert.deepEqual(warnings, []);
+    assert.ok(items.some((item) => item.status === 'active'));
+  });
+});
+
+describe('the build log', () => {
+  const sample = [
+    '# Build log',
+    '',
+    '## 1. The layout tree (roadmap C9, C10), 2026-11-28',
+    '',
+    'The first paragraph',
+    'of entry one.',
+    '',
+    'A second paragraph.',
+    '',
+    '## Stage 1 status, 2026-11-28',
+    '',
+    '## 3. A staging copy, ruled by the user, 2026-12-07',
+    'Straight after the heading.',
+    '',
+    '## Something else',
+  ].join('\n');
+
+  test('reads numbered entries and notes what does not fit', () => {
+    const { entries, warnings } = parseBuildLog(sample);
+    assert.deepEqual(
+      entries.map(({ number, title, date, summary, line }) => ({ number, title, date, summary, line })),
+      [
+        { number: 1, title: 'The layout tree (roadmap C9, C10)', date: '2026-11-28', summary: 'The first paragraph of entry one.', line: 3 },
+        { number: 3, title: 'A staging copy, ruled by the user', date: '2026-12-07', summary: 'Straight after the heading.', line: 12 },
+      ],
+    );
+    assert.deepEqual(warnings, [
+      'line 15: the heading "Something else" is not a numbered entry',
+      'entry 3 follows entry 1',
+    ]);
+  });
+
+  test('the real note reads cleanly, numbered from 1 with no gap', async () => {
+    const { entries, warnings } = parseBuildLog(await realNote('buildLog'));
+    assert.deepEqual(warnings, []);
+    assert.equal(entries[0].number, 1);
+    assert.equal(entries.at(-1).number, entries.length);
+  });
+});
+
+describe('the "In flight" list', () => {
+  const sample = [
+    'Next: the order is set by triage.',
+    '',
+    'In flight (2026-12-16):',
+    '- F6, records from anyone: the trial worked',
+    '  (`notes/happyview.md`).',
+    '- The full tests run on GitHub.',
+    '  - Nothing moves until that run passes,',
+    '    not even small things.',
+    '  - Run only the affected tests.',
+    '- F15, staging: set up.',
+    '',
+    'The working method:',
+    '- not part of the list',
+  ].join('\n');
+
+  test('reads each bullet with its id, label, body and points', () => {
+    const { date, line, items } = parseInFlight(sample);
+    assert.equal(date, '2026-12-16');
+    assert.equal(line, 3);
+    assert.deepEqual(items, [
+      { id: 'F6', label: 'F6, records from anyone', body: 'the trial worked (`notes/happyview.md`).', points: [], line: 4 },
+      {
+        id: null,
+        label: 'The full tests run on GitHub.',
+        body: '',
+        points: ['Nothing moves until that run passes, not even small things.', 'Run only the affected tests.'],
+        line: 6,
+      },
+      { id: 'F15', label: 'F15, staging', body: 'set up.', points: [], line: 10 },
+    ]);
+  });
+
+  test('says so when the list is gone', () => {
+    assert.throws(() => parseInFlight('Nothing is in flight.\n'), ReadProblem);
+  });
+
+  test('the real note has a list', async () => {
+    assert.ok(parseInFlight(await realNote('inFlight')).items.length > 0);
+  });
+});
+
+describe("the README's current status", () => {
+  const sample = [
+    '# appspec-design',
+    '',
+    '## Current status',
+    '',
+    '_Updated 2026-12-23._',
+    '',
+    '**Next action:** the starter set, which is a long line that wraps',
+    'onto a second line.',
+    'Nothing goes to `main` first.',
+    '',
+    'A second paragraph.',
+    '',
+    '## To resume',
+    '',
+    'Not part of the status.',
+  ].join('\n');
+
+  test('reads the date and each paragraph as its statements', () => {
+    assert.deepEqual(parseStatus(sample), {
+      updated: '2026-12-23',
+      paragraphs: [
+        ['**Next action:** the starter set, which is a long line that wraps onto a second line.', 'Nothing goes to `main` first.'],
+        ['A second paragraph.'],
+      ],
+      line: 3,
+    });
+  });
+
+  test('says so when the section is gone', () => {
+    assert.throws(() => parseStatus('# appspec-design\n\n## Structure\n'), ReadProblem);
+  });
+
+  test('the real README has a dated status', async () => {
+    const { updated, paragraphs } = parseStatus(await realNote('status'));
+    assert.match(updated, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(paragraphs.length > 0);
+  });
+});
