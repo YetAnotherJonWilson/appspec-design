@@ -1672,7 +1672,7 @@ The card "How should … be shown?" offered List and Table for a piece whose dat
 keeps only one of, such as settings or a profile. Such a piece could never show more than one
 row.
 
-As built, in the working copy of `staging`, not yet committed:
+As built:
 - On that card the List and Table tiles are grayed out with "for a type a person keeps several
   of", as other tiles are when they don't fit (`src/templates/t12-realization.ts`). When the
   piece shows several data types, the tiles are grayed out only if a person keeps one of each.
@@ -1686,3 +1686,6 @@ exception were chosen here, open to review.
 
 Tested here: the type check; all 1,463 unit tests, two of them new; the 36 browser tests in
 `b4-components-forming-and-realizing.spec.ts` and `d-inlay-use-a-published-component.spec.ts`.
+
+Tested by the user on staging, 2026-12-23, after the full browser run passed on GitHub. `main`
+fast-forwarded to `staging` and pushed (f5e0b2c live).

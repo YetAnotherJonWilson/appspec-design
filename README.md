@@ -9,7 +9,7 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-21._
+_Updated 2026-12-23._
 
 **Next action:** F20's piece 3 (priority 1), the starter set: first decide which of the 20 Inlay components
 it replaces and what else it holds. Its components are `place.starting.component` records
@@ -25,8 +25,8 @@ Paused until version 1, then archived: the older design threads
 `notes/build-log.md` decided much of what they left open.
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: this session's changes, and the
-definition's copy in the website repo.
+message, then commits. Uncommitted: this session's notes (`notes/build-log.md`, `notes/triage.md`, this
+file, `archive/status-log.md`), and the definition's copy in the website repo.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-23 — Triage B4 fixed and live
+
+The card "How should … be shown?" no longer offers List or Table for a data type a person keeps only
+one of; the tiles are grayed out with "for a type a person keeps several of" (build-log entry 78).
+- a piece that shows other people's records keeps both tiles
+- Gallery, Calendar and Checklist are unchanged (ruled by the user, 2026-12-22)
+- tested by the user on staging after the full browser run passed on GitHub; `main` fast-forwarded to
+  `staging` and pushed (f5e0b2c)
+- the rows for B4, B12, F5 and F15 are off `notes/triage.md`; F1's row stays until its "media player and
+  timer still wait" note has a home
+
 ### 2026-12-21 (fourth session) — The component record reviewed and changed before publishing
 
 A thorough review of the `place.starting.component` definition found it valid and true to the rulings, but
