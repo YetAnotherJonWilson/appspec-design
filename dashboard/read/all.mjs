@@ -4,13 +4,15 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-import { designRepo, findWebsiteRepo, websiteNotFound } from '../repos.mjs';
+import { designRepo, findWebsiteRepo, listMockups, websiteNotFound } from '../repos.mjs';
+import { compareWithFolder, parseCatalog } from './appendix-b.mjs';
 import { parseBuildLog } from './build-log.mjs';
 import { parseInFlight } from './build-plan.mjs';
 import { readDesignRepo, readWebsiteRepo } from './git.mjs';
 import { ReadProblem } from './markdown.mjs';
 import { parseStatus } from './readme-status.mjs';
 import { parseRoadmap } from './roadmap.mjs';
+import { checkScenarios, parseScenarios } from './scenarios.mjs';
 import { parseTriage } from './triage.mjs';
 
 /** The notes the page is drawn from, and the reader for each. */
@@ -20,6 +22,8 @@ export const NOTES = {
   triage: { file: 'notes/triage.md', parse: parseTriage },
   roadmap: { file: 'notes/roadmap.md', parse: parseRoadmap },
   buildLog: { file: 'notes/build-log.md', parse: parseBuildLog },
+  catalog: { file: 'builder/ui-spec.md', parse: parseCatalog },
+  scenarios: { file: 'notes/scenarios.md', parse: parseScenarios },
 };
 
 async function readNote({ file, parse }) {
@@ -68,8 +72,18 @@ export async function readAll() {
     Promise.all(names.map((name) => readNote(NOTES[name]))),
     readRepos(),
   ]);
-  return {
-    readAt: new Date().toISOString(),
-    parts: { ...Object.fromEntries(names.map((name, at) => [name, notes[at]])), ...repos },
-  };
+  const parts = { ...Object.fromEntries(names.map((name, at) => [name, notes[at]])), ...repos };
+  await crossCheck(parts);
+  return { readAt: new Date().toISOString(), parts };
+}
+
+/** What only shows when two sources are held side by side: the catalog, the folder, the scenarios. */
+async function crossCheck({ catalog, scenarios }) {
+  if (!catalog.ok) return;
+  try {
+    catalog.data.warnings.push(...compareWithFolder(catalog.data, await listMockups()));
+  } catch (error) {
+    catalog.data.warnings.push(`The mockups folder could not be listed: ${error.message}.`);
+  }
+  if (scenarios.ok) scenarios.data.findings = checkScenarios(scenarios.data, catalog.data);
 }

@@ -12,12 +12,16 @@ import { designRepo, findWebsiteRepo } from './repos.mjs';
 
 const PORT = Number(process.env.DASHBOARD_PORT ?? 4517);
 const PAGE = resolve(dirname(fileURLToPath(import.meta.url)), 'page');
+const MOCKUPS = resolve(designRepo, 'mockups');
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
 };
 
 /** The kinds of file the page may show as text. */
@@ -40,14 +44,36 @@ function send(response, status, type, body) {
 const sendJson = (response, status, value) =>
   send(response, status, 'application/json; charset=utf-8', JSON.stringify(value));
 
-async function sendPageFile(response, name) {
-  const full = inside(PAGE, name);
+/** One file from `folder`, as it is on disk: the page's own files, or a mockup for a frame. */
+async function sendFile(response, folder, name) {
+  const full = inside(folder, name);
   const type = TYPES[extname(name)];
   if (!full || !type) return sendJson(response, 404, { problem: 'no such file' });
   try {
     send(response, 200, type, await readFile(full));
   } catch {
     sendJson(response, 404, { problem: 'no such file' });
+  }
+}
+
+/**
+ * A mockup for one of the page's frames, opened at the screen `tag` names. The copy sent
+ * has one line added ahead of the mockup's own code, loading `page/in-frame.js`, which says
+ * why the tag is not simply put at the end of the frame's address.
+ */
+async function sendFramedMockup(response, name, tag) {
+  const full = inside(MOCKUPS, name);
+  if (!full || extname(name) !== '.html' || !/^[A-Za-z0-9-]+$/.test(tag)) {
+    return sendJson(response, 404, { problem: 'no such mockup' });
+  }
+  try {
+    const html = await readFile(full, 'utf8');
+    const added = `<script src="/page/in-frame.js" data-tag="${tag}"></script>`;
+    const head = /<head[^>]*>/i.exec(html);
+    const at = head ? head.index + head[0].length : 0;
+    send(response, 200, TYPES['.html'], html.slice(0, at) + added + html.slice(at));
+  } catch {
+    sendJson(response, 404, { problem: 'no such mockup' });
   }
 }
 
@@ -82,9 +108,14 @@ const server = createServer(async (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host}`);
   try {
     if (request.method !== 'GET') return sendJson(response, 405, { problem: 'read only' });
-    if (url.pathname === '/') return await sendPageFile(response, 'index.html');
+    if (url.pathname === '/') return await sendFile(response, PAGE, 'index.html');
     if (url.pathname.startsWith('/page/')) {
-      return await sendPageFile(response, url.pathname.slice('/page/'.length));
+      return await sendFile(response, PAGE, decodeURIComponent(url.pathname.slice('/page/'.length)));
+    }
+    if (url.pathname.startsWith('/mockups/')) {
+      const name = decodeURIComponent(url.pathname.slice('/mockups/'.length));
+      const tag = url.searchParams.get('at');
+      return tag ? await sendFramedMockup(response, name, tag) : await sendFile(response, MOCKUPS, name);
     }
     if (url.pathname === '/api/data') return sendJson(response, 200, await readAll());
     if (url.pathname === '/api/source') return await sendSource(response, url.searchParams);

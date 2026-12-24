@@ -243,6 +243,67 @@ details[data-wanted] { box-shadow: -18px 0 0 var(--mark), 18px 0 0 var(--mark); 
 .source li::marker { color: var(--ink-2); }
 .source li[data-wanted] { box-shadow: none; border-radius: 0; }
 
+/* A mockup in a frame: the mockup's own page inside, cut down to its drawn screen */
+
+.frame { position: relative; overflow: hidden; width: 100%; min-height: 120px; margin: 0 auto; background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
+.frame iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
+.frame.small { pointer-events: none; min-height: 0; aspect-ratio: 16 / 9; border-radius: 4px; }
+.frame.none { display: grid; place-items: center; min-height: 200px; background: var(--tint); color: var(--ink-2); font-style: italic; }
+.frame-tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 8px; }
+.frame-tools .choices { display: inline-flex; margin: 0; gap: 6px; }
+.frame-tools .src { margin-left: auto; }
+
+/* Cards with a small picture on top */
+
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.shot { position: relative; display: grid; gap: 6px; align-content: start; justify-items: start; padding: 10px 12px 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; }
+.shot:hover { border-color: var(--ink-2); }
+.shot h3 { font: 600 15px/1.3 var(--sans); }
+.shot h3 a { text-decoration: none; }
+.shot h3 a::after { content: ''; position: absolute; inset: 0; }
+.shot h3 a:focus-visible { outline: none; }
+.shot:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.walks { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.walks .shot h3 { font: 500 21px/1.25 var(--serif); }
+.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; }
+.about { margin-bottom: 10px; max-width: 100ch; }
+
+.meter { display: inline-flex; flex: none; align-items: center; gap: 3px; }
+.meter i { width: 9px; height: 9px; border: 1px solid var(--ink-2); border-radius: 2px; }
+.meter i.built { background: var(--good); border-color: var(--good); }
+.meter .n { margin-left: 6px; }
+
+.chip.built, .chip.m-current { border-color: var(--good); color: var(--good); }
+.chip.planned { border-style: dashed; color: var(--ink); }
+.chip.m-replaced { border-color: var(--warn); color: var(--warn); }
+.chip.m-rejected { border-color: var(--accent); color: var(--accent); }
+
+/* Stepping through a scenario, and one mockup on its own */
+
+.walk-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-bottom: 12px; }
+.walk-head h1 { font: 500 26px/1.2 var(--serif); overflow-wrap: anywhere; }
+.walk-head h1 code { font-size: 0.78em; }
+.crumb { color: var(--ink-2); }
+
+.stepper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 16px; }
+.arrow { padding: 4px 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; white-space: nowrap; }
+a.arrow:hover { border-color: var(--ink-2); }
+.arrow.off { opacity: 0.4; }
+.dots { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.dots a { display: block; width: 14px; height: 14px; border: 1.5px solid var(--ink-2); border-radius: 50%; }
+.dots a.built { background: var(--good); border-color: var(--good); }
+.dots a[aria-current] { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.step { margin-bottom: 32px; }
+.step > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 6px; }
+.step h2 { font: 500 22px/1.25 var(--serif); }
+.step .what { max-width: 105ch; min-height: 3em; margin-bottom: 10px; }
+
+.steps a.row[aria-current] { background: var(--mark); box-shadow: -18px 0 0 var(--mark), 18px 0 0 var(--mark); }
+.row .title .note { font-weight: 400; }
+.facts h2 { margin-top: 14px; }
+.facts p { max-width: 110ch; }
+
 @media (max-width: 860px) {
   .home { grid-template-columns: minmax(0, 1fr); }
   .stops { grid-template-columns: minmax(0, 1fr); gap: 22px; }

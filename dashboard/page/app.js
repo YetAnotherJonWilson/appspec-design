@@ -1,6 +1,8 @@
 // The dashboard's page. It asks the local server what the notes say right now and draws
 // that. Nothing is kept between reads: every view is drawn again from the latest answer.
 
+import { mockupAddress, mockupFrame } from './frame.js';
+
 const main = document.getElementById('main');
 const nav = document.getElementById('nav');
 const readAt = document.getElementById('read-at');
@@ -12,6 +14,10 @@ let lastReadAt = 0;
 
 /** Which rows the triage view shows: 'all', a priority, or 'proposed'. */
 let triageShown = 'all';
+
+/** Whether mockups are shown at a phone's width, and how the mockups view is grouped. */
+let frameNarrow = false;
+let mockupsBy = 'standing';
 
 // ---------------------------------------------------------------------------------------
 // Building elements
@@ -48,28 +54,52 @@ const INLINE = new RegExp(
  * A note's text with its markdown drawn: code, bold, emphasis and links. A triage id
  * (F20), a build-log entry ("entry 77") and a file path each become a link to that thing.
  */
-function rich(text, { links = true } = {}) {
+function rich(text, { links = true, drawing = null } = {}) {
   const out = document.createDocumentFragment();
   let from = 0;
   for (const match of text.matchAll(INLINE)) {
-    out.append(text.slice(from, match.index), drawToken(match.groups, links));
+    if (drawing) Object.assign(drawing, { text, at: match.index });
+    out.append(text.slice(from, match.index), drawToken(match.groups, links, drawing));
     from = match.index + match[0].length;
   }
   out.append(text.slice(from));
   return out;
 }
 
+/**
+ * The same for text out of the mockup catalog, where a tag such as `#s9` means a screen of
+ * the mockup named just before it: each tag becomes a link that opens that mockup at that
+ * screen. An ending such as `-back` is added to the tag before it, but only within the same
+ * clause, since further on it may belong to some other tag. `file` is the mockup the text
+ * is about before it names another.
+ */
+const richDrawing = (text, file) => rich(text, { drawing: { file, tag: null } });
+
 /** The same, with no links in it, for text that already sits inside a link or a row's opener. */
 const plain = (text) => rich(text, { links: false });
 
-function drawToken({ code, bold, link, url, em, id, entry }, links) {
+function drawToken({ code, bold, link, url, em, id, entry }, links, drawing) {
   if (code) {
     const inner = code.slice(1, -1);
     const shown = el('code', {}, inner);
-    return links && REPO_PATH.test(inner) ? el('a', { href: sourceHref(inner) }, shown) : shown;
+    if (!links) return shown;
+    const mockup = mockupNamed(inner);
+    if (mockup) {
+      if (drawing) Object.assign(drawing, { file: mockup, tag: null, tagIn: null });
+      return el('a', { href: mockupHref(mockup) }, shown);
+    }
+    if (drawing?.file && /^#[A-Za-z0-9-]+$/.test(inner)) {
+      Object.assign(drawing, { tag: inner.slice(1), tagIn: drawing.text, tagEnd: drawing.at + code.length });
+      return el('a', { href: mockupHref(drawing.file, drawing.tag) }, shown);
+    }
+    if (drawing?.tag && /^-[a-z0-9-]+$/.test(inner)) {
+      const sameClause = drawing.tagIn === drawing.text && !/[;.]/.test(drawing.text.slice(drawing.tagEnd, drawing.at));
+      if (sameClause) return el('a', { href: mockupHref(drawing.file, drawing.tag + inner) }, shown);
+    }
+    return REPO_PATH.test(inner) ? el('a', { href: sourceHref(inner) }, shown) : shown;
   }
-  if (bold) return el('strong', {}, rich(bold.slice(2, -2), { links }));
-  if (em) return el('em', {}, rich(em.slice(1, -1), { links }));
+  if (bold) return el('strong', {}, rich(bold.slice(2, -2), { links, drawing }));
+  if (em) return el('em', {}, rich(em.slice(1, -1), { links, drawing }));
   if (link) {
     const [, words, href] = /^\[(.+)\]\((.+)\)$/.exec(link);
     return links ? el('a', { href, target: '_blank', rel: 'noopener' }, words) : words;
@@ -82,6 +112,36 @@ function drawToken({ code, bold, link, url, em, id, entry }, links) {
 }
 
 const sourceHref = (file, line) => `#/source/design/${file}${line ? `:${line}` : ''}`;
+
+// The mockup catalog, read from the spec's Appendix B.
+
+const catalog = () => (latest.parts.catalog.ok ? latest.parts.catalog.data : null);
+const catalogRow = (file) => catalog()?.mockups.find((row) => row.files.includes(file));
+const mockupHref = (file, tag) => `#/mockups/${file}${tag ? `/${tag}` : ''}`;
+
+/** The mockup a name stands for: its file name, with or without `mockups/`, or the short `ui-17`. */
+function mockupNamed(name) {
+  const files = catalog()?.mockups.flatMap((row) => row.files) ?? [];
+  const bare = name.replace(/^mockups\//, '');
+  if (files.includes(bare)) return bare;
+  return /^ui-\d\d$/.test(bare) ? (files.find((file) => file.startsWith(`${bare}-`)) ?? null) : null;
+}
+
+/** A link to the place in the spec that rules something: "§ 7 item 17". */
+function specLink(spec) {
+  const line = spec.section && catalog()?.items[spec.section]?.[spec.item];
+  return line ? el('a', { class: 'src', href: sourceHref('builder/ui-spec.md', line) }, spec.text) : el('span', { class: 'src' }, spec.text);
+}
+
+const STANDING_WORDS = { current: 'Current', replaced: 'Replaced', rejected: 'Rejected' };
+
+function standingChip(row) {
+  if (!row?.standing) return chip('Standing not read', 'unknown');
+  return chip(row.inPart ? 'Current in part' : STANDING_WORDS[row.standing], `m-${row.standing}`);
+}
+
+const builtChip = (built) =>
+  built === null ? chip('Not marked', 'unknown') : chip(built ? 'Built' : 'Planned', built ? 'built' : 'planned');
 
 /** A small link to the place in a note that something was read from. */
 const sourceLink = (file, line, words = line ? `${file}, line ${line}` : file) =>
@@ -182,6 +242,37 @@ function drawHome() {
       card('Triage at a glance', triage, drawTriageCounts),
       card('Roadmap at a glance', roadmap, drawRoadmapCounts),
     ),
+    card('Scenarios: how much of each walk is built', latest.parts.scenarios, drawWalkRows, { wide: true }),
+  );
+}
+
+function drawWalkRows({ scenarios }) {
+  return el(
+    'ul',
+    { class: 'rows' },
+    scenarios.map((scenario) =>
+      el(
+        'li',
+        {},
+        el(
+          'a',
+          { class: 'row', href: `#/scenarios/${scenario.id}/1` },
+          el('span', { class: 'title' }, scenario.title),
+          builtMeter(scenario),
+        ),
+      ),
+    ),
+  );
+}
+
+/** One small square per step, filled where the website has the step. */
+function builtMeter(scenario) {
+  const built = scenario.steps.filter((step) => step.built).length;
+  return el(
+    'span',
+    { class: 'meter', role: 'img', 'aria-label': `${built} of ${count(scenario.steps.length, 'step')} built` },
+    scenario.steps.map((step) => el('i', { class: step.built ? 'built' : 'planned' })),
+    el('span', { class: 'n' }, ` ${built} of ${scenario.steps.length} built`),
   );
 }
 
@@ -621,6 +712,370 @@ function drawLogEntry(entry, file, wanted) {
 }
 
 // ---------------------------------------------------------------------------------------
+// A mockup in a frame, with the switch between a wide screen and a phone's width
+
+function framed(file, tag) {
+  const note = el('span', { class: 'n' });
+  const frame = mockupFrame(file, tag, {
+    narrow: frameNarrow,
+    onOneWidth: () => (note.textContent = 'This drawing has one width.'),
+  });
+  const widths = el(
+    'div',
+    { class: 'frame-tools' },
+    el(
+      'span',
+      { class: 'choices', role: 'group', 'aria-label': 'Width of the drawing' },
+      [
+        [false, 'Wide'],
+        [true, 'Narrow'],
+      ].map(([narrow, words]) =>
+        el(
+          'button',
+          { type: 'button', 'aria-pressed': String(frameNarrow === narrow), onclick: () => { frameNarrow = narrow; draw(); } },
+          words,
+        ),
+      ),
+    ),
+    note,
+    el('a', { class: 'src', href: mockupAddress(file, tag), target: '_blank', rel: 'noopener' }, 'Open the whole mockup in a new tab'),
+  );
+  return el('div', { class: 'framed' }, widths, frame);
+}
+
+/** A card with a small picture on top. Its title is the link, and the whole card takes the click. */
+function shot(href, picture, title, ...rest) {
+  return el('li', { class: 'shot' }, picture, el('h3', {}, el('a', { href }, title)), rest);
+}
+
+// ---------------------------------------------------------------------------------------
+// Scenarios
+
+function drawScenarios(rest) {
+  const part = latest.parts.scenarios;
+  const [id, number] = rest.split('/');
+  const scenario = part.ok && part.data.scenarios.find((each) => each.id === id);
+  if (scenario && scenario.steps.length > 0) return drawWalk(part, scenario, Number(number) || 1);
+
+  const head = viewHead(
+    'Scenarios',
+    'Walks through the site, one per thing a person comes to do. Step through one to see the drawing of each screen and whether the website has it yet.',
+    part.file,
+  );
+  if (!part.ok) return el('div', {}, head, problem(part));
+  return el(
+    'div',
+    {},
+    head,
+    warnings(part.data.warnings),
+    part.data.findings && warnings([...part.data.findings.problems, ...part.data.findings.cautions]),
+    el(
+      'ul',
+      { class: 'shots walks' },
+      part.data.scenarios.map((each) => {
+        const first = each.steps.find((step) => step.file);
+        return shot(
+          `#/scenarios/${each.id}/1`,
+          first ? mockupFrame(first.file, first.tag, { small: true }) : el('div', { class: 'frame small none' }, 'No drawing'),
+          each.title,
+          el('p', { class: 'note' }, plain(each.about)),
+          builtMeter(each),
+        );
+      }),
+    ),
+  );
+}
+
+const walkHref = (scenario, at) => `#/scenarios/${scenario.id}/${at + 1}`;
+
+function drawWalk(part, scenario, number) {
+  const { steps } = scenario;
+  const at = Math.min(Math.max(number, 1), steps.length) - 1;
+  const step = steps[at];
+  const arrow = (to, words, label) =>
+    to >= 0 && to < steps.length
+      ? el('a', { class: 'arrow', href: walkHref(scenario, to), 'aria-label': `${label}: ${steps[to].name}` }, words)
+      : el('span', { class: 'arrow off', 'aria-hidden': 'true' }, words);
+
+  return el(
+    'div',
+    { class: 'walk', 'data-walk': scenario.id },
+    el(
+      'header',
+      { class: 'walk-head' },
+      el('p', { class: 'crumb' }, el('a', { href: '#/scenarios' }, 'Scenarios'), ' / '),
+      el('h1', {}, scenario.title),
+    ),
+    el(
+      'nav',
+      { class: 'stepper', 'aria-label': 'Steps of this scenario' },
+      arrow(at - 1, '‹ Back', 'Back'),
+      el(
+        'ol',
+        { class: 'dots' },
+        steps.map((each, index) =>
+          el(
+            'li',
+            {},
+            el('a', {
+              href: walkHref(scenario, index),
+              class: each.built ? 'built' : 'planned',
+              title: `${index + 1}. ${each.name} (${each.built ? 'built' : 'planned'})`,
+              'aria-label': `Step ${index + 1}: ${each.name}`,
+              'aria-current': index === at ? 'step' : null,
+            }),
+          ),
+        ),
+      ),
+      arrow(at + 1, 'Next ›', 'Next'),
+      el('span', { class: 'n' }, `Step ${at + 1} of ${steps.length}. The ← and → keys move too.`),
+    ),
+    el(
+      'section',
+      { class: 'step' },
+      el(
+        'header',
+        {},
+        el('h2', {}, step.name),
+        builtChip(step.built),
+        step.spec && specLink(step.spec),
+        step.file && el('a', { class: 'src', href: mockupHref(step.file, step.tag) }, `${step.file}${step.tag ? `#${step.tag}` : ''}`),
+        step.file && standingChipIfOld(step.file),
+        sourceLink(part.file, step.line, 'this step in the file'),
+      ),
+      el('p', { class: 'what' }, rich(step.what)),
+      step.file ? framed(step.file, step.tag) : el('div', { class: 'frame none' }, 'This step has no drawing.'),
+    ),
+    el(
+      'section',
+      { class: 'group' },
+      el('h2', {}, 'Every step'),
+      scenario.about && el('p', { class: 'note about' }, rich(scenario.about)),
+      el(
+        'ol',
+        { class: 'items steps' },
+        steps.map((each, index) =>
+          el(
+            'li',
+            {},
+            el(
+              'a',
+              { class: 'row', href: walkHref(scenario, index), 'aria-current': index === at ? 'step' : null },
+              el('span', { class: 'id' }, String(index + 1)),
+              el('span', { class: 'title' }, el('b', {}, each.name), ' ', el('span', { class: 'note' }, plain(each.what))),
+              builtChip(each.built),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/** A chip only where a step shows a drawing that the catalog no longer calls current. */
+function standingChipIfOld(file) {
+  const row = catalogRow(file);
+  return row && row.standing !== 'current' ? standingChip(row) : null;
+}
+
+/** The scenario and step an address names, or null when it is not a walk. */
+function walkAt(hash) {
+  const found = /^#\/scenarios\/([^/]+)(?:\/(\d+))?$/.exec(hash);
+  return found ? { id: found[1], number: Number(found[2]) || 1 } : null;
+}
+
+// ---------------------------------------------------------------------------------------
+// Mockups
+
+function drawMockups(rest) {
+  const part = latest.parts.catalog;
+  const [, file, tag] = /^(.+?\.html)(?:\/(.+))?$/.exec(rest) ?? [];
+  if (part.ok && file) return drawMockup(part, file, tag);
+
+  const head = viewHead(
+    'Mockups',
+    'Every drawing in mockups/, with what the spec says it holds and whether it still stands. Read from Appendix B of the spec.',
+    part.file,
+  );
+  if (!part.ok) return el('div', {}, head, problem(part));
+  const groupings = [
+    ['standing', 'By what stands'],
+    ['screen', 'By the screen drawn'],
+  ];
+  return el(
+    'div',
+    {},
+    head,
+    warnings(part.data.warnings),
+    el(
+      'div',
+      { class: 'choices', role: 'group', 'aria-label': 'How to group the mockups' },
+      groupings.map(([key, words]) =>
+        el('button', { type: 'button', 'aria-pressed': String(mockupsBy === key), onclick: () => { mockupsBy = key; draw(); } }, words),
+      ),
+    ),
+    mockupsBy === 'standing' ? drawMockupsByStanding(part.data) : drawMockupsByScreen(part.data),
+  );
+}
+
+function drawMockupsByStanding({ mockups }) {
+  const groups = [
+    ['current', 'Current', 'Built from. "Current in part" means the spec names some part of the drawing as replaced or rejected.'],
+    ['replaced', 'Replaced', 'Kept for the record and not built from. Another drawing carries what was chosen.'],
+    ['rejected', 'Rejected', 'Kept as the record of a choice.'],
+    [null, 'Standing not read', 'The reader could not tell from the words of "What stands".'],
+  ];
+  return groups.map(([standing, title, about]) => {
+    const rows = mockups.filter((row) => row.standing === standing);
+    const shots = rows.flatMap((row) => row.files.map((file) => ({ row, file })));
+    return (
+      rows.length > 0 &&
+      el(
+        'section',
+        { class: 'group' },
+        el('h2', {}, title, ' ', el('span', { class: 'n' }, String(shots.length))),
+        el('p', { class: 'note about' }, about),
+        el(
+          'ul',
+          { class: 'shots' },
+          shots.map(({ row, file }) =>
+            shot(
+              mockupHref(file),
+              mockupFrame(file, null, { small: true }),
+              el('code', {}, file.replace(/\.html$/, '')),
+              row.inPart && standingChip(row),
+              el('p', { class: 'note clamp' }, plain(row.holds)),
+            ),
+          ),
+        ),
+      )
+    );
+  });
+}
+
+function drawMockupsByScreen({ sections, screens }) {
+  return ['1', '7'].map((number) => {
+    const section = sections.find((each) => each.number === number);
+    const rows = screens.filter((screen) => screen.section === number);
+    return el(
+      'section',
+      { class: 'group' },
+      el('h2', {}, `§ ${number}. ${section?.title ?? ''} `, el('span', { class: 'n' }, count(rows.length, 'row'))),
+      el('ul', { class: 'items' }, rows.map(drawScreenRow)),
+    );
+  });
+}
+
+function drawScreenRow(screen) {
+  const file = latest.parts.catalog.file;
+  return el(
+    'li',
+    {},
+    el(
+      'details',
+      {},
+      el(
+        'summary',
+        { class: 'row' },
+        el('span', { class: 'id' }, screen.item ? String(screen.item) : '·'),
+        el('span', { class: 'title' }, plain(screen.title)),
+        el('span', { class: 'n' }, screen.drawings.length === 0 ? 'not drawn' : screen.drawings.map(shortName).join(', ')),
+      ),
+      el(
+        'div',
+        { class: 'detail' },
+        el('p', {}, el('b', {}, 'Current drawing: '), rich(screen.drawing)),
+        screen.where && el('p', {}, el('b', {}, 'Where on the page: '), richDrawing(screen.where, screen.drawings[0] ?? null)),
+        screen.replaced && el('p', {}, el('b', {}, 'Replaced: '), rich(screen.replaced)),
+        el(
+          'p',
+          {},
+          screen.specLine && sourceLink(file, screen.specLine, `§ ${screen.section} item ${screen.item} in the spec`),
+          screen.specLine && ' · ',
+          sourceLink(file, screen.line, 'this row in Appendix B'),
+        ),
+      ),
+    ),
+  );
+}
+
+/** `ui-17` for `ui-17-tour-owner-header.html`; a look keeps its own name. */
+const shortName = (file) => /^ui-\d\d/.exec(file)?.[0] ?? file.replace(/^looks\/|\.html$/g, '');
+
+function drawMockup(part, file, tag) {
+  const row = catalogRow(file);
+  const head = el(
+    'header',
+    { class: 'walk-head' },
+    el('p', { class: 'crumb' }, el('a', { href: '#/mockups' }, 'Mockups'), ' / '),
+    el('h1', {}, el('code', {}, file), tag && el('span', { class: 'n' }, ` at #${tag}`)),
+  );
+  if (!row) return el('div', {}, head, problem({ file, problem: 'the catalog has no row for this mockup' }));
+
+  const screens = part.data.screens.filter((screen) => screen.drawings.includes(file));
+  const steps = latest.parts.scenarios.ok
+    ? latest.parts.scenarios.data.scenarios.flatMap((scenario) =>
+        scenario.steps.map((step, at) => ({ scenario, step, at })).filter(({ step }) => step.file === file),
+      )
+    : [];
+  return el(
+    'div',
+    { class: 'walk' },
+    head,
+    el(
+      'section',
+      { class: 'step' },
+      el(
+        'header',
+        {},
+        standingChip(row),
+        tag && el('a', { class: 'src', href: mockupHref(file) }, 'Show it as it first opens'),
+        sourceLink(part.file, row.line, 'its row in Appendix B'),
+      ),
+      framed(file, tag),
+    ),
+    el(
+      'section',
+      { class: 'group facts' },
+      el('h2', {}, 'What it holds'),
+      el('p', {}, richDrawing(row.holds, file)),
+      el('h2', {}, 'What stands'),
+      el('p', {}, richDrawing(row.stands, file)),
+    ),
+    screens.length > 0 &&
+      el(
+        'section',
+        { class: 'group' },
+        el('h2', {}, 'Screens it draws ', el('span', { class: 'n' }, String(screens.length))),
+        el('ul', { class: 'items' }, screens.map(drawScreenRow)),
+      ),
+    steps.length > 0 &&
+      el(
+        'section',
+        { class: 'group' },
+        el('h2', {}, 'Scenario steps that show it ', el('span', { class: 'n' }, String(steps.length))),
+        el(
+          'ul',
+          { class: 'items' },
+          steps.map(({ scenario, step, at }) =>
+            el(
+              'li',
+              {},
+              el(
+                'a',
+                { class: 'row', href: walkHref(scenario, at) },
+                el('span', { class: 'id' }, String(at + 1)),
+                el('span', { class: 'title' }, el('b', {}, step.name), ' ', el('span', { class: 'note' }, scenario.title)),
+                step.tag && el('code', {}, `#${step.tag}`),
+              ),
+            ),
+          ),
+        ),
+      ),
+  );
+}
+
+// ---------------------------------------------------------------------------------------
 // One file, shown as text with a line picked out
 
 const WINDOW = 400; // lines shown each side of the wanted line in a long file
@@ -673,6 +1128,8 @@ const VIEWS = [
   { name: 'triage', label: 'Triage', draw: drawTriage },
   { name: 'roadmap', label: 'Roadmap', draw: drawRoadmap },
   { name: 'log', label: 'Build log', draw: drawLog },
+  { name: 'scenarios', label: 'Scenarios', draw: drawScenarios },
+  { name: 'mockups', label: 'Mockups', draw: drawMockups },
 ];
 const SOURCE_VIEW = { name: 'source', label: 'File', draw: drawSource };
 
@@ -722,11 +1179,27 @@ async function read() {
   }
 }
 
-window.addEventListener('hashchange', () => {
+window.addEventListener('hashchange', (event) => {
   draw();
+  // Stepping through one scenario keeps the page where it is, so the drawing stays in view.
+  const from = walkAt(new URL(event.oldURL).hash);
+  const to = walkAt(location.hash);
+  const sameWalk = from && to && from.id === to.id;
   if (main.querySelector('[data-wanted]')) scrollToWanted();
-  else window.scrollTo(0, 0);
+  else if (!sameWalk) window.scrollTo(0, 0);
   main.focus({ preventScroll: true });
+});
+
+// The arrow keys step through a scenario, as they do in the site's own tours.
+document.addEventListener('keydown', (event) => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  const walk = walkAt(location.hash);
+  if (!step || !walk || event.metaKey || event.ctrlKey || event.altKey || event.target.closest?.('input, textarea, select')) return;
+  const scenario = latest?.parts.scenarios.ok && latest.parts.scenarios.data.scenarios.find((each) => each.id === walk.id);
+  const next = walk.number + step;
+  if (!scenario || next < 1 || next > scenario.steps.length) return;
+  event.preventDefault();
+  location.hash = walkHref(scenario, next - 1);
 });
 
 // Coming back to the page reads the notes again, so it never shows an old answer for long.

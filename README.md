@@ -83,5 +83,7 @@ artifact type — notes, schema drafts, mockups, example components — in one t
 - `.claude/workflows/run-task.js` — the saved workflow that runs one ready task through test-writer, worker, review (at most three attempts), and the trial merge; launched by name `run-task`
 - `scripts/task-worktree.sh` — branch `task/NN` and its worktree; `scripts/pre-merge.sh` — trial merge of a task branch into main, the merge gate, and (`--apply`) the merge itself
 - `mockups/` — the new wizard's UI design as working HTML pages: `ui-01` the five columns and the dialog card, `ui-02` the incomplete marks and the Generate modal, `ui-03` the four wireframe layouts, `ui-04` the detailed layout D, `ui-05` four landing and sign-in wireframes. The March-2026 column-layout mockups the design starts from are in `../atproto-app-builder/mockups/`
+- `dashboard/` — the project dashboard, a page on your own machine: where the work stands, every mockup with its standing, and each scenario of `notes/scenarios.md` stepped through screen by screen; run `node dashboard/serve.mjs` and open http://localhost:4517 (`dashboard/README.md`; roadmap H)
+- `scripts/check-scenarios.sh` — holds `notes/scenarios.md` to the mockup catalog (Appendix B's third table) and the files in `mockups/`; run by hand
 
 Directories appear as artifacts land; the list above is the plan, not a constraint.

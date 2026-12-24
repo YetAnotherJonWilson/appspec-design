@@ -884,9 +884,9 @@ chain-walking) so long as the response matches the declared shape — so this is
 home for reads whose internal rule the schema chooses not to describe. Nothing here is
 designed; no method library exists.
 
-## H. A project dashboard — `active` (begun 2026-12-23; stage 1 of 5 built)
+## H. A project dashboard — `active` (begun 2026-12-23; stages 1 and 2 of 5 built)
 
-**Blocked on:** nothing for stages 2 to 4. Stage 5 needs three things from the user: which
+**Blocked on:** nothing for stages 3 and 4. Stage 5 needs three things from the user: which
 Workers plan the Cloudflare account is on, a read-only Cloudflare token that he creates and
 stores himself, and his go-ahead before the website starts counting page loads.
 
@@ -895,16 +895,19 @@ how a scenario plays out from screen to screen, and the visitor and Cloudflare n
 read from the notes, the mockups and the two repos each time it opens, so nothing on it is
 typed by hand twice. The code is in `dashboard/`; `dashboard/README.md` says how to run it.
 
-Built, 2026-12-23:
+Built:
 
-1. **Where things stand.** The README's current status, the "In flight" list, the triage
-   list, this roadmap, the build log, and what is waiting to go live on the website.
+1. **Where things stand** (2026-12-23). The README's current status, the "In flight" list,
+   the triage list, this roadmap, the build log, and what is waiting to go live on the website.
+2. **Mockups and scenarios** (2026-12-24). Every mockup with its standing, read from
+   `builder/ui-spec.md` Appendix B, and each scenario of `notes/scenarios.md` stepped
+   through back and forward, the mockup shown at each step's screen.
+   `scripts/check-scenarios.sh` holds the scenarios to the catalog. The six scenarios there
+   are a first draft, and each step's "built" mark was judged from the website's code; the
+   user has not yet gone over them.
 
 Planned, in this order, each shown to the user before the next starts:
 
-2. **Mockups and scenarios.** Every mockup, read from `builder/ui-spec.md` Appendix B
-   table 3, and a new `notes/scenarios.md` listing each scenario's screens in order, to step
-   through back and forward.
 3. **Pictures of the real site.** A script in the website repo would take them, so that a
    scenario step can show the mockup beside what is built.
 4. **How the site is built.** A write-up with diagrams in the website repo
