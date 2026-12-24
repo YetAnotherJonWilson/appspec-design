@@ -9,24 +9,22 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-23._
+_Updated 2026-12-24._
 
-**Next action:** F20's piece 3 (priority 1), the starter set: first decide which of the 20 Inlay components
-it replaces and what else it holds. Its components are `place.starting.component` records
-(`schema/component.md`); the user publishes that definition with the website repo's
-`scripts/publish-lexicons.mjs` just before the wizard offers the set. Steps: `notes/component-builder.md`,
-"Building it".
+**Next action:** the three fixes to the project dashboard's scenarios, listed at the top of `notes/scenarios.md`.
+Then the user goes over scenarios 4 to 6, and stage 3 follows (roadmap H, which names the full plan).
+When the user returns to the website: F20's piece 3 (priority 1), the starter set, first deciding what it
+holds. Steps: `notes/component-builder.md`, "Building it".
 Nothing goes to the website's `main` until the full browser tests pass on `staging` (build-log entry 77).
 Proposed priorities awaiting the user: B8, B9, B13, F16, F17, F19.
 F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
 Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
-Paused until version 1, then archived: the older design threads
-(`mockups/ui-09-question-cards.html`, roadmap C4, C9, C10, C12, the generator spec);
-`notes/build-log.md` decided much of what they left open.
+Paused until version 1, then archived: the older design threads (`mockups/ui-09-question-cards.html`,
+roadmap C4, C9, C10, C12, the generator spec).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: this session's notes (`notes/build-log.md`, `notes/triage.md`, this
-file, `archive/status-log.md`), and the definition's copy in the website repo.
+message, then commits. Uncommitted: this session's notes (this file, `notes/roadmap.md`,
+`notes/scenarios.md`, `archive/status-log.md`), and the definition's copy in the website repo.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

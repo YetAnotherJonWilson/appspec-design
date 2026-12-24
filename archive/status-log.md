@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-24 — The project dashboard: stages 1 and 2 built, scenarios 1 to 3 reviewed
+
+A break from the website's priorities. The user asked for one page showing where the work stands, how the
+site is built, how scenarios play out, and usage; the plan in five stages was accepted 2026-12-23 (roadmap H).
+- stage 1, where things stand, and stage 2, the mockups and six drafted scenarios, are built and committed
+  (2f013ca, 74a0a32); 28 reader tests and `scripts/check-scenarios.sh` pass
+- the user went over scenarios 1 to 3 and ruled what a scenario is; the rulings, three fixes and four
+  scenarios still to write head `notes/scenarios.md`; none of the fixes is made
+- known limit: after a click inside a drawing, the arrow keys go to the drawing, not the dashboard
+- the page showed two notes out of step, both left as they are: the *In flight* list in
+  `notes/build-plan.md` is dated 2026-12-16, and the roadmap marks C4 `active` though it is paused
+- nothing was changed in the website repo
+
 ### 2026-12-23 — Triage B4 fixed and live
 
 The card "How should … be shown?" no longer offers List or Table for a data type a person keeps only

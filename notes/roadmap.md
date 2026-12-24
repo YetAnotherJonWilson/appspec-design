@@ -894,6 +894,8 @@ One page on the user's machine that shows where the work stands, how the website
 how a scenario plays out from screen to screen, and the visitor and Cloudflare numbers. It is
 read from the notes, the mockups and the two repos each time it opens, so nothing on it is
 typed by hand twice. The code is in `dashboard/`; `dashboard/README.md` says how to run it.
+The accepted plan, each stage in full with the choices behind it and how to check it, is on the
+user's machine: `~/.claude/plans/synthetic-tinkering-noodle-of-2ff6dde2-9e63-4863-a170-0ec7a3618a3a.md`.
 
 Built:
 
@@ -903,8 +905,10 @@ Built:
    `builder/ui-spec.md` Appendix B, and each scenario of `notes/scenarios.md` stepped
    through back and forward, the mockup shown at each step's screen.
    `scripts/check-scenarios.sh` holds the scenarios to the catalog. The six scenarios there
-   are a first draft, and each step's "built" mark was judged from the website's code; the
-   user has not yet gone over them.
+   are a first draft, and each step's "built" mark was judged from the website's code. The
+   user went over the first three on 2026-12-24; what he ruled a scenario is, the fixes
+   still to make and the scenarios still to write head `notes/scenarios.md`. Those fixes
+   come before stage 3.
 
 Planned, in this order, each shown to the user before the next starts:
 

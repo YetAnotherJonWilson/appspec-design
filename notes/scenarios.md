@@ -1,11 +1,47 @@
 # Scenarios
 
-Walks through the site, one per thing a person comes to do. Each step names the drawing that
-shows it and says whether the website has it yet. The project dashboard (`dashboard/`) reads
-this file and lets each walk be stepped through, back and forward.
+A scenario shows how one visit to the site plays out. In the user's words (2026-12-24): "A
+user visits the site under a circumstance (a page they arrive at and whether or not they are
+signed in or are recognized as a previous visitor), what do they see, what action do they
+take, what do they see next, etc." Each step names the drawing that shows it and says whether
+the website has it yet. The project dashboard (`dashboard/`) reads this file and lets each
+scenario be stepped through, back and forward.
 
-Drafted 2026-12-24 from `builder/ui-spec.md` §§ 1 and 7 and Appendix B, with "built" judged
-from the website's code; not yet gone over by the user.
+What the user ruled when he went over scenarios 1 to 3 (2026-12-24):
+
+- A scenario follows one person through what they do. A tour the site plays for them is not
+  that: seeing a dashboard inside the landing tour and a person seeing their own dashboard
+  for the first time are different ways of using the page, and parts of different scenarios.
+- Every step that belongs is included, drawn or not. A step with no drawing says `not drawn`.
+- A step's drawing shows what the person would see, without the mockup's own notes and
+  controls above it.
+- "Signing in" is what a scenario should look like.
+- The list is not meant to be complete. Scenarios are added as they come up, by the user
+  suggesting one or asking for ideas.
+
+To fix, from that review. Scenarios 4 to 6 are not yet gone over.
+
+1. "Visiting for the first time" is the landing tour and little else. It may stay first, as
+   "a first-time visitor arrives and sees the landing tour", but what a new visitor then does
+   (steps 10 to 12, the two doors and their cards) belongs in scenarios of its own, and
+   step 13, a stranger at someone's public page, is not part of the tour at all.
+2. "Choosing an app to work on", steps 4 to 6: the frame shows the mockup's notes and
+   controls above the builder (`ui-04`, `ui-09`). The dashboard's frame
+   (`dashboard/page/frame.js`) should show the builder alone. It cuts a mockup down to an
+   element it knows as the drawn screen, and these two have none: their notes sit in a
+   `.knobs` block, and the builder is the `.hdr` and `#main` after it.
+3. Each scenario's opening paragraph states its circumstance in the same form: the page
+   arrived at, and signed in, not signed in, or not signed in with an app left in the browser.
+
+Scenarios not yet written. Add ideas here; each becomes a `## ` section when written.
+
+- A new visitor creates an app without signing in.
+- A new visitor builds a page from existing apps.
+- A stranger arrives at someone's public page.
+- A person sees their own dashboard for the first time.
+
+To add a scenario: a `## ` heading, one paragraph giving the circumstance, then a table with
+the five columns used below, one row per step.
 
 A script reads the tables, so each column has one form:
 
