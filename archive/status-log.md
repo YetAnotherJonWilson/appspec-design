@@ -56,6 +56,19 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-25 — The other five scenarios reviewed
+
+- "Creating an app without signing in", "Building a page from existing apps" and "Opening an AppSpec file"
+  gained the steps they left out: the builder's tour, the notices, allowing an app, and what follows the
+  sign-in card
+- "Adding an app to a dashboard" rewritten and "Opening and searching the library" reworked, so each follows
+  one person
+- three scenarios added to the list still to write: making a page public, listing an app in the library, and
+  browsing the library on a phone
+- 28 reader tests and `scripts/check-scenarios.sh` pass
+- found on the way and added to the triage list as B15: a signed-in person opening a file from the builder's
+  menu is warned, wrongly, that the open app is not kept anywhere else
+
 ### 2026-12-24 (later) — The three scenario fixes made
 
 - "Visiting for the first time" ends at the opening card; what a visitor does next is two new scenarios,

@@ -9,22 +9,22 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-24._
+_Updated 2026-12-25._
 
-**Next action:** the user goes over the five project dashboard scenarios not yet reviewed, named at the top of
-`notes/scenarios.md`. Then stage 3 follows (roadmap H, which names the full plan).
+**Next action:** stage 3 of the project dashboard, pictures of the real site (roadmap H, which names the full
+plan). All eight scenarios are reviewed; the ones still to write are at the top of `notes/scenarios.md`.
 When the user returns to the website: F20's piece 3 (priority 1), the starter set, first deciding what it
 holds. Steps: `notes/component-builder.md`, "Building it".
 Nothing goes to the website's `main` until the full browser tests pass on `staging` (build-log entry 77).
-Proposed priorities awaiting the user: B8, B9, B13, F16, F17, F19.
+Proposed priorities awaiting the user: B8, B9, B13, B15, F16, F17, F19.
 F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
 Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
 Paused until version 1, then archived: the older design threads (`mockups/ui-09-question-cards.html`,
 roadmap C4, C9, C10, C12, the generator spec).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: the scenario fixes (this file, `notes/roadmap.md`, `notes/triage.md`,
-`notes/scenarios.md`, `archive/status-log.md`, `dashboard/README.md`, `dashboard/page/frame.js`), and the definition's copy in the website repo.
+message, then commits. Uncommitted: the scenario review (this file, `notes/roadmap.md`, `notes/triage.md`,
+`notes/scenarios.md`, `archive/status-log.md`), and the definition's copy in the website repo.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
