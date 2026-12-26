@@ -23,8 +23,8 @@ Paused until version 1, then archived: the older design threads (`mockups/ui-09-
 roadmap C4, C9, C10, C12, the generator spec).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: the scenario review (this file, `notes/roadmap.md`, `notes/triage.md`,
-`notes/scenarios.md`, `archive/status-log.md`), and the definition's copy in the website repo.
+message, then commits. Uncommitted: in the website repo, `lexicons/place/starting/component.json`,
+the copy of the component definition.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

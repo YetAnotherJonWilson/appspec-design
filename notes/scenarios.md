@@ -30,7 +30,7 @@ Scenarios not yet written. Add ideas here; each becomes a `## ` section when wri
   on, and places apps on it, since it starts empty (§ 7 item 2, § 7 item 7 point 4). "Building a
   page from existing apps" ends at the dashboard, before this.
   An app that needs its owner signed in stays on the shelf, dimmed, and cannot be placed there
-  (`ui-13-dashboard-modes.html#a2-pub`, `ui-21-viewer-mode.html#s3`, § 7 item 6 point 4).
+  (`ui-21-viewer-mode.html#s3`, § 7 item 6 point 4).
 - Listing an app in the library: an author chooses it in the generate dialog, with one of three
   choices of picture (`ui-22-library-contents.html#s4`), and can take the listing down later from
   the app's tile on the shelf (not drawn) (§ 7 item 17 point 1).
@@ -80,7 +80,7 @@ on without an account, the app kept in their browser.
 | Passing up the sign-in | The sign-in card says the app can be saved in this browser instead. The person picks "Continue without signing in". | `ui-17-tour-owner-header.html#qsignapp` | § 1 item 2 | built |
 | The builder's tour | The builder opens for the first time, and a tour of it plays over an example grocery app, one part lit at a time. The person steps through it with the arrows or presses "Skip tour". | `ui-23-builder-tour.html#s1` | § 7 item 18 | planned |
 | The welcome notice | A notice says that the data types made here are drafts and that data on a personal server is not private yet. The person presses "Got it". | `ui-23-builder-tour.html#after` | § 2 item 11 | planned |
-| The first question | The person's own app is on the screen, their sentence already in Answers and the first question as a card in the middle. | `ui-08-landing-tour.html#framing` | § 1 item 2 | built |
+| The first question | The person's own app is on the screen, with the first question as a card in the middle. The drawing shows their sentence already in Answers; the website today adds it only after the next card. | `ui-08-landing-tour.html#framing` | § 1 item 2 | built |
 | Name and kind | The next card asks what the app is called and what kind of app it is. | `ui-08-landing-tour.html#namekind` | § 1 item 2 | built |
 | Answering the rest | The card moves beside the part of the map each question is about, and the map fills in as the person answers. The drawing shows a signed-in person; this one sees Sign in where the handle is, and no way back to a dashboard. | `ui-04-layout-d.html` | § 1 item 4 | built |
 | The placeholder name | While they answer, their app gets its first new data type. A notice says it will not be published, since they are not signed in, and that its name is a placeholder. The person presses "Got it" and carries on. | not drawn | § 1 item 11 | built |
@@ -120,10 +120,11 @@ left an app in the browser. The `ui-08` drawings here give the card's words; its
 | A handle that is not found | The card comes back with one sentence under the box and the handle still in it. | `ui-08-landing-tour.html#signin-2` | § 1 item 2 | built |
 | Approval refused | The same card with its own sentence. | `ui-08-landing-tour.html#signin-3` | § 1 item 2 | built |
 | A return that failed | The same card again, when coming back from the server went wrong. | `ui-08-landing-tour.html#signin-4` | § 1 item 2 | built |
-| After the app door: the first question | The builder opens at once, with the first question as a card in the middle of it. | `ui-08-landing-tour.html#framing` | § 1 item 2 | built |
+| After the app door: the builder's tour | The builder opens at once, not by way of the dashboard. For a person new to it, a tour of it plays, and the welcome notice follows. | `ui-23-builder-tour.html#s1` | § 7 item 18 | planned |
+| After the app door: the first question | The first question comes up as a card in the middle of the builder. | `ui-08-landing-tour.html#framing` | § 1 item 2 | built |
 | After the app door: name and kind | Then what the app is called and what kind of app it is. | `ui-08-landing-tour.html#namekind` | § 1 item 2 | built |
 | After the header's Sign in: the dashboard | The dashboard opens, and the person opens an app from its tile. | `ui-13-dashboard-modes.html#a4` | § 7 item 1 | built |
-| After the page door: the library open | For a new person the dashboard opens ready to arrange, with the app library open. | `ui-15-library.html#b5` | § 7 item 1 point 2 | planned |
+| After the page door: the library open | For a new person the dashboard opens ready to arrange, with the app library open and the dashboard's notice over the shelf. | `ui-15-library.html#b5` | § 7 item 1 point 2 | planned |
 | A returning visitor | A person who is not signed in but left an app in this browser sees no opening card. The sign-in card comes up at once over that app, with no ←. | `ui-08-landing-tour.html#signin-back` | § 1 item 2 | built |
 | Carrying on without signing in | The builder opens on the app kept in the browser, with no first questions. | `ui-08-landing-tour.html#savedapp` | § 1 item 2 | built |
 
@@ -157,6 +158,7 @@ AppSpec file is an app's design saved as a file, named after the app and ending
 | Carrying on without signing in | The builder opens on the file's app, now kept in the browser. The first questions are skipped, since the file answers them. | `ui-08-landing-tour.html#savedapp` | § 1 item 9 | built |
 | The builder's tour, on a first visit | Before a person new to the builder can work on the app, the tour of the builder plays, and the welcome notice follows it. | `ui-23-builder-tour.html#s1` | § 7 item 18 | planned |
 | Signing in instead | The app is saved to the person's repo, and their dashboard opens with it on the shelf. | `ui-13-dashboard-modes.html#a4` | § 1 item 2 | built |
+| The dashboard's notice, on a first visit | The first time the person arranges, a notice over the shelf says that which apps are on their dashboard, and where, is saved to their repo, and that nothing on their server is private yet. The person presses "Got it". | not drawn | § 7 item 7 point 2 | planned |
 | From the dashboard | For a signed-in person, "Open a file" is the second tile on the shelf. | `ui-13-dashboard-modes.html#a4` | § 1 item 9 | built |
 | The builder on the file's app | Signed in, the file opens as a new app in the person's repo and is saved at once. | `ui-04-layout-d.html` | § 1 item 9 | built |
 | From the header's menu | "Open a file" sits beside Export in the builder's menu. | not drawn | § 1 item 9 | built |
@@ -166,25 +168,28 @@ AppSpec file is an app's design saved as a file, named after the app and ending
 ## Adding an app to a dashboard
 
 Arrives at the site's address, signed in. The person has one app, not finished. They finish it,
-and Generate puts it on their dashboard; later they add another of their apps by arranging.
+and Generate puts it on their dashboard; later they put back, by arranging, another app of
+theirs that they had taken off.
 
 | Step | What happens | Drawing | Spec | Built |
 |---|---|---|---|---|
-| One app, not finished | Nothing can run yet, so the dashboard opens already arranging, with the app's tile on the shelf saying what is left. The person presses "Continue in builder". | `ui-13-dashboard-modes.html#a4` | § 7 item 1 point 5 | built |
-| Finishing it | The person answers what is left, and a card says the app is ready to generate. They press Generate. | `ui-28-finished-card.html#s1` | § 1 item 7 | built |
+| One app, not finished | Nothing can run yet, so the dashboard opens already arranging, with the app's tile on the shelf saying what is left. | `ui-13-dashboard-modes.html#a4` | § 7 item 1 point 5 | built |
+| The dashboard's notice | The first time the person arranges, a notice over the shelf says that which apps are on their dashboard, and where, is saved to their repo, and that nothing on their server is private yet. The person presses "Got it". | not drawn | § 7 item 7 point 2 | planned |
+| Finishing it | The person presses "Continue in builder" on the tile and answers what is left, and a card says the app is ready to generate. They press Generate. | `ui-28-finished-card.html#s1` | § 1 item 7 | built |
 | What will happen | A dialog asks for a description and an author, and lists what will happen. The person presses Generate to start. | `ui-22-library-contents.html#s4` | § 1 item 11 | built |
 | The app is built | The list becomes steps, run one at a time. | `ui-27-generate-dialog.html#s1` | § 1 item 11 | built |
-| Allowing the app | One step waits for a press. Its button opens a small window from the person's own server, which lists what the app may do. They press Allow, and the run goes on. | not drawn | § 1 item 11 | planned |
+| Allowing the app | One step waits for a press. Its button opens a small window from the person's own server, which lists what the app may do. They press Allow, and the run goes on. The drawing shows the step waiting; the window is the server's own. | `ui-27-generate-dialog.html#s1-m3` | § 1 item 11 | planned |
 | The app is on the dashboard | When the run is done the dialog says the app is on the dashboard and gives its address. The website today gives the address and leaves the dashboard line out. | `ui-27-generate-dialog.html#s2` | § 7 item 6 point 6 | planned |
-| The finished card | Back in the builder, the card says the app is on the dashboard. The person presses "Open the dashboard". | `ui-28-finished-card.html#s2-dash` | § 1 item 7 | planned |
+| The finished card | Back in the builder, the card says the app is on the dashboard and gives its address. The person presses "Open the dashboard". | `ui-28-finished-card.html#s2-addr` | § 1 item 7 | planned |
 | The app at work | The dashboard opens with the app running on it, and the rest of the page bare. | `ui-13-dashboard-modes.html#a3` | § 7 item 1 point 5 | planned |
-| Arranging | Later, with another of their apps on the shelf, the person presses Arrange. Each app on the page gets a bar, and the shelf rises holding what is not on the dashboard. The drawing shows a person with more apps. | `ui-13-dashboard-modes.html#a2` | § 7 item 6 | planned |
+| Arranging | Later the person has built a second app and taken it off the dashboard, so it waits on the shelf. They press Arrange. Each app on the page gets a bar, and the shelf rises holding what is not on the dashboard. The drawing shows a person with more apps. | `ui-13-dashboard-modes.html#a2` | § 7 item 6 | planned |
 | Placing the other app | They drag its tile up onto the page and press Done, and both apps run there. The drawing shows three. | `ui-13-dashboard-modes.html#a1` | § 7 item 6 | planned |
 | A Done that cannot save | Nothing is saved and arranging stays open. A banner says so and offers "Stop without saving". | `ui-31-page-background.html#s5` | § 7 item 6 point 5 | planned |
 
 ## Opening and searching the library
 
-Arrives at the site's address, signed in, with apps on their dashboard and none collected yet.
+Arrives at the site's address, signed in, with apps on their dashboard. The person has arranged
+before and has collected nothing yet.
 The library is the list of apps whose authors chose to list them, and it is opened while
 arranging.
 The first version has a search box and no filter: no categories, and one order, newest listed
