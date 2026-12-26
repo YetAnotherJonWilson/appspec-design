@@ -378,6 +378,7 @@ The user may change any ruling at any time, with no justification needed.
 - 2026-12-21 (sixteenth) — before it is published, the component record changes: labels and button words take a mix, a Slot's starting component is a list, a text box or file picker matches its input, a Picture or Player needs no input in the definition, options use hyphens; six rules added; a Toggle's type may have optional fields; the handle can stand in for a missing name; it is published after the starter set (triage F20)
 - 2026-12-21 (seventeenth) — a List's words for when it is empty take a mix, like a label (triage F20)
 - 2026-12-21 (eighteenth) — a button or link that opens a page with a record of a group of many sits inside that group's List; a text box's or file picker's chosen type fits its input (triage F20)
+- 2026-12-26 — the builder's welcome notice reworded, one notice for everyone: data types "get a temporary name" in place of "are published under" one, and the heading is "Building your app" (§ 2 item 11)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -14029,3 +14030,25 @@ or several, and a File picker for a file input can still be limited to pictures.
 
 - `schema/component.md` (rules 15 and 17), `notes/component-builder.md` ("The building blocks", "Forms and
   actions") and `scripts/check-component-definition.mjs` — done 2026-12-21.
+
+## 2026-12-26 — The builder's welcome notice: one wording for everyone (§ 2 item 11)
+
+The notice a person sees once, the first time they open the builder, did not fit everyone who sees it:
+- It said the data types the builder makes "are published under a temporary name". A person who is not
+  signed in is told later that theirs are not published (§ 1 item 11).
+- Its heading was drawn as "Building Grocery list", with the app's name. The notice comes before the card
+  that asks for the name, so a new app would have read "Building Untitled app".
+
+Proposed: "The data types the app builder makes for you get a temporary name, which marks them as a draft you
+are free to change while you prototype.", and the heading "Building your app". A signed-in person still sees
+each data type named in the Generate dialog before it is published. Ruled by the user, both as proposed
+("Make both").
+
+Rejected: a second wording for a person who is not signed in. It would repeat what they are told at their
+first new data type and in the Generate dialog, and be out of date once they sign in.
+
+### To apply
+
+- `builder/ui-spec.md` (§ 2 item 11 and Appendix B's row for `ui-23`) and `mockups/ui-23-builder-tour.html`
+  — done 2026-12-26.
+- `../appspec-wizard-deploy`: nothing to change; the notice is not built yet.

@@ -9,7 +9,7 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-25._
+_Updated 2026-12-26._
 
 **Next action:** stage 3 of the project dashboard, pictures of the real site (roadmap H, which names the full
 plan). All eight scenarios are reviewed; the ones still to write are at the top of `notes/scenarios.md`.

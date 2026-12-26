@@ -56,6 +56,15 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-26 — The latest scenario changes checked; the builder's welcome notice reworded
+
+- the scenario steps changed on 2026-12-25 checked against the design, their drawings and the website's code,
+  two of them on the site run locally; six corrections made (3a7efa8), and B15 seen on the site run locally
+- one wording for everyone, signed in or not, and a heading that does not need the app's name
+  (`builder/ui-spec.md` § 2 item 11, `mockups/ui-23-builder-tour.html`; `notes/decisions.md`, 2026-12-26)
+- added to the triage list as B16: the opening sentence shows in Answers only from the third card
+- Mockup rows: `ui-08` checked
+
 ### 2026-12-25 — The other five scenarios reviewed
 
 - "Creating an app without signing in", "Building a page from existing apps" and "Opening an AppSpec file"
