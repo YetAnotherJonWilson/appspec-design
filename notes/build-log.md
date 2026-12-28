@@ -1715,3 +1715,6 @@ Chosen here, open to review:
 Tested here: the type check; the import check; the 48 dashboard browser tests in the three browsers;
 the full set still counts 1,086 tests. With one picture broken on purpose, the four steps that use
 it were marked "Not confirmed", and built again once it was put back.
+
+Pushed to `staging` (5167001), where the full browser tests passed on GitHub, 2026-12-28. Not yet on
+`main`; nothing on the live site changes with it.

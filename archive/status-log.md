@@ -62,7 +62,8 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 - in `notes/scenarios.md` the Built column became Picture: 42 of the 44 built steps name a picture; the other
   two happen at the person's own server
 - the dashboard shows the picture beside the drawing, and marks a step whose picture can't be taken "Not confirmed"
-- 32 reader tests, `scripts/check-scenarios.sh`, and the website's dashboard browser tests pass
+- 32 reader tests, `scripts/check-scenarios.sh`, and the website's dashboard browser tests pass; the full browser
+  tests passed on GitHub (5167001, on `staging`)
 
 ### 2026-12-26 — The latest scenario changes checked; the builder's welcome notice reworded
 

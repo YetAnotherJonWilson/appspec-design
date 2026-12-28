@@ -9,13 +9,14 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-27._
+_Updated 2026-12-28._
 
-**Next action:** the user looks over stage 3 of the project dashboard, pictures of the real site; then
-stage 4, how the site is built (roadmap H). Scenarios still to write: the top of `notes/scenarios.md`.
+**Next action:** the user looks over stage 3 of the project dashboard, pictures of the real site (build-log
+entry 79); then stage 4, how the site is built (roadmap H). Scenarios still to write: `notes/scenarios.md`.
 When the user returns to the website: F20's piece 3 (priority 1), the starter set, first deciding what it
 holds. Steps: `notes/component-builder.md`, "Building it".
 Nothing goes to the website's `main` until the full browser tests pass on `staging` (build-log entry 77).
+Waiting there, tests passed: 5167001, no change to the live site.
 Proposed priorities awaiting the user: B8, B9, B13, B15, F16, F17, F19.
 F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
 Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
@@ -23,8 +24,8 @@ Paused until version 1, then archived: the older design threads (`mockups/ui-09-
 roadmap C4, C9, C10, C12, the generator spec).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted in the website repo: the picture script (build-log entry 79), and
-`lexicons/place/starting/component.json`, the copy of the component definition.
+message, then commits. Uncommitted in the website repo: `lexicons/place/starting/component.json`, the
+copy of the component definition.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
