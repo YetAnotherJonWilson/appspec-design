@@ -56,6 +56,14 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-27 — Project dashboard, stage 3: pictures of the real site
+
+- `npm run shots` in the website repo takes 32 screens of the site, wide and narrow (build-log entry 79)
+- in `notes/scenarios.md` the Built column became Picture: 42 of the 44 built steps name a picture; the other
+  two happen at the person's own server
+- the dashboard shows the picture beside the drawing, and marks a step whose picture can't be taken "Not confirmed"
+- 32 reader tests, `scripts/check-scenarios.sh`, and the website's dashboard browser tests pass
+
 ### 2026-12-26 — The latest scenario changes checked; the builder's welcome notice reworded
 
 - the scenario steps changed on 2026-12-25 checked against the design, their drawings and the website's code,

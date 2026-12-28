@@ -4,9 +4,10 @@
 import { mockupRow } from './appendix-b.mjs';
 import { ReadProblem, isDividerRow, isTableRow, joinWrapped, splitLines, splitRow } from './markdown.mjs';
 
-const COLUMNS = ['Step', 'What happens', 'Drawing', 'Spec', 'Built'];
+const COLUMNS = ['Step', 'What happens', 'Drawing', 'Spec', 'Picture'];
 const DRAWING = /^`((?:looks\/)?[a-z0-9-]+\.html)(?:#([A-Za-z0-9-]+))?`$/;
 const NOT_DRAWN = /^`?not drawn`?$/;
+const PICTURE = /^`([a-z0-9]+(?:-[a-z0-9]+)*)`$/;
 const SPEC = /^§ (\d+) item (\d+)\b/;
 
 /** A scenario's title as it appears in an address: "Signing in" is "signing-in". */
@@ -64,22 +65,27 @@ export function parseScenarios(text) {
 }
 
 function readStep(cells, line, warnings) {
-  const [name = '', what = '', drawingText = '', specText = '', builtText = ''] = cells;
+  const [name = '', what = '', drawingText = '', specText = '', pictureText = ''] = cells;
   const drawing = DRAWING.exec(drawingText);
   if (!drawing && !NOT_DRAWN.test(drawingText)) {
     warnings.push(`Line ${line}, "${name}": the Drawing cell is "${drawingText}", neither \`file.html#tag\` nor "not drawn".`);
   }
   const spec = SPEC.exec(specText);
   if (specText && !spec) warnings.push(`Line ${line}, "${name}": the Spec cell is "${specText}", not of the form "§ 1 item 9".`);
-  const built = builtText === 'built' ? true : builtText === 'planned' ? false : null;
-  if (built === null) warnings.push(`Line ${line}, "${name}": the Built cell is "${builtText}", neither "built" nor "planned".`);
+  const picture = PICTURE.exec(pictureText)?.[1] ?? null;
+  // Built steps name a picture, or say there is none to take; the rest are planned.
+  const standing = picture || pictureText === 'no picture' ? 'built' : pictureText === 'planned' ? 'planned' : null;
+  if (standing === null) {
+    warnings.push(`Line ${line}, "${name}": the Picture cell is "${pictureText}", neither \`a-name\`, "no picture" nor "planned".`);
+  }
   return {
     name,
     what,
     file: drawing ? drawing[1] : null,
     tag: drawing ? (drawing[2] ?? null) : null,
     spec: specText ? { text: specText, section: spec?.[1] ?? null, item: spec ? Number(spec[2]) : null } : null,
-    built,
+    picture,
+    standing,
     line,
   };
 }

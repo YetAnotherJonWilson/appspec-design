@@ -1689,3 +1689,29 @@ Tested here: the type check; all 1,463 unit tests, two of them new; the 36 brows
 
 Tested by the user on staging, 2026-12-23, after the full browser run passed on GitHub. `main`
 fast-forwarded to `staging` and pushed (f5e0b2c live).
+
+## 79. A script takes pictures of the site, for the project dashboard, 2026-12-27
+
+Stage 3 of the project dashboard (roadmap H). `npm run shots` runs the site here with the fake
+account, walks to each of 32 screens the way a person would, and saves a picture of each at 1360
+and 390 pixels wide, the widths the dashboard shows a drawing at. It takes about 20 seconds.
+
+As built, in the website repo:
+- `e2e/shots/shots.ts` lists the pictures. Each entry checks that it reached the right screen, so
+  a screen that breaks gives a failure, not a wrong picture.
+- The pictures and a record of them (`shots.json`: when, from which commit, and why one failed) go
+  in `shots/`, which git ignores.
+- It has its own Playwright config (`playwright.shots.config.ts`), so the browser tests here and on
+  GitHub do not run it.
+- The dashboard-opening helper in `e2e/n6-dashboard.spec.ts` moved to `e2e/support/dashboard.ts`, so
+  both can use it.
+
+Chosen here, open to review:
+- In `notes/scenarios.md` the Picture column replaces Built. A step names its picture, or says
+  `planned`, or `no picture` for the two steps at the person's own server.
+- A step whose picture fails is marked "Not confirmed", not planned, since a failure can be the
+  script's own fault.
+
+Tested here: the type check; the import check; the 48 dashboard browser tests in the three browsers;
+the full set still counts 1,086 tests. With one picture broken on purpose, the four steps that use
+it were marked "Not confirmed", and built again once it was put back.

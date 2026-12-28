@@ -884,9 +884,9 @@ chain-walking) so long as the response matches the declared shape — so this is
 home for reads whose internal rule the schema chooses not to describe. Nothing here is
 designed; no method library exists.
 
-## H. A project dashboard — `active` (begun 2026-12-23; stages 1 and 2 of 5 built)
+## H. A project dashboard — `active` (begun 2026-12-23; stages 1 to 3 of 5 built)
 
-**Blocked on:** nothing for stages 3 and 4. Stage 5 needs three things from the user: which
+**Blocked on:** nothing for stage 4. Stage 5 needs three things from the user: which
 Workers plan the Cloudflare account is on, a read-only Cloudflare token that he creates and
 stores himself, and his go-ahead before the website starts counting page loads.
 
@@ -905,14 +905,14 @@ Built:
    `builder/ui-spec.md` Appendix B, and each scenario of `notes/scenarios.md` stepped
    through back and forward, the mockup shown at each step's screen.
    `scripts/check-scenarios.sh` holds the scenarios to the catalog. The user went
-   over all eight scenarios (finished 2026-12-25); each step's "built" mark was judged from the
-   website's code. What the user ruled a scenario is and the ones still to write head
-   `notes/scenarios.md`.
+   over all eight scenarios (finished 2026-12-25). What the user ruled a scenario is and the ones
+   still to write head `notes/scenarios.md`.
+3. **Pictures of the real site** (2026-12-27; build-log entry 79). `npm run shots` in the website
+   repo takes them, wide and narrow. A scenario step that names one shows it beside the mockup and
+   counts as built as long as the picture can be taken.
 
 Planned, in this order, each shown to the user before the next starts:
 
-3. **Pictures of the real site.** A script in the website repo would take them, so that a
-   scenario step can show the mockup beside what is built.
 4. **How the site is built.** A write-up with diagrams in the website repo
    (`docs/architecture.md`), checked against the code and drawn on the dashboard.
 5. **Visitors, users and Cloudflare usage.** The website's worker would count page loads,

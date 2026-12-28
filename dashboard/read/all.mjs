@@ -13,6 +13,7 @@ import { ReadProblem } from './markdown.mjs';
 import { parseStatus } from './readme-status.mjs';
 import { parseRoadmap } from './roadmap.mjs';
 import { checkScenarios, parseScenarios } from './scenarios.mjs';
+import { addPictures, readShots } from './shots.mjs';
 import { parseTriage } from './triage.mjs';
 
 /** The notes the page is drawn from, and the reader for each. */
@@ -68,17 +69,20 @@ async function readRepos() {
 
 export async function readAll() {
   const names = Object.keys(NOTES);
-  const [notes, repos] = await Promise.all([
+  const website = findWebsiteRepo();
+  const [notes, repos, shots] = await Promise.all([
     Promise.all(names.map((name) => readNote(NOTES[name]))),
     readRepos(),
+    website ? attempt(() => readShots(website)) : { ok: false, problem: websiteNotFound },
   ]);
-  const parts = { ...Object.fromEntries(names.map((name, at) => [name, notes[at]])), ...repos };
+  const parts = { ...Object.fromEntries(names.map((name, at) => [name, notes[at]])), ...repos, shots };
   await crossCheck(parts);
   return { readAt: new Date().toISOString(), parts };
 }
 
-/** What only shows when two sources are held side by side: the catalog, the folder, the scenarios. */
-async function crossCheck({ catalog, scenarios }) {
+/** What only shows when two sources are held side by side: the catalog, the folder, the scenarios, the pictures. */
+async function crossCheck({ catalog, scenarios, shots }) {
+  if (scenarios.ok && shots.ok) scenarios.data.warnings.push(...addPictures(scenarios.data, shots.data));
   if (!catalog.ok) return;
   try {
     catalog.data.warnings.push(...compareWithFolder(catalog.data, await listMockups()));

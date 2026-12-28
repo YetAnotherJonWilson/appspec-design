@@ -140,8 +140,11 @@ function standingChip(row) {
   return chip(row.inPart ? 'Current in part' : STANDING_WORDS[row.standing], `m-${row.standing}`);
 }
 
-const builtChip = (built) =>
-  built === null ? chip('Not marked', 'unknown') : chip(built ? 'Built' : 'Planned', built ? 'built' : 'planned');
+/** Where a step stands: `unconfirmed` is one whose picture of the site could not be taken. */
+const STEP_WORDS = { built: 'Built', planned: 'Planned', unconfirmed: 'Not confirmed' };
+const stepWords = (step) => STEP_WORDS[step.standing] ?? 'Not marked';
+const stepKind = (step) => step.standing ?? 'unknown';
+const stepChip = (step) => chip(stepWords(step), stepKind(step));
 
 /** A small link to the place in a note that something was read from. */
 const sourceLink = (file, line, words = line ? `${file}, line ${line}` : file) =>
@@ -164,6 +167,12 @@ function ago(date) {
   );
   if (days <= 0) return 'today';
   return days === 1 ? 'yesterday' : `${days} days ago`;
+}
+
+/** The day of a moment written in full, on this machine's clock: 2026-12-18. */
+function localDate(moment) {
+  const at = new Date(moment);
+  return [at.getFullYear(), at.getMonth() + 1, at.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
 }
 
 const dated = (date) => el('time', { datetime: date, title: date }, `${date} (${ago(date)})`);
@@ -267,11 +276,11 @@ function drawWalkRows({ scenarios }) {
 
 /** One small square per step, filled where the website has the step. */
 function builtMeter(scenario) {
-  const built = scenario.steps.filter((step) => step.built).length;
+  const built = scenario.steps.filter((step) => step.standing === 'built').length;
   return el(
     'span',
     { class: 'meter', role: 'img', 'aria-label': `${built} of ${count(scenario.steps.length, 'step')} built` },
-    scenario.steps.map((step) => el('i', { class: step.built ? 'built' : 'planned' })),
+    scenario.steps.map((step) => el('i', { class: stepKind(step) })),
     el('span', { class: 'n' }, ` ${built} of ${scenario.steps.length} built`),
   );
 }
@@ -712,35 +721,104 @@ function drawLogEntry(entry, file, wanted) {
 }
 
 // ---------------------------------------------------------------------------------------
-// A mockup in a frame, with the switch between a wide screen and a phone's width
+// A mockup in a frame, and a picture of the real site, with the switch between a wide screen
+// and a phone's width
 
-function framed(file, tag) {
+function widthSwitch() {
+  return el(
+    'span',
+    { class: 'choices', role: 'group', 'aria-label': 'Width of the screen' },
+    [
+      [false, 'Wide'],
+      [true, 'Narrow'],
+    ].map(([narrow, words]) =>
+      el(
+        'button',
+        { type: 'button', 'aria-pressed': String(frameNarrow === narrow), onclick: () => { frameNarrow = narrow; draw(); } },
+        words,
+      ),
+    ),
+  );
+}
+
+/** The drawing with its line of tools; `title` names it where the site's picture is beside it. */
+function framed(file, tag, title = null) {
   const note = el('span', { class: 'n' });
   const frame = mockupFrame(file, tag, {
     narrow: frameNarrow,
     onOneWidth: () => (note.textContent = 'This drawing has one width.'),
   });
-  const widths = el(
+  const tools = el(
     'div',
     { class: 'frame-tools' },
-    el(
-      'span',
-      { class: 'choices', role: 'group', 'aria-label': 'Width of the drawing' },
-      [
-        [false, 'Wide'],
-        [true, 'Narrow'],
-      ].map(([narrow, words]) =>
-        el(
-          'button',
-          { type: 'button', 'aria-pressed': String(frameNarrow === narrow), onclick: () => { frameNarrow = narrow; draw(); } },
-          words,
-        ),
-      ),
-    ),
+    title ? el('h3', {}, title) : widthSwitch(),
     note,
     el('a', { class: 'src', href: mockupAddress(file, tag), target: '_blank', rel: 'noopener' }, 'Open the whole mockup in a new tab'),
   );
-  return el('div', { class: 'framed' }, widths, frame);
+  return el('div', { class: 'framed' }, tools, frame);
+}
+
+/** When a picture was taken and from what, with a word when the website has moved on since. */
+function takenLine({ at, commit, changed }) {
+  const { website } = latest.parts;
+  const moved = website.ok && website.data.recent[0] && website.data.recent[0].hash !== commit;
+  return [
+    'Taken ',
+    dated(localDate(at)),
+    ' from ',
+    el('code', {}, commit.slice(0, 7)),
+    changed && ', with changes not yet committed',
+    moved && '. The website has newer commits',
+    '.',
+  ];
+}
+
+/** The real site at a step: its picture, or why there is none. */
+function pictured(step) {
+  const taken = step.shown?.[frameNarrow ? 'narrow' : 'wide'];
+  const address = taken?.file && `/shots/${taken.file}?${encodeURIComponent(taken.at)}`;
+  const tools = el(
+    'div',
+    { class: 'frame-tools' },
+    el('h3', {}, 'The site'),
+    address && el('span', { class: 'n' }, takenLine(taken)),
+    address && el('a', { class: 'src', href: address, target: '_blank', rel: 'noopener' }, 'Open the picture in a new tab'),
+  );
+  if (address) {
+    return el(
+      'div',
+      { class: 'framed' },
+      tools,
+      el('div', { class: `frame picture${frameNarrow ? ' narrow' : ''}` }, el('img', { src: address, alt: step.shown.shows })),
+    );
+  }
+  const { shots } = latest.parts;
+  const why = !shots.ok
+    ? `The pictures could not be read: ${shots.problem}.`
+    : !shots.data.taken
+      ? ['No pictures of the site have been taken yet. Run ', el('code', {}, 'npm run shots'), ' in the website repo.']
+      : taken?.problem
+        ? `This picture could not be taken: ${taken.problem}`
+        : 'This picture has not been taken.';
+  return el('div', { class: 'framed' }, tools, el('div', { class: 'frame none' }, el('p', {}, why)));
+}
+
+/** A step's screen: the drawing, the site beside it once it is built, or whichever there is. */
+function drawScreens(step) {
+  const drawing = step.file && framed(step.file, step.tag, step.picture && 'The drawing');
+  if (!step.picture) {
+    return drawing || el(
+      'div',
+      { class: 'frame none' },
+      step.standing === 'built' ? 'This screen is not the site’s own, so it has no drawing and no picture.' : 'This step has no drawing.',
+    );
+  }
+  return el(
+    'div',
+    {},
+    el('div', { class: 'frame-tools' }, widthSwitch(), !drawing && el('span', { class: 'n' }, 'This step has no drawing.')),
+    el('div', { class: `pair${drawing ? '' : ' alone'}` }, drawing, pictured(step)),
+  );
 }
 
 /** A card with a small picture on top. Its title is the link, and the whole card takes the click. */
@@ -759,7 +837,7 @@ function drawScenarios(rest) {
 
   const head = viewHead(
     'Scenarios',
-    'Walks through the site, one per thing a person comes to do. Step through one to see the drawing of each screen and whether the website has it yet.',
+    'Walks through the site, one per thing a person comes to do. Step through one to see the drawing of each screen and, where the website has it, a picture of the real one.',
     part.file,
   );
   if (!part.ok) return el('div', {}, head, problem(part));
@@ -819,8 +897,8 @@ function drawWalk(part, scenario, number) {
             {},
             el('a', {
               href: walkHref(scenario, index),
-              class: each.built ? 'built' : 'planned',
-              title: `${index + 1}. ${each.name} (${each.built ? 'built' : 'planned'})`,
+              class: stepKind(each),
+              title: `${index + 1}. ${each.name} (${stepWords(each).toLowerCase()})`,
               'aria-label': `Step ${index + 1}: ${each.name}`,
               'aria-current': index === at ? 'step' : null,
             }),
@@ -837,14 +915,14 @@ function drawWalk(part, scenario, number) {
         'header',
         {},
         el('h2', {}, step.name),
-        builtChip(step.built),
+        stepChip(step),
         step.spec && specLink(step.spec),
         step.file && el('a', { class: 'src', href: mockupHref(step.file, step.tag) }, `${step.file}${step.tag ? `#${step.tag}` : ''}`),
         step.file && standingChipIfOld(step.file),
         sourceLink(part.file, step.line, 'this step in the file'),
       ),
       el('p', { class: 'what' }, rich(step.what)),
-      step.file ? framed(step.file, step.tag) : el('div', { class: 'frame none' }, 'This step has no drawing.'),
+      drawScreens(step),
     ),
     el(
       'section',
@@ -863,7 +941,7 @@ function drawWalk(part, scenario, number) {
               { class: 'row', href: walkHref(scenario, index), 'aria-current': index === at ? 'step' : null },
               el('span', { class: 'id' }, String(index + 1)),
               el('span', { class: 'title' }, el('b', {}, each.name), ' ', el('span', { class: 'note' }, plain(each.what))),
-              builtChip(each.built),
+              stepChip(each),
             ),
           ),
         ),

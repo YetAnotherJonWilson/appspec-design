@@ -32,6 +32,7 @@ command; without `gh`, that one box says so and the rest still shows.
 | Mockups                          | `builder/ui-spec.md`, Appendix B            |
 | Scenarios                        | `notes/scenarios.md`                        |
 | The drawings themselves          | the files in `mockups/`, shown as they are  |
+| Pictures of the real site        | `shots/` in the website repo                |
 
 `read/` holds one reader per note and `page/` holds the page. When a note changes shape
 and its reader cannot follow, the page says so in that note's place.
@@ -48,6 +49,25 @@ A frame shows the mockup file itself, cut down to its drawn screen where the pag
 one, or without its bar of notes and controls where the rest of the page is the screen, so a
 mockup changed on disk is changed on the page at the next read.
 
+## Pictures of the real site
+
+A step the website already does names a picture in its last column, and the page shows it
+beside the drawing. To take the pictures, in the website repo:
+
+```bash
+npm run shots
+```
+
+It takes about 20 seconds and needs no account: the site runs on your machine with a
+made-up one. To take some of them, add part of a name: `npm run shots -- -g dashboard`.
+Git ignores the pictures, so each machine takes its own. Under each one the page says when
+it was taken and from which commit, and whether the website has newer commits.
+
+A step counts as built when its picture can be taken. When it can't, the step is marked "Not
+confirmed" and the Scenarios page says why. Until you first take the pictures, every step
+that names one counts as built. To add a picture, add an entry to `e2e/shots/shots.ts` in the
+website repo and put its name in the step.
+
 ## Tests
 
 ```bash
@@ -59,6 +79,7 @@ scripts/check-scenarios.sh
 ```
 
 The second holds `notes/scenarios.md` to the mockup catalog: it fails when a step cannot be
-read or names a mockup that is not there, and notes a step that uses a replaced mockup.
+read or names a mockup that is not there, and notes a step that uses a replaced mockup. The
+first also holds the steps to the pictures, once they have been taken.
 
 What is built and what is planned: `notes/roadmap.md`, item H.

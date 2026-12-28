@@ -9,10 +9,10 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-26._
+_Updated 2026-12-27._
 
-**Next action:** stage 3 of the project dashboard, pictures of the real site (roadmap H, which names the full
-plan). All eight scenarios are reviewed; the ones still to write are at the top of `notes/scenarios.md`.
+**Next action:** the user looks over stage 3 of the project dashboard, pictures of the real site; then
+stage 4, how the site is built (roadmap H). Scenarios still to write: the top of `notes/scenarios.md`.
 When the user returns to the website: F20's piece 3 (priority 1), the starter set, first deciding what it
 holds. Steps: `notes/component-builder.md`, "Building it".
 Nothing goes to the website's `main` until the full browser tests pass on `staging` (build-log entry 77).
@@ -23,8 +23,8 @@ Paused until version 1, then archived: the older design threads (`mockups/ui-09-
 roadmap C4, C9, C10, C12, the generator spec).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted: in the website repo, `lexicons/place/starting/component.json`,
-the copy of the component definition.
+message, then commits. Uncommitted in the website repo: the picture script (build-log entry 79), and
+`lexicons/place/starting/component.json`, the copy of the component definition.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
@@ -81,7 +81,7 @@ artifact type — notes, schema drafts, mockups, example components — in one t
 - `.claude/workflows/run-task.js` — the saved workflow that runs one ready task through test-writer, worker, review (at most three attempts), and the trial merge; launched by name `run-task`
 - `scripts/task-worktree.sh` — branch `task/NN` and its worktree; `scripts/pre-merge.sh` — trial merge of a task branch into main, the merge gate, and (`--apply`) the merge itself
 - `mockups/` — the new wizard's UI design as working HTML pages: `ui-01` the five columns and the dialog card, `ui-02` the incomplete marks and the Generate modal, `ui-03` the four wireframe layouts, `ui-04` the detailed layout D, `ui-05` four landing and sign-in wireframes. The March-2026 column-layout mockups the design starts from are in `../atproto-app-builder/mockups/`
-- `dashboard/` — the project dashboard, a page on your own machine: where the work stands, every mockup with its standing, and each scenario of `notes/scenarios.md` stepped through screen by screen; run `node dashboard/serve.mjs` and open http://localhost:4517 (`dashboard/README.md`; roadmap H)
+- `dashboard/` — the project dashboard, a page on your own machine: where the work stands, every mockup with its standing, and each scenario of `notes/scenarios.md` stepped through screen by screen, the real site beside its drawing; run `node dashboard/serve.mjs` and open http://localhost:4517 (`dashboard/README.md`; roadmap H)
 - `scripts/check-scenarios.sh` — holds `notes/scenarios.md` to the mockup catalog (Appendix B's third table) and the files in `mockups/`; run by hand
 
 Directories appear as artifacts land; the list above is the plan, not a constraint.

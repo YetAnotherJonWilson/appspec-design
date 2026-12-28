@@ -8,6 +8,7 @@ import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { readAll } from './read/all.mjs';
+import { SHOTS_FOLDER } from './read/shots.mjs';
 import { designRepo, findWebsiteRepo } from './repos.mjs';
 
 const PORT = Number(process.env.DASHBOARD_PORT ?? 4517);
@@ -44,7 +45,7 @@ function send(response, status, type, body) {
 const sendJson = (response, status, value) =>
   send(response, status, 'application/json; charset=utf-8', JSON.stringify(value));
 
-/** One file from `folder`, as it is on disk: the page's own files, or a mockup for a frame. */
+/** One file from `folder`, as it is on disk: the page's own files, a mockup for a frame, or a picture of the site. */
 async function sendFile(response, folder, name) {
   const full = inside(folder, name);
   const type = TYPES[extname(name)];
@@ -116,6 +117,11 @@ const server = createServer(async (request, response) => {
       const name = decodeURIComponent(url.pathname.slice('/mockups/'.length));
       const tag = url.searchParams.get('at');
       return tag ? await sendFramedMockup(response, name, tag) : await sendFile(response, MOCKUPS, name);
+    }
+    if (url.pathname.startsWith('/shots/')) {
+      const website = findWebsiteRepo();
+      if (!website) return sendJson(response, 404, { problem: 'no such picture' });
+      return await sendFile(response, resolve(website, SHOTS_FOLDER), decodeURIComponent(url.pathname.slice('/shots/'.length)));
     }
     if (url.pathname === '/api/data') return sendJson(response, 200, await readAll());
     if (url.pathname === '/api/source') return await sendSource(response, url.searchParams);

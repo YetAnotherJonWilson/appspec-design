@@ -8,7 +8,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { describe, test } from 'node:test';
 
-import { designRepo, listMockups } from '../repos.mjs';
+import { designRepo, findWebsiteRepo, listMockups } from '../repos.mjs';
 import { NOTES } from './all.mjs';
 import { compareWithFolder, mockupRow, parseCatalog, standingOf } from './appendix-b.mjs';
 import { parseBuildLog } from './build-log.mjs';
@@ -17,6 +17,7 @@ import { ReadProblem, firstSentence, splitRow } from './markdown.mjs';
 import { parseStatus } from './readme-status.mjs';
 import { parseRoadmap } from './roadmap.mjs';
 import { checkScenarios, parseScenarios } from './scenarios.mjs';
+import { addPictures, parseShots, readShots } from './shots.mjs';
 import { parseTriage } from './triage.mjs';
 
 const realNote = (name) => readFile(resolve(designRepo, NOTES[name].file), 'utf8');
@@ -376,15 +377,15 @@ describe('the scenarios', () => {
     'The site asks only',
     'for a handle.',
     '',
-    '| Step | What happens | Drawing | Spec | Built |',
+    '| Step | What happens | Drawing | Spec | Picture |',
     '|---|---|---|---|---|',
-    '| The card | One box for the handle. | `ui-17-tour.html#qsignpage` | § 1 item 2 | built |',
-    '| At the server | The server shows its own screen. | not drawn | § 1 item 2 | built |',
+    '| The card | One box for the handle. | `ui-17-tour.html#qsignpage` | § 1 item 2 | `sign-in-page` |',
+    '| At the server | The server shows its own screen. | not drawn | § 1 item 2 | no picture |',
     '| The dashboard | It opens. | `ui-04-layout-d.html` | § 7 item 1 point 3 | planned |',
     '',
     '## Looking back',
     '',
-    '| Step | What happens | Drawing | Spec | Built |',
+    '| Step | What happens | Drawing | Spec | Picture |',
     '|---|---|---|---|---|',
     '| The old picture | As first drawn. | `ui-14-picture.html#s4` | § 1 item 9 | planned |',
     '| A lost drawing | Nowhere. | `ui-55-gone.html` | | planned |',
@@ -406,15 +407,16 @@ describe('the scenarios', () => {
       file: 'ui-17-tour.html',
       tag: 'qsignpage',
       spec: { text: '§ 1 item 2', section: '1', item: 2 },
-      built: true,
+      picture: 'sign-in-page',
+      standing: 'built',
       line: 12,
     });
     assert.deepEqual(
-      scenarios[0].steps.map((step) => [step.file, step.tag, step.built]),
+      scenarios[0].steps.map((step) => [step.file, step.tag, step.picture, step.standing]),
       [
-        ['ui-17-tour.html', 'qsignpage', true],
-        [null, null, true],
-        ['ui-04-layout-d.html', null, false],
+        ['ui-17-tour.html', 'qsignpage', 'sign-in-page', 'built'],
+        [null, null, null, 'built'],
+        ['ui-04-layout-d.html', null, null, 'planned'],
       ],
     );
     assert.equal(scenarios[1].steps[1].spec, null);
@@ -422,18 +424,18 @@ describe('the scenarios', () => {
 
   test('a cell it cannot read is reported, and the step is kept', () => {
     const { scenarios, warnings } = parseScenarios(
-      sample.replace('`ui-17-tour.html#qsignpage` | § 1 item 2 | built', 'mockup 17 | item 2 | done'),
+      sample.replace('`ui-17-tour.html#qsignpage` | § 1 item 2 | `sign-in-page`', 'mockup 17 | item 2 | done'),
     );
     assert.equal(scenarios[0].steps.length, 3);
     assert.equal(warnings.length, 3);
     assert.match(warnings[0], /^Line 12, "The card": the Drawing cell/);
     assert.match(warnings[1], /the Spec cell/);
-    assert.match(warnings[2], /the Built cell/);
+    assert.match(warnings[2], /the Picture cell/);
   });
 
   test('says so when there is no scenario, or a table has other columns', () => {
     assert.throws(() => parseScenarios('# Scenarios\n\nNone yet.\n'), ReadProblem);
-    assert.throws(() => parseScenarios(sample.replace('| Spec | Built |', '| Built |')), ReadProblem);
+    assert.throws(() => parseScenarios(sample.replace('| Spec | Picture |', '| Picture |')), ReadProblem);
   });
 
   test('a step is held to the catalog: its mockup, that mockup\'s standing, and its spec item', () => {
@@ -472,5 +474,53 @@ describe('the scenarios', () => {
     assert.ok(scenarios.scenarios.every((each) => each.about && each.steps.length > 0));
     const { problems } = checkScenarios(scenarios, parseCatalog(await realNote('catalog')));
     assert.deepEqual(problems, []);
+  });
+
+  const taken = (file, at = '2026-12-27T10:00:00.000Z') => ({ file, at, commit: 'abc', changed: false });
+  const shotsWith = (narrow) =>
+    parseShots(
+      JSON.stringify({
+        pictures: { 'sign-in-page': { shows: 'The card.', wide: taken('sign-in-page-wide.png'), narrow } },
+      }),
+    );
+
+  test('a step shows its picture, and stays built when both sizes were taken', () => {
+    const read = parseScenarios(sample);
+    const shots = shotsWith(taken('sign-in-page-narrow.png', '2026-12-27T11:00:00.000Z'));
+    assert.deepEqual(addPictures(read, shots), []);
+    const [card, atServer] = read.scenarios[0].steps;
+    assert.equal(card.standing, 'built');
+    assert.equal(card.shown.wide.file, 'sign-in-page-wide.png');
+    assert.deepEqual([atServer.standing, atServer.shown], ['built', undefined]);
+    assert.equal(shots.latest.at, '2026-12-27T11:00:00.000Z');
+  });
+
+  test('a step whose picture failed, or is not on the website\'s list, is not confirmed', () => {
+    const failed = parseScenarios(sample);
+    const problem = { problem: 'the card never came', at: '2026-12-27T10:00:00.000Z', commit: 'abc', changed: false };
+    assert.deepEqual(addPictures(failed, shotsWith(problem)), [
+      '"Signing in", step "The card" (line 12): "sign-in-page" could not be taken (narrow): the card never came.',
+    ]);
+    assert.equal(failed.scenarios[0].steps[0].standing, 'unconfirmed');
+
+    const unknown = parseScenarios(sample.replace('`sign-in-page`', '`sign-in`'));
+    assert.match(addPictures(unknown, shotsWith(taken('x.png')))[0], /the website's list of pictures has no "sign-in"/);
+  });
+
+  test('before any pictures are taken, a step\'s own word stands', async () => {
+    const read = parseScenarios(sample);
+    assert.deepEqual(addPictures(read, await readShots('/no/such/folder')), []);
+    assert.equal(read.scenarios[0].steps[0].standing, 'built');
+    assert.throws(() => parseShots('{}'), ReadProblem);
+  });
+
+  test('the real scenarios name only pictures the website could take', async (t) => {
+    const website = findWebsiteRepo();
+    const shots = website && (await readShots(website));
+    if (!shots?.taken) return t.skip('no pictures have been taken on this machine');
+    const read = parseScenarios(await realNote('scenarios'));
+    assert.deepEqual(addPictures(read, shots), []);
+    const named = new Set(read.scenarios.flatMap((each) => each.steps.map((step) => step.picture)));
+    assert.deepEqual(Object.keys(shots.pictures).filter((name) => !named.has(name)), [], 'pictures no step names');
   });
 });
