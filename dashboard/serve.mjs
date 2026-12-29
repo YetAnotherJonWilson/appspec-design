@@ -3,7 +3,7 @@
 // the page always shows what the files say now.
 
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,10 +15,17 @@ const PORT = Number(process.env.DASHBOARD_PORT ?? 4517);
 const PAGE = resolve(dirname(fileURLToPath(import.meta.url)), 'page');
 const MOCKUPS = resolve(designRepo, 'mockups');
 
+/** The installed packages the page uses, and the folder of each that a browser loads from. */
+const PACKAGES = {
+  marked: resolve(PAGE, '../node_modules/marked/lib'),
+  mermaid: resolve(PAGE, '../node_modules/mermaid/dist'),
+};
+
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -78,18 +85,26 @@ async function sendFramedMockup(response, name, tag) {
   }
 }
 
-/** One file from either repo, as text, for the page's file view. */
+/** One file from either repo, as text, or the names in one folder, for the page's file view. */
 async function sendSource(response, query) {
   const root = query.get('repo') === 'website' ? findWebsiteRepo() : designRepo;
   const file = query.get('file') ?? '';
   const full = root && inside(root, file);
   // Hidden folders (.git, .claude) and installed packages are not part of what the page shows.
   const hidden = file.split('/').some((part) => part.startsWith('.') || part === 'node_modules');
-  if (!full || hidden || !READABLE.has(extname(full))) {
-    return sendJson(response, 404, { problem: `${file} cannot be shown here` });
-  }
+  const refused = () => sendJson(response, 404, { problem: `${file} cannot be shown here` });
+  if (!full || hidden) return refused();
   try {
-    const { size } = await stat(full);
+    const found = await stat(full);
+    if (found.isDirectory()) {
+      const names = (await readdir(full, { withFileTypes: true }))
+        .filter((each) => !each.name.startsWith('.') && each.name !== 'node_modules')
+        .map((each) => (each.isDirectory() ? `${each.name}/` : each.name))
+        .sort();
+      return sendJson(response, 200, { file, names });
+    }
+    if (!READABLE.has(extname(full))) return refused();
+    const { size } = found;
     if (size > LARGEST_READABLE) {
       return sendJson(response, 413, { problem: `${file} is too large to show here` });
     }
@@ -122,6 +137,11 @@ const server = createServer(async (request, response) => {
       const website = findWebsiteRepo();
       if (!website) return sendJson(response, 404, { problem: 'no such picture' });
       return await sendFile(response, resolve(website, SHOTS_FOLDER), decodeURIComponent(url.pathname.slice('/shots/'.length)));
+    }
+    if (url.pathname.startsWith('/packages/')) {
+      const [name, ...rest] = decodeURIComponent(url.pathname.slice('/packages/'.length)).split('/');
+      if (!Object.hasOwn(PACKAGES, name)) return sendJson(response, 404, { problem: 'no such package' });
+      return await sendFile(response, PACKAGES[name], rest.join('/'));
     }
     if (url.pathname === '/api/data') return sendJson(response, 200, await readAll());
     if (url.pathname === '/api/source') return await sendSource(response, url.searchParams);

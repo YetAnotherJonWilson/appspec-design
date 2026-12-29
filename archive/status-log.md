@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-29 — Project dashboard, stage 4: how the site is built
+
+- the user looked over stage 3's pictures of the real site: they look right
+- `docs/architecture.md` in the website repo describes the code with nine diagrams, and `npm run check:docs`
+  holds it to the code (build-log entry 80)
+- the dashboard's new page "How it's built" draws it and marks the parts that work in flight touches, from a
+  "Touches:" line on each item in `notes/build-plan.md`
+- six places where the code and `builder/ui-spec.md` § 3 disagree are listed in entry 80, for the user
+- 36 reader tests, `scripts/check-scenarios.sh`, and the website's type check, 1,463 unit tests, import check
+  and `check:docs` pass; no browser tests run, since no code of the site changed
+
 ### 2026-12-27 — Project dashboard, stage 3: pictures of the real site
 
 - `npm run shots` in the website repo takes 32 screens of the site, wide and narrow (build-log entry 79)

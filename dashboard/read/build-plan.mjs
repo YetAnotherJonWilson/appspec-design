@@ -1,14 +1,16 @@
 // Reads the "In flight" list in notes/build-plan.md: a dated line, then one bullet per
-// piece of work under way, some with bullets of their own.
+// piece of work under way, some with bullets of their own. A bullet such as
+// "Touches: `worker/`, `src/net/scopes.ts`." names the parts of the website the work changes.
 
 import { ReadProblem, joinWrapped, splitLines } from './markdown.mjs';
 
+const TOUCHES = /^Touches:\s*/;
 const START = /^In flight \((\d{4}-\d{2}-\d{2})\):\s*$/;
 
 /**
  * @returns {{ date: string, line: number,
  *             items: Array<{ id: string | null, label: string, body: string,
- *                            points: string[], line: number }> }}
+ *                            points: string[], touches: string[], line: number }> }}
  */
 export function parseInFlight(text) {
   const lines = splitLines(text);
@@ -47,11 +49,15 @@ export function parseInFlight(text) {
       // "F6, records from anyone on the network: the local trial worked…"
       const colon = whole.indexOf(': ');
       const hasLabel = colon > 0 && colon < 110;
+      const own = points.map(joinWrapped);
       return {
         id: /^([BF]\d+)\b/.exec(whole)?.[1] ?? null,
         label: hasLabel ? whole.slice(0, colon) : whole,
         body: hasLabel ? whole.slice(colon + 2) : '',
-        points: points.map(joinWrapped),
+        points: own.filter((point) => !TOUCHES.test(point)),
+        touches: own
+          .filter((point) => TOUCHES.test(point))
+          .flatMap((point) => [...point.matchAll(/`([^`]+)`/g)].map(([, path]) => path)),
         line,
       };
     }),

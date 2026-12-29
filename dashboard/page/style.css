@@ -316,6 +316,38 @@ a.arrow:hover { border-color: var(--ink-2); }
 .facts h2 { margin-top: 14px; }
 .facts p { max-width: 110ch; }
 
+/* The website's write-up, with its diagrams */
+
+.work { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 18px; margin-bottom: 24px; }
+.work h2 { font: 600 15px/1.3 var(--sans); }
+.work .choices { margin: 10px 0 0; }
+.work ul { margin-top: 12px; display: grid; gap: 5px; font-size: 14px; }
+
+.contents { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 0; margin-bottom: 8px; border-block: 1px solid var(--rule); font-size: 14px; }
+
+.write-up { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.write-up > p, .write-up > ul { max-width: 88ch; }
+.write-up h2 { font: 500 26px/1.25 var(--serif); margin-top: 28px; }
+.write-up h3 { font: 600 17px/1.3 var(--sans); margin-top: 14px; }
+.write-up :is(h2, h3) { scroll-margin-top: 64px; }
+.write-up ul { padding-left: 18px; list-style: disc; display: grid; gap: 6px; }
+.write-up .table { overflow-x: auto; }
+.write-up table { border-collapse: collapse; font-size: 14px; }
+.write-up :is(th, td) { text-align: left; vertical-align: top; padding: 6px 18px 6px 0; border-bottom: 1px solid var(--rule); }
+.write-up th { font-weight: 600; color: var(--ink-2); }
+.write-up td [data-touched] code { background: var(--mark); outline: 1px solid var(--accent); }
+
+.diagram { margin: 4px 0; padding: 18px; overflow-x: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; }
+.diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; overflow: visible; }
+.diagram .path { color: var(--ink-2); }
+.diagram a { text-decoration: none; }
+.diagram a:hover .path { color: var(--accent); }
+.diagram a:hover .node :is(rect, path, polygon) { stroke: var(--accent) !important; }
+.diagram a[data-touched] .node :is(rect, path, polygon) { fill: var(--mark) !important; stroke: var(--accent) !important; }
+.diagram a[data-touched] .path { color: var(--ink); }
+.badge rect { fill: var(--accent); }
+.badge text { font: 600 11px var(--sans); fill: var(--paper); }
+
 @media (max-width: 860px) {
   .home { grid-template-columns: minmax(0, 1fr); }
   .pair { grid-template-columns: minmax(0, 1fr); }

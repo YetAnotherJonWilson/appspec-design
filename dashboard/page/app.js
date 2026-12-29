@@ -1,7 +1,9 @@
 // The dashboard's page. It asks the local server what the notes say right now and draws
 // that. Nothing is kept between reads: every view is drawn again from the latest answer.
 
+import { el, problem, sourceHref, sourceLink, viewHead, warnings } from './elements.js';
 import { mockupAddress, mockupFrame } from './frame.js';
+import { pathList, siteView } from './site.js';
 
 const main = document.getElementById('main');
 const nav = document.getElementById('nav');
@@ -20,19 +22,7 @@ let frameNarrow = false;
 let mockupsBy = 'standing';
 
 // ---------------------------------------------------------------------------------------
-// Building elements
-
-function el(tag, props = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [name, value] of Object.entries(props)) {
-    if (value == null || value === false) continue;
-    if (name === 'class') node.className = value;
-    else if (name.startsWith('on')) node.addEventListener(name.slice(2), value);
-    else node.setAttribute(name, value === true ? '' : value);
-  }
-  node.append(...children.flat().filter((child) => child != null && child !== false));
-  return node;
-}
+// Text from the notes
 
 const REPO_PATH =
   /^(README\.md|(?:notes|builder|schema|archive|examples|tasks|scripts|mockups|dashboard)\/[\w./-]+\.\w+)$/;
@@ -111,8 +101,6 @@ function drawToken({ code, bold, link, url, em, id, entry }, links, drawing) {
   return logEntry(number) ? el('a', { href: `#/log/${number}` }, entry) : entry;
 }
 
-const sourceHref = (file, line) => `#/source/design/${file}${line ? `:${line}` : ''}`;
-
 // The mockup catalog, read from the spec's Appendix B.
 
 const catalog = () => (latest.parts.catalog.ok ? latest.parts.catalog.data : null);
@@ -145,10 +133,6 @@ const STEP_WORDS = { built: 'Built', planned: 'Planned', unconfirmed: 'Not confi
 const stepWords = (step) => STEP_WORDS[step.standing] ?? 'Not marked';
 const stepKind = (step) => step.standing ?? 'unknown';
 const stepChip = (step) => chip(stepWords(step), stepKind(step));
-
-/** A small link to the place in a note that something was read from. */
-const sourceLink = (file, line, words = line ? `${file}, line ${line}` : file) =>
-  el('a', { class: 'src', href: sourceHref(file, line) }, words);
 
 const triageRows = () =>
   latest.parts.triage.ok ? latest.parts.triage.data.sections.flatMap((each) => each.rows) : [];
@@ -188,19 +172,6 @@ function priorityChip(row) {
   const words = row.priority === 'back burner' ? 'Back burner' : `Priority ${row.priority}`;
   return chip(row.proposed ? `${words}, proposed` : words, `p${row.priority[0]}${row.proposed ? ' proposed' : ''}`);
 }
-
-/** What a part shows when its note could not be read. */
-const problem = (part) =>
-  el(
-    'p',
-    { class: 'problem', role: 'alert' },
-    `Could not read ${part.file ?? 'this'}: ${part.problem}.`,
-  );
-
-/** Notes on lines a reader had to skip, shown above the part they belong to. */
-const warnings = (list) =>
-  list.length > 0 &&
-  el('ul', { class: 'problem' }, list.map((warning) => el('li', {}, warning)));
 
 /** One titled box. `draw` gets the part's data; a part that failed shows why instead. */
 function card(title, part, draw, { wide = false, aside = null } = {}) {
@@ -306,7 +277,7 @@ function drawInFlight({ items }) {
         item.id && el('a', { class: 'id', href: `#/triage/${item.id}` }, item.id),
         el('span', { class: 'title' }, plain(label.charAt(0).toUpperCase() + label.slice(1))),
       ];
-      if (!item.body && item.points.length === 0) return el('li', {}, el('div', { class: 'row' }, head));
+      if (!item.body && item.points.length + item.touches.length === 0) return el('li', {}, el('div', { class: 'row' }, head));
       return el(
         'li',
         {},
@@ -319,6 +290,7 @@ function drawInFlight({ items }) {
             { class: 'detail' },
             item.body && el('p', {}, rich(item.body)),
             item.points.length > 0 && el('ul', {}, item.points.map((point) => el('li', {}, rich(point)))),
+            item.touches.length > 0 && el('p', {}, 'Touches: ', pathList(item.touches), '.'),
           ),
         ),
       );
@@ -1168,6 +1140,7 @@ function drawSource(rest) {
     .then((response) => response.json())
     .then((answer) => {
       if (answer.problem) return body.replaceChildren(problem({ file, problem: answer.problem }));
+      if (answer.names) return body.replaceChildren(folderList(repo, file.replace(/\/$/, ''), answer.names));
       const lines = answer.text.split('\n');
       const showLines = (all) => {
         const windowed = !all && wanted && lines.length > WINDOW * 4;
@@ -1195,8 +1168,20 @@ function drawSource(rest) {
     })
     .catch((error) => body.replaceChildren(problem({ file, problem: error.message })));
 
-  return el('div', {}, viewHead(file, wanted ? `Line ${wanted} is marked.` : 'The file as it is on disk.'), body);
+  const about = [
+    repo === 'website' ? 'In the website repo, as it is on disk.' : 'As it is on disk.',
+    wanted && ` Line ${wanted} is marked.`,
+  ];
+  return el('div', {}, viewHead(file, about), body);
 }
+
+/** What a folder holds, each name opening that file or folder. */
+const folderList = (repo, folder, names) =>
+  el(
+    'ul',
+    { class: 'items' },
+    names.map((name) => el('li', {}, el('a', { class: 'row', href: sourceHref(`${folder}/${name}`, null, repo) }, el('code', {}, name)))),
+  );
 
 // ---------------------------------------------------------------------------------------
 // Moving between views
@@ -1208,12 +1193,9 @@ const VIEWS = [
   { name: 'log', label: 'Build log', draw: drawLog },
   { name: 'scenarios', label: 'Scenarios', draw: drawScenarios },
   { name: 'mockups', label: 'Mockups', draw: drawMockups },
+  { name: 'site', label: 'How it’s built', draw: (section) => siteView(latest.parts, section, draw) },
 ];
 const SOURCE_VIEW = { name: 'source', label: 'File', draw: drawSource };
-
-function viewHead(title, about, file) {
-  return el('header', { class: 'view-head' }, el('h1', {}, title), el('p', {}, about, file && ' ', file && sourceLink(file)));
-}
 
 function route() {
   const [name, ...rest] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
@@ -1284,6 +1266,9 @@ document.addEventListener('keydown', (event) => {
 window.addEventListener('focus', () => {
   if (Date.now() - lastReadAt > 5000) read();
 });
+
+// The diagrams are drawn in the page's colors, so they are drawn again when those change.
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
 
 document.getElementById('read-again').addEventListener('click', read);
 

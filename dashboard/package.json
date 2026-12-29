@@ -1,0 +1,9 @@
+{
+  "name": "project-dashboard",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "marked": "18.4.4",
+    "mermaid": "12.4.1"
+  }
+}

@@ -1,7 +1,7 @@
 # Project dashboard
 
-One page on your own machine that shows where the work stands, every mockup, and each
-scenario of the site step by step. It is read from this repo's notes and mockups, and from
+One page on your own machine that shows where the work stands, every mockup, each scenario of
+the site step by step, and how the site is built. It is read from this repo's notes and mockups, and from
 the website repo beside it, each time it opens, so it cannot fall behind them. Nothing on it
 is typed by hand: to change what the page says, change the note.
 
@@ -11,8 +11,12 @@ is typed by hand: to change what the page says, change the note.
 node dashboard/serve.mjs
 ```
 
-Then open http://localhost:4517. It needs Node 22 or later and no packages. Set
-`DASHBOARD_PORT` for another port.
+Then open http://localhost:4517. It needs Node 22 or later. Set `DASHBOARD_PORT` for another
+port. One page, "How it's built", also needs two packages, installed once:
+
+```bash
+npm install --prefix dashboard
+```
 
 The server answers only this machine. It looks for the website's code in
 `../appspec-wizard-deploy` or `../starting-place`; set `WEBSITE_REPO` if it is somewhere
@@ -33,6 +37,7 @@ command; without `gh`, that one box says so and the rest still shows.
 | Scenarios                        | `notes/scenarios.md`                        |
 | The drawings themselves          | the files in `mockups/`, shown as they are  |
 | Pictures of the real site        | `shots/` in the website repo                |
+| How it's built                   | `docs/architecture.md` in the website repo  |
 
 `read/` holds one reader per note and `page/` holds the page. When a note changes shape
 and its reader cannot follow, the page says so in that note's place.
@@ -67,6 +72,23 @@ A step counts as built when its picture can be taken. When it can't, the step is
 confirmed" and the Scenarios page says why. Until you first take the pictures, every step
 that names one counts as built. To add a picture, add an entry to `e2e/shots/shots.ts` in the
 website repo and put its name in the step.
+
+## How the site is built
+
+The website repo's own write-up, with its diagrams drawn. A box or a file's name opens that file
+here. To change what the page says, change `docs/architecture.md` there, then run
+`npm run check:docs` in that repo, which fails when the write-up names a file that is gone or gets
+an address wrong.
+
+The parts that work in flight touches are marked. They come from a "Touches:" line under each
+item of the "In flight" list in `notes/build-plan.md`:
+
+```
+  - Touches: `src/net/environment.ts`, `worker/`.
+```
+
+A name ending in a slash is a folder and everything in it. The page warns when a line names
+something the website doesn't have.
 
 ## Tests
 

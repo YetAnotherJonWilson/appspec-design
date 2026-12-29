@@ -14,6 +14,7 @@ import { parseStatus } from './readme-status.mjs';
 import { parseRoadmap } from './roadmap.mjs';
 import { checkScenarios, parseScenarios } from './scenarios.mjs';
 import { addPictures, readShots } from './shots.mjs';
+import { WRITE_UP, checkTouches, readSite } from './site.mjs';
 import { parseTriage } from './triage.mjs';
 
 /** The notes the page is drawn from, and the reader for each. */
@@ -70,18 +71,20 @@ async function readRepos() {
 export async function readAll() {
   const names = Object.keys(NOTES);
   const website = findWebsiteRepo();
-  const [notes, repos, shots] = await Promise.all([
+  const [notes, repos, shots, site] = await Promise.all([
     Promise.all(names.map((name) => readNote(NOTES[name]))),
     readRepos(),
     website ? attempt(() => readShots(website)) : { ok: false, problem: websiteNotFound },
+    website ? attempt(() => readSite(website)) : { ok: false, problem: websiteNotFound },
   ]);
-  const parts = { ...Object.fromEntries(names.map((name, at) => [name, notes[at]])), ...repos, shots };
+  const parts = { ...Object.fromEntries(names.map((name, at) => [name, notes[at]])), ...repos, shots, site: { ...site, file: WRITE_UP } };
   await crossCheck(parts);
   return { readAt: new Date().toISOString(), parts };
 }
 
-/** What only shows when two sources are held side by side: the catalog, the folder, the scenarios, the pictures. */
-async function crossCheck({ catalog, scenarios, shots }) {
+/** What only shows when two sources are held side by side: the catalog, the folder, the scenarios, the pictures, the work in flight. */
+async function crossCheck({ catalog, scenarios, shots, site, inFlight }) {
+  if (site.ok && inFlight.ok) site.data.warnings.push(...checkTouches(inFlight.data, findWebsiteRepo()));
   if (scenarios.ok && shots.ok) scenarios.data.warnings.push(...addPictures(scenarios.data, shots.data));
   if (!catalog.ok) return;
   try {

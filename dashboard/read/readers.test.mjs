@@ -18,6 +18,7 @@ import { parseStatus } from './readme-status.mjs';
 import { parseRoadmap } from './roadmap.mjs';
 import { checkScenarios, parseScenarios } from './scenarios.mjs';
 import { addPictures, parseShots, readShots } from './shots.mjs';
+import { checkTouches, parseSite, readSite } from './site.mjs';
 import { parseTriage } from './triage.mjs';
 
 const realNote = (name) => readFile(resolve(designRepo, NOTES[name].file), 'utf8');
@@ -194,25 +195,28 @@ describe('the "In flight" list', () => {
     '    not even small things.',
     '  - Run only the affected tests.',
     '- F15, staging: set up.',
+    '  - Touches: `wrangler.jsonc`,',
+    '    `src/net/`.',
     '',
     'The working method:',
     '- not part of the list',
   ].join('\n');
 
-  test('reads each bullet with its id, label, body and points', () => {
+  test('reads each bullet with its id, label, body, points and the parts it touches', () => {
     const { date, line, items } = parseInFlight(sample);
     assert.equal(date, '2026-12-16');
     assert.equal(line, 3);
     assert.deepEqual(items, [
-      { id: 'F6', label: 'F6, records from anyone', body: 'the trial worked (`notes/happyview.md`).', points: [], line: 4 },
+      { id: 'F6', label: 'F6, records from anyone', body: 'the trial worked (`notes/happyview.md`).', points: [], touches: [], line: 4 },
       {
         id: null,
         label: 'The full tests run on GitHub.',
         body: '',
         points: ['Nothing moves until that run passes, not even small things.', 'Run only the affected tests.'],
+        touches: [],
         line: 6,
       },
-      { id: 'F15', label: 'F15, staging', body: 'set up.', points: [], line: 10 },
+      { id: 'F15', label: 'F15, staging', body: 'set up.', points: [], touches: ['wrangler.jsonc', 'src/net/'], line: 10 },
     ]);
   });
 
@@ -222,6 +226,42 @@ describe('the "In flight" list', () => {
 
   test('the real note has a list', async () => {
     assert.ok(parseInFlight(await realNote('inFlight')).items.length > 0);
+  });
+});
+
+describe("the website's write-up", () => {
+  const sample = ['# How it is built', '', 'Words.', '', '```mermaid', 'flowchart LR', '```', ''].join('\n');
+
+  test('reads the title, the text under it and how many diagrams there are', () => {
+    assert.deepEqual(parseSite(sample), {
+      title: 'How it is built',
+      body: '\nWords.\n\n```mermaid\nflowchart LR\n```\n',
+      diagrams: 1,
+      warnings: [],
+    });
+  });
+
+  test('says so when it has no title, no diagrams, or a diagram left open', () => {
+    assert.throws(() => parseSite('Words.\n'), ReadProblem);
+    assert.throws(() => parseSite('# How it is built\n\nWords.\n'), ReadProblem);
+    assert.throws(() => parseSite('# How it is built\n\n```mermaid\nflowchart LR\n'), ReadProblem);
+  });
+
+  test('names each part that work in flight touches and the website does not have', () => {
+    const items = [
+      { id: 'F6', label: 'F6, records', touches: ['README.md', 'notes/', 'worker/gone.ts'] },
+      { id: null, label: 'The tests', touches: ['gone/'] },
+    ];
+    assert.deepEqual(checkTouches({ items }, designRepo), [
+      'F6 says it touches worker/gone.ts, which is not in the website repo.',
+      'The tests says it touches gone/, which is not in the website repo.',
+    ]);
+  });
+
+  const website = findWebsiteRepo();
+  test('the real write-up reads, and has every part the work in flight names', { skip: !website }, async () => {
+    assert.ok((await readSite(website)).diagrams > 0);
+    assert.deepEqual(checkTouches(parseInFlight(await realNote('inFlight')), website), []);
   });
 });
 

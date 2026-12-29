@@ -81,9 +81,13 @@ In flight (2026-12-16):
   (`notes/happyview.md`). HappyProto, its hosted service, hasn't answered; the user, 2026-12-15:
   assume no invite, so we host HappyView ourselves. Trial folders stay in
   `../worktrees/happyview-trial*`.
+  - Touches: `src/generator/plan.ts`, `src/generator/templates/atproto.ts`,
+    `src/generator/templates/components.ts`, `worker/apps.ts`.
 - F1, more built-in components: the set is ruled (entry 63): image, search box, filter,
   calendar, in that order. Image and gallery are live (entries 64, 65); the search box is
   live (entry 66); the filter is live (entry 67); the calendar is live (entry 68).
+  - Touches: `src/templates/t12-realization.ts`, `src/engine/validate.ts`, `src/generator/plan.ts`,
+    `src/generator/templates/`, `src/ui/map/components.ts`.
 - F20, a place to find, build and combine components: the Basecoat trial passed locally and
   on staging, where the user signed in to an app with a real account (2026-12-16). The trial ran
   there until B12's push to `staging` (0b18940, 2026-12-17) replaced it
@@ -97,12 +101,18 @@ In flight (2026-12-16):
   `main`, 2026-12-18. Piece 2, the `place.starting.component` record type, is written,
   reviewed and changed (`schema/component.md`, 2026-12-21). It is published at the end of piece 3,
   the starter set, which is next.
+  - Touches: `lexicons/`, `src/templates/inlay-cards.ts`, `src/generator/inlay.ts`,
+    `src/generator/templates/inlay.ts`, `src/generator/theme.ts`,
+    `src/ui/lookups/inlay-components.ts`.
 - The full browser tests run on GitHub on each push to `staging` (build-log entry 77). Both runs so
   far, with piece 1, passed 2026-12-18.
   - Nothing moves from `staging` to `main` until that run passes.
   - While working, run only the tests a change affects, with `--workers=2`.
+  - Touches: `.github/workflows/browser-tests.yml`, `e2e/`.
 - F15, staging: set up and tested (entry 69). Changes go to the `staging` branch first, are
   tested at staging.starting.place, then go to `main`. Wrangler needs Node 22.12 or later.
+  - Touches: `wrangler.jsonc`, `src/net/app-address.ts`, `src/net/environment.ts`,
+    `worker/index.ts`, `worker/apps.ts`.
 
 The working method (stages 1 to 3):
 - `notes/stage1-inventory.md` maps every question to its answer shape, drawing and gaps;

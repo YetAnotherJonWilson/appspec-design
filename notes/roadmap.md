@@ -884,9 +884,9 @@ chain-walking) so long as the response matches the declared shape — so this is
 home for reads whose internal rule the schema chooses not to describe. Nothing here is
 designed; no method library exists.
 
-## H. A project dashboard — `active` (begun 2026-12-23; stages 1 to 3 of 5 built)
+## H. A project dashboard — `active` (begun 2026-12-23; stages 1 to 4 of 5 built)
 
-**Blocked on:** nothing for stage 4. Stage 5 needs three things from the user: which
+**Blocked on:** the user, for stage 5, which needs three things: which
 Workers plan the Cloudflare account is on, a read-only Cloudflare token that he creates and
 stores himself, and his go-ahead before the website starts counting page loads.
 
@@ -910,11 +910,12 @@ Built:
 3. **Pictures of the real site** (2026-12-27; build-log entry 79). `npm run shots` in the website
    repo takes them, wide and narrow. A scenario step that names one shows it beside the mockup and
    counts as built as long as the picture can be taken.
+4. **How the site is built** (2026-12-29; build-log entry 80). A write-up with diagrams in the
+   website repo (`docs/architecture.md`), checked against the code by `npm run check:docs` and drawn
+   on the dashboard, with the parts that work in flight touches marked.
 
-Planned, in this order, each shown to the user before the next starts:
+Planned, once the user has looked over stage 4:
 
-4. **How the site is built.** A write-up with diagrams in the website repo
-   (`docs/architecture.md`), checked against the code and drawn on the dashboard.
 5. **Visitors, users and Cloudflare usage.** The website's worker would count page loads,
    with nothing that identifies a person. The dashboard would show the counts, and a
    scheduled check on GitHub would email the user when usage spikes.

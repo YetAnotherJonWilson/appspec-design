@@ -1718,3 +1718,39 @@ it were marked "Not confirmed", and built again once it was put back.
 
 Pushed to `staging` (5167001), where the full browser tests passed on GitHub, 2026-12-28. Not yet on
 `main`; nothing on the live site changes with it.
+
+## 80. A write-up of how the site is built, checked against the code, 2026-12-29
+
+Stage 4 of the project dashboard (roadmap H). `docs/architecture.md` in the website repo describes the
+code as it is, with nine diagrams: what the worker does with a request, the folders and which may use
+which, where things are kept, the pages, what happens at an answer, a sign-in, a save and Generate, and
+the patterns that repeat, one example file each. For reasons it points to `builder/ui-spec.md` § 3.
+
+As built:
+- `npm run check:docs` in the website repo, now part of `npm run check`, fails when the write-up names a
+  file or folder that doesn't exist, or when its table of addresses differs from what `src/ui/routes.ts`
+  does. Tested on a copy: a renamed file, a changed address, a new page and a missing table each fail it.
+- The dashboard's "How it's built" page draws the write-up. A box or a file's name opens that file.
+- Each item in `notes/build-plan.md`, *In flight*, has a "Touches:" line naming the parts of the website it
+  changes, and the page marks those parts. It warns when a line names something the website doesn't have.
+- The dashboard now has two packages, `marked` for the text and `mermaid` for the diagrams, at fixed
+  versions. Only this page needs them; without them it says to run `npm install`.
+
+Chosen here, open to review: the "Touches:" lines for work not yet built (F6, and F20's starter set) are
+a reading of the notes and the trials, not of finished code.
+
+Where the code and `builder/ui-spec.md` § 3 disagree, both left as they are:
+1. Item 9 puts built apps at `/apps/{handle}/{app}` on the wizard's own address, with their
+   client-metadata documents there too. Each app has a subdomain of its own and serves its own document
+   (entry 54).
+2. Items 1 and 9 give the worker three routes. It also deploys and takes down apps, serves them, gives
+   the site's identity document and the shared libraries, and redirects old app addresses.
+3. Item 9 rejects a staging mode. There is a staging copy, with a setting that says so (entry 69).
+4. Item 7 lists seven steps for Generate. Four run: publish, build, deploy, download. Permission, placing
+   on the dashboard and listing wait for the personal page and the library (entry 40 point 1).
+5. Item 7 says the finished AppSpec is all the generator receives. It is also told how to name new
+   lexicons, and it fetches the definitions of Inlay components itself.
+6. Not built: the public page at `/@handle` (item 9), and signing for the dashboard's apps (item 6).
+
+Two comments in the code are out of date: `worker/env.ts` says the README lists the worker's settings, and
+`src/ui/lookups/lexicon-garden.ts` says the worker's matching route is still to come.
