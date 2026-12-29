@@ -70,9 +70,9 @@ still useful.
 - Runnable now: #24's session two (the value-list edit, expected to wall).
 - Awaiting the user: #23 (`draft proposal`, awaiting reaction); #26 and #27 (`draft proposal`,
   awaiting the one-guess-at-a-time walkthrough; #26 sequenced behind #23 or in its place).
-- No Red is queued. Engine main `21c7f16` (691 unit tests, Vitest 4); the flow is propagated through
-  2026-09-24 (the gate's dangling-items clause is not yet in the engine), the schema through
-  2026-09-11.
+- No Red is queued. The current engine is in `../appspec-wizard-deploy` (`src/engine/`). The schema
+  carries the rulings through 2026-12-21, the flow through 2026-12-15; the flow's part of adding a
+  person's component waits for F20's piece 4.
 
 A further example runs only if the user (re)opens an axis or poses a new forcing question.
 Larger unstarted directions: `notes/roadmap.md`. Run history: `archive/slate-history.md`,

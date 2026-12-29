@@ -65,7 +65,7 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
   "Touches:" line on each item in `notes/build-plan.md`
 - six places where the code and `builder/ui-spec.md` § 3 disagree are listed in entry 80, for the user
 - 36 reader tests, `scripts/check-scenarios.sh`, and the website's type check, 1,463 unit tests, import check
-  and `check:docs` pass; no browser tests run, since no code of the site changed
+  and `check:docs` pass; the full browser tests passed on GitHub (1d84ac2, on `staging`)
 
 ### 2026-12-27 — Project dashboard, stage 3: pictures of the real site
 

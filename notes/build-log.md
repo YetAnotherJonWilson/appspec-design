@@ -1754,3 +1754,6 @@ Where the code and `builder/ui-spec.md` § 3 disagree, both left as they are:
 
 Two comments in the code are out of date: `worker/env.ts` says the README lists the worker's settings, and
 `src/ui/lookups/lexicon-garden.ts` says the worker's matching route is still to come.
+
+Pushed to `staging` (1d84ac2), where the full browser tests passed on GitHub, 2026-12-29. Not yet on
+`main`; it changes nothing on the live site.

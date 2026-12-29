@@ -15,18 +15,16 @@ _Updated 2026-12-29._
 places where the code and `builder/ui-spec.md` § 3 disagree (build-log entry 80); then stage 5, visitors and
 usage, which needs three things from the user first (roadmap H). Scenarios still to write: `notes/scenarios.md`.
 When the user returns to the website: F20's piece 3 (priority 1), the starter set, first deciding what it
-holds. Steps: `notes/component-builder.md`, "Building it".
-Nothing goes to the website's `main` until the full browser tests pass on `staging` (build-log entry 77).
-Waiting there, tests passed: 5167001, no change to the live site.
+holds (`notes/component-builder.md`, "Building it").
+Nothing goes to the website's `main` until the full browser tests pass on `staging` (entry 77).
+Waiting there, tests passed: 5167001 and 1d84ac2, no change to the live site.
 Proposed priorities awaiting the user: B8, B9, B13, B15, F16, F17, F19.
-F6 (records from anyone on the network): we host HappyView ourselves (`notes/happyview.md`).
 Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
 Paused until version 1, then archived: the older design threads (`mockups/ui-09-question-cards.html`,
 roadmap C4, C9, C10, C12, the generator spec).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted in the website repo: the write-up and its check (entry 80), and
-`lexicons/place/starting/component.json`, the copy of the component definition.
+message, then commits. Uncommitted in the website repo: `lexicons/place/starting/component.json`.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume
