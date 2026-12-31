@@ -56,6 +56,15 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-30 — Project dashboard, stage 5 begun: the site counts page loads
+
+- the user went on to stage 5; stage 4's six disagreements between the code and `builder/ui-spec.md` § 3 are still open
+- `worker/count.ts` in the website repo counts page loads and publish, deploy and undeploy calls, with nothing that
+  identifies a person (build-log entry 81)
+- the user made a read-only Cloudflare token; it reads the page counts, the workers' requests and the file storage
+- pushed to `staging` (d4e2c8e): the user's five page loads there were counted correctly; the three calls are untried there
+- the type check, 1,470 unit tests, `check:docs` and the import check pass; the full browser tests passed on GitHub
+
 ### 2026-12-29 — Project dashboard, stage 4: how the site is built
 
 - the user looked over stage 3's pictures of the real site: they look right

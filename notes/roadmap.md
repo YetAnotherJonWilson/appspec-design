@@ -886,9 +886,9 @@ designed; no method library exists.
 
 ## H. A project dashboard — `active` (begun 2026-12-23; stages 1 to 4 of 5 built)
 
-**Blocked on:** the user, for stage 5, which needs three things: which
-Workers plan the Cloudflare account is on, a read-only Cloudflare token that he creates and
-stores himself, and his go-ahead before the website starts counting page loads.
+**Blocked on:** nothing, for the usage page. The user, for counting page loads on the live website: the
+go-ahead, and whether the site says that it counts them. The scheduled check needs the Cloudflare
+token added to the website repo's GitHub settings by the user, and runs only from `main`.
 
 One page on the user's machine that shows where the work stands, how the website is built,
 how a scenario plays out from screen to screen, and the visitor and Cloudflare numbers. It is
@@ -914,8 +914,9 @@ Built:
    website repo (`docs/architecture.md`), checked against the code by `npm run check:docs` and drawn
    on the dashboard, with the parts that work in flight touches marked.
 
-Planned, once the user has looked over stage 4:
+Under way:
 
-5. **Visitors, users and Cloudflare usage.** The website's worker would count page loads,
-   with nothing that identifies a person. The dashboard would show the counts, and a
-   scheduled check on GitHub would email the user when usage spikes.
+5. **Visitors, users and Cloudflare usage.** The website's worker counts page loads, with nothing
+   that identifies a person; it works on `staging`, not yet on the live site (2026-12-30;
+   build-log entry 81). Not begun: the dashboard's page that shows the counts, and a scheduled
+   check on GitHub that emails the user when usage spikes.

@@ -9,15 +9,16 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-29._
+_Updated 2026-12-30._
 
-**Next action:** the user looks over stage 4 of the project dashboard, how the site is built, and the six
-places where the code and `builder/ui-spec.md` § 3 disagree (build-log entry 80); then stage 5, visitors and
-usage, which needs three things from the user first (roadmap H). Scenarios still to write: `notes/scenarios.md`.
+**Next action:** build the project dashboard's usage page, which nothing blocks (roadmap H, stage 5; build-log
+entry 81). Awaiting the user: whether the live site may count page loads, and says so; the six
+places where the code and `builder/ui-spec.md` § 3 disagree (entry 80).
+Scenarios still to write: `notes/scenarios.md`.
 When the user returns to the website: F20's piece 3 (priority 1), the starter set, first deciding what it
 holds (`notes/component-builder.md`, "Building it").
 Nothing goes to the website's `main` until the full browser tests pass on `staging` (entry 77).
-Waiting there, tests passed: 5167001 and 1d84ac2, no change to the live site.
+Waiting there, tests passed: 5167001, 1d84ac2, d4e2c8e (starts the live counting).
 Proposed priorities awaiting the user: B8, B9, B13, B15, F16, F17, F19.
 Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
 Paused until version 1, then archived: the older design threads (`mockups/ui-09-question-cards.html`,

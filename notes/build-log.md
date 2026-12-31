@@ -1757,3 +1757,31 @@ Two comments in the code are out of date: `worker/env.ts` says the README lists 
 
 Pushed to `staging` (1d84ac2), where the full browser tests passed on GitHub, 2026-12-29. Not yet on
 `main`; it changes nothing on the live site.
+
+## 81. The site counts page loads, 2026-12-30
+
+Stage 5 of the project dashboard (roadmap H), first part. The worker counts page loads of the site and of
+built apps, and calls to publish, deploy and undeploy with the status each got (`worker/count.ts` in the
+website repo). The counts go to Cloudflare's count store, one for the live site and one for staging, kept
+three months. No cookie and no script in the page. If counting fails, the page is served as usual.
+
+A page load is a request the browser marks as opening a page, which leaves out most bots. It isn't a count
+of people, and coming back from signing in is one more load.
+
+Chosen here, open to review:
+- A built app's load is counted without the app's name, since its address holds its author's handle. So the
+  dashboard can show loads of built apps together, not app by app.
+- The sending site is named only when it is on a short list (Bluesky, Google, GitHub and the like);
+  any other counts as "other". A person coming back from signing in can arrive with their own server's
+  address, which may be theirs alone. Passed over: naming every sending site, which would show blogs that
+  link here.
+- Country is kept for page loads, not for the three calls, which only a signed-in person makes.
+- A builder page counts as one, without the app's key. The landing and the dashboard count together: they
+  share an address, and the worker isn't told who is signed in.
+
+Tested here: the type check; all 1,470 unit tests, seven of them new; the write-up and import checks; the
+worker run locally.
+
+Pushed to `staging` (d4e2c8e), where the full browser tests passed on GitHub, 2026-12-30. The user opened the landing, two builder pages and a built app
+there, and each was counted with the right page, sender and country. The three calls are not tried there
+yet. Not on `main`: counting on the live site waits for the user's go-ahead.
