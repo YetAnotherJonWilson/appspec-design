@@ -1843,8 +1843,10 @@ The privacy page is built at `/privacy` (`src/ui/privacy.ts`, its words in `src/
 same for everyone and shown without asking who is signed in. Chosen here, open to review: a small "Privacy"
 link under the opening card and the sign-in card, and an entry in both menus, last in ☰ and above Sign out
 in the handle's; each opens a new tab, so nothing half typed is lost. Loads of it are counted by name.
-Tested here in Chromium, and the page itself in Firefox and WebKit too. Uncommitted, with the change above.
+`builder/ui-spec.md` doesn't name the page or its links yet.
+Pushed to `staging` with the change above (590b523, cdb7f69, 72c2073), where the full browser tests passed on
+GitHub, 2027-01-01.
 
-Before the live site: both on `staging`; make the
-live database and put its id in `wrangler.jsonc`. Nothing goes to `main` without 3cd3c36: its
+Before the live site: the user looks at staging.starting.place/privacy; make the live database and put its id
+in `wrangler.jsonc`; set the page's "Last changed" date; then everything on `staging` goes together. Nothing goes to `main` without 3cd3c36: its
 setting is what keeps request logs off at each deploy.

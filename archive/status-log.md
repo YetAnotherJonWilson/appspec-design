@@ -56,6 +56,17 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2026-12-31 — The counting keeps daily totals only; a privacy page
+
+- the user tried publish, deploy and undeploy on `staging`: each was counted once
+- the user ruled that nothing identifying, or possibly identifying, is recorded; the counting now keeps daily
+  totals in a small database, requests aren't logged, and the sign-in box no longer remembers handles (build-log entry 82)
+- checked on `staging`: the totals hold nothing else, and no request was logged; an error log holds no IP address
+- privacy@starting.place forwards to the user, through Cloudflare's Email Routing; the user's test arrived
+- the privacy page is built at `/privacy` from `notes/privacy-page.md`, which the user edited
+- on `staging` (72c2073): the type check, 1,470 unit tests, `check:docs` and the import check pass; the full browser
+  tests passed on GitHub, after two runs that failed on tests needing a fix. Not on the live site
+
 ### 2026-12-30 — Project dashboard, stage 5 begun: the site counts page loads
 
 - the user went on to stage 5; stage 4's six disagreements between the code and `builder/ui-spec.md` § 3 are still open

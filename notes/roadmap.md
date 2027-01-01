@@ -886,9 +886,9 @@ designed; no method library exists.
 
 ## H. A project dashboard — `active` (begun 2026-12-23; stages 1 to 4 of 5 built)
 
-**Blocked on:** the daily totals reaching `staging`, for the usage page, and its Cloudflare token being
-allowed to read D1 databases (the user). For counting on the live website: the privacy page and
-the user's go-ahead (build-log entry 82). The scheduled check needs the Cloudflare
+**Blocked on:** the user, for the usage page: its Cloudflare token has to be allowed to read D1
+databases. For counting on the live website: the steps that end build-log entry 82 and the user's
+go-ahead. The scheduled check needs the Cloudflare
 token added to the website repo's GitHub settings by the user, and runs only from `main`.
 
 One page on the user's machine that shows where the work stands, how the website is built,
