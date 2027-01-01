@@ -9,23 +9,23 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2026-12-30._
+_Updated 2026-12-31._
 
-**Next action:** build the project dashboard's usage page, which nothing blocks (roadmap H, stage 5; build-log
-entry 81). Awaiting the user: whether the live site may count page loads, and says so; the six
-places where the code and `builder/ui-spec.md` § 3 disagree (entry 80).
+**Next action:** put the privacy changes on `staging` (build-log entry 82), then the project dashboard's
+usage page (roadmap H, stage 5). Awaiting the user: the draft `notes/privacy-page.md`, needed before
+counting goes live; the six places where the code and `builder/ui-spec.md` § 3 disagree (entry 80).
 Scenarios still to write: `notes/scenarios.md`.
 When the user returns to the website: F20's piece 3 (priority 1), the starter set, first deciding what it
 holds (`notes/component-builder.md`, "Building it").
 Nothing goes to the website's `main` until the full browser tests pass on `staging` (entry 77).
-Waiting there, tests passed: 5167001, 1d84ac2, d4e2c8e (starts the live counting).
+Waiting there: everything up to a1ae831 (entry 82), tests passed, to go together.
 Proposed priorities awaiting the user: B8, B9, B13, B15, F16, F17, F19.
 Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
 Paused until version 1, then archived: the older design threads (`mockups/ui-09-question-cards.html`,
 roadmap C4, C9, C10, C12, the generator spec).
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
-message, then commits. Uncommitted in the website repo: `lexicons/place/starting/component.json`.
+message, then commits. Uncommitted in the website repo: the privacy page, `lexicons/place/starting/component.json`.
 Example-run state: `examples/queue.md` *Next up*.
 
 ## To resume

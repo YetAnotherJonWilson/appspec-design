@@ -16,11 +16,11 @@ are the stack in `componentIds` order. The validator checks that each tree's com
 exactly the view's `componentIds`, each one once.
 
 Why:
+
 - The dialog path never asks about layout (C9 point 3, ruled), so it leaves `layout` absent
   and no fixture, replay or engine template changes. The manual workflow (stage 2) is the
   first writer.
-- Three whole trees, not one plus differences, because the three start identical (§ 6 item
-  14) and are edited separately. Whole trees are simpler to read, check and generate from.
+- Three whole trees, not one plus differences, because the three start identical (§ 6 item 14) and are edited separately. Whole trees are simpler to read, check and generate from.
 - Width as a weight stays neutral about CSS grid or flexbox, as C9 point 1 asks.
 
 Passed over: replacing `componentIds` with the tree (it breaks every fixture and replay);
@@ -62,6 +62,7 @@ normal practice, too slow for this experiment.
 ## 4. Two questions stay silent in the common case, 2026-11-28
 
 The call, through entry 2's runs:
+
 - T15 (grouping requirements into components) asks nothing when the requirement is not a
   person's input feeding a read, the common case the flow already names (wizard-flow T15). Its
   run answers one component per requirement, named from the requirement's words.
@@ -812,6 +813,7 @@ into the generator spec.
 12. Item 12. Two waves: the generator, the comparison and record fields, the worker routes and
     the dialog in parallel against fixed interfaces; then the deployed copy and an integration
     agent that wires them and walks Generate end to end against local storage.
+
 - Publishing (§ 3 item 6, carried from the old route). The worker writes each lexicon into
   `@starting.place`'s repo as a `com.atproto.lexicon.schema` record keyed by its name, with
   the account's app password as a secret, then makes the `_lexicon` TXT record for the name's
@@ -1144,7 +1146,7 @@ shared by the worker and the wizard.
 - Browser tests run the real worker code inside Playwright routes over an in-memory bucket.
   Left: an app on `*.localhost` can't really sign in (atproto's loopback client needs a bare
   loopback host); two deploys at once still unguarded.
-- The _lexicon TXT record's content is now quoted, as Cloudflare asks (seen by the user as a
+- The \_lexicon TXT record's content is now quoted, as Cloudflare asks (seen by the user as a
   warning; the record worked). The publish step itself worked live: Grocery Test's two types
   went up and their name record was made.
 
@@ -1251,6 +1253,7 @@ small thumbnail instead of the word "image" (B2). Tile sketches: a framed pictur
 a 3×2 grid of squares for Gallery.
 
 As built, the calls the ruling left open:
+
 - The two tiles sit after Card, before Menu. A field "can hold a picture" when it is a file
   field with no list of allowed kinds, or one that allows an image kind or any kind.
 - The card's prompt is "Which picture does … show?" when it asks for the field, "Does … show
@@ -1288,6 +1291,7 @@ user, which fields it searches and whether it holds its own list, were settled a
 every text field, and a separate component linked to a list.
 
 As built, the calls the ruling left open:
+
 - The tile sits after Checklist, before Forward / back. It is grayed out with "for a piece
   that shows no data" when the piece is bound to a data type. That limit is the wizard's only:
   the schema adds `search` to the kinds and no rule of its own.
@@ -1315,6 +1319,7 @@ buttons, "All" and then each value, "All" picked when the page opens; a narrowed
 records but no match says "No matches.". Tile sketch: a row of three pills, the first filled.
 
 As built, the calls the ruling left open:
+
 - The setting goes on the narrowed component's own `inputs`, not on a new `reads[]` entry: a
   list of the person's own records has no read entry, and a component may declare typed inputs
   that its `parameterizes` edge fills (DQ-69 + DQ-70). Its name is the filter's own, numbered
@@ -1352,6 +1357,7 @@ Tile sketch: a small month grid with two days marked. The three choices: one dat
 narrow a calendar; month only, no week or agenda view.
 
 As built, 2026-12-09, the calls the ruling left open:
+
 - The tile sits after Filter, before Forward / back. It is grayed out with "needs a date field"
   for any piece whose types have no date field, a piece with no data included.
 - The card asks which text field labels each entry only when the type has two or more; with
@@ -1383,6 +1389,7 @@ the filter were pushed to the live site untested for that reason. Every item lef
 triage list needs the same live test.
 
 Ruled:
+
 - A second copy of the worker, `appspec-wizard-staging`, at `staging.starting.place`,
   deployed by Workers Builds from a `staging` branch; `main` still deploys the live site.
   Each change goes to `staging` first, the user tests it there, then it goes to `main`.
@@ -1405,6 +1412,7 @@ Ruled:
   live bucket.
 
 Proposed; the first two accepted by the user as written, the rest the setup plan:
+
 - The address: the live label plus `--stg`, as in
   `recipes--anotherjonwilson--stg.starting.place`. `recipes--staging` was dropped: live labels
   are already `{slug}--{handle's first label}`, so it is the address of an app named "recipes"
@@ -1452,6 +1460,7 @@ filter linked to the same component no longer leaves the search box unfinished. 
 asked a plain link again when its component gained an input, never built, is dropped too.
 
 As built, on `staging`:
+
 - The engine no longer reports the plain link as unfinished; the unfinished items 9 to 15 are
   now 8 to 14. The linking answer accepts a plain link to a component that has inputs, and the
   linking card no longer asks a search box which input it fills (with the filter linked
@@ -1487,6 +1496,7 @@ same name was refused ("Another of your apps already uses this name").
    This frees names held by apps deleted before this fix, such as "Plans" on staging.
 
 As built, on `staging`:
+
 - `POST /api/undeploy` takes `{ appId }` with the deploy token and deletes the app's files, its
   claim, its owner lookup and its old-style address; it answers `{ removed }`, false for an
   app never deployed or another account's app.
@@ -1518,6 +1528,7 @@ two tabs nor a failure partway. Not changed: a quick second click can land on St
 2026-12-15: leave for now).
 
 As built, on `staging`:
+
 - The folder's name goes in the app's claim (`sites/{label}.json`, field `version`), which the
   server already reads for every page of the app, so serving costs no extra lookup.
 - A deploy keeps the claim as it is until its files are all written, then writes it once with
@@ -1547,6 +1558,7 @@ Written content row is gone. A Text piece is saved as its list of blocks, with n
 so "text" is no longer one of the built-in kinds in the schema.
 
 As built, on `staging`:
+
 - The Text tile's second line is "headings, paragraphs, pictures and media". For a piece bound
   to a data type it is grayed out with "for a piece that shows no data", as Search box and
   Filter are. Its confirm reads "“X” will be text: 3 blocks." All three wordings chosen here,
@@ -1565,6 +1577,7 @@ As built, on `staging`:
 
 A finding, not a call. inlay.at answers "not found", yet the wizard still lists Inlay
 components and built apps still show them. Neither ever contacts inlay.at:
+
 - The wizard lists components straight from each known author's own server (danabra.mov on
   eurosky.social, dansshadow.bsky.social on a Bluesky host), found through the PLC directory.
 - At Generate, the generator fetches each chosen component record the same way and builds its
@@ -1590,6 +1603,7 @@ the same way. The other way, writing the stylesheet into a code file the generat
 would change the generator only for the tests' sake.
 
 As built, on `staging` (0b18940):
+
 - `e2e/g2-deployed-copy.spec.ts` now checks that the deployed copy's `daisyui.css` is daisyUI's
   file. It failed before the fix ("[object Object]") and passes after.
 - With the real stylesheet, every accessibility scan passes: 1,086 browser tests pass in
@@ -1602,6 +1616,7 @@ F20's piece 1: daisyUI is gone from built apps (`notes/component-builder.md`, "B
 The user reviewed it on 2026-12-18. The code went to `main` the same day.
 
 As built:
+
 - `npm run basecoat` (`scripts/build-basecoat.mjs`) compiles Basecoat's Vega style with Tailwind
   and keeps only the pieces the built-ins use, listed at the top of the script. The result,
   `src/generator/templates/basecoat.css`, is committed, as daisyUI's file was. Run it when Basecoat
@@ -1613,6 +1628,7 @@ As built:
 - Inlay components' info box, banner and picture backgrounds take the theme's colors too.
 
 Choices made here:
+
 - The page menu stays a row of links for now. The trial made it a dropdown.
 - Built apps carry none of Basecoat's scripts; no built-in needs one yet.
 - The colors are in a file of their own, so `basecoat.css` is the same in every app.
@@ -1622,6 +1638,7 @@ is slate-600, and control outlines are slate-500. A switch that is off is filled
 slate-500; no built-in uses a switch yet, so look at it when one does.
 
 Tested:
+
 - The type check, the import check and all 1,461 unit tests pass on the finished code.
 - The full browser run, made before the two color changes, had 12 failures out of 1,086, all the
   quieter text's contrast. With slate-600 those 12 pass in all three browsers.
@@ -1635,6 +1652,7 @@ Planned with the user, 2026-12-18: here the full set takes about 13 minutes and 
 user's computer. GitHub runs it free, because the website repo is public.
 
 As built, in the website repo:
+
 - `.github/workflows/browser-tests.yml` runs all 1,086 tests on each push to `staging`, split across
   12 machines: five for Firefox, four for WebKit, three for Chromium, matching the browser time each
   took in the last full run here (30, 26 and 17 minutes). Two tests run at a time on each machine.
@@ -1654,6 +1672,7 @@ only on its retry; 48 tests pass in the three browsers with GitHub's settings.
 First run on GitHub, 2026-12-18 (3a0a73d, with piece 1): all 1,086 tests passed, in 7 minutes. Four
 passed only on a second try. Two of the three tests behind them also fail here with recording off
 and pass with it on, because recording slows a test enough to hide the problem:
+
 - Three were entry 14's crash in Playwright's Firefox, in two tests. Both now wait inside the page
   for the card before checking it, as other tests do. One crashed every time here and now passes 16
   of 16 in Firefox. The other never crashed here, so only GitHub's runs can show that it is fixed.
@@ -1673,6 +1692,7 @@ keeps only one of, such as settings or a profile. Such a piece could never show 
 row.
 
 As built:
+
 - On that card the List and Table tiles are grayed out with "for a type a person keeps several
   of", as other tiles are when they don't fit (`src/templates/t12-realization.ts`). When the
   piece shows several data types, the tiles are grayed out only if a person keeps one of each.
@@ -1697,6 +1717,7 @@ account, walks to each of 32 screens the way a person would, and saves a picture
 and 390 pixels wide, the widths the dashboard shows a drawing at. It takes about 20 seconds.
 
 As built, in the website repo:
+
 - `e2e/shots/shots.ts` lists the pictures. Each entry checks that it reached the right screen, so
   a screen that breaks gives a failure, not a wrong picture.
 - The pictures and a record of them (`shots.json`: when, from which commit, and why one failed) go
@@ -1707,6 +1728,7 @@ As built, in the website repo:
   both can use it.
 
 Chosen here, open to review:
+
 - In `notes/scenarios.md` the Picture column replaces Built. A step names its picture, or says
   `planned`, or `no picture` for the two steps at the person's own server.
 - A step whose picture fails is marked "Not confirmed", not planned, since a failure can be the
@@ -1727,11 +1749,12 @@ which, where things are kept, the pages, what happens at an answer, a sign-in, a
 the patterns that repeat, one example file each. For reasons it points to `builder/ui-spec.md` § 3.
 
 As built:
+
 - `npm run check:docs` in the website repo, now part of `npm run check`, fails when the write-up names a
   file or folder that doesn't exist, or when its table of addresses differs from what `src/ui/routes.ts`
   does. Tested on a copy: a renamed file, a changed address, a new page and a missing table each fail it.
 - The dashboard's "How it's built" page draws the write-up. A box or a file's name opens that file.
-- Each item in `notes/build-plan.md`, *In flight*, has a "Touches:" line naming the parts of the website it
+- Each item in `notes/build-plan.md`, _In flight_, has a "Touches:" line naming the parts of the website it
   changes, and the page marks those parts. It warns when a line names something the website doesn't have.
 - The dashboard now has two packages, `marked` for the text and `mermaid` for the diagrams, at fixed
   versions. Only this page needs them; without them it says to run `npm install`.
@@ -1740,6 +1763,7 @@ Chosen here, open to review: the "Touches:" lines for work not yet built (F6, an
 a reading of the notes and the trials, not of finished code.
 
 Where the code and `builder/ui-spec.md` § 3 disagree, both left as they are:
+
 1. Item 9 puts built apps at `/apps/{handle}/{app}` on the wizard's own address, with their
    client-metadata documents there too. Each app has a subdomain of its own and serves its own document
    (entry 54).
@@ -1769,6 +1793,7 @@ A page load is a request the browser marks as opening a page, which leaves out m
 of people, and coming back from signing in is one more load.
 
 Chosen here, open to review:
+
 - A built app's load is counted without the app's name, since its address holds its author's handle. So the
   dashboard can show loads of built apps together, not app by app.
 - The sending site is named only when it is on a short list (Bluesky, Google, GitHub and the like);
@@ -1783,5 +1808,43 @@ Tested here: the type check; all 1,470 unit tests, seven of them new; the write-
 worker run locally.
 
 Pushed to `staging` (d4e2c8e), where the full browser tests passed on GitHub, 2026-12-30. The user opened the landing, two builder pages and a built app
-there, and each was counted with the right page, sender and country. The three calls are not tried there
-yet. Not on `main`: counting on the live site waits for the user's go-ahead.
+there, and each was counted with the right page, sender and country. On 2026-12-31 the user generated a small
+app there and deleted it: the publish, deploy and undeploy calls were each counted once, with status 200.
+Not on `main`: counting on the live site waits for the user's go-ahead.
+
+## 82. Nothing kept that could point to a person (asked for by the user), 2026-12-31
+
+Changed in the website repo:
+
+- **Only daily totals are counted** (`worker/count.ts`): loads of each page, loads of built apps together,
+  and each call by its status. No row for a visit, no time of day, no country, no sending site. They are in a small
+  Cloudflare database (D1).
+- **Requests are not logged** (`wrangler.jsonc`). Cloudflare's request logs turned off. Errors are logged, without the handle, app or type name the code used to add.
+- **The sign-in box no longer remembers handles** (entry 48's list of the last five), and clears the list earlier versions kept. Suggestions while typing stay. A "remember me" tick box could bring it back.
+
+Chosen here, open to review: dropping the remembered handles rather than adding a tick box; making the
+database's table from the worker, so there is no setup step to forget.
+
+`notes/privacy-page.md` is a draft of a privacy page.
+
+Tested here: the type check; all 1,469 unit tests; the write-up and import checks; the 98 browser tests of
+sign-in, the header and generating, in Chromium; the built worker run locally, where five requests gave the right totals.
+Pushed to `staging` (3cd3c36), with its own database, `appspec-counts-staging`.
+The full browser tests passed on GitHub at a1ae831, which fixes the sign-in box's test in Firefox.
+After the user opened staging, its database held two totals for the day and nothing else: 3 loads of `/`, 1 of a built app.
+No request was logged there.
+
+What an error log holds was checked on a temporary worker with the same settings, since deleted: the
+message, the time, the method and the address asked for, without its query. No IP address, country or
+headers. Since an address can hold an app's key or its author's handle, a count that fails is no longer
+logged at all.
+
+The privacy page is built at `/privacy` (`src/ui/privacy.ts`, its words in `src/templates/privacy-words.ts`), the
+same for everyone and shown without asking who is signed in. Chosen here, open to review: a small "Privacy"
+link under the opening card and the sign-in card, and an entry in both menus, last in ☰ and above Sign out
+in the handle's; each opens a new tab, so nothing half typed is lost. Loads of it are counted by name.
+Tested here in Chromium, and the page itself in Firefox and WebKit too. Uncommitted, with the change above.
+
+Before the live site: both on `staging`; make the
+live database and put its id in `wrangler.jsonc`. Nothing goes to `main` without 3cd3c36: its
+setting is what keeps request logs off at each deploy.
