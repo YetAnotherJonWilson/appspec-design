@@ -9,21 +9,20 @@ website code it designs is https://github.com/YetAnotherJonWilson/starting-place
 
 ## Current status
 
-_Updated 2027-01-01._
+_Updated 2027-01-02._
 
-**Next action:** take `staging` live, by the steps ending build-log entry 82; first, the user looks at
-staging.starting.place/privacy. Then the project dashboard's usage page (roadmap H, stage 5), once the
-user lets its Cloudflare token read D1. Also the user's: six places where the code and
-`builder/ui-spec.md` § 3 disagree (entry 80).
+**Next action:** F21 in `notes/triage.md` (priority 1): published data type names without handles, and a
+deletion script. The solution is ruled; start with its piece 1, drawing the Generate screen's new states.
+Then (order proposed, since F21 changes the privacy page's words) take `staging` live, by the steps ending
+build-log entry 82; everything there, up to 72c2073, passed the full browser tests, which `main` requires
+(entry 77).
+Then the project dashboard's usage page (roadmap H, stage 5), once the user lets its Cloudflare token read D1.
+After that, F20's piece 3, the starter set (`notes/component-builder.md`).
+Awaiting the user: six places where the code and `builder/ui-spec.md` § 3 disagree (entry 80); proposed
+priorities for B8, B9, B13, B15, F16, F17, F19.
 Scenarios still to write: `notes/scenarios.md`.
-When the user returns to the website: F20's piece 3 (priority 1), the starter set, first deciding what it
-holds (`notes/component-builder.md`, "Building it").
-Nothing goes to the website's `main` until the full browser tests pass on `staging` (entry 77).
-Waiting there, tests passed: everything up to 72c2073.
-Proposed priorities awaiting the user: B8, B9, B13, B15, F16, F17, F19.
-Status and paths: `notes/build-plan.md`, *In flight*; design calls: `notes/build-log.md`.
-Paused until version 1, then archived: the older design threads (`mockups/ui-09-question-cards.html`,
-roadmap C4, C9, C10, C12, the generator spec).
+Status and paths: `notes/build-plan.md`, *In flight*.
+Paused until version 1: `mockups/ui-09-question-cards.html`, roadmap C4, C9, C10, C12, the generator spec.
 
 *Needs your eye* and *To look at* are empty; nothing is `walled` or queued. The user approves each commit
 message, then commits. Uncommitted in the website repo: `lexicons/place/starting/component.json`.

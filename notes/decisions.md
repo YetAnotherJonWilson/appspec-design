@@ -379,6 +379,7 @@ The user may change any ruling at any time, with no justification needed.
 - 2026-12-21 (seventeenth) — a List's words for when it is empty take a mix, like a label (triage F20)
 - 2026-12-21 (eighteenth) — a button or link that opens a page with a record of a group of many sits inside that group's List; a text box's or file picker's chosen type fits its input (triage F20)
 - 2026-12-26 — the builder's welcome notice reworded, one notice for everyone: data types "get a temporary name" in place of "are published under" one, and the heading is "Building your app" (§ 2 item 11)
+- 2027-01-02 — Published data type names without the author's handle (triage F21)
 
 ## 2026-09-20 — Browser UI: the last four controls drawn and accepted
 
@@ -14052,3 +14053,55 @@ first new data type and in the Generate dialog, and be out of date once they sig
 - `builder/ui-spec.md` (§ 2 item 11 and Appendix B's row for `ui-23`) and `mockups/ui-23-builder-tour.html`
   — done 2026-12-26.
 - `../appspec-wizard-deploy`: nothing to change; the notice is not built yet.
+
+## 2027-01-02 — Published data type names without the author's handle (triage F21)
+
+A new data type's definition is published from the starting.place account as
+`place.starting.<handle reversed>.temp.<name>`, public and kept after the app is deleted. Rewording the
+privacy page raised two things: people may not want their handle in a name that could last forever, and the
+site never says so before publishing. Hiding who made a definition is not a goal (the user).
+
+The handle does two other jobs. It is how the server knows who may change a name, and it makes each name
+unique. It also costs one DNS entry per author, and Cloudflare's free plan allows 200 per domain, or 1,000 if
+the domain was added before September 2024.
+
+Ruled by the user ("agreed"), from the user's own idea of first come, first served:
+
+1. **The name** is `place.starting.temp.<name>`, such as `place.starting.temp.recipe`. The first person to
+   publish a name has it. Every definition is under the one DNS entry.
+2. **A clash** offers another name in a box the person can edit, `recipe2` to start with, since a name can't
+   have a hyphen.
+3. **When it is asked:** on the Generate screen, before the first publish. The screen also says that the
+   name is public and stays after the app is deleted. If someone takes the name in between, publishing stops
+   and asks again.
+4. **Who made what** is a list the site keeps: each name with its author's account ID and app. Only that
+   account can change or delete the definition. The entry lasts until the definition is deleted, and the
+   privacy page says so.
+5. **Two apps by one author** with the same name are a clash too, with the extra choice of sharing the first
+   definition. Today the second silently overwrites the first.
+6. **A deleted name** is never given out again, since apps and records may still use the old definition. The
+   name is kept and its owner erased.
+
+Accepted: good names go to whoever comes first, and may look like starting.place's own. `temp` marks them as
+temporary.
+
+Rejected: a code in each name, worked out from the account and app IDs, with or without a key only the server
+has (it needs no list, but is ugly, can't be remembered and says nothing); a random code with definitions
+that never change (each edit would leave earlier records behind). The handle in the name was ruled 2026-11-07
+(fifth) and is replaced.
+
+Not ruled: whether a person can also delete their definitions on the site when they delete the app.
+
+### To apply
+
+All of it waits for F21's work.
+
+- `builder/ui-spec.md`: § 1 item 11 (what a person gets on signing in), § 3 item 6 (Publishing), the name's
+  form in the old-builder comparison, and the generate dialog's list.
+- `mockups/ui-27-generate-dialog.html`: the first screen with the names to edit, a clash, and a name taken
+  partway; scene 3's "published under your own handle".
+- `notes/privacy-page.md` and the website's words: the privacy page, the Generate screen, and the notice to a
+  person not signed in.
+- `../appspec-wizard-deploy`: the publish route, the names in the generator, the saved app's last build, the
+  Generate screen, and a deletion script. The list of names has to be one list for the live site and staging,
+  which publish to the same account.

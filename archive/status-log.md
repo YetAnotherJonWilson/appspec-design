@@ -56,6 +56,16 @@ by DID (`servedBy`); no decisions are now outstanding (see below).
 
 ## Session entries
 
+### 2027-01-02 — Published data type names without handles: the solution ruled
+
+- the user questioned the privacy page's words on published data types: whether one can really be removed, and
+  that people aren't told before they publish
+- found: the site can delete its own copy, not copies others made; the only deletion script works on the old
+  builder's account; each author takes one DNS entry, of 200 or 1,000 allowed
+- the user ruled the new naming (`notes/decisions.md`, 2027-01-02); F21 added to `notes/triage.md`, priority 1,
+  with the work in six pieces, about an hour of Claude's time plus the user's reviews
+- no code changed; nothing was deleted or published
+
 ### 2026-12-31 — The counting keeps daily totals only; a privacy page
 
 - the user tried publish, deploy and undeploy on `staging`: each was counted once
